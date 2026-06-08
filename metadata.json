@@ -1,0 +1,6 @@
+{
+  "name": "Startup Wiki",
+  "description": "An interactive wiki of startups. Submit any startup with brief details, and AI will generate and compile a complete Wikipedia-style profile, including key stats, product analyses, and SWOT evaluations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
