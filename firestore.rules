@@ -49,5 +49,13 @@ service cloud.firestore {
       allow delete: if request.auth != null
                     && (resource.data.createdBy == request.auth.uid || isSuperAdmin());
     }
+
+    // Rules for Pending Submissions Collection (suggestion queue)
+    match /pending_submissions/{submissionId} {
+      allow read: if request.auth != null && request.auth.token.email_verified == true;
+      allow create: if request.auth != null && request.auth.token.email_verified == true;
+      allow update: if request.auth != null && isSuperAdmin();
+      allow delete: if request.auth != null && isSuperAdmin();
+    }
   }
 }

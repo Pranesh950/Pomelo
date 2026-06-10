@@ -1,14 +1,15 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Search, ArrowUp, Sparkles, BookOpen, Clock, AlertCircle, RefreshCw, HelpCircle } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import { Startup } from "./types";
+import { Startup, PendingSubmission } from "./types";
 import StartupCard from "./components/StartupCard";
 import StartupArticle from "./components/StartupArticle";
 import SubmissionForm from "./components/SubmissionForm";
+import LiveStreamView from "./components/LiveStreamView";
 
-import { auth, db, googleProvider, handleFirestoreError, OperationType } from "./firebase";
+import { auth, db, googleProvider } from "./firebase";
 import { onAuthStateChanged, signInWithPopup, signOut, User } from "firebase/auth";
-import { collection, onSnapshot, query, orderBy, doc, deleteDoc } from "firebase/firestore";
+import { doc, deleteDoc, updateDoc, setDoc } from "firebase/firestore";
 
 // Helper to filter Cognition, Strip, and duplicate Solugen entries in real-time
 function processStartupsList(rawList: Startup[]): Startup[] {
@@ -64,6 +65,14 @@ export default function App() {
   // Prefill startup name if they click to submit straight from a searched non-existent name
   const [prefilledSubName, setPrefilledSubName] = useState("");
 
+  // Live streaming temp ID — when set, shows the streaming view on the left
+  const [streamingTempId, setStreamingTempId] = useState<string | null>(null);
+  const streamConnectedResolveRef = useRef<(() => void) | null>(null);
+  const handleStreamConnected = useCallback(() => {
+    streamConnectedResolveRef.current?.();
+    streamConnectedResolveRef.current = null;
+  }, []);
+
   // Firebase auth state tracking
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
@@ -71,6 +80,44 @@ export default function App() {
 
   const userEmail = currentUser?.email?.toLowerCase().trim();
   const isAuthorisedEditor = userEmail === "pranesh.shivaraj.k@gmail.com";
+
+  // About page
+  const [showAbout, setShowAbout] = useState(false);
+
+  // Admin approvals state
+  const [showApprovals, setShowApprovals] = useState(false);
+  const [pendingSubmissions, setPendingSubmissions] = useState<PendingSubmission[]>([]);
+  const [approvingId, setApprovingId] = useState<string | null>(null);
+
+  // Load pending submissions from server for admin
+  useEffect(() => {
+    if (!isAuthorisedEditor) {
+      setPendingSubmissions([]);
+      return;
+    }
+
+    let cancelled = false;
+
+    const fetchSuggestions = async () => {
+      try {
+        const res = await fetch("/api/suggestions");
+        if (res.ok && !cancelled) {
+          const data = await res.json();
+          setPendingSubmissions(data);
+        }
+      } catch (err) {
+        console.error("Failed to load pending submissions:", err);
+      }
+    };
+
+    fetchSuggestions();
+    const interval = setInterval(fetchSuggestions, 5000);
+
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
+  }, [isAuthorisedEditor]);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -97,24 +144,26 @@ export default function App() {
     }
   };
 
-  // Load startups in real-time on mount
+  // Load startups from server API on mount and poll for updates
+  const loadStartups = useCallback(async () => {
+    try {
+      const res = await fetch("/api/startups");
+      if (res.ok) {
+        const list: Startup[] = await res.json();
+        setStartups(processStartupsList(list));
+      }
+    } catch (err) {
+      console.error("Failed to load startups:", err);
+    }
+    setIsLoading(false);
+  }, []);
+
   useEffect(() => {
     setIsLoading(true);
-    const q = query(collection(db, "startups"), orderBy("lastUpdated", "desc"));
-    const unsubscribe = onSnapshot(q, (snapshot) => {
-      const list: Startup[] = [];
-      snapshot.forEach((docSnapshot) => {
-        list.push({ ...docSnapshot.data() } as Startup);
-      });
-      // Filter out cognition, strip, and duplicate solugens in real-time
-      setStartups(processStartupsList(list));
-      setIsLoading(false);
-    }, (err) => {
-      handleFirestoreError(err, OperationType.LIST, "startups");
-      setIsLoading(false);
-    });
-    return () => unsubscribe();
-  }, []);
+    loadStartups();
+    const interval = setInterval(loadStartups, 5000);
+    return () => clearInterval(interval);
+  }, [loadStartups]);
 
   // Automated DB Cleanup Routine (safely runs when matching items are owned by the active user to avoid rules errors)
   useEffect(() => {
@@ -201,21 +250,126 @@ export default function App() {
     if (!window.confirm("ARE YOU ABSOLUTELY SURE YOU WANT TO PERMANENTLY DELETE ALL ARTICLES FROM THE DATABASE? This cannot be undone.")) {
       return;
     }
+    if (!window.confirm(`This will permanently delete ALL ${startups.length} articles. Are you really sure?`)) {
+      return;
+    }
     
     setIsPurging(true);
     setError(null);
     try {
-      const dbPromises = startups.map(async (startup) => {
+      const results = await Promise.allSettled(startups.map(async (startup) => {
+        await fetch(`/api/startups/${startup.id}`, { method: "DELETE" });
         const startupRef = doc(db, "startups", startup.id);
-        await deleteDoc(startupRef);
-      });
-      await Promise.all(dbPromises);
+        await deleteDoc(startupRef).catch(() => {});
+      }));
+      const failed = results.filter(r => r.status === "rejected").length;
+      if (failed > 0) {
+        setError(`Purge completed with ${failed} failure(s).`);
+      }
+      setStartups([]);
       setSelectedStartupId(null);
     } catch (err: any) {
       setError("Failed to purge articles: " + (err.message || err));
     } finally {
       setIsPurging(false);
     }
+  };
+
+  // Approve a pending submission — SSE streaming with auto-retry loop
+  const handleApproveSubmission = async (pending: PendingSubmission) => {
+    if (!currentUser || !isAuthorisedEditor) return;
+
+    setApprovingId(pending.id);
+    const tempId = "job_" + Math.random().toString(36).substring(2, 11) + "_" + Date.now();
+    setStreamingTempId(tempId);
+    setShowApprovals(false);
+
+    // Wait for LiveStreamView to mount and establish SSE connection (with timeout)
+    await Promise.race([
+      new Promise<void>(resolve => {
+        streamConnectedResolveRef.current = resolve;
+      }),
+      new Promise<void>(resolve => setTimeout(resolve, 10000))
+    ]);
+
+    // Mark as generating on server
+    await fetch(`/api/suggestions/${pending.id}/approve`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ approvedBy: currentUser.email })
+    }).catch(() => {});
+
+    try {
+      const response = await fetch("/api/startups", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: pending.name,
+          industry: pending.industry,
+          elevatorPitch: pending.elevatorPitch || "",
+          tagline: "",
+          foundedYear: "",
+          location: "",
+          founders: "",
+          websiteUrl: "",
+          answers: {},
+          skipClarification: true,
+          tempId
+        }),
+      });
+
+      if (!response.ok) {
+        let errorMessage = "Generation failed.";
+        try {
+          const errorData = await response.json();
+          errorMessage = errorData.error || errorMessage;
+        } catch {}
+        throw new Error(errorMessage);
+      }
+
+      const data = await response.json();
+
+      const finalStartup: Startup = {
+        ...data,
+        createdBy: currentUser.uid,
+        creatorEmail: currentUser.email || ""
+      };
+
+      await setDoc(doc(db, "startups", data.id), finalStartup);
+
+      await fetch(`/api/suggestions/${pending.id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: "completed", startupId: data.id })
+      }).catch(() => {});
+
+      setApprovingId(null);
+    } catch (err: any) {
+      console.error("Generation failed:", err);
+      await fetch(`/api/suggestions/${pending.id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: "failed", error: err.message || "Generation failed" })
+      }).catch(() => {});
+      setApprovingId(null);
+      // Don't clear streamingTempId — let user see the error in LiveStreamView and close manually
+    }
+  };
+
+  // Delete a failed submission
+  const handleDeleteSuggestion = async (pending: PendingSubmission) => {
+    await fetch(`/api/suggestions/${pending.id}`, { method: "DELETE" }).catch(() => {});
+    setPendingSubmissions(prev => prev.filter(s => s.id !== pending.id));
+  };
+
+  // Reject a pending submission
+  const handleRejectSubmission = async (pending: PendingSubmission) => {
+    if (!isAuthorisedEditor) return;
+    await fetch(`/api/suggestions/${pending.id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: "rejected" })
+    }).catch(() => {});
   };
 
   // Safe fetch single startup by ID
@@ -227,19 +381,41 @@ export default function App() {
       {/* Dynamic Top Authentication Navigation Bar (Minimalist Light Theme Style) */}
       <div className="w-full bg-white sticky top-0 z-40 border-b border-[#e0e0d8] h-11 flex items-center">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {selectedStartupId !== null ? (
-            <button 
+          <div className="flex items-center gap-3">
+            <button
               onClick={() => {
                 setSelectedStartupId(null);
                 setSearchQuery("");
+                setStreamingTempId(null);
+                setShowApprovals(false);
+                setShowAbout(false);
               }}
               className="font-sans font-bold tracking-tight text-sm text-[#1a1a1a] hover:opacity-85 focus:outline-none cursor-pointer flex items-center gap-1.5"
             >
               <span className="font-black text-[#1a1a1a]">StartupWiki</span>
             </button>
-          ) : (
-            <div />
-          )}
+            <span className="text-gray-300">|</span>
+            <button
+              onClick={() => {
+                setSelectedStartupId(null);
+                setShowAbout(false);
+                setShowApprovals(false);
+              }}
+              className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer"
+            >
+              Directory
+            </button>
+            <button
+              onClick={() => {
+                setShowAbout(true);
+                setShowApprovals(false);
+                setSelectedStartupId(null);
+              }}
+              className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer"
+            >
+              About
+            </button>
+          </div>
 
           <div className="flex items-center gap-4 text-xs font-mono">
             {authLoading ? (
@@ -275,203 +451,465 @@ export default function App() {
       </div>
 
       {/* Outer Layout Grid Container */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${streamingTempId ? "flex gap-6" : ""}`}>
         
-        {/* VIEW 1: Detailed Startup Wiki Article */}
-        {selectedStartup ? (
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -15 }}
-            transition={{ duration: 0.2 }}
-          >
-            <StartupArticle
-              startup={selectedStartup}
-              onBack={() => {
-                setSelectedStartupId(null);
-                setSearchQuery(""); // clean state
-              }}
-              onDelete={handleDeleteSuccess}
-              onUpdate={handleRefineSuccess}
-            />
-          </motion.div>
-        ) : (
-          
-          /* VIEW 2: Interactive Directory Grid and Search */
-          <div className="flex flex-col items-center pt-12 md:pt-20">
-            
-            {/* Elegant Header Pairings */}
-            <header className="text-center select-none mb-8">
-              <h1 className="font-sans text-4xl font-black tracking-tight text-black md:text-5xl leading-none">
-                StartupWiki
-              </h1>
-              <p className="mt-2 text-[10px] tracking-widest font-mono text-gray-500 uppercase">
-                THE COMMUNITY RESEARCH DIRECTORY OF GLOBAL VENTURES
-              </p>
-            </header>
+        {/* Left column: main content (directory or streaming view) */}
+        <div className={streamingTempId ? "flex-1 min-w-0" : ""}>
+          {showAbout ? (
+            <div className="py-12 md:py-20 max-w-3xl mx-auto px-4">
+              <h1 className="font-sans text-3xl font-black tracking-tight text-black mb-8">About StartupWiki</h1>
 
-            {/* Flat styled Search Input Bar */}
-            <div className="relative mx-auto w-full max-w-xl px-4">
-              <div className="relative flex items-center bg-white border border-[#e0e0d8] focus-within:border-black rounded-sm shadow-none transition-all">
-                <Search className="absolute left-4 h-4 w-4 text-gray-400" />
-                <input
-                  type="text"
-                  placeholder="Search startup name, industry, pitch details..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-transparent py-3 pl-11 pr-14 text-sm text-gray-950 outline-none"
-                  id="main-search-input"
-                />
+              <section className="mb-10">
+                <h2 className="font-sans text-lg font-bold text-black mb-3">What is StartupWiki?</h2>
+                <p className="text-sm text-gray-700 leading-relaxed font-sans">
+                  StartupWiki is a community-driven research directory of global startup ventures. It&apos;s a living
+                  encyclopedia that uses a multi-agent AI system to research, verify, and compile detailed profiles
+                  of private companies — from early-stage startups to growth-stage scale-ups.
+                </p>
+                <p className="text-sm text-gray-700 leading-relaxed font-sans mt-3">
+                  Unlike traditional databases that rely on manual curation or paid API feeds, StartupWiki
+                  combines crowdsourced suggestions with automated AI-powered research to create comprehensive,
+                  fact-checked profiles that include financial analysis, competitive positioning, SWOT analysis,
+                  and editorial spotlights.
+                </p>
+              </section>
+
+              <section className="mb-10">
+                <h2 className="font-sans text-lg font-bold text-black mb-3">Use Cases</h2>
+                <div className="space-y-4">
+                  <div className="border-l-2 border-black pl-4">
+                    <h3 className="font-sans font-bold text-sm text-black">Investor Research</h3>
+                    <p className="text-sm text-gray-700 mt-1">
+                      Quickly evaluate startups with AI-generated financial models, unit economics, VC bull/bear
+                      debates, and market size analysis — all grounded in real web search data.
+                    </p>
+                  </div>
+                  <div className="border-l-2 border-gray-300 pl-4">
+                    <h3 className="font-sans font-bold text-sm text-black">Competitive Intelligence</h3>
+                    <p className="text-sm text-gray-700 mt-1">
+                      Discover emerging companies across categories like AI, Biotech, CleanTech, FinTech, and more.
+                      Each profile includes competitor mappings and differentiation analysis.
+                    </p>
+                  </div>
+                  <div className="border-l-2 border-gray-300 pl-4">
+                    <h3 className="font-sans font-bold text-sm text-black">Market Mapping</h3>
+                    <p className="text-sm text-gray-700 mt-1">
+                      Browse the directory by category to understand which sectors are active, which startups
+                      are hiring, and where venture capital is flowing.
+                    </p>
+                  </div>
+                  <div className="border-l-2 border-gray-300 pl-4">
+                    <h3 className="font-sans font-bold text-sm text-black">Community Knowledge</h3>
+                    <p className="text-sm text-gray-700 mt-1">
+                      Anyone can suggest a startup for profiling. Submissions enter a review queue, are approved
+                      by editors, and are automatically researched and compiled into the directory.
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              <section className="mb-10">
+                <h2 className="font-sans text-lg font-bold text-black mb-3">How It Works</h2>
+                <div className="space-y-6">
+                  <div className="flex gap-4">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-black text-white text-xs font-bold font-mono">1</div>
+                    <div>
+                      <h3 className="font-sans font-bold text-sm text-black">Suggest a Startup</h3>
+                      <p className="text-sm text-gray-700 mt-0.5">
+                        Submit the name, industry, and optional pitch for any private startup. Your suggestion
+                        enters a moderation queue for editorial review.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex gap-4">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-black text-white text-xs font-bold font-mono">2</div>
+                    <div>
+                      <h3 className="font-sans font-bold text-sm text-black">Editorial Approval</h3>
+                      <p className="text-sm text-gray-700 mt-0.5">
+                        Editors review the suggestion to ensure it meets the directory guidelines (private
+                        companies only, meaningful information provided).
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex gap-4">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-black text-white text-xs font-bold font-mono">3</div>
+                    <div>
+                      <h3 className="font-sans font-bold text-sm text-black">Multi-Agent Research</h3>
+                      <p className="text-sm text-gray-700 mt-0.5">
+                        Once approved, an autonomous AI pipeline fires off — SEC pre-clearance, deep web research,
+                        financial sandboxing, VC debate simulations, and editorial synthesis — all visible in
+                        real-time via live streaming.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex gap-4">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-black text-white text-xs font-bold font-mono">4</div>
+                    <div>
+                      <h3 className="font-sans font-bold text-sm text-black">Profile Published</h3>
+                      <p className="text-sm text-gray-700 mt-0.5">
+                        The completed profile — featuring financial metrics, SWOT, competitive analysis, editorial
+                        spotlight, and sourcing — is added to the public directory for everyone to explore.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section>
+                <h2 className="font-sans text-lg font-bold text-black mb-3">Technology</h2>
+                <p className="text-sm text-gray-700 leading-relaxed font-sans">
+                  StartupWiki uses a multi-agent AI system orchestrated through a Node.js/Express server. Each
+                  agent performs a specialized role: SEC pre-clearance, factual research and verification,
+                  financial modeling, VC bull/bear debate, and editorial compilation. All research is grounded
+                  in live web search results and industry benchmarks.
+                </p>
+                <p className="text-sm text-gray-700 leading-relaxed font-sans mt-3">
+                  The frontend is built with React, TypeScript, and Tailwind CSS. Live streaming of the
+                  generation process uses Server-Sent Events (SSE) for real-time updates.
+                </p>
+              </section>
+            </div>
+          ) : streamingTempId ? (
+            <div className="h-[calc(100vh-3rem)] border-r border-[#e0e0d8] -mx-4 sm:-mx-6 lg:-mx-8 pr-4 sm:pr-6 lg:pr-8">
+              <LiveStreamView
+                tempId={streamingTempId}
+                onDone={() => setStreamingTempId(null)}
+                onClose={() => setStreamingTempId(null)}
+                onConnected={handleStreamConnected}
+                onSave={async (profile) => {
+                  try {
+                    if (currentUser) {
+                      await setDoc(doc(db, "startups", profile.id), {
+                        ...profile,
+                        createdBy: currentUser.uid,
+                        creatorEmail: currentUser.email || ""
+                      });
+                    }
+                  } catch (e) {
+                    console.error("Firestore save failed (server has the data):", e);
+                  }
+                  await loadStartups();
+                  setStreamingTempId(null);
+                }}
+              />
+            </div>
+          ) : selectedStartup ? (
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+              transition={{ duration: 0.2 }}
+            >
+              <StartupArticle
+                startup={selectedStartup}
+                onBack={() => {
+                  setSelectedStartupId(null);
+                  setSearchQuery("");
+                }}
+                onDelete={handleDeleteSuccess}
+                onUpdate={handleRefineSuccess}
+              />
+            </motion.div>
+          ) : (
+            
+            /* VIEW: Interactive Directory Grid and Search */
+            <div className="flex flex-col items-center pt-12 md:pt-20">
+              
+              {/* Elegant Header Pairings */}
+              <header className="text-center select-none mb-8">
+                <h1 className="font-sans text-4xl font-black tracking-tight text-black md:text-5xl leading-none">
+                  StartupWiki
+                </h1>
+                <p className="mt-2 text-[10px] tracking-widest font-mono text-gray-500 uppercase">
+                  THE COMMUNITY RESEARCH DIRECTORY OF GLOBAL VENTURES
+                </p>
+              </header>
+
+              {/* Flat styled Search Input Bar */}
+              <div className="relative mx-auto w-full max-w-xl px-4">
+                <div className="relative flex items-center bg-white border border-[#e0e0d8] focus-within:border-black rounded-sm shadow-none transition-all">
+                  <Search className="absolute left-4 h-4 w-4 text-gray-400" />
+                  <input
+                    type="text"
+                    placeholder="Search startup name, industry, pitch details..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full bg-transparent py-3 pl-11 pr-14 text-sm text-gray-950 outline-none"
+                    id="main-search-input"
+                  />
+                  <button
+                    onClick={() => {
+                      const matched = filteredStartups[0];
+                      if (matched) {
+                        setSelectedStartupId(matched.id);
+                      } else if (searchQuery.trim().length > 0) {
+                        setIsSubmitOpen(true);
+                      }
+                    }}
+                    className="absolute right-2 px-3 py-1.5 bg-black/5 text-black hover:bg-black hover:text-white rounded-sm text-xs font-mono font-bold transition-all"
+                    title={searchQuery ? "Go to startup or open form" : "Submit startup"}
+                  >
+                    GO
+                  </button>
+                </div>
+              </div>
+
+              {/* Submit Startup Button */}
+              <div className="mt-8 flex justify-center text-center">
                 <button
                   onClick={() => {
-                    const matched = filteredStartups[0];
-                    if (matched) {
-                      setSelectedStartupId(matched.id);
-                    } else if (searchQuery.trim().length > 0) {
-                      // Prefill and open submission form
-                      setIsSubmitOpen(true);
-                    }
+                    setPrefilledSubName("");
+                    setIsSubmitOpen(true);
                   }}
-                  className="absolute right-2 px-3 py-1.5 bg-black/5 text-black hover:bg-black hover:text-white rounded-sm text-xs font-mono font-bold transition-all"
-                  title={searchQuery ? "Go to startup or open form" : "Submit startup"}
+                  className="group flex items-center justify-center rounded-sm border border-[#e0e0d8] bg-white px-6 py-2.5 text-xs font-mono font-bold tracking-wider text-black hover:border-black hover:bg-[#f6f6ef] active:scale-[0.98] transition-all cursor-pointer"
+                  id="submit-startup-outline-btn"
                 >
-                  GO
+                  <span>+ Suggest Startup</span>
                 </button>
               </div>
-            </div>
 
-            {/* Submit Startup Button */}
-            <div className="mt-8 flex justify-center text-center">
-              <button
-                onClick={() => {
-                  setPrefilledSubName("");
-                  setIsSubmitOpen(true);
-                }}
-                className="group flex items-center justify-center rounded-sm border border-[#e0e0d8] bg-white px-6 py-2.5 text-xs font-mono font-bold tracking-wider text-black hover:border-black hover:bg-[#f6f6ef] active:scale-[0.98] transition-all cursor-pointer"
-                id="submit-startup-outline-btn"
-              >
-                <span>+ SUBMIT STARTUP ENTRY</span>
-              </button>
-            </div>
-
-            {/* Category Filter Pills */}
-            <div className="mt-8 flex flex-wrap justify-center gap-2 px-4 max-w-4xl mx-auto">
-              {RECOGNIZED_CATEGORIES.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-3.5 py-1.5 rounded-full text-[10px] font-mono tracking-wider uppercase font-bold transition-all border cursor-pointer ${
-                    selectedCategory === cat
-                      ? "bg-black border-black text-white hover:bg-neutral-800"
-                      : "bg-[#f6f6ef]/85 hover:bg-[#f6f6ef] border-[#e0e0d8] text-gray-500 hover:text-black hover:border-gray-400"
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-
-            {/* Error alerts */}
-            {error && (
-              <div className="mt-8 flex items-center gap-2 rounded-sm border border-red-250 bg-red-50 p-4 text-xs text-red-800 font-mono">
-                <AlertCircle className="h-4 w-4 shrink-0" />
-                <span>SERVER ERROR DETAILS: {error}</span>
-              </div>
-            )}
-
-            {/* Grid display section */}
-            <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
-              <div className="flex flex-col items-center justify-center gap-2 mb-8">
-                <h3 className="font-mono text-[10px] tracking-widest text-gray-500 text-center uppercase">
-                  CURRENT CATALOGUE ({filteredStartups.length} ARTICLES)
-                </h3>
-                {isAuthorisedEditor && startups.length > 0 && (
+              {/* Admin Tabs: Directory / Approvals */}
+              {isAuthorisedEditor && (
+                <div className="mt-6 flex items-center justify-center gap-1 border border-[#e0e0d8] rounded-sm bg-white">
                   <button
-                    onClick={handlePurgeAll}
-                    disabled={isPurging}
-                    className="px-3 py-1 bg-red-50 hover:bg-red-100 border border-red-250 text-red-700 rounded-sm font-mono text-[9px] font-bold tracking-wider uppercase transition-colors cursor-pointer disabled:bg-gray-100 disabled:border-gray-200 disabled:text-gray-400"
-                    id="admin-purge-all-btn"
+                    onClick={() => setShowApprovals(false)}
+                    className={`px-4 py-2 text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer ${
+                      !showApprovals
+                        ? "bg-black text-white"
+                        : "text-gray-500 hover:text-black hover:bg-[#f6f6ef]"
+                    }`}
                   >
-                    {isPurging ? "PURGING DATABASE ENTRIES..." : "⚠ PURGE ALL DATABASE ENTRIES"}
+                    DIRECTORY
                   </button>
-                )}
+                  <div className="w-px h-4 bg-[#e0e0d8]" />
+                  <button
+                    onClick={() => setShowApprovals(true)}
+                    className={`px-4 py-2 text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer ${
+                      showApprovals
+                        ? "bg-black text-white"
+                        : "text-gray-500 hover:text-black hover:bg-[#f6f6ef]"
+                    }`}
+                  >
+                    APPROVALS
+                    {pendingSubmissions.filter(s => s.status === "pending").length > 0 && (
+                      <span className="ml-1.5 inline-flex items-center justify-center h-4 w-4 rounded-full bg-red-500 text-white text-[8px] font-bold">
+                        {pendingSubmissions.filter(s => s.status === "pending").length}
+                      </span>
+                    )}
+                  </button>
+                </div>
+              )}
+
+              {/* Category Filter Pills */}
+              <div className="mt-8 flex flex-wrap justify-center gap-2 px-4 max-w-4xl mx-auto">
+                {RECOGNIZED_CATEGORIES.map((cat) => (
+                  <button
+                    key={cat}
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`px-3.5 py-1.5 rounded-full text-[10px] font-mono tracking-wider uppercase font-bold transition-all border cursor-pointer ${
+                      selectedCategory === cat
+                        ? "bg-black border-black text-white hover:bg-neutral-800"
+                        : "bg-[#f6f6ef]/85 hover:bg-[#f6f6ef] border-[#e0e0d8] text-gray-500 hover:text-black hover:border-gray-400"
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
               </div>
 
-              {isLoading ? (
-                <div className="flex flex-col items-center justify-center py-12 text-center text-gray-400">
-                  <RefreshCw className="h-5 w-5 animate-spin mb-3 text-black" />
-                  <p className="text-xs font-mono">RETRIEVING FROM DIRECTORY ARCHIVES...</p>
+              {/* Error alerts */}
+              {error && (
+                <div className="mt-8 flex items-center gap-2 rounded-sm border border-red-250 bg-red-50 p-4 text-xs text-red-800 font-mono">
+                  <AlertCircle className="h-4 w-4 shrink-0" />
+                  <span>SERVER ERROR DETAILS: {error}</span>
                 </div>
-              ) : filteredStartups.length > 0 ? (
-                <motion.div
-                  initial="hidden"
-                  animate="visible"
-                  variants={{
-                    hidden: { opacity: 0 },
-                    visible: {
-                      opacity: 1,
-                      transition: { staggerChildren: 0.05 }
-                    }
-                  }}
-                  className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
-                  id="startup-grid"
-                >
-                  {filteredStartups.map((startup) => (
-                    <motion.div
-                      key={startup.id}
-                      variants={{
-                        hidden: { opacity: 0, y: 10 },
-                        visible: { opacity: 1, y: 0 }
-                      }}
-                    >
-                      <StartupCard
-                        startup={startup}
-                        onClick={() => setSelectedStartupId(startup.id)}
-                      />
-                    </motion.div>
-                  ))}
-                </motion.div>
-              ) : (
-                /* EMPTY STATE / SMART RECOMMENDATION PANEL */
-                <div className="mx-auto max-w-md rounded-sm border border-[#e0e0d8] bg-white p-8 text-center" id="empty-state-card">
-                  <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-sm bg-[#f6f6ef] border border-[#e0e0d8]">
-                    <BookOpen className="h-4 w-4 text-gray-400" />
+              )}
+
+              {/* Admin Approvals List */}
+              {showApprovals && isAuthorisedEditor ? (
+                <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
+                  <div className="flex flex-col items-center justify-center gap-2 mb-8">
+                    <h3 className="font-mono text-[10px] tracking-widest text-gray-500 text-center uppercase">
+                      PENDING APPROVALS ({pendingSubmissions.filter(s => s.status === "pending").length} AWAITING REVIEW)
+                    </h3>
                   </div>
-                  
-                  {searchQuery ? (
-                    <div>
-                      <h4 className="font-sans font-bold text-sm text-gray-900">
-                        No matches found for "{searchQuery}"
-                      </h4>
-                      <p className="mt-1.5 text-xs text-gray-500 leading-relaxed font-sans">
-                        Be the wiki contributor who profiles this venture! Submit a short pitch and our editor will draft a comprehensive article.
-                      </p>
-                      <button
-                        onClick={() => {
-                          setPrefilledSubName(searchQuery);
-                          setIsSubmitOpen(true);
-                        }}
-                        className="mt-5 rounded-sm bg-black hover:bg-gray-900 px-5 py-2.5 text-xs font-mono font-semibold tracking-wider text-white active:scale-95 transition-all inline-flex items-center gap-2 cursor-pointer"
-                      >
-                        COMPILE "{searchQuery.toUpperCase()}"
-                      </button>
-                    </div>
-                  ) : (
-                    <div>
+
+                  {pendingSubmissions.length === 0 ? (
+                    <div className="mx-auto max-w-md rounded-sm border border-[#e0e0d8] bg-white p-8 text-center">
+                      <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-sm bg-[#f6f6ef] border border-[#e0e0d8]">
+                        <BookOpen className="h-4 w-4 text-gray-400" />
+                      </div>
                       <h4 className="font-sans font-semibold text-sm text-gray-900">
-                        Wiki is Empty
+                        No Pending Submissions
                       </h4>
                       <p className="mt-1.5 text-xs text-[#1a1a1a] leading-relaxed font-sans">
-                        There are currently no startup profiles listed in global directory. Be the founding writer to submit an entry!
+                        All suggestions have been reviewed. Check back later for new submissions.
                       </p>
+                    </div>
+                  ) : (
+                    <div className="space-y-3 max-w-2xl mx-auto">
+                      {pendingSubmissions.map((pending) => (
+                        <div key={pending.id} className="rounded-sm border border-[#e0e0d8] bg-white p-4 flex items-start justify-between gap-4">
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-2 mb-1">
+                              <h4 className="font-sans font-bold text-sm text-[#1a1a1a] truncate">{pending.name}</h4>
+                              <span className={`px-1.5 py-0.5 rounded-sm text-[9px] font-mono font-bold uppercase tracking-wider ${
+                                pending.status === "pending" ? "bg-yellow-50 text-yellow-700 border border-yellow-200" :
+                                pending.status === "generating" ? "bg-blue-50 text-blue-700 border border-blue-200" :
+                                pending.status === "completed" ? "bg-green-50 text-green-700 border border-green-200" :
+                                pending.status === "failed" ? "bg-red-50 text-red-700 border border-red-200" :
+                                "bg-gray-50 text-gray-500 border border-gray-200"
+                              }`}>
+                                {pending.status}
+                              </span>
+                            </div>
+                            <p className="text-[10px] font-mono text-gray-500">
+                              {pending.industry} · by {pending.submitterEmail || "unknown"} · {new Date(pending.createdAt).toLocaleDateString()}
+                            </p>
+                            {pending.elevatorPitch && (
+                              <p className="mt-1 text-xs text-gray-600 line-clamp-2">{pending.elevatorPitch}</p>
+                            )}
+                            {pending.error && (
+                              <p className="mt-1 text-[10px] text-red-600 font-mono">Error: {pending.error}</p>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0">
+                            {pending.status === "pending" && (
+                              <>
+                                <button
+                                  onClick={() => handleApproveSubmission(pending)}
+                                  disabled={approvingId === pending.id}
+                                  className="px-3 py-1.5 bg-black hover:bg-gray-900 text-white rounded-sm text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer disabled:bg-gray-300 disabled:cursor-not-allowed"
+                                >
+                                  {approvingId === pending.id ? "APPROVING..." : "APPROVE"}
+                                </button>
+                                <button
+                                  onClick={() => handleRejectSubmission(pending)}
+                                  className="px-3 py-1.5 border border-[#e0e0d8] hover:bg-red-50 text-gray-600 hover:text-red-700 rounded-sm text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer"
+                                >
+                                  REJECT
+                                </button>
+                              </>
+                            )}
+                            {pending.status === "failed" && (
+                              <button
+                                onClick={() => handleApproveSubmission(pending)}
+                                className="px-3 py-1.5 bg-black hover:bg-gray-900 text-white rounded-sm text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer"
+                              >
+                                RETRY
+                              </button>
+                            )}
+                            {pending.status === "generating" && (
+                              <span className="text-[10px] font-mono text-blue-600 animate-pulse">GENERATING...</span>
+                            )}
+                            <button
+                              onClick={() => handleDeleteSuggestion(pending)}
+                              className="px-3 py-1.5 border border-red-300 hover:bg-red-50 text-red-600 rounded-sm text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer"
+                            >
+                              CLEAR
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                /* Grid display section */
+                <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
+                  <div className="flex flex-col items-center justify-center gap-2 mb-8">
+                    <h3 className="font-mono text-[10px] tracking-widest text-gray-500 text-center uppercase">
+                      CURRENT CATALOGUE ({filteredStartups.length} ARTICLES)
+                    </h3>
+                    {isAuthorisedEditor && startups.length > 0 && (
+                      <button
+                        onClick={handlePurgeAll}
+                        disabled={isPurging}
+                        className="px-3 py-1 bg-red-50 hover:bg-red-100 border border-red-250 text-red-700 rounded-sm font-mono text-[9px] font-bold tracking-wider uppercase transition-colors cursor-pointer disabled:bg-gray-100 disabled:border-gray-200 disabled:text-gray-400"
+                        id="admin-purge-all-btn"
+                      >
+                        {isPurging ? "PURGING DATABASE ENTRIES..." : "⚠ PURGE ALL DATABASE ENTRIES"}
+                      </button>
+                    )}
+                  </div>
+
+                  {isLoading ? (
+                    <div className="flex flex-col items-center justify-center py-12 text-center text-gray-400">
+                      <RefreshCw className="h-5 w-5 animate-spin mb-3 text-black" />
+                      <p className="text-xs font-mono">RETRIEVING FROM DIRECTORY ARCHIVES...</p>
+                    </div>
+                  ) : filteredStartups.length > 0 ? (
+                    <motion.div
+                      initial="hidden"
+                      animate="visible"
+                      variants={{
+                        hidden: { opacity: 0 },
+                        visible: {
+                          opacity: 1,
+                          transition: { staggerChildren: 0.05 }
+                        }
+                      }}
+                      className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+                      id="startup-grid"
+                    >
+                      {filteredStartups.map((startup) => (
+                        <motion.div
+                          key={startup.id}
+                          variants={{
+                            hidden: { opacity: 0, y: 10 },
+                            visible: { opacity: 1, y: 0 }
+                          }}
+                        >
+                          <StartupCard
+                            startup={startup}
+                            onClick={() => setSelectedStartupId(startup.id)}
+                          />
+                        </motion.div>
+                      ))}
+                    </motion.div>
+                  ) : (
+                    /* EMPTY STATE / SMART RECOMMENDATION PANEL */
+                    <div className="mx-auto max-w-md rounded-sm border border-[#e0e0d8] bg-white p-8 text-center" id="empty-state-card">
+                      <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-sm bg-[#f6f6ef] border border-[#e0e0d8]">
+                        <BookOpen className="h-4 w-4 text-gray-400" />
+                      </div>
+                      
+                      {searchQuery ? (
+                        <div>
+                          <h4 className="font-sans font-bold text-sm text-gray-900">
+                            No matches found for "{searchQuery}"
+                          </h4>
+                          <p className="mt-1.5 text-xs text-gray-500 leading-relaxed font-sans">
+                            Be the wiki contributor who profiles this venture! Submit a short pitch and our editor will draft a comprehensive article.
+                          </p>
+                          <button
+                            onClick={() => {
+                              setPrefilledSubName(searchQuery);
+                              setIsSubmitOpen(true);
+                            }}
+                            className="mt-5 rounded-sm bg-black hover:bg-gray-900 px-5 py-2.5 text-xs font-mono font-semibold tracking-wider text-white active:scale-95 transition-all inline-flex items-center gap-2 cursor-pointer"
+                          >
+                            Suggest Startup "{searchQuery.toUpperCase()}"
+                          </button>
+                        </div>
+                      ) : (
+                        <div>
+                          <h4 className="font-sans font-semibold text-sm text-gray-900">
+                            Wiki is Empty
+                          </h4>
+                          <p className="mt-1.5 text-xs text-[#1a1a1a] leading-relaxed font-sans">
+                            There are currently no startup profiles listed in global directory. Be the founding writer to submit an entry!
+                          </p>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
               )}
-            </div>
 
-          </div>
-        )}
+            </div>
+          )}
+        </div>
 
       </div>
 
@@ -479,12 +917,13 @@ export default function App() {
       <AnimatePresence>
         {isSubmitOpen && (
           <SubmissionForm
-            // Pre-fill startup name if they typed in search query and hit Compile
+            // Pre-fill startup name if they typed in search query
             prefilledName={prefilledSubName}
             currentUser={currentUser}
             onSignIn={handleSignIn}
             onClose={() => setIsSubmitOpen(false)}
             onSubmitSuccess={handleCreateSuccess}
+            onStreamStart={(tempId) => setStreamingTempId(tempId)}
           />
         )}
       </AnimatePresence>

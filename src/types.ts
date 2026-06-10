@@ -18,6 +18,8 @@ export interface Startup {
   agentLogs?: AgentLogEntry[];
   createdBy?: string;
   creatorEmail?: string;
+  logoImage?: string; // data URL or uploaded image path for company logo
+  bannerImage?: string; // data URL or uploaded image path for banner
 }
 
 export interface AgentLogEntry {
@@ -177,6 +179,22 @@ export interface BusinessModel {
   revenueStreams: string[];
   customerSegments: string[];
   pricingStrategy: string;
+}
+
+export interface PendingSubmission {
+  id: string;
+  name: string;
+  industry: string;
+  elevatorPitch: string;
+  submittedBy: string;
+  submitterEmail: string;
+  status: "pending" | "approved" | "generating" | "completed" | "failed";
+  createdAt: string;
+  approvedAt?: string;
+  approvedBy?: string;
+  tempId?: string;
+  error?: string;
+  startupId?: string;
 }
 
 export interface StartupSubmission {

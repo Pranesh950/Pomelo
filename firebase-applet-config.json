@@ -1,10 +1,9 @@
 {
-  "projectId": "alert-insight-xr5vm",
-  "appId": "1:939483784456:web:6d72119410ade87b8bb8bd",
-  "apiKey": "AIzaSyCQ2zDK2vSokRANvo6-vrMwWP9oos3NpvQ",
-  "authDomain": "alert-insight-xr5vm.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-bf8c98b6-5fbf-4df9-8eae-6b4ba34585ed",
-  "storageBucket": "alert-insight-xr5vm.firebasestorage.app",
-  "messagingSenderId": "939483784456",
-  "measurementId": ""
+  "apiKey": "AIzaSyBSLx1XCYGchXvH7bl0f5korItqaRevXLU",
+  "authDomain": "startupwiki-bf552.firebaseapp.com",
+  "projectId": "startupwiki-bf552",
+  "storageBucket": "startupwiki-bf552.firebasestorage.app",
+  "messagingSenderId": "1004356339703",
+  "appId": "1:1004356339703:web:6fe96835a6fdb2a446d0f2",
+  "measurementId": "G-JV6LFBLSCS"
 }

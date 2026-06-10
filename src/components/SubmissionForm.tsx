@@ -12,6 +12,7 @@ interface SubmissionFormProps {
   prefilledName?: string;
   currentUser: User | null;
   onSignIn: () => void;
+  onStreamStart?: (tempId: string) => void;
 }
 
 const POPULAR_INDUSTRIES = [
@@ -40,7 +41,7 @@ const STAGED_LOADING_MESSAGES = [
   "Finishing verified high-fidelity investor profile..."
 ];
 
-export default function SubmissionForm({ onClose, onSubmitSuccess, prefilledName, currentUser, onSignIn }: SubmissionFormProps) {
+export default function SubmissionForm({ onClose, onSubmitSuccess, prefilledName, currentUser, onSignIn, onStreamStart }: SubmissionFormProps) {
   const [name, setName] = useState(prefilledName || "");
   const [industry, setIndustry] = useState("");
   const [elevatorPitch, setElevatorPitch] = useState("");
@@ -53,6 +54,7 @@ export default function SubmissionForm({ onClose, onSubmitSuccess, prefilledName
   const [progressLogs, setProgressLogs] = useState<any[]>([]);
 
   const [needsClarification, setNeedsClarification] = useState(false);
+  const [submittedForReview, setSubmittedForReview] = useState(false);
   const [questions, setQuestions] = useState<string[]>([]);
   const [answers, setAnswers] = useState<Record<string, string>>({});
 
@@ -80,99 +82,26 @@ export default function SubmissionForm({ onClose, onSubmitSuccess, prefilledName
     }
 
     setError(null);
-    setIsLoading(true);
-    setNeedsClarification(false);
-    setProgressStage("Initializing research workspace...");
-    setProgressPercent(5);
-    setProgressLogs([]);
 
-    const currentTempId = "job_" + Math.random().toString(36).substring(2, 11) + "_" + Date.now();
-
-    let pollInterval: any = null;
-
-    // Start background progress poller
-    pollInterval = setInterval(async () => {
-      try {
-        const pRes = await fetch(`/api/startups/progress/${currentTempId}`);
-        if (pRes.ok) {
-          const progressData = await pRes.json();
-          if (progressData) {
-            if (progressData.stage) setProgressStage(progressData.stage);
-            if (progressData.percent !== undefined) setProgressPercent(progressData.percent);
-            if (progressData.logs) setProgressLogs(progressData.logs);
-          }
-        }
-      } catch (pollErr) {
-        console.warn("Error polling generation progress:", pollErr);
-      }
-    }, 700);
+    // Show the success screen immediately, submit suggestion to server
+    setSubmittedForReview(true);
 
     try {
-      const response = await fetch("/api/startups", {
+      await fetch("/api/suggestions", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name,
-          industry,
-          elevatorPitch,
-          tagline: "",
-          foundedYear: "",
-          location: "",
-          founders: "",
-          websiteUrl: "",
-          answers: isSubmittingAnswers && !skip ? answers : {},
-          skipClarification: skip,
-          tempId: currentTempId
-        }),
+          name: name.trim(),
+          industry: industry.trim(),
+          elevatorPitch: elevatorPitch.trim(),
+          submittedBy: currentUser.uid,
+          submitterEmail: currentUser.email
+        })
       });
-
-      const data = await response.json();
-
-      if (pollInterval) {
-        clearInterval(pollInterval);
-        pollInterval = null;
-      }
-
-      if (!response.ok) {
-        throw new Error(data.error || "Generation timed out or failed. Please try again.");
-      }
-
-      // Check if server indicated low confidence and needs answers
-      if (data.needsClarification) {
-        setIsLoading(false);
-        setQuestions(data.questions || []);
-        setNeedsClarification(true);
-        return;
-      }
-
-      // Add user metadata required by security rules and DB schema
-      const finalStartup: Startup = {
-        ...data,
-        createdBy: currentUser.uid,
-        creatorEmail: currentUser.email || ""
-      };
-
-      try {
-        await setDoc(doc(db, "startups", data.id), finalStartup);
-      } catch (firestoreErr: any) {
-        handleFirestoreError(firestoreErr, OperationType.CREATE, `startups/${data.id}`);
-      }
-
-      onSubmitSuccess(finalStartup);
     } catch (err: any) {
-      if (pollInterval) {
-        clearInterval(pollInterval);
-        pollInterval = null;
-      }
-      setError(err.message || "Something went wrong during wiki generation.");
-      setIsLoading(false);
-      // Keep clarification screen active if we were using it and hit an error
-      if (isSubmittingAnswers && !skip) {
-        setNeedsClarification(true);
-      }
+      console.error("Failed to submit suggestion:", err);
     }
+
   };
 
   return (
@@ -192,7 +121,7 @@ export default function SubmissionForm({ onClose, onSubmitSuccess, prefilledName
               Submit Startup Entry
             </h2>
             <p className="mt-1 text-[9px] text-gray-500 tracking-widest font-mono font-bold uppercase">
-              COMPILING TO THE ENCYCLOPEDIA
+              SUGGESTING TO THE ENCYCLOPEDIA
             </p>
           </div>
           <button
@@ -207,7 +136,25 @@ export default function SubmissionForm({ onClose, onSubmitSuccess, prefilledName
 
         {/* Content Form */}
         <div className="flex-1 overflow-y-auto py-6 pr-1">
-          {!currentUser ? (
+          {submittedForReview ? (
+            <div className="flex h-full flex-col items-center justify-center p-6 text-center">
+              <div className="rounded-sm bg-white p-4 border border-[#e0e0d8] flex items-center justify-center mb-6">
+                <CheckSquare className="h-8 w-8 text-[#111111]" />
+              </div>
+              <h3 className="font-sans text-base font-bold text-[#1a1a1a] tracking-tight">Suggestion Submitted!</h3>
+              <p className="mt-2 text-xs text-gray-500 max-w-sm leading-relaxed font-sans">
+                Your startup suggestion has been queued for editorial review. The research team will review and compile the full profile once approved.
+              </p>
+              <div className="mt-8 space-y-4 w-full max-w-xs mx-auto">
+                <button
+                  onClick={onClose}
+                  className="w-full flex items-center justify-center gap-2 rounded-sm border border-[#e0e0d8] bg-white py-3 text-xs font-mono font-bold tracking-wider text-gray-600 hover:bg-gray-100 active:scale-95 transition-all duration-200 cursor-pointer"
+                >
+                  CLOSE
+                </button>
+              </div>
+            </div>
+          ) : !currentUser ? (
             <div className="flex h-full flex-col items-center justify-center p-6 text-center">
               <div className="rounded-sm bg-white p-4 border border-[#e0e0d8] flex items-center justify-center mb-6">
                 <ShieldCheck className="h-8 w-8 text-[#111111]" />
@@ -480,7 +427,7 @@ export default function SubmissionForm({ onClose, onSubmitSuccess, prefilledName
                   type="submit"
                   className="flex-1 rounded-sm bg-black py-3 text-xs font-mono font-bold tracking-wider text-white hover:bg-gray-900 active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  COMPILE ENTRY
+                  Suggest Startup
                 </button>
               </div>
             </form>

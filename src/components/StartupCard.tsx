@@ -55,12 +55,17 @@ export default function StartupCard({ startup, onClick }: StartupCardProps) {
         {/* Company Picture Banner above company name */}
         <div className="relative h-36 w-full overflow-hidden rounded-sm bg-neutral-100 border border-neutral-200/40 mb-4">
           <img
-            src={getStartupImage(startup)}
+            src={startup.bannerImage || getStartupImage(startup)}
             alt={startup.name}
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
             referrerPolicy="no-referrer"
           />
           {/* Industry badge floating on top right of the picture */}
+          {startup.logoImage && (
+            <span className="absolute top-2 left-2 rounded-sm w-8 h-8 overflow-hidden border border-white/50 shadow-xs">
+              <img src={startup.logoImage} alt="" className="w-full h-full object-cover" />
+            </span>
+          )}
           <span className="absolute top-2 right-2 rounded-sm bg-black/75 backdrop-blur-xs px-2 py-0.5 text-[9px] font-mono font-medium text-white uppercase tracking-widest">
             {startup.industry}
           </span>

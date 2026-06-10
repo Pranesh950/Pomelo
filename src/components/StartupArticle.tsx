@@ -11,6 +11,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { Startup } from "../types";
 import { auth, db, handleFirestoreError, OperationType } from "../firebase";
 import { doc, deleteDoc, updateDoc } from "firebase/firestore";
+import ImageCropper from "./ImageCropper";
 
 interface StartupArticleProps {
   startup: Startup;
@@ -70,25 +71,78 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
   const [editedLocation, setEditedLocation] = useState(startup.location || "");
   const [editedFoundedYear, setEditedFoundedYear] = useState(startup.foundedYear || "");
   const [editedWebsiteUrl, setEditedWebsiteUrl] = useState(startup.websiteUrl || "");
+  const [editedFounders, setEditedFounders] = useState((startup.founders || []).join(", "));
   const [editedSummary, setEditedSummary] = useState(profile.summary || "");
   const [editedVerdict, setEditedVerdict] = useState(profile.editorialSpotlight?.verdict || "");
   const [editedParagraphsText, setEditedParagraphsText] = useState((profile.editorialSpotlight?.paragraphs || []).join("\n\n"));
+  const [editedMetrics, setEditedMetrics] = useState<any[]>(profile.metrics || []);
+  const [editedFeatures, setEditedFeatures] = useState<any[]>(profile.features || []);
+  const [editedTeam, setEditedTeam] = useState<any[]>(profile.team || []);
+  const [editedFundingRounds, setEditedFundingRounds] = useState<any[]>(profile.fundingRounds || []);
+  const [editedNews, setEditedNews] = useState<any[]>(profile.news || []);
+  const [editedCompetitors, setEditedCompetitors] = useState<any[]>(profile.competitors || []);
+  const [editedTimeline, setEditedTimeline] = useState<any[]>(profile.timeline || []);
+  const [editedJobs, setEditedJobs] = useState<any[]>(profile.jobs || []);
+  const [editedSwotStrengths, setEditedSwotStrengths] = useState<string[]>((profile.swotAnalysis?.strengths || []).filter(Boolean));
+  const [editedSwotWeaknesses, setEditedSwotWeaknesses] = useState<string[]>((profile.swotAnalysis?.weaknesses || []).filter(Boolean));
+  const [editedSwotOpportunities, setEditedSwotOpportunities] = useState<string[]>((profile.swotAnalysis?.opportunities || []).filter(Boolean));
+  const [editedSwotThreats, setEditedSwotThreats] = useState<string[]>((profile.swotAnalysis?.threats || []).filter(Boolean));
+  const [editedBullCase, setEditedBullCase] = useState<string[]>((profile.bullCase || []).filter(Boolean));
+  const [editedBearCase, setEditedBearCase] = useState<string[]>((profile.bearCase || []).filter(Boolean));
+  const [editedRevenueStreams, setEditedRevenueStreams] = useState<string[]>((profile.businessModel?.revenueStreams || []).filter(Boolean));
+  const [editedCustomerSegments, setEditedCustomerSegments] = useState<string[]>((profile.businessModel?.customerSegments || []).filter(Boolean));
+  const [editedPricingStrategy, setEditedPricingStrategy] = useState(profile.businessModel?.pricingStrategy || "");
 
-  // Reset/sync editing inputs when the selected startup changes
+  // Job smart paste state
+  const [jobPasteInput, setJobPasteInput] = useState("");
+
+  // Image editing state
+  const [editedLogoImage, setEditedLogoImage] = useState(startup.logoImage || "");
+  const [editedBannerImage, setEditedBannerImage] = useState(startup.bannerImage || "");
+  const [cropTarget, setCropTarget] = useState<"logo" | "banner" | null>(null);
+  const [cropFileUrl, setCropFileUrl] = useState("");
+
+  // Reset/sync editing inputs when switching to a different startup
+  const startupIdRef = React.useRef(startup.id);
   React.useEffect(() => {
+    if (startupIdRef.current === startup.id && isEditing) return;
+    startupIdRef.current = startup.id;
     setEditedName(startup.name || "");
     setEditedTagline(startup.tagline || "");
     setEditedIndustry(startup.industry || "");
     setEditedLocation(startup.location || "");
     setEditedFoundedYear(startup.foundedYear || "");
     setEditedWebsiteUrl(startup.websiteUrl || "");
+    setEditedFounders((startup.founders || []).join(", "));
     setEditedSummary(profile.summary || "");
     setEditedVerdict(profile.editorialSpotlight?.verdict || "");
     setEditedParagraphsText((profile.editorialSpotlight?.paragraphs || []).join("\n\n"));
+    setEditedMetrics(profile.metrics || []);
+    setEditedFeatures(profile.features || []);
+    setEditedTeam(profile.team || []);
+    setEditedFundingRounds(profile.fundingRounds || []);
+    setEditedNews(profile.news || []);
+    setEditedCompetitors(profile.competitors || []);
+    setEditedTimeline(profile.timeline || []);
+    setEditedJobs(profile.jobs || []);
+    setEditedSwotStrengths((profile.swotAnalysis?.strengths || []).filter(Boolean));
+    setEditedSwotWeaknesses((profile.swotAnalysis?.weaknesses || []).filter(Boolean));
+    setEditedSwotOpportunities((profile.swotAnalysis?.opportunities || []).filter(Boolean));
+    setEditedSwotThreats((profile.swotAnalysis?.threats || []).filter(Boolean));
+    setEditedBullCase((profile.bullCase || []).filter(Boolean));
+    setEditedBearCase((profile.bearCase || []).filter(Boolean));
+    setEditedRevenueStreams((profile.businessModel?.revenueStreams || []).filter(Boolean));
+    setEditedCustomerSegments((profile.businessModel?.customerSegments || []).filter(Boolean));
+    setEditedPricingStrategy(profile.businessModel?.pricingStrategy || "");
+    setEditedLogoImage(startup.logoImage || "");
+    setEditedBannerImage(startup.bannerImage || "");
+    setJobPasteInput("");
+    setCropTarget(null);
+    setCropFileUrl("");
     setIsEditing(false);
-  }, [startup.id, profile]);
+  }, [startup.id]);
 
-  // Handle saving the modified document back to Firestore
+  // Handle saving the modified document back to the server
   const handleAdminSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editedName.trim() || !editedIndustry.trim()) {
@@ -101,14 +155,17 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
       .map(p => p.trim())
       .filter(p => p.length > 0);
 
-    const updatedStartup: Startup = {
+    const updatedStartup: any = {
       ...startup,
+      logoImage: editedLogoImage || startup.logoImage || "",
+      bannerImage: editedBannerImage || startup.bannerImage || "",
       name: editedName.trim(),
       tagline: editedTagline.trim(),
       industry: editedIndustry.trim(),
       location: editedLocation.trim(),
       foundedYear: editedFoundedYear.trim(),
       websiteUrl: editedWebsiteUrl.trim(),
+      founders: editedFounders.split(",").map((f: string) => f.trim()).filter(Boolean),
       lastUpdated: new Date().toISOString(),
       profile: {
         ...startup.profile,
@@ -117,26 +174,46 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
           ...startup.profile.editorialSpotlight,
           paragraphs: processedParagraphs,
           verdict: editedVerdict.trim()
+        },
+        metrics: editedMetrics,
+        features: editedFeatures,
+        team: editedTeam,
+        fundingRounds: editedFundingRounds,
+        news: editedNews,
+        competitors: editedCompetitors,
+        timeline: editedTimeline,
+        jobs: editedJobs,
+        swotAnalysis: {
+          strengths: editedSwotStrengths,
+          weaknesses: editedSwotWeaknesses,
+          opportunities: editedSwotOpportunities,
+          threats: editedSwotThreats
+        },
+        bullCase: editedBullCase,
+        bearCase: editedBearCase,
+        businessModel: {
+          revenueStreams: editedRevenueStreams,
+          customerSegments: editedCustomerSegments,
+          pricingStrategy: editedPricingStrategy
         }
       }
     };
 
     try {
       setIsSaving(true);
-      await updateDoc(doc(db, "startups", startup.id), {
-        name: updatedStartup.name,
-        tagline: updatedStartup.tagline,
-        industry: updatedStartup.industry,
-        location: updatedStartup.location,
-        foundedYear: updatedStartup.foundedYear,
-        websiteUrl: updatedStartup.websiteUrl,
-        lastUpdated: updatedStartup.lastUpdated,
-        profile: updatedStartup.profile
+      const res = await fetch(`/api/startups/${startup.id}/save`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updatedStartup)
       });
-      onUpdate(updatedStartup);
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({ error: "Save failed" }));
+        throw new Error(errData.error || `HTTP ${res.status}`);
+      }
+      const result = await res.json();
+      onUpdate(result.startup);
       setIsEditing(false);
     } catch (err: any) {
-      handleFirestoreError(err, OperationType.UPDATE, `startups/${startup.id}`);
       alert("Error saving edits: " + (err.message || String(err)));
     } finally {
       setIsSaving(false);
@@ -326,7 +403,8 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
 
   const executeDelete = async () => {
     try {
-      await deleteDoc(doc(db, "startups", startup.id));
+      await fetch(`/api/startups/${startup.id}`, { method: "DELETE" });
+      await deleteDoc(doc(db, "startups", startup.id)).catch(() => {});
       onDelete(startup.id);
     } catch (err: any) {
       handleFirestoreError(err, OperationType.DELETE, `startups/${startup.id}`);
@@ -390,153 +468,439 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
       </div>
 
       {isEditing ? (
-        <form onSubmit={handleAdminSave} className="space-y-6 text-left py-4" id="admin-editor-form">
-          {/* Admin Header Alert Badge */}
-          <div className="bg-amber-50/55 border border-amber-200/60 p-4 rounded-sm flex items-start gap-4">
-            <div className="p-1.5 bg-amber-100 rounded text-amber-850 shrink-0 mt-0.5">
-              <Zap className="h-4 w-4" />
+        <form onSubmit={handleAdminSave} className="space-y-4 text-left py-4 max-h-[calc(100vh-10rem)] overflow-y-auto" id="admin-editor-form">
+          <div className="bg-amber-50/55 border border-amber-200/60 p-3 rounded-sm flex items-start gap-3">
+            <div className="p-1 bg-amber-100 rounded text-amber-850 shrink-0 mt-0.5">
+              <Zap className="h-3.5 w-3.5" />
             </div>
             <div>
-              <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-amber-800">Administrator Privileged Shell</h4>
-              <p className="text-[11px] text-amber-900 leading-relaxed mt-1">
-                You are currently customizing this venture profile. These actions are real-time, persistent, and update the global encyclopedic directory instantly.
-              </p>
+              <h4 className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-800">Editing {startup.name}</h4>
+              <p className="text-[10px] text-amber-900 leading-relaxed mt-0.5">Changes save to the server and appear instantly.</p>
             </div>
           </div>
 
-          <div className="space-y-5">
-            {/* Core Identity */}
-            <div className="border border-gray-200 p-4 rounded-sm bg-[#fafaf9]/20 space-y-4">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-400 block border-b border-gray-100 pb-1">
-                CORE DIRECTORY IDENTITY
-              </span>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* CORE IDENTITY */}
+          <details open className="border border-gray-200 rounded-sm">
+            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Core Directory Identity</summary>
+            <div className="p-3 space-y-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-1 font-mono">Venture Name *</label>
-                  <input
-                    type="text"
-                    required
-                    value={editedName}
-                    onChange={(e) => setEditedName(e.target.value)}
-                    className="w-full bg-white border border-[#e0e0d8] p-2.5 text-xs rounded focus:outline-none focus:border-black text-black font-sans"
-                  />
+                  <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Name *</label>
+                  <input type="text" required value={editedName} onChange={(e) => setEditedName(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black text-black font-sans" />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-1 font-mono">Industry / Domain *</label>
-                  <input
-                    type="text"
-                    required
-                    value={editedIndustry}
-                    onChange={(e) => setEditedIndustry(e.target.value)}
-                    className="w-full bg-white border border-[#e0e0d8] p-2.5 text-xs rounded focus:outline-none focus:border-black text-black font-sans"
-                  />
+                  <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Industry *</label>
+                  <input type="text" required value={editedIndustry} onChange={(e) => setEditedIndustry(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black text-black font-sans" />
                 </div>
               </div>
-
               <div>
-                <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-1 font-mono">Venture Tagline (Sub-headline)</label>
-                <input
-                  type="text"
-                  value={editedTagline}
-                  onChange={(e) => setEditedTagline(e.target.value)}
-                  className="w-full bg-white border border-[#e0e0d8] p-2.5 text-xs rounded focus:outline-none focus:border-black text-black font-sans"
-                  placeholder="e.g. Decentralizing enterprise workspace distribution pipelines."
-                />
+                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Tagline</label>
+                <input type="text" value={editedTagline} onChange={(e) => setEditedTagline(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black text-black font-sans" />
               </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-1 font-mono">Headquarters Location</label>
-                  <input
-                    type="text"
-                    value={editedLocation}
-                    onChange={(e) => setEditedLocation(e.target.value)}
-                    className="w-full bg-white border border-[#e0e0d8] p-2.5 text-xs rounded focus:outline-none focus:border-black text-black font-sans"
-                    placeholder="e.g. San Francisco, CA"
-                  />
+                  <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Location</label>
+                  <input type="text" value={editedLocation} onChange={(e) => setEditedLocation(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black text-black font-sans" />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-1 font-mono">Founded Year</label>
-                  <input
-                    type="text"
-                    value={editedFoundedYear}
-                    onChange={(e) => setEditedFoundedYear(e.target.value)}
-                    className="w-full bg-white border border-[#e0e0d8] p-2.5 text-xs rounded focus:outline-none focus:border-black text-black font-sans"
-                    placeholder="e.g. 2024"
-                  />
+                  <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Founded</label>
+                  <input type="text" value={editedFoundedYear} onChange={(e) => setEditedFoundedYear(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black text-black font-sans" />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-1 font-mono">Website URL</label>
-                  <input
-                    type="text"
-                    value={editedWebsiteUrl}
-                    onChange={(e) => setEditedWebsiteUrl(e.target.value)}
-                    className="w-full bg-white border border-[#e0e0d8] p-2.5 text-xs rounded focus:outline-none focus:border-black text-black font-sans"
-                    placeholder="e.g. https://domain.io"
-                  />
+                  <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Website</label>
+                  <input type="text" value={editedWebsiteUrl} onChange={(e) => setEditedWebsiteUrl(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black text-black font-sans" />
+                </div>
+                <div>
+                  <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Founders (comma-separated)</label>
+                  <input type="text" value={editedFounders} onChange={(e) => setEditedFounders(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black text-black font-sans" />
+                </div>
+              </div>
+              {/* Logo Image */}
+              <div>
+                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Company Logo</label>
+                <div className="flex gap-3 items-start">
+                  {editedLogoImage && (
+                    <img src={editedLogoImage} alt="Logo" className="w-12 h-12 rounded-sm border border-gray-200 object-cover shrink-0" />
+                  )}
+                  <div className="flex-1">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) {
+                          setCropFileUrl(URL.createObjectURL(file));
+                          setCropTarget("logo");
+                        }
+                      }}
+                      className="w-full text-[10px] text-gray-500 file:mr-2 file:py-1 file:px-3 file:rounded file:border-0 file:text-[10px] file:font-mono file:font-bold file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200 cursor-pointer"
+                    />
+                    {editedLogoImage && (
+                      <button type="button" onClick={() => setEditedLogoImage("")} className="text-[10px] text-red-500 hover:text-red-700 cursor-pointer mt-1 font-mono">Remove logo</button>
+                    )}
+                  </div>
+                </div>
+              </div>
+              {/* Banner Image */}
+              <div>
+                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Banner Image</label>
+                <div className="flex gap-3 items-start">
+                  {editedBannerImage && (
+                    <img src={editedBannerImage} alt="Banner" className="w-24 h-12 rounded-sm border border-gray-200 object-cover shrink-0" />
+                  )}
+                  <div className="flex-1">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) {
+                          setCropFileUrl(URL.createObjectURL(file));
+                          setCropTarget("banner");
+                        }
+                      }}
+                      className="w-full text-[10px] text-gray-500 file:mr-2 file:py-1 file:px-3 file:rounded file:border-0 file:text-[10px] file:font-mono file:font-bold file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200 cursor-pointer"
+                    />
+                    {editedBannerImage && (
+                      <button type="button" onClick={() => setEditedBannerImage("")} className="text-[10px] text-red-500 hover:text-red-700 cursor-pointer mt-1 font-mono">Remove banner</button>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
+          </details>
 
-            {/* Editorial Content */}
-            <div className="border border-gray-200 p-4 rounded-sm bg-[#fafaf9]/20 space-y-4">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-400 block border-b border-gray-100 pb-1">
-                EDITORIAL BRIEF & RESEARCH PERSPECTIVE
-              </span>
+          {/* Image Crop Modal */}
+          {cropTarget && cropFileUrl && (
+            <ImageCropper
+              imageUrl={cropFileUrl}
+              aspectRatio={cropTarget === "logo" ? 1 : 3}
+              onCrop={(dataUrl) => {
+                if (cropTarget === "logo") setEditedLogoImage(dataUrl);
+                else setEditedBannerImage(dataUrl);
+                setCropTarget(null);
+                setCropFileUrl("");
+              }}
+              onCancel={() => {
+                setCropTarget(null);
+                setCropFileUrl("");
+              }}
+            />
+          )}
 
+          {/* EDITORIAL */}
+          <details open className="border border-gray-200 rounded-sm">
+            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Editorial Content</summary>
+            <div className="p-3 space-y-3">
               <div>
-                <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-1 font-mono">The Take (Short Summary Pitch)</label>
-                <textarea
-                  rows={2}
-                  value={editedSummary}
-                  onChange={(e) => setEditedSummary(e.target.value)}
-                  className="w-full bg-white border border-[#e0e0d8] p-2.5 text-xs rounded focus:outline-none focus:border-black text-black font-sans leading-relaxed"
-                  placeholder="Summarize the core structural innovation..."
-                />
+                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Summary</label>
+                <textarea rows={2} value={editedSummary} onChange={(e) => setEditedSummary(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black text-black font-sans leading-relaxed" />
               </div>
-
               <div>
-                <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-2 font-mono">
-                  Detailed Editorial Analysis (Separate paragraphs with double return enter)
-                </label>
-                <textarea
-                  rows={8}
-                  value={editedParagraphsText}
-                  onChange={(e) => setEditedParagraphsText(e.target.value)}
-                  className="w-full bg-white border border-[#e0e0d8] p-2.5 text-xs rounded focus:outline-none focus:border-black text-black font-mono leading-relaxed"
-                  placeholder="Write the deep-dive research content..."
-                />
+                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Analysis Paragraphs (separate with blank line)</label>
+                <textarea rows={5} value={editedParagraphsText} onChange={(e) => setEditedParagraphsText(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black text-black font-mono leading-relaxed" />
               </div>
-
               <div>
-                <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-1 font-mono">Venture Editorial Verdict Conclusion</label>
-                <textarea
-                  rows={2}
-                  value={editedVerdict}
-                  onChange={(e) => setEditedVerdict(e.target.value)}
-                  className="w-full bg-white border border-[#e0e0d8] p-2.5 text-xs rounded focus:outline-none focus:border-black text-black font-sans leading-relaxed"
-                  placeholder="Verdict outcome statement..."
-                />
+                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Verdict</label>
+                <textarea rows={2} value={editedVerdict} onChange={(e) => setEditedVerdict(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black text-black font-sans leading-relaxed" />
               </div>
             </div>
-          </div>
+          </details>
 
-          {/* Core Controls */}
-          <div className="flex gap-3 justify-end pt-3 border-t border-gray-200/50 mt-8">
-            <button
-              type="button"
-              onClick={() => setIsEditing(false)}
-              className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded font-mono font-bold text-xs cursor-pointer transition-colors"
-            >
-              CANCEL
-            </button>
-            <button
-              type="submit"
-              disabled={isSaving}
-              className="px-5 py-2 bg-black hover:bg-neutral-800 text-white rounded font-mono font-bold text-xs cursor-pointer transition-colors inline-flex items-center gap-2 disabled:bg-gray-400"
-            >
-              {isSaving ? "SAVING RECORD..." : "SAVE PROFILE RECORD"}
+          {/* METRICS */}
+          <details className="border border-gray-200 rounded-sm">
+            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Metrics ({editedMetrics.length})</summary>
+            <div className="p-3 space-y-2">
+              {editedMetrics.map((m: any, i: number) => (
+                <div key={i} className="flex gap-2 items-center">
+                  <input value={m.label} onChange={(e) => { const c = [...editedMetrics]; c[i] = {...c[i], label: e.target.value}; setEditedMetrics(c); }} className="w-28 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded focus:outline-none focus:border-black font-mono" />
+                  <input value={m.value} onChange={(e) => { const c = [...editedMetrics]; c[i] = {...c[i], value: e.target.value}; setEditedMetrics(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded focus:outline-none focus:border-black font-sans" />
+                  <input value={m.context || ""} onChange={(e) => { const c = [...editedMetrics]; c[i] = {...c[i], context: e.target.value}; setEditedMetrics(c); }} className="w-24 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded focus:outline-none focus:border-black font-mono" placeholder="context" />
+                  <button type="button" onClick={() => setEditedMetrics(editedMetrics.filter((_: any, j: number) => j !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer shrink-0">✕</button>
+                </div>
+              ))}
+              <button type="button" onClick={() => setEditedMetrics([...editedMetrics, { label: "", value: "", context: "" }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Metric</button>
+            </div>
+          </details>
+
+          {/* FEATURES */}
+          <details className="border border-gray-200 rounded-sm">
+            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Features ({editedFeatures.length})</summary>
+            <div className="p-3 space-y-2">
+              {editedFeatures.map((f: any, i: number) => (
+                <div key={i} className="flex gap-2 items-start">
+                  <div className="flex-1 space-y-1">
+                    <input value={f.name} onChange={(e) => { const c = [...editedFeatures]; c[i] = {...c[i], name: e.target.value}; setEditedFeatures(c); }} className="w-full bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded focus:outline-none focus:border-black font-mono" placeholder="Feature name" />
+                    <input value={f.description} onChange={(e) => { const c = [...editedFeatures]; c[i] = {...c[i], description: e.target.value}; setEditedFeatures(c); }} className="w-full bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded focus:outline-none focus:border-black font-sans" placeholder="Description" />
+                  </div>
+                  <button type="button" onClick={() => setEditedFeatures(editedFeatures.filter((_: any, j: number) => j !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer mt-1 shrink-0">✕</button>
+                </div>
+              ))}
+              <button type="button" onClick={() => setEditedFeatures([...editedFeatures, { name: "", description: "" }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Feature</button>
+            </div>
+          </details>
+
+          {/* SWOT */}
+          <details className="border border-gray-200 rounded-sm">
+            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">SWOT Analysis</summary>
+            <div className="p-3 grid grid-cols-2 gap-3">
+              {[
+                { label: "Strengths", state: editedSwotStrengths, set: setEditedSwotStrengths },
+                { label: "Weaknesses", state: editedSwotWeaknesses, set: setEditedSwotWeaknesses },
+                { label: "Opportunities", state: editedSwotOpportunities, set: setEditedSwotOpportunities },
+                { label: "Threats", state: editedSwotThreats, set: setEditedSwotThreats },
+              ].map(({ label, state, set }) => (
+                <div key={label}>
+                  <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">{label}</label>
+                  {state.map((s: string, i: number) => (
+                    <div key={i} className="flex gap-1 mb-1">
+                      <input value={s} onChange={(e) => { const c = [...state]; c[i] = e.target.value; set(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded focus:outline-none focus:border-black font-sans" />
+                      <button type="button" onClick={() => set(state.filter((_: string, j: number) => j !== i))} className="text-red-500 text-[10px] cursor-pointer">✕</button>
+                    </div>
+                  ))}
+                  <button type="button" onClick={() => set([...state, ""])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add</button>
+                </div>
+              ))}
+            </div>
+          </details>
+
+          {/* BULL/BEAR */}
+          <details className="border border-gray-200 rounded-sm">
+            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Bull & Bear Cases</summary>
+            <div className="p-3 grid grid-cols-2 gap-3">
+              {[
+                { label: "Bull Case (Optimistic)", state: editedBullCase, set: setEditedBullCase },
+                { label: "Bear Case (Pessimistic)", state: editedBearCase, set: setEditedBearCase }
+              ].map(({ label, state, set }) => (
+                <div key={label}>
+                  <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">{label}</label>
+                  {state.map((s: string, i: number) => (
+                    <div key={i} className="flex gap-1 mb-1">
+                      <input value={s} onChange={(e) => { const c = [...state]; c[i] = e.target.value; set(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded focus:outline-none focus:border-black font-sans" />
+                      <button type="button" onClick={() => set(state.filter((_: string, j: number) => j !== i))} className="text-red-500 text-[10px] cursor-pointer">✕</button>
+                    </div>
+                  ))}
+                  <button type="button" onClick={() => set([...state, ""])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add</button>
+                </div>
+              ))}
+            </div>
+          </details>
+
+          {/* TEAM */}
+          <details className="border border-gray-200 rounded-sm">
+            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Team ({editedTeam.length})</summary>
+            <div className="p-3 space-y-2">
+              {editedTeam.map((t: any, i: number) => (
+                <div key={i} className="flex gap-2 items-start border border-gray-100 p-2 rounded">
+                  <div className="flex-1 grid grid-cols-2 gap-1.5">
+                    <input value={t.name} onChange={(e) => { const c = [...editedTeam]; c[i] = {...c[i], name: e.target.value}; setEditedTeam(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Name" />
+                    <input value={t.role} onChange={(e) => { const c = [...editedTeam]; c[i] = {...c[i], role: e.target.value}; setEditedTeam(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Role" />
+                    <div className="col-span-2">
+                      <input value={t.bioSnippet} onChange={(e) => { const c = [...editedTeam]; c[i] = {...c[i], bioSnippet: e.target.value}; setEditedTeam(c); }} className="w-full bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" placeholder="Bio snippet" />
+                    </div>
+                    <div className="col-span-2">
+                      <input value={t.linkedinUrl || ""} onChange={(e) => { const c = [...editedTeam]; c[i] = {...c[i], linkedinUrl: e.target.value}; setEditedTeam(c); }} className="w-full bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono text-blue-600" placeholder="LinkedIn URL (optional)" />
+                    </div>
+                  </div>
+                  <button type="button" onClick={() => setEditedTeam(editedTeam.filter((_: any, j: number) => j !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer mt-1 shrink-0">✕</button>
+                </div>
+              ))}
+              <button type="button" onClick={() => setEditedTeam([...editedTeam, { name: "", role: "", bioSnippet: "", linkedinUrl: "" }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Team Member</button>
+            </div>
+          </details>
+
+          {/* FUNDING ROUNDS */}
+          <details className="border border-gray-200 rounded-sm">
+            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Funding Rounds ({editedFundingRounds.length})</summary>
+            <div className="p-3 space-y-2">
+              {editedFundingRounds.map((r: any, i: number) => (
+                <div key={i} className="flex gap-2 items-center">
+                  <input value={r.roundName} onChange={(e) => { const c = [...editedFundingRounds]; c[i] = {...c[i], roundName: e.target.value}; setEditedFundingRounds(c); }} className="w-24 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Round" />
+                  <input value={r.amount} onChange={(e) => { const c = [...editedFundingRounds]; c[i] = {...c[i], amount: e.target.value}; setEditedFundingRounds(c); }} className="w-28 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Amount" />
+                  <input value={r.date} onChange={(e) => { const c = [...editedFundingRounds]; c[i] = {...c[i], date: e.target.value}; setEditedFundingRounds(c); }} className="w-24 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Date" />
+                  <input value={r.leadInvestors} onChange={(e) => { const c = [...editedFundingRounds]; c[i] = {...c[i], leadInvestors: e.target.value}; setEditedFundingRounds(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" placeholder="Lead investors" />
+                  <button type="button" onClick={() => setEditedFundingRounds(editedFundingRounds.filter((_: any, j: number) => j !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer shrink-0">✕</button>
+                </div>
+              ))}
+              <button type="button" onClick={() => setEditedFundingRounds([...editedFundingRounds, { roundName: "", amount: "", date: "", leadInvestors: "" }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Round</button>
+            </div>
+          </details>
+
+          {/* COMPETITORS */}
+          <details className="border border-gray-200 rounded-sm">
+            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Competitors ({editedCompetitors.length})</summary>
+            <div className="p-3 space-y-2">
+              {editedCompetitors.map((c: any, i: number) => (
+                <div key={i} className="flex gap-2 items-start">
+                  <div className="flex-1 grid grid-cols-1 gap-1">
+                    <input value={c.name} onChange={(e) => { const cc = [...editedCompetitors]; cc[i] = {...cc[i], name: e.target.value}; setEditedCompetitors(cc); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Competitor name" />
+                    <input value={c.description} onChange={(e) => { const cc = [...editedCompetitors]; cc[i] = {...cc[i], description: e.target.value}; setEditedCompetitors(cc); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" placeholder="Description" />
+                    <input value={c.differentiation} onChange={(e) => { const cc = [...editedCompetitors]; cc[i] = {...cc[i], differentiation: e.target.value}; setEditedCompetitors(cc); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" placeholder="Differentiation" />
+                  </div>
+                  <button type="button" onClick={() => setEditedCompetitors(editedCompetitors.filter((_: any, j: number) => j !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer mt-1 shrink-0">✕</button>
+                </div>
+              ))}
+              <button type="button" onClick={() => setEditedCompetitors([...editedCompetitors, { name: "", description: "", differentiation: "" }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Competitor</button>
+            </div>
+          </details>
+
+          {/* TIMELINE */}
+          <details className="border border-gray-200 rounded-sm">
+            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Timeline ({editedTimeline.length})</summary>
+            <div className="p-3 space-y-2">
+              {editedTimeline.map((t: any, i: number) => (
+                <div key={i} className="flex gap-2 items-start">
+                  <input value={t.date} onChange={(e) => { const c = [...editedTimeline]; c[i] = {...c[i], date: e.target.value}; setEditedTimeline(c); }} className="w-24 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono shrink-0" placeholder="Date" />
+                  <div className="flex-1 space-y-1">
+                    <input value={t.event} onChange={(e) => { const c = [...editedTimeline]; c[i] = {...c[i], event: e.target.value}; setEditedTimeline(c); }} className="w-full bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Event" />
+                    <input value={t.description} onChange={(e) => { const c = [...editedTimeline]; c[i] = {...c[i], description: e.target.value}; setEditedTimeline(c); }} className="w-full bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" placeholder="Description" />
+                  </div>
+                  <button type="button" onClick={() => setEditedTimeline(editedTimeline.filter((_: any, j: number) => j !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer mt-1 shrink-0">✕</button>
+                </div>
+              ))}
+              <button type="button" onClick={() => setEditedTimeline([...editedTimeline, { date: "", event: "", description: "" }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Event</button>
+            </div>
+          </details>
+
+          {/* JOBS with Smart Paste */}
+          <details className="border border-gray-200 rounded-sm">
+            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Jobs ({editedJobs.length})</summary>
+            <div className="p-3 space-y-2">
+              {/* Smart Paste */}
+              <div className="border border-dashed border-blue-200 bg-blue-50/30 p-2 rounded-sm">
+                <label className="block text-[9px] font-bold text-blue-700 uppercase tracking-wider mb-1 font-mono">Smart Paste — paste a LinkedIn URL or job description</label>
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={jobPasteInput}
+                    onChange={(e) => setJobPasteInput(e.target.value)}
+                    className="flex-1 bg-white border border-blue-200 p-1.5 text-[10px] rounded focus:outline-none focus:border-blue-500 font-mono"
+                    placeholder="Paste LinkedIn URL or paste raw job text here..."
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const text = jobPasteInput.trim();
+                      if (!text) return;
+                      let title = "Position";
+                      let department = "";
+                      let location = "";
+                      let salaryRange = "";
+                      let description = text;
+
+                      // Parse LinkedIn URL pattern
+                      const linkedInMatch = text.match(/linkedin\.com\/jobs\/view\/\d+/i);
+                      if (linkedInMatch) {
+                        description = `LinkedIn job posting: ${text}`;
+                        title = "LinkedIn Position";
+                      }
+
+                      // Try to extract structured info from pasted text
+                      const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
+                      if (lines.length > 1) {
+                        title = lines[0];
+                        const deptMatch = text.match(/department[:\s]+(.+)/i);
+                        if (deptMatch) department = deptMatch[1];
+                        const locMatch = text.match(/(?:location|locality|place)[:\s]+(.+)/i);
+                        if (locMatch) location = locMatch[1];
+                        const salMatch = text.match(/(?:\$[\d,]+(?:\s*-\s*\$?[\d,]+)?|\d+k\s*-\s*\d+k)/i);
+                        if (salMatch) salaryRange = salMatch[0];
+                        if (lines.length > 1) description = lines.slice(1).join("\n");
+                      }
+
+                      setEditedJobs([...editedJobs, { title, department, location, salaryRange, description, url: linkedInMatch ? text : "" }]);
+                      setJobPasteInput("");
+                    }}
+                    className="px-2 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-[10px] font-bold font-mono cursor-pointer transition-colors shrink-0"
+                  >
+                    Parse & Add
+                  </button>
+                </div>
+              </div>
+
+              {editedJobs.map((j: any, i: number) => (
+                <div key={i} className="flex gap-2 items-start border border-gray-100 p-2 rounded">
+                  <div className="flex-1 grid grid-cols-2 gap-1">
+                    <input value={j.title} onChange={(e) => { const c = [...editedJobs]; c[i] = {...c[i], title: e.target.value}; setEditedJobs(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Job title" />
+                    <input value={j.department || ""} onChange={(e) => { const c = [...editedJobs]; c[i] = {...c[i], department: e.target.value}; setEditedJobs(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Department" />
+                    <input value={j.location || ""} onChange={(e) => { const c = [...editedJobs]; c[i] = {...c[i], location: e.target.value}; setEditedJobs(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Location" />
+                    <input value={j.salaryRange || ""} onChange={(e) => { const c = [...editedJobs]; c[i] = {...c[i], salaryRange: e.target.value}; setEditedJobs(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Salary range" />
+                    <div className="col-span-2">
+                      <textarea rows={2} value={j.description || ""} onChange={(e) => { const c = [...editedJobs]; c[i] = {...c[i], description: e.target.value}; setEditedJobs(c); }} className="w-full bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" placeholder="Description" />
+                    </div>
+                    <div className="col-span-2">
+                      <input value={j.url || ""} onChange={(e) => { const c = [...editedJobs]; c[i] = {...c[i], url: e.target.value}; setEditedJobs(c); }} className="w-full bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono text-blue-600" placeholder="URL (optional)" />
+                    </div>
+                  </div>
+                  <button type="button" onClick={() => setEditedJobs(editedJobs.filter((_: any, jj: number) => jj !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer mt-1 shrink-0">✕</button>
+                </div>
+              ))}
+              <button type="button" onClick={() => setEditedJobs([...editedJobs, { title: "", department: "", location: "", salaryRange: "", description: "", url: "" }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Job</button>
+            </div>
+          </details>
+
+          {/* NEWS */}
+          <details className="border border-gray-200 rounded-sm">
+            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">News ({editedNews.length})</summary>
+            <div className="p-3 space-y-2">
+              {editedNews.map((n: any, i: number) => (
+                <div key={i} className="flex gap-2 items-start border border-gray-100 p-2 rounded">
+                  <div className="flex-1 space-y-1">
+                    <div className="grid grid-cols-3 gap-1">
+                      <input value={n.headline} onChange={(e) => { const c = [...editedNews]; c[i] = {...c[i], headline: e.target.value}; setEditedNews(c); }} className="col-span-2 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Headline" />
+                      <input value={n.publisher || ""} onChange={(e) => { const c = [...editedNews]; c[i] = {...c[i], publisher: e.target.value}; setEditedNews(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Publisher" />
+                    </div>
+                    <div className="grid grid-cols-2 gap-1">
+                      <textarea rows={2} value={n.abstract || ""} onChange={(e) => { const c = [...editedNews]; c[i] = {...c[i], abstract: e.target.value}; setEditedNews(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" placeholder="Abstract" />
+                      <div className="space-y-1">
+                        <input value={n.date || ""} onChange={(e) => { const c = [...editedNews]; c[i] = {...c[i], date: e.target.value}; setEditedNews(c); }} className="w-full bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Date" />
+                        <input value={n.url || ""} onChange={(e) => { const c = [...editedNews]; c[i] = {...c[i], url: e.target.value}; setEditedNews(c); }} className="w-full bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono text-blue-600" placeholder="URL" />
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" onClick={() => setEditedNews(editedNews.filter((_: any, j: number) => j !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer mt-1 shrink-0">✕</button>
+                </div>
+              ))}
+              <button type="button" onClick={() => setEditedNews([...editedNews, { headline: "", abstract: "", publisher: "", date: "", url: "" }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add News</button>
+            </div>
+          </details>
+
+          {/* BUSINESS MODEL */}
+          <details className="border border-gray-200 rounded-sm">
+            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Business Model</summary>
+            <div className="p-3 space-y-3">
+              <div>
+                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Revenue Streams</label>
+                {editedRevenueStreams.map((s: string, i: number) => (
+                  <div key={i} className="flex gap-1 mb-1">
+                    <input value={s} onChange={(e) => { const c = [...editedRevenueStreams]; c[i] = e.target.value; setEditedRevenueStreams(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" />
+                    <button type="button" onClick={() => setEditedRevenueStreams(editedRevenueStreams.filter((_: string, j: number) => j !== i))} className="text-red-500 text-[10px] cursor-pointer">✕</button>
+                  </div>
+                ))}
+                <button type="button" onClick={() => setEditedRevenueStreams([...editedRevenueStreams, ""])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add</button>
+              </div>
+              <div>
+                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Customer Segments</label>
+                {editedCustomerSegments.map((s: string, i: number) => (
+                  <div key={i} className="flex gap-1 mb-1">
+                    <input value={s} onChange={(e) => { const c = [...editedCustomerSegments]; c[i] = e.target.value; setEditedCustomerSegments(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" />
+                    <button type="button" onClick={() => setEditedCustomerSegments(editedCustomerSegments.filter((_: string, j: number) => j !== i))} className="text-red-500 text-[10px] cursor-pointer">✕</button>
+                  </div>
+                ))}
+                <button type="button" onClick={() => setEditedCustomerSegments([...editedCustomerSegments, ""])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add</button>
+              </div>
+              <div>
+                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Pricing Strategy</label>
+                <textarea rows={2} value={editedPricingStrategy} onChange={(e) => setEditedPricingStrategy(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" />
+              </div>
+            </div>
+          </details>
+
+          {/* Save / Cancel */}
+          <div className="flex gap-3 justify-end pt-2 pb-4">
+            <button type="button" onClick={() => setIsEditing(false)} className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded font-mono font-bold text-xs cursor-pointer transition-colors">CANCEL</button>
+            <button type="submit" disabled={isSaving} className="px-5 py-2 bg-black hover:bg-neutral-800 text-white rounded font-mono font-bold text-xs cursor-pointer transition-colors inline-flex items-center gap-2 disabled:bg-gray-400">
+              {isSaving ? "SAVING..." : "SAVE ALL"}
             </button>
           </div>
         </form>
@@ -544,11 +908,21 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
         <>
           {/* PERSISTENT HERO HEADER */}
           <section className="mb-8 text-left" id="section-hero-header">
+        {/* Banner Image */}
+        {startup.bannerImage && (
+          <div className="-mx-4 sm:-mx-6 md:-mx-8 mb-6">
+            <img src={startup.bannerImage} alt={`${startup.name} banner`} className="w-full h-48 object-cover rounded-sm" />
+          </div>
+        )}
         <div className="flex items-start gap-4 flex-row">
           
           {/* Logo/Avatar Container */}
-          <div className="h-12 w-12 shrink-0 rounded-sm bg-[#f6f6ef] border border-[#e0e0d8] flex items-center justify-center text-xl font-mono font-bold text-[#111111]">
-            {firstLetter}
+          <div className="h-12 w-12 shrink-0 rounded-sm bg-[#f6f6ef] border border-[#e0e0d8] flex items-center justify-center text-xl font-mono font-bold text-[#111111] overflow-hidden">
+            {startup.logoImage ? (
+              <img src={startup.logoImage} alt={`${startup.name} logo`} className="w-full h-full object-cover" />
+            ) : (
+              firstLetter
+            )}
           </div>
 
           {/* Typography Column */}

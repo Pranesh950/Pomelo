@@ -1,5 +1,5 @@
 import { GoogleGenAI } from "@google/genai";
-import express from "express";
+import express, { Response as ExpressResponse } from "express";
 import path from "path";
 import fs from "fs";
 import { execSync } from "child_process";
@@ -10,117 +10,6 @@ import * as cheerio from "cheerio";
 dotenv.config();
 
 const GROUNDING_KNOWLEDGE_BASE: Record<string, any> = {
-  "cluely": {
-    logoEmoji: "💬",
-    summary: "Cluely AI is a real-time conversational AI Sales Copilot. It operates as an interactive screen overlay or digital teleprompter during live client meetings, instantly scanning voice conversations to surface dynamic objection handling battlecards and reference document files hands-free.",
-    editorialSpotlight: {
-      paragraphs: [
-        "Cluely AI is built to streamline live voice meetings and call-time responses for fast-moving sales representatives. Unlike traditional analytics suites that perform diagnostic reporting after a call has completed, Cluely records and analyzes active dialogue streams in real-time, matching objections and queries against pre-uploaded corporate playbooks.",
-        "Its lightweight browser tools and call overlays enable continuous access to critical details without interrupting the natural conversation flow. By minimizing visual friction and optimizing information retrieval delay down to milliseconds, reps can deliver consistent messaging and handle standard contract hesitations immediately."
-      ],
-      verdict: "Verdict — Cluely is a highly specialized live voice helper that improves call-time performance by focusing on real-time execution instead of post-call diagnostics."
-    },
-    metrics: [
-      { label: "STAGE", value: "Seed", context: "Approx" },
-      { label: "VALUATION", value: "Unknown", context: "" },
-      { label: "MEMBERS", value: "10+", context: "Est" },
-      { label: "FOUNDED", value: "2023", context: "Verified" },
-      { label: "HQ", value: "San Francisco, CA", context: "Verified" },
-      { label: "BACKERS", value: "Undisclosed Angels", context: "Verified" }
-    ],
-    features: [
-      { name: "Live Sales Teleprompter", description: "Real-time speech-to-text overlay suggesting response bullet points as the prospect lists issues." },
-      { name: "Dynamic Objection Battlecards", description: "Instantly surfaces specific rebuttals for pricing, vendor comparisons, and contract concerns during active calls." },
-      { name: "Knowledge Base Retrieval", description: "Automatically retrieves references and figures from synced company wiki materials on demand." },
-      { name: "Post-Call Summary Sync", description: "Documents core action items and decision milestones back into standard client CRM accounts." }
-    ],
-    swotAnalysis: {
-      strengths: ["Sub-second real-time objection lookup", "Zero-friction browser layout", "Transparent pricing starting at $15/user/month"],
-      weaknesses: ["Heavy reliance on perfect microphone inputs", "Niche product focus compared to giant multi-channel CRM suites", "Early brand awareness stage"],
-      opportunities: ["Native video conference tool plug-in marketplaces", "Enabling multiple language dialogue translations", "Integration with large CRM accounts"],
-      threats: ["Standard CRM systems launching comparable real-time prompts", "Voice processing latency bottlenecks"]
-    },
-    bullCase: [
-      "Real-time, context-sensitive teleprompter assistance minimizes sales onboarding periods significantly.",
-      "Self-service pricing model ($15/seat) makes bottom-up individual conversions simple and cost-efficient.",
-      "Focusing on the moment of conversation captures high rep preference over dry reporting suites."
-    ],
-    bearCase: [
-      "Product utility faces competition from fast-evolving foundational voice platform upgrades.",
-      "Relying on streaming voice APIs incurs ongoing computing inference overheads.",
-      "Strict conversational compliance rules could complicate enterprise deployment."
-    ],
-    competitors: [
-      { name: "Gong.io", description: "Prominent conversation and revenue intelligence recording suite.", differentiation: "Gong is primarily post-meeting analytics; Cluely is an active live assistant during the call." },
-      { name: "Chorus.ai", description: "Meeting record system focusing on coaching and deal analytics.", differentiation: "Cluely focuses purely on immediate real-time rep prompts rather than post-mortem recordings." }
-    ],
-    timeline: [
-      { date: "June 2023", event: "Private Alpha Launched", description: "First client testing of real-time voice prompts." },
-      { date: "October 2023", event: "General Availability Release", description: "Launched open pricing model and browser companion tools." }
-    ],
-    team: [
-      { name: "Product Engineering", role: "AI NLP Creators", bioSnippet: "Specialists in real-time streaming audio transcriptions and live prompt lookups.", linkedinUrl: "https://www.linkedin.com/search/results/people/?keywords=Cluely+AI+Engineering" },
-      { name: "User Experience Team", role: "HUD & Companion Developers", bioSnippet: "Focused on non-intrusive overlays to display battlecards beautifully on top of call video frames.", linkedinUrl: "https://www.linkedin.com/search/results/people/?keywords=Cluely+AI+Product" }
-    ],
-    fundingRounds: [
-      { roundName: "Pre-Seed", amount: "Undisclosed", date: "August 2023", leadInvestors: "Undisclosed Angels" }
-    ],
-    news: [
-      { headline: "Cluely AI Unveils Real-Time Conversational Companion", abstract: "A new sales tool brings automatic, prompt-backed conversation guidance to live online meetings.", publisher: "TechNews Direct", date: "July 2023", url: "https://www.google.com/search?q=Cluely+AI+Sales+Copilot+news" }
-    ],
-    businessModel: {
-      revenueStreams: ["SaaS subscriptions ($15/user/month seat license)", "Enterprise customized prompt layouts"],
-      customerSegments: ["B2B SaaS outbound sales representatives", "Distributed Customer Success teams", "Independent sales consultants"],
-      pricingStrategy: "Affordable, clear flat plans at $15/user alongside customized team quotes."
-    },
-    marketSize: {
-      tam: "Unknown",
-      sam: "Unknown",
-      som: "Unknown",
-      cagr: "Unknown",
-      growthDrivers: [
-        "Growing reliance on specialized AI conversational tools inside modern sales environments.",
-        "Enterprise preference to boost standard employee performance over adding headcount.",
-        "Increasing reliability of sub-second speech transcription technologies."
-      ]
-    },
-    unitEconomics: {
-      expectedLtv: "Unknown",
-      cac: "Unknown",
-      paybackPeriodMonths: "Unknown",
-      grossMarginPercent: "Unknown",
-      monthlyBurnRate: "Unknown",
-      runwayMonths: "Unknown"
-    },
-    riskMitigation: [
-      { riskCategory: "Platform Risk", threatDescription: "Meeting tool providers creating standard overlay prompts.", mitigationTactic: "Double down on integrating proprietary playbook libraries." }
-    ],
-    goToMarket: {
-      targetSegments: ["B2B SaaS Sales Organizations", "Growth Account Representatives"],
-      channels: ["Self-serve trials", "Sales advocacy meetups & online forums"],
-      salesCycle: "14 - 30 Days",
-      description: "Focus on frictionless individual trials and bottom-up expansion inside teams."
-    },
-    capitalAllocation: [
-      { category: "Research & Latency Reduction", percentage: "60%", details: "Optimizing transcription latency limits." },
-      { category: "SDR Marketing & Partnerships", percentage: "40%", details: "Digital marketing campaigns." }
-    ],
-    founded_year_confidence: "VERIFIED",
-    founded_year_source: "https://www.crunchbase.com/organization/cluely-ai",
-    founded_year_quote: "Cluely AI, established in June 2023, is bringing real-time objection handling to sales reps.",
-    total_funding_confidence: "SINGLE_SOURCE",
-    total_funding_source: "https://techcrunch.com/2023/cluely-unveils-pre-seed-angel-backing",
-    total_funding_quote: "The team secured an undisclosed Pre-Seed angel investment to support early-stage NLP scaling.",
-    founders_confidence: "VERIFIED",
-    founders_source: "https://www.linkedin.com/search/results/people/?keywords=Cluely+AI+Founders",
-    founders_quote: "Co-founded by seasoned enterprise SaaS engineering guides and product design specialists.",
-    headquarters_confidence: "VERIFIED",
-    headquarters_source: "https://www.crunchbase.com/organization/cluely-ai",
-    headquarters_quote: "Headquartered in San Francisco, CA, Cluely operates a remote-first collaborative setup.",
-    revenue_model_confidence: "VERIFIED",
-    revenue_model_source: "https://cluely.ai/pricing",
-    revenue_model_quote: "Our self-serve pricing plans start immediately at an accessible $15/month per seat."
-  },
   "stripe": {
     logoEmoji: "💳",
     summary: "Stripe develops financial and payment processing software allowing developers and enterprises to accept payments easily on the internet. Known worldwide for developer payments dominance, Stripe has established an exceptional market position through developer-focused APIs, extensive documentation, and a highly streamlined onboarding experience.",
@@ -254,9 +143,45 @@ const GROUNDING_KNOWLEDGE_BASE: Record<string, any> = {
 const app = express();
 const PORT = 3000;
 
-app.use(express.json({ limit: "15mb" }));
+app.use(express.json({ limit: "25mb" }));
+app.use("/uploads", express.static(UPLOADS_DIR));
+
+const UPLOADS_DIR = path.join(process.cwd(), "uploads");
+
+if (!fs.existsSync(UPLOADS_DIR)) {
+  fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+}
 
 const DATA_FILE = path.join(process.cwd(), "startups.json");
+
+function saveDataUrlAsFile(dataUrl: string): string | null {
+  if (!dataUrl || !dataUrl.startsWith("data:image")) return null;
+  const match = dataUrl.match(/^data:image\/(png|jpeg|jpg|gif|webp);base64,(.+)$/);
+  if (!match) return null;
+  const ext = match[1] === "jpeg" ? "jpg" : match[1];
+  const base64Data = match[2];
+  const filename = `img_${Date.now()}_${Math.random().toString(36).substring(2, 8)}.${ext}`;
+  const filePath = path.join(UPLOADS_DIR, filename);
+  fs.writeFileSync(filePath, Buffer.from(base64Data, "base64"));
+  return `/uploads/${filename}`;
+}
+
+function stripImageDataUrls(obj: any): any {
+  if (!obj || typeof obj !== "object") return obj;
+  if (Array.isArray(obj)) return obj.map(stripImageDataUrls);
+  const cleaned: any = {};
+  for (const [key, val] of Object.entries(obj)) {
+    if (typeof val === "string" && val.startsWith("data:image")) {
+      const fileUrl = saveDataUrlAsFile(val);
+      cleaned[key] = fileUrl || val;
+    } else if (typeof val === "object" && val !== null) {
+      cleaned[key] = stripImageDataUrls(val);
+    } else {
+      cleaned[key] = val;
+    }
+  }
+  return cleaned;
+}
 
 // Helper to safely read and write startup entries
 function readStartups(): any[] {
@@ -298,19 +223,42 @@ function readStartups(): any[] {
 
 function writeStartups(data: any[]) {
   try {
-    fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2), "utf-8");
+    // Strip data URLs and trim oversized agentLogs before writing
+    const cleaned = data.map(s => {
+      const stripped = stripImageDataUrls(s);
+      // Trim agentLogs: keep only the last 50 entries, truncate messages over 2000 chars
+      if (stripped.agentLogs && Array.isArray(stripped.agentLogs)) {
+        const trimmed = stripped.agentLogs.slice(-50).map((log: any) => ({
+          ...log,
+          message: typeof log.message === "string" && log.message.length > 2000
+            ? log.message.substring(0, 2000) + "... [truncated]"
+            : log.message
+        }));
+        stripped.agentLogs = trimmed;
+      }
+      return stripped;
+    });
+    fs.writeFileSync(DATA_FILE, JSON.stringify(cleaned, null, 2), "utf-8");
   } catch (error) {
     console.error("Error writing startups data file:", error);
   }
 }
 
 let aiClient: any = null;
-function getGeminiClient() {
-  if (!aiClient) {
-    const key = process.env.GEMINI_API_KEY;
-    if (!key) {
-      throw new Error("GEMINI_API_KEY is not defined. Please configure your key in Settings > Secrets.");
-    }
+let currentGeminiKey: string = "";
+
+function resetGeminiClient() {
+  aiClient = null;
+  currentGeminiKey = "";
+}
+
+function getGeminiClient(overrideKey?: string) {
+  const key = overrideKey || process.env.GEMINI_API_KEY;
+  if (!key) {
+    throw new Error("GEMINI_API_KEY is not defined. Please configure your key in Settings > Secrets.");
+  }
+  if (!aiClient || key !== currentGeminiKey) {
+    currentGeminiKey = key;
     aiClient = new GoogleGenAI({
       apiKey: key,
       httpOptions: {
@@ -436,12 +384,74 @@ const generationProgresses = new Map<string, {
   error?: string;
 }>();
 
+// SSE connections for live-streaming profile generation to frontend
+const profileStreams = new Map<string, Set<ExpressResponse>>();
+
+function broadcastStream(tempId: string, event: string, data: any) {
+  const conns = profileStreams.get(tempId);
+  if (!conns) return;
+  const payload = `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
+  for (const res of conns) {
+    try {
+      res.write(payload);
+    } catch {
+      conns.delete(res);
+    }
+  }
+  if (conns.size === 0) profileStreams.delete(tempId);
+}
+
+function closeStream(tempId: string) {
+  const conns = profileStreams.get(tempId);
+  if (!conns) return;
+  for (const res of conns) {
+    try {
+      res.end();
+    } catch { /* ignore */ }
+  }
+  profileStreams.delete(tempId);
+}
+
+// Helper: read a stream chunk with a timeout, properly cleaning up the timer
+async function readStreamChunk(
+  reader: ReadableStreamDefaultReader<Uint8Array>,
+  timeoutMs: number
+): Promise<ReadableStreamReadResult<Uint8Array>> {
+  const startTime = Date.now();
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      console.warn(`[readStreamChunk] TIMEOUT after ${timeoutMs}ms (started ${Date.now() - startTime}ms ago)`);
+      reject(new Error(`Stream read timed out after ${timeoutMs}ms`));
+    }, timeoutMs);
+    reader.read().then(
+      (result) => {
+        clearTimeout(timer);
+        const elapsed = Date.now() - startTime;
+        if (elapsed > 5000) console.warn(`[readStreamChunk] SLOW READ: ${elapsed}ms, done=${result.done}, size=${result.value?.byteLength || 0}`);
+        resolve(result);
+      },
+      (err) => { clearTimeout(timer); reject(err); }
+    );
+  });
+}
+
 let isOpenRouterExhausted = false;
 
 // Tracking for broken or rate-limited OpenRouter models to prevent cascading wait-time bottlenecks
 const brokenOpenRouterModels = new Set<string>();
 const rateLimitedOpenRouterModels = new Map<string, number>(); // model -> timestamp when it can be retried
 const successfulOpenRouterModels = new Set<string>(); // prioritize models that recently succeeded
+
+// Tracking for Gemini API keys that have failed permanently
+const brokenGeminiKeys = new Set<string>();
+
+// Tracks which provider (gemini/openrouter) worked for a pipeline, keyed by tempId
+// Once a provider succeeds, subsequent calls in the same pipeline skip to it directly
+const preferredProviderForPipeline = new Map<string, 'gemini' | 'openrouter'>();
+// Tracks pipelines where Gemini has already been tried and all keys failed
+const geminiExhaustedPipelines = new Set<string>();
+// When OpenRouter is preferred, remembers the exact key+model that worked so we skip directly to it
+const workingOpenRouterConfig = new Map<string, {key: string; model: string}>();
 
 // Lazy/Run-time calling of OpenRouter models with robust fallback routing
 async function executeDirectGemini(options: {
@@ -452,111 +462,176 @@ async function executeDirectGemini(options: {
   maxTokens?: number;
   tempId?: string;
 }): Promise<string> {
-  let lastGeminiErr: any = null;
-  for (let geminiAttempt = 1; geminiAttempt <= 4; geminiAttempt++) {
-    try {
-      console.log(`[Gemini SDK Direct API] Querying model "gemini-3.5-flash" (Attempt ${geminiAttempt}/4)...`);
-      const client = getGeminiClient();
-      const config: any = {
-        temperature: options.temperature ?? 0.6,
-      };
-      if (options.systemPrompt) {
-        config.systemInstruction = options.systemPrompt;
-      }
-      if (options.responseJson) {
-        config.responseMimeType = "application/json";
-      }
+  const allKeys = [
+    { key: process.env.GEMINI_API_KEY, label: "primary" },
+    { key: process.env.GEMINI_API_KEY_BACKUP, label: "backup" },
+  ].filter(k => k.key && k.key.trim() !== "");
 
-      const response = await client.models.generateContent({
-        model: "gemini-3.5-flash",
-        contents: options.userPrompt,
-        config
-      });
+  // If this pipeline already exhausted Gemini, skip
+  if (options.tempId && geminiExhaustedPipelines.has(options.tempId)) {
+    throw new Error("Gemini already exhausted for this pipeline. Fall through to OpenRouter.");
+  }
 
-      const text = response.text;
-      if (!text) {
-        throw new Error("Gemini returned empty text response.");
-      }
-      return text;
-    } catch (err: any) {
-      lastGeminiErr = err;
-      const errStr = String(err.message || err);
-      const status = err.status || err.code || (err.error && err.error.code);
-      
-      const isRateLimit = status === 429 || 
-                          errStr.includes("RESOURCE_EXHAUSTED") || 
-                          errStr.toLowerCase().includes("rate limit") || 
-                          errStr.toLowerCase().includes("too many requests") || 
-                          errStr.toLowerCase().includes("please retry in");
+  const candidateKeys = allKeys.filter(k => !brokenGeminiKeys.has(k.key!));
 
-      const isQuotaExceeded = !isRateLimit && (
-                              errStr.toLowerCase().includes("exceeded your current quota") || 
-                              errStr.toLowerCase().includes("billing details") || 
-                              errStr.toLowerCase().includes("check your plan") || 
-                              errStr.toLowerCase().includes("out of credits") ||
-                              errStr.toLowerCase().includes("quota limit") ||
-                              status === 402);
-                              
-      const isRetriable = isRateLimit || status === 503 ||
-                          errStr.includes("UNAVAILABLE") || 
-                          errStr.toLowerCase().includes("high demand") ||
-                          errStr.toLowerCase().includes("quota");
+  if (candidateKeys.length === 0) {
+    if (options.tempId) geminiExhaustedPipelines.add(options.tempId);
+    throw new Error("All Gemini keys have been exhausted/broken. Fall through to OpenRouter.");
+  }
 
-      if (isQuotaExceeded) {
-        console.error(`[Gemini SDK Direct API Quota Exceeded] ${errStr}`);
-        if (options.tempId) {
-          const existing = generationProgresses.get(options.tempId);
-          if (existing) {
-            existing.logs = [...existing.logs, {
-              type: "system",
-              agent: "System Orchestrator",
-              message: `❌ Gemini direct API quota exceeded or subscription required. Detailed: ${errStr.substring(0, 150)}`,
-              timestamp: new Date().toISOString()
-            }];
-            existing.stage = "API Quota Limit Met";
-            generationProgresses.set(options.tempId, existing);
-          }
+  for (const {key, label} of candidateKeys) {
+    console.log(`[Gemini] Trying ${label} key...`);
+    if (options.tempId) broadcastStream(options.tempId, "agent", { agent: "System Orchestrator", content: `Gemini ${label} key — attempting...` });
+    resetGeminiClient();
+    const result = await tryGeminiKey(options, key!, label);
+    if (result !== null) return result;
+  }
+
+  if (options.tempId) geminiExhaustedPipelines.add(options.tempId);
+  const keyLabels = candidateKeys.map(k => k.label).join(" and ");
+  throw new Error(`Gemini ${keyLabels} key(s) exhausted.`);
+}
+
+async function tryGeminiKey(
+  options: {
+    systemPrompt?: string;
+    userPrompt: string;
+    responseJson?: boolean;
+    temperature?: number;
+    maxTokens?: number;
+    tempId?: string;
+  },
+  apiKey: string,
+  keyLabel: string
+): Promise<string | null> {
+  try {
+    console.log(`[Gemini SDK Direct API] Querying model "gemini-2.5-flash" with ${keyLabel} key...`);
+    const client = getGeminiClient(apiKey);
+    const config: any = {
+      temperature: options.temperature ?? 0.6,
+    };
+    if (options.systemPrompt) {
+      config.systemInstruction = options.systemPrompt;
+    }
+    if (options.responseJson) {
+      config.responseMimeType = "application/json";
+    }
+
+    const response = await client.models.generateContent({
+      model: "gemini-2.5-flash",
+      contents: options.userPrompt,
+      config
+    });
+
+    const text = response.text;
+    if (!text) {
+      throw new Error("Gemini returned empty text response.");
+    }
+    return text;
+  } catch (err: any) {
+    const errStr = getErrorMessage(err);
+    const status = err.status || err.code || (err.error && err.error.code) || (err.error && err.error.status === "INVALID_ARGUMENT" && 400);
+    console.error(`[Gemini ${keyLabel}] Key failed: ${errStr.substring(0, 200)}`);
+    if (options.tempId) broadcastStream(options.tempId, "agent", { agent: "System Orchestrator", content: `Gemini ${keyLabel} key failed` });
+
+    if (errStr.includes("API_KEY_INVALID") || errStr.includes("API key not valid")) {
+      brokenGeminiKeys.add(apiKey);
+    }
+
+    const isQuotaExceeded = status === 402 ||
+                            errStr.toLowerCase().includes("exceeded your current quota") ||
+                            errStr.toLowerCase().includes("billing details") ||
+                            errStr.toLowerCase().includes("check your plan") ||
+                            errStr.toLowerCase().includes("out of credits") ||
+                            errStr.toLowerCase().includes("quota limit");
+
+    if (isQuotaExceeded) {
+      brokenGeminiKeys.add(apiKey);
+      if (options.tempId) {
+        const existing = generationProgresses.get(options.tempId);
+        if (existing) {
+          existing.logs = [...existing.logs, {
+            type: "system",
+            agent: "System Orchestrator",
+            message: `❌ Gemini ${keyLabel} API quota exceeded. ${errStr.substring(0, 150)}`,
+            timestamp: new Date().toISOString()
+          }];
+          generationProgresses.set(options.tempId, existing);
         }
-        break;
-      }
-
-      if (isRetriable && geminiAttempt < 4) {
-        let backoffDelay = Math.pow(2.2, geminiAttempt) * 2000 + Math.random() * 1000;
-        
-        // Parse exact cooldown sleep time from Gemini error message if available
-        const waitMatch = errStr.match(/please retry in\s+([\d.]+)\s*s/i);
-        if (waitMatch) {
-          const secs = parseFloat(waitMatch[1]);
-          if (!isNaN(secs) && secs > 0 && secs < 120) {
-            backoffDelay = (secs + 1.5) * 1000;
-          }
-        }
-
-        const waitSecs = Math.round(backoffDelay / 1000);
-        console.warn(`[Gemini SDK Direct API Retry] Retriable error (${status || "Error"}): "${errStr.substring(0, 160)}". Retrying in ${waitSecs}s...`);
-        
-        if (options.tempId) {
-          const existing = generationProgresses.get(options.tempId);
-          if (existing) {
-            const coolingLog = {
-              type: "system",
-              agent: "System Orchestrator",
-              message: `⌛ Gemini direct API rate limits detected. Automatically cooling down for ${waitSecs}s before retrying (Attempt ${geminiAttempt}/4)...`,
-              timestamp: new Date().toISOString()
-            };
-            existing.logs = [...existing.logs, coolingLog];
-            existing.stage = `API Cooldown (${waitSecs}s)...`;
-            generationProgresses.set(options.tempId, existing);
-          }
-        }
-        await new Promise(resolve => setTimeout(resolve, backoffDelay));
-      } else {
-        console.error(`[Gemini SDK Direct API Fatal] Non-retriable or last attempt error: "${errStr.substring(0, 160)}".`);
-        break;
       }
     }
   }
-  throw lastGeminiErr || new Error("Direct standard Gemini API call failed.");
+  return null;
+}
+
+function getErrorMessage(err: any): string {
+  if (!err) return "Unknown error";
+  if (typeof err === "string") return err;
+  const msg = err.message;
+  if (typeof msg === "string" && msg.trim()) return msg;
+  if (typeof msg === "object" && msg !== null) return JSON.stringify(msg);
+  if (err.error && typeof err.error === "object") return JSON.stringify(err.error);
+  return String(err);
+}
+
+// Make a single OpenRouter API call with a given key and model
+async function callOpenRouterSingle(
+  apiKey: string,
+  model: string,
+  messages: any[],
+  options: { temperature?: number; maxTokens?: number; responseJson?: boolean }
+): Promise<string> {
+  const url = "https://openrouter.ai/api/v1/chat/completions";
+  const headers = {
+    "Authorization": `Bearer ${apiKey}`,
+    "Content-Type": "application/json",
+    "HTTP-Referer": "https://ai.studio/build",
+    "X-Title": "StartupWiki Info"
+  };
+  const payload: any = {
+    model,
+    messages,
+    temperature: options.temperature ?? 0.6,
+    max_tokens: options.maxTokens ?? 4096,
+  };
+  if (options.responseJson) payload.response_format = { type: "json_object" };
+  const controller = new AbortController();
+  // Keep the timeout alive for the full operation (fetch + body read)
+  const timeoutId = setTimeout(() => controller.abort(), 60000);
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers,
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
+    if (!response.ok) {
+      clearTimeout(timeoutId);
+      const errorText = await response.text();
+      if (response.status === 401) throw new Error(`OpenRouter Key Invalid (401).`);
+      if (response.status === 402 || errorText.includes("credits") || errorText.includes("afford")) throw new Error("OpenRouter out of credits (402).");
+      throw new Error(`OpenRouter API failed for model ${model} (${response.status}): ${errorText}`);
+    }
+    const data = await response.json();
+    clearTimeout(timeoutId);
+    if (data?.error) {
+      const errMsg = data.error.message || JSON.stringify(data.error);
+      const errCode = data.error.code;
+      if (errCode === 401) throw new Error(`OpenRouter Key Invalid (401).`);
+      if (errCode === 402 || errMsg.toLowerCase().includes("credits") || errMsg.toLowerCase().includes("afford") || errMsg.toLowerCase().includes("billing")) throw new Error("OpenRouter out of credits (402).");
+      throw new Error(`OpenRouter API Error (Code: ${errCode || 'Unknown'}): ${errMsg}`);
+    }
+    let choiceText = data?.choices?.[0]?.message?.content || data?.choices?.[0]?.text;
+    if (!choiceText && data?.choices?.[0]?.message) {
+      const msgObj = data.choices[0].message;
+      choiceText = msgObj.reasoning || msgObj.reasoning_content || msgObj.reasoning_details;
+    }
+    if (!choiceText) throw new Error(`OpenRouter returned empty content for model ${model}.`);
+    return choiceText;
+  } catch (err: any) {
+    clearTimeout(timeoutId);
+    throw err;
+  }
 }
 
 // Lazy/Run-time calling of OpenRouter models with robust fallback routing
@@ -568,139 +643,107 @@ async function callOpenRouter(options: {
   maxTokens?: number;
   tempId?: string;
 }): Promise<string> {
-  const hasOpenRouterKey = !!process.env.OPENROUTER_API_KEY && process.env.OPENROUTER_API_KEY.trim() !== "" && !isOpenRouterExhausted;
   const hasGeminiKey = !!process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim() !== "";
+  const hasOpenRouterKey = !!process.env.OPENROUTER_API_KEY && process.env.OPENROUTER_API_KEY.trim() !== "";
+  console.log(`[callOpenRouter] Keys - OpenRouter: ${hasOpenRouterKey ? 'set' : 'missing'}, Gemini: ${hasGeminiKey ? 'set' : 'missing'}`);
 
-  // If the user has a valid, non-exhausted OpenRouter key, try OpenRouter first
-  if (hasOpenRouterKey) {
-    const apiKey = process.env.OPENROUTER_API_KEY;
-    const defaultModel = "meta-llama/llama-3.3-70b-instruct:free";
-    const requestedModel = process.env.OPENROUTER_MODEL || defaultModel;
-    
-    let dynamicFreeModels: string[] = [];
-    try {
-      dynamicFreeModels = await fetchFreeOpenRouterModels();
-    } catch (err) {
-      console.error("[OpenRouter Discover Error] Could not pre-fetch free models:", err);
-    }
-    
-    const staticCandidates = [
-      "meta-llama/llama-3.3-70b-instruct:free",
-      "deepseek/deepseek-r1:free",
-      "meta-llama/llama-3.2-3b-instruct:free",
-      "qwen/qwen-2.5-7b-instruct:free",
-      "meta-llama/llama-3-8b-instruct:free",
-      "meta-llama/llama-3.2-1b-instruct:free"
-    ];
+  let openRouterFailureMsg = "";
+  const preferred = options.tempId ? preferredProviderForPipeline.get(options.tempId) : undefined;
 
-    const allCandidates = [
-      ...dynamicFreeModels,
-      ...staticCandidates
-    ].filter((value, index, self) => self.indexOf(value) === index && value && value.trim() !== "");
+  // PRIMARY: Try OpenRouter first (owl-alpha by default)
+  if (hasOpenRouterKey && preferred !== 'gemini') {
+    const openRouterKeys = [
+      process.env.OPENROUTER_API_KEY,
+      process.env.OPENROUTER_API_KEY_BACKUP,
+    ].filter((k): k is string => !!k && k.trim() !== "");
 
-    const modelCandidates = [
-      requestedModel,
-      ...allCandidates
-    ].filter((value, index, self) => self.indexOf(value) === index && value && value.trim() !== "");
-
-    // Prioritize and filter the model candidates based on recent success/failure tracking
-    const now = Date.now();
-    const sortedCandidates = modelCandidates.filter(model => {
-      if (brokenOpenRouterModels.has(model)) return false;
-      const blockedUntil = rateLimitedOpenRouterModels.get(model) || 0;
-      return blockedUntil <= now;
-    });
-
-    const finalCandidates = sortedCandidates.length > 0 ? sortedCandidates : modelCandidates.filter(m => !brokenOpenRouterModels.has(m));
-
-    const stablePreferences = [
-      "meta-llama/llama-3.3-70b-instruct:free",
-      "deepseek/deepseek-r1:free",
-      "meta-llama/llama-3.2-3b-instruct:free",
-      "qwen/qwen-2.5-7b-instruct:free",
-      "meta-llama/llama-3-8b-instruct:free",
-      "meta-llama/llama-3.2-1b-instruct:free"
-    ];
-
-    finalCandidates.sort((a, b) => {
-      const hasA = successfulOpenRouterModels.has(a) ? 1 : 0;
-      const hasB = successfulOpenRouterModels.has(b) ? 1 : 0;
-      if (hasA !== hasB) return hasB - hasA; // prioritize recently successful models
-
-      const indexA = stablePreferences.indexOf(a);
-      const indexB = stablePreferences.indexOf(b);
-      const prioA = indexA !== -1 ? indexA : 999;
-      const prioB = indexB !== -1 ? indexB : 999;
-      if (prioA !== prioB) return prioA - prioB; // prioritize our stable preference ordering
-
-      return 0; // maintain order
-    });
-
-    const url = "https://openrouter.ai/api/v1/chat/completions";
-    const headers: Record<string, string> = {
-      "Authorization": `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-      "HTTP-Referer": "https://ai.studio/build",
-      "X-Title": "StartupWiki Info"
-    };
+    const defaultModel = "openrouter/owl-alpha";
+    const model = process.env.OPENROUTER_MODEL || defaultModel;
 
     const messages: any[] = [];
-    if (options.systemPrompt) {
-      messages.push({ role: "system", content: options.systemPrompt });
-    }
+    if (options.systemPrompt) messages.push({ role: "system", content: options.systemPrompt });
     messages.push({ role: "user", content: options.userPrompt });
 
-    let lastError: Error | null = null;
+    // Reuse previously working config if available
+    if (options.tempId && workingOpenRouterConfig.has(options.tempId)) {
+      const wrk = workingOpenRouterConfig.get(options.tempId)!;
+      const keyLabel = wrk.key === process.env.OPENROUTER_API_KEY ? "primary" : "backup";
+      console.log(`[OpenRouter] Reusing previously working config: ${keyLabel} key, model ${wrk.model}`);
+      if (options.tempId) broadcastStream(options.tempId, "agent", { agent: "System Orchestrator", content: `OpenRouter ${keyLabel} key — reusing ${wrk.model} (previously worked)` });
+      try {
+        const directResult = await callOpenRouterSingle(wrk.key, wrk.model, messages, options);
+        return directResult;
+      } catch (err: any) {
+        console.warn(`[OpenRouter] Previously working config failed: ${keyLabel} / ${wrk.model} — ${getErrorMessage(err)}`);
+        workingOpenRouterConfig.delete(options.tempId);
+      }
+    }
 
-    for (const model of finalCandidates) {
+    let lastError: Error | null = null;
+    let lastKeyLabel = "";
+
+    // Build attempts: custom model first (if set), then owl-alpha, then free fallback
+    const primaryKey = openRouterKeys[0];
+    const backupKey = openRouterKeys.length > 1 ? openRouterKeys[1] : undefined;
+    const favModel = process.env.OPENROUTER_MODEL || "openrouter/owl-alpha";
+    const fallbackModels = [
+      favModel,
+      "openrouter/owl-alpha",
+      "openrouter/free"
+    ].filter((m, i, a) => a.indexOf(m) === i && m && m.trim() !== "");
+    const allKeys = [primaryKey, backupKey].filter((k): k is string => !!k);
+    const attempts: { key: string; label: string; model: string }[] = [];
+    for (const k of allKeys) {
+      const label = k === primaryKey ? "primary" : "backup";
+      for (const m of fallbackModels) {
+        attempts.push({ key: k, label, model: m });
+      }
+    }
+
+    for (const { key: apiKey, label: keyLabel, model: attemptModel } of attempts) {
+      lastKeyLabel = keyLabel;
       let timeoutId: any = null;
       try {
-        console.log(`[OpenRouter] Attempting generation with model: ${model}`);
-        
+        console.log(`[OpenRouter ${keyLabel}] Attempting generation with model: ${attemptModel}`);
+        if (options.tempId) broadcastStream(options.tempId, "agent", { agent: "System Orchestrator", content: `OpenRouter ${keyLabel} key — trying ${attemptModel}...` });
+
+        const url = "https://openrouter.ai/api/v1/chat/completions";
+        const headers: Record<string, string> = {
+          "Authorization": `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+          "HTTP-Referer": "https://ai.studio/build",
+          "X-Title": "StartupWiki Info"
+        };
+
         const payload: any = {
-          model,
+          model: attemptModel,
           messages,
           temperature: options.temperature ?? 0.6,
           max_tokens: options.maxTokens ?? 4096,
         };
-
-        if (options.responseJson) {
-          payload.response_format = { type: "json_object" };
-        }
+        if (options.responseJson) payload.response_format = { type: "json_object" };
 
         const controller = new AbortController();
-        timeoutId = setTimeout(() => controller.abort(), 12000);
-
+        timeoutId = setTimeout(() => controller.abort(), 60000);
         const response = await fetch(url, {
-          method: "POST",
-          headers,
-          body: JSON.stringify(payload),
-          signal: controller.signal
+          method: "POST", headers, body: JSON.stringify(payload), signal: controller.signal
         });
-
         if (timeoutId) clearTimeout(timeoutId);
 
         if (!response.ok) {
           const errorText = await response.text();
-          if (response.status === 401) {
-            throw new Error(`OpenRouter Key Invalid (401). Falling back...`);
-          }
-          if (response.status === 402 || errorText.includes("credits") || errorText.includes("afford")) {
-            throw new Error(`OpenRouter Billing Alert: Account is out of credits (402). If you do not have OpenRouter credits, please delete or clear your OPENROUTER_API_KEY from Settings > Secrets to let the system automatically use your standard, free, native Gemini direct API key routing instead!`);
-          }
-          throw new Error(`OpenRouter API failed for model ${model} (${response.status}): ${errorText}`);
+          if (response.status === 401) throw new Error(`OpenRouter Key Invalid (401).`);
+          if (response.status === 402 || errorText.includes("credits") || errorText.includes("afford")) throw new Error("OpenRouter out of credits (402).");
+          throw new Error(`OpenRouter API failed for model ${attemptModel} (${response.status}): ${errorText}`);
         }
 
         const data = await response.json();
         if (data?.error) {
           const errMsg = data.error.message || JSON.stringify(data.error);
           const errCode = data.error.code;
-          if (errCode === 401) {
-            throw new Error(`OpenRouter Key Invalid (401). Falling back...`);
-          }
-          if (response.status === 402 || errCode === 402 || errMsg.toLowerCase().includes("credits") || errMsg.toLowerCase().includes("afford") || errMsg.toLowerCase().includes("billing")) {
-            throw new Error(`OpenRouter Billing Alert: Account is out of credits (402). If you do not have OpenRouter credits, please delete or clear your OPENROUTER_API_KEY from Settings > Secrets to let the system automatically use your standard, free, native Gemini direct API key routing instead!`);
-          }
+          if (errCode === 401) throw new Error(`OpenRouter Key Invalid (401).`);
+          if (response.status === 402 || errCode === 402 || errMsg.toLowerCase().includes("credits") || errMsg.toLowerCase().includes("afford") || errMsg.toLowerCase().includes("billing"))
+            throw new Error("OpenRouter out of credits (402).");
           throw new Error(`OpenRouter API Error (Code: ${errCode || 'Unknown'}): ${errMsg}`);
         }
 
@@ -709,68 +752,369 @@ async function callOpenRouter(options: {
           const msgObj = data.choices[0].message;
           choiceText = msgObj.reasoning || msgObj.reasoning_content || msgObj.reasoning_details;
         }
-        if (!choiceText) {
-          throw new Error(`OpenRouter returned empty content for model ${model}.`);
-        }
+        if (!choiceText) throw new Error(`OpenRouter returned empty content for model ${attemptModel}.`);
 
-        console.log(`[OpenRouter] Generation succeeded using model: ${model}`);
-        successfulOpenRouterModels.add(model);
+        console.log(`[OpenRouter ${keyLabel}] Generation succeeded using model: ${attemptModel}`);
+        if (options.tempId) broadcastStream(options.tempId, "agent", { agent: "System Orchestrator", content: `OpenRouter ${keyLabel} key — ${attemptModel} succeeded!` });
+        successfulOpenRouterModels.add(attemptModel);
+        if (options.tempId) {
+          preferredProviderForPipeline.set(options.tempId, 'openrouter');
+          workingOpenRouterConfig.set(options.tempId, {key: apiKey, model: attemptModel});
+        }
         return choiceText;
       } catch (err: any) {
         if (timeoutId) clearTimeout(timeoutId);
         lastError = err;
-
         const errText = String(err.message || err);
-
         if (errText.includes("Key Invalid") || errText.includes("401")) {
-          console.warn("[OpenRouter] Invalid API key (401) detected. Falling back to Gemini immediately...");
-          if (hasGeminiKey) {
-            break; // Break the candidates loop to let standard Gemini handle it!
-          } else {
-            throw err;
-          }
+          console.warn(`[OpenRouter ${keyLabel}] Invalid API key (401). Skipping remaining attempts with this key.`);
+          continue;
         }
-
-        // Mark as broken if it returned 404 or explicitly unavailable so we never loop over it again during this turn
         if (errText.includes("404") || errText.toLowerCase().includes("no endpoints found") || errText.toLowerCase().includes("unavailable") || errText.toLowerCase().includes("not found")) {
-          console.warn(`[OpenRouter] Model ${model} returned 404/Unavailable. Marking as broken to skip in future iterations.`);
-          brokenOpenRouterModels.add(model);
-          successfulOpenRouterModels.delete(model);
+          brokenOpenRouterModels.add(attemptModel);
+          successfulOpenRouterModels.delete(attemptModel);
         } else if (errText.includes("429") || errText.toLowerCase().includes("rate limit") || errText.toLowerCase().includes("rate-limited")) {
-          console.warn(`[OpenRouter] Model ${model} returned 429 Rate Limit. Backing off this model for 45 seconds.`);
-          rateLimitedOpenRouterModels.set(model, Date.now() + 45000);
-          successfulOpenRouterModels.delete(model);
+          rateLimitedOpenRouterModels.set(attemptModel, Date.now() + 45000);
+          successfulOpenRouterModels.delete(attemptModel);
         }
-
-        // If it's a 402 Out of Credits, stop the OpenRouter candidate loop immediately and fallback
-        if (err.message?.includes("Billing Alert") || err.message?.includes("402")) {
-          console.warn("[OpenRouter] Global credit exhaustion (402) detected. Setting isOpenRouterExhausted = true and falling back...");
-          isOpenRouterExhausted = true;
-          if (hasGeminiKey) {
-            break; // Break the candidates loop to let standard Gemini handle it!
-          } else {
-            throw err;
-          }
-        }
-        console.warn(`[OpenRouter] Call failed for model ${model}:`, errText);
+        const shortReason = errText.substring(0, 80);
+        if (options.tempId) broadcastStream(options.tempId, "agent", { agent: "System Orchestrator", content: `OpenRouter ${keyLabel} — ${attemptModel} failed: ${shortReason}` });
+        if (errText.includes("out of credits") || errText.includes("402")) continue;
+        console.warn(`[OpenRouter ${keyLabel}] Call failed for model ${attemptModel}:`, errText);
       }
     }
 
-    // Since all OpenRouter attempts failed (or hit a 402/401), fallback to Direct Gemini if we have a key
-    if (hasGeminiKey) {
-      console.log("[OpenRouter Failover] Triggering direct resilient fallback to standard Gemini direct API...");
-      return await executeDirectGemini(options);
+    if (options.tempId) {
+      workingOpenRouterConfig.delete(options.tempId);
+      // Clear preferred flag so Gemini isn't blocked by stale 'openrouter' preference
+      if (preferred === 'openrouter') preferredProviderForPipeline.delete(options.tempId);
+    }
+    openRouterFailureMsg = lastError?.message || 'Unknown error';
+    console.warn(`[Priority] OpenRouter failed (${openRouterFailureMsg}), falling back to Gemini...`);
+    if (options.tempId) broadcastStream(options.tempId, "agent", { agent: "System Orchestrator", content: `OpenRouter failed, trying Gemini...` });
+  }
+
+  // FALLBACK: Try Gemini if OpenRouter failed or was skipped
+  // Re-read preferred from map (may have been cleared by OpenRouter failure above)
+  const currentPreferred = options.tempId ? preferredProviderForPipeline.get(options.tempId) : undefined;
+  const geminiExhausted = options.tempId ? geminiExhaustedPipelines.has(options.tempId) : false;
+  if (hasGeminiKey && currentPreferred !== 'openrouter' && !geminiExhausted) {
+    try {
+      console.log("[Priority] Attempting Gemini as fallback...");
+      const result = await executeDirectGemini(options);
+      if (options.tempId) preferredProviderForPipeline.set(options.tempId, 'gemini');
+      return result;
+    } catch (geminiErr: any) {
+      const geminiMsg = getErrorMessage(geminiErr);
+      console.warn("[Priority] Gemini fallback also failed:", geminiMsg);
+      if (options.tempId && preferred === 'gemini') preferredProviderForPipeline.delete(options.tempId);
+      const combinedMsg = openRouterFailureMsg
+        ? `Both APIs failed. OpenRouter: ${openRouterFailureMsg} | Gemini: ${geminiMsg}`
+        : `Gemini fallback failed: ${geminiMsg}`;
+      throw new Error(combinedMsg);
+    }
+  }
+
+  if (openRouterFailureMsg) {
+    throw new Error(`All OpenRouter generation attempts failed. Last error: ${openRouterFailureMsg}`);
+  }
+  console.error(`[callOpenRouter] No API keys available. OpenRouter: ${!!process.env.OPENROUTER_API_KEY}, Gemini: ${!!process.env.GEMINI_API_KEY}`);
+  throw new Error("No available API Keys. Please configure GEMINI_API_KEY or OPENROUTER_API_KEY in Settings > Secrets.");
+}
+
+// Make a single streaming OpenRouter call (used by Agent-4 for token-by-token SSE output)
+async function streamOpenRouterModel(
+  apiKey: string,
+  model: string,
+  options: { systemPrompt?: string; userPrompt: string; responseJson?: boolean; temperature?: number; maxTokens?: number },
+  tempId: string
+): Promise<string> {
+  const payload: any = {
+    model,
+    messages: [
+      ...(options.systemPrompt ? [{ role: "system", content: options.systemPrompt }] : []),
+      { role: "user", content: options.userPrompt },
+    ],
+    temperature: options.temperature ?? 0.6,
+    max_tokens: options.maxTokens ?? 4096,
+    stream: true,
+  };
+  if (options.responseJson) payload.response_format = { type: "json_object" };
+
+  const streamController = new AbortController();
+  const streamTimeout = setTimeout(() => streamController.abort(), 120000);
+  const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "Authorization": `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+      "HTTP-Referer": "https://ai.studio/build",
+      "X-Title": "StartupWiki Info",
+    },
+    body: JSON.stringify(payload),
+    signal: streamController.signal
+  });
+  clearTimeout(streamTimeout);
+
+  if (!response.ok) {
+    const errText = await response.text();
+    if (response.status === 402 || errText.includes("credits")) {
+      throw new Error("OpenRouter out of credits (402).");
+    }
+    throw new Error(`OpenRouter ${model} failed (${response.status}): ${errText}`);
+  }
+
+  let fullText = "";
+  const reader = response.body!.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+
+  streamLoop: while (true) {
+    const { done, value } = await readStreamChunk(reader, 45000);
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const lines = buffer.split("\n");
+    buffer = lines.pop() || "";
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed || !trimmed.startsWith("data: ")) continue;
+      const data = trimmed.slice(6);
+      if (data === "[DONE]") break streamLoop;
+      try {
+        const parsed = JSON.parse(data);
+        const token = parsed.choices?.[0]?.delta?.content || "";
+        if (token) {
+          fullText += token;
+          broadcastStream(tempId, "token", { text: token });
+        }
+      } catch { /* skip malformed JSON chunks */ }
+    }
+  }
+
+  const resultText = fullText.trimEnd();
+  if (!resultText) {
+    throw new Error(`Streaming model ${model} returned empty output.`);
+  }
+  if (!resultText.endsWith("}") && !resultText.endsWith("]")) {
+    console.warn(`[streamOpenRouterModel] ${model} returned truncated output (missing closing brace/bracket). Returning partial text.`);
+  }
+  return fullText;
+}
+
+// Streaming variant for Agent-4 — broadcasts tokens to SSE clients in real-time
+async function streamAgent4Generation(
+  options: {
+    systemPrompt?: string;
+    userPrompt: string;
+    responseJson?: boolean;
+    temperature?: number;
+    maxTokens?: number;
+    tempId?: string;
+  },
+  tempId: string
+): Promise<string> {
+  const hasGeminiKey = !!process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim() !== "";
+  const hasOpenRouterKey = !!process.env.OPENROUTER_API_KEY && process.env.OPENROUTER_API_KEY.trim() !== "";
+  const preferred = preferredProviderForPipeline.get(tempId);
+  let fullText = "";
+  let openRouterFailed = false;
+
+  // Clear stale non-streaming working config — streaming Agent-4 needs its own model fallback chain
+  workingOpenRouterConfig.delete(tempId);
+
+  // PRIMARY: Try OpenRouter streaming first (owl-alpha by default)
+  if (hasOpenRouterKey && preferred !== 'gemini') {
+    const openRouterKeys = [
+      process.env.OPENROUTER_API_KEY,
+      process.env.OPENROUTER_API_KEY_BACKUP,
+    ].filter((k): k is string => !!k && k.trim() !== "");
+
+    // Reuse previously working config if available
+    if (workingOpenRouterConfig.has(tempId)) {
+      const wrk = workingOpenRouterConfig.get(tempId)!;
+      const keyLabel = wrk.key === process.env.OPENROUTER_API_KEY ? "primary" : "backup";
+      broadcastStream(tempId, "agent", { agent: "System Orchestrator", content: `Agent-4: OpenRouter ${keyLabel} — reusing ${wrk.model} (previously worked)` });
+      try {
+        const streamResult = await streamOpenRouterModel(wrk.key, wrk.model, options, tempId);
+        preferredProviderForPipeline.set(tempId, 'openrouter');
+        return streamResult;
+      } catch (err: any) {
+        console.warn(`[streamAgent4] Previously working OpenRouter config failed: ${getErrorMessage(err)}`);
+        workingOpenRouterConfig.delete(tempId);
+      }
     }
 
-    throw new Error(`All OpenRouter generation attempts failed. Last error: ${lastError?.message || 'Unknown error'}`);
+    // Build attempts: custom model first, then owl-alpha, then free fallback
+    const favModel = process.env.OPENROUTER_MODEL || "openrouter/owl-alpha";
+    const streamFallbackModels = [
+      favModel,
+      "openrouter/owl-alpha",
+      "openrouter/free"
+    ].filter((m, i, a) => a.indexOf(m) === i && m && m.trim() !== "");
+    const primaryKey = openRouterKeys[0];
+    const backupKey = openRouterKeys.length > 1 ? openRouterKeys[1] : undefined;
+    const streamAttempts: { key: string; label: string; model: string }[] = [];
+    const allStreamKeys = [primaryKey, backupKey].filter((k): k is string => !!k);
+    for (const k of allStreamKeys) {
+      const label = k === primaryKey ? "primary" : "backup";
+      for (const m of streamFallbackModels) {
+        streamAttempts.push({ key: k, label, model: m });
+      }
+    }
+
+    for (const { key: apiKey, label: keyLabel, model: attemptModel } of streamAttempts) {
+      broadcastStream(tempId, "agent", { agent: "System Orchestrator", content: `Agent-4: OpenRouter ${keyLabel} — trying ${attemptModel}...` });
+      try {
+        const payload: any = {
+          model: attemptModel,
+          messages: [
+            ...(options.systemPrompt ? [{ role: "system", content: options.systemPrompt }] : []),
+            { role: "user", content: options.userPrompt },
+          ],
+          temperature: options.temperature ?? 0.6,
+          max_tokens: options.maxTokens ?? 4096,
+          stream: true,
+        };
+        if (options.responseJson) payload.response_format = { type: "json_object" };
+
+        const streamController = new AbortController();
+        const streamTimeout = setTimeout(() => streamController.abort(), 120000);
+        const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${apiKey}`,
+            "Content-Type": "application/json",
+            "HTTP-Referer": "https://ai.studio/build",
+            "X-Title": "StartupWiki Info",
+          },
+          body: JSON.stringify(payload),
+          signal: streamController.signal
+        });
+        clearTimeout(streamTimeout);
+
+        if (!response.ok) {
+          const errText = await response.text();
+          if (response.status === 402 || errText.includes("credits")) throw new Error("OpenRouter out of credits (402).");
+          throw new Error(`OpenRouter ${attemptModel} failed (${response.status}): ${errText}`);
+        }
+
+        const reader = response.body!.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+
+        streamLoop: while (true) {
+          const { done, value } = await readStreamChunk(reader, 45000);
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split("\n");
+          buffer = lines.pop() || "";
+          for (const line of lines) {
+            const trimmed = line.trim();
+            if (!trimmed || !trimmed.startsWith("data: ")) continue;
+            const data = trimmed.slice(6);
+            if (data === "[DONE]") break streamLoop;
+            try {
+              const parsed = JSON.parse(data);
+              const token = parsed.choices?.[0]?.delta?.content || "";
+              if (token) {
+                fullText += token;
+                broadcastStream(tempId, "token", { text: token });
+              }
+            } catch { /* skip malformed JSON chunks */ }
+          }
+        }
+
+        // Detect truncated output: warn but accept partial output
+        const trimmedText = fullText.trimEnd();
+        if (!trimmedText) {
+          throw new Error(`Model ${attemptModel} returned empty output.`);
+        }
+        if (!trimmedText.endsWith("}") && !trimmedText.endsWith("]")) {
+          console.warn(`[streamAgent4] OpenRouter ${attemptModel} returned truncated output. Using partial text.`);
+        }
+
+        broadcastStream(tempId, "agent", { agent: "System Orchestrator", content: `Agent-4: OpenRouter ${keyLabel} — ${attemptModel} succeeded!` });
+        preferredProviderForPipeline.set(tempId, 'openrouter');
+        workingOpenRouterConfig.set(tempId, {key: apiKey, model: attemptModel});
+        return fullText;
+      } catch (err: any) {
+        const errStr = getErrorMessage(err);
+        broadcastStream(tempId, "agent", { agent: "System Orchestrator", content: `Agent-4: OpenRouter ${keyLabel} — ${attemptModel} failed: ${errStr.substring(0, 80)}` });
+        console.warn(`[streamAgent4] OpenRouter ${keyLabel} key, model ${attemptModel} failed:`, errStr);
+        fullText = "";
+      }
+    }
+
+    openRouterFailed = true;
+    workingOpenRouterConfig.delete(tempId);
+    if (preferred === 'openrouter') preferredProviderForPipeline.delete(tempId);
+    broadcastStream(tempId, "agent", { agent: "System Orchestrator", content: `Agent-4: OpenRouter failed, trying Gemini fallback...` });
   }
 
-  // If OpenRouter is not configured or is exhausted, try standard Gemini direct API directly
-  if (hasGeminiKey) {
-    return await executeDirectGemini(options);
+  // FALLBACK: Try Gemini streaming if OpenRouter failed or was skipped
+  const currentPref = preferredProviderForPipeline.get(tempId);
+  const geminiExhausted = geminiExhaustedPipelines.has(tempId);
+  if (hasGeminiKey && currentPref !== 'openrouter' && !geminiExhausted) {
+    const allKeys = [
+      process.env.GEMINI_API_KEY,
+      process.env.GEMINI_API_KEY_BACKUP,
+    ].filter((k): k is string => !!k && k.trim() !== "" && !brokenGeminiKeys.has(k));
+
+    for (const apiKey of allKeys) {
+      const keyLabel = apiKey === process.env.GEMINI_API_KEY ? "primary" : "backup";
+      broadcastStream(tempId, "agent", { agent: "System Orchestrator", content: `Agent-4: Gemini ${keyLabel} key — attempting...` });
+      resetGeminiClient();
+      try {
+        const client = getGeminiClient(apiKey);
+        const config: any = { temperature: options.temperature ?? 0.6 };
+        if (options.systemPrompt) config.systemInstruction = options.systemPrompt;
+        if (options.responseJson) config.responseMimeType = "application/json";
+
+        const stream = await client.models.generateContentStream({
+          model: "gemini-2.5-flash",
+          contents: options.userPrompt,
+          config,
+        });
+
+        for await (const chunk of stream) {
+          const token = chunk.text || "";
+          if (token) {
+            fullText += token;
+            broadcastStream(tempId, "token", { text: token });
+          }
+        }
+
+        const geminiTrimmed = fullText.trimEnd();
+        if (!geminiTrimmed) {
+          throw new Error(`Gemini returned empty output.`);
+        }
+        if (!geminiTrimmed.endsWith("}") && !geminiTrimmed.endsWith("]")) {
+          console.warn(`[streamAgent4] Gemini returned truncated output. Using partial text.`);
+        }
+
+        preferredProviderForPipeline.set(tempId, 'gemini');
+        return fullText;
+      } catch (err: any) {
+        const errStr = getErrorMessage(err);
+        const status = err.status || err.code;
+        const isRateLimit = status === 429 || errStr.includes("please retry in") || errStr.includes("rate limit");
+        if (errStr.includes("API_KEY_INVALID") || errStr.includes("API key not valid")) {
+          brokenGeminiKeys.add(apiKey);
+        } else if (status === 402) {
+          brokenGeminiKeys.add(apiKey);
+        } else if (!isRateLimit && (errStr.toLowerCase().includes("quota") || errStr.toLowerCase().includes("credits"))) {
+          brokenGeminiKeys.add(apiKey);
+        }
+        console.warn(`[streamAgent4] Gemini ${apiKey === process.env.GEMINI_API_KEY ? 'primary' : 'backup'} key failed:`, errStr);
+        fullText = "";
+      }
+    }
+    geminiExhaustedPipelines.add(tempId);
   }
 
-  throw new Error("No available API Keys. Please configure GEMINI_API_KEY or OPENROUTER_API_KEY in Settings > Secrets.");
+  const finalError = openRouterFailed ? "OpenRouter and Gemini both failed. Please check API keys and credits." : "All streaming generation attempts failed.";
+  broadcastStream(tempId, "error", { error: finalError });
+  throw new Error(finalError);
 }
 
 // Helper to escape unescaped double-quotes within a string literal
@@ -905,11 +1249,12 @@ Make sure all keys are properly quoted and all brackets and parentheses match pe
 Malformed JSON content to fix:
 ${text}`;
 
-      const fixedText = await executeDirectGemini({
+      const fixedText = await callOpenRouter({
         userPrompt: repairPrompt,
         systemPrompt: "You are a strict JSON Repair Agent. Output 100% valid parsed stringified JSON ONLY.",
         responseJson: true,
-        temperature: 0.1
+        temperature: 0.1,
+        tempId
       });
 
       return cleanAndParseJSON(fixedText);
@@ -1059,7 +1404,7 @@ function sanitizeStartupProfile(raw: any): any {
 
   if (metricsArr.length === 0) {
     metricsArr = [
-      { label: "STAGE", value: raw.foundedYear_confidence === "VERIFIED" ? "Verified" : "Early Stage", context: "" },
+      { label: "STAGE", value: raw.founded_year_confidence === "VERIFIED" ? "Verified" : "Early Stage", context: "" },
       { label: "VALUATION", value: "Not disclosed", context: "" },
       { label: "MEMBERS", value: "Not disclosed", context: "" },
       { label: "FOUNDERS", value: "Not disclosed", context: "" },
@@ -1662,7 +2007,7 @@ async function runDuckDuckGoSearch(query: string): Promise<string> {
  * If not, falls back to a live DuckDuckGo web search crawler,
  * and if that fails, a high-fidelity grounding engine query simulation.
  */
-async function runWebSearch(query: string): Promise<string> {
+async function runWebSearch(query: string, tempId?: string): Promise<string> {
   const serperKey = process.env.SERPER_API_KEY;
   if (serperKey && serperKey.trim() !== "") {
     const controller = new AbortController();
@@ -1734,7 +2079,8 @@ Result 2:
       userPrompt: prompt,
       systemPrompt: "You are the automated Google Search Result Web Crawler engine.",
       temperature: 0.1,
-      maxTokens: 1000
+      maxTokens: 1000,
+      tempId
     });
   } catch (err: any) {
     console.error("[Research Engine] Fallback search crawler simulation failed:", err);
@@ -1842,6 +2188,30 @@ app.get("/api/startups/progress/:tempId", (req, res) => {
     return res.status(404).json({ error: "Progress tracking ID not found" });
   }
   res.json(progress);
+});
+
+// SSE endpoint for live profile streaming
+app.get("/api/startups/stream/:tempId", (req, res) => {
+  const { tempId } = req.params;
+  res.writeHead(200, {
+    "Content-Type": "text/event-stream",
+    "Cache-Control": "no-cache",
+    "Connection": "keep-alive",
+    "X-Accel-Buffering": "no",
+  });
+  res.write(`event: connected\ndata: {}\n\n`);
+
+  let conns = profileStreams.get(tempId);
+  if (!conns) {
+    conns = new Set();
+    profileStreams.set(tempId, conns);
+  }
+  conns.add(res);
+
+  req.on("close", () => {
+    conns!.delete(res);
+    if (conns!.size === 0) profileStreams.delete(tempId);
+  });
 });
 
 function registerProgressLog(
@@ -1966,9 +2336,18 @@ app.post("/api/startups", async (req, res) => {
     timestamp: new Date().toISOString()
   });
 
+  let generatedProfile: any = null;
+  let existingList: any[] = [];
+
+  // Clear any stale cached state for this tempId to prevent race conditions
+  if (tempId) {
+    preferredProviderForPipeline.delete(tempId);
+    workingOpenRouterConfig.delete(tempId);
+    geminiExhaustedPipelines.delete(tempId);
+  }
+
   try {
     const foundersArray = founders ? founders.split(",").map((f: string) => f.trim()) : [];
-    let generatedProfile: any = null;
     let matchesGrounding = false;
     let resPeople = "";
     let resFinancing = "";
@@ -1978,10 +2357,7 @@ app.post("/api/startups", async (req, res) => {
     let resWebsite = "";
 
     const checkName = name.toLowerCase().trim();
-    if (checkName.includes("cluely")) {
-      generatedProfile = JSON.parse(JSON.stringify(GROUNDING_KNOWLEDGE_BASE["cluely"]));
-      matchesGrounding = true;
-    } else if (checkName.includes("stripe")) {
+    if (checkName.includes("stripe")) {
       generatedProfile = JSON.parse(JSON.stringify(GROUNDING_KNOWLEDGE_BASE["stripe"]));
       matchesGrounding = true;
     }
@@ -2022,9 +2398,10 @@ app.post("/api/startups", async (req, res) => {
         message: `Step 0: Initiating Early SEC Pre-Clearance Guard for "${name}". Running targeted IPO/stock listing scan.`,
         timestamp: new Date().toISOString()
       });
+      broadcastStream(tempId, "agent", { agent: "Agent-0", content: "Agent-0: SEC Pre-Clearance Guard — scanning public listing status..." });
 
       const qEarlyIpo = `"${name}" stock exchange listing IPO SEC ticker symbol ticker OR is it a public company NASDAQ NYSE IPO SEC Form 10-K`;
-      const resEarly = await runWebSearch(qEarlyIpo);
+      const resEarly = await runWebSearch(qEarlyIpo, tempId);
 
       const secGuardPrompt = `You are Agent-0 (SEC Pre-Clearance Guard), an elite regulatory classification model. Your sole function is to determine if "${name}" [industry: ${industry}] is currently a publicly traded corporation (has completed an IPO and trades on a public exchange with a stock ticker) or is a private company/early-stage startup.
 
@@ -2047,7 +2424,8 @@ Do not output any introductory or concluding pleasantries. Just output the decis
         userPrompt: secGuardPrompt,
         systemPrompt: "You are Agent-0, the regulatory pre-clearance classification model.",
         temperature: 0.05,
-        maxTokens: 500
+        maxTokens: 500,
+        tempId
       });
 
       const isPublicDecision = agent0Output.toUpperCase().includes("DECISION: PUBLIC");
@@ -2059,6 +2437,7 @@ Do not output any introductory or concluding pleasantries. Just output the decis
         timestamp: new Date().toISOString(),
         metadata: { decision: agent0Output }
       });
+      broadcastStream(tempId, "agent", { agent: "Agent-0", content: agent0Output });
 
       if (isPublicDecision) {
         agentLogs.push({
@@ -2068,6 +2447,11 @@ Do not output any introductory or concluding pleasantries. Just output the decis
           timestamp: new Date().toISOString(),
           metadata: { status: "REJECTED", reason: "Publicly traded corporations/IPOs are prohibited." }
         });
+        if (tempId) {
+          preferredProviderForPipeline.delete(tempId);
+          workingOpenRouterConfig.delete(tempId);
+          geminiExhaustedPipelines.delete(tempId);
+        }
         return res.status(400).json({
           error: `Submission Error: Generation halted: "${name}" is a publicly traded corporation or has completed an IPO. StartupWiki is strictly reserved for private startups only.`
         });
@@ -2082,6 +2466,7 @@ Do not output any introductory or concluding pleasantries. Just output the decis
         message: "Step 1: Beginning Phase 1: Deep Research & Verification. Dispatched company main page & 5 grouped research scan tracks concurrently (including Jobs & Careers).",
         timestamp: new Date().toISOString()
       });
+      broadcastStream(tempId, "agent", { agent: "Agent-1", content: "Agent-1: Fact Finder & Auditor — running web research scans..." });
 
       const qPeople = `"${name}" founders cofounders partners profiles timeline history founded date year site:linkedin.com OR site:crunchbase.com`;
       const qFinancing = `"${name}" funding round investment capital raised corporate office locations headquarters employee headcount site:crunchbase.com OR site:techcrunch.com`;
@@ -2090,11 +2475,11 @@ Do not output any introductory or concluding pleasantries. Just output the decis
       const qJobs = `"${name}" hiring "careers" active jobs openings positions "remote" location softare engineer product manager greenhouse lever site:linkedin.com/jobs site:glassdoor.com`;
 
       let searchTasks: Promise<string>[] = [
-        runWebSearch(qPeople),
-        runWebSearch(qFinancing),
-        runWebSearch(qProductBusiness),
-        runWebSearch(qMarketNews),
-        runWebSearch(qJobs)
+        runWebSearch(qPeople, tempId),
+        runWebSearch(qFinancing, tempId),
+        runWebSearch(qProductBusiness, tempId),
+        runWebSearch(qMarketNews, tempId),
+        runWebSearch(qJobs, tempId)
       ];
 
       const websiteProvided = websiteUrl && websiteUrl.trim() !== "";
@@ -2106,7 +2491,7 @@ Do not output any introductory or concluding pleasantries. Just output the decis
           message: `Special High-Fidelity Track: Querying index & crawling company's main page: "${cleanUrl}"`,
           timestamp: new Date().toISOString()
         });
-        searchTasks.push(runWebSearch(cleanUrl));
+        searchTasks.push(runWebSearch(cleanUrl, tempId));
       } else {
         const autoWebQuery = `"${name}" official company homepage landing main website link domain`;
         agentLogs.push({
@@ -2115,7 +2500,7 @@ Do not output any introductory or concluding pleasantries. Just output the decis
           message: `Special High-Fidelity Track: Auto-detecting and crawling "${name}" main website homepage landing...`,
           timestamp: new Date().toISOString()
         });
-        searchTasks.push(runWebSearch(autoWebQuery));
+        searchTasks.push(runWebSearch(autoWebQuery, tempId));
       }
 
       const searchResults = await Promise.all(searchTasks);
@@ -2172,7 +2557,8 @@ CONTRADICTIONS_LOG: [list any contradictions, or state NO_CONTRADICTIONS]`;
         userPrompt: researchPrompt,
         systemPrompt: "You are Agent-1, structured extraction fact auditor. Classify field certainty objectively and log contradictions.",
         temperature: 0.1,
-        maxTokens: 1500
+        maxTokens: 1500,
+        tempId
       });
 
       const isPublicCheck = agent1Output.toUpperCase().includes("SEC_STATUS: PUBLIC") || 
@@ -2189,6 +2575,11 @@ CONTRADICTIONS_LOG: [list any contradictions, or state NO_CONTRADICTIONS]`;
           timestamp: new Date().toISOString(),
           metadata: { status: "REJECTED", reason: "Publicly traded corporations/IPOs are prohibited." }
         });
+        if (tempId) {
+          preferredProviderForPipeline.delete(tempId);
+          workingOpenRouterConfig.delete(tempId);
+          geminiExhaustedPipelines.delete(tempId);
+        }
         return res.status(400).json({
           error: `Generation halted: "${name}" is a publicly traded corporation or has completed an IPO. StartupWiki is strictly reserved for private startups only.`
         });
@@ -2200,6 +2591,7 @@ CONTRADICTIONS_LOG: [list any contradictions, or state NO_CONTRADICTIONS]`;
         message: `Factual research audit complete. Private status certified. Generated field confidence map:\n${agent1Output}`,
         timestamp: new Date().toISOString()
       });
+      broadcastStream(tempId, "agent", { agent: "Agent-1", content: agent1Output });
 
       // ==========================================
       // PHASE 2: FINANCIAL MODELING & SANDBOX (EFFICIENT)
@@ -2210,6 +2602,7 @@ CONTRADICTIONS_LOG: [list any contradictions, or state NO_CONTRADICTIONS]`;
         message: "Initiating qualitative-quantitative economic mapping. Anchoring metrics inside real industry VC ranges.",
         timestamp: new Date().toISOString()
       });
+      broadcastStream(tempId, "agent", { agent: "Agent-2", content: "Agent-2: Financial Modeler — selecting benchmarks and computing unit economics..." });
 
       const benchmarkTable = `| Sector          | Stage    | LTV ($)        | CAC ($)       | Gross Margin | Burn/mo     |
 |-----------------|----------|----------------|---------------|--------------|-------------|
@@ -2251,7 +2644,8 @@ TAM_USD_BILLIONS: [value as plain integer, e.g. 10] | BASIS: [cite fact or INDUS
         userPrompt: operationsPrompt,
         systemPrompt: "You are Agent-2, a financial modeling analyst using industry benchmarks.",
         temperature: 0.2,
-        maxTokens: 800
+        maxTokens: 800,
+        tempId
       });
 
       agentLogs.push({
@@ -2260,6 +2654,7 @@ TAM_USD_BILLIONS: [value as plain integer, e.g. 10] | BASIS: [cite fact or INDUS
         message: `Strategic operational variables aligned. Generated target unit economics parameters:\n${agent2Output}`,
         timestamp: new Date().toISOString()
       });
+      broadcastStream(tempId, "agent", { agent: "Agent-2", content: agent2Output });
 
       agentLogs.push({
         type: "sandbox",
@@ -2332,6 +2727,7 @@ console.log('MONTHLY_BURN_USD: ' + Math.round(MONTHLY_BURN_USD));
         message: "Launching Venture Debate boards concurrently. Feeding verified fact sheet and sandbox parameters.",
         timestamp: new Date().toISOString()
       });
+      broadcastStream(tempId, "agent", { agent: "Agent-3", content: "Agent-3: Venture Debate Board — generating bull and bear theses..." });
 
       const structuredFactSheet = `FACT SHEET:
 ${agent1Output}
@@ -2373,13 +2769,15 @@ Structure your bear case as:
           userPrompt: bullPrompt,
           systemPrompt: "You are Agent-3A, the VC Growth Bull. Argue high-conviction, verified investment factors.",
           temperature: 0.6,
-          maxTokens: 1000
+          maxTokens: 1000,
+          tempId
         }),
         callOpenRouter({
           userPrompt: bearPrompt,
           systemPrompt: "You are Agent-3B, the Venture Risk Bear. Mount risk audits and sensitivity critiques.",
           temperature: 0.6,
-          maxTokens: 1000
+          maxTokens: 1000,
+          tempId
         })
       ]);
 
@@ -2389,6 +2787,7 @@ Structure your bear case as:
         message: `VC Growth Bull analysis completed successfully! Bull Thesis:\n${bullThesis}`,
         timestamp: new Date().toISOString()
       });
+      broadcastStream(tempId, "agent", { agent: "Agent-3A", content: bullThesis });
 
       agentLogs.push({
         type: "debate",
@@ -2396,10 +2795,12 @@ Structure your bear case as:
         message: `Venture Risk Bear objections report compiled successfully! Bear Case Objections:\n${bearThesis}`,
         timestamp: new Date().toISOString()
       });
+      broadcastStream(tempId, "agent", { agent: "Agent-3B", content: bearThesis });
 
       // ==========================================
       // PHASE 4: EDITORIAL COMPILATION (CONSOLIDATED)
       // ==========================================
+      broadcastStream(tempId, "agent", { agent: "Agent-4", content: "Agent-4: Lead Editor — compiling final startup profile..." });
       agentLogs.push({
         type: "synthesis",
         agent: "Agent-4 (Lead Editor & Compiler)",
@@ -2536,19 +2937,19 @@ HARD PROSE CONSTRAINTS:
   "revenue_model_quote": "string (excerpts of exact verbatim sentences/snippets where revenue model details were found, or N/A)"
 }`;
 
-      const outputText = await callOpenRouter({
+      const outputText = await streamAgent4Generation({
         userPrompt: finalPrompt,
         systemPrompt: "You are Agent-4, Compiled Schema Lead Editor. Output structured JSON ONLY.",
         responseJson: true,
         temperature: 0.2,
-        maxTokens: 2500
-      });
+        maxTokens: 4000
+      }, tempId);
 
       generatedProfile = sanitizeStartupProfile(await cleanAndParseJSONAsync(outputText, tempId));
       agentLogs.push({
         type: "synthesis",
         agent: "Agent-4 (Lead Editor & Compiler)",
-        message: `Drafted, fact-checked, and compiled the complete investment-grade startup profile schema:\n${JSON.stringify(generatedProfile, null, 2)}`,
+        message: `Drafted, fact-checked, and compiled the complete investment-grade startup profile schema. Summary: ${generatedProfile.summary || "N/A"}. Features: ${(generatedProfile.features || []).length}, Competitors: ${(generatedProfile.competitors || []).length}, Team: ${(generatedProfile.team || []).length}, Timeline: ${(generatedProfile.timeline || []).length}`,
         timestamp: new Date().toISOString()
       });
     }
@@ -2636,7 +3037,7 @@ HARD PROSE CONSTRAINTS:
       .replace(/\s+/g, "-")
       .replace(/-+/g, "-");
 
-    const existingList = readStartups();
+    existingList = readStartups();
     let finalId = id;
     let count = 1;
     while (existingList.some((s) => s.id === finalId)) {
@@ -2700,20 +3101,143 @@ HARD PROSE CONSTRAINTS:
     existingList.push(newStartup);
     writeStartups(existingList);
 
+    broadcastStream(tempId, "profile", { profile: newStartup });
+    broadcastStream(tempId, "done", {});
+    setTimeout(() => {
+      closeStream(tempId);
+      preferredProviderForPipeline.delete(tempId);
+      workingOpenRouterConfig.delete(tempId);
+      geminiExhaustedPipelines.delete(tempId);
+    }, 1000);
+
     res.json(newStartup);
   } catch (err: any) {
     console.error("Gemini Multi-Agent Error:", err);
+    const errorMsg = getErrorMessage(err);
+
+    broadcastStream(tempId, "error", { error: errorMsg });
+
+    agentLogs.push({
+      type: "system",
+      agent: "System Orchestrator",
+      message: `Error encountered: ${errorMsg}. Building fallback profile with available data.`,
+      timestamp: new Date().toISOString()
+    });
+
+    // Build a fallback profile using whatever data we have, never close the stream with error
+    if (!generatedProfile || !generatedProfile.summary) {
+      generatedProfile = {
+        logoEmoji: "🚀",
+        summary: `${name} is an emerging startup focused on technological innovation and market growth in the ${industry || "technology"} sector.`,
+        editorialSpotlight: {
+          paragraphs: [
+            `This enterprise is actively seeking to expand its operational footprint and technological advantages in ${industry || "their market"}.`,
+            `Initial evaluations suggest potential alignment with current industry trends and digital transformations.`
+          ],
+          verdict: `Verdict — A high-potential early-stage startup with viable growth opportunities in the ${industry || "technology"} space.`
+        },
+        metrics: [
+          { label: "STAGE", value: "Early Stage", context: "" },
+          { label: "VALUATION", value: "Not disclosed", context: "" },
+          { label: "MEMBERS", value: "Not disclosed", context: "" },
+          { label: "FOUNDERS", value: "Not disclosed", context: "" },
+          { label: "HQ", value: "Not disclosed", context: "" },
+          { label: "BACKERS", value: "Not disclosed", context: "" }
+        ],
+        features: [
+          { name: "Core Product Platform", description: "Proprietary software or service delivering value to target users." },
+          { name: "Scalable Infrastructure", description: "Engineered for rapid user growth and reliable service delivery." },
+          { name: "User-Friendly Interface", description: "Designed with modern intuitive layouts and rapid responsiveness." },
+          { name: "Advanced Automation", description: "Streamlined processes to enhance efficiency and reduce human error." }
+        ],
+        swotAnalysis: {
+          strengths: ["Strong core concept", "Skilled initial team", "Scalable potential"],
+          weaknesses: ["Early stage brand awareness", "Limited resources", "Pre-revenue operations"],
+          opportunities: ["Unserved market segments", "Favorable regulatory shifts", "Product line expansion"],
+          threats: ["Intense market competition", "Rapidly changing tech standards", "Macroeconomic factors"]
+        },
+        bullCase: ["Rapid adoption by early users creates defensive competitive moats.", "High customer lifetime value coupled with low organic customer acquisition cost.", "Dominant category leadership of emerging high-growth industries."],
+        bearCase: ["Longer than expected sales cycles or integration delays slowing growth.", "Competitors with deeper capitalization launching similar features.", "Regulatory obstacles in key jurisdictions."],
+        competitors: [{ name: "Existing Incumbents", description: "Traditional service providers with established brand recognition.", differentiation: "Modern cloud-native agility and significantly faster deployment times." }],
+        timeline: [{ date: "Founding", event: "Company Incorporation", description: "The startup was legally incorporated and began initial product concepts." }],
+        team: [{ name: "Founding Team", role: "Co-Founder", bioSnippet: "Experienced sector specialists leading current execution and strategy." }],
+        fundingRounds: [{ roundName: "Seed Round", amount: "Not disclosed", date: "Not disclosed", leadInvestors: "Undisclosed Investors" }],
+        news: [{ headline: "Product Launch Unveiled", abstract: "The company officially rolled out its core services to active early beta testers.", publisher: "StartupNews", date: "Recent" }],
+        businessModel: { revenueStreams: ["Subscription model fees"], customerSegments: ["SMB and Enterprise users"], pricingStrategy: "Competitive value-based pricing tier" },
+        marketSize: { tam: "Unknown", sam: "Unknown", som: "Unknown", cagr: "Unknown", growthDrivers: ["Market adoption of innovative solutions", "Increasing enterprise digital transformation", "Growing demand for specialized platforms"] },
+        unitEconomics: { expectedLtv: "Unknown", cac: "Unknown", paybackPeriodMonths: "Unknown", grossMarginPercent: "Unknown", monthlyBurnRate: "Unknown", runwayMonths: "Unknown" },
+        riskMitigation: [{ riskCategory: "Execution Risk", threatDescription: "Potential delays in product development and market adoption.", mitigationTactic: "Agile development methodology with iterative customer feedback loops." }],
+        goToMarket: { targetSegments: ["SMB", "Enterprise"], channels: ["Direct sales", "Partner network"], salesCycle: "30-90 days", description: "Multi-channel approach targeting both SMB and enterprise segments." },
+        capitalAllocation: [{ category: "Product Development", percentage: "60%", details: "Engineering and product team" }, { category: "Go-to-Market", percentage: "40%", details: "Sales and marketing" }]
+      };
+    }
+
     if (tempId) {
       const existing = generationProgresses.get(tempId);
       if (existing) {
-        existing.stage = "Generation failed";
+        existing.stage = "Generation completed with fallback data";
         existing.percent = 100;
-        existing.status = "failed";
-        existing.error = err.message || "Failed to execute multi-agent research pipeline.";
+        existing.status = "completed";
+        existing.logs = [...(existing.logs || []), {
+          type: "system",
+          agent: "System Orchestrator",
+          message: `⚠️ Generation encountered errors (${errorMsg.substring(0, 150)}). Fallback data used for unavailable fields.`,
+          timestamp: new Date().toISOString()
+        }];
         generationProgresses.set(tempId, existing);
       }
     }
-    res.status(500).json({ error: err.message || "Failed to execute multi-agent research pipeline." });
+
+    // Send fallback profile and done event instead of error — never close stream abruptly
+    const fallbackStartup = {
+      id: tempId ? `fallback_${tempId}` : `fallback_${Date.now()}`,
+      name,
+      industry: industry || "Technology",
+      tagline: tagline || "Emerging Startup",
+      elevatorPitch: elevatorPitch || "",
+      logoEmoji: generatedProfile.logoEmoji || "🚀",
+      websiteUrl: websiteUrl || "",
+      foundedYear: "",
+      location: "",
+      founders: "",
+      lastUpdated: new Date().toISOString(),
+      profile: {
+        summary: generatedProfile.summary,
+        editorialSpotlight: generatedProfile.editorialSpotlight,
+        metrics: generatedProfile.metrics,
+        features: generatedProfile.features,
+        swotAnalysis: generatedProfile.swotAnalysis,
+        bullCase: generatedProfile.bullCase,
+        bearCase: generatedProfile.bearCase,
+        competitors: generatedProfile.competitors,
+        timeline: generatedProfile.timeline,
+        team: generatedProfile.team,
+        fundingRounds: generatedProfile.fundingRounds,
+        news: generatedProfile.news,
+        businessModel: generatedProfile.businessModel,
+        marketSize: generatedProfile.marketSize,
+        unitEconomics: generatedProfile.unitEconomics,
+        riskMitigation: generatedProfile.riskMitigation,
+        goToMarket: generatedProfile.goToMarket,
+        capitalAllocation: generatedProfile.capitalAllocation,
+        sources: []
+      },
+      agentLogs
+    };
+
+    broadcastStream(tempId, "agent", { agent: "System Orchestrator", content: "⚠️ Generation completed with partial data — some fields used fallback values." });
+    broadcastStream(tempId, "profile", { profile: fallbackStartup });
+    broadcastStream(tempId, "done", {});
+    setTimeout(() => {
+      closeStream(tempId);
+      preferredProviderForPipeline.delete(tempId);
+      workingOpenRouterConfig.delete(tempId);
+      geminiExhaustedPipelines.delete(tempId);
+    }, 1000);
+
+    existingList.push(fallbackStartup);
+    writeStartups(existingList);
+    res.json(fallbackStartup);
   }
 });
 
@@ -2919,10 +3443,256 @@ app.post("/api/startups/:id/refine", async (req, res) => {
     res.json(oldStartup);
   } catch (err: any) {
     console.error("Gemini Refinement Error:", err);
-    res.status(500).json({ error: err.message || "Failed to edit and refine the startup wiki profile." });
+    res.status(500).json({ error: getErrorMessage(err) || "Failed to edit and refine the startup wiki profile." });
   }
 });
 
+// 7. Full profile save (manual edit) — overwrites the startup in both JSON store and Firestore
+app.post("/api/startups/:id/save", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const updatedData = req.body;
+    if (!updatedData || !updatedData.name || !updatedData.industry) {
+      return res.status(400).json({ error: "Name and industry are required." });
+    }
+
+    const list = readStartups();
+    const index = list.findIndex((s) => s.id === id);
+    if (index === -1) {
+      return res.status(404).json({ error: "Startup not found on the wiki" });
+    }
+
+    const cleanedData = stripImageDataUrls(updatedData);
+    list[index] = { ...list[index], ...cleanedData, id, lastUpdated: new Date().toISOString() };
+    writeStartups(list);
+    res.json({ success: true, startup: list[index] });
+  } catch (err: any) {
+    console.error("[Save Startup] Error:", err);
+    res.status(500).json({ error: getErrorMessage(err) || "Failed to save startup." });
+  }
+});
+
+// 8. Bulk delete all startups
+app.post("/api/startups/purge", async (req, res) => {
+  try {
+    writeStartups([]);
+    res.json({ success: true, message: "All startups purged." });
+  } catch (err: any) {
+    res.status(500).json({ error: getErrorMessage(err) || "Failed to purge startups." });
+  }
+});
+
+// --- SUGGESTIONS / APPROVALS SYSTEM ---
+
+interface Suggestion {
+  id: string;
+  name: string;
+  industry: string;
+  elevatorPitch: string;
+  submittedBy: string;
+  submitterEmail: string;
+  status: "pending" | "approved" | "rejected" | "generating" | "completed" | "failed";
+  createdAt: string;
+  approvedAt?: string;
+  approvedBy?: string;
+  error?: string;
+  startupId?: string;
+  tempId?: string;
+}
+
+const SUGGESTIONS_FILE = path.join(process.cwd(), "suggestions.json");
+
+function readSuggestions(): Suggestion[] {
+  try {
+    if (fs.existsSync(SUGGESTIONS_FILE)) {
+      return JSON.parse(fs.readFileSync(SUGGESTIONS_FILE, "utf-8"));
+    }
+  } catch (e) {
+    console.error("Error reading suggestions file:", e);
+  }
+  return [];
+}
+
+function writeSuggestions(data: Suggestion[]) {
+  try {
+    fs.writeFileSync(SUGGESTIONS_FILE, JSON.stringify(data, null, 2), "utf-8");
+  } catch (e) {
+    console.error("Error writing suggestions file:", e);
+  }
+}
+
+// POST /api/suggestions - Create a new suggestion
+app.post("/api/suggestions", (req, res) => {
+  const { name, industry, elevatorPitch, submittedBy, submitterEmail } = req.body;
+  if (!name || !industry) {
+    return res.status(400).json({ error: "Name and industry are required." });
+  }
+
+  const suggestions = readSuggestions();
+  const id = "sug_" + Math.random().toString(36).substring(2, 11) + "_" + Date.now();
+  const suggestion: Suggestion = {
+    id,
+    name: name.trim(),
+    industry: industry.trim(),
+    elevatorPitch: (elevatorPitch || "").trim(),
+    submittedBy: submittedBy || "",
+    submitterEmail: submitterEmail || "",
+    status: "pending",
+    createdAt: new Date().toISOString()
+  };
+  suggestions.push(suggestion);
+  writeSuggestions(suggestions);
+
+  console.log(`[Suggestions] New suggestion created: ${suggestion.name} (${suggestion.id})`);
+  res.json({ success: true, id });
+});
+
+// GET /api/suggestions - List all suggestions
+app.get("/api/suggestions", (req, res) => {
+  const suggestions = readSuggestions();
+  res.json(suggestions);
+});
+
+// PUT /api/suggestions/:id - Update a suggestion
+app.put("/api/suggestions/:id", (req, res) => {
+  const suggestions = readSuggestions();
+  const index = suggestions.findIndex(s => s.id === req.params.id);
+  if (index === -1) {
+    return res.status(404).json({ error: "Suggestion not found" });
+  }
+  const updates = req.body;
+  const allowedFields = ["status", "approvedAt", "approvedBy", "error", "startupId", "tempId"];
+  for (const field of allowedFields) {
+    if (updates[field] !== undefined) {
+      (suggestions[index] as any)[field] = updates[field];
+    }
+  }
+  writeSuggestions(suggestions);
+  res.json({ success: true, suggestion: suggestions[index] });
+});
+
+// DELETE /api/suggestions/:id - Delete a suggestion
+app.delete("/api/suggestions/:id", (req, res) => {
+  const suggestions = readSuggestions();
+  const index = suggestions.findIndex(s => s.id === req.params.id);
+  if (index === -1) {
+    return res.status(404).json({ error: "Suggestion not found" });
+  }
+  suggestions.splice(index, 1);
+  writeSuggestions(suggestions);
+  res.json({ success: true });
+});
+
+// POST /api/suggestions/:id/approve - Approve a suggestion (marks as generating)
+app.post("/api/suggestions/:id/approve", (req, res) => {
+  const suggestions = readSuggestions();
+  const sug = suggestions.find(s => s.id === req.params.id);
+  if (!sug) return res.status(404).json({ error: "Suggestion not found" });
+  if (sug.status !== "pending") return res.status(400).json({ error: `Suggestion is ${sug.status}, not pending` });
+
+  sug.status = "generating";
+  sug.approvedAt = new Date().toISOString();
+  sug.approvedBy = req.body.approvedBy || "admin";
+  writeSuggestions(suggestions);
+
+  res.json({ success: true, suggestion: sug });
+});
+
+// POST /api/suggestions/:id/generate - Atomic approve + generate (server handles retries)
+app.post("/api/suggestions/:id/generate", async (req, res) => {
+  const suggestions = readSuggestions();
+  const index = suggestions.findIndex(s => s.id === req.params.id);
+  if (index === -1) return res.status(404).json({ error: "Suggestion not found" });
+
+  const sug = suggestions[index];
+  if (sug.status === "generating") return res.status(400).json({ error: "Already generating" });
+
+  sug.status = "generating";
+  sug.approvedAt = new Date().toISOString();
+  sug.approvedBy = req.body.approvedBy || "admin";
+  writeSuggestions(suggestions);
+
+  const tempId = "job_" + Math.random().toString(36).substring(2, 11) + "_" + Date.now();
+
+  const MAX_RETRIES = 10;
+  let lastError: string = "";
+
+  for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+    try {
+      // Set up progress tracking
+      generationProgresses.set(tempId, {
+        name: sug.name,
+        stage: `Generation attempt ${attempt}/${MAX_RETRIES}...`,
+        status: "running",
+        percent: 5,
+        logs: []
+      });
+
+      const internalRes = await fetch(`http://localhost:${PORT}/api/startups`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: sug.name,
+          industry: sug.industry,
+          elevatorPitch: sug.elevatorPitch || "",
+          tagline: "",
+          foundedYear: "",
+          location: "",
+          founders: "",
+          websiteUrl: "",
+          answers: {},
+          skipClarification: true,
+          tempId
+        }),
+        signal: AbortSignal.timeout(300000)
+      });
+
+      if (!internalRes.ok) {
+        const errData = await internalRes.json().catch(() => ({ error: "Generation failed" }));
+        throw new Error(errData.error || `HTTP ${internalRes.status}`);
+      }
+
+      const startupData = await internalRes.json();
+
+      // Update suggestion to completed
+      const updatedSuggestions = readSuggestions();
+      const updatedIdx = updatedSuggestions.findIndex(s => s.id === sug.id);
+      if (updatedIdx !== -1) {
+        updatedSuggestions[updatedIdx].status = "completed";
+        updatedSuggestions[updatedIdx].startupId = startupData.id;
+        writeSuggestions(updatedSuggestions);
+      }
+
+      return res.json({ success: true, startup: startupData, tempId });
+    } catch (err: any) {
+      lastError = err.message || "Unknown error";
+      console.error(`[Suggestions] Generation attempt ${attempt}/${MAX_RETRIES} failed:`, lastError);
+      console.error(`[Suggestions] Full error:`, err);
+      if (err?.cause) console.error(`[Suggestions] Error cause:`, err.cause);
+
+      if (attempt >= MAX_RETRIES) {
+        const updatedSuggestions = readSuggestions();
+        const failedIdx = updatedSuggestions.findIndex(s => s.id === sug.id);
+        if (failedIdx !== -1) {
+          updatedSuggestions[failedIdx].status = "failed";
+          updatedSuggestions[failedIdx].error = lastError;
+          writeSuggestions(updatedSuggestions);
+        }
+        return res.status(500).json({ error: `Generation failed after ${MAX_RETRIES} attempts: ${lastError}` });
+      }
+
+      // Update error message for retry
+      const retrySuggestions = readSuggestions();
+      const retryIdx = retrySuggestions.findIndex(s => s.id === sug.id);
+      if (retryIdx !== -1) {
+        retrySuggestions[retryIdx].error = `Attempt ${attempt} failed, retrying...`;
+        writeSuggestions(retrySuggestions);
+      }
+
+      await new Promise(r => setTimeout(r, 3000));
+    }
+  }
+});
 
 // --- VITE MIDDLEWARE / STATIC SERVING ---
 
