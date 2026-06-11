@@ -1,184 +1,181 @@
-/**
- * Types defining a Startup and its detailed AI-generated profile for StartupWiki.
- */
-
 export interface Startup {
-  id: string; // slug-friendly URL or UUID
+  id: string;
   name: string;
   industry: string;
   tagline: string;
   elevatorPitch: string;
-  logoEmoji: string; // Emoji character representing the startup
+  logoEmoji: string;
   websiteUrl?: string;
   foundedYear: string;
   location: string;
   founders: string[];
-  lastUpdated: string; // ISO datetime string
+  lastUpdated: string;
   profile: StartupProfile;
   agentLogs?: AgentLogEntry[];
   createdBy?: string;
   creatorEmail?: string;
-  logoImage?: string; // data URL or uploaded image path for company logo
-  bannerImage?: string; // data URL or uploaded image path for banner
+  logoImage?: string;
+  bannerImage?: string;
 }
 
 export interface AgentLogEntry {
-  type: "system" | "research" | "sandbox" | "debate" | "synthesis";
+  type: string;
   agent: string;
   message: string;
   timestamp: string;
-  metadata?: {
-    query?: string;
-    sources?: { title: string; url: string }[];
-    code?: string;
-    output?: string;
-    expression?: string;
-  };
+  metadata?: any;
 }
 
 export interface StartupProfile {
-  summary: string; // A concise overview paragraph
-  editorialSpotlight: {
-    paragraphs: string[];
-    verdict: string;
+  header: {
+    logo: string;
+    name: string;
+    tagline: string;
+    foundedYear: string;
+    hq: string;
+    employeeCount: string;
+    website: string;
+    stage: string;
   };
-  features: FeatureItem[];
-  metrics: StartupMetric[]; // exactly 6 items
-  swotAnalysis: SWOTAnalysis;
-  bullCase: string[];
-  bearCase: string[];
-  competitors: CompetitorAnalysis[];
-  timeline: Milestone[];
-  team: TeamMember[];
-  fundingRounds: FundingRound[];
-  news: NewsArticle[];
-  businessModel: BusinessModel; // kept for compatibility / backward stability
-  marketSize?: MarketSizeInfo;
-  unitEconomics?: UnitEconomicsInfo;
-  riskMitigation?: RiskItem[];
-  goToMarket?: GoToMarketInfo;
-  capitalAllocation?: AllocationItem[];
-  sources?: { title: string; url: string; type: string }[];
-  
-  founded_year_confidence?: string;
-  founded_year_source?: string;
-  founded_year_quote?: string;
-  total_funding_confidence?: string;
-  total_funding_source?: string;
-  total_funding_quote?: string;
-  founders_confidence?: string;
-  founders_source?: string;
-  founders_quote?: string;
-  headquarters_confidence?: string;
-  headquarters_source?: string;
-  headquarters_quote?: string;
-  revenue_model_confidence?: string;
-  revenue_model_source?: string;
-  revenue_model_quote?: string;
-  jobs?: JobPosition[];
-}
+  theTake: string;
+  quickStats: Array<{ label: string; value: string; verified: boolean }>;
+  about: string;
+  latestSignal: Array<{ headline: string; abstract: string; publisher: string; date: string; url: string }>;
 
-export interface JobPosition {
-  title: string;
-  department: string;
-  location: string;
-  salaryRange?: string;
-  description: string;
-  url?: string;
-}
+  fundingRounds: Array<{
+    date: string;
+    roundType: string;
+    amount: string;
+    leadInvestors: string;
+    valuationAtRound: string;
+    sourceUrl: string;
+  }>;
+  valuationHistory: Array<{ round: string; valuation: string; date: string }>;
+  keyFinancialMetrics: { grossMargin: string; ltvCac: string; paybackPeriod: string; arr: string };
+  revenueStatus: { text: string; sourced: boolean; source?: string };
+  capTableSummary: Array<{ investor: string; tier: string; notes: string }>;
 
-export interface MarketSizeInfo {
-  tam: string;
-  sam: string;
-  som: string;
-  cagr: string;
-  growthDrivers: string[];
-}
+  investorCards: Array<{
+    firmName: string;
+    tier: string;
+    roundsParticipated: string[];
+    totalEstimatedCheck: string;
+    fundStageFocus: string;
+    profileUrl: string;
+  }>;
+  roundByRound: Array<{ round: string; investors: Array<{ name: string; role: string }> }>;
+  notableAngels: Array<{ name: string; background: string; linkedInUrl: string }>;
 
-export interface UnitEconomicsInfo {
-  expectedLtv: string;
-  cac: string;
-  paybackPeriodMonths: string;
-  grossMarginPercent: string;
-  monthlyBurnRate: string;
-  runwayMonths: string;
-}
+  products: Array<{
+    name: string;
+    description: string;
+    category: string;
+    deploymentStatus: string;
+    longDescription?: string;
+    keySpecs?: string;
+    knownCustomers?: string[];
+    differentiators?: string;
+  }>;
+  pricingModel: string;
+  integrationEcosystem: string[];
 
-export interface RiskItem {
-  riskCategory: string; // e.g. "Technology", "Regulatory", "Execution"
-  threatDescription: string;
-  mitigationTactic: string;
-}
+  techStack: Array<{ category: string; technologies: string[] }>;
+  coreIP: {
+    patents: Array<{ title: string; status: string; url?: string }>;
+    proprietarySystems: string[];
+    keyClaims: string[];
+  };
+  rdPosture: {
+    approach: string;
+    openSourceContributions: string[];
+    researchPublications: string[];
+    universityPartnerships: string[];
+  };
+  engineeringSignal: {
+    headcount: string;
+    growthRate: string;
+    notableHires: string[];
+    notableDepartures: string[];
+  };
+  differentiationFlags: { technicallyNovel: string[]; commerciallyPositioned: string[] };
 
-export interface GoToMarketInfo {
-  targetSegments: string[];
-  channels: string[];
-  salesCycle: string;
-  description: string;
-}
+  marketSize: { tam: string; sam: string; som: string };
+  marketDrivers: string[];
+  competitiveMatrix: Array<{
+    name: string;
+    type: string;
+    funding: string;
+    headcount: string;
+    keyDifferentiator: string;
+    moatSummary: string;
+  }>;
+  riskRegister: Array<{
+    category: string;
+    description: string;
+    mitigation: string;
+    severity: string;
+    confidence: string;
+  }>;
+  regulatoryEnvironment: {
+    relevantLaws: string[];
+    oversightBodies: string[];
+    pendingLegislation: string[];
+    notes: string;
+  };
 
-export interface AllocationItem {
-  category: string; // e.g., "R&D", "Sales & Marketing", "Operations"
-  percentage: string; // e.g., "40%"
-  details: string;
-}
+  leadership: Array<{
+    name: string;
+    title: string;
+    initials: string;
+    background: string;
+    linkedInUrl: string;
+  }>;
+  boardOfDirectors: Array<{
+    name: string;
+    title: string;
+    affiliation: string;
+    isInvestorSeat: boolean;
+  }>;
+  keyHiresDepartures: {
+    notableHires: Array<{ name: string; title: string; date: string; previousCompany?: string }>;
+    notableDepartures: Array<{ name: string; title: string; date: string }>;
+  };
+  orgSizeByFunction: Array<{ function: string; percentage: string }>;
 
-export interface FeatureItem {
-  name: string;
-  description: string;
-}
+  gtmMotion: string;
+  targetCustomerSegments: Array<{ segment: string; tags: string[] }>;
+  distributionChannels: string[];
+  salesCycleSignal: { estimatedCycleLength: string; dealSizeRange: string };
+  knownCustomers: Array<{ name: string; description?: string; isPublic: boolean }>;
+  partnershipEcosystem: Array<{ partner: string; type: string; description: string }>;
 
-export interface StartupMetric {
-  label: string; // e.g., "Funding Stage", "Valuation", "Team Size", "Founded", "Headquarters", "Major Backers"
-  value: string;
-  context?: string; // e.g. "(est.)" or "(approx)"
-}
+  timeline: Array<{
+    date: string;
+    event: string;
+    description: string;
+    sourceUrl: string;
+    category: string;
+  }>;
 
-export interface SWOTAnalysis {
-  strengths: string[];
-  weaknesses: string[];
-  opportunities: string[];
-  threats: string[];
-}
+  news: Array<{
+    headline: string;
+    source: string;
+    date: string;
+    summary: string;
+    url: string;
+    categories: string[];
+    isUnverified: boolean;
+  }>;
 
-export interface CompetitorAnalysis {
-  name: string;
-  description: string;
-  differentiation: string; // Strategic Differentiation
-}
+  sources: Array<{
+    claim: string;
+    sourceName: string;
+    url: string;
+    dateAccessed: string;
+    verified: boolean;
+  }>;
 
-export interface Milestone {
-  date: string; // e.g., "Jun 2024"
-  event: string; // e.g., "Dream Machine goes viral"
-  description: string; // Context copy
-}
-
-export interface TeamMember {
-  name: string;
-  role: string;
-  bioSnippet: string;
-  linkedinUrl?: string; // professional link
-}
-
-export interface FundingRound {
-  roundName: string; // e.g. "Series A"
-  amount: string; // e.g. "$12,000,000"
-  date: string; // e.g. "Jan 2024"
-  leadInvestors: string; // e.g. "Sequoia Capital"
-}
-
-export interface NewsArticle {
-  headline: string;
-  abstract: string;
-  publisher: string;
-  date: string;
-  url?: string;
-}
-
-export interface BusinessModel {
-  revenueStreams: string[];
-  customerSegments: string[];
-  pricingStrategy: string;
+  jobs: string;
 }
 
 export interface PendingSubmission {

@@ -143,14 +143,14 @@ const GROUNDING_KNOWLEDGE_BASE: Record<string, any> = {
 const app = express();
 const PORT = 3000;
 
-app.use(express.json({ limit: "25mb" }));
-app.use("/uploads", express.static(UPLOADS_DIR));
-
 const UPLOADS_DIR = path.join(process.cwd(), "uploads");
 
 if (!fs.existsSync(UPLOADS_DIR)) {
   fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 }
+
+app.use(express.json({ limit: "25mb" }));
+app.use("/uploads", express.static(UPLOADS_DIR));
 
 const DATA_FILE = path.join(process.cwd(), "startups.json");
 
@@ -1330,296 +1330,232 @@ ${text}`;
   }
 }
 
-// Ensure startup profile data perfectly conforms to typing schemas
 function sanitizeStartupProfile(raw: any): any {
-  if (!raw || typeof raw !== "object") {
-    raw = {};
-  }
+  if (!raw || typeof raw !== "object") raw = {};
+  const safeArr = (a: any): any[] => Array.isArray(a) ? a : [];
+  const safeStr = (v: any, def: string = "") => typeof v === "string" ? v : def;
+  const safeStrArr = (a: any): string[] => safeArr(a).map(v => String(v ?? ""));
+  const safeBool = (v: any, def: boolean = false): boolean => typeof v === "boolean" ? v : def;
 
-  const safeArray = (arr: any): any[] => {
-    if (Array.isArray(arr)) return arr;
-    if (arr && typeof arr === "object") {
-      try {
-        const values = Object.values(arr);
-        if (values.length > 0) return values;
-      } catch {}
-    }
-    return [];
-  };
-
-  const safeArrayOfStrings = (arr: any): string[] => {
-    return safeArray(arr).map(item => String(item || ""));
-  };
-
-  const summary = typeof raw.summary === "string" && raw.summary.trim() !== ""
-    ? raw.summary
-    : "An emerging startup focused on technological innovation and market growth.";
-
-  const editorialRaw = raw.editorialSpotlight || {};
-  const editorialSpotlight = {
-    paragraphs: safeArrayOfStrings(editorialRaw.paragraphs).length > 0
-      ? safeArrayOfStrings(editorialRaw.paragraphs)
-      : ["No description available."],
-    verdict: typeof editorialRaw.verdict === "string" && editorialRaw.verdict.trim() !== ""
-      ? editorialRaw.verdict
-      : "Highly promising early stage profile."
-  };
-
-  let metrics = raw.metrics;
-  if (metrics && typeof metrics === "object" && !Array.isArray(metrics)) {
-    try {
-      metrics = Object.entries(metrics).map(([key, val]) => {
-        if (val && typeof val === "object") {
-          return {
-            label: String(key),
-            value: String((val as any).value || (val as any).amount || JSON.stringify(val)),
-            context: String((val as any).context || "")
-          };
-        }
-        return {
-          label: String(key),
-          value: String(val),
-          context: ""
-        };
-      });
-    } catch {
-      metrics = [];
-    }
-  }
-
-  let metricsArr = safeArray(metrics).map((item: any) => {
-    if (item && typeof item === "object") {
-      return {
-        label: String(item.label || item.name || "METRIC"),
-        value: String(item.value || item.amount || "Not disclosed"),
-        context: String(item.context || "")
-      };
-    }
-    return {
-      label: "METRIC",
-      value: String(item || "Not disclosed"),
-      context: ""
-    };
-  });
-
-  if (metricsArr.length === 0) {
-    metricsArr = [
-      { label: "STAGE", value: raw.founded_year_confidence === "VERIFIED" ? "Verified" : "Early Stage", context: "" },
-      { label: "VALUATION", value: "Not disclosed", context: "" },
-      { label: "MEMBERS", value: "Not disclosed", context: "" },
-      { label: "FOUNDERS", value: "Not disclosed", context: "" },
-      { label: "HQ", value: "Not disclosed", context: "" },
-      { label: "BACKERS", value: "Not disclosed", context: "" }
-    ];
-  }
-
-  const features = safeArray(raw.features).map((item: any) => {
-    if (item && typeof item === "object") {
-      return {
-        name: String(item.name || item.title || "Feature Item"),
-        description: String(item.description || "Proprietary technology integration.")
-      };
-    }
-    return {
-      name: "Feature Item",
-      description: String(item || "Proprietary technology integration.")
-    };
-  });
-
-  const swotRaw = raw.swotAnalysis || {};
-  const swotAnalysis = {
-    strengths: safeArrayOfStrings(swotRaw.strengths).length > 0 ? safeArrayOfStrings(swotRaw.strengths) : ["Strong foundational core"],
-    weaknesses: safeArrayOfStrings(swotRaw.weaknesses).length > 0 ? safeArrayOfStrings(swotRaw.weaknesses) : ["Early brand presence"],
-    opportunities: safeArrayOfStrings(swotRaw.opportunities).length > 0 ? safeArrayOfStrings(swotRaw.opportunities) : ["Market segment expansion"],
-    threats: safeArrayOfStrings(swotRaw.threats).length > 0 ? safeArrayOfStrings(swotRaw.threats) : ["Competitive landscape pressure"]
-  };
-
-  const bullCase = safeArrayOfStrings(raw.bullCase).length > 0 ? safeArrayOfStrings(raw.bullCase) : ["High market demand drives fast scalable user operations."];
-  const bearCase = safeArrayOfStrings(raw.bearCase).length > 0 ? safeArrayOfStrings(raw.bearCase) : ["Intense competition from bigger incumbents might limit early traction."];
-
-  const competitors = safeArray(raw.competitors).map((item: any) => {
-    if (item && typeof item === "object") {
-      return {
-        name: String(item.name || "Competitor"),
-        description: String(item.description || "Active industry incumbent."),
-        differentiation: String(item.differentiation || item.advantage || "Modern flexible cloud native stack.")
-      };
-    }
-    return {
-      name: "Competitor",
-      description: "Active industry incumbent.",
-      differentiation: String(item || "Modern flexible cloud native stack.")
-    };
-  });
-
-  const timeline = safeArray(raw.timeline).map((item: any) => {
-    if (item && typeof item === "object") {
-      return {
-        date: String(item.date || item.year || "Founding"),
-        event: String(item.event || item.title || "Milestone"),
-        description: String(item.description || "Startup operations initialized.")
-      };
-    }
-    return {
-      date: "Founding",
-      event: "Milestone",
-      description: String(item || "Startup operations initialized.")
-    };
-  });
-
-  const team = safeArray(raw.team).map((item: any) => {
-    if (item && typeof item === "object") {
-      return {
-        name: String(item.name || "Founding Member"),
-        role: String(item.role || "Co-Founder"),
-        bioSnippet: String(item.bioSnippet || item.bio || item.description || "Experienced sector visionary driving execution."),
-        linkedinUrl: String(item.linkedinUrl || "")
-      };
-    }
-    return {
-      name: "Founding Member",
-      role: "Co-Founder",
-      bioSnippet: String(item || "Experienced sector visionary driving execution."),
-      linkedinUrl: ""
-    };
-  });
-
-  const fundingRounds = safeArray(raw.fundingRounds).map((item: any) => {
-    if (item && typeof item === "object") {
-      return {
-        roundName: String(item.roundName || item.round || "Seed Round"),
-        amount: String(item.amount || "Not disclosed"),
-        date: String(item.date || "Not disclosed"),
-        leadInvestors: String(item.leadInvestors || item.investors || "Undisclosed")
-      };
-    }
-    return {
-      roundName: "Seed Round",
-      amount: String(item || "Not disclosed"),
-      date: "Not disclosed",
-      leadInvestors: "Undisclosed"
-    };
-  });
-
-  const news = safeArray(raw.news).map((item: any) => {
-    if (item && typeof item === "object") {
-      return {
-        headline: String(item.headline || item.title || "Operations Update"),
-        abstract: String(item.abstract || item.summary || item.description || "Startup announces new features and service rollout."),
-        publisher: String(item.publisher || item.source || "StartupNews"),
-        date: String(item.date || "Recent"),
-        url: String(item.url || "")
-      };
-    }
-    return {
-      headline: "Operations Update",
-      abstract: String(item || "Startup announces new features and service rollout."),
-      publisher: "StartupNews",
-      date: "Recent",
-      url: ""
-    };
-  });
-
-  const bmRaw = raw.businessModel || {};
-  const businessModel = {
-    revenueStreams: safeArrayOfStrings(bmRaw.revenueStreams).length > 0 ? safeArrayOfStrings(bmRaw.revenueStreams) : ["Subscription fees"],
-    customerSegments: safeArrayOfStrings(bmRaw.customerSegments).length > 0 ? safeArrayOfStrings(bmRaw.customerSegments) : ["SMB and Enterprise"],
-    pricingStrategy: typeof bmRaw.pricingStrategy === "string" && bmRaw.pricingStrategy.trim() !== "" ? bmRaw.pricingStrategy : "Value-based pricing model"
-  };
-
-  const msRaw = raw.marketSize || {};
-  const marketSize = {
-    tam: typeof msRaw.tam === "string" ? msRaw.tam : "Not disclosed",
-    sam: typeof msRaw.sam === "string" ? msRaw.sam : "Not disclosed",
-    som: typeof msRaw.som === "string" ? msRaw.som : "Not disclosed",
-    cagr: typeof msRaw.cagr === "string" ? msRaw.cagr : "Not disclosed",
-    growthDrivers: safeArrayOfStrings(msRaw.growthDrivers).length > 0 ? safeArrayOfStrings(msRaw.growthDrivers) : ["Digital transformation"]
-  };
-
-  const ueRaw = raw.unitEconomics || {};
-  const unitEconomics = {
-    expectedLtv: typeof ueRaw.expectedLtv === "string" ? ueRaw.expectedLtv : "Not disclosed",
-    cac: typeof ueRaw.cac === "string" ? ueRaw.cac : "Not disclosed",
-    paybackPeriodMonths: typeof ueRaw.paybackPeriodMonths === "string" ? ueRaw.paybackPeriodMonths : "Not disclosed",
-    grossMarginPercent: typeof ueRaw.grossMarginPercent === "string" ? ueRaw.grossMarginPercent : "Not disclosed",
-    monthlyBurnRate: typeof ueRaw.monthlyBurnRate === "string" ? ueRaw.monthlyBurnRate : "Not disclosed",
-    runwayMonths: typeof ueRaw.runwayMonths === "string" ? ueRaw.runwayMonths : "Not disclosed"
-  };
-
-  const riskMitigation = safeArray(raw.riskMitigation).map((item: any) => {
-    if (item && typeof item === "object") {
-      return {
-        riskCategory: String(item.riskCategory || "Execution"),
-        threatDescription: String(item.threatDescription || "Intense marketplace competition."),
-        mitigationTactic: String(item.mitigationTactic || "Continuous product differentiation.")
-      };
-    }
-    return {
-      riskCategory: "Execution",
-      threatDescription: "Competitive pressure",
-      mitigationTactic: String(item || "Keep executing.")
-    };
-  });
-
-  const gtmRaw = raw.goToMarket || {};
-  const goToMarket = {
-    targetSegments: safeArrayOfStrings(gtmRaw.targetSegments).length > 0 ? safeArrayOfStrings(gtmRaw.targetSegments) : ["Enterprise clients"],
-    channels: safeArrayOfStrings(gtmRaw.channels).length > 0 ? safeArrayOfStrings(gtmRaw.channels) : ["Direct B2B Sales"],
-    salesCycle: typeof gtmRaw.salesCycle === "string" ? gtmRaw.salesCycle : "Not disclosed",
-    description: typeof gtmRaw.description === "string" ? gtmRaw.description : "Inbound and outbound marketing channels."
-  };
+  const s = (obj: any, key: string, def: any) =>
+    obj && typeof obj[key] !== "undefined" ? obj[key] : def;
 
   return {
-    logoEmoji: typeof raw.logoEmoji === "string" ? raw.logoEmoji : "🚀",
-    summary,
-    editorialSpotlight,
-    metrics: metricsArr,
-    features,
-    swotAnalysis,
-    bullCase,
-    bearCase,
-    competitors,
-    timeline,
-    team,
-    fundingRounds,
-    news,
-    businessModel,
-    marketSize,
-    unitEconomics,
-    riskMitigation,
-    goToMarket,
-    news_model_confidence: typeof raw.news_model_confidence === "string" ? raw.news_model_confidence : "NOT_FOUND",
-    founded_year_confidence: typeof raw.founded_year_confidence === "string" ? raw.founded_year_confidence : "NOT_FOUND",
-    founded_year_source: raw.founded_year_source,
-    founded_year_quote: raw.founded_year_quote,
-    total_funding_confidence: raw.total_funding_confidence,
-    total_funding_source: raw.total_funding_source,
-    total_funding_quote: raw.total_funding_quote,
-    founders_confidence: raw.founders_confidence,
-    founders_source: raw.founders_source,
-    founders_quote: raw.founders_quote,
-    headquarters_confidence: raw.headquarters_confidence,
-    headquarters_source: raw.headquarters_source,
-    headquarters_quote: raw.headquarters_quote,
-    revenue_model_confidence: raw.revenue_model_confidence,
-    revenue_model_source: raw.revenue_model_source,
-    revenue_model_quote: raw.revenue_model_quote,
-    sources: safeArray(raw.sources),
-    jobs: safeArray(raw.jobs),
-    capitalAllocation: safeArray(raw.capitalAllocation).map((item: any) => {
-      if (item && typeof item === "object") {
-        return {
-          category: String(item.category || item.name || "Operations"),
-          percentage: String(item.percentage || item.share || "0%"),
-          details: String(item.details || item.description || "General operational funding allocation.")
-        };
-      }
-      return {
-        category: "Operations",
-        percentage: "0%",
-        details: String(item || "General operational funding allocation.")
-      };
-    })
+    header: {
+      logo: s(raw.header, "logo", raw.logoEmoji || ""),
+      name: s(raw.header, "name", ""),
+      tagline: s(raw.header, "tagline", ""),
+      foundedYear: s(raw.header, "foundedYear", ""),
+      hq: s(raw.header, "hq", ""),
+      employeeCount: s(raw.header, "employeeCount", ""),
+      website: s(raw.header, "website", ""),
+      stage: s(raw.header, "stage", ""),
+    },
+    theTake: safeStr(raw.theTake, "No editorial verdict available."),
+    quickStats: safeArr(raw.quickStats).map((q: any) => ({
+      label: safeStr(q.label, "Metric"),
+      value: safeStr(q.value, "—"),
+      verified: safeBool(q.verified, false),
+    })),
+    about: safeStr(raw.about, "No company description available."),
+    latestSignal: safeArr(raw.latestSignal).map((n: any) => ({
+      headline: safeStr(n.headline, "News"),
+      abstract: safeStr(n.abstract, ""),
+      publisher: safeStr(n.publisher, ""),
+      date: safeStr(n.date, ""),
+      url: safeStr(n.url, ""),
+    })),
+    fundingRounds: safeArr(raw.fundingRounds).map((r: any) => ({
+      date: safeStr(r.date, ""),
+      roundType: safeStr(r.roundType, r.roundName || ""),
+      amount: safeStr(r.amount, ""),
+      leadInvestors: safeStr(r.leadInvestors, ""),
+      valuationAtRound: safeStr(r.valuationAtRound, ""),
+      sourceUrl: safeStr(r.sourceUrl, ""),
+    })),
+    valuationHistory: safeArr(raw.valuationHistory).map((v: any) => ({
+      round: safeStr(v.round, ""),
+      valuation: safeStr(v.valuation, ""),
+      date: safeStr(v.date, ""),
+    })),
+    keyFinancialMetrics: {
+      grossMargin: safeStr(s(raw.keyFinancialMetrics, "grossMargin", ""), "—"),
+      ltvCac: safeStr(s(raw.keyFinancialMetrics, "ltvCac", ""), "—"),
+      paybackPeriod: safeStr(s(raw.keyFinancialMetrics, "paybackPeriod", ""), "—"),
+      arr: safeStr(s(raw.keyFinancialMetrics, "arr", ""), "—"),
+    },
+    revenueStatus: {
+      text: safeStr(s(raw.revenueStatus, "text", ""), "No public revenue disclosed"),
+      sourced: safeBool(s(raw.revenueStatus, "sourced", false)),
+      source: safeStr(s(raw.revenueStatus, "source", ""), ""),
+    },
+    capTableSummary: safeArr(raw.capTableSummary).map((c: any) => ({
+      investor: safeStr(c.investor, ""),
+      tier: safeStr(c.tier, ""),
+      notes: safeStr(c.notes, ""),
+    })),
+    investorCards: safeArr(raw.investorCards).map((c: any) => ({
+      firmName: safeStr(c.firmName, ""),
+      tier: safeStr(c.tier, ""),
+      roundsParticipated: safeStrArr(c.roundsParticipated),
+      totalEstimatedCheck: safeStr(c.totalEstimatedCheck, ""),
+      fundStageFocus: safeStr(c.fundStageFocus, ""),
+      profileUrl: safeStr(c.profileUrl, ""),
+    })),
+    roundByRound: safeArr(raw.roundByRound).map((r: any) => ({
+      round: safeStr(r.round, ""),
+      investors: safeArr(r.investors).map((i: any) => ({
+        name: safeStr(i.name, ""),
+        role: safeStr(i.role, ""),
+      })),
+    })),
+    notableAngels: safeArr(raw.notableAngels).map((a: any) => ({
+      name: safeStr(a.name, ""),
+      background: safeStr(a.background, ""),
+      linkedInUrl: safeStr(a.linkedInUrl, ""),
+    })),
+    products: safeArr(raw.products).map((p: any) => ({
+      name: safeStr(p.name, "Product"),
+      description: safeStr(p.description, ""),
+      category: safeStr(p.category, "software"),
+      deploymentStatus: safeStr(p.deploymentStatus, "live"),
+      longDescription: safeStr(p.longDescription, ""),
+      keySpecs: safeStr(p.keySpecs, ""),
+      knownCustomers: safeStrArr(p.knownCustomers),
+      differentiators: safeStr(p.differentiators, ""),
+    })),
+    pricingModel: safeStr(raw.pricingModel, "Not disclosed"),
+    integrationEcosystem: safeStrArr(raw.integrationEcosystem),
+    techStack: safeArr(raw.techStack).map((t: any) => ({
+      category: safeStr(t.category, ""),
+      technologies: safeStrArr(t.technologies),
+    })),
+    coreIP: {
+      patents: safeArr(s(raw.coreIP, "patents", [])).map((p: any) => ({
+        title: safeStr(p.title, ""),
+        status: safeStr(p.status, ""),
+        url: safeStr(p.url, ""),
+      })),
+      proprietarySystems: safeStrArr(s(raw.coreIP, "proprietarySystems", [])),
+      keyClaims: safeStrArr(s(raw.coreIP, "keyClaims", [])),
+    },
+    rdPosture: {
+      approach: safeStr(s(raw.rdPosture, "approach", ""), "Internal"),
+      openSourceContributions: safeStrArr(s(raw.rdPosture, "openSourceContributions", [])),
+      researchPublications: safeStrArr(s(raw.rdPosture, "researchPublications", [])),
+      universityPartnerships: safeStrArr(s(raw.rdPosture, "universityPartnerships", [])),
+    },
+    engineeringSignal: {
+      headcount: safeStr(s(raw.engineeringSignal, "headcount", ""), "—"),
+      growthRate: safeStr(s(raw.engineeringSignal, "growthRate", ""), "—"),
+      notableHires: safeStrArr(s(raw.engineeringSignal, "notableHires", [])),
+      notableDepartures: safeStrArr(s(raw.engineeringSignal, "notableDepartures", [])),
+    },
+    differentiationFlags: {
+      technicallyNovel: safeStrArr(s(raw.differentiationFlags, "technicallyNovel", [])),
+      commerciallyPositioned: safeStrArr(s(raw.differentiationFlags, "commerciallyPositioned", [])),
+    },
+    marketSize: {
+      tam: safeStr(s(raw.marketSize, "tam", ""), "Not disclosed"),
+      sam: safeStr(s(raw.marketSize, "sam", ""), "Not disclosed"),
+      som: safeStr(s(raw.marketSize, "som", ""), "Not disclosed"),
+    },
+    marketDrivers: safeStrArr(raw.marketDrivers),
+    competitiveMatrix: safeArr(raw.competitiveMatrix).map((c: any) => ({
+      name: safeStr(c.name, "Competitor"),
+      type: safeStr(c.type, "direct"),
+      funding: safeStr(c.funding, "—"),
+      headcount: safeStr(c.headcount, "—"),
+      keyDifferentiator: safeStr(c.keyDifferentiator, ""),
+      moatSummary: safeStr(c.moatSummary, ""),
+    })),
+    riskRegister: safeArr(raw.riskRegister).map((r: any) => ({
+      category: safeStr(r.category, "Execution"),
+      description: safeStr(r.description, ""),
+      mitigation: safeStr(r.mitigation, ""),
+      severity: safeStr(r.severity, "medium"),
+      confidence: safeStr(r.confidence, "unverified"),
+    })),
+    regulatoryEnvironment: {
+      relevantLaws: safeStrArr(s(raw.regulatoryEnvironment, "relevantLaws", [])),
+      oversightBodies: safeStrArr(s(raw.regulatoryEnvironment, "oversightBodies", [])),
+      pendingLegislation: safeStrArr(s(raw.regulatoryEnvironment, "pendingLegislation", [])),
+      notes: safeStr(s(raw.regulatoryEnvironment, "notes", ""), ""),
+    },
+    leadership: safeArr(raw.leadership).map((l: any) => ({
+      name: safeStr(l.name, "Executive"),
+      title: safeStr(l.title, ""),
+      initials: safeStr(l.initials, l.name ? l.name.split(" ").map((s: string) => s[0]).join("").toUpperCase() : "?"),
+      background: safeStr(l.background, ""),
+      linkedInUrl: safeStr(l.linkedInUrl, ""),
+    })),
+    boardOfDirectors: safeArr(raw.boardOfDirectors).map((b: any) => ({
+      name: safeStr(b.name, ""),
+      title: safeStr(b.title, ""),
+      affiliation: safeStr(b.affiliation, ""),
+      isInvestorSeat: safeBool(b.isInvestorSeat, false),
+    })),
+    keyHiresDepartures: {
+      notableHires: safeArr(s(raw.keyHiresDepartures, "notableHires", [])).map((h: any) => ({
+        name: safeStr(h.name, ""),
+        title: safeStr(h.title, ""),
+        date: safeStr(h.date, ""),
+        previousCompany: safeStr(h.previousCompany, ""),
+      })),
+      notableDepartures: safeArr(s(raw.keyHiresDepartures, "notableDepartures", [])).map((d: any) => ({
+        name: safeStr(d.name, ""),
+        title: safeStr(d.title, ""),
+        date: safeStr(d.date, ""),
+      })),
+    },
+    orgSizeByFunction: safeArr(raw.orgSizeByFunction).map((o: any) => ({
+      function: safeStr(o.function, "General"),
+      percentage: safeStr(o.percentage, "—"),
+    })),
+    gtmMotion: safeStr(raw.gtmMotion, "Not disclosed"),
+    targetCustomerSegments: safeArr(raw.targetCustomerSegments).map((s: any) => ({
+      segment: safeStr(s.segment, ""),
+      tags: safeStrArr(s.tags),
+    })),
+    distributionChannels: safeStrArr(raw.distributionChannels),
+    salesCycleSignal: {
+      estimatedCycleLength: safeStr(s(raw.salesCycleSignal, "estimatedCycleLength", ""), "—"),
+      dealSizeRange: safeStr(s(raw.salesCycleSignal, "dealSizeRange", ""), "—"),
+    },
+    knownCustomers: safeArr(raw.knownCustomers).map((c: any) => ({
+      name: safeStr(c.name, ""),
+      description: safeStr(c.description, ""),
+      isPublic: safeBool(c.isPublic, false),
+    })),
+    partnershipEcosystem: safeArr(raw.partnershipEcosystem).map((p: any) => ({
+      partner: safeStr(p.partner, ""),
+      type: safeStr(p.type, ""),
+      description: safeStr(p.description, ""),
+    })),
+    timeline: safeArr(raw.timeline).map((t: any) => ({
+      date: safeStr(t.date, ""),
+      event: safeStr(t.event, "Milestone"),
+      description: safeStr(t.description, ""),
+      sourceUrl: safeStr(t.sourceUrl, ""),
+      category: safeStr(t.category, "News"),
+    })),
+    news: safeArr(raw.news).map((n: any) => ({
+      headline: safeStr(n.headline, "News"),
+      source: safeStr(n.source, n.publisher || ""),
+      date: safeStr(n.date, ""),
+      summary: safeStr(n.summary, n.abstract || ""),
+      url: safeStr(n.url, ""),
+      categories: safeStrArr(n.categories),
+      isUnverified: safeBool(n.isUnverified, false),
+    })),
+    sources: safeArr(raw.sources).map((s: any) => ({
+      claim: safeStr(s.claim, ""),
+      sourceName: safeStr(s.sourceName, s.title || ""),
+      url: safeStr(s.url, ""),
+      dateAccessed: safeStr(s.dateAccessed, ""),
+      verified: safeBool(s.verified, false),
+    })),
+    jobs: safeStr(raw.jobs, ""),
   };
 }
 
@@ -1665,250 +1601,7 @@ function extractJSBlocks(text: string): string[] {
   return blocks;
 }
 
-const Type = {
-  OBJECT: "object",
-  STRING: "string",
-  ARRAY: "array"
-};
-
-// Define the Gemini output JSON schema for modern profile
-const startupProfileSchema = {
-  type: Type.OBJECT,
-  properties: {
-    logoEmoji: {
-      type: Type.STRING,
-      description: "A single representative emoji symbolizing this startup."
-    },
-    summary: {
-      type: Type.STRING,
-      description: "A professional, concise 2-3 sentence overview of the company, its mission, and its core innovation."
-    },
-    editorialSpotlight: {
-      type: Type.OBJECT,
-      description: "A comprehensive, high-editorial spotlight containing paragraphs and a short authoritative verdict sentence.",
-      properties: {
-        paragraphs: {
-          type: Type.ARRAY,
-          items: { type: Type.STRING },
-          description: "2-3 highly detailed paragraphs of deep profile narratives and background stories."
-        },
-        verdict: {
-          type: Type.STRING,
-          description: "An inline short verdict sentence summarizing the core outlook or investment feasibility, starting with the word 'Verdict — '."
-        }
-      },
-      required: ["paragraphs", "verdict"]
-    },
-    metrics: {
-      type: Type.ARRAY,
-      description: "Exactly 6 highly relevant metrics characterizing the startup (e.g. Funding Stage, Estimated Valuation, Team Size, Found Date, headquarters, key investors).",
-      items: {
-        type: Type.OBJECT,
-        properties: {
-          label: { type: Type.STRING, description: "e.g. 'STAGE', 'VALUATION', 'MEMBERS', 'FOUNDERS', 'HQ', 'BACKERS'" },
-          value: { type: Type.STRING, description: "e.g., 'Series B', '$450M', '300+', 'John & Jack', 'New York, NY', 'Sequoia, YC'" },
-          context: { type: Type.STRING, description: "An optional small context sub-label indicator (e.g. '(approx)', '(est.)', '(active)')" }
-        },
-        required: ["label", "value"]
-      }
-    },
-    features: {
-      type: Type.ARRAY,
-      description: "List of exactamente 4 major technological features or product capabilities.",
-      items: {
-        type: Type.OBJECT,
-        properties: {
-          name: { type: Type.STRING, description: "Clear and catchy capability name." },
-          description: { type: Type.STRING, description: "1-2 sentences of clean text detailing this feature." }
-        },
-        required: ["name", "description"]
-      }
-    },
-    swotAnalysis: {
-      type: Type.OBJECT,
-      properties: {
-        strengths: { type: Type.ARRAY, items: { type: Type.STRING }, description: "3-4 distinct Strengths" },
-        weaknesses: { type: Type.ARRAY, items: { type: Type.STRING }, description: "3-4 distinct Weaknesses" },
-        opportunities: { type: Type.ARRAY, items: { type: Type.STRING }, description: "3-4 distinct Opportunities" },
-        threats: { type: Type.ARRAY, items: { type: Type.STRING }, description: "3-4 distinct Threats" }
-      },
-      required: ["strengths", "weaknesses", "opportunities", "threats"]
-    },
-    bullCase: {
-      type: Type.ARRAY,
-      items: { type: Type.STRING },
-      description: "3-4 explicit points for the Bull (optimistic outcome) case."
-    },
-    bearCase: {
-      type: Type.ARRAY,
-      items: { type: Type.STRING },
-      description: "3-4 explicit points for the Bear (risk-heavy/skeptical outcome) case."
-    },
-    competitors: {
-      type: Type.ARRAY,
-      description: "List of 2-3 prominent market rivals, detailing their approaches and differentiations.",
-      items: {
-        type: Type.OBJECT,
-        properties: {
-          name: { type: Type.STRING, description: "Name of rival company" },
-          description: { type: Type.STRING, description: "Brief outline of their approach" },
-          differentiation: { type: Type.STRING, description: "What makes our company more appealing or different (Strategic Differentiation)" }
-        },
-        required: ["name", "description", "differentiation"]
-      }
-    },
-    timeline: {
-      type: Type.ARRAY,
-      description: "Timeline tracking key historic and projected milestones (4-5 key milestones).",
-      items: {
-        type: Type.OBJECT,
-        properties: {
-          date: { type: Type.STRING, description: "Clean month year or Q label, e.g. 'Jun 2024', 'Dec 2025' or 'Q3 2026'" },
-          event: { type: Type.STRING, description: "e.g., 'Dream Machine goes viral', 'Series A round closed'" },
-          description: { type: Type.STRING, description: "Brief milestone context details." }
-        },
-        required: ["date", "event", "description"]
-      }
-    },
-    team: {
-      type: Type.ARRAY,
-      description: "Exactly 3 key executive staff or board directors.",
-      items: {
-        type: Type.OBJECT,
-        properties: {
-          name: { type: Type.STRING, description: "Full name" },
-          role: { type: Type.STRING, description: "Corporate role, e.g., Chief Architect, Co-Founder & CEO" },
-          bioSnippet: { type: Type.STRING, description: "Brief professional background or previous company connection." }
-        },
-        required: ["name", "role", "bioSnippet"]
-      }
-    },
-    fundingRounds: {
-      type: Type.ARRAY,
-      description: "List of 3 key investment events / funding rounds.",
-      items: {
-        type: Type.OBJECT,
-        properties: {
-          roundName: { type: Type.STRING, description: "e.g. 'Seed Round', 'Series A', 'Series B'" },
-          amount: { type: Type.STRING, description: "e.g. '$2.5M', '$18M', '$120M'" },
-          date: { type: Type.STRING, description: "Month and Year of the transaction, e.g. 'Jan 2024', 'Sep 2025'" },
-          leadInvestors: { type: Type.STRING, description: "Major VC or Angel lead, e.g. 'Andreessen Horowitz, Founders Fund'" }
-        },
-        required: ["roundName", "amount", "date", "leadInvestors"]
-      }
-    },
-    news: {
-      type: Type.ARRAY,
-      description: "3 highly credible news headline briefings in sector publications.",
-      items: {
-        type: Type.OBJECT,
-        properties: {
-          headline: { type: Type.STRING, description: "Catchy journal headline about product breakthrough, executive hire, or market expansion." },
-          abstract: { type: Type.STRING, description: "Concise summary blurb about the publication context." },
-          publisher: { type: Type.STRING, description: "publisher name, e.g. 'TechCrunch Code', 'VentureBeat', 'Bloomberg Technology'" },
-          date: { type: Type.STRING, description: "Month Day Year format, e.g., 'May 28, 2026'" }
-        },
-        required: ["headline", "abstract", "publisher", "date"]
-      }
-    },
-    businessModel: {
-      type: Type.OBJECT,
-      properties: {
-        revenueStreams: { type: Type.ARRAY, items: { type: Type.STRING } },
-        customerSegments: { type: Type.ARRAY, items: { type: Type.STRING } },
-        pricingStrategy: { type: Type.STRING }
-      },
-      required: ["revenueStreams", "customerSegments", "pricingStrategy"]
-    },
-    marketSize: {
-      type: Type.OBJECT,
-      description: "Market size analysis including TAM, SAM, SOM, CAGR, and Growth Tailwinds.",
-      properties: {
-        tam: { type: Type.STRING, description: "Total Addressable Market size (e.g. '$45B globally by 2030')" },
-        sam: { type: Type.STRING, description: "Serviceable Addressable Market (e.g. '$12B for cloud solutions')" },
-        som: { type: Type.STRING, description: "Serviceable Obtainable Market (e.g. '$1.2B immediate target niche')" },
-        cagr: { type: Type.STRING, description: "Compound Annual Growth Rate of target sector (e.g. '18.4%')" },
-        growthDrivers: { 
-          type: Type.ARRAY, 
-          items: { type: Type.STRING }, 
-          description: "Exactly 3 tailwind growth drivers or systemic triggers" 
-        }
-      },
-      required: ["tam", "sam", "som", "cagr", "growthDrivers"]
-    },
-    unitEconomics: {
-      type: Type.OBJECT,
-      description: "High-grade unit metrics describing operational viability.",
-      properties: {
-        expectedLtv: { type: Type.STRING, description: "Lifetime Value per contract or user (e.g. '$185,005' or '$420')" },
-        cac: { type: Type.STRING, description: "Customer Acquisition Cost (e.g. '$35,000' or '$85')" },
-        paybackPeriodMonths: { type: Type.STRING, description: "CAC payback timeline in months (e.g. '9-12 months')" },
-        grossMarginPercent: { type: Type.STRING, description: "Gross Profit Margin of product (e.g. '78%')" },
-        monthlyBurnRate: { type: Type.STRING, description: "Estimated monthly capital burn rate (e.g. '$120,000/mo')" },
-        runwayMonths: { type: Type.STRING, description: "Runway in months under current burn (e.g. '18-24 months')" }
-      },
-      required: ["expectedLtv", "cac", "paybackPeriodMonths", "grossMarginPercent", "monthlyBurnRate", "runwayMonths"]
-    },
-    riskMitigation: {
-      type: Type.ARRAY,
-      description: "Exactly 3 system-critical risk matrices and corresponding mitigations.",
-      items: {
-        type: Type.OBJECT,
-        properties: {
-          riskCategory: { type: Type.STRING, description: "e.g., 'Regulatory Shift', 'Execution Complexity', 'Key Man Risk'" },
-          threatDescription: { type: Type.STRING, description: "Detailed risk of failure." },
-          mitigationTactic: { type: Type.STRING, description: "Strategic protective countermeasure." }
-        },
-        required: ["riskCategory", "threatDescription", "mitigationTactic"]
-      }
-    },
-    goToMarket: {
-      type: Type.OBJECT,
-      description: "Overview of customer acquisition & distribution.",
-      properties: {
-        targetSegments: { type: Type.ARRAY, items: { type: Type.STRING }, description: "2-3 highly specific customer cohorts" },
-        channels: { type: Type.ARRAY, items: { type: Type.STRING }, description: "2-3 primary scale channels" },
-        salesCycle: { type: Type.STRING, description: "Typical deal pipeline timeline (e.g., '30-45 Days' or 'Self-serve instantaneous')" },
-        description: { type: Type.STRING, description: "A highly analytical 2-sentence summary of their distribution engine." }
-      },
-      required: ["targetSegments", "channels", "salesCycle", "description"]
-    },
-    capitalAllocation: {
-      type: Type.ARRAY,
-      description: "Exactly 3 distinct functional buckets detailing the use of proceeds from the latest rounds.",
-      items: {
-        type: Type.OBJECT,
-        properties: {
-          category: { type: Type.STRING, description: "Strategic bucket (e.g., 'Core Platform Engineering', 'International Go-To-Market', 'IP & Security Compliance')" },
-          percentage: { type: Type.STRING, description: "Ratio allocated (e.g. '45%', '25%')" },
-          details: { type: Type.STRING, description: "Granular breakdown of staff expansion or infrastructure investment." }
-        },
-        required: ["category", "percentage", "details"]
-      }
-    }
-  },
-  required: [
-    "logoEmoji",
-    "summary",
-    "editorialSpotlight",
-    "metrics",
-    "features",
-    "swotAnalysis",
-    "bullCase",
-    "bearCase",
-    "competitors",
-    "timeline",
-    "team",
-    "fundingRounds",
-    "news",
-    "businessModel",
-    "marketSize",
-    "unitEconomics",
-    "riskMitigation",
-    "goToMarket",
-    "capitalAllocation"
-  ]
-};
+const Type = { OBJECT: "object", STRING: "string", ARRAY: "array" };
 
 // --- WEB SEARCH AND SANDBOX UTILITIES (REDESIGNED ENGINE) ---
 
@@ -2808,138 +2501,126 @@ Structure your bear case as:
         timestamp: new Date().toISOString()
       });
 
-      const finalPrompt = `You are Agent-4, the Lead Editor and Schema Compiler at StartupWiki. Your job is to draft a cohesive spotlight narrative and compile a pristine, investment-grade, error-free encyclopedia record JSON for:
-Startup Name: ${name}
-Industry: ${industry}
-Tagline: ${tagline || ""}
+      const finalPrompt = `You are Agent-4, the Lead Editor and Schema Compiler at StartupWiki.
 
-Peer Material Reports to synthesize:
-- Raw Research Dossiers: ${agent1Output}
-- BULL DEBATE THESIS: ${bullThesis}
-- BEAR DEBATE THESIS: ${bearThesis}
-- Financial Sandbox Projections (computed variables):
-  LTV/CAC Ratio: ${sandboxVars.LTV_CAC_RATIO || "Unknown"}
-  Payback Months: ${sandboxVars.PAYBACK_MONTHS || "Unknown"}
-  Runway Months: ${sandboxVars.RUNWAY_MONTHS || "Unknown"}
-  TAM: ${sandboxVars.TAM_USD_BILLIONS || "Unknown"} Billion USD
-  SAM: ${sandboxVars.SAM_USD_BILLIONS || "Unknown"} Billion USD
-  SOM: ${sandboxVars.SOM_USD_MILLIONS || "Unknown"} Million USD
-  Gross Margin %: ${sandboxVars.GROSS_MARGIN_PCT || "Unknown"}%
-  Monthly Burn: $${sandboxVars.MONTHLY_BURN_USD || "Unknown"}
+COMPANY: ${name} | Industry: ${industry} | Tagline: ${tagline || ""}
 
-HARD PROSE CONSTRAINTS:
-- The editorialSpotlight paragraphs must be written in an objective, dry, Economist-style tone. Fully fact-evidenced.
-- Forbidden phrases: "poised to disrupt", "game-changing", "revolutionary", "seamlessly", "robust ecosystem", "paradigm shift", "leverages", "cutting-edge", "world-class", "at its core", "in today's landscape".
-- Output structured JSON matching this schema exactly:
+SOURCE MATERIAL:
+- Research Dossiers: ${agent1Output}
+- BULL DEBATE: ${bullThesis}
+- BEAR DEBATE: ${bearThesis}
+- Financial Projections: LTV/CAC ${sandboxVars.LTV_CAC_RATIO || "?"}, Payback ${sandboxVars.PAYBACK_MONTHS || "?"}mo, Runway ${sandboxVars.RUNWAY_MONTHS || "?"}mo, TAM $${sandboxVars.TAM_USD_BILLIONS || "?"}B, Gross Margin ${sandboxVars.GROSS_MARGIN_PCT || "?"}%, Burn $${sandboxVars.MONTHLY_BURN_USD || "?"}/mo
+
+TONE: Objective, dry, Economist-style. FORBIDDEN phrases: "poised to disrupt", "game-changing", "revolutionary", "seamlessly", "cutting-edge", "world-class", "industry-leading", "best-in-class".
+
+You MUST populate EVERY field below. DO NOT leave arrays empty unless truly unknown. DO NOT use placeholder text like "string". Every string must contain real, sourced content.
+
+Output valid JSON only — no markdown, no comments, no explanation.
 
 {
-  "logoEmoji": "string (single representative emoji)",
-  "summary": "string (STRICTLY ONE simple, objective, news-style sentence - max 25 words. Do NOT write more than one sentence! Absolutely NO quotes inside)",
-  "editorialSpotlight": {
-    "paragraphs": ["string (first detailed paragraph about product and founders)", "string (second paragraph detailing VC debates, bull vs bear metrics)"],
-    "verdict": "string (starts with 'Verdict — ' followed by a dry final assessment)"
+  "header": {
+    "logo": "a single emoji representing the company",
+    "name": "${name}",
+    "tagline": "one-line descriptor",
+    "foundedYear": "YYYY or earliest known year",
+    "hq": "city, country",
+    "employeeCount": "number (e.g. '1,200')",
+    "website": "full URL",
+    "stage": "Seed / Series A / Series B / Series C / Late Stage VC / Public"
   },
-  "metrics": [
-    {"label": "STAGE", "value": "string", "context": "string"},
-    {"label": "VALUATION", "value": "string", "context": "string"},
-    {"label": "MEMBERS", "value": "string", "context": "string"},
-    {"label": "FOUNDERS", "value": "string", "context": "string"},
-    {"label": "HQ", "value": "string", "context": "string"},
-    {"label": "BACKERS", "value": "string", "context": "string"}
+
+  "theTake": "EXACTLY 1 sentence — a crisp, high-signal summary of what this company IS and why it matters. This is the single sentence displayed first to readers.",
+
+  "quickStats": [
+    {"label": "Latest Valuation", "value": "e.g. $5B", "verified": true},
+    {"label": "Last Round", "value": "e.g. $200M Series D", "verified": true},
+    {"label": "Total Funding", "value": "e.g. $500M", "verified": true},
+    {"label": "Headcount", "value": "e.g. 1,200", "verified": true},
+    {"label": "Founded", "value": "e.g. 2019", "verified": true},
+    {"label": "Est. Runway", "value": "e.g. 24 months", "verified": false}
   ],
-  "features": [
-    {"name": "string", "description": "string"},
-    {"name": "string", "description": "string"},
-    {"name": "string", "description": "string"},
-    {"name": "string", "description": "string"}
+  "about": "EXACTLY 2-3 sentences describing what the company does. DO NOT repeat theTake.",
+  "latestSignal": [
+    {"headline": "headline of most recent news article", "abstract": "1-sentence summary", "publisher": "source name", "date": "YYYY-MM-DD", "url": "full URL"},
+    {"headline": "second most recent news article", "abstract": "1-sentence summary", "publisher": "source name", "date": "YYYY-MM-DD", "url": "full URL"}
   ],
-  "swotAnalysis": {
-    "strengths": ["string", "string", "string"],
-    "weaknesses": ["string", "string", "string"],
-    "opportunities": ["string", "string", "string"],
-    "threats": ["string", "string", "string"]
-  },
-  "bullCase": ["string", "string", "string"],
-  "bearCase": ["string", "string", "string"],
-  "competitors": [
-    {"name": "string", "description": "string", "differentiation": "string"},
-    {"name": "string", "description": "string", "differentiation": "string"},
-    {"name": "string", "description": "string", "differentiation": "string"}
-  ],
-  "timeline": [
-    {"date": "string", "event": "string", "description": "string"},
-    {"date": "string", "event": "string", "description": "string"}
-  ],
-  "team": [
-    {"name": "string", "role": "string", "bioSnippet": "string", "linkedinUrl": "string (optional)"},
-    {"name": "string", "role": "string", "bioSnippet": "string", "linkedinUrl": "string (optional)"}
-  ],
+
   "fundingRounds": [
-    {"roundName": "string", "amount": "string", "date": "string", "leadInvestors": "string"},
-    {"roundName": "string", "amount": "string", "date": "string", "leadInvestors": "string"}
+    {"date": "YYYY-MM-DD", "roundType": "Seed / Series A / Series B / etc.", "amount": "$XM", "leadInvestors": "Investor Name(s)", "valuationAtRound": "$XM or 'Undisclosed'", "sourceUrl": "URL"},
+    {"date": "YYYY-MM-DD", "roundType": "Series A", "amount": "$XM", "leadInvestors": "Investor Name(s)", "valuationAtRound": "$XM or 'Undisclosed'", "sourceUrl": "URL"}
   ],
+  "valuationHistory": [{"round": "Series A", "valuation": "$XM", "date": "YYYY-MM-DD"}],
+  "keyFinancialMetrics": {"grossMargin": "e.g. '65%' or 'Undisclosed'", "ltvCac": "e.g. '3.5x' or 'Undisclosed'", "paybackPeriod": "e.g. '12 months' or 'Undisclosed'", "arr": "e.g. '$50M' or 'Undisclosed'"},
+  "revenueStatus": {"text": "clear statement e.g. 'Est. $50M ARR' or 'No public revenue disclosed'", "sourced": true, "source": "URL or 'Estimate based on available data'"},
+  "capTableSummary": [{"investor": "Investor Name", "tier": "Lead / Participant / Founder", "notes": "key context"}],
+
+  "investorCards": [
+    {"firmName": "Investor Firm", "tier": "lead", "roundsParticipated": ["Series A", "Series B"], "totalEstimatedCheck": "$XM", "fundStageFocus": "Early Stage / Growth / Late Stage", "profileUrl": "URL or ''"}
+  ],
+  "roundByRound": [{"round": "Seed", "investors": [{"name": "Investor Name", "role": "Lead / Participant"}]}],
+  "notableAngels": [{"name": "Angel Name", "background": "brief context", "linkedInUrl": "URL or ''"}],
+
+  "products": [
+    {"name": "Product Name", "description": "one-line description", "category": "software", "deploymentStatus": "live", "longDescription": "2-3 sentence detail", "keySpecs": "key specs", "knownCustomers": ["Customer Name"], "differentiators": "what makes it unique"}
+  ],
+  "pricingModel": "how they charge — per-unit, SaaS, cost-plus, freemium, etc.",
+  "integrationEcosystem": ["integration name"],
+
+  "techStack": [{"category": "Languages", "technologies": ["Python", "Go"]}, {"category": "Infrastructure", "technologies": ["AWS", "Kubernetes"]}],
+  "coreIP": {"patents": [{"title": "patent title", "status": "granted / filed", "url": "URL or ''"}], "proprietarySystems": ["system name"], "keyClaims": ["key algorithmic claim"]},
+  "rdPosture": {"approach": "internal / acquired / hybrid", "openSourceContributions": ["project name"], "researchPublications": ["paper title"], "universityPartnerships": ["university name"]},
+  "engineeringSignal": {"headcount": "e.g. 300 eng out of 1,200 total", "growthRate": "e.g. '+40% YoY'", "notableHires": ["Name, Previous Company"], "notableDepartures": ["Name, Previous Title"]},
+  "differentiationFlags": {"technicallyNovel": ["real technical novelty"], "commerciallyPositioned": ["how it's marketed as novel"]},
+
+  "marketSize": {"tam": "$XB", "sam": "$XB", "som": "$XB"},
+  "marketDrivers": ["macro tailwind 1", "macro tailwind 2"],
+  "competitiveMatrix": [
+    {"name": "Competitor A", "type": "direct", "funding": "$XM", "headcount": "~X", "keyDifferentiator": "their edge", "moatSummary": "moat in one line"},
+    {"name": "Competitor B", "type": "indirect", "funding": "$XM", "headcount": "~X", "keyDifferentiator": "their edge", "moatSummary": "moat in one line"}
+  ],
+  "riskRegister": [
+    {"category": "Revenue", "description": "risk description", "mitigation": "mitigation strategy", "severity": "medium", "confidence": "moderate"},
+    {"category": "Regulatory", "description": "risk description", "mitigation": "mitigation strategy", "severity": "high", "confidence": "low"}
+  ],
+  "regulatoryEnvironment": {"relevantLaws": ["law name"], "oversightBodies": ["body name"], "pendingLegislation": ["bill or regulation"], "notes": "additional context"},
+
+  "leadership": [
+    {"name": "Full Name", "title": "CEO", "initials": "FN", "background": "1-sentence background", "linkedInUrl": "URL or ''"},
+    {"name": "Full Name", "title": "CTO", "initials": "FN", "background": "1-sentence background", "linkedInUrl": "URL or ''"}
+  ],
+  "boardOfDirectors": [{"name": "Full Name", "title": "Chairperson", "affiliation": "Company/Org", "isInvestorSeat": true}],
+  "keyHiresDepartures": {"notableHires": [{"name": "Name", "title": "Title", "date": "YYYY-MM", "previousCompany": "PrevCo"}], "notableDepartures": [{"name": "Name", "title": "Title", "date": "YYYY-MM"}]},
+  "orgSizeByFunction": [{"function": "Engineering", "percentage": "40%"}, {"function": "Sales & Marketing", "percentage": "30%"}, {"function": "Operations", "percentage": "30%"}],
+
+  "gtmMotion": "2-3 sentences on GTM strategy — direct sales, PLG, channel, enterprise, etc.",
+  "targetCustomerSegments": [{"segment": "segment name", "tags": ["tag1", "tag2"]}],
+  "distributionChannels": ["channel 1", "channel 2"],
+  "salesCycleSignal": {"estimatedCycleLength": "e.g. 3-6 months", "dealSizeRange": "e.g. $50K-$200K"},
+  "knownCustomers": [{"name": "Customer Name", "description": "context", "isPublic": true}],
+  "partnershipEcosystem": [{"partner": "Partner Name", "type": "reseller / integrator / strategic", "description": "what they do together"}],
+
+  "timeline": [
+    {"date": "YYYY-MM-DD", "event": "Company Founded", "description": "brief description", "sourceUrl": "URL", "category": "News"},
+    {"date": "YYYY-MM", "event": "Series A", "description": "brief description", "sourceUrl": "URL", "category": "Funding"},
+    {"date": "YYYY-MM", "event": "Product Launch", "description": "brief description", "sourceUrl": "URL", "category": "Product"}
+  ],
+
   "news": [
-    {"headline": "string", "abstract": "string", "publisher": "string", "date": "string", "url": "string"}
+    {"headline": "article headline", "source": "publication name", "date": "YYYY-MM-DD", "summary": "1-sentence summary", "url": "full URL", "categories": ["funding"], "isUnverified": false},
+    {"headline": "article headline", "source": "publication name", "date": "YYYY-MM-DD", "summary": "1-sentence summary", "url": "full URL", "categories": ["product"], "isUnverified": false}
   ],
-  "businessModel": {
-    "revenueStreams": ["string"],
-    "customerSegments": ["string"],
-    "pricingStrategy": "string"
-  },
-  "marketSize": {
-    "tam": "string",
-    "sam": "string",
-    "som": "string",
-    "cagr": "string",
-    "growthDrivers": ["string", "string", "string"]
-  },
-  "unitEconomics": {
-    "expectedLtv": "string",
-    "cac": "string",
-    "paybackPeriodMonths": "string",
-    "grossMarginPercent": "string",
-    "monthlyBurnRate": "string",
-    "runwayMonths": "string"
-  },
-  "riskMitigation": [
-    {"riskCategory": "string", "threatDescription": "string", "mitigationTactic": "string"}
-  ],
-  "goToMarket": {
-    "targetSegments": ["string"],
-    "channels": ["string"],
-    "salesCycle": "string",
-    "description": "string"
-  },
-  "capitalAllocation": [
-    {"category": "string", "percentage": "string", "details": "string"}
-  ],
+
   "sources": [
-    {"title": "string", "url": "string", "type": "string"}
+    {"claim": "every factual statement should have a source", "sourceName": "source name", "url": "URL", "dateAccessed": "YYYY-MM-DD", "verified": true},
+    {"claim": "another claim", "sourceName": "source name", "url": "URL", "dateAccessed": "YYYY-MM-DD", "verified": true}
   ],
-  "jobs": [
-    {"title": "string (e.g. Senior Software Engineer)", "department": "string (e.g. Engineering)", "location": "string (e.g. Remote or Headquarters)", "salaryRange": "string (e.g. $140,000 - $185,000)", "description": "string (2-sentence realistic job description)", "url": "string (optional URL link or leave blank)"}
-  ],
-  
-  "founded_year_confidence": "string (VERIFIED | SINGLE_SOURCE | NOT_FOUND)",
-  "founded_year_source": "string",
-  "founded_year_quote": "string (excerpts of exact verbatim sentences/snippets where founding year was found, or N/A)",
-  "total_funding_confidence": "string (VERIFIED | SINGLE_SOURCE | NOT_FOUND)",
-  "total_funding_source": "string",
-  "total_funding_quote": "string (excerpts of exact verbatim sentences/snippets where total funding was found, or N/A)",
-  "founders_confidence": "string (VERIFIED | SINGLE_SOURCE | NOT_FOUND)",
-  "founders_source": "string",
-  "founders_quote": "string (excerpts of exact verbatim sentences/snippets where founders names were found, or N/A)",
-  "headquarters_confidence": "string (VERIFIED | SINGLE_SOURCE | NOT_FOUND)",
-  "headquarters_source": "string",
-  "headquarters_quote": "string (excerpts of exact verbatim sentences/snippets where headquarters was found, or N/A)",
-  "revenue_model_confidence": "string (VERIFIED | SINGLE_SOURCE | NOT_FOUND)",
-  "revenue_model_source": "string",
-  "revenue_model_quote": "string (excerpts of exact verbatim sentences/snippets where revenue model details were found, or N/A)"
+
+  "jobs": "full URL to the company's careers page, e.g. https://company.com/careers. If unknown, set to empty string."
 }`;
 
       const outputText = await streamAgent4Generation({
         userPrompt: finalPrompt,
-        systemPrompt: "You are Agent-4, Compiled Schema Lead Editor. Output structured JSON ONLY.",
+        systemPrompt: "You are Agent-4, Compiled Schema Lead Editor at StartupWiki. Output valid JSON ONLY. EVERY field must be populated with real content from the source material. Array fields MUST contain 2+ entries each. Empty arrays are NOT acceptable. The jobs field must be a string URL, not an array. Output JSON only — no markdown, no wrapper text.",
         responseJson: true,
         temperature: 0.2,
         maxTokens: 4000
@@ -2949,88 +2630,38 @@ HARD PROSE CONSTRAINTS:
       agentLogs.push({
         type: "synthesis",
         agent: "Agent-4 (Lead Editor & Compiler)",
-        message: `Drafted, fact-checked, and compiled the complete investment-grade startup profile schema. Summary: ${generatedProfile.summary || "N/A"}. Features: ${(generatedProfile.features || []).length}, Competitors: ${(generatedProfile.competitors || []).length}, Team: ${(generatedProfile.team || []).length}, Timeline: ${(generatedProfile.timeline || []).length}`,
+        message: `Drafted full startup profile: ${generatedProfile.about ? generatedProfile.about.substring(0, 80) : "N/A"}. Products: ${(generatedProfile.products || []).length}, Competitors: ${(generatedProfile.competitiveMatrix || []).length}, Leadership: ${(generatedProfile.leadership || []).length}, Timeline: ${(generatedProfile.timeline || []).length}`,
         timestamp: new Date().toISOString()
       });
     }
 
-    if (generatedProfile && generatedProfile.summary) {
-      let cleanSummary = generatedProfile.summary.replace(/^["'‘“`]|["'’ ”`]$/g, "").trim();
-      cleanSummary = cleanSummary.replace(/\\"/g, "").replace(/"/g, "").replace(/'/g, "");
-      const sentences = cleanSummary.split(/(?<=[.!?])\s+/);
-      let firstSentence = sentences[0] || cleanSummary;
-      if (firstSentence && !/[.!?]$/.test(firstSentence)) {
-        firstSentence += ".";
-      }
-      generatedProfile.summary = firstSentence;
-    }
-
-    generatedProfile.team = (generatedProfile.team || []).map((t: any) => {
-      if (!t.linkedinUrl || t.linkedinUrl.trim() === "" || t.linkedinUrl.includes("example.com")) {
-        t.linkedinUrl = `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(t.name + " " + name)}`;
+    generatedProfile.leadership = (generatedProfile.leadership || []).map((t: any) => {
+      if (!t.linkedInUrl || t.linkedInUrl.trim() === "" || t.linkedInUrl.includes("example.com")) {
+        t.linkedInUrl = `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(t.name + " " + name)}`;
       }
       return t;
     });
-
     generatedProfile.news = (generatedProfile.news || []).map((art: any) => {
       if (!art.url || art.url.trim() === "" || art.url.includes("example.com")) {
         art.url = `https://www.google.com/search?q=${encodeURIComponent(art.headline + " " + name)}&tbm=nws`;
       }
       return art;
     });
-
-    let sourcesList = generatedProfile.sources || [];
-    if (!Array.isArray(sourcesList)) sourcesList = [];
-
-    // Extract and include all actual visited website links from the dynamic agent research tracks
-    const crawledSources = [
-      ...extractSourcesFromSearchResults(resPeople, "Corporate Records"),
-      ...extractSourcesFromSearchResults(resFinancing, "Database"),
-      ...extractSourcesFromSearchResults(resProduct, "Product Documentation"),
-      ...extractSourcesFromSearchResults(resSectors, "Google News"),
-      ...extractSourcesFromSearchResults(resJobs, "Job Listing"),
-      ...extractSourcesFromSearchResults(resWebsite, "Official Portal Crawler")
-    ];
-    sourcesList.push(...crawledSources);
-
-    if (websiteUrl) {
-      sourcesList.unshift({
-        title: `${name} Official Website`,
-        url: websiteUrl,
-        type: "Official Website"
-      });
-    }
-
-    sourcesList.push({
-      title: `${name} Crunchbase Corporate Index Search`,
-      url: `https://www.google.com/search?q=${encodeURIComponent(name + " startup company profile crunchbase")}`,
-      type: "Crunchbase Search"
-    });
-
-    sourcesList.push({
-      title: `${name} General News Coverage Index`,
-      url: `https://www.google.com/search?q=${encodeURIComponent(name + " startup news launch funding")}&tbm=nws`,
-      type: "Google News"
-    });
-
-    sourcesList = sourcesList.map((src: any) => {
-      let url = src.url || "";
-      if (url.startsWith("string") || url.includes("example.com") || url.trim() === "") {
-        url = `https://www.google.com/search?q=${encodeURIComponent(src.title || (name + " startup company validation"))}`;
+    const crawledSources = extractSourcesFromSearchResults(resPeople + resFinancing + resProduct + resSectors + resJobs + resWebsite, "Research");
+    if (websiteUrl) crawledSources.unshift({ title: `${name} Website`, url: websiteUrl, type: "Official" });
+    const existingClaims = new Set<string>();
+    for (const src of crawledSources) {
+      if (src.url && !existingClaims.has(src.url)) {
+        existingClaims.add(src.url);
+        generatedProfile.sources.push({
+          claim: `Referenced in ${src.title}`,
+          sourceName: src.title,
+          url: src.url,
+          dateAccessed: new Date().toISOString().split("T")[0],
+          verified: true,
+        });
       }
-      return {
-        title: src.title || `${name} Verification Reference`,
-        url: url,
-        type: src.type || "Verification Reference"
-      };
-    });
-
-    const uniqueUrls = new Set();
-    generatedProfile.sources = sourcesList.filter((src: any) => {
-      if (!src.url || uniqueUrls.has(src.url)) return false;
-      uniqueUrls.add(src.url);
-      return true;
-    });
+    }
 
     const id = name.toLowerCase().trim()
       .replace(/[^a-z0-9\s-]/g, "")
@@ -3045,39 +2676,20 @@ HARD PROSE CONSTRAINTS:
       count++;
     }
 
+    const h = generatedProfile.header || {};
     const newStartup = {
       id: finalId,
       name,
       industry,
-      tagline: tagline || generatedProfile.summary.substring(0, 50) + "...",
+      tagline: tagline || h.tagline || (generatedProfile.about || "").substring(0, 50) + "...",
       elevatorPitch: normalizedElevatorPitch,
-      logoEmoji: generatedProfile.logoEmoji || "🚀",
-      websiteUrl: websiteUrl || undefined,
-      foundedYear: foundedYear || generatedProfile.metrics?.find((m: any) => m.label.toUpperCase().includes("FOUNDED"))?.value || "2024",
-      location: location || generatedProfile.metrics?.find((m: any) => m.label.toUpperCase().includes("HQ"))?.value || "Remote",
-      founders: foundersArray.length > 0 ? foundersArray : (generatedProfile.metrics?.find((m: any) => m.label.toUpperCase().includes("FOUNDER"))?.value ? [generatedProfile.metrics?.find((m: any) => m.label.toUpperCase().includes("FOUNDER"))?.value] : ["Undisclosed Founders"]),
+      logoEmoji: h.logo || "🚀",
+      websiteUrl: websiteUrl || h.website || undefined,
+      foundedYear: foundedYear || h.foundedYear || "2024",
+      location: location || h.hq || "Remote",
+      founders: foundersArray.length > 0 ? foundersArray : (h.name ? [h.name] : ["Undisclosed Founders"]),
       lastUpdated: new Date().toISOString(),
-      profile: {
-        summary: generatedProfile.summary,
-        editorialSpotlight: generatedProfile.editorialSpotlight,
-        metrics: generatedProfile.metrics,
-        features: generatedProfile.features,
-        swotAnalysis: generatedProfile.swotAnalysis,
-        bullCase: generatedProfile.bullCase,
-        bearCase: generatedProfile.bearCase,
-        competitors: generatedProfile.competitors,
-        timeline: generatedProfile.timeline,
-        team: generatedProfile.team,
-        fundingRounds: generatedProfile.fundingRounds,
-        news: generatedProfile.news,
-        businessModel: generatedProfile.businessModel,
-        marketSize: generatedProfile.marketSize,
-        unitEconomics: generatedProfile.unitEconomics,
-        riskMitigation: generatedProfile.riskMitigation,
-        goToMarket: generatedProfile.goToMarket,
-        capitalAllocation: generatedProfile.capitalAllocation,
-        sources: generatedProfile.sources
-      },
+      profile: generatedProfile,
       agentLogs
     };
 
@@ -3125,51 +2737,51 @@ HARD PROSE CONSTRAINTS:
     });
 
     // Build a fallback profile using whatever data we have, never close the stream with error
-    if (!generatedProfile || !generatedProfile.summary) {
-      generatedProfile = {
-        logoEmoji: "🚀",
-        summary: `${name} is an emerging startup focused on technological innovation and market growth in the ${industry || "technology"} sector.`,
-        editorialSpotlight: {
-          paragraphs: [
-            `This enterprise is actively seeking to expand its operational footprint and technological advantages in ${industry || "their market"}.`,
-            `Initial evaluations suggest potential alignment with current industry trends and digital transformations.`
-          ],
-          verdict: `Verdict — A high-potential early-stage startup with viable growth opportunities in the ${industry || "technology"} space.`
-        },
-        metrics: [
-          { label: "STAGE", value: "Early Stage", context: "" },
-          { label: "VALUATION", value: "Not disclosed", context: "" },
-          { label: "MEMBERS", value: "Not disclosed", context: "" },
-          { label: "FOUNDERS", value: "Not disclosed", context: "" },
-          { label: "HQ", value: "Not disclosed", context: "" },
-          { label: "BACKERS", value: "Not disclosed", context: "" }
-        ],
-        features: [
-          { name: "Core Product Platform", description: "Proprietary software or service delivering value to target users." },
-          { name: "Scalable Infrastructure", description: "Engineered for rapid user growth and reliable service delivery." },
-          { name: "User-Friendly Interface", description: "Designed with modern intuitive layouts and rapid responsiveness." },
-          { name: "Advanced Automation", description: "Streamlined processes to enhance efficiency and reduce human error." }
-        ],
-        swotAnalysis: {
-          strengths: ["Strong core concept", "Skilled initial team", "Scalable potential"],
-          weaknesses: ["Early stage brand awareness", "Limited resources", "Pre-revenue operations"],
-          opportunities: ["Unserved market segments", "Favorable regulatory shifts", "Product line expansion"],
-          threats: ["Intense market competition", "Rapidly changing tech standards", "Macroeconomic factors"]
-        },
-        bullCase: ["Rapid adoption by early users creates defensive competitive moats.", "High customer lifetime value coupled with low organic customer acquisition cost.", "Dominant category leadership of emerging high-growth industries."],
-        bearCase: ["Longer than expected sales cycles or integration delays slowing growth.", "Competitors with deeper capitalization launching similar features.", "Regulatory obstacles in key jurisdictions."],
-        competitors: [{ name: "Existing Incumbents", description: "Traditional service providers with established brand recognition.", differentiation: "Modern cloud-native agility and significantly faster deployment times." }],
-        timeline: [{ date: "Founding", event: "Company Incorporation", description: "The startup was legally incorporated and began initial product concepts." }],
-        team: [{ name: "Founding Team", role: "Co-Founder", bioSnippet: "Experienced sector specialists leading current execution and strategy." }],
-        fundingRounds: [{ roundName: "Seed Round", amount: "Not disclosed", date: "Not disclosed", leadInvestors: "Undisclosed Investors" }],
-        news: [{ headline: "Product Launch Unveiled", abstract: "The company officially rolled out its core services to active early beta testers.", publisher: "StartupNews", date: "Recent" }],
-        businessModel: { revenueStreams: ["Subscription model fees"], customerSegments: ["SMB and Enterprise users"], pricingStrategy: "Competitive value-based pricing tier" },
-        marketSize: { tam: "Unknown", sam: "Unknown", som: "Unknown", cagr: "Unknown", growthDrivers: ["Market adoption of innovative solutions", "Increasing enterprise digital transformation", "Growing demand for specialized platforms"] },
-        unitEconomics: { expectedLtv: "Unknown", cac: "Unknown", paybackPeriodMonths: "Unknown", grossMarginPercent: "Unknown", monthlyBurnRate: "Unknown", runwayMonths: "Unknown" },
-        riskMitigation: [{ riskCategory: "Execution Risk", threatDescription: "Potential delays in product development and market adoption.", mitigationTactic: "Agile development methodology with iterative customer feedback loops." }],
-        goToMarket: { targetSegments: ["SMB", "Enterprise"], channels: ["Direct sales", "Partner network"], salesCycle: "30-90 days", description: "Multi-channel approach targeting both SMB and enterprise segments." },
-        capitalAllocation: [{ category: "Product Development", percentage: "60%", details: "Engineering and product team" }, { category: "Go-to-Market", percentage: "40%", details: "Sales and marketing" }]
-      };
+    const fallbackProfile = {
+      header: { logo: "🚀", name: name || "Startup", tagline: "", foundedYear: "", hq: "", employeeCount: "", website: websiteUrl || "", stage: "" },
+      theTake: `${name || "This startup"} is an emerging company in the ${industry || "technology"} sector with potential for growth and market expansion.`,
+      quickStats: [],
+      about: `${name || "This startup"} is an emerging company focused on innovation in the ${industry || "technology"} sector.`,
+      latestSignal: [],
+      fundingRounds: [],
+      valuationHistory: [],
+      keyFinancialMetrics: { grossMargin: "—", ltvCac: "—", paybackPeriod: "—", arr: "—" },
+      revenueStatus: { text: "No public revenue disclosed", sourced: false },
+      capTableSummary: [],
+      investorCards: [],
+      roundByRound: [],
+      notableAngels: [],
+      products: [{ name: "Core Platform", description: "Primary product offering.", category: "software", deploymentStatus: "live", longDescription: "", keySpecs: "", knownCustomers: [], differentiators: "" }],
+      pricingModel: "Not disclosed",
+      integrationEcosystem: [],
+      techStack: [],
+      coreIP: { patents: [], proprietarySystems: [], keyClaims: [] },
+      rdPosture: { approach: "Internal", openSourceContributions: [], researchPublications: [], universityPartnerships: [] },
+      engineeringSignal: { headcount: "—", growthRate: "—", notableHires: [], notableDepartures: [] },
+      differentiationFlags: { technicallyNovel: [], commerciallyPositioned: [] },
+      marketSize: { tam: "Not disclosed", sam: "Not disclosed", som: "Not disclosed" },
+      marketDrivers: [],
+      competitiveMatrix: [],
+      riskRegister: [{ category: "Execution", description: "Early-stage execution risk.", mitigation: "Agile development and iterative delivery.", severity: "medium", confidence: "unverified" }],
+      regulatoryEnvironment: { relevantLaws: [], oversightBodies: [], pendingLegislation: [], notes: "" },
+      leadership: [],
+      boardOfDirectors: [],
+      keyHiresDepartures: { notableHires: [], notableDepartures: [] },
+      orgSizeByFunction: [],
+      gtmMotion: "Not disclosed",
+      targetCustomerSegments: [],
+      distributionChannels: [],
+      salesCycleSignal: { estimatedCycleLength: "—", dealSizeRange: "—" },
+      knownCustomers: [],
+      partnershipEcosystem: [],
+      timeline: [{ date: "Founding", event: "Company Founded", description: `Startup operations initialized.`, sourceUrl: "", category: "News" }],
+      news: [],
+      sources: [{ claim: "Profile generated from available data.", sourceName: "StartupWiki AI Pipeline", url: "", dateAccessed: new Date().toISOString().split("T")[0], verified: true }],
+      jobs: "",
+    };
+
+    if (!generatedProfile || !generatedProfile.theTake) {
+      generatedProfile = sanitizeStartupProfile(fallbackProfile);
     }
 
     if (tempId) {
@@ -3189,39 +2801,20 @@ HARD PROSE CONSTRAINTS:
     }
 
     // Send fallback profile and done event instead of error — never close stream abruptly
+    const h = generatedProfile.header || {};
     const fallbackStartup = {
       id: tempId ? `fallback_${tempId}` : `fallback_${Date.now()}`,
       name,
       industry: industry || "Technology",
-      tagline: tagline || "Emerging Startup",
+      tagline: tagline || h.tagline || "Emerging Startup",
       elevatorPitch: elevatorPitch || "",
-      logoEmoji: generatedProfile.logoEmoji || "🚀",
-      websiteUrl: websiteUrl || "",
-      foundedYear: "",
-      location: "",
-      founders: "",
+      logoEmoji: h.logo || "🚀",
+      websiteUrl: websiteUrl || h.website || "",
+      foundedYear: h.foundedYear || "",
+      location: h.hq || "",
+      founders: [],
       lastUpdated: new Date().toISOString(),
-      profile: {
-        summary: generatedProfile.summary,
-        editorialSpotlight: generatedProfile.editorialSpotlight,
-        metrics: generatedProfile.metrics,
-        features: generatedProfile.features,
-        swotAnalysis: generatedProfile.swotAnalysis,
-        bullCase: generatedProfile.bullCase,
-        bearCase: generatedProfile.bearCase,
-        competitors: generatedProfile.competitors,
-        timeline: generatedProfile.timeline,
-        team: generatedProfile.team,
-        fundingRounds: generatedProfile.fundingRounds,
-        news: generatedProfile.news,
-        businessModel: generatedProfile.businessModel,
-        marketSize: generatedProfile.marketSize,
-        unitEconomics: generatedProfile.unitEconomics,
-        riskMitigation: generatedProfile.riskMitigation,
-        goToMarket: generatedProfile.goToMarket,
-        capitalAllocation: generatedProfile.capitalAllocation,
-        sources: []
-      },
+      profile: generatedProfile,
       agentLogs
     };
 
@@ -3267,183 +2860,83 @@ app.post("/api/startups/:id/refine", async (req, res) => {
   refineLogs.push({
     type: "synthesis",
     agent: "Head Executive Editor",
-    message: `Reviewing previous wiki draft for "${oldStartup.name}" and scheduling refinement block to target requested revisions.`,
+    message: `Reviewing previous wiki draft for "${oldStartup.name}" and scheduling refinement block.`,
     timestamp: new Date().toISOString()
   });
 
   try {
     const promptText = `
-      You are editing and revising the wiki entry for the startup "${oldStartup.name}" (Industry: ${oldStartup.industry}).
-      
-      The user has submitted an EDIT / REFINEMENT direction:
-      "${refinePrompt}"
+      You are revising the wiki entry for "${oldStartup.name}" (Industry: ${oldStartup.industry}).
+      User refinement request: "${refinePrompt}"
 
-      Here is the complete old startup entry for reference:
-      ${JSON.stringify({
-        name: oldStartup.name,
-        industry: oldStartup.industry,
-        tagline: oldStartup.tagline,
-        elevatorPitch: oldStartup.elevatorPitch,
-        founders: oldStartup.founders,
-        foundedYear: oldStartup.foundedYear,
-        location: oldStartup.location,
-        profile: oldStartup.profile
-      }, null, 2)}
+      CURRENT PROFILE (update this with the refinement):
+      ${JSON.stringify(oldStartup.profile, null, 2)}
 
-      TASK:
-      Generate a revised 'StartupProfile' output containing updated and expanded elements.
-      1. Fully incorporate the requested edit or expansion. Update SWOT, metrics, spotlight, team list, news briefing, bull/bear cases, and funding rounds to match.
-      2. Keep everything logically cohesive and professional. Ensure exactly 6 metrics, 4 features, 3 team profiles, 3 funding rounds, and 3 news briefs exist.
+      CRITICAL INSTRUCTIONS:
+      - Return the FULL updated profile JSON, not just changed fields.
+      - Every array must contain real entries — DO NOT return empty arrays unless truly impossible to populate.
+      - Minimum requirements: competitiveMatrix >= 4 entries, timeline >= 3 entries, news >= 2 entries, sources >= 3 entries, quickStats >= 4 entries.
+      - leadership must include at minimum CEO and at least 2 other C-suite/VP members.
+      - fundingRounds must include every round mentioned in the refinement or existing profile.
+      - If the refinement mentions new competitors, add them to competitiveMatrix.
+      - The jobs field must be a string URL to the company's careers page, NOT an array.
+      - DO NOT use Forbidden phrases: "poised to disrupt", "game-changing", "revolutionary", "seamlessly", "cutting-edge", "world-class".
+      - Output valid JSON only — no markdown, no comments.
     `;
 
     console.log(`Refining Startup Profile for ${oldStartup.name}...`);
 
     const outputText = await callOpenRouter({
       userPrompt: promptText,
-      systemPrompt: `You are the head executive editor at the StartupWiki encyclopedia, specialized in processing accurate and high-quality draft improvements.
-      You MUST output a valid JSON object matching the StartupProfile structure exactly. Ensure fields conform strictly to rules (e.g. exactly 6 metrics, 4 features, 3 team members, etc.).`,
+      systemPrompt: "You are the head executive editor at StartupWiki. You MUST output a complete valid JSON object matching the 12-tab schema. Every field must be populated with real content. Array fields must have 2+ entries each. Never return empty arrays. Never use placeholder text.",
       responseJson: true,
       temperature: 0.7
     });
+
     if (!outputText) {
       throw new Error("No output was received from the Gemini refinement request.");
     }
 
     const generatedProfile = sanitizeStartupProfile(await cleanAndParseJSONAsync(outputText));
 
-    // Ensure summary is strictly a single sentence with NO quotation marks
-    if (generatedProfile && generatedProfile.summary) {
-      // 1. Strip surrounding and inline single/double quotes, backticks & escaped quotes
-      let cleanSummary = generatedProfile.summary.replace(/^["'‘“`]|["'’ ”`]$/g, "").trim();
-      cleanSummary = cleanSummary.replace(/\\"/g, "").replace(/"/g, "").replace(/'/g, "");
-      // 2. Split on sentence end punctuation following a space to get ONLY the first complete sentence
-      const sentences = cleanSummary.split(/(?<=[.!?])\s+/);
-      let firstSentence = sentences[0] || cleanSummary;
-      // 3. Guarantee standard single period termination
-      if (firstSentence && !/[.!?]$/.test(firstSentence)) {
-        firstSentence += ".";
-      }
-      generatedProfile.summary = firstSentence;
-    }
-
-    // Ensure all team members have linked/searchable URLs
-    generatedProfile.team = (generatedProfile.team || []).map((t: any) => {
-      if (!t.linkedinUrl || t.linkedinUrl.trim() === "" || t.linkedinUrl === "string (optional valid profile or search link)" || t.linkedinUrl.includes("example.com")) {
-        t.linkedinUrl = `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(t.name + " " + oldStartup.name)}`;
+    generatedProfile.leadership = (generatedProfile.leadership || []).map((t: any) => {
+      if (!t.linkedInUrl || t.linkedInUrl.trim() === "" || t.linkedInUrl.includes("example.com")) {
+        t.linkedInUrl = `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(t.name + " " + oldStartup.name)}`;
       }
       return t;
     });
 
-    // Ensure all news articles have linked/searchable URLs
     generatedProfile.news = (generatedProfile.news || []).map((art: any) => {
-      if (!art.url || art.url.trim() === "" || art.url === "string (direct link or Google news query)" || art.url.includes("example.com")) {
+      if (!art.url || art.url.trim() === "" || art.url.includes("example.com")) {
         art.url = `https://www.google.com/search?q=${encodeURIComponent(art.headline + " " + oldStartup.name)}&tbm=nws`;
       }
       return art;
     });
 
-    // Ensure sources list exists, is robustly populated and sanitized
-    let sourcesList = generatedProfile.sources || [];
-    if (!Array.isArray(sourcesList)) {
-      sourcesList = [];
-    }
-
-    if (oldStartup.websiteUrl) {
-      sourcesList.unshift({
-        title: `${oldStartup.name} Official Website`,
-        url: oldStartup.websiteUrl,
-        type: "Official Website"
-      });
-    }
-
-    // Add comprehensive factual verification fallbacks so we are highly scrupulous
-    sourcesList.push({
-      title: `${oldStartup.name} Crunchbase Corporate Index Search`,
-      url: `https://www.google.com/search?q=${encodeURIComponent(oldStartup.name + " startup company profile crunchbase")}`,
-      type: "Crunchbase Search"
-    });
-
-    sourcesList.push({
-      title: `${oldStartup.name} General News Coverage Index`,
-      url: `https://www.google.com/search?q=${encodeURIComponent(oldStartup.name + " startup news launch funding")}&tbm=nws`,
-      type: "Google News"
-    });
-
-    sourcesList.push({
-      title: `LinkedIn People Directory Search: ${oldStartup.name} Founders`,
-      url: `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(oldStartup.name + " founder co-founder")}`,
-      type: "LinkedIn Search"
-    });
-
-    // Clean placeholder links in sources
-    sourcesList = sourcesList.map((src: any) => {
-      let url = src.url || "";
-      if (url.startsWith("string") || url.includes("example.com") || url.includes("valid absolute URL") || url.trim() === "") {
-        url = `https://www.google.com/search?q=${encodeURIComponent(src.title || (oldStartup.name + " startup company verification"))}`;
-      }
-      return {
-        title: src.title || `${oldStartup.name} Verification Reference`,
-        url: url,
-        type: src.type || "Verification Reference"
-      };
-    });
-
-    // Remove duplicates based on URL
-    const uniqueSourceUrls = new Set();
-    generatedProfile.sources = sourcesList.filter((src: any) => {
-      if (!src.url || uniqueSourceUrls.has(src.url)) return false;
-      uniqueSourceUrls.add(src.url);
-      return true;
-    });
-
-    // Update the record in place
-    oldStartup.logoEmoji = generatedProfile.logoEmoji || oldStartup.logoEmoji;
     oldStartup.lastUpdated = new Date().toISOString();
-    oldStartup.profile = {
-      summary: generatedProfile.summary,
-      editorialSpotlight: generatedProfile.editorialSpotlight,
-      metrics: generatedProfile.metrics,
-      features: generatedProfile.features,
-      swotAnalysis: generatedProfile.swotAnalysis,
-      bullCase: generatedProfile.bullCase,
-      bearCase: generatedProfile.bearCase,
-      competitors: generatedProfile.competitors,
-      timeline: generatedProfile.timeline,
-      team: generatedProfile.team,
-      fundingRounds: generatedProfile.fundingRounds,
-      news: generatedProfile.news,
-      businessModel: generatedProfile.businessModel,
-      marketSize: generatedProfile.marketSize,
-      unitEconomics: generatedProfile.unitEconomics,
-      riskMitigation: generatedProfile.riskMitigation,
-      goToMarket: generatedProfile.goToMarket,
-      capitalAllocation: generatedProfile.capitalAllocation,
-      sources: generatedProfile.sources
-    };
+    oldStartup.profile = generatedProfile;
 
     refineLogs.push({
       type: "synthesis",
       agent: "Head Executive Editor",
-      message: `Refined profile schema updated successfully. New catalog draft configuration:\n${JSON.stringify(generatedProfile, null, 2)}`,
+      message: `Refined profile schema updated successfully.`,
       timestamp: new Date().toISOString()
     });
 
     refineLogs.push({
       type: "system",
       agent: "System Orchestrator",
-      message: "Refinement process finalized. Database index flushed.",
+      message: "Refinement process finalized.",
       timestamp: new Date().toISOString()
     });
 
     oldStartup.agentLogs = refineLogs;
-
     list[index] = oldStartup;
     writeStartups(list);
-
     res.json(oldStartup);
   } catch (err: any) {
-    console.error("Gemini Refinement Error:", err);
-    res.status(500).json({ error: getErrorMessage(err) || "Failed to edit and refine the startup wiki profile." });
+    console.error("Refinement Error:", err);
+    res.status(500).json({ error: getErrorMessage(err) || "Failed to refine the profile." });
   }
 });
 
