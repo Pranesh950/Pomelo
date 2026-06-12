@@ -57,6 +57,10 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
 
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [showAdminChat, setShowAdminChat] = useState(false);
+  const [chatMessages, setChatMessages] = useState<{ role: "user" | "assistant"; content: string }[]>([]);
+  const [chatInput, setChatInput] = useState("");
+  const [chatLoading, setChatLoading] = useState(false);
 
   const [editedName, setEditedName] = useState(startup.name || "");
   const [editedTagline, setEditedTagline] = useState(startup.tagline || "");
@@ -205,8 +209,8 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
     setIsEditing(false);
   }, [startup.id]);
 
-  const handleAdminSave = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleAdminSave = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
     if (!editedName.trim() || !editedIndustry.trim()) {
       alert("Name and Industry are required fields.");
       return;
@@ -304,6 +308,35 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
       alert("Error saving edits: " + (err.message || String(err)));
     } finally {
       setIsSaving(false);
+    }
+  };
+
+  const handleChatSubmit = async () => {
+    if (!chatInput.trim() || chatLoading) return;
+    const userMsg = chatInput.trim();
+    setChatInput("");
+    setChatMessages(prev => [...prev, { role: "user", content: userMsg }]);
+    setChatLoading(true);
+    try {
+      const res = await fetch(`/api/startups/${startup.id}/chat`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: userMsg, profile }),
+      });
+      if (!res.ok) {
+        let errMsg = "Request failed";
+        try { const errBody = await res.json(); errMsg = errBody.error || errMsg; } catch { errMsg = await res.text().catch(() => errMsg); }
+        throw new Error(errMsg);
+      }
+      const data = await res.json();
+      setChatMessages(prev => [...prev, { role: "assistant", content: data.response }]);
+      if (data.updatedProfile) {
+        window.location.reload();
+      }
+    } catch (err: any) {
+      setChatMessages(prev => [...prev, { role: "assistant", content: "Error: " + (err.message || "Request failed") }]);
+    } finally {
+      setChatLoading(false);
     }
   };
 
@@ -408,899 +441,90 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
         </div>
       </div>
 
-      {isEditing ? (
-        <form onSubmit={handleAdminSave} className="space-y-4 text-left py-4 max-h-[calc(100vh-10rem)] overflow-y-auto" id="admin-editor-form">
-          <div className="bg-amber-50/55 border border-amber-200/60 p-3 rounded-sm flex items-start gap-3">
-            <div className="p-1 bg-amber-100 rounded text-amber-850 shrink-0 mt-0.5">
-              <Zap className="h-3.5 w-3.5" />
-            </div>
-            <div>
-              <h4 className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-800">Editing {startup.name}</h4>
-              <p className="text-[10px] text-amber-900 leading-relaxed mt-0.5">Changes save to the server and appear instantly.</p>
-            </div>
-          </div>
-
-          <details open className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Core Directory Identity</summary>
-            <div className="p-3 space-y-3">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Name *</label>
-                  <input type="text" required value={editedName} onChange={(e) => setEditedName(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black text-black font-sans" />
-                </div>
-                <div>
-                  <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Industry *</label>
-                  <input type="text" required value={editedIndustry} onChange={(e) => setEditedIndustry(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black text-black font-sans" />
-                </div>
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Tagline</label>
-                <input type="text" value={editedTagline} onChange={(e) => setEditedTagline(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black text-black font-sans" />
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
-                <div>
-                  <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Location</label>
-                  <input type="text" value={editedLocation} onChange={(e) => setEditedLocation(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black text-black font-sans" />
-                </div>
-                <div>
-                  <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Founded</label>
-                  <input type="text" value={editedFoundedYear} onChange={(e) => setEditedFoundedYear(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black text-black font-sans" />
-                </div>
-                <div>
-                  <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Website</label>
-                  <input type="text" value={editedWebsiteUrl} onChange={(e) => setEditedWebsiteUrl(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black text-black font-sans" />
-                </div>
-                <div>
-                  <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Founders (comma-separated)</label>
-                  <input type="text" value={editedFounders} onChange={(e) => setEditedFounders(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black text-black font-sans" />
-                </div>
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Company Logo</label>
-                <div className="flex gap-3 items-start">
-                  {editedLogoImage && (
-                    <img src={editedLogoImage} alt="Logo" className="w-12 h-12 rounded-sm border border-gray-200 object-cover shrink-0" />
-                  )}
-                  <div className="flex-1">
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={(e) => {
-                        const file = e.target.files?.[0];
-                        if (file) {
-                          setCropFileUrl(URL.createObjectURL(file));
-                          setCropTarget("logo");
-                        }
-                      }}
-                      className="w-full text-[10px] text-gray-500 file:mr-2 file:py-1 file:px-3 file:rounded file:border-0 file:text-[10px] file:font-mono file:font-bold file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200 cursor-pointer"
-                    />
-                    {editedLogoImage && (
-                      <button type="button" onClick={() => setEditedLogoImage("")} className="text-[10px] text-red-500 hover:text-red-700 cursor-pointer mt-1 font-mono">Remove logo</button>
-                    )}
-                  </div>
-                </div>
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Banner Image</label>
-                <div className="flex gap-3 items-start">
-                  {editedBannerImage && (
-                    <img src={editedBannerImage} alt="Banner" className="w-24 h-12 rounded-sm border border-gray-200 object-cover shrink-0" />
-                  )}
-                  <div className="flex-1">
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={(e) => {
-                        const file = e.target.files?.[0];
-                        if (file) {
-                          setCropFileUrl(URL.createObjectURL(file));
-                          setCropTarget("banner");
-                        }
-                      }}
-                      className="w-full text-[10px] text-gray-500 file:mr-2 file:py-1 file:px-3 file:rounded file:border-0 file:text-[10px] file:font-mono file:font-bold file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200 cursor-pointer"
-                    />
-                    {editedBannerImage && (
-                      <button type="button" onClick={() => setEditedBannerImage("")} className="text-[10px] text-red-500 hover:text-red-700 cursor-pointer mt-1 font-mono">Remove banner</button>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </details>
-
-          {cropTarget && cropFileUrl && (
-            <ImageCropper
-              imageUrl={cropFileUrl}
-              aspectRatio={cropTarget === "logo" ? 1 : 3}
-              onCrop={(dataUrl) => {
-                if (cropTarget === "logo") setEditedLogoImage(dataUrl);
-                else setEditedBannerImage(dataUrl);
-                setCropTarget(null);
-                setCropFileUrl("");
-              }}
-              onCancel={() => {
-                setCropTarget(null);
-                setCropFileUrl("");
-              }}
-            />
-          )}
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Header Settings</summary>
-            <div className="p-3 grid grid-cols-1 md:grid-cols-2 gap-3">
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Logo URL</label>
-                <input type="text" value={editedHeaderLogo} onChange={(e) => setEditedHeaderLogo(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" />
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Name</label>
-                <input type="text" value={editedHeaderName} onChange={(e) => setEditedHeaderName(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" />
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Tagline</label>
-                <input type="text" value={editedHeaderTagline} onChange={(e) => setEditedHeaderTagline(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" />
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Founded Year</label>
-                <input type="text" value={editedHeaderFoundedYear} onChange={(e) => setEditedHeaderFoundedYear(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" />
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">HQ</label>
-                <input type="text" value={editedHeaderHq} onChange={(e) => setEditedHeaderHq(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" />
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Employee Count</label>
-                <input type="text" value={editedHeaderEmployeeCount} onChange={(e) => setEditedHeaderEmployeeCount(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" />
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Website</label>
-                <input type="text" value={editedHeaderWebsite} onChange={(e) => setEditedHeaderWebsite(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" />
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Stage</label>
-                <input type="text" value={editedHeaderStage} onChange={(e) => setEditedHeaderStage(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" />
-              </div>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Editorial Content</summary>
-            <div className="p-3 space-y-3">
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">The Take</label>
-                <textarea rows={3} value={editedTheTake} onChange={(e) => setEditedTheTake(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans leading-relaxed" />
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">About</label>
-                <textarea rows={5} value={editedAbout} onChange={(e) => setEditedAbout(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans leading-relaxed" />
-              </div>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Quick Stats ({editedQuickStats.length})</summary>
-            <div className="p-3 space-y-2">
-              {editedQuickStats.map((s: any, i: number) => (
-                <div key={i} className="flex gap-2 items-center">
-                  <input value={s.label} onChange={(e) => { const c = [...editedQuickStats]; c[i] = {...c[i], label: e.target.value}; setEditedQuickStats(c); }} className="w-28 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded focus:outline-none focus:border-black font-mono" placeholder="Label" />
-                  <input value={s.value} onChange={(e) => { const c = [...editedQuickStats]; c[i] = {...c[i], value: e.target.value}; setEditedQuickStats(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded focus:outline-none focus:border-black font-sans" placeholder="Value" />
-                  <span className="text-[9px] text-gray-400 font-mono">V:</span>
-                  <input type="checkbox" checked={!!s.verified} onChange={(e) => { const c = [...editedQuickStats]; c[i] = {...c[i], verified: e.target.checked}; setEditedQuickStats(c); }} className="cursor-pointer" />
-                  <button type="button" onClick={() => setEditedQuickStats(editedQuickStats.filter((_: any, j: number) => j !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer shrink-0">{"\u2715"}</button>
-                </div>
-              ))}
-              <button type="button" onClick={() => setEditedQuickStats([...editedQuickStats, { label: "", value: "", verified: false }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Stat</button>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Latest Signal ({editedLatestSignal.length})</summary>
-            <div className="p-3 space-y-2">
-              {editedLatestSignal.map((sig: any, i: number) => (
-                <div key={i} className="flex gap-2 items-start border border-gray-100 p-2 rounded">
-                  <div className="flex-1 space-y-1">
-                    <div className="grid grid-cols-2 gap-1">
-                      <input value={sig.headline} onChange={(e) => { const c = [...editedLatestSignal]; c[i] = {...c[i], headline: e.target.value}; setEditedLatestSignal(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Headline" />
-                      <input value={sig.publisher || ""} onChange={(e) => { const c = [...editedLatestSignal]; c[i] = {...c[i], publisher: e.target.value}; setEditedLatestSignal(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Publisher" />
-                    </div>
-                    <textarea rows={2} value={sig.abstract || ""} onChange={(e) => { const c = [...editedLatestSignal]; c[i] = {...c[i], abstract: e.target.value}; setEditedLatestSignal(c); }} className="w-full bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" placeholder="Abstract" />
-                    <div className="grid grid-cols-2 gap-1">
-                      <input value={sig.date || ""} onChange={(e) => { const c = [...editedLatestSignal]; c[i] = {...c[i], date: e.target.value}; setEditedLatestSignal(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Date" />
-                      <input value={sig.url || ""} onChange={(e) => { const c = [...editedLatestSignal]; c[i] = {...c[i], url: e.target.value}; setEditedLatestSignal(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono text-blue-600" placeholder="URL" />
-                    </div>
-                  </div>
-                  <button type="button" onClick={() => setEditedLatestSignal(editedLatestSignal.filter((_: any, j: number) => j !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer mt-1 shrink-0">{"\u2715"}</button>
-                </div>
-              ))}
-              <button type="button" onClick={() => setEditedLatestSignal([...editedLatestSignal, { headline: "", abstract: "", publisher: "", date: "", url: "" }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Signal</button>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Funding Rounds ({editedFundingRounds.length})</summary>
-            <div className="p-3 space-y-2">
-              {editedFundingRounds.map((r: any, i: number) => (
-                <div key={i} className="flex gap-2 items-start border border-gray-100 p-2 rounded">
-                  <div className="flex-1 grid grid-cols-2 gap-1">
-                    <input value={r.roundType || ""} onChange={(e) => { const c = [...editedFundingRounds]; c[i] = {...c[i], roundType: e.target.value}; setEditedFundingRounds(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Round type" />
-                    <input value={r.amount || ""} onChange={(e) => { const c = [...editedFundingRounds]; c[i] = {...c[i], amount: e.target.value}; setEditedFundingRounds(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Amount" />
-                    <input value={r.date || ""} onChange={(e) => { const c = [...editedFundingRounds]; c[i] = {...c[i], date: e.target.value}; setEditedFundingRounds(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Date" />
-                    <input value={r.leadInvestors || ""} onChange={(e) => { const c = [...editedFundingRounds]; c[i] = {...c[i], leadInvestors: e.target.value}; setEditedFundingRounds(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" placeholder="Lead investors" />
-                    <input value={r.valuationAtRound || ""} onChange={(e) => { const c = [...editedFundingRounds]; c[i] = {...c[i], valuationAtRound: e.target.value}; setEditedFundingRounds(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Valuation" />
-                    <input value={r.sourceUrl || ""} onChange={(e) => { const c = [...editedFundingRounds]; c[i] = {...c[i], sourceUrl: e.target.value}; setEditedFundingRounds(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono text-blue-600" placeholder="Source URL" />
-                  </div>
-                  <button type="button" onClick={() => setEditedFundingRounds(editedFundingRounds.filter((_: any, j: number) => j !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer mt-1 shrink-0">{"\u2715"}</button>
-                </div>
-              ))}
-              <button type="button" onClick={() => setEditedFundingRounds([...editedFundingRounds, { date: "", roundType: "", amount: "", leadInvestors: "", valuationAtRound: "", sourceUrl: "" }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Round</button>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Valuation History ({editedValuationHistory.length})</summary>
-            <div className="p-3 space-y-2">
-              {editedValuationHistory.map((v: any, i: number) => (
-                <div key={i} className="flex gap-2 items-center">
-                  <input value={v.round} onChange={(e) => { const c = [...editedValuationHistory]; c[i] = {...c[i], round: e.target.value}; setEditedValuationHistory(c); }} className="w-24 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Round" />
-                  <input value={v.valuation} onChange={(e) => { const c = [...editedValuationHistory]; c[i] = {...c[i], valuation: e.target.value}; setEditedValuationHistory(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Valuation" />
-                  <input value={v.date} onChange={(e) => { const c = [...editedValuationHistory]; c[i] = {...c[i], date: e.target.value}; setEditedValuationHistory(c); }} className="w-24 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Date" />
-                  <button type="button" onClick={() => setEditedValuationHistory(editedValuationHistory.filter((_: any, j: number) => j !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer shrink-0">{"\u2715"}</button>
-                </div>
-              ))}
-              <button type="button" onClick={() => setEditedValuationHistory([...editedValuationHistory, { round: "", valuation: "", date: "" }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Entry</button>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Key Financial Metrics</summary>
-            <div className="p-3 grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Gross Margin</label>
-                <input type="text" value={editedKeyFinancialMetrics.grossMargin || ""} onChange={(e) => setEditedKeyFinancialMetrics({...editedKeyFinancialMetrics, grossMargin: e.target.value})} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" />
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">LTV/CAC</label>
-                <input type="text" value={editedKeyFinancialMetrics.ltvCac || ""} onChange={(e) => setEditedKeyFinancialMetrics({...editedKeyFinancialMetrics, ltvCac: e.target.value})} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" />
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Payback Period</label>
-                <input type="text" value={editedKeyFinancialMetrics.paybackPeriod || ""} onChange={(e) => setEditedKeyFinancialMetrics({...editedKeyFinancialMetrics, paybackPeriod: e.target.value})} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" />
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">ARR</label>
-                <input type="text" value={editedKeyFinancialMetrics.arr || ""} onChange={(e) => setEditedKeyFinancialMetrics({...editedKeyFinancialMetrics, arr: e.target.value})} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" />
-              </div>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Revenue Status</summary>
-            <div className="p-3 space-y-3">
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Status Text</label>
-                <input type="text" value={editedRevenueStatus.text || ""} onChange={(e) => setEditedRevenueStatus({...editedRevenueStatus, text: e.target.value})} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" />
-              </div>
-              <div className="flex items-center gap-3">
-                <label className="flex items-center gap-1.5 text-[9px] font-bold text-gray-600 uppercase tracking-wider font-mono">
-                  <input type="checkbox" checked={!!editedRevenueStatus.sourced} onChange={(e) => setEditedRevenueStatus({...editedRevenueStatus, sourced: e.target.checked})} className="cursor-pointer" />
-                  Sourced
-                </label>
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Source</label>
-                <input type="text" value={editedRevenueStatus.source || ""} onChange={(e) => setEditedRevenueStatus({...editedRevenueStatus, source: e.target.value})} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" />
-              </div>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Cap Table Summary ({editedCapTableSummary.length})</summary>
-            <div className="p-3 space-y-2">
-              {editedCapTableSummary.map((c: any, i: number) => (
-                <div key={i} className="flex gap-2 items-start border border-gray-100 p-2 rounded">
-                  <div className="flex-1 grid grid-cols-2 gap-1">
-                    <input value={c.investor} onChange={(e) => { const cc = [...editedCapTableSummary]; cc[i] = {...cc[i], investor: e.target.value}; setEditedCapTableSummary(cc); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Investor" />
-                    <input value={c.tier || ""} onChange={(e) => { const cc = [...editedCapTableSummary]; cc[i] = {...cc[i], tier: e.target.value}; setEditedCapTableSummary(cc); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Tier" />
-                    <div className="col-span-2">
-                      <input value={c.notes || ""} onChange={(e) => { const cc = [...editedCapTableSummary]; cc[i] = {...cc[i], notes: e.target.value}; setEditedCapTableSummary(cc); }} className="w-full bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" placeholder="Notes" />
-                    </div>
-                  </div>
-                  <button type="button" onClick={() => setEditedCapTableSummary(editedCapTableSummary.filter((_: any, j: number) => j !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer mt-1 shrink-0">{"\u2715"}</button>
-                </div>
-              ))}
-              <button type="button" onClick={() => setEditedCapTableSummary([...editedCapTableSummary, { investor: "", tier: "", notes: "" }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Entry</button>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Investor Cards ({editedInvestorCards.length})</summary>
-            <div className="p-3 space-y-2">
-              {editedInvestorCards.map((ic: any, i: number) => (
-                <div key={i} className="flex gap-2 items-start border border-gray-100 p-2 rounded">
-                  <div className="flex-1 grid grid-cols-2 gap-1">
-                    <input value={ic.firmName} onChange={(e) => { const c = [...editedInvestorCards]; c[i] = {...c[i], firmName: e.target.value}; setEditedInvestorCards(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Firm name" />
-                    <input value={ic.tier || ""} onChange={(e) => { const c = [...editedInvestorCards]; c[i] = {...c[i], tier: e.target.value}; setEditedInvestorCards(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Tier" />
-                    <input value={ic.totalEstimatedCheck || ""} onChange={(e) => { const c = [...editedInvestorCards]; c[i] = {...c[i], totalEstimatedCheck: e.target.value}; setEditedInvestorCards(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Total check" />
-                    <input value={ic.fundStageFocus || ""} onChange={(e) => { const c = [...editedInvestorCards]; c[i] = {...c[i], fundStageFocus: e.target.value}; setEditedInvestorCards(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Stage focus" />
-                    <input value={ic.profileUrl || ""} onChange={(e) => { const c = [...editedInvestorCards]; c[i] = {...c[i], profileUrl: e.target.value}; setEditedInvestorCards(c); }} className="col-span-2 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono text-blue-600" placeholder="Profile URL" />
-                  </div>
-                  <button type="button" onClick={() => setEditedInvestorCards(editedInvestorCards.filter((_: any, j: number) => j !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer mt-1 shrink-0">{"\u2715"}</button>
-                </div>
-              ))}
-              <button type="button" onClick={() => setEditedInvestorCards([...editedInvestorCards, { firmName: "", tier: "", roundsParticipated: [], totalEstimatedCheck: "", fundStageFocus: "", profileUrl: "" }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Investor Card</button>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Round by Round ({editedRoundByRound.length})</summary>
-            <div className="p-3 space-y-2">
-              {editedRoundByRound.map((rbr: any, i: number) => (
-                <div key={i} className="flex gap-2 items-start border border-gray-100 p-2 rounded">
-                  <div className="flex-1 space-y-1">
-                    <input value={rbr.round || ""} onChange={(e) => { const c = [...editedRoundByRound]; c[i] = {...c[i], round: e.target.value}; setEditedRoundByRound(c); }} className="w-full bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Round name" />
-                    {(rbr.investors || []).map((inv: any, j: number) => (
-                      <div key={j} className="flex gap-1">
-                        <input value={inv.name || ""} onChange={(e) => { const c = [...editedRoundByRound]; const invs = [...(c[i].investors || [])]; invs[j] = {...invs[j], name: e.target.value}; c[i] = {...c[i], investors: invs}; setEditedRoundByRound(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" placeholder="Investor name" />
-                        <input value={inv.role || ""} onChange={(e) => { const c = [...editedRoundByRound]; const invs = [...(c[i].investors || [])]; invs[j] = {...invs[j], role: e.target.value}; c[i] = {...c[i], investors: invs}; setEditedRoundByRound(c); }} className="w-24 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Role" />
-                        <button type="button" onClick={() => { const c = [...editedRoundByRound]; c[i] = {...c[i], investors: (c[i].investors || []).filter((_: any, k: number) => k !== j)}; setEditedRoundByRound(c); }} className="text-red-500 text-[10px] cursor-pointer">{"\u2715"}</button>
-                      </div>
-                    ))}
-                    <button type="button" onClick={() => { const c = [...editedRoundByRound]; c[i] = {...c[i], investors: [...(c[i].investors || []), { name: "", role: "" }]}; setEditedRoundByRound(c); }} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Investor</button>
-                  </div>
-                  <button type="button" onClick={() => setEditedRoundByRound(editedRoundByRound.filter((_: any, j: number) => j !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer mt-1 shrink-0">{"\u2715"}</button>
-                </div>
-              ))}
-              <button type="button" onClick={() => setEditedRoundByRound([...editedRoundByRound, { round: "", investors: [] }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Round</button>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Notable Angels ({editedNotableAngels.length})</summary>
-            <div className="p-3 space-y-2">
-              {editedNotableAngels.map((a: any, i: number) => (
-                <div key={i} className="flex gap-2 items-start border border-gray-100 p-2 rounded">
-                  <div className="flex-1 grid grid-cols-2 gap-1">
-                    <input value={a.name} onChange={(e) => { const c = [...editedNotableAngels]; c[i] = {...c[i], name: e.target.value}; setEditedNotableAngels(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Name" />
-                    <input value={a.linkedInUrl || ""} onChange={(e) => { const c = [...editedNotableAngels]; c[i] = {...c[i], linkedInUrl: e.target.value}; setEditedNotableAngels(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono text-blue-600" placeholder="LinkedIn URL" />
-                    <div className="col-span-2">
-                      <input value={a.background || ""} onChange={(e) => { const c = [...editedNotableAngels]; c[i] = {...c[i], background: e.target.value}; setEditedNotableAngels(c); }} className="w-full bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" placeholder="Background" />
-                    </div>
-                  </div>
-                  <button type="button" onClick={() => setEditedNotableAngels(editedNotableAngels.filter((_: any, j: number) => j !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer mt-1 shrink-0">{"\u2715"}</button>
-                </div>
-              ))}
-              <button type="button" onClick={() => setEditedNotableAngels([...editedNotableAngels, { name: "", background: "", linkedInUrl: "" }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Angel</button>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Products ({editedProducts.length})</summary>
-            <div className="p-3 space-y-2">
-              {editedProducts.map((p: any, i: number) => (
-                <div key={i} className="flex gap-2 items-start border border-gray-100 p-2 rounded">
-                  <div className="flex-1 space-y-1">
-                    <div className="grid grid-cols-2 gap-1">
-                      <input value={p.name} onChange={(e) => { const c = [...editedProducts]; c[i] = {...c[i], name: e.target.value}; setEditedProducts(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Product name" />
-                      <input value={p.category || ""} onChange={(e) => { const c = [...editedProducts]; c[i] = {...c[i], category: e.target.value}; setEditedProducts(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Category" />
-                    </div>
-                    <input value={p.description || ""} onChange={(e) => { const c = [...editedProducts]; c[i] = {...c[i], description: e.target.value}; setEditedProducts(c); }} className="w-full bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" placeholder="Description" />
-                    <div className="grid grid-cols-2 gap-1">
-                      <input value={p.deploymentStatus || ""} onChange={(e) => { const c = [...editedProducts]; c[i] = {...c[i], deploymentStatus: e.target.value}; setEditedProducts(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Deployment status" />
-                      <input value={p.differentiators || ""} onChange={(e) => { const c = [...editedProducts]; c[i] = {...c[i], differentiators: e.target.value}; setEditedProducts(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" placeholder="Differentiators" />
-                    </div>
-                  </div>
-                  <button type="button" onClick={() => setEditedProducts(editedProducts.filter((_: any, j: number) => j !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer mt-1 shrink-0">{"\u2715"}</button>
-                </div>
-              ))}
-              <button type="button" onClick={() => setEditedProducts([...editedProducts, { name: "", description: "", category: "", deploymentStatus: "", longDescription: "", keySpecs: "", knownCustomers: [], differentiators: "" }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Product</button>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Pricing & Integration</summary>
-            <div className="p-3 space-y-3">
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Pricing Model</label>
-                <textarea rows={2} value={editedPricingModel} onChange={(e) => setEditedPricingModel(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" />
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Integration Ecosystem</label>
-                {editedIntegrationEcosystem.map((s: string, i: number) => (
-                  <div key={i} className="flex gap-1 mb-1">
-                    <input value={s} onChange={(e) => { const c = [...editedIntegrationEcosystem]; c[i] = e.target.value; setEditedIntegrationEcosystem(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" />
-                    <button type="button" onClick={() => setEditedIntegrationEcosystem(editedIntegrationEcosystem.filter((_: string, j: number) => j !== i))} className="text-red-500 text-[10px] cursor-pointer">{"\u2715"}</button>
-                  </div>
-                ))}
-                <button type="button" onClick={() => setEditedIntegrationEcosystem([...editedIntegrationEcosystem, ""])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add</button>
-              </div>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Tech Stack ({editedTechStack.length})</summary>
-            <div className="p-3 space-y-2">
-              {editedTechStack.map((ts: any, i: number) => (
-                <div key={i} className="flex gap-2 items-start border border-gray-100 p-2 rounded">
-                  <div className="flex-1 space-y-1">
-                    <input value={ts.category || ""} onChange={(e) => { const c = [...editedTechStack]; c[i] = {...c[i], category: e.target.value}; setEditedTechStack(c); }} className="w-full bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Category" />
-                    {(ts.technologies || []).map((tech: string, j: number) => (
-                      <div key={j} className="flex gap-1">
-                        <input value={tech} onChange={(e) => { const c = [...editedTechStack]; const techs = [...(c[i].technologies || [])]; techs[j] = e.target.value; c[i] = {...c[i], technologies: techs}; setEditedTechStack(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Technology" />
-                        <button type="button" onClick={() => { const c = [...editedTechStack]; c[i] = {...c[i], technologies: (c[i].technologies || []).filter((_: string, k: number) => k !== j)}; setEditedTechStack(c); }} className="text-red-500 text-[10px] cursor-pointer">{"\u2715"}</button>
-                      </div>
-                    ))}
-                    <button type="button" onClick={() => { const c = [...editedTechStack]; c[i] = {...c[i], technologies: [...(c[i].technologies || []), ""]}; setEditedTechStack(c); }} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Technology</button>
-                  </div>
-                  <button type="button" onClick={() => setEditedTechStack(editedTechStack.filter((_: any, j: number) => j !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer mt-1 shrink-0">{"\u2715"}</button>
-                </div>
-              ))}
-              <button type="button" onClick={() => setEditedTechStack([...editedTechStack, { category: "", technologies: [] }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Category</button>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Core IP</summary>
-            <div className="p-3 space-y-4">
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Patents ({(editedCoreIP?.patents || []).length})</label>
-                {(editedCoreIP?.patents || []).map((pat: any, i: number) => (
-                  <div key={i} className="flex gap-1 mb-1">
-                    <input value={pat.title || ""} onChange={(e) => { const c = {...editedCoreIP}; const pts = [...(c.patents || [])]; pts[i] = {...pts[i], title: e.target.value}; c.patents = pts; setEditedCoreIP(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Title" />
-                    <input value={pat.status || ""} onChange={(e) => { const c = {...editedCoreIP}; const pts = [...(c.patents || [])]; pts[i] = {...pts[i], status: e.target.value}; c.patents = pts; setEditedCoreIP(c); }} className="w-24 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Status" />
-                    <button type="button" onClick={() => { const c = {...editedCoreIP}; c.patents = (c.patents || []).filter((_: any, j: number) => j !== i); setEditedCoreIP(c); }} className="text-red-500 text-[10px] cursor-pointer">{"\u2715"}</button>
-                  </div>
-                ))}
-                <button type="button" onClick={() => { const c = {...editedCoreIP}; c.patents = [...(c.patents || []), { title: "", status: "", url: "" }]; setEditedCoreIP(c); }} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Patent</button>
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Proprietary Systems</label>
-                {(editedCoreIP?.proprietarySystems || []).map((s: string, i: number) => (
-                  <div key={i} className="flex gap-1 mb-1">
-                    <input value={s} onChange={(e) => { const c = {...editedCoreIP}; const sys = [...(c.proprietarySystems || [])]; sys[i] = e.target.value; c.proprietarySystems = sys; setEditedCoreIP(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" />
-                    <button type="button" onClick={() => { const c = {...editedCoreIP}; c.proprietarySystems = (c.proprietarySystems || []).filter((_: string, j: number) => j !== i); setEditedCoreIP(c); }} className="text-red-500 text-[10px] cursor-pointer">{"\u2715"}</button>
-                  </div>
-                ))}
-                <button type="button" onClick={() => { const c = {...editedCoreIP}; c.proprietarySystems = [...(c.proprietarySystems || []), ""]; setEditedCoreIP(c); }} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add</button>
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Key Claims</label>
-                {(editedCoreIP?.keyClaims || []).map((s: string, i: number) => (
-                  <div key={i} className="flex gap-1 mb-1">
-                    <input value={s} onChange={(e) => { const c = {...editedCoreIP}; const cl = [...(c.keyClaims || [])]; cl[i] = e.target.value; c.keyClaims = cl; setEditedCoreIP(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" />
-                    <button type="button" onClick={() => { const c = {...editedCoreIP}; c.keyClaims = (c.keyClaims || []).filter((_: string, j: number) => j !== i); setEditedCoreIP(c); }} className="text-red-500 text-[10px] cursor-pointer">{"\u2715"}</button>
-                  </div>
-                ))}
-                <button type="button" onClick={() => { const c = {...editedCoreIP}; c.keyClaims = [...(c.keyClaims || []), ""]; setEditedCoreIP(c); }} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add</button>
-              </div>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">R&D Posture</summary>
-            <div className="p-3 space-y-4">
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Approach</label>
-                <textarea rows={2} value={editedRdPosture?.approach || ""} onChange={(e) => setEditedRdPosture({...editedRdPosture, approach: e.target.value})} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" />
-              </div>
-              {["openSourceContributions", "researchPublications", "universityPartnerships"].map((field) => (
-                <div key={field}>
-                  <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">{field.replace(/([A-Z])/g, " $1").trim()}</label>
-                  {(editedRdPosture?.[field] || []).map((s: string, i: number) => (
-                    <div key={i} className="flex gap-1 mb-1">
-                      <input value={s} onChange={(e) => { const c = {...editedRdPosture}; const arr = [...(c[field] || [])]; arr[i] = e.target.value; c[field] = arr; setEditedRdPosture(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" />
-                      <button type="button" onClick={() => { const c = {...editedRdPosture}; c[field] = (c[field] || []).filter((_: string, j: number) => j !== i); setEditedRdPosture(c); }} className="text-red-500 text-[10px] cursor-pointer">{"\u2715"}</button>
-                    </div>
-                  ))}
-                  <button type="button" onClick={() => { const c = {...editedRdPosture}; c[field] = [...(c[field] || []), ""]; setEditedRdPosture(c); }} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add</button>
-                </div>
-              ))}
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Engineering Signal</summary>
-            <div className="p-3 grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Headcount</label>
-                <input type="text" value={editedEngineeringSignal?.headcount || ""} onChange={(e) => setEditedEngineeringSignal({...editedEngineeringSignal, headcount: e.target.value})} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" />
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Growth Rate</label>
-                <input type="text" value={editedEngineeringSignal?.growthRate || ""} onChange={(e) => setEditedEngineeringSignal({...editedEngineeringSignal, growthRate: e.target.value})} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" />
-              </div>
-              {["notableHires", "notableDepartures"].map((field) => (
-                <div key={field} className="col-span-2">
-                  <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">{field.replace(/([A-Z])/g, " $1").trim()}</label>
-                  {(editedEngineeringSignal?.[field] || []).map((s: string, i: number) => (
-                    <div key={i} className="flex gap-1 mb-1">
-                      <input value={s} onChange={(e) => { const c = {...editedEngineeringSignal}; const arr = [...(c[field] || [])]; arr[i] = e.target.value; c[field] = arr; setEditedEngineeringSignal(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" />
-                      <button type="button" onClick={() => { const c = {...editedEngineeringSignal}; c[field] = (c[field] || []).filter((_: string, j: number) => j !== i); setEditedEngineeringSignal(c); }} className="text-red-500 text-[10px] cursor-pointer">{"\u2715"}</button>
-                    </div>
-                  ))}
-                  <button type="button" onClick={() => { const c = {...editedEngineeringSignal}; c[field] = [...(c[field] || []), ""]; setEditedEngineeringSignal(c); }} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add</button>
-                </div>
-              ))}
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Differentiation Flags</summary>
-            <div className="p-3 grid grid-cols-2 gap-3">
-              {["technicallyNovel", "commerciallyPositioned"].map((field) => (
-                <div key={field}>
-                  <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">{field.replace(/([A-Z])/g, " $1").trim()}</label>
-                  {(editedDifferentiationFlags?.[field] || []).map((s: string, i: number) => (
-                    <div key={i} className="flex gap-1 mb-1">
-                      <input value={s} onChange={(e) => { const c = {...editedDifferentiationFlags}; const arr = [...(c[field] || [])]; arr[i] = e.target.value; c[field] = arr; setEditedDifferentiationFlags(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" />
-                      <button type="button" onClick={() => { const c = {...editedDifferentiationFlags}; c[field] = (c[field] || []).filter((_: string, j: number) => j !== i); setEditedDifferentiationFlags(c); }} className="text-red-500 text-[10px] cursor-pointer">{"\u2715"}</button>
-                    </div>
-                  ))}
-                  <button type="button" onClick={() => { const c = {...editedDifferentiationFlags}; c[field] = [...(c[field] || []), ""]; setEditedDifferentiationFlags(c); }} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add</button>
-                </div>
-              ))}
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Market Size</summary>
-            <div className="p-3 grid grid-cols-3 gap-3">
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">TAM</label>
-                <input type="text" value={editedMarketSize.tam || ""} onChange={(e) => setEditedMarketSize({...editedMarketSize, tam: e.target.value})} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" />
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">SAM</label>
-                <input type="text" value={editedMarketSize.sam || ""} onChange={(e) => setEditedMarketSize({...editedMarketSize, sam: e.target.value})} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" />
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">SOM</label>
-                <input type="text" value={editedMarketSize.som || ""} onChange={(e) => setEditedMarketSize({...editedMarketSize, som: e.target.value})} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" />
-              </div>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Market Drivers</summary>
-            <div className="p-3 space-y-2">
-              {editedMarketDrivers.map((s: string, i: number) => (
-                <div key={i} className="flex gap-1">
-                  <input value={s} onChange={(e) => { const c = [...editedMarketDrivers]; c[i] = e.target.value; setEditedMarketDrivers(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" />
-                  <button type="button" onClick={() => setEditedMarketDrivers(editedMarketDrivers.filter((_: string, j: number) => j !== i))} className="text-red-500 text-[10px] cursor-pointer">{"\u2715"}</button>
-                </div>
-              ))}
-              <button type="button" onClick={() => setEditedMarketDrivers([...editedMarketDrivers, ""])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Driver</button>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Competitive Matrix ({editedCompetitiveMatrix.length})</summary>
-            <div className="p-3 space-y-2">
-              {editedCompetitiveMatrix.map((comp: any, i: number) => (
-                <div key={i} className="flex gap-2 items-start border border-gray-100 p-2 rounded">
-                  <div className="flex-1 space-y-1">
-                    <div className="grid grid-cols-2 gap-1">
-                      <input value={comp.name} onChange={(e) => { const c = [...editedCompetitiveMatrix]; c[i] = {...c[i], name: e.target.value}; setEditedCompetitiveMatrix(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Name" />
-                      <input value={comp.type || ""} onChange={(e) => { const c = [...editedCompetitiveMatrix]; c[i] = {...c[i], type: e.target.value}; setEditedCompetitiveMatrix(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Type" />
-                    </div>
-                    <div className="grid grid-cols-2 gap-1">
-                      <input value={comp.funding || ""} onChange={(e) => { const c = [...editedCompetitiveMatrix]; c[i] = {...c[i], funding: e.target.value}; setEditedCompetitiveMatrix(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Funding" />
-                      <input value={comp.headcount || ""} onChange={(e) => { const c = [...editedCompetitiveMatrix]; c[i] = {...c[i], headcount: e.target.value}; setEditedCompetitiveMatrix(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Headcount" />
-                    </div>
-                    <textarea rows={2} value={comp.keyDifferentiator || ""} onChange={(e) => { const c = [...editedCompetitiveMatrix]; c[i] = {...c[i], keyDifferentiator: e.target.value}; setEditedCompetitiveMatrix(c); }} className="w-full bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" placeholder="Key differentiator" />
-                    <input value={comp.moatSummary || ""} onChange={(e) => { const c = [...editedCompetitiveMatrix]; c[i] = {...c[i], moatSummary: e.target.value}; setEditedCompetitiveMatrix(c); }} className="w-full bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" placeholder="Moat summary" />
-                  </div>
-                  <button type="button" onClick={() => setEditedCompetitiveMatrix(editedCompetitiveMatrix.filter((_: any, j: number) => j !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer mt-1 shrink-0">{"\u2715"}</button>
-                </div>
-              ))}
-              <button type="button" onClick={() => setEditedCompetitiveMatrix([...editedCompetitiveMatrix, { name: "", type: "", funding: "", headcount: "", keyDifferentiator: "", moatSummary: "" }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Competitor</button>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Risk Register ({editedRiskRegister.length})</summary>
-            <div className="p-3 space-y-2">
-              {editedRiskRegister.map((risk: any, i: number) => (
-                <div key={i} className="flex gap-2 items-start border border-gray-100 p-2 rounded">
-                  <div className="flex-1 space-y-1">
-                    <div className="grid grid-cols-2 gap-1">
-                      <input value={risk.category} onChange={(e) => { const c = [...editedRiskRegister]; c[i] = {...c[i], category: e.target.value}; setEditedRiskRegister(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Category" />
-                      <input value={risk.severity || ""} onChange={(e) => { const c = [...editedRiskRegister]; c[i] = {...c[i], severity: e.target.value}; setEditedRiskRegister(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Severity" />
-                    </div>
-                    <textarea rows={2} value={risk.description || ""} onChange={(e) => { const c = [...editedRiskRegister]; c[i] = {...c[i], description: e.target.value}; setEditedRiskRegister(c); }} className="w-full bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" placeholder="Description" />
-                    <input value={risk.mitigation || ""} onChange={(e) => { const c = [...editedRiskRegister]; c[i] = {...c[i], mitigation: e.target.value}; setEditedRiskRegister(c); }} className="w-full bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" placeholder="Mitigation" />
-                  </div>
-                  <button type="button" onClick={() => setEditedRiskRegister(editedRiskRegister.filter((_: any, j: number) => j !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer mt-1 shrink-0">{"\u2715"}</button>
-                </div>
-              ))}
-              <button type="button" onClick={() => setEditedRiskRegister([...editedRiskRegister, { category: "", description: "", mitigation: "", severity: "", confidence: "" }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Risk</button>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Regulatory Environment</summary>
-            <div className="p-3 space-y-4">
-              {["relevantLaws", "oversightBodies", "pendingLegislation"].map((field) => (
-                <div key={field}>
-                  <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">{field.replace(/([A-Z])/g, " $1").trim()}</label>
-                  {(editedRegulatoryEnvironment?.[field] || []).map((s: string, i: number) => (
-                    <div key={i} className="flex gap-1 mb-1">
-                      <input value={s} onChange={(e) => { const c = {...editedRegulatoryEnvironment}; const arr = [...(c[field] || [])]; arr[i] = e.target.value; c[field] = arr; setEditedRegulatoryEnvironment(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" />
-                      <button type="button" onClick={() => { const c = {...editedRegulatoryEnvironment}; c[field] = (c[field] || []).filter((_: string, j: number) => j !== i); setEditedRegulatoryEnvironment(c); }} className="text-red-500 text-[10px] cursor-pointer">{"\u2715"}</button>
-                    </div>
-                  ))}
-                  <button type="button" onClick={() => { const c = {...editedRegulatoryEnvironment}; c[field] = [...(c[field] || []), ""]; setEditedRegulatoryEnvironment(c); }} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add</button>
-                </div>
-              ))}
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Notes</label>
-                <textarea rows={2} value={editedRegulatoryEnvironment?.notes || ""} onChange={(e) => setEditedRegulatoryEnvironment({...editedRegulatoryEnvironment, notes: e.target.value})} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" />
-              </div>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Leadership ({editedLeadership.length})</summary>
-            <div className="p-3 space-y-2">
-              {editedLeadership.map((l: any, i: number) => (
-                <div key={i} className="flex gap-2 items-start border border-gray-100 p-2 rounded">
-                  <div className="flex-1 grid grid-cols-2 gap-1">
-                    <input value={l.name} onChange={(e) => { const c = [...editedLeadership]; c[i] = {...c[i], name: e.target.value}; setEditedLeadership(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Name" />
-                    <input value={l.title || ""} onChange={(e) => { const c = [...editedLeadership]; c[i] = {...c[i], title: e.target.value}; setEditedLeadership(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Title" />
-                    <input value={l.initials || ""} onChange={(e) => { const c = [...editedLeadership]; c[i] = {...c[i], initials: e.target.value}; setEditedLeadership(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Initials" />
-                    <input value={l.linkedInUrl || ""} onChange={(e) => { const c = [...editedLeadership]; c[i] = {...c[i], linkedInUrl: e.target.value}; setEditedLeadership(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono text-blue-600" placeholder="LinkedIn URL" />
-                    <div className="col-span-2">
-                      <input value={l.background || ""} onChange={(e) => { const c = [...editedLeadership]; c[i] = {...c[i], background: e.target.value}; setEditedLeadership(c); }} className="w-full bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" placeholder="Background" />
-                    </div>
-                  </div>
-                  <button type="button" onClick={() => setEditedLeadership(editedLeadership.filter((_: any, j: number) => j !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer mt-1 shrink-0">{"\u2715"}</button>
-                </div>
-              ))}
-              <button type="button" onClick={() => setEditedLeadership([...editedLeadership, { name: "", title: "", initials: "", background: "", linkedInUrl: "" }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Member</button>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Board of Directors ({editedBoardOfDirectors.length})</summary>
-            <div className="p-3 space-y-2">
-              {editedBoardOfDirectors.map((b: any, i: number) => (
-                <div key={i} className="flex gap-2 items-start border border-gray-100 p-2 rounded">
-                  <div className="flex-1 grid grid-cols-2 gap-1">
-                    <input value={b.name} onChange={(e) => { const c = [...editedBoardOfDirectors]; c[i] = {...c[i], name: e.target.value}; setEditedBoardOfDirectors(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Name" />
-                    <input value={b.title || ""} onChange={(e) => { const c = [...editedBoardOfDirectors]; c[i] = {...c[i], title: e.target.value}; setEditedBoardOfDirectors(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Title" />
-                    <input value={b.affiliation || ""} onChange={(e) => { const c = [...editedBoardOfDirectors]; c[i] = {...c[i], affiliation: e.target.value}; setEditedBoardOfDirectors(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Affiliation" />
-                    <label className="flex items-center gap-1.5 text-[9px] font-bold text-gray-600 uppercase tracking-wider font-mono">
-                      <input type="checkbox" checked={!!b.isInvestorSeat} onChange={(e) => { const c = [...editedBoardOfDirectors]; c[i] = {...c[i], isInvestorSeat: e.target.checked}; setEditedBoardOfDirectors(c); }} className="cursor-pointer" />
-                      Investor Seat
-                    </label>
-                  </div>
-                  <button type="button" onClick={() => setEditedBoardOfDirectors(editedBoardOfDirectors.filter((_: any, j: number) => j !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer mt-1 shrink-0">{"\u2715"}</button>
-                </div>
-              ))}
-              <button type="button" onClick={() => setEditedBoardOfDirectors([...editedBoardOfDirectors, { name: "", title: "", affiliation: "", isInvestorSeat: false }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Director</button>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Key Hires & Departures</summary>
-            <div className="p-3 space-y-4">
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Notable Hires ({(editedKeyHiresDepartures?.notableHires || []).length})</label>
-                {(editedKeyHiresDepartures?.notableHires || []).map((h: any, i: number) => (
-                  <div key={i} className="flex gap-1 mb-1">
-                    <input value={h.name || ""} onChange={(e) => { const c = {...editedKeyHiresDepartures}; const arr = [...(c.notableHires || [])]; arr[i] = {...arr[i], name: e.target.value}; c.notableHires = arr; setEditedKeyHiresDepartures(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Name" />
-                    <input value={h.title || ""} onChange={(e) => { const c = {...editedKeyHiresDepartures}; const arr = [...(c.notableHires || [])]; arr[i] = {...arr[i], title: e.target.value}; c.notableHires = arr; setEditedKeyHiresDepartures(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Title" />
-                    <button type="button" onClick={() => { const c = {...editedKeyHiresDepartures}; c.notableHires = (c.notableHires || []).filter((_: any, j: number) => j !== i); setEditedKeyHiresDepartures(c); }} className="text-red-500 text-[10px] cursor-pointer">{"\u2715"}</button>
-                  </div>
-                ))}
-                <button type="button" onClick={() => { const c = {...editedKeyHiresDepartures}; c.notableHires = [...(c.notableHires || []), { name: "", title: "", date: "", previousCompany: "" }]; setEditedKeyHiresDepartures(c); }} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Hire</button>
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Notable Departures ({(editedKeyHiresDepartures?.notableDepartures || []).length})</label>
-                {(editedKeyHiresDepartures?.notableDepartures || []).map((d: any, i: number) => (
-                  <div key={i} className="flex gap-1 mb-1">
-                    <input value={d.name || ""} onChange={(e) => { const c = {...editedKeyHiresDepartures}; const arr = [...(c.notableDepartures || [])]; arr[i] = {...arr[i], name: e.target.value}; c.notableDepartures = arr; setEditedKeyHiresDepartures(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Name" />
-                    <input value={d.title || ""} onChange={(e) => { const c = {...editedKeyHiresDepartures}; const arr = [...(c.notableDepartures || [])]; arr[i] = {...arr[i], title: e.target.value}; c.notableDepartures = arr; setEditedKeyHiresDepartures(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Title" />
-                    <button type="button" onClick={() => { const c = {...editedKeyHiresDepartures}; c.notableDepartures = (c.notableDepartures || []).filter((_: any, j: number) => j !== i); setEditedKeyHiresDepartures(c); }} className="text-red-500 text-[10px] cursor-pointer">{"\u2715"}</button>
-                  </div>
-                ))}
-                <button type="button" onClick={() => { const c = {...editedKeyHiresDepartures}; c.notableDepartures = [...(c.notableDepartures || []), { name: "", title: "", date: "" }]; setEditedKeyHiresDepartures(c); }} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Departure</button>
-              </div>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Org Size by Function ({editedOrgSizeByFunction.length})</summary>
-            <div className="p-3 space-y-2">
-              {editedOrgSizeByFunction.map((o: any, i: number) => (
-                <div key={i} className="flex gap-2 items-center">
-                  <input value={o.function || ""} onChange={(e) => { const c = [...editedOrgSizeByFunction]; c[i] = {...c[i], function: e.target.value}; setEditedOrgSizeByFunction(c); }} className="w-40 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Function" />
-                  <input value={o.percentage || ""} onChange={(e) => { const c = [...editedOrgSizeByFunction]; c[i] = {...c[i], percentage: e.target.value}; setEditedOrgSizeByFunction(c); }} className="w-20 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="%" />
-                  <button type="button" onClick={() => setEditedOrgSizeByFunction(editedOrgSizeByFunction.filter((_: any, j: number) => j !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer shrink-0">{"\u2715"}</button>
-                </div>
-              ))}
-              <button type="button" onClick={() => setEditedOrgSizeByFunction([...editedOrgSizeByFunction, { function: "", percentage: "" }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Function</button>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">GTM Strategy</summary>
-            <div className="p-3 space-y-3">
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">GTM Motion</label>
-                <textarea rows={2} value={editedGtmMotion} onChange={(e) => setEditedGtmMotion(e.target.value)} className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" />
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Target Customer Segments ({editedTargetCustomerSegments.length})</label>
-                {editedTargetCustomerSegments.map((seg: any, i: number) => (
-                  <div key={i} className="flex gap-1 mb-1 items-start">
-                    <input value={seg.segment || ""} onChange={(e) => { const c = [...editedTargetCustomerSegments]; c[i] = {...c[i], segment: e.target.value}; setEditedTargetCustomerSegments(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Segment" />
-                    <button type="button" onClick={() => setEditedTargetCustomerSegments(editedTargetCustomerSegments.filter((_: any, j: number) => j !== i))} className="text-red-500 text-[10px] cursor-pointer">{"\u2715"}</button>
-                  </div>
-                ))}
-                <button type="button" onClick={() => setEditedTargetCustomerSegments([...editedTargetCustomerSegments, { segment: "", tags: [] }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Segment</button>
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Distribution Channels</label>
-                {editedDistributionChannels.map((s: string, i: number) => (
-                  <div key={i} className="flex gap-1 mb-1">
-                    <input value={s} onChange={(e) => { const c = [...editedDistributionChannels]; c[i] = e.target.value; setEditedDistributionChannels(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" />
-                    <button type="button" onClick={() => setEditedDistributionChannels(editedDistributionChannels.filter((_: string, j: number) => j !== i))} className="text-red-500 text-[10px] cursor-pointer">{"\u2715"}</button>
-                  </div>
-                ))}
-                <button type="button" onClick={() => setEditedDistributionChannels([...editedDistributionChannels, ""])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Channel</button>
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Sales Cycle Signal</label>
-                <div className="grid grid-cols-2 gap-2">
-                  <input type="text" value={editedSalesCycleSignal.estimatedCycleLength || ""} onChange={(e) => setEditedSalesCycleSignal({...editedSalesCycleSignal, estimatedCycleLength: e.target.value})} className="bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" placeholder="Estimated cycle length" />
-                  <input type="text" value={editedSalesCycleSignal.dealSizeRange || ""} onChange={(e) => setEditedSalesCycleSignal({...editedSalesCycleSignal, dealSizeRange: e.target.value})} className="bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-sans" placeholder="Deal size range" />
-                </div>
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Known Customers ({editedKnownCustomers.length})</label>
-                {editedKnownCustomers.map((kc: any, i: number) => (
-                  <div key={i} className="flex gap-1 mb-1">
-                    <input value={kc.name || ""} onChange={(e) => { const c = [...editedKnownCustomers]; c[i] = {...c[i], name: e.target.value}; setEditedKnownCustomers(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Customer name" />
-                    <button type="button" onClick={() => setEditedKnownCustomers(editedKnownCustomers.filter((_: any, j: number) => j !== i))} className="text-red-500 text-[10px] cursor-pointer">{"\u2715"}</button>
-                  </div>
-                ))}
-                <button type="button" onClick={() => setEditedKnownCustomers([...editedKnownCustomers, { name: "", description: "", isPublic: false }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Customer</button>
-              </div>
-              <div>
-                <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Partnership Ecosystem ({editedPartnershipEcosystem.length})</label>
-                {editedPartnershipEcosystem.map((pe: any, i: number) => (
-                  <div key={i} className="flex gap-1 mb-1">
-                    <input value={pe.partner || ""} onChange={(e) => { const c = [...editedPartnershipEcosystem]; c[i] = {...c[i], partner: e.target.value}; setEditedPartnershipEcosystem(c); }} className="flex-1 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Partner" />
-                    <button type="button" onClick={() => setEditedPartnershipEcosystem(editedPartnershipEcosystem.filter((_: any, j: number) => j !== i))} className="text-red-500 text-[10px] cursor-pointer">{"\u2715"}</button>
-                  </div>
-                ))}
-                <button type="button" onClick={() => setEditedPartnershipEcosystem([...editedPartnershipEcosystem, { partner: "", type: "", description: "" }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Partnership</button>
-              </div>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Timeline ({editedTimeline.length})</summary>
-            <div className="p-3 space-y-2">
-              {editedTimeline.map((t: any, i: number) => (
-                <div key={i} className="flex gap-2 items-start">
-                  <input value={t.date} onChange={(e) => { const c = [...editedTimeline]; c[i] = {...c[i], date: e.target.value}; setEditedTimeline(c); }} className="w-24 bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono shrink-0" placeholder="Date" />
-                  <div className="flex-1 space-y-1">
-                    <input value={t.event} onChange={(e) => { const c = [...editedTimeline]; c[i] = {...c[i], event: e.target.value}; setEditedTimeline(c); }} className="w-full bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Event" />
-                    <input value={t.description} onChange={(e) => { const c = [...editedTimeline]; c[i] = {...c[i], description: e.target.value}; setEditedTimeline(c); }} className="w-full bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" placeholder="Description" />
-                  </div>
-                  <button type="button" onClick={() => setEditedTimeline(editedTimeline.filter((_: any, j: number) => j !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer mt-1 shrink-0">{"\u2715"}</button>
-                </div>
-              ))}
-              <button type="button" onClick={() => setEditedTimeline([...editedTimeline, { date: "", event: "", description: "", sourceUrl: "", category: "" }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Event</button>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">News ({editedNews.length})</summary>
-            <div className="p-3 space-y-2">
-              {editedNews.map((n: any, i: number) => (
-                <div key={i} className="flex gap-2 items-start border border-gray-100 p-2 rounded">
-                  <div className="flex-1 space-y-1">
-                    <div className="grid grid-cols-2 gap-1">
-                      <input value={n.headline} onChange={(e) => { const c = [...editedNews]; c[i] = {...c[i], headline: e.target.value}; setEditedNews(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Headline" />
-                      <input value={n.source || ""} onChange={(e) => { const c = [...editedNews]; c[i] = {...c[i], source: e.target.value}; setEditedNews(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Source" />
-                    </div>
-                    <textarea rows={2} value={n.summary || ""} onChange={(e) => { const c = [...editedNews]; c[i] = {...c[i], summary: e.target.value}; setEditedNews(c); }} className="w-full bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" placeholder="Summary" />
-                    <div className="grid grid-cols-2 gap-1">
-                      <input value={n.date || ""} onChange={(e) => { const c = [...editedNews]; c[i] = {...c[i], date: e.target.value}; setEditedNews(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Date" />
-                      <input value={n.url || ""} onChange={(e) => { const c = [...editedNews]; c[i] = {...c[i], url: e.target.value}; setEditedNews(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono text-blue-600" placeholder="URL" />
-                    </div>
-                  </div>
-                  <button type="button" onClick={() => setEditedNews(editedNews.filter((_: any, j: number) => j !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer mt-1 shrink-0">{"\u2715"}</button>
-                </div>
-              ))}
-              <button type="button" onClick={() => setEditedNews([...editedNews, { headline: "", source: "", date: "", summary: "", url: "", categories: [], isUnverified: false }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add News</button>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Sources ({editedSources.length})</summary>
-            <div className="p-3 space-y-2">
-              {editedSources.map((s: any, i: number) => (
-                <div key={i} className="flex gap-2 items-start border border-gray-100 p-2 rounded">
-                  <div className="flex-1 space-y-1">
-                    <input value={s.claim || ""} onChange={(e) => { const c = [...editedSources]; c[i] = {...c[i], claim: e.target.value}; setEditedSources(c); }} className="w-full bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-sans" placeholder="Claim" />
-                    <div className="grid grid-cols-2 gap-1">
-                      <input value={s.sourceName || ""} onChange={(e) => { const c = [...editedSources]; c[i] = {...c[i], sourceName: e.target.value}; setEditedSources(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono" placeholder="Source name" />
-                      <input value={s.url || ""} onChange={(e) => { const c = [...editedSources]; c[i] = {...c[i], url: e.target.value}; setEditedSources(c); }} className="bg-white border border-[#e0e0d8] p-1.5 text-[10px] rounded font-mono text-blue-600" placeholder="URL" />
-                    </div>
-                  </div>
-                  <button type="button" onClick={() => setEditedSources(editedSources.filter((_: any, j: number) => j !== i))} className="text-red-500 hover:text-red-700 text-[10px] cursor-pointer mt-1 shrink-0">{"\u2715"}</button>
-                </div>
-              ))}
-              <button type="button" onClick={() => setEditedSources([...editedSources, { claim: "", sourceName: "", url: "", dateAccessed: "", verified: false }])} className="text-[10px] text-gray-500 hover:text-black cursor-pointer font-mono">+ Add Source</button>
-            </div>
-          </details>
-
-          <details className="border border-gray-200 rounded-sm">
-            <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 p-3 bg-gray-50 cursor-pointer select-none">Jobs {editedJobsUrl ? "(linked)" : ""}</summary>
-            <div className="p-3 space-y-2">
-              <label className="block text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-1 font-mono">Careers Page URL</label>
-              <input
-                type="url"
-                value={editedJobsUrl}
-                onChange={(e) => setEditedJobsUrl(e.target.value)}
-                className="w-full bg-white border border-[#e0e0d8] p-2 text-xs rounded focus:outline-none focus:border-black font-mono"
-                placeholder="https://company.com/careers"
-              />
-              <p className="text-[9px] text-gray-400 font-mono">The agent will set this to the company's careers page. The jobs tab displays a single "View open roles" link.</p>
-            </div>
-          </details>
-
-          <div className="flex gap-3 justify-end pt-2 pb-4">
-            <button type="button" onClick={() => setIsEditing(false)} className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded font-mono font-bold text-xs cursor-pointer transition-colors">CANCEL</button>
-            <button type="submit" disabled={isSaving} className="px-5 py-2 bg-black hover:bg-neutral-800 text-white rounded font-mono font-bold text-xs cursor-pointer transition-colors inline-flex items-center gap-2 disabled:bg-gray-400">
-              {isSaving ? "SAVING..." : "SAVE ALL"}
+      {isEditing && (
+        <div className="sticky top-0 z-50 -mx-4 sm:-mx-6 px-4 sm:px-6 py-2 bg-white border-b border-[#e0e0d8] shadow-sm flex items-center justify-between mb-4">
+          <span className="text-[10px] font-mono font-bold tracking-wider uppercase text-amber-700 flex items-center gap-1.5">
+            <Zap className="h-3 w-3 text-amber-500" />
+            Editing — click fields to edit inline
+          </span>
+          <div className="flex items-center gap-2">
+            <button type="button" onClick={() => setIsEditing(false)} className="px-3 py-1.5 border border-[#e0e0d8] text-gray-600 hover:text-black rounded-sm text-[10px] font-mono font-bold tracking-wider uppercase transition-colors cursor-pointer">Cancel</button>
+            <button type="button" onClick={handleAdminSave} disabled={isSaving} className="px-3 py-1.5 bg-black text-white rounded-sm text-[10px] font-mono font-bold tracking-wider uppercase transition-colors cursor-pointer disabled:bg-gray-400">
+              {isSaving ? "Saving..." : "Save Changes"}
             </button>
           </div>
-        </form>
-      ) : (
-        <>
-          <section className="mb-8 text-left" id="section-hero-header">
-        {startup.bannerImage && (
+        </div>
+      )}
+        <section className="mb-8 text-left" id="section-hero-header">
+        {isEditing && (
+          <div className="mb-3 flex items-center gap-2">
+            <label className="text-[9px] font-mono font-bold text-gray-500 uppercase tracking-wider">Banner</label>
+            <input type="file" accept="image/*" onChange={(e) => { const f = e.target.files?.[0]; if (f) { setCropFileUrl(URL.createObjectURL(f)); setCropTarget("banner"); } }} className="text-[9px] font-mono text-gray-400 file:mr-1 file:py-0.5 file:px-1.5 file:rounded-sm file:border file:border-gray-300 file:text-[9px] file:font-mono file:bg-white file:text-gray-600 hover:file:bg-gray-50 cursor-pointer" />
+            {(editedBannerImage || startup.bannerImage) && <button type="button" onClick={() => setEditedBannerImage("")} className="text-[9px] font-mono text-red-500 hover:text-red-700 cursor-pointer">Remove</button>}
+          </div>
+        )}
+        {(editedBannerImage || startup.bannerImage) && (
           <div className="-mx-4 sm:-mx-6 md:-mx-8 mb-6">
-            <img src={startup.bannerImage} alt={startup.name + " banner"} className="w-full h-48 object-cover rounded-sm" />
+            <img src={editedBannerImage || startup.bannerImage} alt="" className="w-full h-48 object-cover rounded-sm" />
           </div>
         )}
         <div className="flex items-start gap-4 flex-row">
-          <div className="h-12 w-12 shrink-0 rounded-sm bg-[#f6f6ef] border border-[#e0e0d8] flex items-center justify-center text-xl font-mono font-bold text-[#111111] overflow-hidden">
-            {startup.logoImage ? (
-              <img src={startup.logoImage} alt={startup.name + " logo"} className="w-full h-full object-cover" />
+          <div className="h-12 w-12 shrink-0 rounded-sm bg-[#f6f6ef] border border-[#e0e0d8] flex items-center justify-center text-xl font-mono font-bold text-[#111111] overflow-hidden relative group">
+            {(editedLogoImage || startup.logoImage) ? (
+              <img src={editedLogoImage || startup.logoImage} alt="" className="w-full h-full object-cover" />
             ) : (
-              firstLetter
+              <span>{firstLetter}</span>
+            )}
+            {isEditing && (
+              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <label className="text-[9px] font-mono text-white cursor-pointer underline">Upload</label>
+                <input type="file" accept="image/*" onChange={(e) => { const f = e.target.files?.[0]; if (f) { setCropFileUrl(URL.createObjectURL(f)); setCropTarget("logo"); } }} className="hidden" />
+              </div>
             )}
           </div>
           <div className="flex-1">
-            <h1 className="text-[28px] font-semibold tracking-[-0.02em] leading-[1.15] text-gray-900">
-              {startup.name}
-            </h1>
-            <p className="text-sm line-height-[1.4] text-gray-500 mt-1">
-              {startup.tagline || headerData.tagline || ("Revolutionizing operations within " + startup.industry + ".")}
-            </p>
+            {isEditing ? (
+              <input type="text" value={editedName} onChange={(e) => setEditedName(e.target.value)} className="text-[28px] font-semibold tracking-[-0.02em] leading-[1.15] text-gray-900 bg-transparent border-b border-dashed border-gray-300 focus:border-black focus:outline-none font-sans w-full" />
+            ) : (
+              <h1 className="text-[28px] font-semibold tracking-[-0.02em] leading-[1.15] text-gray-900">{startup.name}</h1>
+            )}
+            {isEditing ? (
+              <input type="text" value={editedTagline} onChange={(e) => setEditedTagline(e.target.value)} placeholder="Tagline" className="text-sm leading-[1.4] text-gray-500 mt-1 bg-transparent border-b border-dashed border-gray-300 focus:border-black focus:outline-none w-full font-sans" />
+            ) : (
+              <p className="text-sm leading-[1.4] text-gray-500 mt-1">{startup.tagline || headerData.tagline || ("Revolutionizing operations within " + startup.industry + ".")}</p>
+            )}
           </div>
         </div>
+        {cropTarget && cropFileUrl && (
+          <ImageCropper imageUrl={cropFileUrl} aspectRatio={cropTarget === "logo" ? 1 : 3} onCrop={(dataUrl) => { if (cropTarget === "logo") setEditedLogoImage(dataUrl); else setEditedBannerImage(dataUrl); setCropTarget(null); setCropFileUrl(""); }} onCancel={() => { setCropTarget(null); setCropFileUrl(""); }} />
+        )}
         <div className="mt-3 flex flex-wrap gap-1.5 items-center">
-          <span className="text-[9px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-sm bg-[#f6f6ef] border border-[#e0e0d8] text-gray-650">
-            {startup.industry}
-          </span>
-          <span className="text-[9px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-sm bg-[#f6f6ef] border border-[#e0e0d8] text-gray-650">
-            {headerData.stage || "Series A"}
-          </span>
-          <span className="text-[9px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-sm bg-[#f6f6ef] border border-[#e0e0d8] text-[#111111]">
-            {headerData.hq || startup.location || "Remote"}
-          </span>
-          <span className="text-[9px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-sm bg-[#f6f6ef] border border-[#e0e0d8] text-gray-650">
-            Est. {headerData.foundedYear || startup.foundedYear || "2024"}
-          </span>
-          <span className="text-[8px] uppercase tracking-wider text-gray-400 ml-1 font-mono">
-            {"\u2022"} VERIFIED DIRECTORY ENTRY
-          </span>
+          {isEditing ? (
+            <input type="text" value={editedIndustry} onChange={(e) => setEditedIndustry(e.target.value)} className="text-[9px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-sm bg-[#f6f6ef] border border-[#e0e0d8] text-gray-650 w-32" />
+          ) : (
+            <span className="text-[9px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-sm bg-[#f6f6ef] border border-[#e0e0d8] text-gray-650">{startup.industry}</span>
+          )}
+          {isEditing ? (
+            <input type="text" value={editedHeaderStage} onChange={(e) => setEditedHeaderStage(e.target.value)} placeholder="Stage" className="text-[9px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-sm bg-[#f6f6ef] border border-[#e0e0d8] text-gray-650 w-24" />
+          ) : (
+            <span className="text-[9px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-sm bg-[#f6f6ef] border border-[#e0e0d8] text-gray-650">{headerData.stage || "Series A"}</span>
+          )}
+          {isEditing ? (
+            <input type="text" value={editedLocation} onChange={(e) => setEditedLocation(e.target.value)} placeholder="HQ" className="text-[9px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-sm bg-[#f6f6ef] border border-[#e0e0d8] text-[#111111] w-28" />
+          ) : (
+            <span className="text-[9px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-sm bg-[#f6f6ef] border border-[#e0e0d8] text-[#111111]">{headerData.hq || startup.location || "Remote"}</span>
+          )}
+          {isEditing ? (
+            <input type="text" value={editedFoundedYear} onChange={(e) => setEditedFoundedYear(e.target.value)} placeholder="Year" className="text-[9px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-sm bg-[#f6f6ef] border border-[#e0e0d8] text-gray-650 w-20" />
+          ) : (
+            <span className="text-[9px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-sm bg-[#f6f6ef] border border-[#e0e0d8] text-gray-650">Est. {headerData.foundedYear || startup.foundedYear || "2024"}</span>
+          )}
+          {isEditing && (
+            <input type="text" value={editedHeaderEmployeeCount} onChange={(e) => setEditedHeaderEmployeeCount(e.target.value)} placeholder="# Employees" className="text-[9px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-sm bg-[#f6f6ef] border border-[#e0e0d8] text-gray-650 w-24" />
+          )}
+          {!isEditing && (
+            <span className="text-[8px] uppercase tracking-wider text-gray-400 ml-1 font-mono">{"\u2022"} VERIFIED DIRECTORY ENTRY</span>
+          )}
         </div>
       </section>
 
@@ -2303,6 +1527,43 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
           )}
         </motion.div>
       </AnimatePresence>
+
+      {isAuthorisedEditor && (
+        <>
+          <button type="button" onClick={() => setShowAdminChat(!showAdminChat)}
+            className="fixed bottom-6 right-6 z-40 w-10 h-10 bg-black text-white rounded-full shadow-lg hover:bg-gray-800 flex items-center justify-center cursor-pointer transition-all"
+            title="Article Assistant">
+            <span className="text-sm font-bold">{showAdminChat ? "✕" : "💬"}</span>
+          </button>
+          {showAdminChat && (
+            <div className="fixed bottom-20 right-6 z-40 w-80 bg-white border border-[#e0e0d8] rounded-sm shadow-xl">
+              <div className="flex items-center justify-between px-3 py-2 border-b border-[#e0e0d8] bg-[#f6f6ef]">
+                <span className="text-[10px] font-mono font-bold tracking-wider text-gray-500 uppercase">Article Assistant</span>
+                <button type="button" onClick={() => setShowAdminChat(false)} className="text-gray-400 hover:text-black text-xs cursor-pointer">{"\u2715"}</button>
+              </div>
+              <div className="h-80 flex flex-col">
+                <div className="flex-1 overflow-y-auto p-3 space-y-2">
+                  {chatMessages.length === 0 && (
+                    <p className="text-[10px] font-mono text-gray-400 italic">Ask me to update the article — e.g. "update the tagline"</p>
+                  )}
+                  {chatMessages.map((msg, i) => (
+                    <div key={i} className={`text-[11px] ${msg.role === "user" ? "text-right" : ""}`}>
+                      <span className={`inline-block px-2 py-1 rounded-sm max-w-[90%] ${msg.role === "user" ? "bg-black text-white" : "bg-[#f6f6ef] text-gray-900"}`}>{msg.content}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="border-t border-[#e0e0d8] p-2 flex gap-1">
+                  <input type="text" value={chatInput} onChange={(e) => setChatInput(e.target.value)}
+                    onKeyDown={(e) => e.key === "Enter" && handleChatSubmit()}
+                    placeholder="Ask me anything..."
+                    className="flex-1 bg-[#f6f6ef] border border-[#e0e0d8] px-2 py-1.5 text-[11px] font-mono outline-none focus:border-black rounded-sm"
+                  />
+                  <button type="button" onClick={handleChatSubmit} disabled={chatLoading}
+                    className="px-2.5 py-1.5 bg-black text-white rounded-sm text-[10px] font-mono font-bold cursor-pointer disabled:bg-gray-400 disabled:cursor-not-allowed">Send</button>
+                </div>
+              </div>
+            </div>
+          )}
         </>
       )}
     </div>

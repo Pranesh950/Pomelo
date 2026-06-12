@@ -16,6 +16,7 @@ export interface Startup {
   creatorEmail?: string;
   logoImage?: string;
   bannerImage?: string;
+  stars?: { [email: string]: string };
 }
 
 export interface AgentLogEntry {
@@ -49,11 +50,12 @@ export interface StartupProfile {
     leadInvestors: string;
     valuationAtRound: string;
     sourceUrl: string;
+    roundNotes: string;
   }>;
-  valuationHistory: Array<{ round: string; valuation: string; date: string }>;
-  keyFinancialMetrics: { grossMargin: string; ltvCac: string; paybackPeriod: string; arr: string };
+  valuationHistory: Array<{ round: string; valuation: string; date: string; impliedGrowth: string }>;
+  keyFinancialMetrics: { grossMargin: string; ltvCac: string; paybackPeriod: string; arr: string; burnMultiple: string; revenueGrowth: string };
   revenueStatus: { text: string; sourced: boolean; source?: string };
-  capTableSummary: Array<{ investor: string; tier: string; notes: string }>;
+  capTableSummary: Array<{ investor: string; tier: string; notes: string; ownershipEstimate: string }>;
 
   investorCards: Array<{
     firmName: string;
@@ -62,9 +64,14 @@ export interface StartupProfile {
     totalEstimatedCheck: string;
     fundStageFocus: string;
     profileUrl: string;
+    firmDescription: string;
+    notablePortfolio: string;
+    investorType: string;
+    partnerName: string;
+    firmWebsite: string;
   }>;
-  roundByRound: Array<{ round: string; investors: Array<{ name: string; role: string }> }>;
-  notableAngels: Array<{ name: string; background: string; linkedInUrl: string }>;
+  roundByRound: Array<{ round: string; investors: Array<{ name: string; role: string }>; roundHighlights: string }>;
+  notableAngels: Array<{ name: string; background: string; linkedInUrl: string; notableInvestments: string; investmentFocus: string; expertise: string }>;
 
   products: Array<{
     name: string;
@@ -75,32 +82,43 @@ export interface StartupProfile {
     keySpecs?: string;
     knownCustomers?: string[];
     differentiators?: string;
+    plainEnglishExplanation: string;
+  }>;
+  platforms: Array<{
+    name: string;
+    description: string;
+    howItWorks: string;
+    productsItPowers: string[];
   }>;
   pricingModel: string;
-  integrationEcosystem: string[];
+  integrationEcosystem: Array<{ name: string; description: string; integrationType: string }>;
 
-  techStack: Array<{ category: string; technologies: string[] }>;
+  techStack: Array<{ category: string; technologies: string[]; plainEnglishExplanation: string }>;
   coreIP: {
     patents: Array<{ title: string; status: string; url?: string }>;
     proprietarySystems: string[];
     keyClaims: string[];
+    plainLanguageSummary: string;
   };
   rdPosture: {
     approach: string;
     openSourceContributions: string[];
     researchPublications: string[];
     universityPartnerships: string[];
+    rdHeadcount: string;
+    rdBudget: string;
   };
   engineeringSignal: {
     headcount: string;
     growthRate: string;
     notableHires: string[];
     notableDepartures: string[];
+    hiringVelocity: string;
   };
-  differentiationFlags: { technicallyNovel: string[]; commerciallyPositioned: string[] };
+  differentiationFlags: { technicallyNovel: string[]; commerciallyPositioned: string[]; summarySentence: string };
 
-  marketSize: { tam: string; sam: string; som: string };
-  marketDrivers: string[];
+  marketSize: { tam: string; sam: string; som: string; marketGrowthRate: string };
+  marketDrivers: Array<{ driver: string; impact: string }>;
   competitiveMatrix: Array<{
     name: string;
     type: string;
@@ -108,6 +126,7 @@ export interface StartupProfile {
     headcount: string;
     keyDifferentiator: string;
     moatSummary: string;
+    plainLanguageMoat: string;
   }>;
   riskRegister: Array<{
     category: string;
@@ -115,12 +134,14 @@ export interface StartupProfile {
     mitigation: string;
     severity: string;
     confidence: string;
+    plainLanguageSummary: string;
   }>;
   regulatoryEnvironment: {
     relevantLaws: string[];
     oversightBodies: string[];
     pendingLegislation: string[];
     notes: string;
+    overallRisk: string;
   };
 
   leadership: Array<{
@@ -129,25 +150,27 @@ export interface StartupProfile {
     initials: string;
     background: string;
     linkedInUrl: string;
+    tenure: string;
   }>;
   boardOfDirectors: Array<{
     name: string;
     title: string;
     affiliation: string;
     isInvestorSeat: boolean;
+    tenure: string;
   }>;
   keyHiresDepartures: {
-    notableHires: Array<{ name: string; title: string; date: string; previousCompany?: string }>;
-    notableDepartures: Array<{ name: string; title: string; date: string }>;
+    notableHires: Array<{ name: string; title: string; date: string; previousCompany?: string; impact: string }>;
+    notableDepartures: Array<{ name: string; title: string; date: string; impact: string }>;
   };
-  orgSizeByFunction: Array<{ function: string; percentage: string }>;
+  orgSizeByFunction: Array<{ function: string; percentage: string; headcount: string }>;
 
   gtmMotion: string;
-  targetCustomerSegments: Array<{ segment: string; tags: string[] }>;
-  distributionChannels: string[];
-  salesCycleSignal: { estimatedCycleLength: string; dealSizeRange: string };
-  knownCustomers: Array<{ name: string; description?: string; isPublic: boolean }>;
-  partnershipEcosystem: Array<{ partner: string; type: string; description: string }>;
+  targetCustomerSegments: Array<{ segment: string; tags: string[]; segmentSize: string }>;
+  distributionChannels: Array<{ channel: string; efficiency: string }>;
+  salesCycleSignal: { estimatedCycleLength: string; dealSizeRange: string; winRate: string };
+  knownCustomers: Array<{ name: string; description?: string; isPublic: boolean; useCase: string }>;
+  partnershipEcosystem: Array<{ partner: string; type: string; description: string; maturity: string }>;
 
   timeline: Array<{
     date: string;
@@ -155,6 +178,7 @@ export interface StartupProfile {
     description: string;
     sourceUrl: string;
     category: string;
+    impact: string;
   }>;
 
   news: Array<{
@@ -165,6 +189,7 @@ export interface StartupProfile {
     url: string;
     categories: string[];
     isUnverified: boolean;
+    sentiment: string;
   }>;
 
   sources: Array<{

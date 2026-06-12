@@ -3187,6 +3187,64 @@ app.post("/api/suggestions/:id/generate", async (req, res) => {
   }
 });
 
+// Admin chat endpoint — fast, with web search, non-streaming
+app.post("/api/startups/:id/chat", async (req, res) => {
+  try {
+    const { message, profile } = req.body;
+    const { id } = req.params;
+    if (!message) return res.status(400).json({ error: "Message is required." });
+
+    const list = readStartups();
+    const index = list.findIndex((s: any) => s.id === id);
+    if (index === -1) return res.status(404).json({ error: "Startup not found." });
+    const startup = list[index];
+    const currentProfile = profile || startup.profile || {};
+
+    const webSearchPromise = runWebSearch(`${startup.name} ${message}`).catch(() => "");
+    const timeoutPromise = new Promise<string>(resolve => setTimeout(() => resolve(""), 4000));
+    const webContext = await Promise.race([webSearchPromise, timeoutPromise]);
+
+    const prompt = `You are an article editor for "${startup.name}" (${startup.industry}).
+
+Admin: "${message}"
+
+Current profile JSON:
+${JSON.stringify(currentProfile, null, 2)}
+
+${webContext ? `Web research:\n${webContext}` : ""}
+
+Output ONLY valid JSON: {"response": "short note to admin", "updatedProfile": <full updated profile or null>}
+
+Rules:
+- Only change relevant sections. Keep rest intact.
+- Use web research for accurate info.
+- If no changes, set updatedProfile to null.
+- Keep "response" to 1-3 sentences.`;
+
+    const raw = await callOpenRouter({
+      userPrompt: prompt,
+      systemPrompt: "You are a precise article editor. Output ONLY valid JSON with 'response' and 'updatedProfile' fields.",
+      responseJson: true,
+      temperature: 0.3,
+      maxTokens: 2048,
+    });
+
+    const parsed = (() => { try { return JSON.parse(raw || "{}"); } catch { return null; } })();
+
+    if (parsed?.updatedProfile && typeof parsed.updatedProfile === "object") {
+      startup.profile = parsed.updatedProfile;
+      startup.lastUpdated = new Date().toISOString();
+      list[index] = startup;
+      writeStartups(list);
+    }
+
+    res.json({ response: parsed?.response || "Done.", updatedProfile: !!parsed?.updatedProfile });
+  } catch (err: any) {
+    console.error("[Admin Chat Error]:", err);
+    res.status(500).json({ error: getErrorMessage(err) || "Chat processing failed." });
+  }
+});
+
 // --- VITE MIDDLEWARE / STATIC SERVING ---
 
 async function startServer() {

@@ -1,5 +1,7 @@
+import { useState, useEffect, type MouseEvent } from "react";
 import { Startup } from "../types";
-import { Calendar, MapPin, ArrowRight } from "lucide-react";
+import { Calendar, MapPin, ArrowRight, Star } from "lucide-react";
+import { auth } from "../firebase";
 
 interface StartupCardProps {
   startup: Startup;
@@ -40,6 +42,36 @@ export function getStartupImage(startup: Startup) {
 }
 
 export default function StartupCard({ startup, onClick }: StartupCardProps) {
+  const [starred, setStarred] = useState(false);
+  const [starCount, setStarCount] = useState(0);
+  const userEmail = auth.currentUser?.email?.toLowerCase().trim();
+
+  useEffect(() => {
+    if (!userEmail) return;
+    fetch(`/api/startups/${startup.id}/star?email=${userEmail}`)
+      .then(res => res.json())
+      .then(data => {
+        setStarred(data.starred);
+        setStarCount(data.starCount);
+      })
+      .catch(() => {});
+  }, [startup.id, userEmail]);
+
+  const handleStar = async (e: MouseEvent) => {
+    e.stopPropagation();
+    if (!userEmail) return;
+    try {
+      const res = await fetch(`/api/startups/${startup.id}/star`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: userEmail })
+      });
+      const data = await res.json();
+      setStarred(data.starred);
+      setStarCount(data.starCount);
+    } catch {}
+  };
+
   // Truncate pitch to 120 characters for clean grid layout
   const truncatedPitch = startup.elevatorPitch.length > 130
     ? startup.elevatorPitch.substring(0, 120) + "..."
@@ -61,8 +93,17 @@ export default function StartupCard({ startup, onClick }: StartupCardProps) {
             referrerPolicy="no-referrer"
           />
           {/* Industry badge floating on top right of the picture */}
+          {userEmail && (
+            <button
+              onClick={handleStar}
+              className="absolute top-2 left-2 flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-xs font-mono transition-all bg-black/40 backdrop-blur-xs hover:bg-black/60 z-10"
+            >
+              <Star className={`h-3 w-3 ${starred ? "fill-amber-400 text-amber-400" : "text-white/80"}`} />
+              <span className="text-[10px] text-white/90 font-medium">{starCount}</span>
+            </button>
+          )}
           {startup.logoImage && (
-            <span className="absolute top-2 left-2 rounded-sm w-8 h-8 overflow-hidden border border-white/50 shadow-xs">
+            <span className="absolute top-2 left-2 rounded-sm w-8 h-8 overflow-hidden border border-white/50 shadow-xs" style={userEmail ? { left: '36px' } : {}}>
               <img src={startup.logoImage} alt="" className="w-full h-full object-cover" />
             </span>
           )}

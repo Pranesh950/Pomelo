@@ -1,15 +1,14 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { Search, ArrowUp, Sparkles, BookOpen, Clock, AlertCircle, RefreshCw, HelpCircle } from "lucide-react";
+import { Search, ArrowUp, Sparkles, BookOpen, Clock, AlertCircle, RefreshCw, HelpCircle, AlertTriangle, Flame, Star } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { Startup, PendingSubmission } from "./types";
-import StartupCard from "./components/StartupCard";
 import StartupArticle from "./components/StartupArticle";
 import SubmissionForm from "./components/SubmissionForm";
 import LiveStreamView from "./components/LiveStreamView";
 
 import { auth, db, googleProvider } from "./firebase";
 import { onAuthStateChanged, signInWithPopup, signOut, User } from "firebase/auth";
-import { doc, deleteDoc, updateDoc, setDoc } from "firebase/firestore";
+import { doc, deleteDoc, setDoc, collection, getDocs } from "firebase/firestore";
 
 // Helper to filter Cognition, Strip, and duplicate Solugen entries in real-time
 function processStartupsList(rawList: Startup[]): Startup[] {
@@ -84,10 +83,19 @@ export default function App() {
   // About page
   const [showAbout, setShowAbout] = useState(false);
 
+  // Trending state
+  const [trending, setTrending] = useState<any[]>([]);
+  const [trendingLoading, setTrendingLoading] = useState(true);
+
   // Admin approvals state
   const [showApprovals, setShowApprovals] = useState(false);
   const [pendingSubmissions, setPendingSubmissions] = useState<PendingSubmission[]>([]);
   const [approvingId, setApprovingId] = useState<string | null>(null);
+
+  // Admin flags state
+  const [showFlags, setShowFlags] = useState(false);
+  const [flags, setFlags] = useState<any[]>([]);
+  const [resolvingFlagId, setResolvingFlagId] = useState<string | null>(null);
 
   // Load pending submissions from server for admin
   useEffect(() => {
@@ -120,6 +128,74 @@ export default function App() {
   }, [isAuthorisedEditor]);
 
   useEffect(() => {
+    if (!isAuthorisedEditor || !showFlags) {
+      setFlags([]);
+      return;
+    }
+
+    let cancelled = false;
+
+    const fetchFlags = async () => {
+      try {
+        const res = await fetch("/api/flags");
+        if (res.ok && !cancelled) {
+          const data = await res.json();
+          setFlags(data);
+        }
+      } catch (err) {
+        console.error("Failed to load flags:", err);
+      }
+    };
+
+    fetchFlags();
+    const interval = setInterval(fetchFlags, 5000);
+
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
+  }, [isAuthorisedEditor, showFlags]);
+
+  const handleResolveFlag = async (flagId: string) => {
+    if (!currentUser) return;
+    setResolvingFlagId(flagId);
+    try {
+      const res = await fetch(`/api/flags/${flagId}/resolve`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ resolvedBy: currentUser.email })
+      });
+      if (res.ok) {
+        setFlags(prev => prev.map(f => f.id === flagId ? { ...f, status: "resolved", resolvedAt: new Date().toISOString(), resolvedBy: currentUser.email } : f));
+      }
+    } catch (err) {
+      console.error("Failed to resolve flag:", err);
+    } finally {
+      setResolvingFlagId(null);
+    }
+  };
+
+  // Fetch trending companies
+  const loadTrending = useCallback(async () => {
+    try {
+      const res = await fetch("/api/startups/trending");
+      if (res.ok) {
+        const data = await res.json();
+        setTrending(data);
+      }
+    } catch (err) {
+      console.error("Failed to load trending:", err);
+    }
+    setTrendingLoading(false);
+  }, []);
+
+  useEffect(() => {
+    loadTrending();
+    const interval = setInterval(loadTrending, 30000);
+    return () => clearInterval(interval);
+  }, [loadTrending]);
+
+  useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setCurrentUser(user);
       setAuthLoading(false);
@@ -144,8 +220,36 @@ export default function App() {
     }
   };
 
-  // Load startups from server API on mount and poll for updates
+  // Helper: write a startup to Firebase (no-op if not logged in)
+  const syncToFirebase = useCallback(async (startup: Startup) => {
+    if (!currentUser) return;
+    try {
+      await setDoc(doc(db, "startups", startup.id), {
+        ...startup,
+        createdBy: startup.createdBy || currentUser.uid,
+        creatorEmail: startup.creatorEmail || currentUser.email || ""
+      });
+    } catch (e) {
+      console.error("Firebase sync failed:", e);
+    }
+  }, [currentUser]);
+
+  // Load startups from Firebase Firestore (fallback to server API)
   const loadStartups = useCallback(async () => {
+    try {
+      if (currentUser) {
+        const snapshot = await getDocs(collection(db, "startups"));
+        if (!snapshot.empty) {
+          const list: Startup[] = snapshot.docs.map(d => d.data() as Startup);
+          setStartups(processStartupsList(list));
+          setIsLoading(false);
+          return;
+        }
+      }
+    } catch (err) {
+      console.error("Firebase load failed, falling back to server API:", err);
+    }
+    // Fallback: load from server API
     try {
       const res = await fetch("/api/startups");
       if (res.ok) {
@@ -153,10 +257,10 @@ export default function App() {
         setStartups(processStartupsList(list));
       }
     } catch (err) {
-      console.error("Failed to load startups:", err);
+      console.error("Failed to load startups from server:", err);
     }
     setIsLoading(false);
-  }, []);
+  }, [currentUser]);
 
   useEffect(() => {
     setIsLoading(true);
@@ -228,22 +332,34 @@ export default function App() {
     );
   });
 
+  // Merge trending data into filtered startups for the trending-style list
+  const displayItems: any[] = (searchQuery || selectedCategory !== "All")
+    ? filteredStartups.map(s => {
+        const t = (trending as any[]).find(t => t.id === s.id);
+        return { ...s, starCount: t?.starCount ?? 0, trendingScore: t?.trendingScore ?? 0 };
+      })
+    : trending;
+
   const handleCreateSuccess = (newStartup: Startup) => {
     setStartups((prev) => [newStartup, ...prev]);
     setIsSubmitOpen(false);
-    // Automatically transition to see the newly generated gorgeous article right away!
     setSelectedStartupId(newStartup.id);
+    syncToFirebase(newStartup);
   };
 
   const handleRefineSuccess = (updatedStartup: Startup) => {
     setStartups((prev) =>
       prev.map((s) => (s.id === updatedStartup.id ? updatedStartup : s))
     );
+    syncToFirebase(updatedStartup);
   };
 
   const handleDeleteSuccess = (id: string) => {
     setStartups((prev) => prev.filter((s) => s.id !== id));
     setSelectedStartupId(null);
+    if (currentUser) {
+      deleteDoc(doc(db, "startups", id)).catch(e => console.error("Firebase delete failed:", e));
+    }
   };
 
   const handlePurgeAll = async () => {
@@ -283,6 +399,7 @@ export default function App() {
     const tempId = "job_" + Math.random().toString(36).substring(2, 11) + "_" + Date.now();
     setStreamingTempId(tempId);
     setShowApprovals(false);
+    setShowFlags(false);
 
     // Wait for LiveStreamView to mount and establish SSE connection (with timeout)
     await Promise.race([
@@ -335,7 +452,7 @@ export default function App() {
         creatorEmail: currentUser.email || ""
       };
 
-      await setDoc(doc(db, "startups", data.id), finalStartup);
+      await syncToFirebase(finalStartup);
 
       await fetch(`/api/suggestions/${pending.id}`, {
         method: "PUT",
@@ -388,6 +505,7 @@ export default function App() {
                 setSearchQuery("");
                 setStreamingTempId(null);
                 setShowApprovals(false);
+                setShowFlags(false);
                 setShowAbout(false);
               }}
               className="font-sans font-bold tracking-tight text-sm text-[#1a1a1a] hover:opacity-85 focus:outline-none cursor-pointer flex items-center gap-1.5"
@@ -400,6 +518,7 @@ export default function App() {
                 setSelectedStartupId(null);
                 setShowAbout(false);
                 setShowApprovals(false);
+                setShowFlags(false);
               }}
               className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer"
             >
@@ -409,6 +528,7 @@ export default function App() {
               onClick={() => {
                 setShowAbout(true);
                 setShowApprovals(false);
+                setShowFlags(false);
                 setSelectedStartupId(null);
               }}
               className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer"
@@ -634,7 +754,7 @@ export default function App() {
                     placeholder="Search startup name, industry, pitch details..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full bg-transparent py-3 pl-11 pr-14 text-sm text-gray-950 outline-none"
+                    className="w-full bg-transparent py-3 pl-11 pr-20 text-sm text-gray-950 outline-none"
                     id="main-search-input"
                   />
                   <button
@@ -649,7 +769,21 @@ export default function App() {
                     className="absolute right-2 px-3 py-1.5 bg-black/5 text-black hover:bg-black hover:text-white rounded-sm text-xs font-mono font-bold transition-all"
                     title={searchQuery ? "Go to startup or open form" : "Submit startup"}
                   >
-                    GO
+                    SEARCH
+                  </button>
+                </div>
+                <div className="flex justify-center mt-3">
+                  <button
+                    onClick={() => {
+                      const available = startups.length > 0 ? startups : filteredStartups;
+                      if (available.length > 0) {
+                        const random = available[Math.floor(Math.random() * available.length)];
+                        setSelectedStartupId(random.id);
+                      }
+                    }}
+                    className="px-4 py-2 text-[10px] font-mono font-bold tracking-wider text-gray-500 hover:text-black hover:bg-white border border-transparent hover:border-[#e0e0d8] rounded-sm transition-all cursor-pointer"
+                  >
+                    I'm Feeling Lucky
                   </button>
                 </div>
               </div>
@@ -672,9 +806,9 @@ export default function App() {
               {isAuthorisedEditor && (
                 <div className="mt-6 flex items-center justify-center gap-1 border border-[#e0e0d8] rounded-sm bg-white">
                   <button
-                    onClick={() => setShowApprovals(false)}
+                    onClick={() => { setShowApprovals(false); setShowFlags(false); }}
                     className={`px-4 py-2 text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer ${
-                      !showApprovals
+                      !showApprovals && !showFlags
                         ? "bg-black text-white"
                         : "text-gray-500 hover:text-black hover:bg-[#f6f6ef]"
                     }`}
@@ -683,7 +817,7 @@ export default function App() {
                   </button>
                   <div className="w-px h-4 bg-[#e0e0d8]" />
                   <button
-                    onClick={() => setShowApprovals(true)}
+                    onClick={() => { setShowApprovals(true); setShowFlags(false); }}
                     className={`px-4 py-2 text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer ${
                       showApprovals
                         ? "bg-black text-white"
@@ -694,6 +828,23 @@ export default function App() {
                     {pendingSubmissions.filter(s => s.status === "pending").length > 0 && (
                       <span className="ml-1.5 inline-flex items-center justify-center h-4 w-4 rounded-full bg-red-500 text-white text-[8px] font-bold">
                         {pendingSubmissions.filter(s => s.status === "pending").length}
+                      </span>
+                    )}
+                  </button>
+                  <div className="w-px h-4 bg-[#e0e0d8]" />
+                  <button
+                    onClick={() => { setShowFlags(true); setShowApprovals(false); }}
+                    className={`px-4 py-2 text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer flex items-center gap-1 ${
+                      showFlags
+                        ? "bg-black text-white"
+                        : "text-gray-500 hover:text-black hover:bg-[#f6f6ef]"
+                    }`}
+                  >
+                    <AlertTriangle className="h-3 w-3" />
+                    FLAGS
+                    {flags.filter(f => f.status === "open").length > 0 && (
+                      <span className="ml-1 inline-flex items-center justify-center h-4 w-4 rounded-full bg-amber-500 text-white text-[8px] font-bold">
+                        {flags.filter(f => f.status === "open").length}
                       </span>
                     )}
                   </button>
@@ -726,7 +877,95 @@ export default function App() {
               )}
 
               {/* Admin Approvals List */}
-              {showApprovals && isAuthorisedEditor ? (
+              {showFlags && isAuthorisedEditor ? (
+                <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
+                  <div className="flex flex-col items-center justify-center gap-2 mb-8">
+                    <h3 className="font-mono text-[10px] tracking-widest text-gray-500 text-center uppercase">
+                      FLAGGED INACCURACIES ({flags.length} TOTAL, {flags.filter(f => f.status === "open").length} OPEN)
+                    </h3>
+                  </div>
+
+                  {flags.length === 0 ? (
+                    <div className="mx-auto max-w-md rounded-sm border border-[#e0e0d8] bg-white p-8 text-center">
+                      <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-sm bg-[#f6f6ef] border border-[#e0e0d8]">
+                        <AlertTriangle className="h-4 w-4 text-gray-400" />
+                      </div>
+                      <h4 className="font-sans font-semibold text-sm text-gray-900">
+                        No Flags Reported
+                      </h4>
+                      <p className="mt-1.5 text-xs text-[#1a1a1a] leading-relaxed font-sans">
+                        No inaccuracies have been reported. All clear.
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="space-y-3 max-w-2xl mx-auto">
+                      {flags.map((flag) => (
+                        <div key={flag.id} className="rounded-sm border border-[#e0e0d8] bg-white p-4 flex items-start justify-between gap-4">
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-2 mb-1">
+                              <h4 className="font-sans font-bold text-sm text-[#1a1a1a] truncate">{flag.startupName}</h4>
+                              <span className={`px-1.5 py-0.5 rounded-sm text-[9px] font-mono font-bold uppercase tracking-wider ${
+                                flag.status === "open"
+                                  ? "bg-amber-50 text-amber-700 border border-amber-200"
+                                  : "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                              }`}>
+                                {flag.status}
+                              </span>
+                            </div>
+                            <p className="text-[10px] font-mono text-gray-500">
+                              Section: {flag.section} · by {flag.submittedBy || "unknown"} · {new Date(flag.createdAt).toLocaleDateString()}
+                            </p>
+                            <p className="mt-1 text-xs text-gray-700 leading-relaxed">{flag.description}</p>
+                            {flag.status === "resolved" && flag.resolvedBy && (
+                              <p className="mt-1 text-[10px] font-mono text-emerald-600">Resolved by {flag.resolvedBy}{flag.resolvedAt ? ` on ${new Date(flag.resolvedAt).toLocaleDateString()}` : ""}</p>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0">
+                            {flag.status === "open" && (
+                              <>
+                                <button
+                                  onClick={async () => {
+                                    setResolvingFlagId(flag.id);
+                                    try {
+                                      const res = await fetch(`/api/flags/${flag.id}/fix`, {
+                                        method: "POST",
+                                        headers: { "Content-Type": "application/json" },
+                                        body: JSON.stringify({ resolvedBy: currentUser?.email || "Admin" }),
+                                      });
+                                      if (res.ok) {
+                                        setFlags(prev => prev.map(f => f.id === flag.id ? { ...f, status: "resolved", resolvedAt: new Date().toISOString(), resolvedBy: "AI Auto-Fix" } : f));
+                                        alert(`Fixed inaccuracy in "${flag.section}" for ${flag.startupName}.`);
+                                      } else {
+                                        const err = await res.json();
+                                        alert("Fix failed: " + (err.error || "Unknown error"));
+                                      }
+                                    } catch (err: any) {
+                                      alert("Fix error: " + (err.message || String(err)));
+                                    } finally {
+                                      setResolvingFlagId(null);
+                                    }
+                                  }}
+                                  disabled={resolvingFlagId === flag.id}
+                                  className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-sm text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer disabled:bg-gray-300 disabled:cursor-not-allowed"
+                                >
+                                  {resolvingFlagId === flag.id ? "FIXING..." : "FIX WITH AI"}
+                                </button>
+                                <button
+                                  onClick={() => handleResolveFlag(flag.id)}
+                                  disabled={resolvingFlagId === flag.id}
+                                  className="px-3 py-1.5 bg-black hover:bg-gray-900 text-white rounded-sm text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer disabled:bg-gray-300 disabled:cursor-not-allowed"
+                                >
+                                  {resolvingFlagId === flag.id ? "RESOLVING..." : "RESOLVE"}
+                                </button>
+                              </>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : showApprovals && isAuthorisedEditor ? (
                 <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
                   <div className="flex flex-col items-center justify-center gap-2 mb-8">
                     <h3 className="font-mono text-[10px] tracking-widest text-gray-500 text-center uppercase">
@@ -815,12 +1054,17 @@ export default function App() {
                   )}
                 </div>
               ) : (
-                /* Grid display section */
+                /* Trending-style list view (GitHub trending repos style) */
                 <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
                   <div className="flex flex-col items-center justify-center gap-2 mb-8">
-                    <h3 className="font-mono text-[10px] tracking-widest text-gray-500 text-center uppercase">
-                      CURRENT CATALOGUE ({filteredStartups.length} ARTICLES)
-                    </h3>
+                    <div className="flex items-center gap-2">
+                      <Flame className="h-4 w-4 text-orange-500" />
+                      <h3 className="font-mono text-[10px] tracking-widest text-gray-500 text-center uppercase">
+                        {searchQuery || selectedCategory !== "All"
+                          ? `SEARCH RESULTS (${displayItems.length})`
+                          : `TRENDING COMPANIES (${displayItems.length})`}
+                      </h3>
+                    </div>
                     {isAuthorisedEditor && startups.length > 0 && (
                       <button
                         onClick={handlePurgeAll}
@@ -838,42 +1082,46 @@ export default function App() {
                       <RefreshCw className="h-5 w-5 animate-spin mb-3 text-black" />
                       <p className="text-xs font-mono">RETRIEVING FROM DIRECTORY ARCHIVES...</p>
                     </div>
-                  ) : filteredStartups.length > 0 ? (
-                    <motion.div
-                      initial="hidden"
-                      animate="visible"
-                      variants={{
-                        hidden: { opacity: 0 },
-                        visible: {
-                          opacity: 1,
-                          transition: { staggerChildren: 0.05 }
-                        }
-                      }}
-                      className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
-                      id="startup-grid"
-                    >
-                      {filteredStartups.map((startup) => (
-                        <motion.div
-                          key={startup.id}
-                          variants={{
-                            hidden: { opacity: 0, y: 10 },
-                            visible: { opacity: 1, y: 0 }
-                          }}
+                  ) : displayItems.length > 0 ? (
+                    <div className="mx-auto max-w-3xl bg-white rounded-sm">
+                      {displayItems.map((item, index) => (
+                        <div
+                          key={item.id}
+                          onClick={() => setSelectedStartupId(item.id)}
+                          className="px-5 py-3.5 cursor-pointer hover:bg-[#f6f6ef] transition-colors border-b border-[#e0e0d8] last:border-b-0"
                         >
-                          <StartupCard
-                            startup={startup}
-                            onClick={() => setSelectedStartupId(startup.id)}
-                          />
-                        </motion.div>
+                          <div className="flex items-baseline justify-between gap-4">
+                            <span className="font-sans text-sm font-semibold text-gray-900 hover:underline hover:underline-offset-2 truncate">
+                              {item.name}
+                            </span>
+                            <span className="flex items-center gap-3 text-xs text-gray-400 shrink-0">
+                              <span className="flex items-center gap-1">
+                                <Star className="h-3 w-3" />
+                                {item.starCount ?? 0}
+                              </span>
+                              <span className="flex items-center gap-1 text-orange-500">
+                                <Flame className="h-3 w-3" />
+                                {item.trendingScore ?? 0}
+                              </span>
+                            </span>
+                          </div>
+                          <p className="mt-0.5 text-xs text-gray-500 leading-relaxed line-clamp-1">
+                            {item.tagline}
+                          </p>
+                          <div className="mt-1.5 flex items-center gap-1.5 text-xs text-gray-400">
+                            <span className="inline-block w-2 h-2 rounded-full bg-gray-400" />
+                            <span>{item.industry}</span>
+                          </div>
+                        </div>
                       ))}
-                    </motion.div>
+                    </div>
                   ) : (
                     /* EMPTY STATE / SMART RECOMMENDATION PANEL */
                     <div className="mx-auto max-w-md rounded-sm border border-[#e0e0d8] bg-white p-8 text-center" id="empty-state-card">
                       <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-sm bg-[#f6f6ef] border border-[#e0e0d8]">
-                        <BookOpen className="h-4 w-4 text-gray-400" />
+                        {searchQuery ? <BookOpen className="h-4 w-4 text-gray-400" /> : <Flame className="h-4 w-4 text-gray-400" />}
                       </div>
-                      
+
                       {searchQuery ? (
                         <div>
                           <h4 className="font-sans font-bold text-sm text-gray-900">
@@ -895,10 +1143,10 @@ export default function App() {
                       ) : (
                         <div>
                           <h4 className="font-sans font-semibold text-sm text-gray-900">
-                            Wiki is Empty
+                            No Trending Companies
                           </h4>
                           <p className="mt-1.5 text-xs text-[#1a1a1a] leading-relaxed font-sans">
-                            There are currently no startup profiles listed in global directory. Be the founding writer to submit an entry!
+                            No companies are trending yet. Browse the catalogue or suggest a new startup to get started!
                           </p>
                         </div>
                       )}
