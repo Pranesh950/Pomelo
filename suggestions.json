@@ -1,17 +1,5 @@
 [
   {
-    "id": "sug_7a13ekglh_1781290211344",
-    "name": "Benchling",
-    "industry": "Biotech & Life Sciences",
-    "elevatorPitch": "",
-    "submittedBy": "bQeLCAuBpEdhDY3jVezPWwyLu533",
-    "submitterEmail": "pranesh.shivaraj.k@gmail.com",
-    "status": "generating",
-    "createdAt": "2026-06-12T18:50:11.344Z",
-    "approvedAt": "2026-06-12T18:50:36.767Z",
-    "approvedBy": "pranesh.shivaraj.k@gmail.com"
-  },
-  {
     "id": "sug_hbbykg7eg_1781290220945",
     "name": "Anduril",
     "industry": "Aerospace & Defense",
@@ -28,7 +16,10 @@
     "elevatorPitch": "",
     "submittedBy": "bQeLCAuBpEdhDY3jVezPWwyLu533",
     "submitterEmail": "pranesh.shivaraj.k@gmail.com",
-    "status": "pending",
-    "createdAt": "2026-06-12T18:50:29.921Z"
+    "status": "failed",
+    "createdAt": "2026-06-12T18:50:29.921Z",
+    "approvedAt": "2026-06-13T15:00:33.577Z",
+    "approvedBy": "pranesh.shivaraj.k@gmail.com",
+    "error": "Generation failed."
   }
 ]
