@@ -87,6 +87,7 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
   const [showRawEditor, setShowRawEditor] = useState(false);
   const [rawJsonError, setRawJsonError] = useState("");
   const [showAdminChat, setShowAdminChat] = useState(false);
+  const [enhanceLoading, setEnhanceLoading] = useState(false);
   const [chatMessages, setChatMessages] = useState<{ role: "user" | "assistant"; content: string }[]>([]);
   const [sectionEditData, setSectionEditData] = useState<Record<string, string>>({});
   const [sectionEditOpen, setSectionEditOpen] = useState<Record<string, boolean>>({});
@@ -408,6 +409,28 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
       alert("Error saving edits: " + (err.message || String(err)));
     } finally {
       setIsSaving(false);
+    }
+  };
+
+  const handleEnhance = async () => {
+    if (enhanceLoading || pendingRefresh) return;
+    setEnhanceLoading(true);
+    try {
+      const res = await adminFetch(`/api/startups/${startup.id}/enhance`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+      });
+      if (!res.ok) throw new Error((await res.json().catch(() => ({ error: "Enhance failed" }))).error);
+      const data = await res.json();
+      if (data.updated) {
+        onUpdate(data.startup);
+        setPendingRefresh(true);
+        setTimeout(() => window.location.reload(), 1200);
+      }
+    } catch (err: any) {
+      alert("Enhance failed: " + (err.message || String(err)));
+    } finally {
+      setEnhanceLoading(false);
     }
   };
 
@@ -1754,6 +1777,11 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
 
       {isAuthorisedEditor && (
         <>
+          <button type="button" onClick={handleEnhance} disabled={enhanceLoading || pendingRefresh}
+            className="fixed top-4 right-36 z-40 px-3 py-1.5 text-[10px] font-mono font-bold tracking-wider uppercase rounded-sm shadow-lg flex items-center gap-1.5 transition-all border cursor-pointer bg-emerald-600 border-emerald-700 text-white hover:bg-emerald-700 disabled:bg-gray-300 disabled:border-gray-300 disabled:cursor-not-allowed"
+            title="Auto-research and fill in missing profile details">
+            <span>{enhanceLoading ? "⟳ Enhancing..." : "Add Details"}</span>
+          </button>
           <button type="button" onClick={() => { if (!pendingRefresh) setShowAdminChat(!showAdminChat); }}
             className={`fixed top-4 right-4 z-40 px-3 py-1.5 text-[10px] font-mono font-bold tracking-wider uppercase rounded-sm shadow-lg flex items-center gap-1.5 transition-all border cursor-pointer ${pendingRefresh ? "bg-amber-50 border-amber-200 text-amber-700 animate-pulse" : "bg-black border-gray-700 text-white hover:bg-gray-800"}`}
             title="Toggle Agent Panel">

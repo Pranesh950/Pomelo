@@ -1,10 +1,12 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { Search, ArrowUp, Sparkles, BookOpen, Clock, AlertCircle, RefreshCw, HelpCircle, AlertTriangle, Flame, Star, ImageIcon, Building2 } from "lucide-react";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
+import { Search, ArrowUp, Sparkles, BookOpen, Clock, AlertCircle, RefreshCw, HelpCircle, AlertTriangle, Flame, Star, ImageIcon, Building2, Rocket, ExternalLink, Plus, Edit3, Trash2, Github, Linkedin, Twitter } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import { Startup, PendingSubmission } from "./types";
+import { Startup, PendingSubmission, MicroCompany } from "./types";
 import StartupArticle from "./components/StartupArticle";
 import SubmissionForm from "./components/SubmissionForm";
 import LiveStreamView from "./components/LiveStreamView";
+import MicroCompanyForm from "./components/MicroCompanyForm";
 import fallbackStartups from "../startups.json";
 
 import { auth, db, googleProvider, adminFetch } from "./firebase";
@@ -50,6 +52,8 @@ function processStartupsList(rawList: Startup[], currentUserEmail?: string): Sta
   });
 }
 
+const RECOGNIZED_SIZES = ["All", "Early Stage", "Micro", "Growth", "Scale-up"];
+
 const RECOGNIZED_CATEGORIES = [
   "All",
   "AI & Machine Learning",
@@ -63,9 +67,14 @@ const RECOGNIZED_CATEGORIES = [
 ];
 
 export default function App() {
+  const { id: urlStartupId } = useParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+
   const [startups, setStartups] = useState<Startup[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [selectedSize, setSelectedSize] = useState("All");
   const [selectedStartupId, setSelectedStartupId] = useState<string | null>(null);
   const [isSubmitOpen, setIsSubmitOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -112,6 +121,12 @@ export default function App() {
   const [flags, setFlags] = useState<any[]>([]);
   const [resolvingFlagId, setResolvingFlagId] = useState<string | null>(null);
 
+  // Micro companies state
+  const [microCompanies, setMicroCompanies] = useState<MicroCompany[]>([]);
+  const [showMicroForm, setShowMicroForm] = useState(false);
+  const [editingMicro, setEditingMicro] = useState<MicroCompany | null>(null);
+  const [selectedMicroId, setSelectedMicroId] = useState<string | null>(null);
+  const lastLuckyRef = useRef<string | null>(null);
   // Load pending submissions from server for admin
   useEffect(() => {
     if (!isAuthorisedEditor) {
@@ -171,6 +186,25 @@ export default function App() {
     };
   }, [isAuthorisedEditor, showFlags]);
 
+  // Load micro companies
+  useEffect(() => {
+    let cancelled = false;
+    const fetchMicro = async () => {
+      try {
+        const res = await fetch("/api/micro-companies");
+        if (res.ok && !cancelled) {
+          const data = await res.json();
+          setMicroCompanies(data);
+        }
+      } catch (err) {
+        console.error("Failed to load micro companies:", err);
+      }
+    };
+    fetchMicro();
+    const interval = setInterval(fetchMicro, 10000);
+    return () => { cancelled = true; clearInterval(interval); };
+  }, []);
+
   const handleResolveFlag = async (flagId: string) => {
     if (!currentUser) return;
     setResolvingFlagId(flagId);
@@ -215,21 +249,43 @@ export default function App() {
       setCurrentUser(user);
       setAuthLoading(false);
     });
-    return () => unsubscribe();
+    const timeout = setTimeout(() => setAuthLoading(false), 5000);
+    return () => { unsubscribe(); clearTimeout(timeout); };
   }, []);
+
+  // Sync URL to state for deep-linking
+  useEffect(() => {
+    if (urlStartupId) {
+      setSelectedStartupId(urlStartupId);
+      setShowAbout(false);
+    } else if (location.pathname === '/about') {
+      setShowAbout(true);
+      setSelectedStartupId(null);
+    } else {
+      setSelectedStartupId(null);
+      setShowAbout(false);
+    }
+  }, [urlStartupId, location.pathname]);
+
 
   const handleSignIn = async () => {
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (err: any) {
-      setError("Sign in failed: " + err.message);
+      if (err.code === 'auth/popup-blocked') {
+        setError("Sign in popup was blocked. Please allow popups for this site and try again.");
+      } else if (err.code === 'auth/popup-closed-by-user') {
+        // User closed the popup, no need to show an error
+      } else {
+        setError("Sign in failed: " + err.message);
+      }
     }
   };
 
   const handleSignOut = async () => {
     try {
       await signOut(auth);
-      setSelectedStartupId(null);
+      navigate('/');
     } catch (err: any) {
       setError("Sign out failed: " + err.message);
     }
@@ -359,6 +415,16 @@ export default function App() {
       (selectedCategory === "AI & Machine Learning" && (startup.industry.toLowerCase().includes("ai") || startup.industry.toLowerCase().includes("machine") || startup.industry.toLowerCase().includes("intelligence") || startup.industry.toLowerCase().includes("learning")));
 
     if (!matchesCategory) return false;
+
+    // Size check
+    const stage = (startup.profile?.header?.stage || "").toLowerCase();
+    const matchesSize = selectedSize === "All" ||
+      (selectedSize === "Early Stage" && ["seed", "pre-seed", "angel", "pre revenue"].some(s => stage.includes(s))) ||
+      (selectedSize === "Micro" && ["micro", " solo", "bootstrapped", "side project"].some(s => stage.includes(s))) ||
+      (selectedSize === "Growth" && ["series a", "series b", "growth"].some(s => stage.includes(s))) ||
+      (selectedSize === "Scale-up" && ["series c", "series d", "late stage", "scale"].some(s => stage.includes(s)));
+    if (!matchesSize) return false;
+
     if (!query) return true;
 
     return (
@@ -372,12 +438,35 @@ export default function App() {
   // Sort startups by lastUpdated (newest first) for the sliding bar
   const sortedStartups = [...startups].sort((a, b) => new Date(b.lastUpdated).getTime() - new Date(a.lastUpdated).getTime());
 
+  // Filter micro companies by search query
+  const filteredMicros = searchQuery
+    ? microCompanies.filter(mc => {
+        const q = searchQuery.toLowerCase();
+        return mc.name.toLowerCase().includes(q) ||
+          mc.oneSentencePitch.toLowerCase().includes(q) ||
+          mc.frontendBackend.toLowerCase().includes(q) ||
+          mc.thirdPartyApis.toLowerCase().includes(q);
+      })
+    : [];
+
   // Display items: search results or recently added startups
   const displayItems: any[] = (searchQuery || selectedCategory !== "All")
-    ? filteredStartups.map(s => {
-        const t = (trending as any[]).find(t => t.id === s.id);
-        return { ...s, starCount: t?.starCount ?? 0, trendingScore: t?.trendingScore ?? 0 };
-      })
+    ? [
+        ...filteredStartups.map(s => {
+          const t = (trending as any[]).find(t => t.id === s.id);
+          return { ...s, starCount: t?.starCount ?? 0, trendingScore: t?.trendingScore ?? 0 };
+        }),
+        ...filteredMicros.map(mc => ({
+          id: mc.id,
+          name: (mc.logoEmoji || "🚀") + " " + mc.name,
+          tagline: mc.oneSentencePitch,
+          industry: "Micro SaaS",
+          profile: { header: { stage: mc.status || "Active" } },
+          location: mc.fundingType || "Bootstrapped",
+          screenshotImage: mc.screenshotImage,
+          _isMicro: true,
+        }))
+      ]
     : sortedStartups;
 
   // Top 10 most recent for the carousel (only when not searching)
@@ -386,7 +475,7 @@ export default function App() {
   const handleCreateSuccess = (newStartup: Startup) => {
     setStartups((prev) => [newStartup, ...prev]);
     setIsSubmitOpen(false);
-    setSelectedStartupId(newStartup.id);
+    navigate('/startup/' + newStartup.id);
     syncToFirebase(newStartup);
   };
 
@@ -399,7 +488,7 @@ export default function App() {
 
   const handleDeleteSuccess = (id: string) => {
     setStartups((prev) => prev.filter((s) => s.id !== id));
-    setSelectedStartupId(null);
+    navigate('/');
   };
 
   const handlePurgeAll = async () => {
@@ -423,7 +512,7 @@ export default function App() {
         setError(`Purge completed with ${failed} failure(s).`);
       }
       setStartups([]);
-      setSelectedStartupId(null);
+      navigate('/');
     } catch (err: any) {
       setError("Failed to purge articles: " + (err.message || err));
     } finally {
@@ -513,6 +602,57 @@ export default function App() {
 
   // Safe fetch single startup by ID
   const selectedStartup = startups.find((s) => s.id === selectedStartupId);
+  const selectedMicro = microCompanies.find((m) => m.id === selectedMicroId);
+
+  // Update meta tags for SEO based on selected startup
+  useEffect(() => {
+    const setMeta = (attr: string, name: string, content: string) => {
+      if (!content) return;
+      const key = attr === 'property' ? 'property' : 'name';
+      let el = document.querySelector(`meta[${key}="${name}"]`);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(key, name);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', content);
+    };
+
+    const removeMeta = (attr: string, name: string) => {
+      const key = attr === 'property' ? 'property' : 'name';
+      const el = document.querySelector(`meta[${key}="${name}"]`);
+      if (el) el.remove();
+    };
+
+    if (selectedStartup) {
+      document.title = `${selectedStartup.name} - StartupWiki | AI Startup Research Directory`;
+      setMeta('name', 'description', selectedStartup.elevatorPitch || selectedStartup.tagline || '');
+      setMeta('property', 'og:title', `${selectedStartup.name} - StartupWiki`);
+      setMeta('property', 'og:description', selectedStartup.elevatorPitch || selectedStartup.tagline || '');
+      setMeta('property', 'og:type', 'website');
+      setMeta('property', 'og:url', window.location.href);
+      setMeta('name', 'twitter:card', 'summary_large_image');
+      setMeta('name', 'twitter:title', `${selectedStartup.name} - StartupWiki`);
+      setMeta('name', 'twitter:description', selectedStartup.elevatorPitch || selectedStartup.tagline || '');
+    } else if (location.pathname === '/about') {
+      document.title = 'About - StartupWiki | AI Startup Research Directory';
+      setMeta('name', 'description', 'StartupWiki is a community-driven AI-powered research directory of global startup ventures.');
+      setMeta('property', 'og:title', 'About - StartupWiki');
+    } else if (urlStartupId && startups.length > 0 && !selectedStartup) {
+      document.title = 'Startup not found - StartupWiki';
+      setMeta('name', 'description', 'The requested startup profile could not be found.');
+    } else {
+      document.title = 'StartupWiki - AI-Powered Startup Research Directory';
+      removeMeta('property', 'og:title');
+      removeMeta('name', 'description');
+      removeMeta('property', 'og:description');
+      removeMeta('property', 'og:type');
+      removeMeta('property', 'og:url');
+      removeMeta('name', 'twitter:card');
+      removeMeta('name', 'twitter:title');
+      removeMeta('name', 'twitter:description');
+    }
+  }, [selectedStartup, urlStartupId, startups.length, location.pathname]);
 
   return (
     <div className="min-h-screen bg-[#f6f6ef] pb-16 text-[#1a1a1a]">
@@ -523,13 +663,15 @@ export default function App() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => {
-                setSelectedStartupId(null);
+                navigate('/');
                 setSearchQuery("");
                 setStreamingTempIds([]);
                 setMinimizedTempIds([]);
                 setShowApprovals(false);
                 setShowFlags(false);
-                setShowAbout(false);
+                setShowMicroForm(false);
+                setEditingMicro(null);
+                setSelectedMicroId(null);
               }}
               className="font-sans font-bold tracking-tight text-sm text-[#1a1a1a] hover:opacity-85 focus:outline-none cursor-pointer flex items-center gap-1.5"
             >
@@ -538,10 +680,10 @@ export default function App() {
             <span className="text-gray-300">|</span>
             <button
               onClick={() => {
-                setSelectedStartupId(null);
-                setShowAbout(false);
+                navigate('/');
                 setShowApprovals(false);
                 setShowFlags(false);
+                setSelectedMicroId(null);
               }}
               className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer"
             >
@@ -552,7 +694,7 @@ export default function App() {
                 setShowAbout(true);
                 setShowApprovals(false);
                 setShowFlags(false);
-                setSelectedStartupId(null);
+                navigate('/about');
               }}
               className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer"
             >
@@ -772,6 +914,147 @@ export default function App() {
                 </div>
               ))}
             </div>
+          ) : selectedMicro ? (
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+              transition={{ duration: 0.2 }}
+            >
+              <div className="py-12 md:py-20 max-w-4xl mx-auto px-4">
+                <button
+                  onClick={() => { setSelectedMicroId(null); }}
+                  className="mb-8 flex items-center gap-1.5 text-[10px] font-mono font-bold tracking-wider uppercase text-gray-500 hover:text-black transition-colors cursor-pointer"
+                >
+                  ← Back to Directory
+                </button>
+
+                <div className="bg-white border border-[#e0e0d8] rounded-sm p-8">
+                  <div className="flex items-start justify-between mb-6">
+                    <div className="flex items-center gap-4">
+                      <span className="text-4xl">{selectedMicro.logoEmoji || "🚀"}</span>
+                      <div>
+                        <h1 className="font-sans text-2xl font-black tracking-tight text-black">{selectedMicro.name}</h1>
+                        <span className={`inline-block mt-1 px-2 py-0.5 rounded-sm text-[10px] font-mono font-bold uppercase tracking-wider ${
+                          selectedMicro.status?.toLowerCase().includes("active")
+                            ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                            : "bg-amber-50 text-amber-700 border border-amber-200"
+                        }`}>
+                          {selectedMicro.status || "N/A"}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {selectedMicro.screenshotImage && (
+                    <div className="mb-8 rounded-sm overflow-hidden border border-[#e0e0d8]">
+                      <img src={selectedMicro.screenshotImage} alt={selectedMicro.name} className="w-full object-cover max-h-80" />
+                    </div>
+                  )}
+
+                  {selectedMicro.oneSentencePitch && (
+                    <p className="text-sm text-gray-700 leading-relaxed mb-8 italic border-l-2 border-black pl-4">"{selectedMicro.oneSentencePitch}"</p>
+                  )}
+
+                  <div className="space-y-8">
+                    {/* Core Overview */}
+                    <section>
+                      <h2 className="font-mono text-[10px] tracking-widest text-gray-500 uppercase font-bold mb-3">🚀 Core Overview</h2>
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div>
+                          <span className="font-mono text-[9px] uppercase tracking-wider text-gray-400">Launch Date</span>
+                          <p className="text-gray-800 font-medium">{selectedMicro.launchDate || "—"}</p>
+                        </div>
+                        <div className="md:col-span-2">
+                          <span className="font-mono text-[9px] uppercase tracking-wider text-gray-400">Founder Profiles</span>
+                          <div className="flex items-center gap-3 mt-1">
+                            {selectedMicro.founderTwitter && (
+                              <a href={selectedMicro.founderTwitter} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-gray-500 hover:text-black transition-colors text-xs">
+                                <Twitter className="h-3.5 w-3.5" /> X/Twitter
+                              </a>
+                            )}
+                            {selectedMicro.founderLinkedIn && (
+                              <a href={selectedMicro.founderLinkedIn} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-gray-500 hover:text-black transition-colors text-xs">
+                                <Linkedin className="h-3.5 w-3.5" /> LinkedIn
+                              </a>
+                            )}
+                            {selectedMicro.founderGithub && (
+                              <a href={selectedMicro.founderGithub} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-gray-500 hover:text-black transition-colors text-xs">
+                                <Github className="h-3.5 w-3.5" /> GitHub
+                              </a>
+                            )}
+                            {!selectedMicro.founderTwitter && !selectedMicro.founderLinkedIn && !selectedMicro.founderGithub && (
+                              <span className="text-gray-400 text-xs">Not listed</span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+
+                    {/* Technical Architecture */}
+                    <section className="border-t border-[#e0e0d8] pt-6">
+                      <h2 className="font-mono text-[10px] tracking-widest text-gray-500 uppercase font-bold mb-3">🛠️ Technical Architecture</h2>
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div>
+                          <span className="font-mono text-[9px] uppercase tracking-wider text-gray-400">Frontend / Backend</span>
+                          <p className="text-gray-800 mt-1">{selectedMicro.frontendBackend || "—"}</p>
+                        </div>
+                        <div>
+                          <span className="font-mono text-[9px] uppercase tracking-wider text-gray-400">Database & Hosting</span>
+                          <p className="text-gray-800 mt-1">{selectedMicro.databaseHosting || "—"}</p>
+                        </div>
+                        <div>
+                          <span className="font-mono text-[9px] uppercase tracking-wider text-gray-400">Third-Party APIs</span>
+                          <p className="text-gray-800 mt-1">{selectedMicro.thirdPartyApis || "—"}</p>
+                        </div>
+                      </div>
+                    </section>
+
+                    {/* Growth & Distribution */}
+                    <section className="border-t border-[#e0e0d8] pt-6">
+                      <h2 className="font-mono text-[10px] tracking-widest text-gray-500 uppercase font-bold mb-3">📈 Growth & Distribution</h2>
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div>
+                          <span className="font-mono text-[9px] uppercase tracking-wider text-gray-400">PMF Indicators</span>
+                          <p className="text-gray-800 mt-1">{selectedMicro.pmfIndicators || "—"}</p>
+                        </div>
+                        <div>
+                          <span className="font-mono text-[9px] uppercase tracking-wider text-gray-400">Launch History</span>
+                          <p className="text-gray-800 mt-1">{selectedMicro.launchHistory || "—"}</p>
+                        </div>
+                        <div>
+                          <span className="font-mono text-[9px] uppercase tracking-wider text-gray-400">Distribution Channels</span>
+                          <p className="text-gray-800 mt-1">{selectedMicro.distributionChannels || "—"}</p>
+                        </div>
+                      </div>
+                    </section>
+
+                    {/* Monetization */}
+                    <section className="border-t border-[#e0e0d8] pt-6">
+                      <h2 className="font-mono text-[10px] tracking-widest text-gray-500 uppercase font-bold mb-3">💰 Monetization</h2>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div>
+                          <span className="font-mono text-[9px] uppercase tracking-wider text-gray-400">Pricing Model</span>
+                          <p className="text-gray-800 mt-1">{selectedMicro.pricingModel || "—"}</p>
+                        </div>
+                        <div>
+                          <span className="font-mono text-[9px] uppercase tracking-wider text-gray-400">Funding Type</span>
+                          <p className="text-gray-800 mt-1">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-mono font-bold">
+                              {selectedMicro.fundingType || "Self-Funded / Bootstrapped"}
+                            </span>
+                          </p>
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+
+                  <div className="mt-8 pt-4 border-t border-[#e0e0d8] text-[10px] font-mono text-gray-400">
+                    Last updated: {new Date(selectedMicro.lastUpdated).toLocaleDateString()}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
           ) : selectedStartup ? (
             <motion.div
               initial={{ opacity: 0, y: 15 }}
@@ -782,7 +1065,7 @@ export default function App() {
               <StartupArticle
                 startup={selectedStartup}
                 onBack={() => {
-                  setSelectedStartupId(null);
+                  navigate('/');
                   setSearchQuery("");
                 }}
                 onDelete={handleDeleteSuccess}
@@ -830,7 +1113,7 @@ export default function App() {
                       onClick={() => {
                         const matched = filteredStartups[0];
                         if (matched) {
-                          setSelectedStartupId(matched.id);
+                          navigate('/startup/' + matched.id);
                         } else if (searchQuery.trim().length > 0) {
                           setIsSubmitOpen(true);
                         }
@@ -848,10 +1131,11 @@ export default function App() {
                         const pickFrom = (displayItems.length > 0 ? displayItems : startups).filter(s => s.id);
                         if (pickFrom.length > 0) {
                           let idx = Math.floor(Math.random() * pickFrom.length);
-                          if (pickFrom.length > 1 && pickFrom[idx].id === selectedStartupId) {
+                          while (pickFrom.length > 1 && pickFrom[idx].id === lastLuckyRef.current) {
                             idx = (idx + 1) % pickFrom.length;
                           }
-                          setSelectedStartupId(pickFrom[idx].id);
+                          lastLuckyRef.current = pickFrom[idx].id;
+                          navigate('/startup/' + pickFrom[idx].id);
                         }
                       }}
                       className="px-4 py-2 text-[10px] font-mono font-bold tracking-wider text-gray-500 hover:text-black hover:bg-white border border-transparent hover:border-[#e0e0d8] rounded-sm transition-all cursor-pointer"
@@ -937,6 +1221,23 @@ export default function App() {
                     {startups.filter(s => !s.bannerImage).length > 0 && (
                       <span className="ml-1.5 inline-flex items-center justify-center h-4 w-4 rounded-full bg-amber-500 text-white text-[8px] font-bold">
                         {startups.filter(s => !s.bannerImage).length}
+                      </span>
+                    )}
+                  </button>
+                  <div className="w-px h-4 bg-[#e0e0d8]" />
+                  <button
+                    onClick={() => { setEditingMicro(null); setShowMicroForm(true); }}
+                    className={`px-4 py-2 text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer ${
+                      showMicroForm
+                        ? "bg-black text-white"
+                        : "text-gray-500 hover:text-black hover:bg-[#f6f6ef]"
+                    }`}
+                  >
+                    <Rocket className="h-3 w-3" />
+                    MICRO
+                    {microCompanies.length > 0 && (
+                      <span className="ml-1 inline-flex items-center justify-center h-4 w-4 rounded-full bg-black text-white text-[8px] font-bold">
+                        {microCompanies.length}
                       </span>
                     )}
                   </button>
@@ -1158,7 +1459,7 @@ export default function App() {
                         {noBannerList.map((item) => (
                           <div
                             key={item.id}
-                            onClick={() => { setSelectedStartupId(item.id); setShowNoBanner(false); }}
+                            onClick={() => { navigate('/startup/' + item.id); setShowNoBanner(false); }}
                             className="rounded-sm border border-[#e0e0d8] bg-white p-3 flex items-center justify-between gap-4 cursor-pointer hover:border-black hover:bg-[#f6f6ef] transition-all"
                           >
                             <div className="flex items-center gap-3 min-w-0">
@@ -1203,9 +1504,22 @@ export default function App() {
                     )}
                   </div>
 
-                  {/* Category filters - only visible during search */}
+                  {/* Category & Size filters - only visible during search */}
                   {searchQuery && (
                     <div className="mb-8 flex flex-wrap justify-center gap-2 px-4 max-w-4xl mx-auto">
+                      {RECOGNIZED_SIZES.map((size) => (
+                        <button
+                          key={size}
+                          onClick={() => setSelectedSize(size)}
+                          className={`px-3.5 py-1.5 rounded-full text-[10px] font-mono tracking-wider uppercase font-bold transition-all border cursor-pointer ${
+                            selectedSize === size
+                              ? "bg-black border-black text-white hover:bg-neutral-800"
+                              : "bg-[#f6f6ef]/85 hover:bg-[#f6f6ef] border-[#e0e0d8] text-gray-500 hover:text-black hover:border-gray-400"
+                          }`}
+                        >
+                          {size}
+                        </button>
+                      ))}
                       {RECOGNIZED_CATEGORIES.map((cat) => (
                         <button
                           key={cat}
@@ -1227,9 +1541,51 @@ export default function App() {
                       <RefreshCw className="h-5 w-5 animate-spin mb-3 text-black" />
                       <p className="text-xs font-mono">RETRIEVING FROM DIRECTORY ARCHIVES...</p>
                     </div>
+                  ) : searchQuery ? (
+                    <div className="flex flex-wrap justify-center gap-4 px-4 max-w-5xl mx-auto">
+                      {displayItems.map((item) => (
+                        <div
+                          key={item.id}
+                          onClick={() => item._isMicro ? setSelectedMicroId(item.id) : navigate('/startup/' + item.id)}
+                          className="shrink-0 w-56 group flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
+                        >
+                          {item.screenshotImage && (
+                            <div className="h-28 overflow-hidden bg-gray-50 border-b border-[#e0e0d8]">
+                              <img src={item.screenshotImage} alt={item.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                            </div>
+                          )}
+                          <div className="p-3 flex flex-col gap-1.5">
+                            <h3 className="font-sans text-sm font-bold tracking-tight text-gray-900 group-hover:text-black transition-colors leading-tight">
+                              {item.name}
+                            </h3>
+                            {item.tagline && (
+                              <p className="text-[10px] font-sans text-gray-500 leading-snug line-clamp-2">
+                                {item.tagline}
+                              </p>
+                            )}
+                            <div className="flex items-center gap-1.5 flex-wrap">
+                              {item.industry && (
+                                <span className="text-[9px] font-mono uppercase tracking-wider text-gray-400 bg-[#f6f6ef] px-1.5 py-0.5 rounded-sm border border-[#e0e0d8]">
+                                  {item.industry}
+                                </span>
+                              )}
+                              {item.profile?.header?.stage && (
+                                <span className="text-[9px] font-mono uppercase tracking-wider text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded-sm">
+                                  {item.profile.header.stage}
+                                </span>
+                              )}
+                              {item.location && (
+                                <span className="text-[9px] font-mono text-gray-400">
+                                  {item.location}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   ) : (() => {
-                    const carouselItems = searchQuery ? displayItems : recentStartups;
-                    if (carouselItems.length > 0) {
+                    if (recentStartups.length > 0) {
                       return (
                     <div className="relative overflow-hidden -mx-4 px-4">
                       <style>{`
@@ -1238,17 +1594,17 @@ export default function App() {
                           100% { transform: translateX(-50%); }
                         }
                         .carousel-track {
-                          animation: scroll ${Math.max(carouselItems.length * 4, 20)}s linear infinite;
+                          animation: scroll ${Math.max(recentStartups.length * 4, 20)}s linear infinite;
                         }
                         .carousel-track:hover {
                           animation-play-state: paused;
                         }
                       `}</style>
                       <div className="carousel-track flex gap-4 w-max">
-                        {[...carouselItems, ...carouselItems].map((item, index) => (
+                        {[...recentStartups, ...recentStartups].map((item, index) => (
                           <div
                             key={item.id + '-' + index}
-                            onClick={() => setSelectedStartupId(item.id)}
+                            onClick={() => navigate('/startup/' + item.id)}
                             className="shrink-0 w-56 group relative flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
                           >
                             <div className="p-3 flex flex-col gap-1.5">
@@ -1326,6 +1682,144 @@ export default function App() {
                 </div>
               )}
 
+              {/* Recently Added Micro Businesses */}
+              {!searchQuery && (
+              <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
+                <div className="flex items-center justify-between mb-8">
+                  <div className="flex items-center gap-2">
+                    <Rocket className="h-4 w-4 text-gray-500" />
+                    <h3 className="font-mono text-[10px] tracking-widest text-gray-500 text-center uppercase">
+                      RECENTLY ADDED MICRO BUSINESSES ({microCompanies.length})
+                    </h3>
+                  </div>
+                  {isAuthorisedEditor && (
+                    <button
+                      onClick={() => { setEditingMicro(null); setShowMicroForm(true); }}
+                      className="flex items-center gap-1.5 px-3 py-1.5 bg-black text-white rounded-sm text-[9px] font-mono font-bold tracking-wider uppercase hover:bg-gray-900 transition-all cursor-pointer"
+                    >
+                      <Plus className="h-3 w-3" /> Add Micro
+                    </button>
+                  )}
+                </div>
+
+                {microCompanies.length === 0 ? (
+                  <div className="mx-auto max-w-md rounded-sm border border-[#e0e0d8] bg-white p-8 text-center">
+                    <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-sm bg-[#f6f6ef] border border-[#e0e0d8]">
+                      <Rocket className="h-4 w-4 text-gray-400" />
+                    </div>
+                    <h4 className="font-sans font-semibold text-sm text-gray-900">No Micro Companies Yet</h4>
+                    <p className="mt-1.5 text-xs text-[#1a1a1a] leading-relaxed font-sans">
+                      {isAuthorisedEditor ? "Add the first micro company using the button above." : "Check back later for indie projects and small SaaS tools."}
+                    </p>
+                  </div>
+                ) : (
+                  <div className="relative overflow-hidden -mx-4 px-4">
+                    <style>{`
+                      @keyframes micro-scroll {
+                        0% { transform: translateX(0); }
+                        100% { transform: translateX(-50%); }
+                      }
+                      .micro-carousel-track {
+                        animation: micro-scroll ${Math.max(microCompanies.length * 1.2, 6)}s linear infinite;
+                      }
+                      .micro-carousel-track:hover {
+                        animation-play-state: paused;
+                      }
+                    `}</style>
+                    <div className="micro-carousel-track flex gap-4 w-max">
+                      {[...microCompanies, ...microCompanies].map((mc, index) => (
+                        <div
+                          key={mc.id + '-' + index}
+                          onClick={() => { setSelectedMicroId(mc.id); setSelectedStartupId(null); }}
+                          className="shrink-0 w-56 group relative flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
+                        >
+                          {mc.screenshotImage && (
+                            <div className="h-28 overflow-hidden bg-gray-50 border-b border-[#e0e0d8]">
+                              <img src={mc.screenshotImage} alt={mc.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                            </div>
+                          )}
+                          <div className="p-3 flex flex-col gap-1.5">
+                            <h3 className="font-sans text-sm font-bold tracking-tight text-gray-900 group-hover:text-black transition-colors leading-tight">
+                              {mc.logoEmoji || "🚀"} {mc.name}
+                            </h3>
+                            {mc.oneSentencePitch && (
+                              <p className="text-[10px] font-sans text-gray-500 leading-snug line-clamp-2">
+                                {mc.oneSentencePitch}
+                              </p>
+                            )}
+                            <div className="flex items-center gap-1.5 flex-wrap">
+                              {mc.status && (
+                                <span className={`text-[9px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded-sm border ${
+                                  mc.status.toLowerCase().includes("active")
+                                    ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                                    : "bg-amber-50 text-amber-700 border-amber-200"
+                                }`}>
+                                  {mc.status}
+                                </span>
+                              )}
+                              {mc.pricingModel && (
+                                <span className="text-[9px] font-mono uppercase tracking-wider text-gray-400 bg-[#f6f6ef] px-1.5 py-0.5 rounded-sm border border-[#e0e0d8]">
+                                  {mc.pricingModel}
+                                </span>
+                              )}
+                              <span className="text-[9px] font-mono uppercase tracking-wider text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded-sm">
+                                {mc.fundingType || "Bootstrapped"}
+                              </span>
+                            </div>
+                          </div>
+                          {isAuthorisedEditor && (
+                            <div className="absolute top-1 right-1 flex gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                              <button
+                                onClick={(e) => { e.stopPropagation(); setEditingMicro(mc); setShowMicroForm(true); }}
+                                className="p-1 bg-white/90 hover:bg-white rounded-sm text-gray-400 hover:text-black shadow-sm cursor-pointer"
+                                title="Edit"
+                              >
+                                <Edit3 className="h-3 w-3" />
+                              </button>
+                              <button
+                                onClick={async (e) => {
+                                  e.stopPropagation();
+                                  if (!confirm(`Delete "${mc.name}"?`)) return;
+                                  try {
+                                    const res = await adminFetch(`/api/micro-companies/${mc.id}`, { method: "DELETE" });
+                                    if (res.ok) {
+                                      setMicroCompanies(prev => prev.filter(m => m.id !== mc.id));
+                                    }
+                                  } catch (err) {
+                                    console.error("Failed to delete:", err);
+                                  }
+                                }}
+                                className="p-1 bg-white/90 hover:bg-white rounded-sm text-gray-400 hover:text-red-600 shadow-sm cursor-pointer"
+                                title="Delete"
+                              >
+                                <Trash2 className="h-3 w-3" />
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Admin Form Overlay */}
+                {showMicroForm && isAuthorisedEditor && (
+                  <MicroCompanyForm
+                    micro={editingMicro}
+                    onClose={() => { setShowMicroForm(false); setEditingMicro(null); }}
+                    onSave={(saved) => {
+                      if (editingMicro) {
+                        setMicroCompanies(prev => prev.map(m => m.id === saved.id ? saved : m));
+                      } else {
+                        setMicroCompanies(prev => [saved, ...prev]);
+                      }
+                      setShowMicroForm(false);
+                      setEditingMicro(null);
+                    }}
+                  />
+                )}
+              </div>
+            )}
             </div>
           )}
         </div>

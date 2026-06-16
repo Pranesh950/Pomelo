@@ -3335,6 +3335,103 @@ app.post("/api/suggestions/:id/generate", requireAdmin, async (req, res) => {
   }
 });
 
+// --- MICRO COMPANIES (Admin Curated) ---
+
+const MICRO_COMPANIES_FILE = path.join(process.cwd(), "micro-companies.json");
+
+function readMicroCompanies(): any[] {
+  try {
+    if (fs.existsSync(MICRO_COMPANIES_FILE)) {
+      return JSON.parse(fs.readFileSync(MICRO_COMPANIES_FILE, "utf-8"));
+    }
+  } catch (e) {
+    console.error("Error reading micro-companies file:", e);
+  }
+  return [];
+}
+
+function writeMicroCompanies(data: any[]) {
+  try {
+    const cleaned = data.map(mc => stripImageDataUrls(mc));
+    fs.writeFileSync(MICRO_COMPANIES_FILE, JSON.stringify(cleaned, null, 2), "utf-8");
+  } catch (e) {
+    console.error("Error writing micro-companies file:", e);
+  }
+}
+
+app.get("/api/micro-companies", (req, res) => {
+  const list = readMicroCompanies();
+  res.json(list);
+});
+
+app.get("/api/micro-companies/:id", (req, res) => {
+  const list = readMicroCompanies();
+  const item = list.find((m) => m.id === req.params.id);
+  if (!item) return res.status(404).json({ error: "Micro company not found" });
+  res.json(item);
+});
+
+app.post("/api/micro-companies", requireAdmin, (req, res) => {
+  const { name, logoEmoji, launchDate, status, founderTwitter, founderLinkedIn, founderGithub, oneSentencePitch, frontendBackend, databaseHosting, thirdPartyApis, pmfIndicators, launchHistory, distributionChannels, pricingModel, fundingType, screenshotImage } = req.body;
+  if (!name) return res.status(400).json({ error: "Name is required" });
+
+  const list = readMicroCompanies();
+  const id = name.toLowerCase().trim().replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-");
+  let finalId = id;
+  let count = 1;
+  while (list.some((m) => m.id === finalId)) {
+    finalId = `${id}-${count}`;
+    count++;
+  }
+
+  const micro = {
+    id: finalId,
+    name,
+    logoEmoji: logoEmoji || "🚀",
+    launchDate: launchDate || "",
+    status: status || "",
+    founderTwitter: founderTwitter || "",
+    founderLinkedIn: founderLinkedIn || "",
+    founderGithub: founderGithub || "",
+    oneSentencePitch: oneSentencePitch || "",
+    frontendBackend: frontendBackend || "",
+    databaseHosting: databaseHosting || "",
+    thirdPartyApis: thirdPartyApis || "",
+    pmfIndicators: pmfIndicators || "",
+    launchHistory: launchHistory || "",
+    distributionChannels: distributionChannels || "",
+    pricingModel: pricingModel || "",
+    fundingType: fundingType || "Self-Funded / Bootstrapped",
+    screenshotImage: screenshotImage || "",
+    lastUpdated: new Date().toISOString(),
+    createdBy: (req as any).user?.email || "admin",
+  };
+
+  list.push(micro);
+  writeMicroCompanies(list);
+  res.json({ success: true, micro });
+});
+
+app.put("/api/micro-companies/:id", requireAdmin, (req, res) => {
+  const list = readMicroCompanies();
+  const index = list.findIndex((m) => m.id === req.params.id);
+  if (index === -1) return res.status(404).json({ error: "Micro company not found" });
+
+  const updated = { ...list[index], ...req.body, id: list[index].id, lastUpdated: new Date().toISOString() };
+  list[index] = updated;
+  writeMicroCompanies(list);
+  res.json({ success: true, micro: updated });
+});
+
+app.delete("/api/micro-companies/:id", requireAdmin, (req, res) => {
+  const list = readMicroCompanies();
+  const index = list.findIndex((m) => m.id === req.params.id);
+  if (index === -1) return res.status(404).json({ error: "Micro company not found" });
+  list.splice(index, 1);
+  writeMicroCompanies(list);
+  res.json({ success: true });
+});
+
 // Admin chat endpoint — fast, with web search, non-streaming
 app.post("/api/startups/:id/chat", async (req, res) => {
   try {
@@ -3454,7 +3551,164 @@ Rules:
   }
 });
 
+// 9. Auto-enhance startup profile — researches missing fields and fills them in
+app.post("/api/startups/:id/enhance", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const list = readStartups();
+    const index = list.findIndex((s: any) => s.id === id);
+    if (index === -1) return res.status(404).json({ error: "Startup not found." });
+    const startup = list[index];
+    const p = startup.profile || {};
 
+    // Research the startup via web search
+    const webSearchPromise = runWebSearch(`${startup.name} ${startup.industry} funding investors team products`).catch(() => "");
+    const timeoutPromise = new Promise<string>(resolve => setTimeout(() => resolve(""), 8000));
+    const webContext = await Promise.race([webSearchPromise, timeoutPromise]);
+
+    const profileSnapshot = {
+      name: startup.name,
+      tagline: startup.tagline,
+      industry: startup.industry,
+      location: startup.location,
+      foundedYear: startup.foundedYear,
+      websiteUrl: startup.websiteUrl,
+      founders: startup.founders,
+      header: p.header || {},
+      theTake: p.theTake || "",
+      about: p.about || "",
+      gtmMotion: p.gtmMotion || "",
+      pricingModel: p.pricingModel || "",
+      fundingRounds: p.fundingRounds || [],
+      investorCards: p.investorCards || [],
+      capTableSummary: p.capTableSummary || [],
+      notableAngels: p.notableAngels || [],
+      leadership: p.leadership || [],
+      boardOfDirectors: p.boardOfDirectors || [],
+      products: p.products || [],
+      techStack: p.techStack || [],
+      proprietaryTech: p.proprietaryTech || [],
+      competitiveMatrix: p.competitiveMatrix || [],
+      marketDrivers: p.marketDrivers || [],
+      riskRegister: p.riskRegister || [],
+      regulatoryEnvironment: p.regulatoryEnvironment || {},
+      knownCustomers: p.knownCustomers || [],
+      partnershipEcosystem: p.partnershipEcosystem || [],
+      integrationEcosystem: p.integrationEcosystem || [],
+      timeline: p.timeline || [],
+      news: p.news || [],
+      revenueStatus: p.revenueStatus || {},
+      keyFinancialMetrics: p.keyFinancialMetrics || {},
+      valuationHistory: p.valuationHistory || [],
+      targetCustomerSegments: p.targetCustomerSegments || [],
+      distributionChannels: p.distributionChannels || [],
+      salesCycleSignal: p.salesCycleSignal || {},
+      coreIP: p.coreIP || {},
+      differentiationFlags: p.differentiationFlags || {},
+      orgSizeByFunction: p.orgSizeByFunction || [],
+      keyHiresDepartures: p.keyHiresDepartures || {},
+      quickStats: p.quickStats || [],
+      latestSignal: p.latestSignal || [],
+    };
+
+    const prompt = `You are an AI research assistant that enhances startup profiles. You have live web search results about "${startup.name}".
+
+Current profile (empty or missing fields need to be filled):
+${JSON.stringify(profileSnapshot, null, 2)}
+
+${webContext ? `Web research:\n${webContext}` : "No live web results available."}
+
+Your task: Identify fields that are empty, incomplete, or could be improved, and provide better values. Focus on:
+1. Leadership/team details (CEO, CTO, founders, board members)
+2. Products and what the company builds
+3. Funding rounds, investors, valuation
+4. Market positioning, competitors
+5. Tech stack, proprietary tech
+6. Company description / about section
+7. Any other missing critical fields
+
+Rules:
+- Only provide values for fields that are currently empty/missing or clearly wrong
+- Do NOT change fields that already have reasonable values
+- Use web research data — do not fabricate
+- For fields you don't have data on, leave them as null
+
+Output ONLY valid JSON with this structure:
+{
+  "summary": "Brief summary of what was added/changed",
+  "fields": {
+    "about": "new text or null",
+    "theTake": "new text or null",
+    "gtmMotion": "new text or null",
+    "pricingModel": "new text or null",
+    "header.stage": "new stage or null",
+    "header.employeeCount": "new count or null",
+    "header.hq": "new hq or null",
+    "revenueStatus": {"text": "...", "source": "..."} or null,
+    "marketSize": {"tam": "...", "sam": "...", "som": "..."} or null,
+    "leadership": [{"name": "...", "title": "..."}] or null,
+    "boardOfDirectors": [{"name": "...", "title": "..."}] or null,
+    "products": [{"name": "...", "description": "..."}] or null,
+    "fundingRounds": [{"roundType": "...", "amount": "...", "date": "...", "leadInvestors": "..."}] or null,
+    "investorCards": [{"firmName": "...", "type": "...", "notableInvestments": "..."}] or null,
+    "competitiveMatrix": [{"name": "...", "keyDifferentiator": "..."}] or null,
+    "techStack": [{"category": "...", "technologies": "..."}] or null,
+    "knownCustomers": [{"name": "...", "industry": "..."}] or null,
+    "keyFinancialMetrics": {"arr": "...", "grossMargin": "...", "ltvCac": "...", "paybackPeriod": "..."} or null,
+    "targetCustomerSegments": [{"segment": "...", "description": "..."}] or null,
+    "distributionChannels": ["..."] or null,
+    "integrationEcosystem": ["..."] or null
+  }
+}`;
+
+    const raw = await callOpenRouter({
+      userPrompt: prompt,
+      systemPrompt: `You are a profile enhancement agent. Analyze the startup profile, identify gaps using web research, and fill them in. Output ONLY valid JSON with "summary" and "fields".`,
+      responseJson: true,
+      temperature: 0.3,
+      maxTokens: 8192,
+    });
+
+    const parsed = (() => { try { return JSON.parse(raw || "{}"); } catch { return null; } })();
+    let updated = false;
+
+    if (parsed?.fields && typeof parsed.fields === "object") {
+      function deepSet(obj: any, path: string, value: any) {
+        if (value === null || value === undefined) return;
+        const keys = path.split(".");
+        let current = obj;
+        for (let i = 0; i < keys.length - 1; i++) {
+          if (!current[keys[i]] || typeof current[keys[i]] !== "object") current[keys[i]] = {};
+          current = current[keys[i]];
+        }
+        current[keys[keys.length - 1]] = value;
+      }
+      for (const [path, value] of Object.entries(parsed.fields)) {
+        if (value !== null && value !== undefined && !(Array.isArray(value) && value.length === 0)) {
+          deepSet(startup, `profile.${path}`, value);
+          updated = true;
+        }
+      }
+      if (updated) {
+        startup.lastUpdated = new Date().toISOString();
+        if (startup.profile) startup.profile.schemaVersion = 1;
+        list[index] = startup;
+        writeStartups(list);
+        console.log(`[Enhance] Applied ${Object.keys(parsed.fields).filter(k => parsed.fields[k] != null).length} field update(s) to ${startup.name}`);
+      }
+    }
+
+    res.json({
+      success: true,
+      summary: parsed?.summary || "Profile enhanced.",
+      updated,
+      startup: list[index],
+    });
+  } catch (err: any) {
+    console.error("[Enhance Error]:", err);
+    res.status(500).json({ error: getErrorMessage(err) || "Enhance failed." });
+  }
+});
 
 // --- VITE MIDDLEWARE / STATIC SERVING ---
 

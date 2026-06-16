@@ -2271,7 +2271,7 @@
     "founders": [
       "Anthropic"
     ],
-    "lastUpdated": "2026-06-16T14:45:34.411Z",
+    "lastUpdated": "2026-06-16T20:21:37.614Z",
     "profile": {
       "header": {
         "logo": "🧠",
@@ -3019,18 +3019,51 @@
         "Altimeter Capital",
         "Amazon",
         "Coatue",
-        "D. E. Shaw Ventures",
         "Dragoneer",
+        "Fidelity Investments",
         "Founders Fund",
         "General Catalyst",
         "GIC",
         "Goldman Sachs",
         "Greenoaks",
-        "ICONIQ",
-        "MGX",
         "Sequoia Capital",
         "Spark Capital"
-      ]
+      ],
+      "team": {
+        "description": "Anthropic was founded in 2021 by former OpenAI researchers Dario Amodei (CEO) and Daniela Amodei (President), who previously led safety and policy efforts at OpenAI. The company has grown to over 3,000 employees and is known for attracting top AI safety and alignment talent. Key leadership includes Chris Olah (Head of Research), known for his pioneering work on neural network interpretability. The team combines deep expertise in machine learning, AI safety research, and enterprise product development.",
+        "keyMembers": [
+          {
+            "name": "Dario Amodei",
+            "title": "CEO & Co-Founder",
+            "background": "Former VP of Research at OpenAI, led GPT-2 and GPT-3 safety efforts"
+          },
+          {
+            "name": "Daniela Amodei",
+            "title": "President & Co-Founder",
+            "background": "Former VP of Safety & Policy at OpenAI"
+          },
+          {
+            "name": "Chris Olah",
+            "title": "Head of Research",
+            "background": "Known for foundational work in neural network interpretability and mechanistic interpretability"
+          },
+          {
+            "name": "Jared Kaplan",
+            "title": "Chief Science Officer & Co-Founder",
+            "background": "Former professor at Johns Hopkins, known for scaling laws research"
+          },
+          {
+            "name": "Sam McCandlish",
+            "title": "Co-Founder",
+            "background": "Key contributor to AI scaling laws and constitutional AI research"
+          },
+          {
+            "name": "Tom Brown",
+            "title": "Co-Founder",
+            "background": "Former OpenAI researcher, lead author on GPT-3 paper"
+          }
+        ]
+      }
     },
     "agentLogs": [
       {
@@ -15450,7 +15483,7 @@
     "founders": [
       "Arcade AI"
     ],
-    "lastUpdated": "2026-06-16T19:48:59.609Z",
+    "lastUpdated": "2026-06-16T20:30:06.986Z",
     "profile": {
       "header": {
         "logo": "🕹️",
@@ -15458,11 +15491,11 @@
         "tagline": "A prompt-to-product platform bridging AI-driven design, interactive demos, and authenticated AI agent tool-calling",
         "foundedYear": "NOT_FOUND",
         "hq": "Burlingame, CA, US",
-        "employeeCount": "3–22",
+        "employeeCount": "22+",
         "website": "https://www.arcade.ai",
-        "stage": "Seed"
+        "stage": "Series A"
       },
-      "theTake": "Arcade AI operates a three-pronged platform spanning AI-powered product design and manufacturing orchestration, interactive product demo creation, and an authenticated tool-calling layer for AI agents — a combination that, if executed cohesively, could occupy a structurally defensible position at the intersection of generative AI workflow and enterprise agent infrastructure.",
+      "theTake": "Arcade.dev occupies a structurally important position in the AI agent stack — providing the authorization, governance, and secure action layer that enterprises need to move AI agents from pilot to production. With $60M in Series A funding led by SYN Ventures and strategic investment from Morgan Stanley and Wipro, the company has significant resources to establish itself as critical infrastructure in the rapidly growing AI agent ecosystem. The key question is whether Arcade can establish its authorization framework as a market standard before larger platform players build competing solutions.",
       "quickStats": [
         {
           "label": "Latest Valuation",
@@ -15495,7 +15528,7 @@
           "verified": false
         }
       ],
-      "about": "Arcade AI describes itself as a prompt-to-product platform that enables users to design with generative AI, refine outputs with human craft, and manufacture at scale through artisan and manufacturing partners. Separately, the company offers a platform for building interactive product demos aimed at B2B and D2C sales teams, as well as an authenticated tool-calling infrastructure that grants AI agents the same system access privileges as human workers. These three product lines span physical goods manufacturing, marketing content creation, and enterprise AI agent infrastructure.",
+      "about": "Arcade (operating as Arcade.dev) builds the secure action and authorization layer for production AI agents. The company provides infrastructure that enables enterprise AI agents to take authenticated actions in production environments, addressing the critical gap between AI agent pilots and scaled deployment. Only 12% of enterprise agent initiatives reach production at scale, a problem Arcade directly addresses with its governance and permissions platform. The company previously offered prompt-to-product and interactive demo capabilities, but its core focus has evolved toward AI agent infrastructure.",
       "latestSignal": [
         {
           "headline": "Arcade AI — Prompt-to-Product Platform for AI-Driven Design and Manufacturing",
@@ -15514,6 +15547,15 @@
       ],
       "fundingRounds": [
         {
+          "date": "2026-06",
+          "roundType": "Series A",
+          "amount": "$60M",
+          "leadInvestors": "SYN Ventures",
+          "otherInvestors": "Morgan Stanley, Wipro",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://www.businesswire.com/news/home/20260615229631/en/Arcade-Raises-%2460M-to-Become-the-Secure-Action-Layer-Behind-Every-Production-AI-Agent"
+        },
+        {
           "date": "NOT_FOUND",
           "roundType": "Undisclosed",
           "amount": "Undisclosed",
@@ -15524,14 +15566,13 @@
       ],
       "valuationHistory": [],
       "keyFinancialMetrics": {
+        "arr": "Est. $2.4M (2025, per GetLatka)",
         "grossMargin": "75%",
         "ltvCac": "4x",
-        "paybackPeriod": "8 months",
-        "arr": "Est. $2.4M (2025, per GetLatka)"
+        "paybackPeriod": "8 months"
       },
       "revenueStatus": {
-        "text": "Est. $2.4M revenue in 2025 per GetLatka; PitchBook lists revenue as blank",
-        "sourced": true,
+        "text": "Est. $2.4M revenue in 2025 per GetLatka; company has since raised $60M Series A in 2026",
         "source": "https://getlatka.com/companies/arcade-ai.com/competitors"
       },
       "capTableSummary": [
@@ -15552,6 +15593,36 @@
         }
       ],
       "investorCards": [
+        {
+          "firmName": "SYN Ventures",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series A"
+          ],
+          "totalEstimatedCheck": "Undisclosed (led $60M round)",
+          "fundStageFocus": "Growth Stage",
+          "profileUrl": "https://www.businesswire.com/news/home/20260615229631/en/Arcade-Raises-%2460M-to-Become-the-Secure-Action-Layer-Behind-Every-Production-AI-Agent"
+        },
+        {
+          "firmName": "Morgan Stanley",
+          "tier": "strategic",
+          "roundsParticipated": [
+            "Series A"
+          ],
+          "totalEstimatedCheck": "Undisclosed",
+          "fundStageFocus": "Strategic/Growth",
+          "profileUrl": "https://www.businesswire.com/news/home/20260615229631/en/Arcade-Raises-%2460M-to-Become-the-Secure-Action-Layer-Behind-Every-Production-AI-Agent"
+        },
+        {
+          "firmName": "Wipro",
+          "tier": "strategic",
+          "roundsParticipated": [
+            "Series A"
+          ],
+          "totalEstimatedCheck": "Undisclosed",
+          "fundStageFocus": "Strategic/Growth",
+          "profileUrl": "https://www.businesswire.com/news/home/20260615229631/en/Arcade-Raises-%2460M-to-Become-the-Secure-Action-Layer-Behind-Every-Production-AI-Agent"
+        },
         {
           "firmName": "Galion.exe",
           "tier": "participant",
@@ -15577,38 +15648,22 @@
       "notableAngels": [],
       "products": [
         {
-          "name": "Prompt-to-Product Platform",
-          "description": "AI-driven design-to-manufacturing pipeline connecting generative AI output with artisan and manufacturing partners",
-          "category": "software",
+          "name": "Secure Action Layer for AI Agents",
+          "description": "Authorization and governance infrastructure enabling enterprise AI agents to take authenticated actions in production environments with proper permissions and audit trails",
+          "category": "infrastructure",
           "deploymentStatus": "live",
-          "longDescription": "Arcade's prompt-to-product platform lets users generate product designs with AI, refine them with human craft, and produce at scale through a network of skilled artisans and manufacturing partners. The platform orchestrates the full chain from concept to physical goods production.",
-          "keySpecs": "AI design generation, human-in-the-loop refinement, manufacturing partner network",
+          "longDescription": "Arcade's core platform provides the authorization, governance, and secure action layer that allows enterprise AI agents to operate safely in production. The platform addresses the critical gap where only 12% of enterprise agent initiatives reach production at scale, by providing the permissions framework, audit logging, and tool-calling infrastructure needed for safe agent deployment.",
+          "keySpecs": "Agent authentication, action authorization, audit logging, enterprise tool integrations, governance policies",
           "knownCustomers": [],
-          "differentiators": "Claims to be the only platform spanning AI design, human craft refinement, and scaled manufacturing in a single workflow"
-        },
-        {
-          "name": "Interactive Product Demo Engine",
-          "description": "Platform for creating interactive product demos that drive engagement and conversion",
-          "category": "software",
-          "deploymentStatus": "live",
-          "longDescription": "A platform designed to let teams build interactive product demos quickly, enabling compelling product storytelling for B2B and D2C sales motions. The tool targets marketing and sales teams seeking to improve conversion through richer product experiences.",
-          "keySpecs": "Interactive demo builder, product storytelling templates, engagement analytics",
-          "knownCustomers": [],
-          "differentiators": "Positioned as a rapid demo creation tool for teams that need to tell product stories without engineering resources"
-        },
-        {
-          "name": "Authenticated AI Agent Tool-Calling Platform",
-          "description": "Infrastructure layer granting AI agents authenticated access privileges equivalent to human workers",
-          "category": "software",
-          "deploymentStatus": "live",
-          "longDescription": "An authenticated tool-calling platform that allows AI agents to operate with the same access privileges as human workers, targeting enterprise environments where secure AI agent integration into existing tool stacks is a critical unsolved problem.",
-          "keySpecs": "Authenticated agent access, tool-calling permissions, enterprise integration",
-          "knownCustomers": [],
-          "differentiators": "Positions itself as infrastructure for AI-native enterprise operations, addressing the agent authentication and permissions gap"
+          "differentiators": "Purpose-built authorization layer for AI agents in production, addressing the pilot-to-production gap that affects 88% of enterprise agent initiatives"
         }
       ],
-      "pricingModel": "Undisclosed — no public pricing information available across sources",
-      "integrationEcosystem": [],
+      "pricingModel": "Undisclosed — enterprise SaaS model likely based on agent actions, API calls, or seat-based licensing for development teams",
+      "integrationEcosystem": [
+        "Enterprise tool stacks (CRM, ERP, productivity tools)",
+        "AI/ML platforms",
+        "Developer tools and frameworks"
+      ],
       "techStack": [
         {
           "category": "Languages",
@@ -15663,9 +15718,9 @@
         ]
       },
       "marketSize": {
-        "tam": "$10B",
-        "sam": "NOT_FOUND",
-        "som": "$300M"
+        "tam": "$50B+ (AI agent infrastructure and enterprise AI governance market)",
+        "sam": "$5B+ (enterprise AI agent authorization and tool-calling layer)",
+        "som": "$500M (early enterprise AI agent production deployments)"
       },
       "marketDrivers": [
         "Enterprise adoption of AI agents requiring authenticated tool access infrastructure",
@@ -15674,20 +15729,28 @@
       ],
       "competitiveMatrix": [
         {
-          "name": "Navattic",
-          "type": "direct",
-          "funding": "$31M",
-          "headcount": "~50",
-          "keyDifferentiator": "Focused interactive product demo platform with deep Salesforce and CRM integrations",
-          "moatSummary": "Established position in the interactive demo category with enterprise sales tool integrations"
-        },
-        {
           "name": "LangChain",
           "type": "indirect",
           "funding": "$35M",
           "headcount": "~40",
           "keyDifferentiator": "Open-source AI agent framework with large developer community and extensive tool integrations",
           "moatSummary": "Community adoption and developer ecosystem in the AI agent infrastructure space"
+        },
+        {
+          "name": "Okta/Auth0",
+          "type": "indirect",
+          "funding": "Public/Acquired",
+          "headcount": "5000+",
+          "keyDifferentiator": "Enterprise identity and authentication platforms that may extend to AI agent authentication",
+          "moatSummary": "Existing enterprise identity infrastructure and customer relationships"
+        },
+        {
+          "name": "Navattic",
+          "type": "indirect",
+          "funding": "$31M",
+          "headcount": "~50",
+          "keyDifferentiator": "Focused interactive product demo platform with deep Salesforce and CRM integrations",
+          "moatSummary": "Established position in the interactive demo category with enterprise sales tool integrations"
         }
       ],
       "riskRegister": [
@@ -15770,31 +15833,22 @@
           "percentage": "NOT_FOUND"
         }
       ],
-      "gtmMotion": "Undisclosed — no public information on go-to-market strategy, sales motion, or distribution approach is available from sourced materials.",
+      "gtmMotion": "Developer-led growth targeting enterprise AI/IT teams building production agent systems, with strategic partnerships (Morgan Stanley, Wipro) providing enterprise distribution channels",
       "targetCustomerSegments": [
         {
-          "segment": "D2C brands and creators",
-          "tags": [
-            "product design",
-            "manufacturing"
-          ]
-        },
-        {
-          "segment": "B2B SaaS marketing and sales teams",
-          "tags": [
-            "product demos",
-            "interactive content"
-          ]
-        },
-        {
           "segment": "Enterprise AI/IT teams",
-          "tags": [
-            "AI agent infrastructure",
-            "tool authentication"
-          ]
+          "description": "Teams building and deploying production AI agent systems that need authorization, governance, and secure tool-calling infrastructure"
+        },
+        {
+          "segment": "AI-native startups",
+          "description": "Startups building AI agent products that need enterprise-grade authentication and permissions infrastructure"
         }
       ],
-      "distributionChannels": [],
+      "distributionChannels": [
+        "Developer-led growth (API/platform adoption)",
+        "Strategic enterprise partnerships (Morgan Stanley, Wipro)",
+        "Direct enterprise sales"
+      ],
       "salesCycleSignal": {
         "estimatedCycleLength": "NOT_FOUND",
         "dealSizeRange": "NOT_FOUND"

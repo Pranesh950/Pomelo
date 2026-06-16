@@ -215,6 +215,29 @@ export interface PendingSubmission {
   startupId?: string;
 }
 
+export interface MicroCompany {
+  id: string;
+  name: string;
+  logoEmoji: string;
+  launchDate: string;
+  status: string;
+  founderTwitter: string;
+  founderLinkedIn: string;
+  founderGithub: string;
+  oneSentencePitch: string;
+  frontendBackend: string;
+  databaseHosting: string;
+  thirdPartyApis: string;
+  pmfIndicators: string;
+  launchHistory: string;
+  distributionChannels: string;
+  pricingModel: string;
+  fundingType: string;
+  screenshotImage?: string;
+  lastUpdated: string;
+  createdBy?: string;
+}
+
 export interface StartupSubmission {
   name: string;
   industry: string;

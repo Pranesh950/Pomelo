@@ -1,0 +1,22 @@
+[
+  {
+    "id": "example-micro-saas",
+    "name": "Example Micro SaaS",
+    "logoEmoji": "📊",
+    "launchDate": "2024-03",
+    "status": "Active",
+    "founderTwitter": "https://x.com/example",
+    "founderLinkedIn": "https://linkedin.com/in/example",
+    "founderGithub": "https://github.com/example",
+    "oneSentencePitch": "A simple analytics tool for indie hackers that tracks everything in one dashboard.",
+    "frontendBackend": "Next.js, Tailwind CSS, TypeScript",
+    "databaseHosting": "Supabase, Vercel",
+    "thirdPartyApis": "Stripe, Resend, OpenAI",
+    "pmfIndicators": "500+ paying users, 4.8 avg rating, 97% retention",
+    "launchHistory": "Product Hunt #3 Product of the Day, Hacker News front page",
+    "distributionChannels": "X (Twitter), Indie Hackers, micro-newsletter",
+    "pricingModel": "Freemium ($19/mo Pro)",
+    "fundingType": "Self-Funded / Bootstrapped",
+    "lastUpdated": "2025-01-15T10:00:00.000Z"
+  }
+]
