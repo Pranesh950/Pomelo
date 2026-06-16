@@ -1,0 +1,571 @@
+{
+  "_comment": "Agent reference dataset: 20 investor profiles (VCs + Angels) for use when generating startup profiles. Each entry contains rich narrative fields agents can draw from. Format maps to StartupProfile.investorCards and StartupProfile.notableAngels.",
+  "_agentInstructions": "When writing a startup profile, reference entries here for investor/backer descriptions, partner bios, check sizes, and portfolio comparisons. Use firmDescription for investorCards, and the angel fields for notableAngels. The 'investmentThesis', 'distinctiveApproach', 'quotes', and 'recentActivity' fields provide narrative depth for prose generation.",
+  "ventureCapital": [
+    {
+      "firmName": "Andreessen Horowitz",
+      "tier": "Top-Tier VC",
+      "roundsParticipated": ["Seed", "Series A", "Series B", "Series C", "Growth"],
+      "totalEstimatedCheck": "$500K – $100M+",
+      "fundStageFocus": "Seed to Growth",
+      "profileUrl": "https://a16z.com",
+      "firmDescription": "Andreessen Horowitz (a16z) is a Silicon Valley venture capital firm investing across all stages with a strong focus on software eating the world. Known for pioneering the platform operating model — in-house marketing, recruiting, policy, research, and bio teams that serve portfolio companies. Founded in 2009 by Marc Andreessen and Ben Horowitz, the firm manages over $35B in assets and has backed category-defining companies across enterprise, consumer, fintech, crypto, bio, and AI. Distinctive for its 'founder-friendly' ethos, long-term orientation, and willingness to write massive checks at every stage from seed to late-stage growth.",
+      "notablePortfolio": "Airbnb, Lyft, Slack, Stripe, Coinbase, GitHub, Roblox, DoorDash, Instacart, Figma, Databricks, Airtable, OpenAI, Skio",
+      "investorType": "Venture Capital",
+      "partnerName": "Marc Andreessen, Ben Horowitz, Chris Dixon, Martin Casado, David George, Jennifer Li, Jeff Jordan",
+      "firmWebsite": "https://a16z.com",
+      "investmentThesis": "Software is eating the world. a16z believes that every industry is being transformed by software and that the best founders will build category-defining companies that leverage network effects, platform dynamics, and AI-driven compounding advantages.",
+      "distinctiveApproach": "First VC to build a full-service platform with dedicated marketing, recruiting, policy, research, and executive talent teams. publishes extensive content (a16z podcast, Future, web3 weekly) to drive deal flow and brand. Concentrated portfolio with high-conviction bets.",
+      "headquarters": "Menlo Park, CA",
+      "yearFounded": "2009",
+      "totalAUM": "$35B+",
+      "sectors": ["Enterprise Software", "Consumer", "Fintech", "Crypto/Web3", "Bio/Health", "AI/ML", "Gaming", "Climate"],
+      "recentActivity": "Raised $7.2B in early 2024 across several funds. Aggressively investing in AI infrastructure and applied LLM startups. Led massive rounds in OpenAI, xAI, and multiple AI-native developer tools.",
+      "quotes": [
+        "Software is eating the world. — Marc Andreessen",
+        "The next 20 years will be about AI eating software. — Marc Andreessen",
+        "The best companies are built in bear markets. — Ben Horowitz"
+      ],
+      "knownFor": ["Platform operating model", "Network effects investing", "Crypto/web3 specialization (a16z Crypto)", "Bio Fund"],
+      "partnerDetails": [
+        {"name": "Marc Andreessen", "role": "Co-Founder & General Partner", "background": "Co-creator of Mosaic/Netscape, pioneer of the commercial internet", "notableBets": ["Facebook (personal angel)", "Netscape", "Twitter"]},
+        {"name": "Ben Horowitz", "role": "Co-Founder & General Partner", "background": "Co-founder of Loudcloud/Opsware, author of The Hard Thing About Hard Things", "notableBets": ["Okta", "Loudcloud", "Nicira"]},
+        {"name": "Chris Dixon", "role": "General Partner", "background": "Co-founder of Hunch and SiteAdvisor, leading crypto voice", "notableBets": ["Coinbase", "Oculus", "Kickstarter", "Uniswap"]}
+      ]
+    },
+    {
+      "firmName": "Sequoia Capital",
+      "tier": "Top-Tier VC",
+      "roundsParticipated": ["Seed", "Series A", "Series B", "Series C", "Growth"],
+      "totalEstimatedCheck": "$500K – $150M+",
+      "fundStageFocus": "Seed to Growth",
+      "profileUrl": "https://www.sequoiacap.com",
+      "firmDescription": "Sequoia Capital is one of the world's most prestigious venture capital firms, operating across the US, India, Southeast Asia, and China. Founded in 1972 by Don Valentine, Sequoia has an unparalleled track record of identifying technology inflection points early and partnering with founders to build lasting companies. Known for a rigorous, high-conviction approach — the firm makes relatively few investments per partner but supports them intensely through every stage. Sequoia's 'Team for the long term' ethos emphasizes patient capital, operational support, and a vast global network spanning enterprise, consumer, fintech, healthcare, and AI.",
+      "notablePortfolio": "Apple, Google, NVIDIA, WhatsApp, Stripe, Airbnb, DoorDash, Unity, Zoom, MongoDB, Square, Instagram, YouTube, LinkedIn, Palantir, Klarna, Firebolt",
+      "investorType": "Venture Capital",
+      "partnerName": "Roelof Botha, Doug Leone, Michael Moritz, Alfred Lin, Ravi Gupta, Andrew Reed, Luciana Lixandru",
+      "firmWebsite": "https://www.sequoiacap.com",
+      "investmentThesis": "Partner with exceptional founders at the earliest possible stage and help them build category-defining companies. Sequoia believes the best returns come from identifying technological paradigm shifts before they are obvious and backing the founding teams with the vision and execution ability to capture them.",
+      "distinctiveApproach": "Extremely concentrated portfolio per partner. Known for 'Sequoia way' of deep operational involvement — helping with recruiting, strategy, introductions, and later-stage scaling. Runs Sequoia Scout program for early-stage deal flow. The US, China, India, and SEA funds operate semi-autonomously with shared brand and values.",
+      "headquarters": "Menlo Park, CA (US), with offices globally",
+      "yearFounded": "1972",
+      "totalAUM": "$85B+",
+      "sectors": ["Enterprise", "Consumer", "Fintech", "Healthcare", "AI/ML", "Gaming", "Hardware", "Climate"],
+      "recentActivity": "Raised $3.5B for VC and growth funds in 2024. Deeply active in AI infrastructure, applied AI, and developer tools. Major recent bets include OpenAI and multiple AI-native companies.",
+      "quotes": [
+        "The ideal company is one that can grow fast without a lot of capital. — Don Valentine",
+        "Sequoia is a partnership for the long term. — Michael Moritz",
+        "We look for founders who have a clear vision and the ability to inspire great people to join them. — Roelof Botha"
+      ],
+      "knownFor": ["Unrivaled track record (Apple, Google, NVIDIA, Stripe)", "Global network across US, India, China, SEA", "Patient, multi-stage capital", "Sequoia Scout program"],
+      "partnerDetails": [
+        {"name": "Roelof Botha", "role": "Senior Steward (US)", "background": "Former CFO of PayPal, one of the 'PayPal Mafia'", "notableBets": ["YouTube", "Square", "Instagram", "Eventbrite", "Natera"]},
+        {"name": "Alfred Lin", "role": "Partner", "background": "Former COO of Zappos, early executive at Sequoia", "notableBets": ["DoorDash", "Airbnb", "Unity", "TeePublic"]},
+        {"name": "Michael Moritz", "role": "Chairman Emeritus", "background": "Former journalist turned VC, authored The Little Kingdom (Apple story)", "notableBets": ["Google", "Yahoo!", "PayPal", "YouTube", "LinkedIn"]}
+      ]
+    },
+    {
+      "firmName": "Founders Fund",
+      "tier": "Top-Tier VC",
+      "roundsParticipated": ["Seed", "Series A", "Series B", "Series C"],
+      "totalEstimatedCheck": "$500K – $50M+",
+      "fundStageFocus": "Seed to Growth",
+      "profileUrl": "https://foundersfund.com",
+      "firmDescription": "Founders Fund is a San Francisco-based venture capital firm led by founders who invest in transformative technology companies. Founded in 2005 by Peter Thiel and a group of PayPal alumni, the firm is known for making contrarian bets on ambitious, world-changing ideas long before they become obvious. Founders Fund operates with a thesis-driven philosophy — they look for 'hard problems' and 'weird things' that most investors overlook. The firm's partners are all former founders or operators, giving them a founder's perspective on company building. Known for their anti-conventional wisdom approach, they backed SpaceX, Palantir, and Anduril when defense tech was unfashionable, and Facebook when social networks were dismissed as fads.",
+      "notablePortfolio": "SpaceX, Palantir, Airbnb, Stripe, Facebook, Anduril, OpenAI, Lyft, Wish, DeepMind, Planet Labs, GitLab, Asana, Bond, Ripple",
+      "investorType": "Venture Capital",
+      "partnerName": "Peter Thiel, Brian Singerman, Trae Stephens, Scott Nolan, Keith Rabois",
+      "firmWebsite": "https://foundersfund.com",
+      "investmentThesis": "Invest in transformational companies that are 'doing something that matters.' Founders Fund seeks entrepreneurs pursuing genuinely novel ideas in large markets where convention says 'it can't be done.' They are thesis-driven rather than sector-driven, and willing to be early on controversial technologies.",
+      "distinctiveApproach": "Small, concentrated team with high partner autonomy. Known for 'we wanted to invest' simplicity — no investment committee bureaucracy. Partners are all operators/founders themselves. Willing to take technology risk and regulatory risk others avoid. Strong preference for companies with a proprietary technological advantage.",
+      "headquarters": "San Francisco, CA",
+      "yearFounded": "2005",
+      "totalAUM": "$15B+",
+      "sectors": ["Defense/Aerospace", "Enterprise/Data Infrastructure", "Consumer", "Crypto", "Bio/Health", "AI", "Hard Tech"],
+      "recentActivity": "Raised $5B+ across its eighth flagship fund and other vehicles in 2024. Increasing focus on AI, defense tech, and hard science. Notable recent deals include Anduril (massive growth round), and multiple AI infrastructure bets.",
+      "quotes": [
+        "We wanted a flying car, instead we got 140 characters. — Peter Thiel",
+        "Contrarian thinking is essential to finding great investments. — Brian Singerman",
+        "The best companies are often the ones that sound like a bad idea at first. — Founders Fund philosophy"
+      ],
+      "knownFor": ["Contrarian, thesis-driven investing", "Defense tech pioneer (SpaceX, Palantir, Anduril)", "PayPal Mafia origins", "No investment committee — partner-driven"],
+      "partnerDetails": [
+        {"name": "Peter Thiel", "role": "Partner", "background": "Co-founder of PayPal and Palantir, early Facebook investor, author of Zero to One", "notableBets": ["Facebook", "Palantir", "SpaceX", "LinkedIn", "Yammer"]},
+        {"name": "Brian Singerman", "role": "Partner", "background": "Former software engineer and product manager at Google", "notableBets": ["Airbnb", "GitLab", "Planet Labs", "Stripe", "Front"]},
+        {"name": "Trae Stephens", "role": "Partner", "background": "Former Palantir employee, first investor in Anduril", "notableBets": ["Anduril", "Shield AI", "Nofeel", "Solugen"]},
+        {"name": "Keith Rabois", "role": "Partner", "background": "Former COO of Square, early executive at LinkedIn and PayPal", "notableBets": ["DoorDash", "YouTube", "Palantir", "Lyft", "Quora"]}
+      ]
+    },
+    {
+      "firmName": "Y Combinator",
+      "tier": "Accelerator",
+      "roundsParticipated": ["Pre-Seed", "Seed"],
+      "totalEstimatedCheck": "$125K – $500K standard",
+      "fundStageFocus": "Pre-Seed / Seed",
+      "profileUrl": "https://www.ycombinator.com",
+      "firmDescription": "Y Combinator is the world's most prominent startup accelerator and seed-stage investor, having funded over 4,000 companies since 2005. Founded by Paul Graham, Jessica Livingston, Robert Morris, and Trevor Blackwell, YC pioneered the modern accelerator model: a fixed-term, batch-based program ending in Demo Day where startups present to a curated audience of investors. YC's value extends beyond capital — the program provides intensive advice, office hours, a vast alumni network, and the prestigious YC brand that signals quality to later-stage investors. Many of the world's most valuable private companies are YC alumni, and the network effects of the YC community compound over time as alumni become mentors, investors, and customers.",
+      "notablePortfolio": "Airbnb, Stripe, Dropbox, DoorDash, Coinbase, Instacart, Reddit, Twitch, Cruise, Brex, GitLab, Heroku, Docker, Zapier, Segment, Flexport, Razorpay, Webflow",
+      "investorType": "Accelerator",
+      "partnerName": "Garry Tan, Paul Graham (founder), Jessica Livingston, Geoff Ralston, Dalton Caldwell, Michael Seibel",
+      "firmWebsite": "https://www.ycombinator.com",
+      "investmentThesis": "Back exceptional founders at the earliest possible stage, when the idea may still be forming. YC believes that founder quality — intelligence, determination, and ability to learn — is the primary predictor of startup success, and that concentrated, intensive mentorship during the critical early months dramatically improves outcomes.",
+      "distinctiveApproach": "Batch-based model with two cycles per year. Startups spend 3 months in the program, culminating in Demo Day. Standardized deal terms ($125K for 7%). Massive alumni network (4,000+ companies) that functions as a distributed support system. YC's brand serves as a powerful credential for subsequent fundraising, hiring, and customer acquisition. The 'YC Waterfall' ensures alumni invest in new batches, creating a self-reinforcing ecosystem.",
+      "headquarters": "San Francisco, CA (remote friendly)",
+      "yearFounded": "2005",
+      "totalAUM": "N/A (funds deployed per batch)",
+      "sectors": ["All sectors", "Strong in: Enterprise SaaS, Consumer, Fintech, Healthcare, AI/ML, Biotech, Climate, Hard Tech"],
+      "recentActivity": "YC is investing in larger batches (200-300 companies per cycle). Increasing focus on AI-native startups — a significant percentage of the Winter 2024 batch is AI-related. Standard deal increased to $125K for 7% with an uncapped SAFE. Launched YC Growth Program for later-stage alumni.",
+      "quotes": [
+        "Make something people want. — Paul Graham (core YC mantra)",
+        "Startups are a question of will, not skill. — Paul Graham",
+        "The best startup ideas seem at first like bad ideas. — Paul Graham",
+        "YC is a way to de-risk the most uncertain part of company building — the beginning. — Garry Tan"
+      ],
+      "knownFor": ["Pioneered accelerator model", "Massive alumni network effect", "Standardized SAFE notes", "Demo Day as a fundraising event", "Startup School and online resources"],
+      "partnerDetails": [
+        {"name": "Garry Tan", "role": "CEO & President", "background": "Co-founder of Posterous, former YC partner, co-founder of Initialized Capital", "notableBets": ["Coinbase", "Instacart", "Cruise", "Optimizely"]},
+        {"name": "Paul Graham", "role": "Co-Founder", "background": "Computer scientist, essayist, co-founder of Viaweb (sold to Yahoo)", "notableBets": ["Reddit", "Dropbox", "Airbnb", "Stripe", "Loopt"]},
+        {"name": "Michael Seibel", "role": "Group Partner", "background": "Co-founder of Justin.tv/Twitch, former CEO of Socialcam", "notableBets": ["Boom Supersonic", "The Athletic", "Standard Cognition"]}
+      ]
+    },
+    {
+      "firmName": "Benchmark",
+      "tier": "Top-Tier VC",
+      "roundsParticipated": ["Seed", "Series A", "Series B"],
+      "totalEstimatedCheck": "$1M – $25M+",
+      "fundStageFocus": "Seed to Series B",
+      "profileUrl": "https://www.benchmark.com",
+      "firmDescription": "Benchmark is a legendary Silicon Valley venture capital firm that focuses exclusively on early-stage investments with a deliberately small, concentrated portfolio. The firm has a unique structure: a lean team of 5-6 general partners, each making highly independent investment decisions without a formal investment committee. Benchmark is known for taking only one board seat per partner to ensure deep engagement with each portfolio company. With a track record that includes Uber, Instagram, Twitter, and Snapchat, Benchmark has one of the highest ROI-per-partner ratios in venture capital. The firm's ethos is 'founder-first' — they believe their primary job is to support founders and stay out of the way.",
+      "notablePortfolio": "Uber, Instagram, Twitter, Snapchat, New Relic, Yelp, Zillow, Elastic, Docker, HashiCorp, MongoDB, Nextdoor, Stitch Fix, Juniper Networks",
+      "investorType": "Venture Capital",
+      "partnerName": "Bill Gurley, Peter Fenton, Eric Vishria, Chetan Puttagunta, Victor Lazarte",
+      "firmWebsite": "https://www.benchmark.com",
+      "investmentThesis": "Partner with exceptional founders at the earliest institutional round and help them define and dominate a new category. Benchmark believes the biggest returns come from seed-stage bets on founders who have a unique insight into a market that is about to undergo structural change.",
+      "distinctiveApproach": "Extremely lean team — 5-6 partners, each operating with high autonomy. No investment committee. One board seat per partner. Small fund sizes ($400-500M) relative to returns produced. Known for intense founder support during critical moments (Uber's regulatory battles, Twitter's early growth). Partners are famously accessible to their founders.",
+      "headquarters": "San Francisco, CA",
+      "yearFounded": "1995 (as a spin-off from Warburg Pincus, reorganized in 2000)",
+      "totalAUM": "$5B+",
+      "sectors": ["Consumer", "Enterprise SaaS", "Marketplaces", "Infrastructure", "Fintech", "Healthcare"],
+      "recentActivity": "Raised $425M in 2023. Active in AI-native startups, developer tools, and marketplace revivals. Notable recent deals include Braintrust, Tome, and multiple AI companies.",
+      "quotes": [
+        "The most important thing in venture capital is having the courage of your convictions. — Bill Gurley",
+        "Benchmark is the smallest big VC firm in the world. — Peter Fenton",
+        "In venture capital, less is more. — Benchmark philosophy"
+      ],
+      "knownFor": ["Highest ROI per partner in VC", "Entrepreneur-in-residence model (Eric Ries, others)", "Deep board engagement", "No investment committee structure"],
+      "partnerDetails": [
+        {"name": "Bill Gurley", "role": "General Partner", "background": "Former VC at Hummer Winblad, Wall Street analyst, author of Above the Crowd blog", "notableBets": ["Uber", "Zillow", "Grubhub", "OpenTable", "Stitch Fix"]},
+        {"name": "Peter Fenton", "role": "General Partner", "background": "Former partner at Accel Partners, early investor in open-source companies", "notableBets": ["Twitter", "New Relic", "Docker", "Elastic", "Yammer"]},
+        {"name": "Eric Vishria", "role": "General Partner", "background": "Former CEO of Rockmelt, product leader at Yahoo/Overture", "notableBets": ["HashiCorp", "Archera", "Alluxio"]}
+      ]
+    },
+    {
+      "firmName": "Greylock Partners",
+      "tier": "Top-Tier VC",
+      "roundsParticipated": ["Seed", "Series A", "Series B", "Series C"],
+      "totalEstimatedCheck": "$1M – $40M+",
+      "fundStageFocus": "Seed to Growth",
+      "profileUrl": "https://greylock.com",
+      "firmDescription": "Greylock is a venture capital firm based in Silicon Valley that partners with founders building category-defining companies. Founded in 1965, Greylock is one of the oldest VC firms, but has consistently reinvented itself across technology cycles. The firm provides deep product expertise, engineering support, a strong network of technical leaders, and a dedicated 'Greylock U' educational program for founders. Greylock has strong ties to the open-source community and enterprise infrastructure space. The firm also runs a well-regarded podcast (Greymatter) and publishes influential thought leadership on technology trends. Notable for having Reid Hoffman (LinkedIn co-founder) as a partner, giving them unique insight into network effects and marketplace dynamics.",
+      "notablePortfolio": "Facebook, LinkedIn, Airbnb, Discord, Coinbase, Figma, Nextdoor, Dropbox, Palo Alto Networks, AppDynamics, Workday, Rubrik, Hortonworks, Coda, Tome",
+      "investorType": "Venture Capital",
+      "partnerName": "Reid Hoffman, John Lilly, Josh Elman, Sarah Guo (formerly), Mike Volpi, Saam Motamedi",
+      "firmWebsite": "https://greylock.com",
+      "investmentThesis": "Back technical founders with a unique insight into a market undergoing structural change. Greylock looks for companies where software-powered network effects, data advantages, or platform dynamics create compounding defensibility. Emphasis on enterprise infrastructure, developer tools, and consumer platforms with strong social/network components.",
+      "distinctiveApproach": "Deep technical diligence and strong product orientation. Greylock partners are often former CTOs or product leaders (John Lilly ran Mozilla, Josh Elman built the Facebook Platform). Runs Greylock U — an executive education program for portfolio founders. Strong emphasis on open-source and developer communities as investment themes.",
+      "headquarters": "Menlo Park, CA",
+      "yearFounded": "1965",
+      "totalAUM": "$10B+",
+      "sectors": ["Enterprise Infrastructure", "Developer Tools", "Consumer/Network", "AI/ML", "Fintech", "Security"],
+      "recentActivity": "Active in generative AI infrastructure and developer tools. Launched a $1B+ early-stage fund. Notable recent investments include Tome, Coda, and multiple AI-native startups. Sarah Guo departed to found Conviction, a new AI-focused fund.",
+      "quotes": [
+        "Network effects are the best form of defensibility in software. — Reid Hoffman",
+        "The best founders are the ones who can articulate a unique theory of the world. — John Lilly",
+        "Strong opinions, weakly held. — Greylock decision philosophy"
+      ],
+      "knownFor": ["Deep ties to LinkedIn and PayPal networks", "Greymatter podcast", "Open-source and infrastructure focus", "Greylock U founder education"],
+      "partnerDetails": [
+        {"name": "Reid Hoffman", "role": "Partner", "background": "Co-founder of LinkedIn, former PayPal executive, author of Blitzscaling and The Start-Up of You", "notableBets": ["Facebook", "Airbnb", "Zynga", "Flickr"]},
+        {"name": "John Lilly", "role": "Partner", "background": "Former CEO of Mozilla Corporation, computer scientist", "notableBets": ["Dropbox", "Asana", "Coinbase", "Instagram (seed)", "SurveyMonkey"]},
+        {"name": "Saam Motamedi", "role": "Partner", "background": "Former product leader at Twitter and Google, early employee at Greylock", "notableBets": ["Coda", "Tome", "Magnetic", "Butterfly Network"]}
+      ]
+    },
+    {
+      "firmName": "Accel",
+      "tier": "Top-Tier VC",
+      "roundsParticipated": ["Seed", "Series A", "Series B", "Series C", "Growth"],
+      "totalEstimatedCheck": "$1M – $100M+",
+      "fundStageFocus": "Seed to Growth",
+      "profileUrl": "https://www.accel.com",
+      "firmDescription": "Accel is a global venture capital firm that partners with exceptional founders from seed to growth across the US, Europe, and India. Founded in 1983, Accel has been a seed-stage or early-stage investor in some of the most iconic technology companies including Facebook (led the Series A), Spotify, Slack, and Atlassian. Accel operates a global platform with offices in Palo Alto, London, and Bangalore, giving them unique cross-border insight and network reach. The firm is known for its disciplined, research-driven approach and deep sector expertise in enterprise software, security, infrastructure, and consumer. Accel's Atlas platform provides portfolio companies with go-to-market support, talent recruiting, and executive connections.",
+      "notablePortfolio": "Facebook, Spotify, Slack, Atlassian, CrowdStrike, UiPath, Dropbox, Etsy, Bumble, Freshworks, Supercell, Carta, Together AI",
+      "investorType": "Venture Capital",
+      "partnerName": "Ping Li, Arun Mathew, Steve Loughlin, Andrew Braccia, Seth Schrock",
+      "firmWebsite": "https://www.accel.com",
+      "investmentThesis": "Identify the next wave of platform shifts and back the best founding teams attacking those opportunities. Accel's research-driven approach maps technology transitions — from cloud to mobile to AI — and seeks out founders who have unique insight into how these shifts will reshape industries.",
+      "distinctiveApproach": "Strong research culture with dedicated team producing original tech sector analysis. Global platform across US, Europe, India. Known for leading Series A rounds in category-defining companies. Accel Atlas provides portfolio support in marketing, talent, and GTM. Strong security and enterprise infrastructure practice.",
+      "headquarters": "Palo Alto, CA (US), London (Europe), Bangalore (India)",
+      "yearFounded": "1983",
+      "totalAUM": "$20B+",
+      "sectors": ["Enterprise SaaS", "Security", "Infrastructure", "Consumer", "Fintech", "AI/ML", "Healthcare"],
+      "recentActivity": "Raised $650M+ in 2024 for AI-focused investments. Led major rounds in Together AI, an AI compute startup, and multiple infrastructure companies. Deeply active in the generative AI stack — from compute to model layer to applications.",
+      "quotes": [
+        "The best time to invest in a platform shift is when everyone else is still skeptical. — Accel investment philosophy",
+        "Europe has a deep bench of technical talent that is now being matched by ambition. — Sonali De Rycker (Accel London)",
+        "We back founders, not categories. — Arun Mathew"
+      ],
+      "knownFor": ["Led Facebook's Series A ($12.7M, became $7B+ return)", "Strong European presence (Spotify, Supercell, Slack)", "Security practice (CrowdStrike)", "Atlas portfolio platform"],
+      "partnerDetails": [
+        {"name": "Ping Li", "role": "Partner", "background": "Former engineer and product manager at several enterprise companies", "notableBets": ["CrowdStrike", "BharatPe", "HashiCorp", "Snyk"]},
+        {"name": "Arun Mathew", "role": "Partner", "background": "Former engineer at Google and VMware, early-stage investor", "notableBets": ["Carta", "HashiCorp", "Snyk", "Astranis"]},
+        {"name": "Seth Schrock", "role": "Partner", "background": "Former COO of AppDynamics (sold to Cisco", "notableBets": ["UiPath", "MuleSoft", "AppDynamics"]}
+      ]
+    },
+    {
+      "firmName": "General Catalyst",
+      "tier": "Top-Tier VC",
+      "roundsParticipated": ["Seed", "Series A", "Series B", "Series C", "Growth"],
+      "totalEstimatedCheck": "$1M – $75M+",
+      "fundStageFocus": "Seed to Growth",
+      "profileUrl": "https://generalcatalyst.com",
+      "firmDescription": "General Catalyst is a venture capital firm that invests across all stages, from seed to growth, with a focus on backing visionary founders building resilient, enduring companies. Founded in 2000 by Joel Cutler and David Fialkow, GC has evolved from a Boston-rooted firm into a global platform with offices in San Francisco, New York, London, and Palo Alto. Known for its 'builder' ethos and long-term partnership approach, General Catalyst has backed many of the most important technology companies of the last two decades. The firm has a distinctive health assurance practice, a dedicated fintech team, and strong conviction in applied AI. General Catalyst emphasizes 'powerful, positive, enduring' impact and has been outspoken about responsible technology development.",
+      "notablePortfolio": "Snapchat, Airbnb, Stripe, Instacart, HubSpot, Stripe, Lemonade, Snyk, Starkware, Applied Intuition, Andela, Canva, Wish, Datadog, Stripe",
+      "investorType": "Venture Capital",
+      "partnerName": "Hemant Taneja, Joel Cutler, David Fialkow, Jeannette zu Fürstenberg, Pranav Singhvi",
+      "firmWebsite": "https://generalcatalyst.com",
+      "investmentThesis": "Back founders building resilient, positively transformative companies that can define and lead categories over multiple decades. GC looks for companies where technology can fundamentally reshape large, established industries — health, fintech, enterprise, and energy — and where deep founder-market fit creates a sustainable advantage.",
+      "distinctiveApproach": "Strong thesis on 'building resilient companies' — GC believes companies built during market downturns outperform. Deep specialization in health assurance (digital health transformation) and fintech. Runs GC Health Assurance, a dedicated vertical practice. Known for bringing together cross-portfolio executive gatherings and fostering founder community.",
+      "headquarters": "San Francisco, CA / New York, NY / London, UK",
+      "yearFounded": "2000",
+      "totalAUM": "$25B+",
+      "sectors": ["Enterprise", "Consumer", "Fintech", "Health/Healthcare", "AI/ML", "Climate", "Crypto/Web3"],
+      "recentActivity": "Raised $1.3B across flagship and early-stage funds in 2024. Aggressively investing in AI applications across healthcare, fintech, and enterprise. Led major rounds in Andela, Applied Intuition, and multiple AI-native companies. Growing European presence through London office.",
+      "quotes": [
+        "The best companies are built during market dislocations. — Hemant Taneja",
+        "Powerful, positive, enduring — these are the kind of companies we back. — General Catalyst mantra",
+        "We are not just capital providers; we are company builders alongside our founders. — Joel Cutler"
+      ],
+      "knownFor": ["Health Assurance initiative", "Resilience thesis (companies built in downturns)", "Boston + Silicon Valley roots", "Strong fintech and applied AI practice"],
+      "partnerDetails": [
+        {"name": "Hemant Taneja", "role": "Managing Partner", "background": "Author of Unscaled, leading voice on resilient company building", "notableBets": ["Stripe", "Snapchat", "Applied Intuition", "Andela", "Lemonade"]},
+        {"name": "Jeannette zu Fürstenberg", "role": "Managing Director", "background": "Founded La Famiglia VC before joining GC, leading European expansion", "notableBets": ["Personio", "Trade Republic", "WeFox"]},
+        {"name": "Pranav Singhvi", "role": "Partner", "background": "Former product leader at Google, early-stage investor", "notableBets": ["Airbnb", "Coinbase", "Notion", "Ramp"]}
+      ]
+    },
+    {
+      "firmName": "Khosla Ventures",
+      "tier": "Top-Tier VC",
+      "roundsParticipated": ["Seed", "Series A", "Series B"],
+      "totalEstimatedCheck": "$500K – $30M+",
+      "fundStageFocus": "Seed to Growth",
+      "profileUrl": "https://www.khoslaventures.com",
+      "firmDescription": "Khosla Ventures is a venture capital firm founded by Vinod Khosla that backs bold founders building transformative technologies in climate, health, AI, and enterprise. Khosla, a co-founder of Sun Microsystems, established the firm in 2004 with a philosophy of backing 'deep tech' and 'hard science' bets that most VCs avoid. The firm is known for its willingness to take significant technology risk and a long time horizon — many Khosla investments take 10-15 years to mature. Khosla Ventures is a pioneer in climate tech investing, having backed renewable energy, alternative protein, and carbon capture companies long before the sector became mainstream. The firm's motto is 'find the best founders, help them change the world, and trust them to figure out the details.'",
+      "notablePortfolio": "OpenAI (very early/seed), Square, Okta, AdGuard, Instacart, DoorDash, Stripe, GitLab, Nutanix, Cloudflare, Guardant Health, Impossible Foods, QuantumScape, Kairos Power",
+      "investorType": "Venture Capital",
+      "partnerName": "Vinod Khosla, Samir Kaul, David Weiden, Benjamin Ling",
+      "firmWebsite": "https://www.khoslaventures.com",
+      "investmentThesis": "Back 'black swan' bets on transformative technologies in climate, health, AI, and computing. Khosla believes the biggest returns come from bold, contrarian bets on hard science that can fundamentally reshape large industries. The firm is willing to take technology risk and long time horizons that other VCs can't stomach.",
+      "distinctiveApproach": "Deep tech and hard science focus — quantum computing, fusion energy, alternative protein, new drug modalities, AI infrastructure. Extremely early-stage oriented, often investing before teams have product or revenue. Vinod Khosla personally drives many investments with strong conviction bets. Known for being 'founder-friendly' but intellectually demanding in due diligence.",
+      "headquarters": "Menlo Park, CA",
+      "yearFounded": "2004",
+      "totalAUM": "$15B+",
+      "sectors": ["Climate/CleanTech", "AI/ML", "Healthcare/Bio", "Enterprise", "Hard Tech", "Alternative Protein", "Energy"],
+      "recentActivity": "Active in fusion energy (TAE Technologies, Commonwealth Fusion Systems), AI infrastructure, and climate tech. Khosla was an extremely early investor in OpenAI (seed round), realizing massive returns. Continuing focus on hard science bets with 10-15 year time horizons.",
+      "quotes": [
+        "The biggest impact comes from the most contrarian bets. — Vinod Khosla",
+        "Don't be afraid to back technology that sounds crazy — the safe bets are usually the worst ones. — Vinod Khosla",
+        "If you're not failing, you're not trying hard enough. — Vinod Khosla"
+      ],
+      "knownFor": ["Extremely early OpenAI bet (seed round)", "Climate tech pioneer (Impossible Foods, QuantumScape)", "Vinod Khosla's strong personal conviction style", "Long time horizon, deep tech bets"],
+      "partnerDetails": [
+        {"name": "Vinod Khosla", "role": "Founder", "background": "Co-founder of Sun Microsystems, legendary early-stage investor", "notableBets": ["OpenAI", "Square", "Okta", "Impossible Foods", "QuantumScape", "Juniper Networks"]},
+        {"name": "Samir Kaul", "role": "Partner", "background": "Leading Khosla climate practice, engineer by training", "notableBets": ["Commonwealth Fusion Systems", "QuantumScape", "Kairos Power"]},
+        {"name": "David Weiden", "role": "Partner", "background": "Former senior director at Apple, early-stage enterprise investor", "notableBets": ["Okta", "GitLab", "Nutanix", "Cloudflare"]}
+      ]
+    },
+    {
+      "firmName": "Bessemer Venture Partners",
+      "tier": "Top-Tier VC",
+      "roundsParticipated": ["Seed", "Series A", "Series B", "Series C", "Growth"],
+      "totalEstimatedCheck": "$1M – $50M+",
+      "fundStageFocus": "Seed to Growth",
+      "profileUrl": "https://www.bvp.com",
+      "firmDescription": "Bessemer Venture Partners is America's oldest venture capital firm, tracing its roots back to 1911 when Henry Phipps (co-founder of Carnegie Steel) began making private investments. Today, BVP invests from seed to growth across cybersecurity, cloud/SaaS, healthcare, and consumer. The firm is famous for publishing its 'investment playbook' — the Bessemer SaaS Metrics and Cloud Computing Playbook, which is considered essential reading for SaaS founders. Bessemer has a global presence with offices in Silicon Valley, New York, Boston, San Francisco, Israel, and India. Known for its data-driven approach and '10 laws of cloud' framework, the firm provides portfolio companies with deep domain expertise, talent networks, and a strong partner community.",
+      "notablePortfolio": "LinkedIn, Twilio, Shopify, Pinterest, DocuSign, Zendesk, SendGrid, Toast, Wix, Livongo, Docusign, Pinterest, Fiverr, PagerDuty, Smartsheet, Bynder, Wiz",
+      "investorType": "Venture Capital",
+      "partnerName": "Byron Deeter, David Cowan, Brian Feinstein, Talia Rafaeli, Nimi Katragadda",
+      "firmWebsite": "https://www.bvp.com",
+      "investmentThesis": "Back the next generation of cloud, security, and healthcare companies by identifying structural shifts in enterprise technology adoption. Bessemer's 'cloud law' framework — that the best SaaS companies grow faster and are more profitable than their predecessors — drives their investment approach. They seek companies with predictable revenue, strong unit economics, and large addressable markets.",
+      "distinctiveApproach": "Data-driven investment process powered by Bessemer's proprietary benchmarking tools. Publishes the definitive SaaS metrics framework (BVP Cloud Index). Strong security practice — early investors in many of the largest cybersecurity companies. Global footprint with deep roots in Israel (BVP's Herzliya office has backed numerous security companies).",
+      "headquarters": "San Francisco, CA / New York, NY / Boston, MA",
+      "yearFounded": "1911 (VC since 1970s)",
+      "totalAUM": "$15B+",
+      "sectors": ["Cloud/SaaS", "Cybersecurity", "Healthcare/Tech", "Consumer", "Fintech", "Developer Tools"],
+      "recentActivity": "Raised $1.85B in 2024 across early-stage and growth funds. Deeply active in cybersecurity (led Wiz's early rounds), AI infrastructure, and healthcare transformation. Notable recent deals include Wiz, which became the fastest-growing software company ever.",
+      "quotes": [
+        "The 10 laws of cloud computing — get them right and you win. — Byron Deeter",
+        "The best SaaS companies have three things in common: predictable revenue, strong unit economics, and large TAM. — Bessemer framework",
+        "We've been investing for over 100 years. We know how to build enduring companies. — David Cowan"
+      ],
+      "knownFor": ["BVP Cloud Index / SaaS Metrics Playbook", "10 laws of cloud computing", "Cybersecurity expertise (Wiz, SentinelOne)", "Oldest VC firm in America"],
+      "partnerDetails": [
+        {"name": "Byron Deeter", "role": "Partner", "background": "Leading cloud and SaaS investing at BVP, co-author of the cloud playbook", "notableBets": ["Twilio", "Shopify", "Box", "Smartsheet", "PagerDuty"]},
+        {"name": "David Cowan", "role": "Partner", "background": "Leading cybersecurity practice, BVP veteran since 1998", "notableBets": ["Wiz", "SentinelOne", "Zscaler", "FireEye", "Veracode"]},
+        {"name": "Nimi Katragadda", "role": "Partner", "background": "Former product leader at Google, leading AI investments", "notableBets": ["Snyk", "Meru Health", "Sift"]}
+      ]
+    },
+    {
+      "firmName": "Lux Capital",
+      "tier": "Top-Tier VC",
+      "roundsParticipated": ["Seed", "Series A", "Series B"],
+      "totalEstimatedCheck": "$1M – $25M+",
+      "fundStageFocus": "Seed to Series B",
+      "profileUrl": "https://luxcapital.com",
+      "firmDescription": "Lux Capital is a venture capital firm that invests in emerging science and technology ventures at the frontier of what's possible. Founded in 2000 by Josh Wolfe and Peter Hébert, Lux focuses on deep tech — the intersection of hard science and transformative venture building. Their portfolio spans life sciences, AI, robotics, space, defense, and climate. Lux is known for its scientific rigor in due diligence — partners include PhDs and scientists who conduct deep technical analysis. The firm has been an early backer of many of the most important deep tech companies of the last decade. Lux takes a thematic approach, publishing 'Lux Scouting Reports' on emerging technology domains and actively building companies around their insights.",
+      "notablePortfolio": "Anduril, Planet Labs, Shield AI, K Health, Healx, Sila Nanotechnologies, Common Sense Machines, Matterport, NeuroPace, Desktop Metal, Gitai, Volucap",
+      "investorType": "Venture Capital",
+      "partnerName": "Josh Wolfe, Peter Hébert, Bilal Zuberi, Shahin Farshchi, Grace Isford",
+      "firmWebsite": "https://luxcapital.com",
+      "investmentThesis": "Identify and back the most ambitious founders building at the intersection of science and technology. Lux believes that the biggest venture outcomes come from companies that have proprietary technological advantages rooted in deep science — new materials, novel hardware, breakthrough biotech — and that these companies create defensible moats that software-only companies cannot replicate.",
+      "distinctiveApproach": "Scientific diligence approach — partners have technical backgrounds and conduct deep technical evaluation. Thematic scouting reports published annually. Willing to invest in companies with significant technical risk and long development timelines. Strong crossover between life sciences and engineering (bio-convergence thesis). Active in national security / defense tech.",
+      "headquarters": "Menlo Park, CA / New York, NY",
+      "yearFounded": "2000",
+      "totalAUM": "$4B+",
+      "sectors": ["Hard Tech", "Space", "Defense", "Life Sciences", "AI/Robotics", "Climate", "Advanced Manufacturing", "Bio-Convergence"],
+      "recentActivity": "Raised $1.15B in 2024 across early-stage and growth funds. Increasing focus on AI-enabled science (drug discovery, materials science). Active in defense tech and space manufacturing. Notable recent bets include Gitai (space robotics) and Common Sense Machines.",
+      "quotes": [
+        "Science fiction is just science fact that hasn't happened yet. — Josh Wolfe",
+        "The biggest venture returns come from companies that do something that's never been done before. — Peter Hébert",
+        "We don't invest in technology; we invest in the people who will change the world through technology. — Lux philosophy"
+      ],
+      "knownFor": ["Deep tech / frontier science focus", "Annual Lux Scouting Reports", "Defense tech investing (Anduril, Shield AI)", "Partner PhDs and scientific backgrounds"],
+      "partnerDetails": [
+        {"name": "Josh Wolfe", "role": "Co-Founder & Managing Partner", "background": "Self-taught science and technology enthusiast, Forbes 'Midas List' investor", "notableBets": ["Anduril", "Planet Labs", "Matterport", "Desktop Metal", "NeuroPace"]},
+        {"name": "Bilal Zuberi", "role": "Partner", "background": "PhD in engineering, focus on space and hard tech", "notableBets": ["Gitai", "Relay Robotics", "Archer Aviation"]},
+        {"name": "Grace Isford", "role": "Partner", "background": "Former investor at Canaan, focus on early-stage deep tech", "notableBets": ["Orbital Insight", "GrAI Matter Labs", "Healx"]}
+      ]
+    },
+    {
+      "firmName": "Initialized Capital",
+      "tier": "Mid-Tier VC",
+      "roundsParticipated": ["Pre-Seed", "Seed", "Series A"],
+      "totalEstimatedCheck": "$500K – $5M+",
+      "fundStageFocus": "Pre-Seed / Seed",
+      "profileUrl": "https://www.initialized.com",
+      "firmDescription": "Initialized Capital is an early-stage venture firm founded in 2011 by Alexis Ohanian (Reddit co-founder), Garry Tan (now YC CEO), and Harjeet Taggar (YC partner). The firm focuses exclusively on pre-seed and seed investments with a high-conviction, concentrated portfolio approach. Initialized is known for its strong ties to the YC ecosystem and a curated approach to founder support — each partner works closely with a small number of portfolio companies. The firm has backed several of the most successful YC companies. Initialized provides its founders with operational support in product strategy, hiring, and fundraising, leveraging the partners' direct experience as founders and operators.",
+      "notablePortfolio": "Coinbase, Instacart, Cruise, Opendoor, Reddit, Patreon, Sauce Labs, Algolia, Retool, Lattice, Vanta, Plaid (seed)",
+      "investorType": "Venture Capital",
+      "partnerName": "Alexis Ohanian, Brett Gibson, Jen Wolf, Alda Leu Dennis",
+      "firmWebsite": "https://www.initialized.com",
+      "investmentThesis": "Back exceptional founders at the very earliest stage, when the idea is still forming and the team is just a few people. Initialized believes that seed-stage investing is about betting on founder quality — intelligence, determination, and ability to learn — above all else. They look for founders who have deep domain expertise and a unique insight into a market.",
+      "distinctiveApproach": "Exclusively early-stage (pre-seed and seed). Concentrated portfolio — partners take board seats and work closely with each company. Strong YC network connection (multiple partners are YC alumni). Known for being 'founder-friendly' with straightforward terms. Alexis Ohanian brings social capital and attention to portfolio companies.",
+      "headquarters": "San Francisco, CA",
+      "yearFounded": "2011",
+      "totalAUM": "$1B+",
+      "sectors": ["Consumer", "Enterprise SaaS", "Developer Tools", "Fintech", "AI/ML", "Future of Work"],
+      "recentActivity": "Raised $500M+ for early-stage funds in 2024. Active in AI-native startups and developer tools. Continuing strong deal flow from YC batches. Notable recent investments include multiple AI productivity and infrastructure companies.",
+      "quotes": [
+        "The best founders don't need a lot of advice — they just need the right advice at the right time. — Alexis Ohanian",
+        "Seed investing is about pattern-matching on founder quality. — Garry Tan (co-founder)",
+        "We invest in the earliest stage because that's where the biggest impact can be made. — Brett Gibson"
+      ],
+      "knownFor": ["Founded by Reddit and YC alumni", "YC-ecosystem concentration", "Early Coinbase and Instacart", "Alexis Ohanian's social platform"],
+      "partnerDetails": [
+        {"name": "Alexis Ohanian", "role": "Co-Founder & General Partner", "background": "Co-founder of Reddit, early internet entrepreneur, investor and advocate", "notableBets": ["Coinbase", "Reddit", "Instacart", "Opendoor", "Patreon"]},
+        {"name": "Brett Gibson", "role": "General Partner", "background": "Former operator and early employee at several startups", "notableBets": ["Retool", "Vanta", "Lattice", "Rippling"]},
+        {"name": "Jen Wolf", "role": "General Partner", "background": "Former engineering leader, focus on developer tools and infrastructure", "notableBets": ["Algolia", "Benchling", "Plaid"]}
+      ]
+    },
+    {
+      "firmName": "Index Ventures",
+      "tier": "Top-Tier VC",
+      "roundsParticipated": ["Seed", "Series A", "Series B", "Series C"],
+      "totalEstimatedCheck": "$1M – $50M+",
+      "fundStageFocus": "Seed to Growth",
+      "profileUrl": "https://www.indexventures.com",
+      "firmDescription": "Index Ventures is a transatlantic venture capital firm that backs exceptional founders building global technology companies. Founded in 1996 in Geneva, Index was one of the first European VC firms to think globally, establishing deep roots in both European and US tech ecosystems. With offices in London, San Francisco, and Geneva, Index has a unique perspective on cross-border company building. The firm is known for backing founders early and supporting them through every stage, with particular strength in enterprise infrastructure, fintech, and consumer. Index has been an early investor in many of Europe's most successful technology companies as well as leading US startups. The firm runs Index Labs, a product design and engineering team that helps portfolio companies with early product development.",
+      "notablePortfolio": "Figshare, Figma, Revolut, TransferWise (Wise), Robinhood, Confluent, Databricks, Dropbox, Slack, Elastic, Snowflake, Datadog, Anthropic, Photoroom",
+      "investorType": "Venture Capital",
+      "partnerName": "Mike Volpi, Danny Rimer, Martin Mignot, Paris Heymann, Jan Hammer, Nina Achadjian",
+      "firmWebsite": "https://www.indexventures.com",
+      "investmentThesis": "Back exceptional founders building global companies, regardless of geography. Index believes that the best technology companies are global from day one, and that a transatlantic perspective helps founders access the best talent, customers, and capital on both sides of the Atlantic. Focus on enterprise infrastructure, fintech, and consumer platforms.",
+      "distinctiveApproach": "Strong European heritage with equal presence in the US. Index Labs provides hands-on product and engineering support to early-stage companies. Known for deep fintech expertise (Revolut, Wise, Robinhood). High-conviction, concentrated portfolio — each partner makes relatively few investments. Strong alumni network in Europe's tech ecosystem.",
+      "headquarters": "London, UK / San Francisco, CA / Geneva, Switzerland",
+      "yearFounded": "1996",
+      "totalAUM": "$20B+",
+      "sectors": ["Enterprise Infrastructure", "Fintech", "Consumer", "AI/ML", "Data/Analytics", "Developer Tools"],
+      "recentActivity": "Raised $1.7B in 2024. Deeply active in AI infrastructure (led rounds in Anthropic, Photoroom). Strong bet on European fintech and enterprise. Notable recent deals include Anthropic, which has become one of the most important AI companies globally.",
+      "quotes": [
+        "The best companies are built by founders who think globally from day one. — Index philosophy",
+        "Europe's tech ecosystem has come of age — the talent and ambition are world-class. — Martin Mignot",
+        "We back the same founders multiple times because conviction compounds. — Danny Rimer"
+      ],
+      "knownFor": ["Transatlantic bridge between US and Europe", "Index Labs product support", "Fintech specialization (Revolut, Wise, Robinhood)", "Early Figma investment"],
+      "partnerDetails": [
+        {"name": "Mike Volpi", "role": "Partner", "background": "Former CFO of Cisco, board member at many portfolio companies", "notableBets": ["Figma", "Confluent", "Snowflake", "Elastic"]},
+        {"name": "Martin Mignot", "role": "Partner", "background": "Leading European fintech investments at Index", "notableBets": ["Revolut", "Wise", "Gorillas", "Alan", "Pennylane"]},
+        {"name": "Nina Achadjian", "role": "Partner", "background": "Former product leader at Google and early-stage investor", "notableBets": ["GitLab", "Figma", "Notion"]}
+      ]
+    },
+    {
+      "firmName": "Thrive Capital",
+      "tier": "Top-Tier VC",
+      "roundsParticipated": ["Seed", "Series A", "Series B", "Series C", "Growth"],
+      "totalEstimatedCheck": "$1M – $50M+",
+      "fundStageFocus": "Seed to Growth",
+      "profileUrl": "https://thrivecap.com",
+      "firmDescription": "Thrive Capital is a venture capital firm that focuses on backing ambitious founders building the next generation of technology companies. Founded in 2010 by Joshua Kushner, Thrive manages over $15B in assets and takes a concentrated portfolio approach, investing across stages from seed to growth. The firm is known for its long-term orientation and deep, multi-round partnerships with founders — Thrive often leads or co-leads multiple rounds in the same company over time. The firm has a particular focus on internet infrastructure, fintech, healthcare, and AI. Thrive is also distinguished by its in-house analytics and data science team, which provides portfolio companies with proprietary market research and intelligence.",
+      "notablePortfolio": "Instagram, Stripe, SpaceX, Twitch, Oscar Health, Anduril, GitHub, Instacart, Rubrik, Airtable, Roofstock, OpenAI, Ro, Fanatics, Epic Games",
+      "investorType": "Venture Capital",
+      "partnerName": "Joshua Kushner, Miles Grimshaw, Kareem Zaki, Justin Overdorff, Sam Gerstenzang",
+      "firmWebsite": "https://thrivecap.com",
+      "investmentThesis": "Identify and back category-defining companies at any stage and double down over time. Thrive believes in 'conviction compounding' — the best investments come from increasing commitment as a company proves its thesis. They look for founders who have a unique point of view about how an industry should work and the execution ability to realize that vision.",
+      "distinctiveApproach": "Concentrated portfolio with high conviction. Known for leading multiple rounds in the same company (Instagram from seed through acquisition, Stripe from Series A through late stages). Strong in-house analytics and data science team. Deep ties to Instagram mafia alumni network. Operates with a relatively lean team for its AUM.",
+      "headquarters": "New York, NY / Menlo Park, CA",
+      "yearFounded": "2010",
+      "totalAUM": "$15B+",
+      "sectors": ["Internet/Consumer", "Enterprise/Infrastructure", "Fintech", "Healthcare", "AI/ML", "Gaming", "Crypto"],
+      "recentActivity": "Raised $3.5B+ in 2024 across flagship and early-stage funds. Deeply active in AI, leading large rounds in multiple AI companies including OpenAI. Continuing strong focus on fintech and healthcare transformation. Expanding presence in gaming and infrastructure.",
+      "quotes": [
+        "We want to be the first call for the best founders, and we earn that by being helpful over the long term. — Joshua Kushner",
+        "Conviction compounds — the more you know about a company, the more you should invest. — Thrive approach",
+        "Great companies are built over decades, not quarters. — Miles Grimshaw"
+      ],
+      "knownFor": ["Instagram seed-to-exit investment (largest return in VC history at time)", "Multi-round conviction approach", "Joshua Kushner's dual VC + Oscar Health operator experience", "In-house data science team"],
+      "partnerDetails": [
+        {"name": "Joshua Kushner", "role": "Founder & Managing Partner", "background": "Co-founder of Oscar Health, former student of Paul Graham at YC", "notableBets": ["Instagram", "Stripe", "SpaceX", "Twitch", "Oscar Health"]},
+        {"name": "Miles Grimshaw", "role": "General Partner", "background": "Former product leader, early-stage investor", "notableBets": ["Airtable", "Notion", "Loom", "Ro", "Opensea"]},
+        {"name": "Kareem Zaki", "role": "General Partner", "background": "Former product and engineering leader, lead enterprise investments", "notableBets": ["GitHub", "Anduril", "Rubrik", "Roofstock"]}
+      ]
+    },
+    {
+      "firmName": "8VC",
+      "tier": "Top-Tier VC",
+      "roundsParticipated": ["Seed", "Series A", "Series B", "Series C"],
+      "totalEstimatedCheck": "$500K – $30M+",
+      "fundStageFocus": "Seed to Growth",
+      "profileUrl": "https://8vc.com",
+      "firmDescription": "8VC is a venture capital firm founded in 2015 by Joe Lonsdale (co-founder of Palantir Technologies). The firm invests across enterprise technology, defense, fintech, healthcare, and government tech. 8VC is known for backing companies that solve hard, systemic problems with a long-term orientation — many of their portfolio companies operate in regulated industries where software can fundamentally transform legacy systems. Their name reflects their founding philosophy: the '8' represents the infinity of compounding knowledge and relationships. 8VC operates with a highly engaged operating team that helps portfolio companies navigate government contracts, regulatory frameworks, and complex enterprise sales.",
+      "notablePortfolio": "Palantir, Anduril, OpenGov, RigUp (acquired), Elemental Cognition, Abridge, Myriad, Epirus, Sila Nanotechnologies, Flexport, CopyAI",
+      "investorType": "Venture Capital",
+      "partnerName": "Joe Lonsdale, Brian Walsh, Veronica Gonzalez, Jake Peters, Drew Goldman",
+      "firmWebsite": "https://8vc.com",
+      "investmentThesis": "Back founders building technologically-enabled solutions to the hardest problems in society — defense, governance, healthcare, finance, and logistics. 8VC believes that the biggest venture opportunities lie in modernizing critical infrastructure and institutions that have been underserved by technology.",
+      "distinctiveApproach": "Deep focus on government and defense tech — helping portfolio companies navigate procurement, security clearance, and federal sales cycles. Strong ties to the Palantir alumni network. Operates 8VC Fellowship program for aspiring founders. Active in 'second wave' of enterprise SaaS — companies selling into regulated industries.",
+      "headquarters": "San Francisco, CA / Austin, TX",
+      "yearFounded": "2015",
+      "totalAUM": "$3B+",
+      "sectors": ["Defense/National Security", "Enterprise/Government Tech", "Fintech", "Healthcare", "Logistics/Supply Chain", "AI"],
+      "recentActivity": "Raised $600M in 2024. Active in defense tech (Epirus, Myriad), AI applications (CopyAI), and healthcare transformation (Abridge). Growing Austin presence. Strong focus on AI-enabled defense and security startups.",
+      "quotes": [
+        "The biggest problems make the biggest companies. — Joe Lonsdale",
+        "Software can transform every industry, including the ones that have been hardest to change — government, defense, healthcare. — 8VC thesis",
+        "We back the builders who fix what's broken in the world. — Brian Walsh"
+      ],
+      "knownFor": ["Palantir and Anduril alumni network", "Defense and government tech specialization", "Joe Lonsdale's founder background", "8VC Fellowship program"],
+      "partnerDetails": [
+        {"name": "Joe Lonsdale", "role": "Founding Partner", "background": "Co-founder of Palantir Technologies, co-founder of Addepar, co-founder of OpenGov", "notableBets": ["Palantir", "Anduril", "OpenGov", "Flexport", "RigUp"]},
+        {"name": "Brian Walsh", "role": "Partner", "background": "Former Palantir executive, operational experience in defense tech", "notableBets": ["Epirus", "Abridge", "CopyAI", "Myriad"]},
+        {"name": "Veronica Gonzalez", "role": "Partner", "background": "Former investment banker and operator, focus on Latin America", "notableBets": ["Kavak", "Stori", "Belvo"]}
+      ]
+    }
+  ],
+  "angelInvestors": [
+    {
+      "name": "Elad Gil",
+      "background": "Elad Gil is one of the most prolific angel investors and startup operators in Silicon Valley. He co-founded Mixer Labs (acquired by Twitter), was Yahoo's VP of Corporate Strategy, and served as an early executive at Twitter (VP of Product). He went on to co-founder Color Health and has since built one of the most impressive angel portfolios in venture, investing personally in over 100 companies, many of which became unicorns. He is the author of 'High Growth Handbook,' a widely-read guide for scaling startups. Gil operates with a thesis-driven approach, focusing on platforms and infrastructure companies. He also runs Gil Capital, a family office making seed-stage investments.",
+      "linkedInUrl": "https://www.linkedin.com/in/eladgil",
+      "notableInvestments": "GitLab, Stripe, Airbnb, Instacart, Notion, Figma, Airtable, Square, Coinbase, Opendoor, Reddit, Checkr, Udemy, Gusto, PagerDuty",
+      "investmentFocus": "Enterprise infrastructure, developer tools, fintech, marketplaces, and AI platforms",
+      "expertise": "Scaling startups from product-market fit to growth, corporate strategy, M&A, organizational design, and fundraising",
+      "typicalCheckSize": "$25K – $500K",
+      "stagePreference": "Seed to Series A",
+      "style": "Gil is known for being a 'founder-friendly' investor who writes smaller checks but provides outsized strategic value through his operating experience, extensive network, and highly-regarded written guidance on scaling."
+    },
+    {
+      "name": "Naval Ravikant",
+      "background": "Naval Ravikant is a legendary angel investor, entrepreneur, and philosopher best known as the co-founder and former CEO of AngelList, the platform that revolutionized startup fundraising and recruiting. Prior to AngelList, he founded Epinions (sold to Shopping.com) and served as an angel investor in dozens of iconic startups. Naval is also one of the most followed voices in tech and philosophy, known for his prolific Twitter presence and widely shared 'How to Get Rich (without getting lucky)' tweet storm. His investment philosophy focuses on the intersection of technology, leverage, and long-term thinking. He stepped back from day-to-day AngelList operations in 2024 but remains an influential voice in the startup ecosystem.",
+      "linkedInUrl": "https://www.linkedin.com/in/navalr",
+      "notableInvestments": "Twitter (early), Uber (early), Notion, Opendoor, Postmates, Couchbase, Yammer, Stack Overflow, Clubhouse, SnapLogic, AngelList itself",
+      "investmentFocus": "Marketplaces, developer tools, platforms with network effects, crypto/web3, and companies that leverage software to scale human intelligence",
+      "expertise": "Platform building, marketplaces, company formation, fundraising mechanics, product philosophy, and long-term technical trends",
+      "typicalCheckSize": "$25K – $250K",
+      "stagePreference": "Pre-Seed to Series A",
+      "style": "Naval invests with a thesis that 'the best company is a monopoly.' He looks for companies that have a unique insight into how to create a lasting competitive advantage through network effects, brand, or proprietary technology."
+    },
+    {
+      "name": "Lachy Groom",
+      "background": "Lachy Groom is an Australian-born angel investor and former executive at Stripe, where he was one of the company's earliest employees and a key leader in product and payments. After departing Stripe, Lachy built one of the most concentrated and impressive angel portfolios in Silicon Valley, writing larger-than-typical angel checks and taking board seats at some of the fastest-growing startups. He is known for his operational acumen, sharp product instincts, and willingness to write $1M+ personal checks — an unusual size for an individual angel. Lachy operates as a solo investor without a formal fund structure, giving him maximum flexibility and speed in decision-making.",
+      "linkedInUrl": "https://www.linkedin.com/in/lachygroom",
+      "notableInvestments": "Figma, Ramp, Deel, Brex, Clubhouse, Scale AI, Loom, Vanta, Magic Spoon, Alto Pharmacy, Mapbox, Fast (acquired by Stripe)",
+      "investmentFocus": "Fintech, developer tools, enterprise SaaS, AI infrastructure, and future of work",
+      "expertise": "Payments infrastructure, product strategy, scaling from 0 to 1 and 1 to 100, hiring product leaders, fintech regulation",
+      "typicalCheckSize": "$500K – $2M",
+      "stagePreference": "Seed to Series A",
+      "style": "Lachy writes large personal checks and takes an active board/advisor role with his portfolio companies. Known for Blitzscaling derived from his Stripe experience — helping companies grow quickly by providing operational advice on payments, go-to-market, and product prioritization."
+    },
+    {
+      "name": "Shrug Capital",
+      "background": "Shrug Capital is an early-stage venture firm and angel syndicate founded in 2019 by James Beshara (former Tinder executive and early Airbnb product leader) and a network of operators. The firm's distinctive name reflects its thesis-driven irreverence toward conventional wisdom. Shrug operates as both a micro-fund and a syndicate, pulling together capital from a network of experienced operators and founders for each deal. They focus exclusively on pre-seed and seed stage, investing small checks in a high volume of companies. Shrug is known for its unique 'by founders, for founders' ethos — all partners have operator backgrounds and position themselves as the 'first check' for the next generation of breakout companies.",
+      "linkedInUrl": "https://www.linkedin.com/company/shrug-capital",
+      "notableInvestments": "Airtable (seed), Loom (seed), Vanta (seed), Linear (seed), Merge (seed), Camber, HeyGen, OpenPhone, Panic, Reflect",
+      "investmentFocus": "Productivity tools, developer infrastructure, no-code/low-code, AI-native applications, future of work",
+      "expertise": "Product-led growth, viral distribution, first principles product strategy, early-stage fundraising, helping founders define their category",
+      "typicalCheckSize": "$500K – $1.5M",
+      "stagePreference": "Pre-Seed / Seed (first institutional check)",
+      "style": "Shrug is known for being the 'first call' for the best founders. They invest early, provide lightweight support, and help founders navigate the critical first 12-18 months. Their syndicate structure gives them flexibility to write meaningful seed checks while maintaining a large portfolio."
+    },
+    {
+      "name": "Weekend Fund",
+      "background": "Weekend Fund is a seed-stage venture firm founded by Ryan Hoover, the founder of Product Hunt, one of the most influential platforms for product discovery. Started in 2017 as a side project (hence the name 'Weekend Fund'), the firm has grown into a professional seed-stage fund with a distinctive thesis: invest in 'unexpected' startups that are easy to underestimate but have massive potential. Weekend Fund is known for finding and backing companies before they become obvious, often investing in founders before they have live products or significant traction. Ryan's Product Hunt experience gives the firm a unique lens on product quality, community building, and early adopter dynamics.",
+      "linkedInUrl": "https://www.linkedin.com/company/weekendfund",
+      "notableInvestments": "Notion (seed), Superhuman (seed), Vercel (seed), Unsplash (seed), Bliss, Apihero, Roam Research (seed), Screen Studio",
+      "investmentFocus": "Developer tools, productivity software, consumer/creator platforms, AI-native applications, and design-first products",
+      "expertise": "Product-driven growth, community building, product Hunt launch strategies, developer marketing, design as differentiator",
+      "typicalCheckSize": "$250K – $1M",
+      "stagePreference": "Pre-Seed / Seed",
+      "style": "Weekend Fund invests in founders building products that are 'unexpectedly great' — overlooked by traditional VCs but beloved by passionate early users. Ryan provides hands-on product advice, distribution strategy, and access to the Product Hunt community."
+    },
+    {
+      "name": "Paul Graham",
+      "background": "Paul Graham is a computer scientist, essayist, venture investor, and the co-founder of Y Combinator, the world's most influential startup accelerator. Before YC, Graham co-founded Viaweb (the first web application, sold to Yahoo for $49M) and authored the influential essay collection 'Hackers and Painters.' As the de facto leader of YC from 2005-2014, Graham personally funded and mentored hundreds of startups during YC's formative years, establishing the modern accelerator model. His essays on startups, programming, and investing are considered essential reading in the startup world. Although he stepped back from day-to-day YC operations, he continues to make personal angel investments and remains a revered thought leader in the startup community.",
+      "linkedInUrl": "https://www.linkedin.com/in/paul-graham-17931238",
+      "notableInvestments": "Reddit (seed), Dropbox (seed), Airbnb (seed), Stripe (seed), Justin.tv/Twitch, Loopt, Scribd, Heroku, Weebly, Sama, Posterous",
+      "investmentFocus": "Early-stage companies with strong founder quality, technical innovation, and products that 'make something people want'",
+      "expertise": "Startup formation, seed-stage investing, programming, product design, writing, and understanding what makes founders successful",
+      "typicalCheckSize": "Angel / YC standard",
+      "stagePreference": "Pre-Seed / Seed",
+      "style": "Graham invests primarily through YC and person ally. His approach is deeply philosophical — he looks for founders who are 'relentlessly resourceful,' have a genuine understanding of users, and are building products that solve real problems for real people."
+    }
+  ],
+  "emergingFunds": [
+    {
+      "firmName": "Conviction",
+      "tier": "Emerging Manager",
+      "roundsParticipated": ["Seed", "Series A"],
+      "totalEstimatedCheck": "$500K – $10M",
+      "fundStageFocus": "Seed to Series A",
+      "profileUrl": "https://www.conviction.vc",
+      "firmDescription": "Conviction is an AI-focused venture capital firm founded in 2023 by Sarah Guo, formerly a well-known partner at Greylock where she led investments in enterprise AI, developer tools, and data infrastructure. Conviction's thesis is singular and focused: the next decade of software will be defined by AI-native companies, and Conviction exists to back the founders building them. The firm raised an initial $250M fund with a mandate to invest across AI infrastructure, developer tools, applied AI, and the next generation of AI-native applications. Sarah's conviction (as the name suggests) is that AI represents a platform shift as significant as the internet itself, and the best AI companies will be built by founders who deeply understand both the technology and its product implications.",
+      "notablePortfolio": "Dust, BaseTen, Matrx, Codestory, Aviary, and multiple stealth AI companies",
+      "investorType": "Venture Capital (Sector-focused)",
+      "partnerName": "Sarah Guo",
+      "firmWebsite": "https://www.conviction.vc",
+      "investmentThesis": "AI is a platform shift on par with the internet. Conviction seeks founders who are building 'AI-native' companies — where AI is not a feature but the core product architecture. They invest across the AI stack: infrastructure, developer tools, models, and applications.",
+      "distinctiveApproach": "Deep sector focus on AI. Lean, single-GP structure gives maximum speed and conviction. Sarah Guo's reputation and network from Greylock provide strong deal flow. Close partnership with technical AI community, researchers, and open-source projects. Thesis-driven, concentrated portfolio.",
+      "headquarters": "San Francisco, CA",
+      "yearFounded": "2023",
+      "totalAUM": "$250M+",
+      "sectors": ["AI/ML only", "Including: AI Infrastructure, Developer Tools, Applied AI, AI-Native Applications, AI for Science"],
+      "recentActivity": "First fund deployed rapidly in 2024, backing 15+ AI-native startups. Sarah Guo's high profile in AI community drives strong deal flow. Focus on founders with deep technical expertise in AI/ML and a clear product vision.",
+      "quotes": [
+        "AI is not a feature — it's the new platform. — Sarah Guo",
+        "The best AI startups will be built by founders who understand both the technology's potential and its limits. — Sarah Guo"
+      ],
+      "knownFor": ["AI-only investment thesis", "Founded by high-profile Greylock partner", "Concentrated, high-conviction portfolio", "Lean single-GP structure"],
+      "partnerDetails": [
+        {"name": "Sarah Guo", "role": "Founder & Managing Partner", "background": "Former partner at Greylock (2017-2023), led AI and enterprise investments", "notableBets": ["Coda", "Tome", "Snyk", "Magnetic", "Butterfly Network"]}
+      ]
+    }
+  ]
+}

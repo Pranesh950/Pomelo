@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { Search, ArrowUp, Sparkles, BookOpen, Clock, AlertCircle, RefreshCw, HelpCircle, AlertTriangle, Flame, Star } from "lucide-react";
+import { Search, ArrowUp, Sparkles, BookOpen, Clock, AlertCircle, RefreshCw, HelpCircle, AlertTriangle, Flame, Star, ImageIcon, Building2 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { Startup, PendingSubmission } from "./types";
 import StartupArticle from "./components/StartupArticle";
@@ -64,12 +64,14 @@ export default function App() {
   // Prefill startup name if they click to submit straight from a searched non-existent name
   const [prefilledSubName, setPrefilledSubName] = useState("");
 
-  // Live streaming temp ID — when set, shows the streaming view on the left
-  const [streamingTempId, setStreamingTempId] = useState<string | null>(null);
-  const streamConnectedResolveRef = useRef<(() => void) | null>(null);
-  const handleStreamConnected = useCallback(() => {
-    streamConnectedResolveRef.current?.();
-    streamConnectedResolveRef.current = null;
+  // Live streaming temp IDs — supports multiple concurrent pipelines
+  const [streamingTempIds, setStreamingTempIds] = useState<string[]>([]);
+  const [minimizedTempIds, setMinimizedTempIds] = useState<string[]>([]);
+  const streamConnectedResolveRef = useRef<Map<string, () => void>>(new Map());
+  const tempIdToPendingIdRef = useRef<Map<string, string>>(new Map());
+  const handleStreamConnected = useCallback((tempId: string) => {
+    streamConnectedResolveRef.current.get(tempId)?.();
+    streamConnectedResolveRef.current.delete(tempId);
   }, []);
 
   // Firebase auth state tracking
@@ -89,8 +91,9 @@ export default function App() {
 
   // Admin approvals state
   const [showApprovals, setShowApprovals] = useState(false);
+  const [showNoBanner, setShowNoBanner] = useState(false);
   const [pendingSubmissions, setPendingSubmissions] = useState<PendingSubmission[]>([]);
-  const [approvingId, setApprovingId] = useState<string | null>(null);
+  const [approvingIds, setApprovingIds] = useState<string[]>([]);
 
   // Admin flags state
   const [showFlags, setShowFlags] = useState(false);
@@ -226,6 +229,7 @@ export default function App() {
     try {
       await setDoc(doc(db, "startups", startup.id), {
         ...startup,
+        schemaVersion: 1,
         createdBy: startup.createdBy || currentUser.uid,
         creatorEmail: startup.creatorEmail || currentUser.email || ""
       });
@@ -332,13 +336,19 @@ export default function App() {
     );
   });
 
-  // Merge trending data into filtered startups for the trending-style list
+  // Sort startups by lastUpdated (newest first) for the sliding bar
+  const sortedStartups = [...startups].sort((a, b) => new Date(b.lastUpdated).getTime() - new Date(a.lastUpdated).getTime());
+
+  // Display items: search results or recently added startups
   const displayItems: any[] = (searchQuery || selectedCategory !== "All")
     ? filteredStartups.map(s => {
         const t = (trending as any[]).find(t => t.id === s.id);
         return { ...s, starCount: t?.starCount ?? 0, trendingScore: t?.trendingScore ?? 0 };
       })
-    : trending;
+    : sortedStartups;
+
+  // Top 10 most recent for the carousel (only when not searching)
+  const recentStartups = sortedStartups.slice(0, 10);
 
   const handleCreateSuccess = (newStartup: Startup) => {
     setStartups((prev) => [newStartup, ...prev]);
@@ -357,9 +367,6 @@ export default function App() {
   const handleDeleteSuccess = (id: string) => {
     setStartups((prev) => prev.filter((s) => s.id !== id));
     setSelectedStartupId(null);
-    if (currentUser) {
-      deleteDoc(doc(db, "startups", id)).catch(e => console.error("Firebase delete failed:", e));
-    }
   };
 
   const handlePurgeAll = async () => {
@@ -391,22 +398,23 @@ export default function App() {
     }
   };
 
-  // Approve a pending submission — SSE streaming with auto-retry loop
+  // Approve a pending submission — triggers pipeline, keeps LiveStreamView alive for banner/attribution
   const handleApproveSubmission = async (pending: PendingSubmission) => {
     if (!currentUser || !isAuthorisedEditor) return;
 
-    setApprovingId(pending.id);
     const tempId = "job_" + Math.random().toString(36).substring(2, 11) + "_" + Date.now();
-    setStreamingTempId(tempId);
+    tempIdToPendingIdRef.current.set(tempId, pending.id);
+    setApprovingIds(prev => [...prev, pending.id]);
+    setStreamingTempIds(prev => [...prev, tempId]);
     setShowApprovals(false);
     setShowFlags(false);
 
     // Wait for LiveStreamView to mount and establish SSE connection (with timeout)
     await Promise.race([
       new Promise<void>(resolve => {
-        streamConnectedResolveRef.current = resolve;
+        streamConnectedResolveRef.current.set(tempId, resolve);
       }),
-      new Promise<void>(resolve => setTimeout(resolve, 10000))
+      new Promise<void>(resolve => setTimeout(() => resolve(), 10000))
     ]);
 
     // Mark as generating on server
@@ -420,19 +428,20 @@ export default function App() {
       const response = await fetch("/api/startups", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: pending.name,
-          industry: pending.industry,
-          elevatorPitch: pending.elevatorPitch || "",
-          tagline: "",
-          foundedYear: "",
-          location: "",
-          founders: "",
-          websiteUrl: "",
-          answers: {},
-          skipClarification: true,
-          tempId
-        }),
+          body: JSON.stringify({
+            name: pending.name,
+            industry: pending.industry,
+            elevatorPitch: pending.elevatorPitch || "",
+            tagline: "",
+            foundedYear: "",
+            location: "",
+            founders: "",
+            websiteUrl: "",
+            answers: {},
+            skipClarification: true,
+            tempId,
+            suggestionId: pending.id
+          }),
       });
 
       if (!response.ok) {
@@ -444,32 +453,12 @@ export default function App() {
         throw new Error(errorMessage);
       }
 
-      const data = await response.json();
-
-      const finalStartup: Startup = {
-        ...data,
-        createdBy: currentUser.uid,
-        creatorEmail: currentUser.email || ""
-      };
-
-      await syncToFirebase(finalStartup);
-
-      await fetch(`/api/suggestions/${pending.id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: "completed", startupId: data.id })
-      }).catch(() => {});
-
-      setApprovingId(null);
+      // Don't auto-mark completed — LiveStreamView's "Save to Directory" handles that
+      // Don't remove from streamingTempIds — keep LiveStreamView alive for banner/attribution
     } catch (err: any) {
       console.error("Generation failed:", err);
-      await fetch(`/api/suggestions/${pending.id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: "failed", error: err.message || "Generation failed" })
-      }).catch(() => {});
-      setApprovingId(null);
-      // Don't clear streamingTempId — let user see the error in LiveStreamView and close manually
+    } finally {
+      setApprovingIds(prev => prev.filter(id => id !== pending.id));
     }
   };
 
@@ -503,7 +492,8 @@ export default function App() {
               onClick={() => {
                 setSelectedStartupId(null);
                 setSearchQuery("");
-                setStreamingTempId(null);
+                setStreamingTempIds([]);
+                setMinimizedTempIds([]);
                 setShowApprovals(false);
                 setShowFlags(false);
                 setShowAbout(false);
@@ -571,10 +561,10 @@ export default function App() {
       </div>
 
       {/* Outer Layout Grid Container */}
-      <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${streamingTempId ? "flex gap-6" : ""}`}>
+      <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${streamingTempIds.length > 0 ? "flex gap-6" : ""}`}>
         
-        {/* Left column: main content (directory or streaming view) */}
-        <div className={streamingTempId ? "flex-1 min-w-0" : ""}>
+        {/* Left column: main content (directory) */}
+        <div className={streamingTempIds.length > 0 ? "flex-1 min-w-0" : ""}>
           {showAbout ? (
             <div className="py-12 md:py-20 max-w-3xl mx-auto px-4">
               <h1 className="font-sans text-3xl font-black tracking-tight text-black mb-8">About StartupWiki</h1>
@@ -689,29 +679,66 @@ export default function App() {
                 </p>
               </section>
             </div>
-          ) : streamingTempId ? (
-            <div className="h-[calc(100vh-3rem)] border-r border-[#e0e0d8] -mx-4 sm:-mx-6 lg:-mx-8 pr-4 sm:pr-6 lg:pr-8">
-              <LiveStreamView
-                tempId={streamingTempId}
-                onDone={() => setStreamingTempId(null)}
-                onClose={() => setStreamingTempId(null)}
-                onConnected={handleStreamConnected}
-                onSave={async (profile) => {
-                  try {
-                    if (currentUser) {
-                      await setDoc(doc(db, "startups", profile.id), {
-                        ...profile,
-                        createdBy: currentUser.uid,
-                        creatorEmail: currentUser.email || ""
+          ) : streamingTempIds.length > 0 ? (
+            <div className="w-96 shrink-0 h-[calc(100vh-3rem)] overflow-y-auto border-l border-[#e0e0d8] -mr-4 sm:-mr-6 lg:-mr-8 pl-4 sm:pl-6 lg:pl-8 space-y-4">
+              {streamingTempIds.map(tempId => (
+                <div key={tempId}>
+                <LiveStreamView
+                  tempId={tempId}
+                  isMinimized={minimizedTempIds.includes(tempId)}
+                  onMinimize={() => {
+                    setMinimizedTempIds(prev =>
+                      prev.includes(tempId)
+                        ? prev.filter(id => id !== tempId)
+                        : [...prev, tempId]
+                    );
+                  }}
+                  onClose={() => {
+                    setStreamingTempIds(prev => prev.filter(id => id !== tempId));
+                    setMinimizedTempIds(prev => prev.filter(id => id !== tempId));
+                    tempIdToPendingIdRef.current.delete(tempId);
+                  }}
+                  onConnected={() => handleStreamConnected(tempId)}
+                  onSave={async (profile, bannerImage, bannerAttribution) => {
+                    const enriched = { ...profile, bannerImage: bannerImage || profile.bannerImage || "", bannerAttribution: bannerAttribution || "" };
+                    try {
+                      await fetch(`/api/startups/${profile.id}/save`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(enriched)
                       });
+                    } catch (e) {
+                      console.error("Server save failed:", e);
                     }
-                  } catch (e) {
-                    console.error("Firestore save failed (server has the data):", e);
-                  }
-                  await loadStartups();
-                  setStreamingTempId(null);
-                }}
-              />
+                    try {
+                      if (currentUser) {
+                        await setDoc(doc(db, "startups", profile.id), {
+                          ...enriched,
+                          schemaVersion: 1,
+                          createdBy: currentUser.uid,
+                          creatorEmail: currentUser.email || ""
+                        });
+                      }
+                    } catch (e) {
+                      console.error("Firestore save failed:", e);
+                    }
+                    // Mark suggestion as completed
+                    const pendingId = tempIdToPendingIdRef.current.get(tempId);
+                    if (pendingId) {
+                      await fetch(`/api/suggestions/${pendingId}`, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ status: "completed", startupId: profile.id })
+                      }).catch(() => {});
+                      tempIdToPendingIdRef.current.delete(tempId);
+                    }
+                    await loadStartups();
+                    setStreamingTempIds(prev => prev.filter(id => id !== tempId));
+                    setMinimizedTempIds(prev => prev.filter(id => id !== tempId));
+                  }}
+                />
+                </div>
+              ))}
             </div>
           ) : selectedStartup ? (
             <motion.div
@@ -735,15 +762,17 @@ export default function App() {
             /* VIEW: Interactive Directory Grid and Search */
             <div className="flex flex-col items-center pt-12 md:pt-20">
               
-              {/* Elegant Header Pairings */}
-              <header className="text-center select-none mb-8">
-                <h1 className="font-sans text-4xl font-black tracking-tight text-black md:text-5xl leading-none">
-                  StartupWiki
-                </h1>
-                <p className="mt-2 text-[10px] tracking-widest font-mono text-gray-500 uppercase">
-                  THE COMMUNITY RESEARCH DIRECTORY OF GLOBAL VENTURES
-                </p>
-              </header>
+              {/* Elegant Header Pairings — hidden during search */}
+              {!searchQuery && (
+                <header className="text-center select-none mb-8">
+                  <h1 className="font-sans text-4xl font-black tracking-tight text-black md:text-5xl leading-none">
+                    StartupWiki
+                  </h1>
+                  <p className="mt-2 text-[10px] tracking-widest font-mono text-gray-500 uppercase">
+                    THE COMMUNITY RESEARCH DIRECTORY OF GLOBAL VENTURES
+                  </p>
+                </header>
+              )}
 
               {/* Flat styled Search Input Bar */}
               <div className="relative mx-auto w-full max-w-xl px-4">
@@ -757,58 +786,73 @@ export default function App() {
                     className="w-full bg-transparent py-3 pl-11 pr-20 text-sm text-gray-950 outline-none"
                     id="main-search-input"
                   />
-                  <button
-                    onClick={() => {
-                      const matched = filteredStartups[0];
-                      if (matched) {
-                        setSelectedStartupId(matched.id);
-                      } else if (searchQuery.trim().length > 0) {
-                        setIsSubmitOpen(true);
-                      }
-                    }}
-                    className="absolute right-2 px-3 py-1.5 bg-black/5 text-black hover:bg-black hover:text-white rounded-sm text-xs font-mono font-bold transition-all"
-                    title={searchQuery ? "Go to startup or open form" : "Submit startup"}
-                  >
-                    SEARCH
-                  </button>
+                  {searchQuery ? (
+                    <button
+                      onClick={() => setSearchQuery("")}
+                      className="absolute right-2 px-3 py-1.5 text-gray-400 hover:text-black rounded-sm text-xs font-mono font-bold transition-all"
+                    >
+                      CLEAR
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => {
+                        const matched = filteredStartups[0];
+                        if (matched) {
+                          setSelectedStartupId(matched.id);
+                        } else if (searchQuery.trim().length > 0) {
+                          setIsSubmitOpen(true);
+                        }
+                      }}
+                      className="absolute right-2 px-3 py-1.5 bg-black/5 text-black hover:bg-black hover:text-white rounded-sm text-xs font-mono font-bold transition-all"
+                    >
+                      SEARCH
+                    </button>
+                  )}
                 </div>
-                <div className="flex justify-center mt-3">
-                  <button
-                    onClick={() => {
-                      const available = startups.length > 0 ? startups : filteredStartups;
-                      if (available.length > 0) {
-                        const random = available[Math.floor(Math.random() * available.length)];
-                        setSelectedStartupId(random.id);
-                      }
-                    }}
-                    className="px-4 py-2 text-[10px] font-mono font-bold tracking-wider text-gray-500 hover:text-black hover:bg-white border border-transparent hover:border-[#e0e0d8] rounded-sm transition-all cursor-pointer"
-                  >
-                    I'm Feeling Lucky
-                  </button>
-                </div>
+                {!searchQuery && (
+                  <div className="flex justify-center mt-3">
+                    <button
+                      onClick={() => {
+                        const pickFrom = (displayItems.length > 0 ? displayItems : startups).filter(s => s.id);
+                        if (pickFrom.length > 0) {
+                          let idx = Math.floor(Math.random() * pickFrom.length);
+                          if (pickFrom.length > 1 && pickFrom[idx].id === selectedStartupId) {
+                            idx = (idx + 1) % pickFrom.length;
+                          }
+                          setSelectedStartupId(pickFrom[idx].id);
+                        }
+                      }}
+                      className="px-4 py-2 text-[10px] font-mono font-bold tracking-wider text-gray-500 hover:text-black hover:bg-white border border-transparent hover:border-[#e0e0d8] rounded-sm transition-all cursor-pointer"
+                    >
+                      I'm Feeling Lucky
+                    </button>
+                  </div>
+                )}
               </div>
 
-              {/* Submit Startup Button */}
-              <div className="mt-8 flex justify-center text-center">
-                <button
-                  onClick={() => {
-                    setPrefilledSubName("");
-                    setIsSubmitOpen(true);
-                  }}
-                  className="group flex items-center justify-center rounded-sm border border-[#e0e0d8] bg-white px-6 py-2.5 text-xs font-mono font-bold tracking-wider text-black hover:border-black hover:bg-[#f6f6ef] active:scale-[0.98] transition-all cursor-pointer"
-                  id="submit-startup-outline-btn"
-                >
-                  <span>+ Suggest Startup</span>
-                </button>
-              </div>
+              {/* Submit Startup Button — hidden during search */}
+              {!searchQuery && (
+                <div className="mt-8 flex justify-center text-center">
+                  <button
+                    onClick={() => {
+                      setPrefilledSubName("");
+                      setIsSubmitOpen(true);
+                    }}
+                    className="group flex items-center justify-center rounded-sm border border-[#e0e0d8] bg-white px-6 py-2.5 text-xs font-mono font-bold tracking-wider text-black hover:border-black hover:bg-[#f6f6ef] active:scale-[0.98] transition-all cursor-pointer"
+                    id="submit-startup-outline-btn"
+                  >
+                    <span>+ Suggest Startup</span>
+                  </button>
+                </div>
+              )}
 
-              {/* Admin Tabs: Directory / Approvals */}
-              {isAuthorisedEditor && (
+              {/* Admin Tabs: Directory / Approvals — hidden during search */}
+              {isAuthorisedEditor && !searchQuery && (
                 <div className="mt-6 flex items-center justify-center gap-1 border border-[#e0e0d8] rounded-sm bg-white">
                   <button
-                    onClick={() => { setShowApprovals(false); setShowFlags(false); }}
+                    onClick={() => { setShowApprovals(false); setShowFlags(false); setShowNoBanner(false); }}
                     className={`px-4 py-2 text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer ${
-                      !showApprovals && !showFlags
+                      !showApprovals && !showFlags && !showNoBanner
                         ? "bg-black text-white"
                         : "text-gray-500 hover:text-black hover:bg-[#f6f6ef]"
                     }`}
@@ -817,7 +861,7 @@ export default function App() {
                   </button>
                   <div className="w-px h-4 bg-[#e0e0d8]" />
                   <button
-                    onClick={() => { setShowApprovals(true); setShowFlags(false); }}
+                    onClick={() => { setShowApprovals(true); setShowFlags(false); setShowNoBanner(false); }}
                     className={`px-4 py-2 text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer ${
                       showApprovals
                         ? "bg-black text-white"
@@ -833,7 +877,7 @@ export default function App() {
                   </button>
                   <div className="w-px h-4 bg-[#e0e0d8]" />
                   <button
-                    onClick={() => { setShowFlags(true); setShowApprovals(false); }}
+                    onClick={() => { setShowFlags(true); setShowApprovals(false); setShowNoBanner(false); }}
                     className={`px-4 py-2 text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer flex items-center gap-1 ${
                       showFlags
                         ? "bg-black text-white"
@@ -848,25 +892,24 @@ export default function App() {
                       </span>
                     )}
                   </button>
-                </div>
-              )}
-
-              {/* Category Filter Pills */}
-              <div className="mt-8 flex flex-wrap justify-center gap-2 px-4 max-w-4xl mx-auto">
-                {RECOGNIZED_CATEGORIES.map((cat) => (
+                  <div className="w-px h-4 bg-[#e0e0d8]" />
                   <button
-                    key={cat}
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`px-3.5 py-1.5 rounded-full text-[10px] font-mono tracking-wider uppercase font-bold transition-all border cursor-pointer ${
-                      selectedCategory === cat
-                        ? "bg-black border-black text-white hover:bg-neutral-800"
-                        : "bg-[#f6f6ef]/85 hover:bg-[#f6f6ef] border-[#e0e0d8] text-gray-500 hover:text-black hover:border-gray-400"
+                    onClick={() => { setShowNoBanner(true); setShowApprovals(false); setShowFlags(false); }}
+                    className={`px-4 py-2 text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer ${
+                      showNoBanner
+                        ? "bg-black text-white"
+                        : "text-gray-500 hover:text-black hover:bg-[#f6f6ef]"
                     }`}
                   >
-                    {cat}
+                    NO BANNER
+                    {startups.filter(s => !s.bannerImage).length > 0 && (
+                      <span className="ml-1.5 inline-flex items-center justify-center h-4 w-4 rounded-full bg-amber-500 text-white text-[8px] font-bold">
+                        {startups.filter(s => !s.bannerImage).length}
+                      </span>
+                    )}
                   </button>
-                ))}
-              </div>
+                </div>
+              )}
 
               {/* Error alerts */}
               {error && (
@@ -1017,10 +1060,10 @@ export default function App() {
                               <>
                                 <button
                                   onClick={() => handleApproveSubmission(pending)}
-                                  disabled={approvingId === pending.id}
+                                  disabled={approvingIds.includes(pending.id)}
                                   className="px-3 py-1.5 bg-black hover:bg-gray-900 text-white rounded-sm text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer disabled:bg-gray-300 disabled:cursor-not-allowed"
                                 >
-                                  {approvingId === pending.id ? "APPROVING..." : "APPROVE"}
+                                  {approvingIds.includes(pending.id) ? "APPROVING..." : "APPROVE"}
                                 </button>
                                 <button
                                   onClick={() => handleRejectSubmission(pending)}
@@ -1053,16 +1096,67 @@ export default function App() {
                     </div>
                   )}
                 </div>
+              ) : showNoBanner && isAuthorisedEditor ? (
+                <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
+                  <div className="flex flex-col items-center justify-center gap-2 mb-8">
+                    <h3 className="font-mono text-[10px] tracking-widest text-gray-500 text-center uppercase">
+                      MISSING BANNER ({startups.filter(s => !s.bannerImage).length} PROFILES)
+                    </h3>
+                  </div>
+
+                  {(() => {
+                    const noBannerList = startups.filter(s => !s.bannerImage);
+                    if (noBannerList.length === 0) {
+                      return (
+                        <div className="mx-auto max-w-md rounded-sm border border-[#e0e0d8] bg-white p-8 text-center">
+                          <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-sm bg-[#f6f6ef] border border-[#e0e0d8]">
+                            <ImageIcon className="h-4 w-4 text-gray-400" />
+                          </div>
+                          <h4 className="font-sans font-semibold text-sm text-gray-900">
+                            All Profiles Have Banners
+                          </h4>
+                          <p className="mt-1.5 text-xs text-[#1a1a1a] leading-relaxed font-sans">
+                            Every startup in the directory has a banner image uploaded.
+                          </p>
+                        </div>
+                      );
+                    }
+                    return (
+                      <div className="space-y-2 max-w-2xl mx-auto">
+                        {noBannerList.map((item) => (
+                          <div
+                            key={item.id}
+                            onClick={() => { setSelectedStartupId(item.id); setShowNoBanner(false); }}
+                            className="rounded-sm border border-[#e0e0d8] bg-white p-3 flex items-center justify-between gap-4 cursor-pointer hover:border-black hover:bg-[#f6f6ef] transition-all"
+                          >
+                            <div className="flex items-center gap-3 min-w-0">
+                              <div className="h-8 w-8 shrink-0 rounded-sm bg-gradient-to-br from-neutral-100 to-neutral-200 flex items-center justify-center">
+                                <Building2 className="h-4 w-4 text-gray-400" />
+                              </div>
+                              <div className="min-w-0">
+                                <h4 className="font-sans font-bold text-sm text-[#1a1a1a] truncate">{item.name}</h4>
+                                <p className="text-[10px] font-mono text-gray-500 truncate">{item.industry || "No industry"} · {item.foundedYear || "N/A"}</p>
+                              </div>
+                            </div>
+                            <span className="shrink-0 text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-sm bg-amber-50 text-amber-700 border border-amber-200">
+                              No Banner
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    );
+                  })()}
+                </div>
               ) : (
-                /* Trending-style list view (GitHub trending repos style) */
+                /* Startup grid: boxes with banner + name */
                 <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
                   <div className="flex flex-col items-center justify-center gap-2 mb-8">
                     <div className="flex items-center gap-2">
-                      <Flame className="h-4 w-4 text-orange-500" />
+                      {searchQuery ? <Search className="h-4 w-4 text-gray-500" /> : <Flame className="h-4 w-4 text-orange-500" />}
                       <h3 className="font-mono text-[10px] tracking-widest text-gray-500 text-center uppercase">
-                        {searchQuery || selectedCategory !== "All"
+                        {searchQuery
                           ? `SEARCH RESULTS (${displayItems.length})`
-                          : `TRENDING COMPANIES (${displayItems.length})`}
+                          : `RECENTLY ADDED`}
                       </h3>
                     </div>
                     {isAuthorisedEditor && startups.length > 0 && (
@@ -1077,46 +1171,75 @@ export default function App() {
                     )}
                   </div>
 
+                  {/* Category filters - only visible during search */}
+                  {searchQuery && (
+                    <div className="mb-8 flex flex-wrap justify-center gap-2 px-4 max-w-4xl mx-auto">
+                      {RECOGNIZED_CATEGORIES.map((cat) => (
+                        <button
+                          key={cat}
+                          onClick={() => setSelectedCategory(cat)}
+                          className={`px-3.5 py-1.5 rounded-full text-[10px] font-mono tracking-wider uppercase font-bold transition-all border cursor-pointer ${
+                            selectedCategory === cat
+                              ? "bg-black border-black text-white hover:bg-neutral-800"
+                              : "bg-[#f6f6ef]/85 hover:bg-[#f6f6ef] border-[#e0e0d8] text-gray-500 hover:text-black hover:border-gray-400"
+                          }`}
+                        >
+                          {cat}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
                   {isLoading ? (
                     <div className="flex flex-col items-center justify-center py-12 text-center text-gray-400">
                       <RefreshCw className="h-5 w-5 animate-spin mb-3 text-black" />
                       <p className="text-xs font-mono">RETRIEVING FROM DIRECTORY ARCHIVES...</p>
                     </div>
-                  ) : displayItems.length > 0 ? (
-                    <div className="mx-auto max-w-3xl bg-white rounded-sm">
-                      {displayItems.map((item, index) => (
-                        <div
-                          key={item.id}
-                          onClick={() => setSelectedStartupId(item.id)}
-                          className="px-5 py-3.5 cursor-pointer hover:bg-[#f6f6ef] transition-colors border-b border-[#e0e0d8] last:border-b-0"
-                        >
-                          <div className="flex items-baseline justify-between gap-4">
-                            <span className="font-sans text-sm font-semibold text-gray-900 hover:underline hover:underline-offset-2 truncate">
-                              {item.name}
-                            </span>
-                            <span className="flex items-center gap-3 text-xs text-gray-400 shrink-0">
-                              <span className="flex items-center gap-1">
-                                <Star className="h-3 w-3" />
-                                {item.starCount ?? 0}
-                              </span>
-                              <span className="flex items-center gap-1 text-orange-500">
-                                <Flame className="h-3 w-3" />
-                                {item.trendingScore ?? 0}
-                              </span>
-                            </span>
+                  ) : (() => {
+                    const carouselItems = searchQuery ? displayItems : recentStartups;
+                    if (carouselItems.length > 0) {
+                      return (
+                    <div className="relative overflow-hidden -mx-4 px-4">
+                      <style>{`
+                        @keyframes scroll {
+                          0% { transform: translateX(0); }
+                          100% { transform: translateX(-50%); }
+                        }
+                        .carousel-track {
+                          animation: scroll ${Math.max(carouselItems.length * 4, 20)}s linear infinite;
+                        }
+                        .carousel-track:hover {
+                          animation-play-state: paused;
+                        }
+                      `}</style>
+                      <div className="carousel-track flex gap-4 w-max">
+                        {[...carouselItems, ...carouselItems].map((item, index) => (
+                          <div
+                            key={item.id + '-' + index}
+                            onClick={() => setSelectedStartupId(item.id)}
+                            className="shrink-0 w-56 group relative flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
+                          >
+                            <div className="relative h-32 w-full overflow-hidden bg-gradient-to-br from-neutral-100 to-neutral-200" />
+                            <div className="p-3 flex items-center justify-between gap-2">
+                              <h3 className="font-sans text-sm font-bold tracking-tight text-gray-900 group-hover:text-black transition-colors leading-tight">
+                                {item.name}
+                              </h3>
+                              {item.industry && (
+                                <span className="shrink-0 text-[9px] font-mono uppercase tracking-wider text-gray-400 bg-[#f6f6ef] px-1.5 py-0.5 rounded-sm border border-[#e0e0d8]">
+                                  {item.industry}
+                                </span>
+                              )}
+                            </div>
                           </div>
-                          <p className="mt-0.5 text-xs text-gray-500 leading-relaxed line-clamp-1">
-                            {item.tagline}
-                          </p>
-                          <div className="mt-1.5 flex items-center gap-1.5 text-xs text-gray-400">
-                            <span className="inline-block w-2 h-2 rounded-full bg-gray-400" />
-                            <span>{item.industry}</span>
-                          </div>
-                        </div>
-                      ))}
+                        ))}
+                      </div>
                     </div>
-                  ) : (
-                    /* EMPTY STATE / SMART RECOMMENDATION PANEL */
+                      );
+                    }
+                    return null;
+                  })()}
+                  {displayItems.length === 0 && (
+                    /* EMPTY STATE */
                     <div className="mx-auto max-w-md rounded-sm border border-[#e0e0d8] bg-white p-8 text-center" id="empty-state-card">
                       <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-sm bg-[#f6f6ef] border border-[#e0e0d8]">
                         {searchQuery ? <BookOpen className="h-4 w-4 text-gray-400" /> : <Flame className="h-4 w-4 text-gray-400" />}
@@ -1143,10 +1266,10 @@ export default function App() {
                       ) : (
                         <div>
                           <h4 className="font-sans font-semibold text-sm text-gray-900">
-                            No Trending Companies
+                            No Startups Yet
                           </h4>
                           <p className="mt-1.5 text-xs text-[#1a1a1a] leading-relaxed font-sans">
-                            No companies are trending yet. Browse the catalogue or suggest a new startup to get started!
+                            No recently added startups. Be the first to suggest one!
                           </p>
                         </div>
                       )}
@@ -1171,7 +1294,7 @@ export default function App() {
             onSignIn={handleSignIn}
             onClose={() => setIsSubmitOpen(false)}
             onSubmitSuccess={handleCreateSuccess}
-            onStreamStart={(tempId) => setStreamingTempId(tempId)}
+            onStreamStart={(tempId) => setStreamingTempIds(prev => [...prev, tempId])}
           />
         )}
       </AnimatePresence>

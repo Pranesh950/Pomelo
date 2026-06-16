@@ -86,12 +86,16 @@ export default function StartupCard({ startup, onClick }: StartupCardProps) {
       <div>
         {/* Company Picture Banner above company name */}
         <div className="relative h-36 w-full overflow-hidden rounded-sm bg-neutral-100 border border-neutral-200/40 mb-4">
-          <img
-            src={startup.bannerImage || getStartupImage(startup)}
-            alt={startup.name}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-            referrerPolicy="no-referrer"
-          />
+          {startup.bannerImage ? (
+            <img
+              src={startup.bannerImage}
+              alt={startup.name}
+              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              referrerPolicy="no-referrer"
+            />
+          ) : (
+            <div className="h-full w-full bg-gradient-to-br from-neutral-100 to-neutral-200" />
+          )}
           {/* Industry badge floating on top right of the picture */}
           {userEmail && (
             <button

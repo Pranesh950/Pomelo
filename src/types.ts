@@ -16,6 +16,7 @@ export interface Startup {
   creatorEmail?: string;
   logoImage?: string;
   bannerImage?: string;
+  bannerAttribution?: string;
   stars?: { [email: string]: string };
 }
 
@@ -94,26 +95,19 @@ export interface StartupProfile {
   integrationEcosystem: Array<{ name: string; description: string; integrationType: string }>;
 
   techStack: Array<{ category: string; technologies: string[]; plainEnglishExplanation: string }>;
+  proprietaryTech: Array<{
+    name: string;
+    description: string;
+    category: string;
+    keySpecs?: string;
+    differentiators?: string;
+    plainEnglishExplanation: string;
+  }>;
   coreIP: {
     patents: Array<{ title: string; status: string; url?: string }>;
     proprietarySystems: string[];
     keyClaims: string[];
     plainLanguageSummary: string;
-  };
-  rdPosture: {
-    approach: string;
-    openSourceContributions: string[];
-    researchPublications: string[];
-    universityPartnerships: string[];
-    rdHeadcount: string;
-    rdBudget: string;
-  };
-  engineeringSignal: {
-    headcount: string;
-    growthRate: string;
-    notableHires: string[];
-    notableDepartures: string[];
-    hiringVelocity: string;
   };
   differentiationFlags: { technicallyNovel: string[]; commerciallyPositioned: string[]; summarySentence: string };
 
@@ -201,6 +195,7 @@ export interface StartupProfile {
   }>;
 
   jobs: string;
+  adminEdits?: Array<{ note: string; timestamp: string; editor?: string }>;
 }
 
 export interface PendingSubmission {

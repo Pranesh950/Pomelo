@@ -9,6 +9,32 @@ import * as cheerio from "cheerio";
 
 dotenv.config();
 
+// Firebase Admin SDK — write to Firestore examples collection
+const SERVICE_ACCOUNT_PATH = path.join(process.cwd(), "firebase-service-account.json");
+let firestoreDb: any = null;
+async function initFirebase() {
+  try {
+    const admin = await import("firebase-admin");
+    if (admin.getApps().length === 0) {
+      if (fs.existsSync(SERVICE_ACCOUNT_PATH)) {
+        const serviceAccount = JSON.parse(fs.readFileSync(SERVICE_ACCOUNT_PATH, "utf-8"));
+        admin.initializeApp({ credential: admin.cert(serviceAccount) });
+        console.log("[Firebase] Initialized with service account.");
+      } else {
+        admin.initializeApp({ projectId: "startupwiki-bf552" });
+        console.log("[Firebase] Initialized with default credentials.");
+      }
+    }
+    const { getFirestore } = await import("firebase-admin/firestore");
+    firestoreDb = getFirestore();
+    firestoreDb.settings({ ignoreUndefinedProperties: true });
+    console.log("[Firebase] Firestore ready.");
+  } catch (e: any) {
+    console.warn("[Firebase] Not available — skipping Firestore writes:", e.message);
+  }
+}
+initFirebase();
+
 const GROUNDING_KNOWLEDGE_BASE: Record<string, any> = {
   "stripe": {
     logoEmoji: "💳",
@@ -689,7 +715,10 @@ async function callOpenRouter(options: {
     const fallbackModels = [
       favModel,
       "openrouter/owl-alpha",
-      "openrouter/free"
+      "openrouter/free",
+      "openai/gpt-4o-mini",
+      "anthropic/claude-3-5-haiku",
+      "meta-llama/llama-3.2-3b-instruct"
     ].filter((m, i, a) => a.indexOf(m) === i && m && m.trim() !== "");
     const allKeys = [primaryKey, backupKey].filter((k): k is string => !!k);
     const attempts: { key: string; label: string; model: string }[] = [];
@@ -1429,6 +1458,15 @@ function sanitizeStartupProfile(raw: any): any {
     techStack: safeArr(raw.techStack).map((t: any) => ({
       category: safeStr(t.category, ""),
       technologies: safeStrArr(t.technologies),
+      plainEnglishExplanation: safeStr(t.plainEnglishExplanation, ""),
+    })),
+    proprietaryTech: safeArr(raw.proprietaryTech).map((p: any) => ({
+      name: safeStr(p.name, ""),
+      description: safeStr(p.description, ""),
+      category: safeStr(p.category, ""),
+      keySpecs: safeStr(p.keySpecs, ""),
+      differentiators: safeStr(p.differentiators, ""),
+      plainEnglishExplanation: safeStr(p.plainEnglishExplanation, ""),
     })),
     coreIP: {
       patents: safeArr(s(raw.coreIP, "patents", [])).map((p: any) => ({
@@ -1438,18 +1476,6 @@ function sanitizeStartupProfile(raw: any): any {
       })),
       proprietarySystems: safeStrArr(s(raw.coreIP, "proprietarySystems", [])),
       keyClaims: safeStrArr(s(raw.coreIP, "keyClaims", [])),
-    },
-    rdPosture: {
-      approach: safeStr(s(raw.rdPosture, "approach", ""), "Internal"),
-      openSourceContributions: safeStrArr(s(raw.rdPosture, "openSourceContributions", [])),
-      researchPublications: safeStrArr(s(raw.rdPosture, "researchPublications", [])),
-      universityPartnerships: safeStrArr(s(raw.rdPosture, "universityPartnerships", [])),
-    },
-    engineeringSignal: {
-      headcount: safeStr(s(raw.engineeringSignal, "headcount", ""), "—"),
-      growthRate: safeStr(s(raw.engineeringSignal, "growthRate", ""), "—"),
-      notableHires: safeStrArr(s(raw.engineeringSignal, "notableHires", [])),
-      notableDepartures: safeStrArr(s(raw.engineeringSignal, "notableDepartures", [])),
     },
     differentiationFlags: {
       technicallyNovel: safeStrArr(s(raw.differentiationFlags, "technicallyNovel", [])),
@@ -1556,6 +1582,7 @@ function sanitizeStartupProfile(raw: any): any {
       verified: safeBool(s.verified, false),
     })),
     jobs: safeStr(raw.jobs, ""),
+    schemaVersion: 1,
   };
 }
 
@@ -1742,43 +1769,9 @@ async function runWebSearch(query: string, tempId?: string): Promise<string> {
     console.error("[Research Engine] Live DuckDuckGo Web Engine attempt failed or was rate-limited:", ddgErr.message || ddgErr);
   }
 
-  // High-fidelity fallback LLM-driven Google search engine simulation
-  try {
-    console.log(`[Research Engine] Fallback simulation of Google Index for: "${query}"`);
-    const prompt = `You are a high-fidelity automated Search Engine API (similar to Google / Serper / Exa).
-Based on your deep factual parameters and public index archives, generate exactly 3 to 4 hyper-realistic organic search target results matching this live query term.
-Do NOT output conversation, do NOT output markdown formatting around the fields, just output the results directly.
-
-CRITICAL ANTI-HALLUCINATION RULE FOR PUBLIC LISTINGS:
-You MUST NEVER invent or hallucinate a stock ticker, IPO listing, stock exchange symbol (e.g. NYSE, NASDAQ, London Stock Exchange), or active public SEC filings for any private startup, modern project, or emerging company (e.g. "Enjamb labs", "Cluely", etc.). Only output a public stock ticker if the query target is a globally verified, household-name public corporation with actual public shares traded (e.g. Apple, Microsoft, NVIDIA, Coca-Cola). If the company is a private startup, private venture, or unknown entity, your simulated search snippets MUST accurately reflect that it is private, has no stock ticker, and does not have an IPO.
-
-For each result, supply:
-- Title: (A realistic, professional search-result page title)
-- URL: (A realistic, plausible corporate, media, LinkedIn, or directory URL)
-- Snippet: (A detailed, factual 2-3 sentence overview containing verified, highly accurate real-world dates, names, or metrics corresponding to the query)
-
-Query Target: "${query}"
-
-Output Format:
-Result 1:
-Title: [title]
-URL: [url]
-Snippet: [snippet]
-
-Result 2:
-...`;
-
-    return await callOpenRouter({
-      userPrompt: prompt,
-      systemPrompt: "You are the automated Google Search Result Web Crawler engine.",
-      temperature: 0.1,
-      maxTokens: 1000,
-      tempId
-    });
-  } catch (err: any) {
-    console.error("[Research Engine] Fallback search crawler simulation failed:", err);
-    return `No search results could be retrieved. Web crawled data is scarce for query: "${query}"`;
-  }
+  // Fallback: return empty results rather than fabricating search URLs
+  console.log(`[Research Engine] No live search available for: "${query}" — returning empty results.`);
+  return `Search results unavailable for query: "${query}". Live search (Serper or DuckDuckGo) was not available. No fabricated or simulated results were generated.`;
 }
 
 /**
@@ -1939,7 +1932,7 @@ function registerProgressLog(
 }
 
 app.post("/api/startups", async (req, res) => {
-  const { name, industry, tagline, elevatorPitch, foundedYear, location, founders, websiteUrl, answers, skipClarification, tempId } = req.body;
+  const { name, industry, tagline, elevatorPitch, foundedYear, location, founders, websiteUrl, answers, skipClarification, tempId, suggestionId } = req.body;
 
   if (!name || !industry) {
     return res.status(400).json({ error: "Name and sector/industry are required." });
@@ -2161,11 +2154,11 @@ Do not output any introductory or concluding pleasantries. Just output the decis
       });
       broadcastStream(tempId, "agent", { agent: "Agent-1", content: "Agent-1: Fact Finder & Auditor — running web research scans..." });
 
-      const qPeople = `"${name}" founders cofounders partners profiles timeline history founded date year site:linkedin.com OR site:crunchbase.com`;
-      const qFinancing = `"${name}" funding round investment capital raised corporate office locations headquarters employee headcount site:crunchbase.com OR site:techcrunch.com`;
-      const qProductBusiness = `"${name}" product core feature suite active platform customer use case pricing model cost subscription revenue charging monetizing`;
-      const qMarketNews = `"${name}" market size target audience competitors alternatives rivals CEO founder Executive interview press release news`;
-      const qJobs = `"${name}" hiring "careers" active jobs openings positions "remote" location softare engineer product manager greenhouse lever site:linkedin.com/jobs site:glassdoor.com`;
+      const qPeople = `"${name}" founders cofounders ceo executive team founded date year site:sec.gov OR site:opencorporates.com OR site:bloomberg.com`;
+      const qFinancing = `"${name}" funding round investment capital raised corporate office headquarters employee count site:sec.gov OR site:bloomberg.com OR site:techcrunch.com`;
+      const qProductBusiness = `"${name}" product core feature suite platform customer use case pricing model cost subscription revenue`;
+      const qMarketNews = `"${name}" market size target audience competitors alternatives rivals CEO interview press release news`;
+      const qJobs = `"${name}" hiring careers jobs openings positions remote software engineer product manager`;
 
       let searchTasks: Promise<string>[] = [
         runWebSearch(qPeople, tempId),
@@ -2567,9 +2560,8 @@ Output valid JSON only — no markdown, no comments, no explanation.
   "integrationEcosystem": ["integration name"],
 
   "techStack": [{"category": "Languages", "technologies": ["Python", "Go"]}, {"category": "Infrastructure", "technologies": ["AWS", "Kubernetes"]}],
+  "proprietaryTech": [{"name": "Proprietary System Name", "description": "What it does and why it's unique", "category": "hardware / software / infrastructure", "keySpecs": "Key specs if relevant", "differentiators": "What makes it unique vs off-the-shelf"}],
   "coreIP": {"patents": [{"title": "patent title", "status": "granted / filed", "url": "URL or ''"}], "proprietarySystems": ["system name"], "keyClaims": ["key algorithmic claim"]},
-  "rdPosture": {"approach": "internal / acquired / hybrid", "openSourceContributions": ["project name"], "researchPublications": ["paper title"], "universityPartnerships": ["university name"]},
-  "engineeringSignal": {"headcount": "e.g. 300 eng out of 1,200 total", "growthRate": "e.g. '+40% YoY'", "notableHires": ["Name, Previous Company"], "notableDepartures": ["Name, Previous Title"]},
   "differentiationFlags": {"technicallyNovel": ["real technical novelty"], "commerciallyPositioned": ["how it's marketed as novel"]},
 
   "marketSize": {"tam": "$XB", "sam": "$XB", "som": "$XB"},
@@ -2681,6 +2673,7 @@ Output valid JSON only — no markdown, no comments, no explanation.
       id: finalId,
       name,
       industry,
+      schemaVersion: 1,
       tagline: tagline || h.tagline || (generatedProfile.about || "").substring(0, 50) + "...",
       elevatorPitch: normalizedElevatorPitch,
       logoEmoji: h.logo || "🚀",
@@ -2713,8 +2706,34 @@ Output valid JSON only — no markdown, no comments, no explanation.
     existingList.push(newStartup);
     writeStartups(existingList);
 
+    if (firestoreDb) {
+      firestoreDb.collection("startups").doc(newStartup.id).set({
+        ...newStartup,
+        schemaVersion: 1,
+        createdBy: "batch-generator",
+        creatorEmail: "batch@generator",
+      }).then(() => {
+        console.log(`[Firebase] Wrote ${newStartup.id} to examples collection.`);
+      }).catch((e: any) => {
+        console.warn(`[Firebase] Failed to write ${newStartup.id} to examples:`, e.message);
+      });
+    }
+
     broadcastStream(tempId, "profile", { profile: newStartup });
     broadcastStream(tempId, "done", {});
+    if (suggestionId) {
+      try {
+        const allSuggestions = readSuggestions();
+        const sugIdx = allSuggestions.findIndex(s => s.id === suggestionId);
+        if (sugIdx !== -1 && allSuggestions[sugIdx].status !== "completed") {
+          allSuggestions[sugIdx].status = "completed";
+          allSuggestions[sugIdx].startupId = newStartup.id;
+          writeSuggestions(allSuggestions);
+        }
+      } catch (e) {
+        console.error("Failed to auto-complete suggestion:", e);
+      }
+    }
     setTimeout(() => {
       closeStream(tempId);
       preferredProviderForPipeline.delete(tempId);
@@ -2755,9 +2774,8 @@ Output valid JSON only — no markdown, no comments, no explanation.
       pricingModel: "Not disclosed",
       integrationEcosystem: [],
       techStack: [],
+      proprietaryTech: [],
       coreIP: { patents: [], proprietarySystems: [], keyClaims: [] },
-      rdPosture: { approach: "Internal", openSourceContributions: [], researchPublications: [], universityPartnerships: [] },
-      engineeringSignal: { headcount: "—", growthRate: "—", notableHires: [], notableDepartures: [] },
       differentiationFlags: { technicallyNovel: [], commerciallyPositioned: [] },
       marketSize: { tam: "Not disclosed", sam: "Not disclosed", som: "Not disclosed" },
       marketDrivers: [],
@@ -2806,6 +2824,7 @@ Output valid JSON only — no markdown, no comments, no explanation.
       id: tempId ? `fallback_${tempId}` : `fallback_${Date.now()}`,
       name,
       industry: industry || "Technology",
+      schemaVersion: 1,
       tagline: tagline || h.tagline || "Emerging Startup",
       elevatorPitch: elevatorPitch || "",
       logoEmoji: h.logo || "🚀",
@@ -2821,6 +2840,19 @@ Output valid JSON only — no markdown, no comments, no explanation.
     broadcastStream(tempId, "agent", { agent: "System Orchestrator", content: "⚠️ Generation completed with partial data — some fields used fallback values." });
     broadcastStream(tempId, "profile", { profile: fallbackStartup });
     broadcastStream(tempId, "done", {});
+    if (suggestionId) {
+      try {
+        const allSuggestions = readSuggestions();
+        const sugIdx = allSuggestions.findIndex(s => s.id === suggestionId);
+        if (sugIdx !== -1 && allSuggestions[sugIdx].status !== "completed") {
+          allSuggestions[sugIdx].status = "completed";
+          allSuggestions[sugIdx].startupId = fallbackStartup.id;
+          writeSuggestions(allSuggestions);
+        }
+      } catch (e) {
+        console.error("Failed to auto-complete suggestion (fallback):", e);
+      }
+    }
     setTimeout(() => {
       closeStream(tempId);
       preferredProviderForPipeline.delete(tempId);
@@ -2956,12 +2988,34 @@ app.post("/api/startups/:id/save", async (req, res) => {
     }
 
     const cleanedData = stripImageDataUrls(updatedData);
+    cleanedData.profile = { ...cleanedData.profile, schemaVersion: 1 };
     list[index] = { ...list[index], ...cleanedData, id, lastUpdated: new Date().toISOString() };
     writeStartups(list);
     res.json({ success: true, startup: list[index] });
   } catch (err: any) {
     console.error("[Save Startup] Error:", err);
     res.status(500).json({ error: getErrorMessage(err) || "Failed to save startup." });
+  }
+});
+
+// 7b. Schema migration — label all existing profiles with schemaVersion: 1
+app.post("/api/migrate/schema-v1", async (req, res) => {
+  try {
+    const list = readStartups();
+    let count = 0;
+    for (let i = 0; i < list.length; i++) {
+      if (!list[i].schemaVersion) {
+        list[i].schemaVersion = 1;
+        count++;
+      }
+      if (list[i].profile && !list[i].profile.schemaVersion) {
+        list[i].profile.schemaVersion = 1;
+      }
+    }
+    writeStartups(list);
+    res.json({ migrated: count, total: list.length });
+  } catch (err: any) {
+    res.status(500).json({ error: getErrorMessage(err) || "Migration failed." });
   }
 });
 
@@ -3190,7 +3244,7 @@ app.post("/api/suggestions/:id/generate", async (req, res) => {
 // Admin chat endpoint — fast, with web search, non-streaming
 app.post("/api/startups/:id/chat", async (req, res) => {
   try {
-    const { message, profile } = req.body;
+    const { message } = req.body;
     const { id } = req.params;
     if (!message) return res.status(400).json({ error: "Message is required." });
 
@@ -3198,47 +3252,108 @@ app.post("/api/startups/:id/chat", async (req, res) => {
     const index = list.findIndex((s: any) => s.id === id);
     if (index === -1) return res.status(404).json({ error: "Startup not found." });
     const startup = list[index];
-    const currentProfile = profile || startup.profile || {};
+    const p = startup.profile || {};
 
     const webSearchPromise = runWebSearch(`${startup.name} ${message}`).catch(() => "");
     const timeoutPromise = new Promise<string>(resolve => setTimeout(() => resolve(""), 4000));
     const webContext = await Promise.race([webSearchPromise, timeoutPromise]);
 
-    const prompt = `You are an article editor for "${startup.name}" (${startup.industry}).
+    const profileSummary = {
+      name: startup.name,
+      tagline: startup.tagline,
+      industry: startup.industry,
+      header: p.header,
+      theTake: p.theTake?.slice(0, 500),
+      about: p.about?.slice(0, 1000),
+      fundingRounds: (p.fundingRounds || []).map((r: any) => ({ roundType: r.roundType, amount: r.amount, date: r.date, leadInvestors: r.leadInvestors })),
+      products: (p.products || []).map((pr: any) => ({ name: pr.name, description: pr.description?.slice(0, 200) })),
+      investors: (p.investorCards || []).map((i: any) => i.firmName),
+      marketSize: p.marketSize,
+      competitors: (p.competitiveMatrix || []).map((c: any) => ({ name: c.name, keyDifferentiator: c.keyDifferentiator })),
+      revenueStatus: p.revenueStatus,
+      gtmMotion: p.gtmMotion?.slice(0, 300),
+      pricingModel: p.pricingModel?.slice(0, 300),
+      leadership: (p.leadership || []).map((l: any) => ({ name: l.name, title: l.title })),
+      techStack: p.techStack,
+    };
 
-Admin: "${message}"
+    const prompt = `You are a helpful AI assistant and profile editor for "${startup.name}" (${startup.industry}). You have access to edit the startup's profile data.
 
-Current profile JSON:
-${JSON.stringify(currentProfile, null, 2)}
+The admin says: "${message}"
+
+Current profile summary:
+${JSON.stringify(profileSummary, null, 2)}
 
 ${webContext ? `Web research:\n${webContext}` : ""}
 
-Output ONLY valid JSON: {"response": "short note to admin", "updatedProfile": <full updated profile or null>}
+Based on their request, you can either:
+A) Make changes to the profile, OR
+B) Just have a conversation and answer questions without changing anything.
+
+Output ONLY valid JSON with this structure:
+{
+  "response": "Your natural reply to the admin. Be conversational and helpful. If you made changes, say what you changed. If you're just chatting, respond naturally.",
+  "fields": {
+    "theTake": "new text or null if unchanged",
+    "about": "new text or null if unchanged",
+    "gtmMotion": "new text or null if unchanged",
+    "pricingModel": "new text or null if unchanged",
+    "header.stage": "new value or null if unchanged",
+    "header.employeeCount": "new value or null if unchanged",
+    "revenueStatus": {"text": "...", "source": "..."} or null if unchanged,
+    "marketSize": {"tam": "...", "sam": "...", "som": "..."} or null if unchanged
+  }
+}
 
 Rules:
-- Only change relevant sections. Keep rest intact.
-- Use web research for accurate info.
-- If no changes, set updatedProfile to null.
-- Keep "response" to 1-3 sentences.`;
+- If the admin asks YOU a question (not about editing), just respond in "response" and set "fields" to null or {}.
+- If they ask for changes, set "fields" with ONLY the fields being changed. Set unchanged fields to null.
+- Be conversational. Say things like "I've updated the tagline to..." or "Looking at the data, here's what I found..."
+- You can set any dot-notation profile path, not just the ones listed above.`;
 
     const raw = await callOpenRouter({
       userPrompt: prompt,
-      systemPrompt: "You are a precise article editor. Output ONLY valid JSON with 'response' and 'updatedProfile' fields.",
+      systemPrompt: `You are a conversational AI assistant and profile editor for "${startup.name}". Be helpful and natural. Output ONLY valid JSON with "response" (string) and optional "fields" (object of dot-notation profile paths to new values). If no changes needed, set "fields" to null or omit it.`,
       responseJson: true,
-      temperature: 0.3,
-      maxTokens: 2048,
+      temperature: 0.5,
+      maxTokens: 4096,
     });
 
     const parsed = (() => { try { return JSON.parse(raw || "{}"); } catch { return null; } })();
+    let updated = false;
 
-    if (parsed?.updatedProfile && typeof parsed.updatedProfile === "object") {
-      startup.profile = parsed.updatedProfile;
-      startup.lastUpdated = new Date().toISOString();
-      list[index] = startup;
-      writeStartups(list);
+    if (parsed?.fields && typeof parsed.fields === "object") {
+      function deepSet(obj: any, path: string, value: any) {
+        if (value === null || value === undefined) return;
+        const keys = path.split(".");
+        let current = obj;
+        for (let i = 0; i < keys.length - 1; i++) {
+          if (!current[keys[i]] || typeof current[keys[i]] !== "object") current[keys[i]] = {};
+          current = current[keys[i]];
+        }
+        current[keys[keys.length - 1]] = value;
+      }
+      for (const [path, value] of Object.entries(parsed.fields)) {
+        if (value !== null && value !== undefined) {
+          deepSet(startup, `profile.${path}`, value);
+          updated = true;
+        }
+      }
+      if (updated) {
+        startup.lastUpdated = new Date().toISOString();
+        if (startup.profile) startup.profile.schemaVersion = 1;
+        list[index] = startup;
+        writeStartups(list);
+        console.log(`[Admin Chat] Applied ${Object.keys(parsed.fields).filter(k => parsed.fields[k] != null).length} field update(s) to ${startup.name}`);
+      }
     }
 
-    res.json({ response: parsed?.response || "Done.", updatedProfile: !!parsed?.updatedProfile });
+    const reply = parsed?.response || "Done. Refresh the page to see changes.";
+    if (updated) {
+      res.json({ response: reply + " Refresh to apply changes.", updated: true });
+    } else {
+      res.json({ response: reply, updated: false });
+    }
   } catch (err: any) {
     console.error("[Admin Chat Error]:", err);
     res.status(500).json({ error: getErrorMessage(err) || "Chat processing failed." });

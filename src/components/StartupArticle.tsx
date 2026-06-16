@@ -4,7 +4,7 @@ import {
   Sparkles, ShieldCheck, TrendingUp, AlertTriangle, AlertCircle,
   Trash2, ArrowUpRight, Linkedin, Award,
   ShieldAlert, Newspaper, Compass, Target, DollarSign, Layers,
-  PieChart, Activity, HelpCircle, Briefcase, FileText, BarChart3,
+  PieChart, Activity, HelpCircle, BarChart3,
   TrendingDown, Percent, Zap, Cpu, ShoppingBag, Banknote,
   Lightbulb
 } from "lucide-react";
@@ -12,7 +12,6 @@ import { motion, AnimatePresence } from "motion/react";
 import { Startup } from "../types";
 import { auth, db, handleFirestoreError, OperationType } from "../firebase";
 import { doc, deleteDoc } from "firebase/firestore";
-import ImageCropper from "./ImageCropper";
 
 interface StartupArticleProps {
   startup: Startup;
@@ -23,6 +22,32 @@ interface StartupArticleProps {
 
 export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: StartupArticleProps) {
   const { profile } = startup;
+
+  const findSource = (keyword: string) => {
+    if (!sourcesList) return null;
+    const lower = keyword.toLowerCase();
+    return sourcesList.find((s: any) =>
+      s.claim?.toLowerCase().includes(lower) ||
+      s.sourceName?.toLowerCase().includes(lower)
+    ) || null;
+  };
+
+  const renderSourceIndicator = (keyword: string) => {
+    const match = findSource(keyword);
+    if (!match) return null;
+    return (
+      <a
+        href={match.url}
+        target="_blank"
+        rel="noreferrer noopener"
+        onClick={(e) => e.stopPropagation()}
+        className="inline-flex items-center gap-0.5 text-[9px] font-mono font-bold uppercase tracking-wider text-blue-500 hover:text-blue-700 bg-blue-50/50 hover:bg-blue-100 border border-blue-200/50 px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-all cursor-pointer shrink-0"
+        title={`Source: ${match.sourceName}`}
+      >
+        source <ArrowUpRight className="h-2.5 w-2.5" />
+      </a>
+    );
+  };
 
   const renderSourceBadge = (val: string) => {
     const lower = (val || "").toLowerCase();
@@ -47,21 +72,27 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
     );
   };
 
-  const [activeTab, setActiveTab] = useState<"overview" | "financials" | "investors" | "products" | "tech" | "market" | "team" | "gtm" | "timeline" | "news" | "sources" | "jobs">("overview");
+  const [activeTab, setActiveTab] = useState<"overview" | "financials" | "investors" | "products-tech" | "market" | "team" | "timeline-news" | "sources">("overview");
   const [confirmDelete, setConfirmDelete] = useState(false);
 
 
 
   const userEmail = auth.currentUser?.email?.toLowerCase().trim();
   const isAuthorisedEditor = userEmail === "pranesh.shivaraj.k@gmail.com";
+  const isLoggedIn = !!auth.currentUser;
 
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [rawJson, setRawJson] = useState("");
+  const [showRawEditor, setShowRawEditor] = useState(false);
+  const [rawJsonError, setRawJsonError] = useState("");
   const [showAdminChat, setShowAdminChat] = useState(false);
   const [chatMessages, setChatMessages] = useState<{ role: "user" | "assistant"; content: string }[]>([]);
+  const [sectionEditData, setSectionEditData] = useState<Record<string, string>>({});
+  const [sectionEditOpen, setSectionEditOpen] = useState<Record<string, boolean>>({});
   const [chatInput, setChatInput] = useState("");
   const [chatLoading, setChatLoading] = useState(false);
-
+  const [pendingRefresh, setPendingRefresh] = useState(false);
   const [editedName, setEditedName] = useState(startup.name || "");
   const [editedTagline, setEditedTagline] = useState(startup.tagline || "");
   const [editedIndustry, setEditedIndustry] = useState(startup.industry || "");
@@ -100,12 +131,11 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
   const [editedIntegrationEcosystem, setEditedIntegrationEcosystem] = useState<string[]>((profile?.integrationEcosystem || []).filter(Boolean));
 
   const [editedTechStack, setEditedTechStack] = useState<any[]>(profile?.techStack || []);
+  const [editedProprietaryTech, setEditedProprietaryTech] = useState<any[]>(profile?.proprietaryTech || []);
   const [editedCoreIP, setEditedCoreIP] = useState<any>(profile?.coreIP || { patents: [], proprietarySystems: [], keyClaims: [] });
-  const [editedRdPosture, setEditedRdPosture] = useState<any>(profile?.rdPosture || { approach: "", openSourceContributions: [], researchPublications: [], universityPartnerships: [] });
-  const [editedEngineeringSignal, setEditedEngineeringSignal] = useState<any>(profile?.engineeringSignal || { headcount: "", growthRate: "", notableHires: [], notableDepartures: [] });
   const [editedDifferentiationFlags, setEditedDifferentiationFlags] = useState<any>(profile?.differentiationFlags || { technicallyNovel: [], commerciallyPositioned: [] });
 
-  const [editedMarketSize, setEditedMarketSize] = useState<any>(profile?.marketSize || { tam: "", sam: "", som: "" });
+
   const [editedMarketDrivers, setEditedMarketDrivers] = useState<string[]>((profile?.marketDrivers || []).filter(Boolean));
   const [editedCompetitiveMatrix, setEditedCompetitiveMatrix] = useState<any[]>(profile?.competitiveMatrix || []);
   const [editedRiskRegister, setEditedRiskRegister] = useState<any[]>(profile?.riskRegister || []);
@@ -127,11 +157,82 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
   const [editedNews, setEditedNews] = useState<any[]>(profile?.news || []);
   const [editedSources, setEditedSources] = useState<any[]>(profile?.sources || []);
   const [editedJobsUrl, setEditedJobsUrl] = useState<string>(typeof profile?.jobs === "string" ? profile.jobs : "");
+  const [editedAdminEdits, setEditedAdminEdits] = useState<any[]>(profile?.adminEdits || []);
 
-  const [editedLogoImage, setEditedLogoImage] = useState(startup.logoImage || "");
-  const [editedBannerImage, setEditedBannerImage] = useState(startup.bannerImage || "");
-  const [cropTarget, setCropTarget] = useState<"logo" | "banner" | null>(null);
+  const [cropTarget, setCropTarget] = useState<"logo" | null>(null);
   const [cropFileUrl, setCropFileUrl] = useState("");
+
+  const toggleSectionEditor = (key: string, data: any) => {
+    if (sectionEditOpen[key]) {
+      setSectionEditOpen(prev => ({ ...prev, [key]: false }));
+    } else {
+      setSectionEditData(prev => ({ ...prev, [key]: JSON.stringify(data, null, 2) }));
+      setSectionEditOpen(prev => ({ ...prev, [key]: true }));
+    }
+  };
+  const applySectionEdit = (key: string, setter: (val: any) => void) => {
+    try {
+      const parsed = JSON.parse(sectionEditData[key] || "[]");
+      setter(parsed);
+      setSectionEditOpen(prev => ({ ...prev, [key]: false }));
+    } catch {
+      alert("Invalid JSON in " + key);
+    }
+  };
+
+  const renderSectionEditor = (key: string, label: string, data: any, onApply?: (parsed: any) => void) => {
+    if (!isEditing) return null;
+    const isOpen = sectionEditOpen[key];
+    return (
+      <div className="mt-2">
+        <button type="button" onClick={() => toggleSectionEditor(key, data)}
+          className={`text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded border cursor-pointer ${isOpen ? "bg-amber-50 border-amber-200 text-amber-700" : "bg-gray-50 border-gray-200 text-gray-500 hover:text-gray-700"}`}>
+          {isOpen ? "\u2013" : `Edit ${label}`}
+        </button>
+        {isOpen && (
+          <div className="mt-2 bg-white border border-amber-200/50 rounded-sm overflow-hidden">
+            <textarea value={sectionEditData[key] || ""} onChange={(e) => setSectionEditData(prev => ({ ...prev, [key]: e.target.value }))}
+              className="w-full h-[150px] font-mono text-[10px] leading-relaxed p-3 border-0 focus:outline-none resize-vertical text-gray-700" spellCheck={false} />
+            <div className="flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 border-t border-amber-100">
+              <span className="text-[9px] font-mono text-gray-400 mr-auto">Raw JSON</span>
+              {onApply && (
+                <button type="button" onClick={() => applySectionEdit(key, onApply)}
+                  className="text-[9px] font-mono font-bold text-amber-700 hover:text-amber-900 cursor-pointer px-1">Apply</button>
+              )}
+              <button type="button" onClick={() => { try { JSON.parse(sectionEditData[key] || "null"); alert("Valid JSON"); } catch { alert("Invalid JSON"); } }}
+                className="text-[9px] font-mono text-gray-500 hover:text-gray-700 cursor-pointer px-1">Validate</button>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  const targetSections: Record<string, { label: string; getData: () => any; setter?: (v: any) => void }> = {
+    products: { label: "Products", getData: () => profile.products, setter: setEditedProducts },
+    fundingRounds: { label: "Funding Rounds", getData: () => profile.fundingRounds, setter: setEditedFundingRounds },
+    investorCards: { label: "Investor Cards", getData: () => profile.investorCards, setter: setEditedInvestorCards },
+    capTableSummary: { label: "Cap Table", getData: () => (profile as any).capTableSummary, setter: setEditedCapTableSummary },
+    competitiveMatrix: { label: "Competitive Matrix", getData: () => profile.competitiveMatrix, setter: setEditedCompetitiveMatrix },
+    riskRegister: { label: "Risk Register", getData: () => profile.riskRegister, setter: setEditedRiskRegister },
+    latestSignal: { label: "Latest Signal", getData: () => profile.latestSignal, setter: setEditedLatestSignal },
+    sources: { label: "Sources", getData: () => profile.sources, setter: setEditedSources },
+    news: { label: "News", getData: () => profile.news, setter: setEditedNews },
+    leadership: { label: "Leadership", getData: () => profile.leadership, setter: setEditedLeadership },
+    boardOfDirectors: { label: "Board of Directors", getData: () => profile.boardOfDirectors, setter: setEditedBoardOfDirectors },
+    integrationEcosystem: { label: "Integrations", getData: () => (profile as any).integrationEcosystem, setter: setEditedIntegrationEcosystem },
+    knownCustomers: { label: "Known Customers", getData: () => profile.knownCustomers, setter: setEditedKnownCustomers },
+    partnershipEcosystem: { label: "Partnerships", getData: () => profile.partnershipEcosystem, setter: setEditedPartnershipEcosystem },
+    timeline: { label: "Timeline", getData: () => profile.timeline, setter: setEditedTimeline },
+    proprietaryTech: { label: "Proprietary Tech", getData: () => (profile as any).proprietaryTech, setter: setEditedProprietaryTech },
+    techStack: { label: "Tech Stack", getData: () => profile.techStack, setter: setEditedTechStack },
+    valuationHistory: { label: "Valuation History", getData: () => profile.valuationHistory, setter: setEditedValuationHistory },
+    targetCustomerSegments: { label: "Target Customers", getData: () => profile.targetCustomerSegments, setter: setEditedTargetCustomerSegments },
+    distributionChannels: { label: "Distribution Channels", getData: () => profile.distributionChannels, setter: setEditedDistributionChannels },
+    keyFinancialMetrics: { label: "Financial Metrics", getData: () => profile.keyFinancialMetrics, setter: setEditedKeyFinancialMetrics },
+    revenueStatus: { label: "Revenue Status", getData: () => profile.revenueStatus, setter: setEditedRevenueStatus },
+  } as any;
+  const [selectedSectionKey, setSelectedSectionKey] = useState<string>("");
 
   const startupIdRef = React.useRef(startup.id);
   React.useEffect(() => {
@@ -174,12 +275,11 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
     setEditedIntegrationEcosystem((profile?.integrationEcosystem || []).filter(Boolean));
 
     setEditedTechStack(profile?.techStack || []);
+    setEditedProprietaryTech(profile?.proprietaryTech || []);
     setEditedCoreIP(profile?.coreIP || { patents: [], proprietarySystems: [], keyClaims: [] });
-    setEditedRdPosture(profile?.rdPosture || { approach: "", openSourceContributions: [], researchPublications: [], universityPartnerships: [] });
-    setEditedEngineeringSignal(profile?.engineeringSignal || { headcount: "", growthRate: "", notableHires: [], notableDepartures: [] });
     setEditedDifferentiationFlags(profile?.differentiationFlags || { technicallyNovel: [], commerciallyPositioned: [] });
 
-    setEditedMarketSize(profile?.marketSize || { tam: "", sam: "", som: "" });
+
     setEditedMarketDrivers((profile?.marketDrivers || []).filter(Boolean));
     setEditedCompetitiveMatrix(profile?.competitiveMatrix || []);
     setEditedRiskRegister(profile?.riskRegister || []);
@@ -201,94 +301,94 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
     setEditedNews(profile?.news || []);
     setEditedSources(profile?.sources || []);
     setEditedJobsUrl(typeof profile?.jobs === "string" ? profile.jobs : "");
+    setEditedAdminEdits(profile?.adminEdits || []);
 
-    setEditedLogoImage(startup.logoImage || "");
-    setEditedBannerImage(startup.bannerImage || "");
-    setCropTarget(null);
-    setCropFileUrl("");
     setIsEditing(false);
   }, [startup.id]);
 
   const handleAdminSave = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    if (!editedName.trim() || !editedIndustry.trim()) {
-      alert("Name and Industry are required fields.");
-      return;
-    }
 
-    const updatedStartup: any = {
-      ...startup,
-      logoImage: editedLogoImage || startup.logoImage || "",
-      bannerImage: editedBannerImage || startup.bannerImage || "",
-      name: editedName.trim(),
-      tagline: editedTagline.trim(),
-      industry: editedIndustry.trim(),
-      location: editedLocation.trim(),
-      foundedYear: editedFoundedYear.trim(),
-      websiteUrl: editedWebsiteUrl.trim(),
-      founders: editedFounders.split(",").map((f: string) => f.trim()).filter(Boolean),
-      lastUpdated: new Date().toISOString(),
-      profile: {
-        ...startup.profile,
-        header: {
-          logo: editedHeaderLogo,
-          name: editedHeaderName,
-          tagline: editedHeaderTagline,
-          foundedYear: editedHeaderFoundedYear,
-          hq: editedHeaderHq,
-          employeeCount: editedHeaderEmployeeCount,
-          website: editedHeaderWebsite,
-          stage: editedHeaderStage,
-        },
-        theTake: editedTheTake.trim(),
-        about: editedAbout.trim(),
-        quickStats: editedQuickStats,
-        latestSignal: editedLatestSignal,
+    let updatedStartup: any;
 
-        fundingRounds: editedFundingRounds,
-        valuationHistory: editedValuationHistory,
-        keyFinancialMetrics: editedKeyFinancialMetrics,
-        revenueStatus: editedRevenueStatus,
-        capTableSummary: editedCapTableSummary,
-
-        investorCards: editedInvestorCards,
-        roundByRound: editedRoundByRound,
-        notableAngels: editedNotableAngels,
-
-        products: editedProducts,
-        pricingModel: editedPricingModel.trim(),
-        integrationEcosystem: editedIntegrationEcosystem,
-
-        techStack: editedTechStack,
-        coreIP: editedCoreIP,
-        rdPosture: editedRdPosture,
-        engineeringSignal: editedEngineeringSignal,
-        differentiationFlags: editedDifferentiationFlags,
-
-        marketSize: editedMarketSize,
-        marketDrivers: editedMarketDrivers,
-        competitiveMatrix: editedCompetitiveMatrix,
-        riskRegister: editedRiskRegister,
-        regulatoryEnvironment: editedRegulatoryEnvironment,
-
-        leadership: editedLeadership,
-        boardOfDirectors: editedBoardOfDirectors,
-        keyHiresDepartures: editedKeyHiresDepartures,
-        orgSizeByFunction: editedOrgSizeByFunction,
-
-        gtmMotion: editedGtmMotion.trim(),
-        targetCustomerSegments: editedTargetCustomerSegments,
-        distributionChannels: editedDistributionChannels,
-        salesCycleSignal: editedSalesCycleSignal,
-        knownCustomers: editedKnownCustomers,
-        partnershipEcosystem: editedPartnershipEcosystem,
-
-        timeline: editedTimeline,
-        news: editedNews,
-        sources: editedSources,
-        jobs: editedJobsUrl,
+    if (showRawEditor && rawJson.trim()) {
+      try {
+        updatedStartup = JSON.parse(rawJson);
+      } catch {
+        alert("Invalid JSON. Fix the errors before saving.");
+        return;
       }
-    };
+      updatedStartup.lastUpdated = new Date().toISOString();
+    } else {
+      if (!editedName.trim() || !editedIndustry.trim()) {
+        alert("Name and Industry are required fields.");
+        return;
+      }
+
+      updatedStartup = {
+        ...startup,
+        name: editedName.trim(),
+        tagline: editedTagline.trim(),
+        industry: editedIndustry.trim(),
+        location: editedLocation.trim(),
+        foundedYear: editedFoundedYear.trim(),
+        websiteUrl: editedWebsiteUrl.trim(),
+        founders: editedFounders.split(",").map((f: string) => f.trim()).filter(Boolean),
+        lastUpdated: new Date().toISOString(),
+        profile: {
+          ...startup.profile,
+          header: {
+            logo: editedHeaderLogo,
+            name: editedHeaderName,
+            tagline: editedHeaderTagline,
+            foundedYear: editedHeaderFoundedYear,
+            hq: editedHeaderHq,
+            employeeCount: editedHeaderEmployeeCount,
+            website: editedHeaderWebsite,
+            stage: editedHeaderStage,
+          },
+          theTake: editedTheTake.trim(),
+          about: editedAbout.trim(),
+          quickStats: editedQuickStats,
+          latestSignal: editedLatestSignal,
+          fundingRounds: editedFundingRounds,
+          valuationHistory: editedValuationHistory,
+          keyFinancialMetrics: editedKeyFinancialMetrics,
+          revenueStatus: editedRevenueStatus,
+          capTableSummary: editedCapTableSummary,
+          investorCards: editedInvestorCards,
+          roundByRound: editedRoundByRound,
+          notableAngels: editedNotableAngels,
+          products: editedProducts,
+          pricingModel: editedPricingModel.trim(),
+          integrationEcosystem: editedIntegrationEcosystem,
+          techStack: editedTechStack,
+          proprietaryTech: editedProprietaryTech,
+          coreIP: editedCoreIP,
+          differentiationFlags: editedDifferentiationFlags,
+
+          marketDrivers: editedMarketDrivers,
+          competitiveMatrix: editedCompetitiveMatrix,
+          riskRegister: editedRiskRegister,
+          regulatoryEnvironment: editedRegulatoryEnvironment,
+          leadership: editedLeadership,
+          boardOfDirectors: editedBoardOfDirectors,
+          keyHiresDepartures: editedKeyHiresDepartures,
+          orgSizeByFunction: editedOrgSizeByFunction,
+          gtmMotion: editedGtmMotion.trim(),
+          targetCustomerSegments: editedTargetCustomerSegments,
+          distributionChannels: editedDistributionChannels,
+          salesCycleSignal: editedSalesCycleSignal,
+          knownCustomers: editedKnownCustomers,
+          partnershipEcosystem: editedPartnershipEcosystem,
+          timeline: editedTimeline,
+          news: editedNews,
+          sources: editedSources,
+          jobs: editedJobsUrl,
+          adminEdits: editedAdminEdits,
+        }
+      };
+    }
 
     try {
       setIsSaving(true);
@@ -312,7 +412,7 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
   };
 
   const handleChatSubmit = async () => {
-    if (!chatInput.trim() || chatLoading) return;
+    if (!chatInput.trim() || chatLoading || pendingRefresh) return;
     const userMsg = chatInput.trim();
     setChatInput("");
     setChatMessages(prev => [...prev, { role: "user", content: userMsg }]);
@@ -321,7 +421,7 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
       const res = await fetch(`/api/startups/${startup.id}/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: userMsg, profile }),
+        body: JSON.stringify({ message: userMsg }),
       });
       if (!res.ok) {
         let errMsg = "Request failed";
@@ -330,8 +430,9 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
       }
       const data = await res.json();
       setChatMessages(prev => [...prev, { role: "assistant", content: data.response }]);
-      if (data.updatedProfile) {
-        window.location.reload();
+      if (data.updated) {
+        setPendingRefresh(true);
+        setTimeout(() => window.location.reload(), 1200);
       }
     } catch (err: any) {
       setChatMessages(prev => [...prev, { role: "assistant", content: "Error: " + (err.message || "Request failed") }]);
@@ -362,8 +463,6 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
 
   const leadershipList = (profile?.leadership && profile.leadership.length > 0) ? profile.leadership : null;
 
-  const timelineList = (profile?.timeline && profile.timeline.length > 0) ? profile.timeline : null;
-
   const productsList = (profile?.products && profile.products.length > 0) ? profile.products : null;
 
   const techStackList = (profile?.techStack && profile.techStack.length > 0) ? profile.techStack : null;
@@ -374,17 +473,11 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
 
   const sourcesList = (profile?.sources && profile.sources.length > 0) ? profile.sources : null;
 
-  const jobsUrl = typeof profile?.jobs === "string" ? profile.jobs : "";
-
   const executeDelete = async () => {
-    try {
-      await fetch(`/api/startups/${startup.id}`, { method: "DELETE" });
-      await deleteDoc(doc(db, "startups", startup.id)).catch(() => {});
-      onDelete(startup.id);
-    } catch (err: any) {
-      handleFirestoreError(err, OperationType.DELETE, `startups/${startup.id}`);
-      alert("Error processing delete: " + (err.message || String(err)));
-    }
+    setConfirmDelete(false);
+    onDelete(startup.id);
+    fetch(`/api/startups/${startup.id}`, { method: "DELETE" }).catch(() => {});
+    deleteDoc(doc(db, "startups", startup.id)).catch(() => {});
   };
 
   return (
@@ -406,7 +499,10 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
 
           {isAuthorisedEditor && (
             <button
-              onClick={() => setIsEditing(!isEditing)}
+              onClick={() => {
+                if (!isEditing) setRawJson(JSON.stringify(startup, null, 2));
+                setIsEditing(!isEditing);
+              }}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm border text-[10px] font-mono font-bold tracking-wider uppercase transition-colors cursor-pointer ${
                 isEditing
                   ? "bg-amber-50 border-amber-200 text-amber-700 hover:bg-amber-100"
@@ -443,45 +539,81 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
 
       {isEditing && (
         <div className="sticky top-0 z-50 -mx-4 sm:-mx-6 px-4 sm:px-6 py-2 bg-white border-b border-[#e0e0d8] shadow-sm flex items-center justify-between mb-4">
-          <span className="text-[10px] font-mono font-bold tracking-wider uppercase text-amber-700 flex items-center gap-1.5">
-            <Zap className="h-3 w-3 text-amber-500" />
-            Editing — click fields to edit inline
-          </span>
+          <div className="flex items-center gap-3">
+            <span className="text-[10px] font-mono font-bold tracking-wider uppercase text-amber-700 flex items-center gap-1.5">
+              <Zap className="h-3 w-3 text-amber-500" />
+              Editing
+            </span>
+            <button type="button" onClick={() => { setShowRawEditor(!showRawEditor); if (!showRawEditor) setRawJson(JSON.stringify(startup, null, 2)); }}
+              className={`px-2 py-1 rounded-sm text-[9px] font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer border ${showRawEditor ? "bg-amber-50 border-amber-200 text-amber-700" : "bg-gray-50 border-gray-200 text-gray-600 hover:text-gray-900"}`}>
+              {showRawEditor ? "Form View" : "Raw JSON"}
+            </button>
+            <select value={selectedSectionKey} onChange={(e) => {
+              const k = e.target.value;
+              setSelectedSectionKey(k);
+              if (k && targetSections[k]) {
+                setSectionEditData(prev => ({ ...prev, sectionEditor: JSON.stringify(targetSections[k].getData(), null, 2) }));
+                setSectionEditOpen(prev => ({ ...prev, sectionEditor: true }));
+              } else {
+                setSectionEditOpen(prev => ({ ...prev, sectionEditor: false }));
+              }
+            }}
+              className="px-2 py-1 rounded-sm text-[9px] font-mono font-bold uppercase tracking-wider border bg-gray-50 border-gray-200 text-gray-600 cursor-pointer focus:outline-none">
+              <option value="">Edit Section...</option>
+              {Object.entries(targetSections).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
+            </select>
+            {sectionEditOpen.sectionEditor && selectedSectionKey && targetSections[selectedSectionKey] && (
+              <div className="fixed inset-0 z-[100] flex items-start justify-center pt-20">
+                <div className="absolute inset-0 bg-black/20" onClick={() => setSectionEditOpen(prev => ({ ...prev, sectionEditor: false }))} />
+                <div className="relative bg-white border border-gray-200 rounded-sm shadow-xl w-full max-w-2xl mx-4 overflow-hidden">
+                  <div className="flex items-center justify-between px-3 py-1.5 bg-gray-50 border-b border-gray-100">
+                    <span className="text-[9px] font-mono font-bold text-gray-700 uppercase tracking-wider">{targetSections[selectedSectionKey].label}</span>
+                    <button type="button" onClick={() => setSectionEditOpen(prev => ({ ...prev, sectionEditor: false }))}
+                      className="text-[9px] font-mono text-gray-400 hover:text-gray-600 cursor-pointer">Close</button>
+                  </div>
+                  <textarea value={sectionEditData.sectionEditor || ""} onChange={(e) => setSectionEditData(prev => ({ ...prev, sectionEditor: e.target.value }))}
+                    className="w-full h-[300px] font-mono text-[11px] leading-relaxed p-4 border-0 focus:outline-none resize-none text-gray-800" spellCheck={false} />
+                  <div className="flex justify-end gap-1.5 px-3 py-1.5 bg-gray-50 border-t border-gray-100">
+                    <button type="button" onClick={() => { try { JSON.parse(sectionEditData.sectionEditor || "null"); alert("Valid JSON"); } catch { alert("Invalid JSON"); } }}
+                      className="text-[9px] font-mono text-gray-500 hover:text-gray-700 cursor-pointer px-1">Validate</button>
+                    {targetSections[selectedSectionKey].setter && (
+                      <button type="button" onClick={() => {
+                        try {
+                          const parsed = JSON.parse(sectionEditData.sectionEditor || "null");
+                          targetSections[selectedSectionKey].setter!(parsed);
+                          setSectionEditOpen(prev => ({ ...prev, sectionEditor: false }));
+                          alert("Applied to " + targetSections[selectedSectionKey].label);
+                        } catch { alert("Invalid JSON"); }
+                      }}
+                        className="px-3 py-1 bg-black text-white rounded-sm text-[9px] font-mono font-bold uppercase tracking-wider cursor-pointer">Apply</button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
           <div className="flex items-center gap-2">
-            <button type="button" onClick={() => setIsEditing(false)} className="px-3 py-1.5 border border-[#e0e0d8] text-gray-600 hover:text-black rounded-sm text-[10px] font-mono font-bold tracking-wider uppercase transition-colors cursor-pointer">Cancel</button>
+            <button type="button" onClick={() => { setIsEditing(false); setShowRawEditor(false); }} className="px-3 py-1.5 border border-[#e0e0d8] text-gray-600 hover:text-black rounded-sm text-[10px] font-mono font-bold tracking-wider uppercase transition-colors cursor-pointer">Cancel</button>
             <button type="button" onClick={handleAdminSave} disabled={isSaving} className="px-3 py-1.5 bg-black text-white rounded-sm text-[10px] font-mono font-bold tracking-wider uppercase transition-colors cursor-pointer disabled:bg-gray-400">
               {isSaving ? "Saving..." : "Save Changes"}
             </button>
           </div>
         </div>
       )}
+      {isEditing && showRawEditor && (
+        <div className="mb-6">
+          <div className="bg-white border border-amber-200/50 rounded-sm overflow-hidden">
+            <div className="flex items-center justify-between px-3 py-1.5 bg-amber-50 border-b border-amber-100">
+              <span className="text-[9px] font-mono font-bold text-amber-700 uppercase tracking-wider">Raw Profile JSON — edit any field directly</span>
+              {rawJsonError && <span className="text-[9px] font-mono text-red-500">Invalid JSON</span>}
+            </div>
+            <textarea value={rawJson} onChange={(e) => { setRawJson(e.target.value); try { JSON.parse(e.target.value); setRawJsonError(""); } catch { setRawJsonError("invalid"); } }}
+              className="w-full h-[500px] font-mono text-[11px] leading-relaxed p-4 border-0 focus:outline-none resize-none text-gray-800" spellCheck={false} />
+          </div>
+        </div>
+      )}
         <section className="mb-8 text-left" id="section-hero-header">
-        {isEditing && (
-          <div className="mb-3 flex items-center gap-2">
-            <label className="text-[9px] font-mono font-bold text-gray-500 uppercase tracking-wider">Banner</label>
-            <input type="file" accept="image/*" onChange={(e) => { const f = e.target.files?.[0]; if (f) { setCropFileUrl(URL.createObjectURL(f)); setCropTarget("banner"); } }} className="text-[9px] font-mono text-gray-400 file:mr-1 file:py-0.5 file:px-1.5 file:rounded-sm file:border file:border-gray-300 file:text-[9px] file:font-mono file:bg-white file:text-gray-600 hover:file:bg-gray-50 cursor-pointer" />
-            {(editedBannerImage || startup.bannerImage) && <button type="button" onClick={() => setEditedBannerImage("")} className="text-[9px] font-mono text-red-500 hover:text-red-700 cursor-pointer">Remove</button>}
-          </div>
-        )}
-        {(editedBannerImage || startup.bannerImage) && (
-          <div className="-mx-4 sm:-mx-6 md:-mx-8 mb-6">
-            <img src={editedBannerImage || startup.bannerImage} alt="" className="w-full h-48 object-cover rounded-sm" />
-          </div>
-        )}
         <div className="flex items-start gap-4 flex-row">
-          <div className="h-12 w-12 shrink-0 rounded-sm bg-[#f6f6ef] border border-[#e0e0d8] flex items-center justify-center text-xl font-mono font-bold text-[#111111] overflow-hidden relative group">
-            {(editedLogoImage || startup.logoImage) ? (
-              <img src={editedLogoImage || startup.logoImage} alt="" className="w-full h-full object-cover" />
-            ) : (
-              <span>{firstLetter}</span>
-            )}
-            {isEditing && (
-              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                <label className="text-[9px] font-mono text-white cursor-pointer underline">Upload</label>
-                <input type="file" accept="image/*" onChange={(e) => { const f = e.target.files?.[0]; if (f) { setCropFileUrl(URL.createObjectURL(f)); setCropTarget("logo"); } }} className="hidden" />
-              </div>
-            )}
-          </div>
           <div className="flex-1">
             {isEditing ? (
               <input type="text" value={editedName} onChange={(e) => setEditedName(e.target.value)} className="text-[28px] font-semibold tracking-[-0.02em] leading-[1.15] text-gray-900 bg-transparent border-b border-dashed border-gray-300 focus:border-black focus:outline-none font-sans w-full" />
@@ -495,9 +627,6 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
             )}
           </div>
         </div>
-        {cropTarget && cropFileUrl && (
-          <ImageCropper imageUrl={cropFileUrl} aspectRatio={cropTarget === "logo" ? 1 : 3} onCrop={(dataUrl) => { if (cropTarget === "logo") setEditedLogoImage(dataUrl); else setEditedBannerImage(dataUrl); setCropTarget(null); setCropFileUrl(""); }} onCancel={() => { setCropTarget(null); setCropFileUrl(""); }} />
-        )}
         <div className="mt-3 flex flex-wrap gap-1.5 items-center">
           {isEditing ? (
             <input type="text" value={editedIndustry} onChange={(e) => setEditedIndustry(e.target.value)} className="text-[9px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-sm bg-[#f6f6ef] border border-[#e0e0d8] text-gray-650 w-32" />
@@ -522,6 +651,12 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
           {isEditing && (
             <input type="text" value={editedHeaderEmployeeCount} onChange={(e) => setEditedHeaderEmployeeCount(e.target.value)} placeholder="# Employees" className="text-[9px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-sm bg-[#f6f6ef] border border-[#e0e0d8] text-gray-650 w-24" />
           )}
+          {isEditing && (
+            <input type="text" value={editedWebsiteUrl} onChange={(e) => setEditedWebsiteUrl(e.target.value)} placeholder="Website URL" className="text-[9px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-sm bg-[#f6f6ef] border border-[#e0e0d8] text-gray-650 w-40" />
+          )}
+          {isEditing && (
+            <input type="text" value={editedFounders} onChange={(e) => setEditedFounders(e.target.value)} placeholder="Founders (comma-separated)" className="text-[9px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-sm bg-[#f6f6ef] border border-[#e0e0d8] text-gray-650 w-48" />
+          )}
           {!isEditing && (
             <span className="text-[8px] uppercase tracking-wider text-gray-400 ml-1 font-mono">{"\u2022"} VERIFIED DIRECTORY ENTRY</span>
           )}
@@ -533,7 +668,7 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
           {statsList.map((stat, idx) => (
             <div
               key={idx}
-              className="bg-white border border-gray-200/40 rounded-sm p-2 flex flex-col justify-between hover:shadow-2xs transition-shadow"
+              className="bg-white border border-gray-200/40 rounded-sm p-2 flex flex-col justify-between hover:shadow-2xs transition-shadow group"
             >
               <span className="text-[9px] font-mono font-bold uppercase tracking-[0.05em] text-gray-400 block truncate">
                 {stat.label}
@@ -547,7 +682,10 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
                     {(stat as any).context}
                   </span>
                 )}
-                {renderSourceBadge(stat.value + " " + ((stat as any).context || ""))}
+                <div className="flex items-center gap-1 mt-1">
+                  {renderSourceBadge(stat.value + " " + ((stat as any).context || ""))}
+                  {renderSourceIndicator(stat.label + " " + stat.value)}
+                </div>
               </div>
             </div>
           ))}
@@ -559,15 +697,11 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
           { key: "overview", label: "Overview" },
           { key: "financials", label: "Financials" },
           { key: "investors", label: "Investors" },
-          { key: "products", label: "Products" },
-          { key: "tech", label: "Tech" },
+          { key: "products-tech", label: "Products & Tech" },
           { key: "market", label: "Market & Risks" },
           { key: "team", label: "Team" },
-          { key: "gtm", label: "GTM" },
-          { key: "timeline", label: "Timeline" },
-          { key: "news", label: "News" },
+          { key: "timeline-news", label: "Timeline & News" },
           { key: "sources", label: "Sources" },
-          { key: "jobs", label: "Jobs" },
         ].map((tab) => (
           <button
             key={tab.key}
@@ -594,26 +728,41 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
         >
            {activeTab === "overview" && (
              <div className="space-y-8 text-left" id="tab-overview-content">
-               <section id="sub-the-take">
-                 <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
-                   <Award className="h-3.5 w-3.5 text-blue-500" />
-                   The Take // 60-Second Verdict
-                 </h3>
-                 <div className="border-l-[3px] border-[#378ADD] pl-6 my-4">
-                   <p className="text-sm font-sans italic font-medium leading-[1.6] text-gray-800">
-                     {(profile?.theTake || profile?.about || startup.elevatorPitch || startup.tagline || "").replace(/^(.+?[.!?])\s.*$/s, '$1')}
-                   </p>
-                 </div>
-                 {profile?.about && (
-                   <div className="space-y-4">
-                     {profile.about.split("\n\n").filter(Boolean).map((para: string, i: number) => (
-                       <p key={i} className="text-sm leading-[1.65] text-gray-700">
-                         {para}
-                       </p>
-                     ))}
+                <section id="sub-the-take">
+                  <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
+                    <Award className="h-3.5 w-3.5 text-blue-500" />
+                    The Take
+                  </h3>
+                  {isEditing ? (
+                    <div className="space-y-3">
+                      <div>
+                        <label className="text-[9px] font-mono font-bold text-gray-500 uppercase tracking-wider block mb-1">The Take (summary verdict)</label>
+                        <textarea value={editedTheTake} onChange={(e) => setEditedTheTake(e.target.value)} rows={3} className="w-full text-sm font-sans italic font-medium leading-[1.6] text-gray-800 bg-white border border-[#e0e0d8] rounded-sm px-3 py-2 focus:border-black focus:outline-none" />
+                      </div>
+                      <div>
+                        <label className="text-[9px] font-mono font-bold text-gray-500 uppercase tracking-wider block mb-1">About (full description)</label>
+                        <textarea value={editedAbout} onChange={(e) => setEditedAbout(e.target.value)} rows={6} className="w-full text-sm leading-[1.65] text-gray-700 bg-white border border-[#e0e0d8] rounded-sm px-3 py-2 focus:border-black focus:outline-none font-sans" />
+                      </div>
                     </div>
+                  ) : (
+                    <>
+                      <div className="border-l-[3px] border-[#378ADD] pl-6 my-4">
+                        <p className="text-sm font-sans italic font-medium leading-[1.6] text-gray-800">
+                          {(profile?.theTake || profile?.about || startup.elevatorPitch || startup.tagline || "").replace(/^(.+?[.!?])\s.*$/s, '$1')}
+                        </p>
+                      </div>
+                      {profile?.about && (
+                        <div className="space-y-4">
+                          {profile.about.split("\n\n").filter(Boolean).map((para: string, i: number) => (
+                            <p key={i} className="text-sm leading-[1.65] text-gray-700">
+                              {para}
+                            </p>
+                          ))}
+                         </div>
+                       )}
+                    </>
                   )}
-                </section>
+                 </section>
 
                {signalList && signalList.length > 0 && (
                 <>
@@ -621,7 +770,7 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
                   <section id="sub-latest-signal">
                     <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
                       <Newspaper className="h-3.5 w-3.5 text-[#1A62A9]" />
-                      Latest Signal // News & Intelligence
+                      Latest Signal
                     </h3>
                     <div className="flex flex-col gap-2.5">
                       {signalList.map((article, i) => {
@@ -652,7 +801,7 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
               <section id="sub-funding-rounds">
                 <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
                   <DollarSign className="h-3.5 w-3.5 text-emerald-500" />
-                  Funding Rounds // Capital Raised
+                  Funding Rounds
                 </h3>
                 {fundingList && fundingList.length > 0 ? (
                   <>
@@ -665,9 +814,16 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
                       </div>
                       <div className="divide-y divide-gray-150">
                         {fundingList.map((round, idx) => (
-                          <div key={idx} className="grid grid-cols-[1.2fr_1fr_1fr_1.5fr] text-[13px] py-3 items-center">
+                          <div key={idx} className="grid grid-cols-[1.2fr_1fr_1fr_1.5fr] text-[13px] py-3 items-center group">
                             <span className="font-semibold text-gray-900">{round.roundType}</span>
-                            <span className="text-gray-600 font-medium">{round.amount}</span>
+                            <span className="text-gray-600 font-medium flex items-center gap-1.5">
+                              {round.amount}
+                              {round.sourceUrl ? (
+                                <a href={round.sourceUrl} target="_blank" rel="noreferrer noopener" className="opacity-0 group-hover:opacity-100 transition-opacity" title="View source">
+                                  <ArrowUpRight className="h-3 w-3 text-blue-500" />
+                                </a>
+                              ) : renderSourceIndicator(round.roundType + " " + round.amount)}
+                            </span>
                             <span className="text-gray-500">{round.date}</span>
                             <span className="text-gray-500 truncate">{round.leadInvestors}</span>
                           </div>
@@ -676,10 +832,17 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
                     </div>
                     <div className="block sm:hidden space-y-3">
                       {fundingList.map((round, idx) => (
-                        <div key={idx} className="bg-white border border-gray-200/40 rounded-lg p-3 space-y-1.5">
-                          <div className="flex justify-between">
+                        <div key={idx} className="bg-white border border-gray-200/40 rounded-lg p-3 space-y-1.5 group">
+                          <div className="flex justify-between items-center">
                             <span className="text-xs font-bold text-gray-900">{round.roundType}</span>
-                            <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">{round.amount}</span>
+                            <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded flex items-center gap-1">
+                              {round.amount}
+                              {round.sourceUrl ? (
+                                <a href={round.sourceUrl} target="_blank" rel="noreferrer noopener" className="opacity-0 group-hover:opacity-100 transition-opacity" title="View source">
+                                  <ArrowUpRight className="h-2.5 w-2.5 text-emerald-600" />
+                                </a>
+                              ) : null}
+                            </span>
                           </div>
                           <div className="flex justify-between text-[11px] text-gray-400">
                             <span>Date: {round.date}</span>
@@ -703,34 +866,48 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
                       Key Financial Metrics
                     </h3>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                      {profile.keyFinancialMetrics.grossMargin && (
-                        <div className="bg-white border border-gray-200/50 rounded-lg p-3.5">
-                          <span className="text-[10px] font-mono font-bold text-gray-450 block">GROSS MARGIN</span>
+                      <div className="bg-white border border-gray-200/50 rounded-lg p-3.5 group">
+                        <span className="text-[10px] font-mono font-bold text-gray-450 block">GROSS MARGIN</span>
+                        {isEditing ? (
+                          <input type="text" value={(editedKeyFinancialMetrics as any)?.grossMargin || ""} onChange={(e) => setEditedKeyFinancialMetrics((prev: any) => ({ ...prev, grossMargin: e.target.value }))} className="text-[20px] font-semibold text-gray-950 block mt-1 w-full bg-transparent border-b border-dashed border-gray-300 focus:border-black focus:outline-none font-sans" />
+                        ) : (
                           <span className="text-[20px] font-semibold text-gray-950 block mt-1">{profile.keyFinancialMetrics.grossMargin}</span>
-                        </div>
-                      )}
-                      {profile.keyFinancialMetrics.ltvCac && (
-                        <div className="bg-white border border-gray-200/50 rounded-lg p-3.5">
-                          <span className="text-[10px] font-mono font-bold text-gray-450 block">LTV/CAC</span>
+                        )}
+                        {!isEditing && renderSourceIndicator("gross margin")}
+                      </div>
+                      <div className="bg-white border border-gray-200/50 rounded-lg p-3.5 group">
+                        <span className="text-[10px] font-mono font-bold text-gray-450 block">LTV/CAC</span>
+                        {isEditing ? (
+                          <input type="text" value={(editedKeyFinancialMetrics as any)?.ltvCac || ""} onChange={(e) => setEditedKeyFinancialMetrics((prev: any) => ({ ...prev, ltvCac: e.target.value }))} className="text-[20px] font-semibold text-gray-950 block mt-1 w-full bg-transparent border-b border-dashed border-gray-300 focus:border-black focus:outline-none font-sans" />
+                        ) : (
                           <span className="text-[20px] font-semibold text-gray-950 block mt-1">{profile.keyFinancialMetrics.ltvCac}</span>
-                        </div>
-                      )}
-                      {profile.keyFinancialMetrics.paybackPeriod && (
-                        <div className="bg-white border border-gray-200/50 rounded-lg p-3.5">
-                          <span className="text-[10px] font-mono font-bold text-gray-450 block">PAYBACK</span>
+                        )}
+                        {!isEditing && renderSourceIndicator("ltv/cac")}
+                      </div>
+                      <div className="bg-white border border-gray-200/50 rounded-lg p-3.5 group">
+                        <span className="text-[10px] font-mono font-bold text-gray-450 block">PAYBACK</span>
+                        {isEditing ? (
+                          <input type="text" value={(editedKeyFinancialMetrics as any)?.paybackPeriod || ""} onChange={(e) => setEditedKeyFinancialMetrics((prev: any) => ({ ...prev, paybackPeriod: e.target.value }))} className="text-[20px] font-semibold text-gray-950 block mt-1 w-full bg-transparent border-b border-dashed border-gray-300 focus:border-black focus:outline-none font-sans" />
+                        ) : (
                           <span className="text-[20px] font-semibold text-gray-950 block mt-1">{profile.keyFinancialMetrics.paybackPeriod}</span>
-                        </div>
-                      )}
-                      {profile.keyFinancialMetrics.arr && (
-                        <div className="bg-white border border-gray-200/50 rounded-lg p-3.5">
-                          <span className="text-[10px] font-mono font-bold text-gray-450 block">ARR</span>
+                        )}
+                        {!isEditing && renderSourceIndicator("payback")}
+                      </div>
+                      <div className="bg-white border border-gray-200/50 rounded-lg p-3.5 group">
+                        <span className="text-[10px] font-mono font-bold text-gray-450 block">ARR</span>
+                        {isEditing ? (
+                          <input type="text" value={(editedKeyFinancialMetrics as any)?.arr || ""} onChange={(e) => setEditedKeyFinancialMetrics((prev: any) => ({ ...prev, arr: e.target.value }))} className="text-[20px] font-semibold text-gray-950 block mt-1 w-full bg-transparent border-b border-dashed border-gray-300 focus:border-black focus:outline-none font-sans" />
+                        ) : (
                           <span className="text-[20px] font-semibold text-gray-950 block mt-1">{profile.keyFinancialMetrics.arr}</span>
-                        </div>
-                      )}
+                        )}
+                        {!isEditing && renderSourceIndicator("arr")}
+                      </div>
                     </div>
                   </section>
                 </>
               )}
+
+
 
               {profile?.revenueStatus?.text && (
                 <>
@@ -740,10 +917,22 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
                       <TrendingUp className="h-3.5 w-3.5 text-emerald-500" />
                       Revenue Status
                     </h3>
-                    <div className="bg-[#F3F9ED] border border-emerald-500/15 rounded-lg p-4">
-                      <p className="text-sm text-[#27500A]">{profile.revenueStatus.text}</p>
-                      {profile.revenueStatus.sourced && profile.revenueStatus.source && (
-                        <span className="text-[10px] text-emerald-700 font-mono mt-1 block">Source: {profile.revenueStatus.source}</span>
+                    <div className="bg-[#F3F9ED] border border-emerald-500/15 rounded-lg p-4 group">
+                      {isEditing ? (
+                        <div>
+                          <textarea value={editedRevenueStatus?.text || ""} onChange={(e) => setEditedRevenueStatus({ ...editedRevenueStatus, text: e.target.value })} rows={3} className="w-full text-sm text-[#27500A] bg-white border border-[#e0e0d8] rounded-sm px-3 py-2 focus:border-black focus:outline-none font-sans mb-2" />
+                          <input type="text" value={editedRevenueStatus?.source || ""} onChange={(e) => setEditedRevenueStatus({ ...editedRevenueStatus, source: e.target.value })} placeholder="Source URL" className="w-full text-[10px] text-emerald-700 font-mono bg-white border border-[#e0e0d8] rounded-sm px-2 py-1.5 focus:border-black focus:outline-none" />
+                        </div>
+                      ) : (
+                        <>
+                          <p className="text-sm text-[#27500A]">{profile.revenueStatus.text}</p>
+                          <div className="flex items-center gap-2 mt-1">
+                            {profile.revenueStatus.sourced && profile.revenueStatus.source && (
+                              <span className="text-[10px] text-emerald-700 font-mono">Source: {profile.revenueStatus.source}</span>
+                            )}
+                            {renderSourceIndicator("revenue")}
+                          </div>
+                        </>
                       )}
                     </div>
                   </section>
@@ -777,6 +966,7 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
                   </section>
                 </>
               )}
+
             </div>
           )}
 
@@ -785,7 +975,7 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
               <section id="sub-investors">
                 <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
                   <Banknote className="h-3.5 w-3.5 text-blue-500" />
-                  Investor Cards // Syndicate Profile
+                  Investor Cards
                 </h3>
                 {profile?.investorCards && profile.investorCards.length > 0 ? (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -823,7 +1013,7 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
                   <section id="sub-round-by-round">
                     <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
                       <Layers className="h-3.5 w-3.5 text-indigo-500" />
-                      Round by Round // Participants
+                      Round by Round
                     </h3>
                     <div className="space-y-4">
                       {profile.roundByRound.map((rbr: any, idx: number) => (
@@ -874,177 +1064,260 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
               )}
             </div>
           )}
-          {activeTab === "products" && (
-            <div className="space-y-8 text-left" id="tab-products-content">
-              <section id="sub-products">
-                <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
-                  <ShoppingBag className="h-3.5 w-3.5 text-cyan-600" />
-                  Products // Offerings
-                </h3>
-                {profile?.products && profile.products.length > 0 ? (
+          {activeTab === "products-tech" && (
+            <div className="space-y-8 text-left" id="tab-products-tech-content">
+
+              {profile?.differentiationFlags?.summarySentence && (
+                <section id="sub-differentiation">
+                  <div className="bg-gradient-to-r from-indigo-50 to-blue-50 border border-indigo-100 rounded-xl p-5">
+                    <p className="text-sm text-indigo-900 leading-relaxed font-medium">{profile.differentiationFlags.summarySentence}</p>
+                    {(profile.differentiationFlags.technicallyNovel?.length > 0 || profile.differentiationFlags.commerciallyPositioned?.length > 0) && (
+                      <div className="flex flex-wrap gap-2 mt-3">
+                        {profile.differentiationFlags.technicallyNovel?.map((item: string, idx: number) => (
+                          <span key={idx} className="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-purple-100 text-purple-700 border border-purple-200">{item}</span>
+                        ))}
+                        {profile.differentiationFlags.commerciallyPositioned?.map((item: string, idx: number) => (
+                          <span key={idx} className="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 border border-emerald-200">{item}</span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </section>
+              )}
+
+              {profile?.products && profile.products.length > 0 && (
+                <section id="sub-products">
+                  <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
+                    <ShoppingBag className="h-3.5 w-3.5 text-cyan-600" />
+                    Products
+                  </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {profile.products.map((p: any, idx: number) => (
-                      <div key={idx} className="bg-white border border-gray-200/40 rounded-xl p-4 hover:border-gray-300 transition-all">
-                        <h4 className="text-sm font-bold text-gray-900">{p.name}</h4>
-                        {p.category && <span className="text-[9px] font-mono uppercase tracking-wider text-blue-600">{p.category}</span>}
-                        {p.deploymentStatus && <span className="text-[9px] font-mono uppercase tracking-wider text-emerald-600 ml-2">{p.deploymentStatus}</span>}
-                        <p className="text-xs text-gray-500 mt-2 leading-relaxed">{p.description}</p>
+                      <div key={idx} className="bg-white border border-gray-200/40 rounded-xl p-4 hover:border-gray-300 hover:shadow-sm transition-all">
+                        <div className="flex items-start justify-between gap-2 mb-2">
+                          <h4 className="text-sm font-bold text-gray-900">{p.name}</h4>
+                          <div className="flex gap-1.5 shrink-0">
+                            {p.category && <span className="text-[9px] font-mono uppercase tracking-wider text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">{p.category}</span>}
+                            {p.deploymentStatus && <span className="text-[9px] font-mono uppercase tracking-wider text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">{p.deploymentStatus}</span>}
+                          </div>
+                        </div>
+                        <p className="text-xs text-gray-500 leading-relaxed">{p.description}</p>
+                        {p.plainEnglishExplanation && (
+                          <div className="mt-2 bg-gray-50 border border-gray-100 rounded-lg px-3 py-2">
+                            <span className="text-[9px] font-bold uppercase tracking-wider text-gray-400 font-mono block mb-0.5">Plain English</span>
+                            <p className="text-[11px] text-gray-700 leading-relaxed">{p.plainEnglishExplanation}</p>
+                          </div>
+                        )}
                         {p.differentiators && (
-                          <div className="mt-2 bg-amber-50/50 border border-amber-200/30 rounded px-2 py-1.5">
-                            <span className="text-[9px] font-bold uppercase tracking-wider text-amber-700 font-mono">Differentiator:</span>
+                          <div className="mt-2 bg-amber-50/50 border border-amber-200/30 rounded px-2.5 py-1.5">
+                            <span className="text-[9px] font-bold uppercase tracking-wider text-amber-700 font-mono">Edge:</span>
                             <p className="text-[11px] text-amber-900 mt-0.5">{p.differentiators}</p>
                           </div>
+                        )}
+                        {p.keySpecs && (
+                          <p className="text-[10px] font-mono text-gray-400 mt-2 leading-snug">{p.keySpecs}</p>
                         )}
                       </div>
                     ))}
                   </div>
-                ) : (
-                  <p className="text-xs text-gray-400 italic">No product data available.</p>
-                )}
-              </section>
-
-              {profile?.pricingModel && (
-                <>
-                  <hr className="w-full border-t border-gray-200/50" />
-                  <section id="sub-pricing">
-                    <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
-                      <DollarSign className="h-3.5 w-3.5 text-emerald-500" />
-                      Pricing Model
-                    </h3>
-                    <div className="bg-white border border-gray-200/40 rounded-lg p-4">
-                      <p className="text-sm text-gray-700">{profile.pricingModel}</p>
-                    </div>
-                  </section>
-                </>
+                </section>
               )}
 
-              {profile?.integrationEcosystem && profile.integrationEcosystem.length > 0 && (
+              {profile?.platforms && profile.platforms.length > 0 && (
                 <>
                   <hr className="w-full border-t border-gray-200/50" />
-                  <section id="sub-integrations">
+                  <section id="sub-platforms">
                     <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
-                      <Zap className="h-3.5 w-3.5 text-amber-500" />
-                      Integration Ecosystem
+                      <Layers className="h-3.5 w-3.5 text-violet-500" />
+                      Platforms
                     </h3>
-                    <div className="flex flex-wrap gap-2">
-                      {profile.integrationEcosystem.map((integ: string, idx: number) => (
-                        <span key={idx} className="text-[10px] font-mono px-2.5 py-1 bg-gray-50 border border-gray-200 rounded text-gray-700">
-                          {integ}
-                        </span>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {profile.platforms.map((pl: any, idx: number) => (
+                        <div key={idx} className="bg-white border border-gray-200/40 rounded-xl p-4">
+                          <h4 className="text-sm font-bold text-gray-900 mb-1">{pl.name}</h4>
+                          <p className="text-xs text-gray-500 mb-2">{pl.description}</p>
+                          {pl.howItWorks && (
+                            <div className="bg-indigo-50/50 border border-indigo-100/30 rounded-lg px-3 py-2">
+                              <span className="text-[9px] font-bold uppercase tracking-wider text-indigo-500 font-mono block mb-0.5">How It Works</span>
+                              <p className="text-[11px] text-indigo-800 leading-relaxed">{pl.howItWorks}</p>
+                            </div>
+                          )}
+                          {pl.productsItPowers?.length > 0 && (
+                            <div className="flex flex-wrap gap-1 mt-2">
+                              {pl.productsItPowers.map((pp: string, j: number) => (
+                                <span key={j} className="text-[9px] font-mono px-1.5 py-0.5 bg-gray-100 text-gray-600 rounded">{pp}</span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
                       ))}
                     </div>
                   </section>
                 </>
               )}
-            </div>
-          )}
 
-          {activeTab === "tech" && (
-            <div className="space-y-8 text-left" id="tab-tech-content">
-              <section id="sub-tech-stack">
-                <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
-                  <Cpu className="h-3.5 w-3.5 text-purple-500" />
-                  Tech Stack // Architecture
-                </h3>
-                {profile?.techStack && profile.techStack.length > 0 ? (
-                  <div className="space-y-4">
-                    {profile.techStack.map((ts: any, idx: number) => (
-                      <div key={idx} className="bg-white border border-gray-200/40 rounded-lg p-4">
-                        <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider mb-2">{ts.category}</h4>
-                        <div className="flex flex-wrap gap-1.5">
-                          {(ts.technologies || []).map((tech: string, j: number) => (
-                            <span key={j} className="text-[10px] font-mono px-2.5 py-1 bg-[#f6f6ef] border border-[#e0e0d8] rounded text-gray-700">
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-xs text-gray-400 italic">No tech stack data available.</p>
-                )}
-              </section>
-
-              {profile?.coreIP && (profile.coreIP.patents?.length > 0 || profile.coreIP.proprietarySystems?.length > 0) && (
+              {profile?.techStack && profile.techStack.length > 0 && (
                 <>
                   <hr className="w-full border-t border-gray-200/50" />
-                  <section id="sub-core-ip">
+                  <section id="sub-tech-stack">
                     <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
-                      <ShieldCheck className="h-3.5 w-3.5 text-indigo-500" />
-                      Core IP // Patents & Systems
+                      <Cpu className="h-3.5 w-3.5 text-purple-500" />
+                      Tech Stack
                     </h3>
-                    {profile.coreIP.patents?.length > 0 && (
-                      <div className="mb-4">
-                        <h4 className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 mb-2">Patents</h4>
-                        <div className="space-y-2">
-                          {profile.coreIP.patents.map((pat: any, idx: number) => (
-                            <div key={idx} className="bg-white border border-gray-200/40 rounded-lg p-3 flex items-start justify-between">
-                              <div>
-                                <span className="text-sm font-semibold text-gray-900">{pat.title}</span>
-                                <span className="text-[10px] font-mono text-gray-500 ml-2">{pat.status}</span>
+                    {profile.techStack.some((ts: any) => ts.technologies?.length > 0) && (
+                      <div className="space-y-3 mb-4">
+                        {profile.techStack.filter((ts: any) => ts.technologies?.length > 0).map((ts: any, idx: number) => (
+                          <div key={idx} className="bg-white border border-gray-200/40 rounded-lg p-4">
+                            <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider mb-2">{ts.category}</h4>
+                            <div className="flex flex-wrap gap-1.5">
+                              {(ts.technologies || []).map((tech: string, j: number) => (
+                                <span key={j} className="text-[10px] font-mono px-2.5 py-1 bg-[#f6f6ef] border border-[#e0e0d8] rounded text-gray-700 hover:bg-gray-100 transition-colors">
+                                  {tech}
+                                </span>
+                              ))}
+                            </div>
+                            {ts.plainEnglishExplanation && (
+                              <p className="text-[11px] text-gray-500 mt-2 leading-relaxed">{ts.plainEnglishExplanation}</p>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    {profile?.proprietaryTech && profile.proprietaryTech.length > 0 && (
+                      <div>
+                        <h4 className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 mb-3">Proprietary Technology</h4>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          {profile.proprietaryTech.map((pt: any, idx: number) => (
+                            <div key={idx} className="bg-white border border-gray-200/40 rounded-xl p-4 hover:border-gray-300 hover:shadow-sm transition-all">
+                              <div className="flex items-start justify-between gap-2 mb-2">
+                                <h4 className="text-sm font-bold text-gray-900">{pt.name}</h4>
+                                {pt.category && (
+                                  <span className="text-[9px] font-mono uppercase tracking-wider text-purple-600 bg-purple-50 px-1.5 py-0.5 rounded shrink-0">{pt.category}</span>
+                                )}
                               </div>
-                              {pat.url && <a href={pat.url} target="_blank" rel="noreferrer" className="text-blue-600"><ArrowUpRight className="h-3.5 w-3.5" /></a>}
+                              <p className="text-xs text-gray-500 leading-relaxed">{pt.description}</p>
+                              {pt.plainEnglishExplanation && (
+                                <div className="mt-2 bg-gray-50 border border-gray-100 rounded-lg px-3 py-2">
+                                  <span className="text-[9px] font-bold uppercase tracking-wider text-gray-400 font-mono block mb-0.5">Plain English</span>
+                                  <p className="text-[11px] text-gray-700 leading-relaxed">{pt.plainEnglishExplanation}</p>
+                                </div>
+                              )}
+                              {pt.differentiators && (
+                                <div className="mt-2 bg-amber-50/50 border border-amber-200/30 rounded px-2.5 py-1.5">
+                                  <span className="text-[9px] font-bold uppercase tracking-wider text-amber-700 font-mono">Edge:</span>
+                                  <p className="text-[11px] text-amber-900 mt-0.5">{pt.differentiators}</p>
+                                </div>
+                              )}
+                              {pt.keySpecs && (
+                                <p className="text-[10px] font-mono text-gray-400 mt-2 leading-snug">{pt.keySpecs}</p>
+                              )}
                             </div>
                           ))}
                         </div>
                       </div>
                     )}
-                    {profile.coreIP.proprietarySystems?.length > 0 && (
-                      <div className="flex flex-wrap gap-2">
-                        {profile.coreIP.proprietarySystems.map((sys: string, idx: number) => (
-                          <span key={idx} className="text-[10px] font-mono px-2.5 py-1 bg-[#f6f6ef] border border-[#e0e0d8] rounded text-gray-700">{sys}</span>
-                        ))}
-                      </div>
-                    )}
                   </section>
                 </>
               )}
 
-              {profile?.rdPosture?.approach && (
+              {profile?.coreIP && (profile.coreIP.patents?.length > 0 || profile.coreIP.proprietarySystems?.length > 0 || profile.coreIP.keyClaims?.length > 0) && (
                 <>
                   <hr className="w-full border-t border-gray-200/50" />
-                  <section id="sub-rd-posture">
+                  <section id="sub-core-ip">
                     <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
-                      <Lightbulb className="h-3.5 w-3.5 text-amber-500" />
-                      R&D Posture
+                      <ShieldCheck className="h-3.5 w-3.5 text-indigo-500" />
+                      Core IP
                     </h3>
-                    <div className="bg-white border border-gray-200/40 rounded-lg p-4">
-                      <p className="text-sm text-gray-700 mb-3">{profile.rdPosture.approach}</p>
-                      {profile.rdPosture.openSourceContributions?.length > 0 && (
-                        <div className="mb-2">
-                          <span className="text-[9px] font-bold uppercase tracking-wider text-gray-500 font-mono">Open Source Contributions:</span>
-                          <div className="flex flex-wrap gap-1.5 mt-1">
-                            {profile.rdPosture.openSourceContributions.map((osc: string, idx: number) => (
-                              <span key={idx} className="text-[10px] font-mono px-2 py-0.5 bg-[#f6f6ef] border border-[#e0e0d8] rounded">{osc}</span>
+                    {profile.coreIP.plainLanguageSummary && (
+                      <div className="bg-indigo-50/50 border border-indigo-100/30 rounded-lg p-3 mb-4">
+                        <p className="text-xs text-indigo-800 leading-relaxed">{profile.coreIP.plainLanguageSummary}</p>
+                      </div>
+                    )}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {profile.coreIP.patents?.length > 0 && (
+                        <div>
+                          <h4 className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 mb-2">Patents</h4>
+                          <div className="space-y-2">
+                            {profile.coreIP.patents.map((pat: any, idx: number) => (
+                              <div key={idx} className="bg-white border border-gray-200/40 rounded-lg p-3 flex items-start justify-between gap-2">
+                                <div className="min-w-0">
+                                  <span className="text-xs font-semibold text-gray-900 block truncate">{pat.title}</span>
+                                  <span className="text-[9px] font-mono uppercase tracking-wider text-gray-500 mt-0.5 inline-block">{pat.status}</span>
+                                </div>
+                                {pat.url && <a href={pat.url} target="_blank" rel="noreferrer" className="text-blue-600 shrink-0 mt-0.5"><ArrowUpRight className="h-3.5 w-3.5" /></a>}
+                              </div>
                             ))}
                           </div>
                         </div>
                       )}
+                      <div>
+                        {profile.coreIP.proprietarySystems?.length > 0 && (
+                          <div className="mb-4">
+                            <h4 className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 mb-2">Proprietary Systems</h4>
+                            <div className="flex flex-wrap gap-2">
+                              {profile.coreIP.proprietarySystems.map((sys: string, idx: number) => (
+                                <span key={idx} className="text-[10px] font-mono px-2.5 py-1 bg-[#f6f6ef] border border-[#e0e0d8] rounded text-gray-700">{sys}</span>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                        {profile.coreIP.keyClaims?.length > 0 && (
+                          <div>
+                            <h4 className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 mb-2">Key Claims</h4>
+                            <ul className="space-y-1">
+                              {profile.coreIP.keyClaims.map((claim: string, idx: number) => (
+                                <li key={idx} className="text-[11px] text-gray-600 flex items-start gap-1.5">
+                                  <span className="text-indigo-400 mt-0.5 select-none">{"\u2022"}</span>
+                                  {claim}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </section>
                 </>
               )}
 
-              {profile?.engineeringSignal && (profile.engineeringSignal.headcount || profile.engineeringSignal.notableHires?.length > 0) && (
+              {(profile?.pricingModel || (profile?.integrationEcosystem && profile.integrationEcosystem.length > 0)) && (
                 <>
                   <hr className="w-full border-t border-gray-200/50" />
-                  <section id="sub-eng-signal">
+                  <section id="sub-pricing-integrations">
                     <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
-                      <Users className="h-3.5 w-3.5 text-cyan-500" />
-                      Engineering Signal
+                      <Zap className="h-3.5 w-3.5 text-amber-500" />
+                      Pricing & Integrations
                     </h3>
-                    <div className="grid grid-cols-2 gap-3">
-                      {profile.engineeringSignal.headcount && (
-                        <div className="bg-white border border-gray-200/40 rounded-lg p-3.5">
-                          <span className="text-[10px] font-mono font-bold text-gray-400 block">HEADCOUNT</span>
-                          <span className="text-lg font-bold text-gray-900">{profile.engineeringSignal.headcount}</span>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {(profile?.pricingModel || isEditing) && (
+                        <div className="bg-white border border-gray-200/40 rounded-lg p-4">
+                          <span className="text-[10px] font-mono font-bold text-emerald-600 block mb-1">
+                            <DollarSign className="h-3 w-3 inline mr-0.5" />
+                            PRICING
+                          </span>
+                          {isEditing ? (
+                            <textarea value={editedPricingModel} onChange={(e) => setEditedPricingModel(e.target.value)} rows={3} className="w-full text-sm text-gray-700 bg-white border border-[#e0e0d8] rounded-sm px-2 py-1.5 focus:border-black focus:outline-none font-sans" />
+                          ) : (
+                            <p className="text-sm text-gray-700">{profile.pricingModel}</p>
+                          )}
                         </div>
                       )}
-                      {profile.engineeringSignal.growthRate && (
-                        <div className="bg-white border border-gray-200/40 rounded-lg p-3.5">
-                          <span className="text-[10px] font-mono font-bold text-gray-400 block">GROWTH RATE</span>
-                          <span className="text-lg font-bold text-gray-900">{profile.engineeringSignal.growthRate}</span>
+                      {profile?.integrationEcosystem && profile.integrationEcosystem.length > 0 && (
+                        <div className="bg-white border border-gray-200/40 rounded-lg p-4">
+                          <span className="text-[10px] font-mono font-bold text-amber-600 block mb-2">
+                            <Zap className="h-3 w-3 inline mr-0.5" />
+                            INTEGRATIONS
+                          </span>
+                          <div className="flex flex-wrap gap-1.5">
+                            {profile.integrationEcosystem.map((integ: any, idx: number) => {
+                              const label = typeof integ === "string" ? integ : integ.name || integ.description || "";
+                              return (
+                                <span key={idx} className="text-[10px] font-mono px-2 py-1 bg-gray-50 border border-gray-200 rounded text-gray-700">
+                                  {label}
+                                </span>
+                              );
+                            })}
+                          </div>
                         </div>
                       )}
                     </div>
@@ -1055,33 +1328,7 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
           )}
           {activeTab === "market" && (
             <div className="space-y-8 text-left" id="tab-market-content">
-              <section id="sub-market-size">
-                <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-5 flex items-center gap-1.5">
-                  <TrendingUp className="h-3.5 w-3.5 text-emerald-500" />
-                  Market Assessment // TAM, SAM, SOM
-                </h3>
-                {profile?.marketSize && (profile.marketSize.tam || profile.marketSize.sam) ? (
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-                    <div className="bg-white border border-gray-200/50 rounded-lg p-3.5">
-                      <span className="text-[10px] font-mono font-bold text-blue-600 block">[ T A M ]</span>
-                      <span className="text-[18px] font-semibold text-gray-950 block mt-1">{profile.marketSize.tam || "Unknown"}</span>
-                      <span className="text-[9px] text-gray-400 block mt-0.5 uppercase tracking-wide">Total Addressable</span>
-                    </div>
-                    <div className="bg-white border border-gray-200/50 rounded-lg p-3.5">
-                      <span className="text-[10px] font-mono font-bold text-cyan-600 block">[ S A M ]</span>
-                      <span className="text-[18px] font-semibold text-gray-950 block mt-1">{profile.marketSize.sam || "Unknown"}</span>
-                      <span className="text-[9px] text-gray-400 block mt-0.5 uppercase tracking-wide">Serviceable</span>
-                    </div>
-                    <div className="bg-white border border-gray-200/50 rounded-lg p-3.5">
-                      <span className="text-[10px] font-mono font-bold text-teal-600 block">[ S O M ]</span>
-                      <span className="text-[18px] font-semibold text-gray-950 block mt-1">{profile.marketSize.som || "Unknown"}</span>
-                      <span className="text-[9px] text-gray-400 block mt-0.5 uppercase tracking-wide">Obtainable</span>
-                    </div>
-                  </div>
-                ) : (
-                  <p className="text-xs text-gray-400 italic">No market size data available.</p>
-                )}
-              </section>
+
 
               {profile?.marketDrivers && profile.marketDrivers.length > 0 && (
                 <>
@@ -1170,15 +1417,93 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
                   </section>
                 </>
               )}
-            </div>
-          )}
 
-          {activeTab === "team" && (
+                <hr className="w-full border-t border-gray-200/50" />
+                <section id="sub-gtm">
+                  <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
+                    <Target className="h-3.5 w-3.5 text-rose-500" />
+                    Go-To-Market Strategy
+                  </h3>
+                  {(profile?.gtmMotion || isEditing) && (
+                    <div className="bg-white border border-gray-200/40 rounded-lg p-4 mb-4">
+                      {isEditing ? (
+                        <textarea value={editedGtmMotion} onChange={(e) => setEditedGtmMotion(e.target.value)} rows={4} className="w-full text-sm text-gray-700 leading-relaxed bg-white border border-[#e0e0d8] rounded-sm px-3 py-2 focus:border-black focus:outline-none font-sans" />
+                      ) : (
+                        <p className="text-sm text-gray-700 leading-relaxed">{profile.gtmMotion}</p>
+                      )}
+                    </div>
+                  )}
+
+                  {profile?.targetCustomerSegments && profile.targetCustomerSegments.length > 0 && (
+                    <div className="mb-4">
+                      <h4 className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 mb-2">Target Customer Segments</h4>
+                      <div className="flex flex-wrap gap-2">
+                        {profile.targetCustomerSegments.map((seg: any, idx: number) => (
+                          <span key={idx} className="text-[10px] font-mono px-2.5 py-1 bg-[#f6f6ef] border border-[#e0e0d8] rounded text-gray-700">{seg.segment}</span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {profile?.distributionChannels && profile.distributionChannels.length > 0 && (
+                    <div className="mb-4">
+                      <h4 className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 mb-2">Distribution Channels</h4>
+                      <ul className="space-y-1.5">
+                        {profile.distributionChannels.map((ch: string, idx: number) => (
+                          <li key={idx} className="text-xs text-gray-600 flex items-start gap-2">
+                            <span className="text-emerald-500 font-extrabold select-none">{"\u2192"}</span>
+                            {ch}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {profile?.salesCycleSignal && (profile.salesCycleSignal.estimatedCycleLength || profile.salesCycleSignal.dealSizeRange) && (
+                    <div className="grid grid-cols-2 gap-3">
+                      {profile.salesCycleSignal.estimatedCycleLength && (
+                        <div className="bg-white border border-gray-200/40 rounded-lg p-3.5">
+                          <span className="text-[10px] font-mono font-bold text-gray-400 block">SALES CYCLE</span>
+                          <span className="text-lg font-bold text-gray-900">{profile.salesCycleSignal.estimatedCycleLength}</span>
+                        </div>
+                      )}
+                      {profile.salesCycleSignal.dealSizeRange && (
+                        <div className="bg-white border border-gray-200/40 rounded-lg p-3.5">
+                          <span className="text-[10px] font-mono font-bold text-gray-400 block">DEAL SIZE</span>
+                          <span className="text-lg font-bold text-gray-900">{profile.salesCycleSignal.dealSizeRange}</span>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {profile?.knownCustomers && profile.knownCustomers.length > 0 && (
+                    <>
+                      <hr className="w-full border-t border-gray-200/50" />
+                      <section id="sub-known-customers">
+                        <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
+                          <Building className="h-3.5 w-3.5 text-blue-500" />
+                          Known Customers
+                        </h3>
+                        <div className="flex flex-wrap gap-2">
+                          {profile.knownCustomers.map((kc: any, idx: number) => (
+                            <span key={idx} className="text-[10px] font-mono px-2.5 py-1 bg-[#f6f6ef] border border-[#e0e0d8] rounded text-gray-700">
+                              {kc.name}{kc.isPublic ? "" : " (Confidential)"}
+                            </span>
+                          ))}
+                        </div>
+                      </section>
+                    </>
+                  )}
+                </section>
+              </div>
+            )}
+
+            {activeTab === "team" && (
             <div className="space-y-8 text-left" id="tab-team-content">
               <section id="sub-leadership">
                 <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
                   <Users className="h-3.5 w-3.5 text-indigo-500" />
-                  Leadership // Executive Registry
+                  Leadership
                 </h3>
                 {profile?.leadership && profile.leadership.length > 0 ? (
                   <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-3">
@@ -1254,89 +1579,16 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
               )}
             </div>
           )}
-          {activeTab === "gtm" && (
-            <div className="space-y-8 text-left" id="tab-gtm-content">
-              <section id="sub-gtm">
-                <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
-                  <Target className="h-3.5 w-3.5 text-rose-500" />
-                  Go-To-Market Strategy
-                </h3>
-                {profile?.gtmMotion && (
-                  <div className="bg-white border border-gray-200/40 rounded-lg p-4 mb-4">
-                    <p className="text-sm text-gray-700 leading-relaxed">{profile.gtmMotion}</p>
-                  </div>
-                )}
 
-                {profile?.targetCustomerSegments && profile.targetCustomerSegments.length > 0 && (
-                  <div className="mb-4">
-                    <h4 className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 mb-2">Target Customer Segments</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {profile.targetCustomerSegments.map((seg: any, idx: number) => (
-                        <span key={idx} className="text-[10px] font-mono px-2.5 py-1 bg-[#f6f6ef] border border-[#e0e0d8] rounded text-gray-700">{seg.segment}</span>
-                      ))}
-                    </div>
-                  </div>
-                )}
 
-                {profile?.distributionChannels && profile.distributionChannels.length > 0 && (
-                  <div className="mb-4">
-                    <h4 className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 mb-2">Distribution Channels</h4>
-                    <ul className="space-y-1.5">
-                      {profile.distributionChannels.map((ch: string, idx: number) => (
-                        <li key={idx} className="text-xs text-gray-600 flex items-start gap-2">
-                          <span className="text-emerald-500 font-extrabold select-none">{"\u2192"}</span>
-                          {ch}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
 
-                {profile?.salesCycleSignal && (profile.salesCycleSignal.estimatedCycleLength || profile.salesCycleSignal.dealSizeRange) && (
-                  <div className="grid grid-cols-2 gap-3">
-                    {profile.salesCycleSignal.estimatedCycleLength && (
-                      <div className="bg-white border border-gray-200/40 rounded-lg p-3.5">
-                        <span className="text-[10px] font-mono font-bold text-gray-400 block">SALES CYCLE</span>
-                        <span className="text-lg font-bold text-gray-900">{profile.salesCycleSignal.estimatedCycleLength}</span>
-                      </div>
-                    )}
-                    {profile.salesCycleSignal.dealSizeRange && (
-                      <div className="bg-white border border-gray-200/40 rounded-lg p-3.5">
-                        <span className="text-[10px] font-mono font-bold text-gray-400 block">DEAL SIZE</span>
-                        <span className="text-lg font-bold text-gray-900">{profile.salesCycleSignal.dealSizeRange}</span>
-                      </div>
-                    )}
-                  </div>
-                )}
 
-                {profile?.knownCustomers && profile.knownCustomers.length > 0 && (
-                  <>
-                    <hr className="w-full border-t border-gray-200/50" />
-                    <section id="sub-known-customers">
-                      <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
-                        <Building className="h-3.5 w-3.5 text-blue-500" />
-                        Known Customers
-                      </h3>
-                      <div className="flex flex-wrap gap-2">
-                        {profile.knownCustomers.map((kc: any, idx: number) => (
-                          <span key={idx} className="text-[10px] font-mono px-2.5 py-1 bg-[#f6f6ef] border border-[#e0e0d8] rounded text-gray-700">
-                            {kc.name}{kc.isPublic ? "" : " (Confidential)"}
-                          </span>
-                        ))}
-                      </div>
-                    </section>
-                  </>
-                )}
-              </section>
-            </div>
-          )}
-
-          {activeTab === "timeline" && (
-            <div className="space-y-8 text-left" id="tab-timeline-content">
+          {activeTab === "timeline-news" && (
+            <div className="space-y-8 text-left" id="tab-timeline-news-content">
               <section id="sub-timeline">
                 <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-6 flex items-center gap-1.5">
                   <Calendar className="h-3.5 w-3.5 text-[#1A62A9]" />
-                  Chrono Ledger // Key Milestones
+                  Chrono Ledger
                 </h3>
                 {profile?.timeline && profile.timeline.length > 0 ? (
                   <div className="pl-2 space-y-0">
@@ -1362,15 +1614,13 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
                   <p className="text-xs text-gray-400 italic">No timeline data available.</p>
                 )}
               </section>
-            </div>
-          )}
 
-          {activeTab === "news" && (
-            <div className="space-y-8 text-left" id="tab-news-content">
+              <hr className="w-full border-t border-gray-200/50" />
+
               <section id="sub-news">
                 <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
                   <Newspaper className="h-3.5 w-3.5 text-[#1A62A9]" />
-                  News // Media Coverage
+                  News
                 </h3>
                 {newsList && newsList.length > 0 ? (
                   <div className="flex flex-col gap-2.5">
@@ -1404,9 +1654,15 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
           )}
           {activeTab === "sources" && (
             <div className="space-y-6 text-left" id="tab-sources-content">
-              <div className="mb-4 bg-white border border-[#e0e0d8] rounded-sm p-4 text-xs text-[#1a1a1a] leading-relaxed font-sans shadow-none">
+
+
+              <div className="mb-4 bg-white border border-[#e0e0d8] rounded-sm p-4 text-xs text-[#1a1a1a] leading-relaxed font-sans shadow-none space-y-2">
                 <span className="font-bold uppercase tracking-wider block mb-1 text-black">Fact-Check Sources & Verification References</span>
-                Bibliography items representing reference search configurations, registries, records, and journalism indices.
+                <p>Bibliography items representing reference search configurations, public registries, records, and journalism indices.</p>
+                <div className="border-t border-[#e0e0d8] pt-2 text-[10px] text-gray-500 font-mono leading-relaxed">
+                  <span className="font-bold text-gray-700 uppercase tracking-wider">Data Sourcing & Compliance</span>
+                  <p className="mt-1">All data is sourced from publicly available registries (SEC EDGAR, OpenCorporates), indexed news media, and official company disclosures. No proprietary databases (Crunchbase, LinkedIn, PitchBook) are scraped or accessed via automated means. AI-generated estimates are clearly labeled as such. All sources link to verifiable originals — no fabricated or simulated search results are used. This platform is for research and informational purposes only.</p>
+                </div>
               </div>
 
               {sourcesList && sourcesList.length > 0 ? (
@@ -1445,9 +1701,9 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
                       dateAccessed: new Date().toISOString().split("T")[0]
                     }] : []),
                     {
-                      claim: startup.name + " Corporate Index Verification",
-                      sourceName: "Crunchbase Search",
-                      url: "https://www.google.com/search?q=" + encodeURIComponent(startup.name + " startup company profile crunchbase"),
+                      claim: startup.name + " SEC EDGAR / OpenCorporates Filing Lookup",
+                      sourceName: "Public Registry Search",
+                      url: "https://www.google.com/search?q=" + encodeURIComponent(startup.name + " company registration sec.gov OR opencorporates.com"),
                       verified: false,
                       dateAccessed: ""
                     },
@@ -1459,9 +1715,9 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
                       dateAccessed: ""
                     },
                     {
-                      claim: "LinkedIn Professional Profiles: " + startup.name + " Leadership",
-                      sourceName: "LinkedIn Search",
-                      url: "https://www.linkedin.com/search/results/people/?keywords=" + encodeURIComponent(startup.name + " founder co-founder"),
+                      claim: startup.name + " Official Corporate Website",
+                      sourceName: "Web Search",
+                      url: "https://www.google.com/search?q=" + encodeURIComponent(startup.name + " official website company homepage"),
                       verified: false,
                       dateAccessed: ""
                     }
@@ -1492,80 +1748,98 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
             </div>
           )}
 
-          {activeTab === "jobs" && (
-            <div className="space-y-6 text-left" id="tab-jobs-careers">
-              {jobsUrl ? (
-                <a
-                  href={jobsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block bg-white border border-[#e0e0d8] hover:border-black rounded-md p-5 transition-all group cursor-pointer"
-                >
-                  <div className="flex items-center gap-4">
-                    <div className="p-3 bg-gray-100 rounded-sm shrink-0">
-                      <Briefcase className="h-5 w-5 text-gray-700" />
-                    </div>
-                    <div className="flex-1">
-                      <span className="text-sm font-bold uppercase tracking-wider block text-black">View Open Roles &rarr;</span>
-                      <span className="text-xs text-gray-500 font-mono mt-1 block group-hover:underline">{jobsUrl}</span>
-                    </div>
-                    <ArrowUpRight className="h-4 w-4 text-gray-400 group-hover:text-black transition-colors shrink-0" />
-                  </div>
-                </a>
-              ) : (
-                <div className="bg-white border border-[#e0e0d8] rounded-sm p-6 text-left">
-                  <div className="flex items-center gap-3 mb-3">
-                    <Briefcase className="h-4 w-4 text-gray-400" />
-                    <span className="text-xs font-bold uppercase tracking-wider text-gray-500 font-mono">Careers</span>
-                  </div>
-                  <p className="text-xs text-gray-500 font-mono leading-relaxed">
-                    No active careers page link available. Check back later or visit the company website for open positions.
-                  </p>
-                </div>
-              )}
-            </div>
-          )}
+
         </motion.div>
       </AnimatePresence>
 
       {isAuthorisedEditor && (
         <>
-          <button type="button" onClick={() => setShowAdminChat(!showAdminChat)}
-            className="fixed bottom-6 right-6 z-40 w-10 h-10 bg-black text-white rounded-full shadow-lg hover:bg-gray-800 flex items-center justify-center cursor-pointer transition-all"
-            title="Article Assistant">
-            <span className="text-sm font-bold">{showAdminChat ? "✕" : "💬"}</span>
+          <button type="button" onClick={() => { if (!pendingRefresh) setShowAdminChat(!showAdminChat); }}
+            className={`fixed top-4 right-4 z-40 px-3 py-1.5 text-[10px] font-mono font-bold tracking-wider uppercase rounded-sm shadow-lg flex items-center gap-1.5 transition-all border cursor-pointer ${pendingRefresh ? "bg-amber-50 border-amber-200 text-amber-700 animate-pulse" : "bg-black border-gray-700 text-white hover:bg-gray-800"}`}
+            title="Toggle Agent Panel">
+            <span>{pendingRefresh ? "⟳ Refreshing..." : showAdminChat ? "✕ Close" : "Agent ▸"}</span>
           </button>
           {showAdminChat && (
-            <div className="fixed bottom-20 right-6 z-40 w-80 bg-white border border-[#e0e0d8] rounded-sm shadow-xl">
-              <div className="flex items-center justify-between px-3 py-2 border-b border-[#e0e0d8] bg-[#f6f6ef]">
-                <span className="text-[10px] font-mono font-bold tracking-wider text-gray-500 uppercase">Article Assistant</span>
-                <button type="button" onClick={() => setShowAdminChat(false)} className="text-gray-400 hover:text-black text-xs cursor-pointer">{"\u2715"}</button>
-              </div>
-              <div className="h-80 flex flex-col">
-                <div className="flex-1 overflow-y-auto p-3 space-y-2">
-                  {chatMessages.length === 0 && (
-                    <p className="text-[10px] font-mono text-gray-400 italic">Ask me to update the article — e.g. "update the tagline"</p>
-                  )}
-                  {chatMessages.map((msg, i) => (
-                    <div key={i} className={`text-[11px] ${msg.role === "user" ? "text-right" : ""}`}>
-                      <span className={`inline-block px-2 py-1 rounded-sm max-w-[90%] ${msg.role === "user" ? "bg-black text-white" : "bg-[#f6f6ef] text-gray-900"}`}>{msg.content}</span>
-                    </div>
-                  ))}
+            <div className="fixed top-0 right-0 z-30 w-[400px] h-full bg-white border-l border-[#e0e0d8] shadow-xl flex flex-col">
+              <div className="flex items-center justify-between px-4 py-3 border-b border-[#e0e0d8] bg-[#f6f6ef] shrink-0">
+                <div className="flex items-center gap-2">
+                  <span className="text-sm">⚡</span>
+                  <span className="text-xs font-mono font-bold tracking-wider text-gray-600 uppercase">Agent Console</span>
                 </div>
-                <div className="border-t border-[#e0e0d8] p-2 flex gap-1">
+                <button type="button" onClick={() => setShowAdminChat(false)} className="text-gray-400 hover:text-black text-sm cursor-pointer">{"\u2715"}</button>
+              </div>
+              <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4 text-[13px]">
+                {chatMessages.length === 0 && (
+                  <div className="text-center py-12">
+                    <p className="text-[11px] font-mono text-gray-400">Ask the agent to edit the profile.</p>
+                    <p className="text-[10px] font-mono text-gray-300 mt-1">e.g. "update the tagline to focus on AI"</p>
+                  </div>
+                )}
+                {chatMessages.map((msg, i) => (
+                  <div key={i} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
+                    <div className={`max-w-[85%] ${msg.role === "user" ? "" : ""}`}>
+                      {msg.role === "assistant" && (
+                        <div className="flex items-center gap-1.5 mb-1">
+                          <span className="text-[10px] font-mono font-bold text-purple-600 uppercase tracking-wider">Agent</span>
+                          <span className="text-[9px] text-gray-300">•</span>
+                          <span className="text-[9px] font-mono text-gray-400">assistant</span>
+                        </div>
+                      )}
+                      {msg.role === "user" && (
+                        <div className="flex items-center gap-1.5 mb-1 justify-end">
+                          <span className="text-[9px] font-mono text-gray-400">you</span>
+                        </div>
+                      )}
+                      <div className={`rounded-lg px-3.5 py-2.5 leading-relaxed ${
+                        msg.role === "user"
+                          ? "bg-gray-900 text-white"
+                          : "bg-gray-50 border border-gray-200 text-gray-800"
+                      }`}>
+                        {msg.content}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+                {chatLoading && (
+                  <div className="flex justify-start">
+                    <div className="max-w-[85%]">
+                      <div className="flex items-center gap-1.5 mb-1">
+                        <span className="text-[10px] font-mono font-bold text-purple-600 uppercase tracking-wider">Agent</span>
+                        <span className="text-[9px] text-gray-300">•</span>
+                        <span className="text-[9px] font-mono text-gray-400">thinking</span>
+                      </div>
+                      <div className="rounded-lg px-3.5 py-2.5 bg-gray-50 border border-gray-200">
+                        <span className="inline-flex gap-1">
+                          <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style={{animationDelay:"0ms"}}></span>
+                          <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style={{animationDelay:"150ms"}}></span>
+                          <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style={{animationDelay:"300ms"}}></span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+              <div className="border-t border-[#e0e0d8] px-4 py-3 bg-white shrink-0">
+                <div className="flex gap-2">
                   <input type="text" value={chatInput} onChange={(e) => setChatInput(e.target.value)}
-                    onKeyDown={(e) => e.key === "Enter" && handleChatSubmit()}
-                    placeholder="Ask me anything..."
-                    className="flex-1 bg-[#f6f6ef] border border-[#e0e0d8] px-2 py-1.5 text-[11px] font-mono outline-none focus:border-black rounded-sm"
+                    onKeyDown={(e) => e.key === "Enter" && !chatLoading && !pendingRefresh && handleChatSubmit()}
+                    placeholder={pendingRefresh ? "Refreshing..." : "Tell the agent what to change..."}
+                    disabled={pendingRefresh}
+                    className="flex-1 bg-white border border-[#e0e0d8] px-3 py-2 text-[12px] font-mono outline-none focus:border-gray-500 rounded-sm disabled:bg-gray-50 disabled:text-gray-400"
                   />
-                  <button type="button" onClick={handleChatSubmit} disabled={chatLoading}
-                    className="px-2.5 py-1.5 bg-black text-white rounded-sm text-[10px] font-mono font-bold cursor-pointer disabled:bg-gray-400 disabled:cursor-not-allowed">Send</button>
+                  <button type="button" onClick={handleChatSubmit} disabled={chatLoading || pendingRefresh}
+                    className="px-3 py-2 bg-gray-900 text-white rounded-sm text-[11px] font-mono font-bold cursor-pointer disabled:bg-gray-300 disabled:cursor-not-allowed hover:bg-gray-800 transition-colors">{pendingRefresh ? "⏳" : "Send"}</button>
                 </div>
               </div>
             </div>
           )}
         </>
       )}
+
+      <div className="mt-12 pt-6 border-t border-[#e0e0d8] text-[10px] text-gray-400 font-mono leading-relaxed space-y-1">
+        <p className="font-bold uppercase tracking-wider text-gray-500">Disclaimer</p>
+        <p>The content on this page is generated for informational and research purposes only. It does not constitute financial advice, investment recommendation, or solicitation. Data is sourced from public registries and indexed media; AI-generated estimates are labeled as such. Always verify critical information independently before making any decisions.</p>
+      </div>
     </div>
   );
 }

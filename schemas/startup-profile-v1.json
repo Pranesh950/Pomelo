@@ -1,0 +1,449 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "Startup Profile Schema v1",
+  "description": "Runtime schema produced by sanitizeStartupProfile() — the actual shape stored and rendered. Generated June 2026.",
+  "version": 1,
+  "type": "object",
+  "properties": {
+    "header": {
+      "type": "object",
+      "properties": {
+        "logo": { "type": "string", "default": "" },
+        "name": { "type": "string", "default": "" },
+        "tagline": { "type": "string", "default": "" },
+        "foundedYear": { "type": "string", "default": "" },
+        "hq": { "type": "string", "default": "" },
+        "employeeCount": { "type": "string", "default": "" },
+        "website": { "type": "string", "default": "" },
+        "stage": { "type": "string", "default": "" }
+      },
+      "required": ["logo","name","tagline","foundedYear","hq","employeeCount","website","stage"]
+    },
+    "theTake": { "type": "string", "default": "No editorial verdict available." },
+    "quickStats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string", "default": "Metric" },
+          "value": { "type": "string", "default": "—" },
+          "verified": { "type": "boolean", "default": false }
+        },
+        "required": ["label","value","verified"]
+      }
+    },
+    "about": { "type": "string", "default": "No company description available." },
+    "latestSignal": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "headline": { "type": "string", "default": "News" },
+          "abstract": { "type": "string", "default": "" },
+          "publisher": { "type": "string", "default": "" },
+          "date": { "type": "string", "default": "" },
+          "url": { "type": "string", "default": "" }
+        },
+        "required": ["headline","abstract","publisher","date","url"]
+      }
+    },
+    "fundingRounds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": { "type": "string", "default": "" },
+          "roundType": { "type": "string", "default": "" },
+          "amount": { "type": "string", "default": "" },
+          "leadInvestors": { "type": "string", "default": "" },
+          "valuationAtRound": { "type": "string", "default": "" },
+          "sourceUrl": { "type": "string", "default": "" }
+        },
+        "required": ["date","roundType","amount","leadInvestors","valuationAtRound","sourceUrl"]
+      }
+    },
+    "valuationHistory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "round": { "type": "string", "default": "" },
+          "valuation": { "type": "string", "default": "" },
+          "date": { "type": "string", "default": "" }
+        },
+        "required": ["round","valuation","date"]
+      }
+    },
+    "keyFinancialMetrics": {
+      "type": "object",
+      "properties": {
+        "grossMargin": { "type": "string", "default": "—" },
+        "ltvCac": { "type": "string", "default": "—" },
+        "paybackPeriod": { "type": "string", "default": "—" },
+        "arr": { "type": "string", "default": "—" }
+      },
+      "required": ["grossMargin","ltvCac","paybackPeriod","arr"]
+    },
+    "revenueStatus": {
+      "type": "object",
+      "properties": {
+        "text": { "type": "string", "default": "No public revenue disclosed" },
+        "sourced": { "type": "boolean", "default": false },
+        "source": { "type": "string", "default": "" }
+      },
+      "required": ["text","sourced"]
+    },
+    "capTableSummary": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "investor": { "type": "string", "default": "" },
+          "tier": { "type": "string", "default": "" },
+          "notes": { "type": "string", "default": "" }
+        },
+        "required": ["investor","tier","notes"]
+      }
+    },
+    "investorCards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "firmName": { "type": "string", "default": "" },
+          "tier": { "type": "string", "default": "" },
+          "roundsParticipated": { "type": "array", "items": { "type": "string" } },
+          "totalEstimatedCheck": { "type": "string", "default": "" },
+          "fundStageFocus": { "type": "string", "default": "" },
+          "profileUrl": { "type": "string", "default": "" }
+        },
+        "required": ["firmName","tier","roundsParticipated","totalEstimatedCheck","fundStageFocus","profileUrl"]
+      }
+    },
+    "roundByRound": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "round": { "type": "string", "default": "" },
+          "investors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string", "default": "" },
+                "role": { "type": "string", "default": "" }
+              },
+              "required": ["name","role"]
+            }
+          }
+        },
+        "required": ["round","investors"]
+      }
+    },
+    "notableAngels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "default": "" },
+          "background": { "type": "string", "default": "" },
+          "linkedInUrl": { "type": "string", "default": "" }
+        },
+        "required": ["name","background","linkedInUrl"]
+      }
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "default": "Product" },
+          "description": { "type": "string", "default": "" },
+          "category": { "type": "string", "default": "software" },
+          "deploymentStatus": { "type": "string", "default": "live" },
+          "longDescription": { "type": "string", "default": "" },
+          "keySpecs": { "type": "string", "default": "" },
+          "knownCustomers": { "type": "array", "items": { "type": "string" } },
+          "differentiators": { "type": "string", "default": "" }
+        },
+        "required": ["name","description","category","deploymentStatus"]
+      }
+    },
+    "pricingModel": { "type": "string", "default": "Not disclosed" },
+    "integrationEcosystem": { "type": "array", "items": { "type": "string" } },
+    "techStack": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": { "type": "string", "default": "" },
+          "technologies": { "type": "array", "items": { "type": "string" } },
+          "plainEnglishExplanation": { "type": "string", "default": "" }
+        },
+        "required": ["category","technologies","plainEnglishExplanation"]
+      }
+    },
+    "proprietaryTech": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "default": "" },
+          "description": { "type": "string", "default": "" },
+          "category": { "type": "string", "default": "" },
+          "keySpecs": { "type": "string", "default": "" },
+          "differentiators": { "type": "string", "default": "" },
+          "plainEnglishExplanation": { "type": "string", "default": "" }
+        },
+        "required": ["name","description","category"]
+      }
+    },
+    "coreIP": {
+      "type": "object",
+      "properties": {
+        "patents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string", "default": "" },
+              "status": { "type": "string", "default": "" },
+              "url": { "type": "string", "default": "" }
+            },
+            "required": ["title","status"]
+          }
+        },
+        "proprietarySystems": { "type": "array", "items": { "type": "string" } },
+        "keyClaims": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["patents","proprietarySystems","keyClaims"]
+    },
+    "differentiationFlags": {
+      "type": "object",
+      "properties": {
+        "technicallyNovel": { "type": "array", "items": { "type": "string" } },
+        "commerciallyPositioned": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["technicallyNovel","commerciallyPositioned"]
+    },
+    "marketSize": {
+      "type": "object",
+      "properties": {
+        "tam": { "type": "string", "default": "Not disclosed" },
+        "sam": { "type": "string", "default": "Not disclosed" },
+        "som": { "type": "string", "default": "Not disclosed" }
+      },
+      "required": ["tam","sam","som"]
+    },
+    "marketDrivers": { "type": "array", "items": { "type": "string" } },
+    "competitiveMatrix": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "default": "Competitor" },
+          "type": { "type": "string", "default": "direct" },
+          "funding": { "type": "string", "default": "—" },
+          "headcount": { "type": "string", "default": "—" },
+          "keyDifferentiator": { "type": "string", "default": "" },
+          "moatSummary": { "type": "string", "default": "" }
+        },
+        "required": ["name","type"]
+      }
+    },
+    "riskRegister": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": { "type": "string", "default": "Execution" },
+          "description": { "type": "string", "default": "" },
+          "mitigation": { "type": "string", "default": "" },
+          "severity": { "type": "string", "default": "medium" },
+          "confidence": { "type": "string", "default": "unverified" }
+        },
+        "required": ["category","description","severity","confidence"]
+      }
+    },
+    "regulatoryEnvironment": {
+      "type": "object",
+      "properties": {
+        "relevantLaws": { "type": "array", "items": { "type": "string" } },
+        "oversightBodies": { "type": "array", "items": { "type": "string" } },
+        "pendingLegislation": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "string", "default": "" }
+      },
+      "required": ["relevantLaws","oversightBodies","pendingLegislation","notes"]
+    },
+    "leadership": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "default": "Executive" },
+          "title": { "type": "string", "default": "" },
+          "initials": { "type": "string", "default": "?" },
+          "background": { "type": "string", "default": "" },
+          "linkedInUrl": { "type": "string", "default": "" }
+        },
+        "required": ["name","title","initials"]
+      }
+    },
+    "boardOfDirectors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "default": "" },
+          "title": { "type": "string", "default": "" },
+          "affiliation": { "type": "string", "default": "" },
+          "isInvestorSeat": { "type": "boolean", "default": false }
+        },
+        "required": ["name","title","affiliation","isInvestorSeat"]
+      }
+    },
+    "keyHiresDepartures": {
+      "type": "object",
+      "properties": {
+        "notableHires": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string", "default": "" },
+              "title": { "type": "string", "default": "" },
+              "date": { "type": "string", "default": "" },
+              "previousCompany": { "type": "string", "default": "" }
+            },
+            "required": ["name","title","date"]
+          }
+        },
+        "notableDepartures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string", "default": "" },
+              "title": { "type": "string", "default": "" },
+              "date": { "type": "string", "default": "" }
+            },
+            "required": ["name","title","date"]
+          }
+        }
+      },
+      "required": ["notableHires","notableDepartures"]
+    },
+    "orgSizeByFunction": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "function": { "type": "string", "default": "General" },
+          "percentage": { "type": "string", "default": "—" }
+        },
+        "required": ["function","percentage"]
+      }
+    },
+    "gtmMotion": { "type": "string", "default": "Not disclosed" },
+    "targetCustomerSegments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "segment": { "type": "string", "default": "" },
+          "tags": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["segment","tags"]
+      }
+    },
+    "distributionChannels": { "type": "array", "items": { "type": "string" } },
+    "salesCycleSignal": {
+      "type": "object",
+      "properties": {
+        "estimatedCycleLength": { "type": "string", "default": "—" },
+        "dealSizeRange": { "type": "string", "default": "—" }
+      },
+      "required": ["estimatedCycleLength","dealSizeRange"]
+    },
+    "knownCustomers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "default": "" },
+          "description": { "type": "string", "default": "" },
+          "isPublic": { "type": "boolean", "default": false }
+        },
+        "required": ["name","isPublic"]
+      }
+    },
+    "partnershipEcosystem": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "partner": { "type": "string", "default": "" },
+          "type": { "type": "string", "default": "" },
+          "description": { "type": "string", "default": "" }
+        },
+        "required": ["partner","type","description"]
+      }
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": { "type": "string", "default": "" },
+          "event": { "type": "string", "default": "Milestone" },
+          "description": { "type": "string", "default": "" },
+          "sourceUrl": { "type": "string", "default": "" },
+          "category": { "type": "string", "default": "News" }
+        },
+        "required": ["date","event","category"]
+      }
+    },
+    "news": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "headline": { "type": "string", "default": "News" },
+          "source": { "type": "string", "default": "" },
+          "date": { "type": "string", "default": "" },
+          "summary": { "type": "string", "default": "" },
+          "url": { "type": "string", "default": "" },
+          "categories": { "type": "array", "items": { "type": "string" } },
+          "isUnverified": { "type": "boolean", "default": false }
+        },
+        "required": ["headline","source","date","url"]
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "claim": { "type": "string", "default": "" },
+          "sourceName": { "type": "string", "default": "" },
+          "url": { "type": "string", "default": "" },
+          "dateAccessed": { "type": "string", "default": "" },
+          "verified": { "type": "boolean", "default": false }
+        },
+        "required": ["claim","sourceName","url","verified"]
+      }
+    },
+    "jobs": { "type": "string", "default": "" }
+  },
+  "required": [
+    "header","theTake","quickStats","about","latestSignal","fundingRounds",
+    "valuationHistory","keyFinancialMetrics","revenueStatus","capTableSummary",
+    "investorCards","roundByRound","notableAngels","products","pricingModel",
+    "integrationEcosystem","techStack",    "proprietaryTech","coreIP","differentiationFlags","marketSize","marketDrivers",
+    "competitiveMatrix","riskRegister","regulatoryEnvironment","leadership",
+    "boardOfDirectors","keyHiresDepartures","orgSizeByFunction","gtmMotion",
+    "targetCustomerSegments","distributionChannels","salesCycleSignal",
+    "knownCustomers","partnershipEcosystem","timeline","news","sources","jobs"
+  ]
+}
