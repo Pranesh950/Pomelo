@@ -5,17 +5,27 @@ import { Startup, PendingSubmission } from "./types";
 import StartupArticle from "./components/StartupArticle";
 import SubmissionForm from "./components/SubmissionForm";
 import LiveStreamView from "./components/LiveStreamView";
+import fallbackStartups from "../startups.json";
 
 import { auth, db, googleProvider } from "./firebase";
 import { onAuthStateChanged, signInWithPopup, signOut, User } from "firebase/auth";
-import { doc, deleteDoc, setDoc, collection, getDocs } from "firebase/firestore";
+import { doc, deleteDoc, setDoc, collection, getDocs, onSnapshot, query } from "firebase/firestore";
 
-// Helper to filter Cognition, Strip, and duplicate Solugen entries in real-time
-function processStartupsList(rawList: Startup[]): Startup[] {
+// Helper to filter Cognition, Strip, duplicate Solugen, and visibility-restricted entries
+function processStartupsList(rawList: Startup[], currentUserEmail?: string): Startup[] {
   if (!Array.isArray(rawList)) return [];
 
+  const ADMIN_EMAIL = "pranesh.shivaraj.k@gmail.com";
+  const isAdmin = currentUserEmail?.toLowerCase().trim() === ADMIN_EMAIL;
+
+  // 0. Remove visibility:admin_only for non-admin users
+  let filtered = rawList.filter((s) => {
+    if (s.visibility === "admin_only" && !isAdmin) return false;
+    return true;
+  });
+
   // 1. Remove cognition and strip
-  const filtered = rawList.filter((s) => {
+  filtered = filtered.filter((s) => {
     const nameLower = (s.name || "").toLowerCase();
     const idLower = (s.id || "").toLowerCase();
     const isCognition = nameLower.includes("cognition") || idLower.includes("cognition");
@@ -93,10 +103,12 @@ export default function App() {
   const [showApprovals, setShowApprovals] = useState(false);
   const [showNoBanner, setShowNoBanner] = useState(false);
   const [pendingSubmissions, setPendingSubmissions] = useState<PendingSubmission[]>([]);
+
   const [approvingIds, setApprovingIds] = useState<string[]>([]);
 
   // Admin flags state
   const [showFlags, setShowFlags] = useState(false);
+
   const [flags, setFlags] = useState<any[]>([]);
   const [resolvingFlagId, setResolvingFlagId] = useState<string | null>(null);
 
@@ -238,40 +250,61 @@ export default function App() {
     }
   }, [currentUser]);
 
-  // Load startups from Firebase Firestore (fallback to server API)
-  const loadStartups = useCallback(async () => {
-    try {
-      if (currentUser) {
-        const snapshot = await getDocs(collection(db, "startups"));
-        if (!snapshot.empty) {
-          const list: Startup[] = snapshot.docs.map(d => d.data() as Startup);
-          setStartups(processStartupsList(list));
-          setIsLoading(false);
-          return;
-        }
-      }
-    } catch (err) {
-      console.error("Firebase load failed, falling back to server API:", err);
-    }
-    // Fallback: load from server API
-    try {
-      const res = await fetch("/api/startups");
-      if (res.ok) {
-        const list: Startup[] = await res.json();
-        setStartups(processStartupsList(list));
-      }
-    } catch (err) {
-      console.error("Failed to load startups from server:", err);
-    }
-    setIsLoading(false);
-  }, [currentUser]);
+  // Cache startups to avoid unnecessary re-renders
+  const startupCache = useRef<string>("");
 
+  // Load startups: Firestore snapshot listener (realtime, zero polling) or server fallback
   useEffect(() => {
-    setIsLoading(true);
-    loadStartups();
-    const interval = setInterval(loadStartups, 5000);
-    return () => clearInterval(interval);
-  }, [loadStartups]);
+    if (currentUser) {
+      setIsLoading(true);
+      const q = query(collection(db, "startups"));
+      const unsubscribe = onSnapshot(q, (snapshot) => {
+        const list: Startup[] = snapshot.docs.map(d => d.data() as Startup);
+        const processed = processStartupsList(list, currentUser.email || undefined);
+        const cacheKey = JSON.stringify(processed.map(s => s.id + s.lastUpdated));
+        if (cacheKey !== startupCache.current) {
+          startupCache.current = cacheKey;
+          // Use Firestore data if non-empty, otherwise fall back to bundled JSON
+          if (processed.length > 0) {
+            setStartups(processed);
+          } else {
+            setStartups(processStartupsList(fallbackStartups as unknown as Startup[], currentUser.email || undefined));
+          }
+        }
+        setIsLoading(false);
+      }, async (err) => {
+        console.error("Firebase listener failed:", err);
+        // Fallback 1: single fetch from server API
+        try {
+          const res = await fetch("/api/startups");
+          if (res.ok) {
+            const list: Startup[] = await res.json();
+            setStartups(processStartupsList(list, currentUser?.email));
+            setIsLoading(false);
+            return;
+          }
+        } catch (_) {}
+        // Fallback 2: use bundled JSON snapshot (works on Vercel without a server)
+        const list = fallbackStartups as unknown as Startup[];
+        setStartups(processStartupsList(list, currentUser?.email));
+        setIsLoading(false);
+      });
+      return () => unsubscribe();
+    } else {
+      // Not logged in: try server API, fall back to bundled JSON
+      setIsLoading(true);
+      fetch("/api/startups").then(res => {
+        if (res.ok) return res.json();
+        throw new Error("Server returned " + res.status);
+      }).then(list => {
+        if (Array.isArray(list)) {
+          setStartups(processStartupsList(list));
+        }
+      }).catch(() => {
+        setStartups(processStartupsList(fallbackStartups as unknown as Startup[]));
+      }).finally(() => setIsLoading(false));
+    }
+  }, [currentUser]);
 
   // Automated DB Cleanup Routine (safely runs when matching items are owned by the active user to avoid rules errors)
   useEffect(() => {
@@ -732,7 +765,6 @@ export default function App() {
                       }).catch(() => {});
                       tempIdToPendingIdRef.current.delete(tempId);
                     }
-                    await loadStartups();
                     setStreamingTempIds(prev => prev.filter(id => id !== tempId));
                     setMinimizedTempIds(prev => prev.filter(id => id !== tempId));
                   }}
@@ -1219,16 +1251,32 @@ export default function App() {
                             onClick={() => setSelectedStartupId(item.id)}
                             className="shrink-0 w-56 group relative flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
                           >
-                            <div className="relative h-32 w-full overflow-hidden bg-gradient-to-br from-neutral-100 to-neutral-200" />
-                            <div className="p-3 flex items-center justify-between gap-2">
+                            <div className="p-3 flex flex-col gap-1.5">
                               <h3 className="font-sans text-sm font-bold tracking-tight text-gray-900 group-hover:text-black transition-colors leading-tight">
                                 {item.name}
                               </h3>
-                              {item.industry && (
-                                <span className="shrink-0 text-[9px] font-mono uppercase tracking-wider text-gray-400 bg-[#f6f6ef] px-1.5 py-0.5 rounded-sm border border-[#e0e0d8]">
-                                  {item.industry}
-                                </span>
+                              {item.tagline && (
+                                <p className="text-[10px] font-sans text-gray-500 leading-snug line-clamp-2">
+                                  {item.tagline}
+                                </p>
                               )}
+                              <div className="flex items-center gap-1.5 flex-wrap">
+                                {item.industry && (
+                                  <span className="text-[9px] font-mono uppercase tracking-wider text-gray-400 bg-[#f6f6ef] px-1.5 py-0.5 rounded-sm border border-[#e0e0d8]">
+                                    {item.industry}
+                                  </span>
+                                )}
+                                {item.profile?.header?.stage && (
+                                  <span className="text-[9px] font-mono uppercase tracking-wider text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded-sm">
+                                    {item.profile.header.stage}
+                                  </span>
+                                )}
+                                {item.location && (
+                                  <span className="text-[9px] font-mono text-gray-400">
+                                    {item.location}
+                                  </span>
+                                )}
+                              </div>
                             </div>
                           </div>
                         ))}

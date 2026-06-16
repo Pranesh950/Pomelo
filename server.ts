@@ -2,6 +2,7 @@ import { GoogleGenAI } from "@google/genai";
 import express, { Response as ExpressResponse } from "express";
 import path from "path";
 import fs from "fs";
+import crypto from "crypto";
 import { execSync } from "child_process";
 import { createServer as createViteServer } from "vite";
 import dotenv from "dotenv";
@@ -12,16 +13,19 @@ dotenv.config();
 // Firebase Admin SDK — write to Firestore examples collection
 const SERVICE_ACCOUNT_PATH = path.join(process.cwd(), "firebase-service-account.json");
 let firestoreDb: any = null;
+let firebaseProjectId = "startupwiki-bf552";
+
 async function initFirebase() {
   try {
     const admin = await import("firebase-admin");
     if (admin.getApps().length === 0) {
       if (fs.existsSync(SERVICE_ACCOUNT_PATH)) {
         const serviceAccount = JSON.parse(fs.readFileSync(SERVICE_ACCOUNT_PATH, "utf-8"));
+        firebaseProjectId = serviceAccount.project_id || firebaseProjectId;
         admin.initializeApp({ credential: admin.cert(serviceAccount) });
         console.log("[Firebase] Initialized with service account.");
       } else {
-        admin.initializeApp({ projectId: "startupwiki-bf552" });
+        admin.initializeApp({ projectId: firebaseProjectId });
         console.log("[Firebase] Initialized with default credentials.");
       }
     }
@@ -29,10 +33,77 @@ async function initFirebase() {
     firestoreDb = getFirestore();
     firestoreDb.settings({ ignoreUndefinedProperties: true });
     console.log("[Firebase] Firestore ready.");
+
+    // Auto-create Firestore database if it doesn't exist
+    await ensureFirestoreExists();
   } catch (e: any) {
     console.warn("[Firebase] Not available — skipping Firestore writes:", e.message);
   }
 }
+
+async function ensureFirestoreExists() {
+  try {
+    if (!fs.existsSync(SERVICE_ACCOUNT_PATH)) return;
+    const sa = JSON.parse(fs.readFileSync(SERVICE_ACCOUNT_PATH, "utf-8"));
+
+    // Get OAuth2 token using the service account
+    const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+        assertion: await makeJwtAssertion(sa),
+      }),
+    });
+    if (!tokenRes.ok) return;
+    const { access_token } = await tokenRes.json();
+    if (!access_token) return;
+
+    // Try to create the Firestore database (idempotent - 409 if exists)
+    const createRes = await fetch(
+      `https://firestore.googleapis.com/v1/projects/${firebaseProjectId}/databases`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${access_token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: `projects/${firebaseProjectId}/databases/(default)`,
+          locationId: "us-central1",
+          type: "FIRESTORE_NATIVE",
+        }),
+      }
+    );
+    if (createRes.ok || createRes.status === 409) {
+      console.log(`[Firebase] Firestore database ready. (status=${createRes.status})`);
+    }
+  } catch (err: any) {
+    console.warn("[Firebase] Error ensuring Firestore exists:", err?.message);
+  }
+}
+
+async function makeJwtAssertion(sa: any): Promise<string> {
+  const { private_key, client_email } = sa;
+  const header = { alg: "RS256", typ: "JWT" };
+  const now = Math.floor(Date.now() / 1000);
+  const claim = {
+    iss: client_email,
+    scope: "https://www.googleapis.com/auth/datastore",
+    aud: "https://oauth2.googleapis.com/token",
+    iat: now,
+    exp: now + 300,
+  };
+  const b64 = (o: any) => Buffer.from(JSON.stringify(o)).toString("base64url");
+  const sign = (str: string) => {
+    const signer = crypto.createSign("RSA-SHA256");
+    signer.update(str);
+    return signer.sign(private_key, "base64url");
+  };
+  const msg = `${b64(header)}.${b64(claim)}`;
+  return `${msg}.${sign(msg)}`;
+}
+
 initFirebase();
 
 const GROUNDING_KNOWLEDGE_BASE: Record<string, any> = {
@@ -3359,6 +3430,8 @@ Rules:
     res.status(500).json({ error: getErrorMessage(err) || "Chat processing failed." });
   }
 });
+
+
 
 // --- VITE MIDDLEWARE / STATIC SERVING ---
 

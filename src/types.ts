@@ -14,6 +14,7 @@ export interface Startup {
   agentLogs?: AgentLogEntry[];
   createdBy?: string;
   creatorEmail?: string;
+  visibility?: string;
   logoImage?: string;
   bannerImage?: string;
   bannerAttribution?: string;
@@ -219,3 +220,5 @@ export interface StartupSubmission {
   industry: string;
   elevatorPitch: string;
 }
+
+

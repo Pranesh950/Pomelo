@@ -1,0 +1,139 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  OWNER
+  ADMIN
+}
+
+enum ClaimStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum DisputeStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  role         UserRole @default(USER)
+  isVerified   Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  claims  ProfileClaim[]
+  disputes DataDispute[]
+}
+
+model Company {
+  id                 String   @id @default(cuid())
+  externalId         String?  @unique
+  name               String
+  industry           String?
+  tagline            String?
+  elevatorPitch      String?
+  logoEmoji          String?
+  websiteUrl         String?
+  foundedYear        String?
+  location           String?
+  founders           String?
+  lastUpdated        DateTime @default(now())
+  claimedById        String?
+  claimedEmail       String?
+  claimStatus        ClaimStatus?
+
+  // Owner-Editable fields
+  techStack          Json?    // editable by owner
+  nicheTags          String?  // comma-separated, editable by owner
+  hiringStatus       String?  // editable by owner
+  products           Json?    // editable by owner
+  integrationEcosystem Json?  // editable by owner
+  proprietaryTech    Json?    // editable by owner
+  coreIP             Json?    // editable by owner
+  differentiationFlags Json?  // editable by owner
+  leadership         Json?    // editable by owner
+  boardOfDirectors   Json?    // editable by owner
+  keyHiresDepartures Json?    // editable by owner
+  orgSizeByFunction  Json?    // editable by owner
+  gtmMotion          String?  // editable by owner
+  targetCustomerSegments Json? // editable by owner
+  distributionChannels Json?  // editable by owner
+  salesCycleSignal   Json?    // editable by owner
+  knownCustomers     Json?    // editable by owner
+  partnershipEcosystem Json? // editable by owner
+  jobs               String?  // editable by owner
+
+  // System-Locked fields
+  fundingTotal       String?
+  employeeCount      String?
+  valuation          String?
+  fundingRounds      Json?    // system-locked
+  valuationHistory   Json?    // system-locked
+  keyFinancialMetrics Json?   // system-locked
+  revenueStatus      Json?    // system-locked
+  capTableSummary    Json?    // system-locked
+  investorCards      Json?    // system-locked
+  roundByRound       Json?    // system-locked
+  notableAngels      Json?    // system-locked
+  marketSize         Json?    // system-locked
+  marketDrivers      Json?    // system-locked
+  competitiveMatrix  Json?    // system-locked
+  riskRegister       Json?    // system-locked
+  regulatoryEnvironment Json? // system-locked
+  timeline           Json?    // system-locked
+  news               Json?    // system-locked
+  sources            Json?    // system-locked
+  header             Json?    // system-locked metadata
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  claimedBy User?   @relation(fields: [claimedById], references: [id])
+  claims    ProfileClaim[]
+  disputes  DataDispute[]
+}
+
+model ProfileClaim {
+  id            String      @id @default(cuid())
+  userId        String
+  companyId     String
+  businessEmail String
+  status        ClaimStatus @default(PENDING)
+  token         String      @unique
+  createdAt     DateTime    @default(now())
+
+  user    User    @relation(fields: [userId], references: [id])
+  company Company @relation(fields: [companyId], references: [id])
+}
+
+model DataDispute {
+  id             String        @id @default(cuid())
+  companyId      String
+  userId         String
+  fieldName      String
+  proposedValue  Json
+  proofUrl       String?
+  notes          String?
+  status         DisputeStatus @default(PENDING)
+  createdAt      DateTime      @default(now())
+  resolvedAt     DateTime?
+  resolvedById   String?
+  rejectionReason String?
+
+  company     Company @relation(fields: [companyId], references: [id])
+  user        User    @relation(fields: [userId], references: [id])
+  resolvedBy  User?   @relation(fields: [resolvedById], references: [id])
+}
