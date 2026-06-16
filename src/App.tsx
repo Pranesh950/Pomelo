@@ -944,6 +944,35 @@ export default function App() {
                         </span>
                       </div>
                     </div>
+                    {isAuthorisedEditor && (
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          onClick={() => { setEditingMicro(selectedMicro); setShowMicroForm(true); }}
+                          className="p-1.5 bg-white border border-[#e0e0d8] rounded-sm text-gray-400 hover:text-black hover:border-black transition-all cursor-pointer"
+                          title="Edit"
+                        >
+                          <Edit3 className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          onClick={async () => {
+                            if (!confirm(`Delete "${selectedMicro.name}"?`)) return;
+                            try {
+                              const res = await adminFetch(`/api/micro-companies/${selectedMicro.id}`, { method: "DELETE" });
+                              if (res.ok) {
+                                setMicroCompanies(prev => prev.filter(m => m.id !== selectedMicro.id));
+                                setSelectedMicroId(null);
+                              }
+                            } catch (err) {
+                              console.error("Failed to delete:", err);
+                            }
+                          }}
+                          className="p-1.5 bg-white border border-[#e0e0d8] rounded-sm text-gray-400 hover:text-red-600 hover:border-red-300 transition-all cursor-pointer"
+                          title="Delete"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    )}
                   </div>
 
                   {selectedMicro.screenshotImage && (
