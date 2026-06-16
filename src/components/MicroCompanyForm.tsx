@@ -89,8 +89,9 @@ export default function MicroCompanyForm({ micro, onClose, onSave }: Props) {
           body: JSON.stringify(form),
         });
         if (!res.ok) {
-          const err = await res.json();
-          throw new Error(err.error || "Failed to update");
+          let msg = "Failed to update";
+          try { const err = await res.json(); msg = err.error || msg; } catch { msg += ` (${res.status}: ${await res.text().catch(() => "")})`; }
+          throw new Error(msg);
         }
         const data = await res.json();
         onSave(data.micro);
@@ -101,8 +102,9 @@ export default function MicroCompanyForm({ micro, onClose, onSave }: Props) {
           body: JSON.stringify(form),
         });
         if (!res.ok) {
-          const err = await res.json();
-          throw new Error(err.error || "Failed to create");
+          let msg = "Failed to create";
+          try { const err = await res.json(); msg = err.error || msg; } catch { msg += ` (${res.status}: ${await res.text().catch(() => "")})`; }
+          throw new Error(msg);
         }
         const data = await res.json();
         onSave(data.micro);
