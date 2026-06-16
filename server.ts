@@ -7,6 +7,8 @@ import { execSync } from "child_process";
 import { createServer as createViteServer } from "vite";
 import dotenv from "dotenv";
 import * as cheerio from "cheerio";
+import helmet from "helmet";
+import rateLimit from "express-rate-limit";
 
 dotenv.config();
 
@@ -247,6 +249,15 @@ if (!fs.existsSync(UPLOADS_DIR)) {
 }
 
 app.use(express.json({ limit: "25mb" }));
+app.use(helmet({ contentSecurityPolicy: false }));
+const apiLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 100,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Too many requests, please try again later" },
+});
+app.use("/api/", apiLimiter);
 app.use("/uploads", express.static(UPLOADS_DIR));
 
 const DATA_FILE = path.join(process.cwd(), "startups.json");
@@ -1902,14 +1913,26 @@ function parseSandboxOutput(stdout: string): Record<string, string> {
 
 // --- API ROUTES ---
 
-app.get("/api/debug", (req, res) => {
-  res.json({
-    hasGemini: !!process.env.GEMINI_API_KEY,
-    geminiPrefix: process.env.GEMINI_API_KEY ? process.env.GEMINI_API_KEY.substring(0, 5) : "",
-    hasOpenRouter: !!process.env.OPENROUTER_API_KEY,
-    openRouterPrefix: process.env.OPENROUTER_API_KEY ? process.env.OPENROUTER_API_KEY.substring(0, 5) : ""
-  });
-});
+const ADMIN_EMAIL = "pranesh.shivaraj.k@gmail.com";
+
+async function requireAdmin(req: any, res: any, next: any) {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return res.status(401).json({ error: "Missing or invalid authorization token" });
+  }
+  const idToken = authHeader.slice(7);
+  try {
+    const admin = await import("firebase-admin");
+    const decoded = await admin.auth().verifyIdToken(idToken);
+    if (decoded.email !== ADMIN_EMAIL) {
+      return res.status(403).json({ error: "Unauthorized: admin access required" });
+    }
+    (req as any).user = decoded;
+    next();
+  } catch (err) {
+    return res.status(401).json({ error: "Invalid or expired authorization token" });
+  }
+}
 
 // 1. Get list of all startups
 app.get("/api/startups", (req, res) => {
@@ -1928,7 +1951,7 @@ app.get("/api/startups/:id", (req, res) => {
 });
 
 // 3. Delete a startup
-app.delete("/api/startups/:id", (req, res) => {
+app.delete("/api/startups/:id", requireAdmin, (req, res) => {
   const list = readStartups();
   const filtered = list.filter((s) => s.id !== req.params.id);
   if (filtered.length === list.length) {
@@ -2938,7 +2961,7 @@ Output valid JSON only — no markdown, no comments, no explanation.
 });
 
 // 5. Refine an existing profile based on editorial advice
-app.post("/api/startups/:id/refine", async (req, res) => {
+app.post("/api/startups/:id/refine", requireAdmin, async (req, res) => {
   const { refinePrompt } = req.body;
   if (!refinePrompt || refinePrompt.trim() === "") {
     return res.status(400).json({ error: "Refinement prompt is required." });
@@ -3044,7 +3067,7 @@ app.post("/api/startups/:id/refine", async (req, res) => {
 });
 
 // 7. Full profile save (manual edit) — overwrites the startup in both JSON store and Firestore
-app.post("/api/startups/:id/save", async (req, res) => {
+app.post("/api/startups/:id/save", requireAdmin, async (req, res) => {
   try {
     const { id } = req.params;
     const updatedData = req.body;
@@ -3091,7 +3114,7 @@ app.post("/api/migrate/schema-v1", async (req, res) => {
 });
 
 // 8. Bulk delete all startups
-app.post("/api/startups/purge", async (req, res) => {
+app.post("/api/startups/purge", requireAdmin, async (req, res) => {
   try {
     writeStartups([]);
     res.json({ success: true, message: "All startups purged." });
@@ -3172,7 +3195,7 @@ app.get("/api/suggestions", (req, res) => {
 });
 
 // PUT /api/suggestions/:id - Update a suggestion
-app.put("/api/suggestions/:id", (req, res) => {
+app.put("/api/suggestions/:id", requireAdmin, (req, res) => {
   const suggestions = readSuggestions();
   const index = suggestions.findIndex(s => s.id === req.params.id);
   if (index === -1) {
@@ -3190,7 +3213,7 @@ app.put("/api/suggestions/:id", (req, res) => {
 });
 
 // DELETE /api/suggestions/:id - Delete a suggestion
-app.delete("/api/suggestions/:id", (req, res) => {
+app.delete("/api/suggestions/:id", requireAdmin, (req, res) => {
   const suggestions = readSuggestions();
   const index = suggestions.findIndex(s => s.id === req.params.id);
   if (index === -1) {
@@ -3202,7 +3225,7 @@ app.delete("/api/suggestions/:id", (req, res) => {
 });
 
 // POST /api/suggestions/:id/approve - Approve a suggestion (marks as generating)
-app.post("/api/suggestions/:id/approve", (req, res) => {
+app.post("/api/suggestions/:id/approve", requireAdmin, (req, res) => {
   const suggestions = readSuggestions();
   const sug = suggestions.find(s => s.id === req.params.id);
   if (!sug) return res.status(404).json({ error: "Suggestion not found" });
@@ -3217,7 +3240,7 @@ app.post("/api/suggestions/:id/approve", (req, res) => {
 });
 
 // POST /api/suggestions/:id/generate - Atomic approve + generate (server handles retries)
-app.post("/api/suggestions/:id/generate", async (req, res) => {
+app.post("/api/suggestions/:id/generate", requireAdmin, async (req, res) => {
   const suggestions = readSuggestions();
   const index = suggestions.findIndex(s => s.id === req.params.id);
   if (index === -1) return res.status(404).json({ error: "Suggestion not found" });

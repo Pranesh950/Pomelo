@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { Startup } from "../types";
-import { auth, db, handleFirestoreError, OperationType } from "../firebase";
+import { auth, db, handleFirestoreError, OperationType, adminFetch } from "../firebase";
 import { doc, deleteDoc } from "firebase/firestore";
 
 interface StartupArticleProps {
@@ -392,7 +392,7 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
 
     try {
       setIsSaving(true);
-      const res = await fetch(`/api/startups/${startup.id}/save`, {
+      const res = await adminFetch(`/api/startups/${startup.id}/save`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(updatedStartup)
@@ -476,7 +476,7 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
   const executeDelete = async () => {
     setConfirmDelete(false);
     onDelete(startup.id);
-    fetch(`/api/startups/${startup.id}`, { method: "DELETE" }).catch(() => {});
+    adminFetch(`/api/startups/${startup.id}`, { method: "DELETE" }).catch(() => {});
     deleteDoc(doc(db, "startups", startup.id)).catch(() => {});
   };
 
@@ -515,7 +515,7 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
             </button>
           )}
 
-          {(isAuthorisedEditor || !startup.createdBy || startup.createdBy === auth.currentUser?.uid) && (
+          {isAuthorisedEditor && (
             confirmDelete ? (
               <div className="flex items-center gap-2 rounded-md bg-red-50 px-2 py-1 text-xs border border-red-100">
                 <span className="text-red-800 font-medium whitespace-nowrap font-mono text-[10px]">DELETE PERMANENTLY?</span>

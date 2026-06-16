@@ -7,7 +7,7 @@ import SubmissionForm from "./components/SubmissionForm";
 import LiveStreamView from "./components/LiveStreamView";
 import fallbackStartups from "../startups.json";
 
-import { auth, db, googleProvider } from "./firebase";
+import { auth, db, googleProvider, adminFetch } from "./firebase";
 import { onAuthStateChanged, signInWithPopup, signOut, User } from "firebase/auth";
 import { doc, deleteDoc, setDoc, collection, getDocs, onSnapshot, query } from "firebase/firestore";
 
@@ -414,7 +414,7 @@ export default function App() {
     setError(null);
     try {
       const results = await Promise.allSettled(startups.map(async (startup) => {
-        await fetch(`/api/startups/${startup.id}`, { method: "DELETE" });
+        await adminFetch(`/api/startups/${startup.id}`, { method: "DELETE" });
         const startupRef = doc(db, "startups", startup.id);
         await deleteDoc(startupRef).catch(() => {});
       }));
@@ -451,7 +451,7 @@ export default function App() {
     ]);
 
     // Mark as generating on server
-    await fetch(`/api/suggestions/${pending.id}/approve`, {
+    await adminFetch(`/api/suggestions/${pending.id}/approve`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ approvedBy: currentUser.email })
@@ -497,14 +497,14 @@ export default function App() {
 
   // Delete a failed submission
   const handleDeleteSuggestion = async (pending: PendingSubmission) => {
-    await fetch(`/api/suggestions/${pending.id}`, { method: "DELETE" }).catch(() => {});
+    await adminFetch(`/api/suggestions/${pending.id}`, { method: "DELETE" }).catch(() => {});
     setPendingSubmissions(prev => prev.filter(s => s.id !== pending.id));
   };
 
   // Reject a pending submission
   const handleRejectSubmission = async (pending: PendingSubmission) => {
     if (!isAuthorisedEditor) return;
-    await fetch(`/api/suggestions/${pending.id}`, {
+    await adminFetch(`/api/suggestions/${pending.id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ status: "rejected" })
@@ -735,7 +735,7 @@ export default function App() {
                   onSave={async (profile, bannerImage, bannerAttribution) => {
                     const enriched = { ...profile, bannerImage: bannerImage || profile.bannerImage || "", bannerAttribution: bannerAttribution || "" };
                     try {
-                      await fetch(`/api/startups/${profile.id}/save`, {
+                      await adminFetch(`/api/startups/${profile.id}/save`, {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify(enriched)
@@ -758,7 +758,7 @@ export default function App() {
                     // Mark suggestion as completed
                     const pendingId = tempIdToPendingIdRef.current.get(tempId);
                     if (pendingId) {
-                      await fetch(`/api/suggestions/${pendingId}`, {
+                      await adminFetch(`/api/suggestions/${pendingId}`, {
                         method: "PUT",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({ status: "completed", startupId: profile.id })

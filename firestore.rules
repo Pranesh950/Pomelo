@@ -40,14 +40,11 @@ service cloud.firestore {
 
       allow update: if request.auth != null
                     && request.auth.token.email_verified == true
-                    && (resource.data.createdBy == request.auth.uid || isSuperAdmin())
-                    && (request.resource.data.createdBy == resource.data.createdBy || isSuperAdmin())
+                    && isSuperAdmin()
                     && isValidStartup(request.resource.data)
                     && request.resource.data.id == resource.data.id;
 
-      // Owners or super admins can delete entries
-      allow delete: if request.auth != null
-                    && (resource.data.createdBy == request.auth.uid || isSuperAdmin());
+      allow delete: if request.auth != null && isSuperAdmin();
     }
 
     // Rules for Pending Submissions Collection (suggestion queue)
