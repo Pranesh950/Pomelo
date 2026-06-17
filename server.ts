@@ -3710,6 +3710,147 @@ Output ONLY valid JSON with this structure:
   }
 });
 
+// 10. Scan & Fix — AI agent scans profile sections for issues and fixes them
+app.post("/api/startups/:id/scan", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { section, note } = req.body;
+
+    const list = readStartups();
+    const index = list.findIndex((s: any) => s.id === id);
+    if (index === -1) return res.status(404).json({ error: "Startup not found." });
+    const startup = list[index];
+    const p = startup.profile || {};
+
+    const sectionFilter = section && section !== "all" ? section : null;
+    const sectionData: any = {};
+    if (sectionFilter) {
+      sectionData[sectionFilter] = (p as any)[sectionFilter] || null;
+    } else {
+      const profileKeys = [
+        "theTake", "about", "quickStats", "latestSignal",
+        "fundingRounds", "valuationHistory", "keyFinancialMetrics", "revenueStatus", "capTableSummary",
+        "investorCards", "roundByRound", "notableAngels",
+        "products", "techStack", "proprietaryTech", "coreIP", "differentiationFlags", "pricingModel", "integrationEcosystem",
+        "marketDrivers", "competitiveMatrix", "riskRegister", "regulatoryEnvironment",
+        "gtmMotion", "targetCustomerSegments", "distributionChannels", "salesCycleSignal", "knownCustomers", "partnershipEcosystem",
+        "leadership", "boardOfDirectors", "keyHiresDepartures", "orgSizeByFunction",
+        "timeline", "news", "sources",
+      ];
+      for (const k of profileKeys) {
+        sectionData[k] = (p as any)[k] || null;
+      }
+    }
+
+    const webSearchPromise = runWebSearch(`${startup.name} ${startup.industry} ${note || ""}`).catch(() => "");
+    const timeoutPromise = new Promise<string>(resolve => setTimeout(() => resolve(""), 8000));
+    const webContext = await Promise.race([webSearchPromise, timeoutPromise]);
+
+    const prompt = `You are a QA agent for StartupWiki. Scan the ${sectionFilter ? `"${sectionFilter}" section` : "entire profile"} of "${startup.name}" (${startup.industry}) for issues and fix them.
+
+Current data:
+${JSON.stringify(sectionData, null, 2)}
+
+${note ? `Admin instruction: "${note}"` : ""}
+
+${webContext ? `Web research:\n${webContext}` : ""}
+
+Scan for: INACCURACIES, INCONSISTENCIES, MISSING DATA, LOW QUALITY text (vague/generic), FORMATTING ISSUES, OUTDATED INFO.
+
+Output ONLY valid JSON:
+{
+  "summary": "What was found and fixed",
+  "issues": [{"type": "inaccuracy|inconsistency|missing|quality|formatting|outdated", "description": "what was wrong", "field": "field path", "fix": "what was changed"}],
+  "fields": { "sectionField": newValue }
+}
+If no issues, set "fields" to null. Use dot notation for nested fields.`;
+
+    const raw = await callOpenRouter({
+      userPrompt: prompt,
+      systemPrompt: `You are a thorough QA agent for startup profiles. Output ONLY valid JSON. Be honest — only flag real issues.`,
+      responseJson: true,
+      temperature: 0.3,
+      maxTokens: 8192,
+    });
+
+    const parsed = (() => { try { return JSON.parse(raw || "{}"); } catch { return null; } })();
+    let updated = false;
+
+    if (parsed?.fields && typeof parsed.fields === "object") {
+      function deepSet(obj: any, path: string, value: any) {
+        if (value === null || value === undefined) return;
+        const keys = path.split(".");
+        let current = obj;
+        for (let i = 0; i < keys.length - 1; i++) {
+          if (!current[keys[i]] || typeof current[keys[i]] !== "object") current[keys[i]] = {};
+          current = current[keys[i]];
+        }
+        current[keys[keys.length - 1]] = value;
+      }
+      for (const [path, value] of Object.entries(parsed.fields)) {
+        if (value !== null && value !== undefined && !(Array.isArray(value) && value.length === 0)) {
+          deepSet(startup, `profile.${path}`, value);
+          updated = true;
+        }
+      }
+      if (updated) {
+        startup.lastUpdated = new Date().toISOString();
+        if (startup.profile) startup.profile.schemaVersion = 1;
+        list[index] = startup;
+        writeStartups(list);
+        console.log(`[Scan] Applied fix(es) to ${startup.name}${sectionFilter ? ` (${sectionFilter})` : ""}: ${parsed.summary || ""}`);
+      }
+    }
+
+    res.json({
+      summary: parsed?.summary || "Scan complete. No issues found.",
+      issues: parsed?.issues || [],
+      updated,
+      startup: list[index],
+    });
+  } catch (err: any) {
+    console.error("[Scan Error]:", err);
+    res.status(500).json({ error: getErrorMessage(err) || "Scan failed." });
+  }
+});
+
+// --- SEO ROUTES ---
+app.get("/robots.txt", (req, res) => {
+  res.type("text/plain").send(`User-agent: *
+Allow: /
+Sitemap: https://startupwiki.com/sitemap.xml
+`);
+});
+
+app.get("/sitemap.xml", (req, res) => {
+  try {
+    const list = readStartups();
+    const urls: any[] = [
+      { loc: "https://startupwiki.com/", priority: "1.0" },
+      { loc: "https://startupwiki.com/about", priority: "0.5" },
+    ];
+    for (const s of list) {
+      if (s.visibility !== "admin_only") {
+        urls.push({ loc: `https://startupwiki.com/startup/${encodeURIComponent(s.id)}`, priority: "0.8", lastmod: s.lastUpdated });
+      }
+    }
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(u => `  <url>
+    <loc>${u.loc}</loc>
+    ${u.lastmod ? `    <lastmod>${new Date(u.lastmod).toISOString().split('T')[0]}</lastmod>` : ''}
+    <changefreq>monthly</changefreq>
+    <priority>${u.priority}</priority>
+  </url>`).join('\n')}
+</urlset>`;
+    res.type("application/xml").send(xml);
+  } catch (err: any) {
+    console.error("[Sitemap Error]:", err);
+    res.status(500).json({ error: "Failed to generate sitemap" });
+  }
+});
+// --- END SEO ROUTES ---
+
 // --- VITE MIDDLEWARE / STATIC SERVING ---
 
 async function startServer() {

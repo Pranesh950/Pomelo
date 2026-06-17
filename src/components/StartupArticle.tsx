@@ -88,6 +88,12 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
   const [rawJsonError, setRawJsonError] = useState("");
   const [showAdminChat, setShowAdminChat] = useState(false);
   const [enhanceLoading, setEnhanceLoading] = useState(false);
+  const [scanLoading, setScanLoading] = useState(false);
+  const [scanNote, setScanNote] = useState("");
+  const [showScanNote, setShowScanNote] = useState(false);
+  const [sectionScanNotes, setSectionScanNotes] = useState<Record<string, string>>({});
+  const [sectionNoteOpen, setSectionNoteOpen] = useState<string | null>(null);
+  const [scanningSection, setScanningSection] = useState<string | null>(null);
   const [chatMessages, setChatMessages] = useState<{ role: "user" | "assistant"; content: string }[]>([]);
   const [sectionEditData, setSectionEditData] = useState<Record<string, string>>({});
   const [sectionEditOpen, setSectionEditOpen] = useState<Record<string, boolean>>({});
@@ -434,6 +440,33 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
     }
   };
 
+  const handleScan = async (section?: string) => {
+    if (scanLoading || pendingRefresh) return;
+    setScanLoading(true);
+    setScanningSection(section || null);
+    try {
+      const note = section ? (sectionScanNotes[section] || "") : scanNote;
+      const res = await adminFetch(`/api/startups/${startup.id}/scan`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ section: section || null, note }),
+      });
+      if (!res.ok) throw new Error((await res.json().catch(() => ({ error: "Scan failed" }))).error);
+      const data = await res.json();
+      if (data.updated) {
+        onUpdate(data.startup);
+        setPendingRefresh(true);
+        setTimeout(() => window.location.reload(), 1200);
+      }
+      alert(data.summary || "Scan complete.");
+    } catch (err: any) {
+      alert("Scan failed: " + (err.message || String(err)));
+    } finally {
+      setScanLoading(false);
+      setScanningSection(null);
+    }
+  };
+
   const handleChatSubmit = async () => {
     if (!chatInput.trim() || chatLoading || pendingRefresh) return;
     const userMsg = chatInput.trim();
@@ -684,6 +717,21 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
             <span className="text-[8px] uppercase tracking-wider text-gray-400 ml-1 font-mono">{"\u2022"} VERIFIED DIRECTORY ENTRY</span>
           )}
         </div>
+        {!isEditing && (
+          <div className="mt-4 flex items-center gap-2">
+            <span className="text-[9px] font-mono text-gray-400 uppercase tracking-wider">Share</span>
+            <a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(startup.name + " — " + (startup.tagline || "") + " on StartupWiki")}&url=${encodeURIComponent(window.location.href)}`}
+              target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm border border-[#e0e0d8] text-[10px] font-mono font-bold text-gray-500 hover:text-black hover:border-black transition-all cursor-pointer">
+              <span className="text-[11px]">𝕏</span> Post
+            </a>
+            <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`}
+              target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm border border-[#e0e0d8] text-[10px] font-mono font-bold text-gray-500 hover:text-black hover:border-black transition-all cursor-pointer">
+              <span className="text-[11px]">in</span> Share
+            </a>
+          </div>
+        )}
       </section>
 
       <section className="mb-6" id="section-quick-stats">
@@ -726,17 +774,49 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
           { key: "timeline-news", label: "Timeline & News" },
           { key: "sources", label: "Sources" },
         ].map((tab) => (
-          <button
-            key={tab.key}
-            onClick={() => setActiveTab(tab.key as any)}
-            className={`pb-1 font-bold uppercase tracking-wider transition-colors focus:outline-none cursor-pointer border-b-2 ${
-              activeTab === tab.key
-                ? "border-black text-black"
-                : "border-transparent text-gray-400 hover:text-[#1a1a1a]"
-            }`}
-          >
-            {tab.label}
-          </button>
+          <div key={tab.key} className="flex items-center gap-1">
+            <button
+              onClick={() => setActiveTab(tab.key as any)}
+              className={`pb-1 font-bold uppercase tracking-wider transition-colors focus:outline-none cursor-pointer border-b-2 ${
+                activeTab === tab.key
+                  ? "border-black text-black"
+                  : "border-transparent text-gray-400 hover:text-[#1a1a1a]"
+              }`}
+            >
+              {tab.label}
+            </button>
+            {isAuthorisedEditor && (
+              <div className="relative flex items-center gap-0.5">
+                <button type="button" onClick={() => handleScan(tab.key)} disabled={scanLoading || pendingRefresh}
+                  className={`pb-1 text-[8px] font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                    scanLoading && scanningSection === tab.key
+                      ? "text-indigo-500 animate-pulse"
+                      : "text-indigo-300 hover:text-indigo-600"
+                  } disabled:opacity-30`}
+                  title={`Scan ${tab.label} section for issues`}>
+                  {scanLoading && scanningSection === tab.key ? "⟳" : "🔍"}
+                </button>
+                <button type="button" onClick={() => setSectionNoteOpen(sectionNoteOpen === tab.key ? null : tab.key)}
+                  className={`pb-1 text-[8px] font-mono transition-colors cursor-pointer ${
+                    sectionNoteOpen === tab.key || (sectionScanNotes[tab.key] && sectionScanNotes[tab.key].length > 0)
+                      ? "text-amber-500" : "text-gray-300 hover:text-amber-400"
+                  }`}
+                  title="Add note for scanner">
+                  ✎
+                </button>
+                {sectionNoteOpen === tab.key && (
+                  <div className="absolute top-full left-0 mt-1 z-50 w-48 bg-white border border-gray-200 rounded-sm shadow-lg p-1.5">
+                    <input type="text" value={sectionScanNotes[tab.key] || ""}
+                      onChange={(e) => setSectionScanNotes(prev => ({ ...prev, [tab.key]: e.target.value }))}
+                      placeholder="Note for scanner..."
+                      className="w-full text-[9px] font-mono px-1.5 py-1 border border-gray-200 rounded-sm focus:border-black focus:outline-none"
+                      onKeyDown={(e) => { if (e.key === "Enter") { setSectionNoteOpen(null); } }}
+                    />
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
         ))}
       </div>
 
@@ -1778,10 +1858,34 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
       {isAuthorisedEditor && (
         <>
           <button type="button" onClick={handleEnhance} disabled={enhanceLoading || pendingRefresh}
-            className="fixed top-4 right-36 z-40 px-3 py-1.5 text-[10px] font-mono font-bold tracking-wider uppercase rounded-sm shadow-lg flex items-center gap-1.5 transition-all border cursor-pointer bg-emerald-600 border-emerald-700 text-white hover:bg-emerald-700 disabled:bg-gray-300 disabled:border-gray-300 disabled:cursor-not-allowed"
+            className="fixed top-4 right-48 z-40 px-3 py-1.5 text-[10px] font-mono font-bold tracking-wider uppercase rounded-sm shadow-lg flex items-center gap-1.5 transition-all border cursor-pointer bg-emerald-600 border-emerald-700 text-white hover:bg-emerald-700 disabled:bg-gray-300 disabled:border-gray-300 disabled:cursor-not-allowed"
             title="Auto-research and fill in missing profile details">
             <span>{enhanceLoading ? "⟳ Enhancing..." : "Add Details"}</span>
           </button>
+          <div className="fixed top-4 right-[21.5rem] z-40 flex items-center gap-1">
+            <button type="button" onClick={() => handleScan()} disabled={scanLoading || pendingRefresh}
+              className="px-3 py-1.5 text-[10px] font-mono font-bold tracking-wider uppercase rounded-sm shadow-lg flex items-center gap-1.5 transition-all border cursor-pointer bg-indigo-600 border-indigo-700 text-white hover:bg-indigo-700 disabled:bg-gray-300 disabled:border-gray-300 disabled:cursor-not-allowed"
+              title="Scan entire profile for issues and fix them">
+              <span>{scanLoading && !scanningSection ? "⟳ Scanning..." : "Scan & Fix"}</span>
+            </button>
+            <button type="button" onClick={() => setShowScanNote(!showScanNote)}
+              className="h-7 w-7 flex items-center justify-center rounded-sm bg-white border border-gray-200 text-gray-500 hover:text-black hover:border-gray-400 shadow-sm transition-all cursor-pointer text-xs font-bold">
+              {showScanNote ? "−" : "+"}
+            </button>
+          </div>
+          {showScanNote && (
+            <div className="fixed top-14 right-[21.5rem] z-40 w-72 bg-white border border-gray-200 rounded-sm shadow-lg p-2">
+              <input type="text" value={scanNote} onChange={(e) => setScanNote(e.target.value)}
+                placeholder="Note for AI scanner..."
+                className="w-full text-[10px] font-mono px-2 py-1.5 border border-gray-200 rounded-sm focus:border-black focus:outline-none"
+                onKeyDown={(e) => { if (e.key === "Enter") { setShowScanNote(false); handleScan(); } }}
+              />
+              <div className="flex justify-end mt-1">
+                <button type="button" onClick={() => { setShowScanNote(false); handleScan(); }}
+                  className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-1 bg-black text-white rounded-sm cursor-pointer hover:bg-gray-800">Run</button>
+              </div>
+            </div>
+          )}
           <button type="button" onClick={() => { if (!pendingRefresh) setShowAdminChat(!showAdminChat); }}
             className={`fixed top-4 right-4 z-40 px-3 py-1.5 text-[10px] font-mono font-bold tracking-wider uppercase rounded-sm shadow-lg flex items-center gap-1.5 transition-all border cursor-pointer ${pendingRefresh ? "bg-amber-50 border-amber-200 text-amber-700 animate-pulse" : "bg-black border-gray-700 text-white hover:bg-gray-800"}`}
             title="Toggle Agent Panel">

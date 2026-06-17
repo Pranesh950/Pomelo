@@ -4,6 +4,7 @@ import { Search, ArrowUp, Sparkles, BookOpen, Clock, AlertCircle, RefreshCw, Hel
 import { motion, AnimatePresence } from "motion/react";
 import { Startup, PendingSubmission, MicroCompany } from "./types";
 import StartupArticle from "./components/StartupArticle";
+import ApiDocs from "./components/ApiDocs";
 import SubmissionForm from "./components/SubmissionForm";
 import LiveStreamView from "./components/LiveStreamView";
 import MicroCompanyForm from "./components/MicroCompanyForm";
@@ -103,6 +104,9 @@ export default function App() {
 
   // About page
   const [showAbout, setShowAbout] = useState(false);
+
+  // API docs page
+  const [showApiDocs, setShowApiDocs] = useState(false);
 
   // Trending state
   const [trending, setTrending] = useState<any[]>([]);
@@ -258,12 +262,19 @@ export default function App() {
     if (urlStartupId) {
       setSelectedStartupId(urlStartupId);
       setShowAbout(false);
+      setShowApiDocs(false);
     } else if (location.pathname === '/about') {
       setShowAbout(true);
+      setShowApiDocs(false);
+      setSelectedStartupId(null);
+    } else if (location.pathname === '/api-docs') {
+      setShowApiDocs(true);
+      setShowAbout(false);
       setSelectedStartupId(null);
     } else {
       setSelectedStartupId(null);
       setShowAbout(false);
+      setShowApiDocs(false);
     }
   }, [urlStartupId, location.pathname]);
 
@@ -634,6 +645,10 @@ export default function App() {
       setMeta('name', 'twitter:card', 'summary_large_image');
       setMeta('name', 'twitter:title', `${selectedStartup.name} - StartupWiki`);
       setMeta('name', 'twitter:description', selectedStartup.elevatorPitch || selectedStartup.tagline || '');
+    } else if (location.pathname === '/api-docs') {
+      document.title = 'API Docs - StartupWiki | Free Startup Research API';
+      setMeta('name', 'description', 'Free and open API for StartupWiki — access AI-researched startup profiles, funding data, financial metrics, and more. No API key required.');
+      setMeta('property', 'og:title', 'API Docs - StartupWiki');
     } else if (location.pathname === '/about') {
       document.title = 'About - StartupWiki | AI Startup Research Directory';
       setMeta('name', 'description', 'StartupWiki is a community-driven AI-powered research directory of global startup ventures.');
@@ -652,6 +667,51 @@ export default function App() {
       removeMeta('name', 'twitter:title');
       removeMeta('name', 'twitter:description');
     }
+
+    // JSON-LD structured data
+    const existingLd = document.querySelector('script[type="application/ld+json"]');
+    if (existingLd) existingLd.remove();
+
+    const ldScript = document.createElement('script');
+    ldScript.type = 'application/ld+json';
+    if (selectedStartup) {
+      ldScript.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": `${selectedStartup.name} - StartupWiki`,
+        "description": selectedStartup.elevatorPitch || selectedStartup.tagline || '',
+        "url": window.location.href,
+        "about": {
+          "@type": "Organization",
+          "name": selectedStartup.name,
+          "description": selectedStartup.tagline || '',
+          "industry": selectedStartup.industry,
+        }
+      });
+    } else if (location.pathname === '/api-docs') {
+      ldScript.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "API Docs - StartupWiki",
+        "description": "Free and open API for StartupWiki — access AI-researched startup profiles with no API key required.",
+      });
+    } else if (location.pathname === '/about') {
+      ldScript.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "About - StartupWiki",
+        "description": "StartupWiki is a community-driven AI-powered research directory of global startup ventures.",
+      });
+    } else {
+      ldScript.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "StartupWiki",
+        "description": "AI-Powered Startup Research Directory",
+        "url": "https://startupwiki.com/",
+      });
+    }
+    document.head.appendChild(ldScript);
   }, [selectedStartup, urlStartupId, startups.length, location.pathname]);
 
   return (
@@ -700,6 +760,17 @@ export default function App() {
             >
               About
             </button>
+            <button
+              onClick={() => {
+                setShowApiDocs(true);
+                setShowApprovals(false);
+                setShowFlags(false);
+                navigate('/api-docs');
+              }}
+              className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer"
+            >
+              API
+            </button>
           </div>
 
           <div className="flex items-center gap-4 text-xs font-mono">
@@ -740,7 +811,9 @@ export default function App() {
         
         {/* Left column: main content (directory) */}
         <div className={streamingTempIds.length > 0 ? "flex-1 min-w-0" : ""}>
-          {showAbout ? (
+          {showApiDocs ? (
+            <ApiDocs />
+          ) : showAbout ? (
             <div className="py-12 md:py-20 max-w-3xl mx-auto px-4">
               <h1 className="font-sans text-3xl font-black tracking-tight text-black mb-8">About StartupWiki</h1>
 

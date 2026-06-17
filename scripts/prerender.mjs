@@ -56,6 +56,28 @@ aboutHtml = aboutHtml.replace('</head>', aboutMeta + '\n</head>');
 fs.writeFileSync(path.join(aboutDir, 'index.html'), aboutHtml);
 console.log('✓ Prerendered: /about');
 
+// Prerender the /api-docs page
+const apiDocsDir = path.join(DIST, 'api-docs');
+fs.mkdirSync(apiDocsDir, { recursive: true });
+let apiDocsHtml = template.replace(/<title>.*?<\/title>/g, '');
+apiDocsHtml = apiDocsHtml.replace(/<meta\s[^>]*>/g, '');
+apiDocsHtml = apiDocsHtml.replace(/<link\s[^>]*rel="canonical"[^>]*>/g, '');
+const apiDocsMeta = `
+    <title>API Docs - StartupWiki | Free Startup Research API</title>
+    <meta name="description" content="Free and open API for StartupWiki — access AI-researched startup profiles, funding data, financial metrics, and more. No API key required." />
+    <link rel="canonical" href="${SITE_URL}/api-docs" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="${SITE_URL}/api-docs" />
+    <meta property="og:title" content="API Docs - StartupWiki" />
+    <meta property="og:description" content="Free and open API for StartupWiki. No API key required." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="API Docs - StartupWiki" />
+    <meta name="twitter:description" content="Free and open API for StartupWiki." />
+`.trim();
+apiDocsHtml = apiDocsHtml.replace('</head>', apiDocsMeta + '\n</head>');
+fs.writeFileSync(path.join(apiDocsDir, 'index.html'), apiDocsHtml);
+console.log('✓ Prerendered: /api-docs');
+
 for (const startup of startups) {
   const id = startup.id;
   if (!id) continue;
@@ -141,6 +163,11 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>${SITE_URL}/api-docs</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
 ${sitemapEntries.map(e => `  <url>
     <loc>${e.url}</loc>
     <lastmod>${e.lastmod}</lastmod>
@@ -150,7 +177,7 @@ ${sitemapEntries.map(e => `  <url>
 </urlset>`;
 
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemap);
-console.log(`✓ Generated sitemap.xml with ${sitemapEntries.length + 2} URLs`);
+console.log(`✓ Generated sitemap.xml with ${sitemapEntries.length + 3} URLs`);
 
 // Generate robots.txt
 const robots = `User-agent: *
@@ -159,5 +186,31 @@ Sitemap: ${SITE_URL}/sitemap.xml
 `;
 fs.writeFileSync(path.join(DIST, 'robots.txt'), robots);
 console.log('✓ Generated robots.txt');
+
+// Generate API JSON directory
+const apiDir = path.join(DIST, 'api', 'startups');
+fs.mkdirSync(apiDir, { recursive: true });
+
+const directory = startups.map(s => ({
+  id: s.id,
+  name: s.name,
+  industry: s.industry,
+  tagline: s.tagline || '',
+  location: s.location || '',
+  foundedYear: s.foundedYear || '',
+  websiteUrl: s.websiteUrl || '',
+  lastUpdated: s.lastUpdated || '',
+}));
+
+fs.writeFileSync(path.join(DIST, 'api', 'startups.json'), JSON.stringify(directory, null, 2));
+console.log(`✓ Generated api/startups.json (${directory.length} entries)`);
+
+for (const startup of startups) {
+  const id = startup.id;
+  if (!id) continue;
+  const filePath = path.join(apiDir, `${id}.json`);
+  fs.writeFileSync(filePath, JSON.stringify(startup, null, 2));
+  console.log(`✓ Generated api/startups/${id}.json`);
+}
 
 console.log(`\nDone! Prerendered ${sitemapEntries.length} startup pages.`);
