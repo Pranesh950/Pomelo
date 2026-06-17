@@ -12,6 +12,7 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/" element={<App />} />
         <Route path="/startup/:id" element={<App />} />
         <Route path="/about" element={<App />} />
+        <Route path="/api-docs" element={<App />} />
       </Routes>
     </BrowserRouter>
     <Analytics />
