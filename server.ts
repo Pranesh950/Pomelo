@@ -3854,6 +3854,463 @@ If no issues, set "fields" to null. Use dot notation for nested fields.`;
   }
 });
 
+// ===== IMPROVEMENT PIPELINE: Audit, Research & Fill Missing Fields =====
+app.post("/api/startups/:id/improve", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { tempId } = req.body;
+
+    const list = readStartups();
+    const index = list.findIndex((s: any) => s.id === id);
+    if (index === -1) return res.status(404).json({ error: "Startup not found." });
+    const startup = list[index];
+    const p = startup.profile || {};
+
+    // Setup progress tracking
+    if (tempId) {
+      generationProgresses.set(tempId, {
+        name: `Improving: ${startup.name}`,
+        stage: "Auditing profile for missing fields...",
+        status: "running",
+        percent: 5,
+        logs: []
+      });
+    }
+
+    const agentLogs: any[] = [];
+    function logProgress(stage: string, percent: number) {
+      agentLogs.push({
+        type: "system",
+        agent: "Improvement Pipeline",
+        message: stage,
+        timestamp: new Date().toISOString()
+      });
+      if (tempId) {
+        const existing = generationProgresses.get(tempId) || {
+          name: `Improving: ${startup.name}`,
+          stage,
+          status: "running",
+          percent,
+          logs: []
+        };
+        existing.stage = stage;
+        existing.percent = percent;
+        existing.logs = [...agentLogs];
+        generationProgresses.set(tempId, existing);
+      }
+    }
+
+    logProgress("Auditing profile for missing fields...", 10);
+
+    // ── Stage 1: AUDIT ──
+    const audit: { section: string; path: string; status: string; detail: string }[] = [];
+
+    function isEmpty(val: any): boolean {
+      if (val === null || val === undefined) return true;
+      if (typeof val === "string") return val.trim() === "" || val === "Unknown" || val === "TBD" || val === "N/A";
+      if (Array.isArray(val)) return val.length === 0;
+      if (typeof val === "object") return Object.keys(val).length === 0;
+      return false;
+    }
+
+    function checkSection(label: string, path: string, value: any) {
+      if (isEmpty(value)) {
+        audit.push({ section: label, path, status: "missing", detail: "Empty or not provided" });
+      } else if (Array.isArray(value) && value.length < 3) {
+        audit.push({ section: label, path, status: "sparse", detail: `Only ${value.length} entries (aim for 3+)` });
+      } else if (typeof value === "object" && value !== null) {
+        const filled = Object.values(value).filter(v => !isEmpty(v)).length;
+        const total = Object.keys(value).length;
+        if (filled < total) {
+          audit.push({ section: label, path, status: "partial", detail: `${filled}/${total} sub-fields filled` });
+        }
+      }
+    }
+
+    checkSection("Stage", "profile.header.stage", p.header?.stage);
+    checkSection("Employee Count", "profile.header.employeeCount", p.header?.employeeCount);
+    checkSection("HQ Location", "profile.header.hq", p.header?.hq);
+    checkSection("The Take", "profile.theTake", p.theTake);
+    checkSection("About", "profile.about", p.about);
+    checkSection("Quick Stats", "profile.quickStats", p.quickStats);
+    checkSection("Funding Rounds", "profile.fundingRounds", p.fundingRounds);
+    checkSection("Valuation History", "profile.valuationHistory", p.valuationHistory);
+    checkSection("Key Financial Metrics", "profile.keyFinancialMetrics", p.keyFinancialMetrics);
+    checkSection("Revenue Status", "profile.revenueStatus", p.revenueStatus);
+    checkSection("Cap Table Summary", "profile.capTableSummary", p.capTableSummary);
+    checkSection("Investor Cards", "profile.investorCards", p.investorCards);
+    checkSection("Notable Angels", "profile.notableAngels", p.notableAngels);
+    checkSection("Products", "profile.products", p.products);
+    checkSection("Pricing Model", "profile.pricingModel", p.pricingModel);
+    checkSection("Tech Stack", "profile.techStack", p.techStack);
+    checkSection("Proprietary Tech", "profile.proprietaryTech", p.proprietaryTech);
+    checkSection("Core IP", "profile.coreIP", p.coreIP);
+    checkSection("Differentiation Flags", "profile.differentiationFlags", p.differentiationFlags);
+    checkSection("Market Size", "profile.marketSize", p.marketSize);
+    checkSection("Market Drivers", "profile.marketDrivers", p.marketDrivers);
+    checkSection("Competitive Matrix", "profile.competitiveMatrix", p.competitiveMatrix);
+    checkSection("Risk Register", "profile.riskRegister", p.riskRegister);
+    checkSection("Regulatory Environment", "profile.regulatoryEnvironment", p.regulatoryEnvironment);
+    checkSection("Leadership", "profile.leadership", p.leadership);
+    checkSection("Board of Directors", "profile.boardOfDirectors", p.boardOfDirectors);
+    checkSection("Key Hires/Departures", "profile.keyHiresDepartures", p.keyHiresDepartures);
+    checkSection("GTM Motion", "profile.gtmMotion", p.gtmMotion);
+    checkSection("Target Customer Segments", "profile.targetCustomerSegments", p.targetCustomerSegments);
+    checkSection("Distribution Channels", "profile.distributionChannels", p.distributionChannels);
+    checkSection("Sales Cycle Signal", "profile.salesCycleSignal", p.salesCycleSignal);
+    checkSection("Known Customers", "profile.knownCustomers", p.knownCustomers);
+    checkSection("Partnership Ecosystem", "profile.partnershipEcosystem", p.partnershipEcosystem);
+    checkSection("Timeline", "profile.timeline", p.timeline);
+    checkSection("News", "profile.news", p.news);
+    checkSection("Sources", "profile.sources", p.sources);
+    checkSection("Jobs URL", "profile.jobs", p.jobs);
+    checkSection("Integration Ecosystem", "profile.integrationEcosystem", p.integrationEcosystem);
+
+    logProgress(`Audit complete: ${audit.filter(a => a.status === "missing").length} missing, ${audit.filter(a => a.status === "sparse" || a.status === "partial").length} sparse fields`, 25);
+
+    if (audit.length === 0) {
+      logProgress("No improvement needed — all fields look complete.", 100);
+      return res.json({ success: true, summary: "All fields already populated.", audit: [], updated: false, startup });
+    }
+
+    // ── Stage 2: TARGETED WEB RESEARCH ──
+    const missingSections = audit.map(a => a.section);
+    const searchQueries: string[] = [];
+    if (missingSections.some(s => ["Funding Rounds", "Valuation History", "Key Financial Metrics", "Revenue Status", "Cap Table Summary", "Investor Cards", "Notable Angels"].includes(s))) {
+      searchQueries.push(`${startup.name} funding investors raised valuation`);
+    }
+    if (missingSections.some(s => ["Leadership", "Board of Directors", "Key Hires/Departures", "Notable Angels"].includes(s))) {
+      searchQueries.push(`${startup.name} CEO founders executives team`);
+    }
+    if (missingSections.some(s => ["Products", "Tech Stack", "Proprietary Tech", "Core IP", "Pricing Model"].includes(s))) {
+      searchQueries.push(`${startup.name} product technology platform pricing`);
+    }
+    if (missingSections.some(s => ["Competitive Matrix", "Market Size", "Market Drivers", "Target Customer Segments", "Known Customers"].includes(s))) {
+      searchQueries.push(`${startup.name} competitors market customers`);
+    }
+    if (missingSections.some(s => ["News", "Timeline", "Latest Signal", "Sources"].includes(s))) {
+      searchQueries.push(`${startup.name} news 2025 2026`);
+    }
+    if (missingSections.some(s => ["About", "The Take", "GTM Motion", "Distribution Channels", "Sales Cycle Signal"].includes(s))) {
+      searchQueries.push(`${startup.name} business model go to market`);
+    }
+    if (missingSections.some(s => ["Risk Register", "Regulatory Environment", "Integration Ecosystem", "Partnership Ecosystem"].includes(s))) {
+      searchQueries.push(`${startup.name} partnerships regulatory risk`);
+    }
+    if (missingSections.some(s => ["Stage", "Employee Count", "HQ Location"].includes(s))) {
+      searchQueries.push(`${startup.name} headquarters employees stage`);
+    }
+
+    logProgress(`Running ${searchQueries.length} web research queries...`, 35);
+    const webResults: string[] = await Promise.all(
+      searchQueries.map(q =>
+        runWebSearch(q, tempId).catch(() => "")
+      )
+    );
+    const webContext = webResults.filter(r => r && !r.startsWith("Search results unavailable")).join("\n\n---\n\n");
+
+    logProgress("Web research complete. Generating improvements...", 50);
+
+    // ── Stage 3: GENERATE IMPROVEMENTS ──
+    const profileSnapshot: any = {};
+    for (const a of audit) {
+      const keys = a.path.replace("profile.", "").split(".");
+      let val: any = p;
+      for (const k of keys) {
+        if (val && typeof val === "object") val = val[k];
+        else { val = undefined; break; }
+      }
+      profileSnapshot[a.path.replace("profile.", "")] = val;
+    }
+
+    const improvementPrompt = `You are an AI research analyst tasked with improving the "${startup.name}" startup profile.
+
+STARTUP: ${startup.name}
+INDUSTRY: ${startup.industry}
+TAGLINE: ${startup.tagline}
+WEBSITE: ${startup.websiteUrl || "N/A"}
+
+The following fields are MISSING, EMPTY, or INCOMPLETE:
+${audit.map(a => `  - ${a.section} (${a.status}): ${a.detail}`).join("\n")}
+
+Current (empty) values for these fields:
+${JSON.stringify(profileSnapshot, null, 2)}
+
+${webContext ? `WEB RESEARCH DATA:\n${webContext}` : "No web research results available."}
+
+TASK: For each missing/incomplete field above, provide realistic, well-researched content. Follow these rules:
+1. Use web research data where available — do not fabricate specific numbers unless they are common knowledge
+2. For fields where no data exists, generate realistic but clearly labeled "estimated" content based on industry benchmarks and the company description
+3. Every array must have at least 3 real entries (competitiveMatrix, leadership, products, fundingRounds, etc.)
+4. For leadership: include CEO and at least 2 other executives
+5. For fundingRounds: include round type, amount (estimate if unknown), date, and lead investors
+6. For products: describe what the company builds with specific features
+7. For competitiveMatrix: list at least 4 real competitors with differentiators
+8. For marketSize: provide TAM/SAM/SOM estimates based on industry
+9. For news: generate at least 2 realistic recent news items
+10. For timeline: generate at least 3 key milestones
+11. For quickStats: provide at least 4 meaningful stats
+12. For techStack: list actual technologies the company likely uses
+13. DO NOT use generic phrases like "poised to disrupt", "game-changing", "revolutionary", "cutting-edge"
+14. Mark fields as "estimated: true" when values are inferred rather than verified
+
+Output ONLY valid JSON with this exact structure:
+{
+  "summary": "Brief summary of all improvements made",
+  "fields": {
+    "header.stage": "value or null",
+    "header.employeeCount": "value or null",
+    "header.hq": "value or null",
+    "theTake": "text or null",
+    "about": "text or null",
+    "quickStats": [{"label": "...", "value": "...", "verified": false}] or null,
+    "fundingRounds": [{"date": "...", "roundType": "...", "amount": "...", "leadInvestors": "...", "valuationAtRound": "...", "roundNotes": "..."}] or null,
+    "valuationHistory": [{"round": "...", "valuation": "...", "date": "..."}] or null,
+    "keyFinancialMetrics": {"grossMargin": "...", "ltvCac": "...", "paybackPeriod": "...", "arr": "...", "burnMultiple": "...", "revenueGrowth": "..."} or null,
+    "revenueStatus": {"text": "...", "sourced": false} or null,
+    "capTableSummary": [{"investor": "...", "tier": "...", "ownershipEstimate": "...", "notes": "..."}] or null,
+    "investorCards": [{"firmName": "...", "tier": "...", "roundsParticipated": [], "totalEstimatedCheck": "...", "fundStageFocus": "...", "firmDescription": "...", "notablePortfolio": "...", "investorType": "...", "partnerName": "...", "firmWebsite": "..."}] or null,
+    "notableAngels": [{"name": "...", "background": "...", "notableInvestments": "...", "expertise": "..."}] or null,
+    "products": [{"name": "...", "description": "...", "category": "...", "deploymentStatus": "...", "plainEnglishExplanation": "..."}] or null,
+    "pricingModel": "text or null",
+    "techStack": [{"category": "...", "technologies": ["..."], "plainEnglishExplanation": "..."}] or null,
+    "proprietaryTech": [{"name": "...", "description": "...", "category": "...", "plainEnglishExplanation": "..."}] or null,
+    "coreIP": {"patents": [], "proprietarySystems": [], "keyClaims": [], "plainLanguageSummary": "..."} or null,
+    "differentiationFlags": {"technicallyNovel": [], "commerciallyPositioned": [], "summarySentence": "..."} or null,
+    "marketSize": {"tam": "...", "sam": "...", "som": "...", "marketGrowthRate": "..."} or null,
+    "marketDrivers": [{"driver": "...", "impact": "..."}] or null,
+    "competitiveMatrix": [{"name": "...", "type": "...", "funding": "...", "keyDifferentiator": "...", "moatSummary": "...", "plainLanguageMoat": "..."}] or null,
+    "riskRegister": [{"category": "...", "description": "...", "mitigation": "...", "severity": "...", "confidence": "..."}] or null,
+    "regulatoryEnvironment": {"relevantLaws": [], "oversightBodies": [], "pendingLegislation": [], "notes": "...", "overallRisk": "..."} or null,
+    "leadership": [{"name": "...", "title": "...", "background": "...", "tenure": "..."}] or null,
+    "boardOfDirectors": [{"name": "...", "title": "...", "affiliation": "...", "isInvestorSeat": false, "tenure": "..."}] or null,
+    "keyHiresDepartures": {"notableHires": [], "notableDepartures": []} or null,
+    "gtmMotion": "text or null",
+    "targetCustomerSegments": [{"segment": "...", "tags": [], "segmentSize": "..."}] or null,
+    "distributionChannels": [{"channel": "...", "efficiency": "..."}] or null,
+    "salesCycleSignal": {"estimatedCycleLength": "...", "dealSizeRange": "...", "winRate": "..."} or null,
+    "knownCustomers": [{"name": "...", "useCase": "...", "isPublic": false}] or null,
+    "partnershipEcosystem": [{"partner": "...", "type": "...", "description": "...", "maturity": "..."}] or null,
+    "timeline": [{"date": "...", "event": "...", "description": "...", "category": "..."}] or null,
+    "news": [{"headline": "...", "source": "...", "date": "...", "summary": "...", "sentiment": "..."}] or null,
+    "sources": [{"claim": "...", "sourceName": "...", "verified": false}] or null,
+    "jobs": "url string or null",
+    "integrationEcosystem": [{"name": "...", "description": "...", "integrationType": "..."}] or null
+  }
+}`;
+
+    logProgress("Generating field improvements with AI...", 60);
+
+    const raw = await callOpenRouter({
+      userPrompt: improvementPrompt,
+      systemPrompt: `You are a startup research analyst filling in missing profile fields. Output ONLY valid JSON with "summary" and "fields". Every array must have real content (3+ entries). Never use placeholders or generic text.`,
+      responseJson: true,
+      temperature: 0.4,
+      maxTokens: 16000,
+      tempId,
+    });
+
+    const parsed = (() => { try { return JSON.parse(raw || "{}"); } catch { return null; } })();
+    if (!parsed?.fields || typeof parsed.fields !== "object") {
+      logProgress("AI returned no usable improvements.", 100);
+      return res.json({ success: false, summary: "Failed to generate improvements.", audit, updated: false, startup });
+    }
+
+    logProgress("Applying improvements to profile...", 85);
+
+    // ── Stage 4: APPLY IMPROVEMENTS ──
+    function deepSet(obj: any, path: string, value: any) {
+      if (value === null || value === undefined) return;
+      const keys = path.split(".");
+      let current = obj;
+      for (let i = 0; i < keys.length - 1; i++) {
+        if (!current[keys[i]] || typeof current[keys[i]] !== "object") current[keys[i]] = {};
+        current = current[keys[i]];
+      }
+      const lastKey = keys[keys.length - 1];
+      const existing = current[lastKey];
+      if (Array.isArray(value) && Array.isArray(existing)) {
+        current[lastKey] = [...existing, ...value];
+      } else {
+        current[lastKey] = value;
+      }
+    }
+
+    let updated = false;
+    for (const [path, value] of Object.entries(parsed.fields)) {
+      if (value !== null && value !== undefined && !(Array.isArray(value) && value.length === 0) && typeof value !== "object" || (typeof value === "object" && value !== null && Object.keys(value).length > 0)) {
+        if (Array.isArray(value) && value.length === 0) continue;
+        deepSet(startup, `profile.${path}`, value);
+        updated = true;
+      }
+    }
+
+    if (!updated) {
+      logProgress("No fields were updated.", 100);
+      return res.json({ success: true, summary: "No fields needed updating.", audit, updated: false, startup });
+    }
+
+    // ── Stage 5: FINALIZE & SAVE ──
+    agentLogs.push({
+      type: "synthesis",
+      agent: "Improvement Pipeline",
+      message: `Applied improvements: ${parsed.summary || "Filled missing fields"}`,
+      timestamp: new Date().toISOString()
+    });
+
+    startup.profile = sanitizeStartupProfile(startup.profile);
+    startup.lastUpdated = new Date().toISOString();
+    startup.agentLogs = [...(startup.agentLogs || []), ...agentLogs];
+
+    // Sanitize LinkedIn URLs in leadership
+    if (startup.profile.leadership) {
+      startup.profile.leadership = startup.profile.leadership.map((l: any) => {
+        if (!l.linkedInUrl || l.linkedInUrl.trim() === "" || l.linkedInUrl.includes("example.com")) {
+          l.linkedInUrl = `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(l.name + " " + startup.name)}`;
+        }
+        return l;
+      });
+    }
+
+    // Sanitize news URLs
+    if (startup.profile.news) {
+      startup.profile.news = startup.profile.news.map((n: any) => {
+        if (!n.url || n.url.trim() === "" || n.url.includes("example.com")) {
+          n.url = `https://www.google.com/search?q=${encodeURIComponent(n.headline + " " + startup.name)}&tbm=nws`;
+        }
+        return n;
+      });
+    }
+
+    list[index] = startup;
+    writeStartups(list);
+
+    // Sync to Firestore
+    if (firestoreDb) {
+      firestoreDb.collection("startups").doc(startup.id).set({
+        ...startup,
+        schemaVersion: 1,
+      }).then(() => {
+        console.log(`[Improve] Synced ${startup.id} to Firestore.`);
+      }).catch((e: any) => {
+        console.warn(`[Improve] Firestore sync failed for ${startup.id}:`, e.message);
+      });
+    }
+
+    logProgress("Improvement complete!", 100);
+
+    res.json({
+      success: true,
+      summary: parsed.summary || "Profile improved successfully.",
+      audit: audit.filter(a => {
+        const keys = a.path.replace("profile.", "").split(".");
+        let val: any = startup.profile;
+        for (const k of keys) {
+          if (val && typeof val === "object") val = val[k];
+          else return true;
+        }
+        return isEmpty(val);
+      }),
+      updated: true,
+      startup
+    });
+
+  } catch (err: any) {
+    console.error("[Improve Error]:", err);
+    res.status(500).json({ error: getErrorMessage(err) || "Improvement pipeline failed." });
+  }
+});
+
+// ===== BATCH IMPROVE: Run improvement on multiple startups =====
+app.post("/api/startups/improve/batch", async (req, res) => {
+  try {
+    const { ids, tempId } = req.body;
+    if (!ids || !Array.isArray(ids) || ids.length === 0) {
+      return res.status(400).json({ error: "Provide an array of startup IDs." });
+    }
+
+    const results: { id: string; success: boolean; summary: string }[] = [];
+    for (let i = 0; i < ids.length; i++) {
+      const id = ids[i];
+      const batchTempId = tempId ? `${tempId}_${id}` : undefined;
+      try {
+        const list = readStartups();
+        const index = list.findIndex((s: any) => s.id === id);
+        if (index === -1) {
+          results.push({ id, success: false, summary: "Startup not found" });
+          continue;
+        }
+        const startup = list[index];
+        const p = startup.profile || {};
+
+        // Quick check — skip if most fields are already populated
+        const existingFields = Object.keys(p).filter(k => {
+          const v = (p as any)[k];
+          return v !== null && v !== undefined && !(typeof v === "string" && (v.trim() === "" || v === "Unknown")) && !(Array.isArray(v) && v.length === 0) && !(typeof v === "object" && !Array.isArray(v) && Object.keys(v).length === 0);
+        });
+        if (existingFields.length >= 25) {
+          results.push({ id, success: true, summary: "Already well-populated" });
+          continue;
+        }
+
+        // Make internal fetch to the improve endpoint
+        const baseUrl = `http://0.0.0.0:${PORT}`;
+        const resp = await fetch(`${baseUrl}/api/startups/${id}/improve`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ tempId: batchTempId })
+        });
+        const data = await resp.json();
+        results.push({ id, success: data.updated || false, summary: data.summary || "No changes" });
+      } catch (err: any) {
+        results.push({ id, success: false, summary: getErrorMessage(err) || "Error" });
+      }
+    }
+
+    res.json({ success: true, results, total: ids.length, improved: results.filter(r => r.success).length });
+  } catch (err: any) {
+    console.error("[Batch Improve Error]:", err);
+    res.status(500).json({ error: getErrorMessage(err) || "Batch improve failed." });
+  }
+});
+
+// ===== IMPROVE BATCH HELPER (from file list) =====
+app.post("/api/startups/improve/batch-list", async (req, res) => {
+  try {
+    const { tempId } = req.body;
+    const list = readStartups();
+
+    // Score profiles by how much they need improvement
+    const scored = list.map((s: any) => {
+      const p = s.profile || {};
+      let missingCount = 0;
+      const checks = [
+        p.header?.stage, p.header?.employeeCount, p.theTake, p.about,
+        p.quickStats, p.fundingRounds, p.keyFinancialMetrics, p.revenueStatus,
+        p.products, p.pricingModel, p.techStack, p.coreIP,
+        p.marketSize, p.competitiveMatrix, p.leadership, p.gtmMotion,
+        p.knownCustomers, p.timeline, p.news, p.sources
+      ];
+      for (const c of checks) {
+        if (c === null || c === undefined || c === "" || (Array.isArray(c) && c.length === 0) || (typeof c === "object" && !Array.isArray(c) && Object.keys(c).length === 0)) {
+          missingCount++;
+        }
+      }
+      return { id: s.id, name: s.name, missingCount, score: missingCount / checks.length };
+    }).filter(s => s.missingCount > 0).sort((a: any, b: any) => b.missingCount - a.missingCount);
+
+    res.json({
+      success: true,
+      total: list.length,
+      needsImprovement: scored.length,
+      worstFirst: scored.slice(0, 20),
+    });
+  } catch (err: any) {
+    console.error("[Improve Batch List Error]:", err);
+    res.status(500).json({ error: getErrorMessage(err) || "Failed to list candidates." });
+  }
+});
+
 // --- SEO ROUTES ---
 app.get("/robots.txt", (req, res) => {
   res.type("text/plain").send(`User-agent: *
