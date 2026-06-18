@@ -42,6 +42,8 @@ function checkRateLimit(
   };
 }
 
+const BACKEND_ENDPOINTS = ["chat", "scan", "enhance", "refine", "save"];
+
 function jsonResponse(
   data: unknown,
   status = 200,
@@ -53,7 +55,7 @@ function jsonResponse(
     headers: {
       "Content-Type": "application/json",
       "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "GET, OPTIONS",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
       "Cache-Control": "public, max-age=300, s-maxage=300",
       ...extraHeaders,
@@ -66,39 +68,10 @@ export default async function handler(request: Request): Promise<Response> {
     return new Response(null, {
       headers: {
         "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Methods": "GET, OPTIONS",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
         "Access-Control-Allow-Headers": "Content-Type",
       },
     });
-  }
-
-  if (request.method !== "GET") {
-    return jsonResponse({ error: "Only GET requests are allowed" }, 405);
-  }
-
-  const ip = getClientIp(request);
-  const { allowed, remaining, resetTime } = checkRateLimit(ip);
-
-  const rateLimitHeaders: Record<string, string> = {
-    "X-RateLimit-Limit": String(RATE_LIMIT_REQ),
-    "X-RateLimit-Remaining": String(remaining),
-    "X-RateLimit-Reset": String(Math.ceil(resetTime / 1000)),
-  };
-
-  if (!allowed) {
-    return jsonResponse(
-      {
-        error:
-          "Too many requests. Rate limit: 60 requests per minute per IP. See https://startupwiki.com/api-docs for details.",
-      },
-      429,
-      {
-        "Retry-After": String(
-          Math.ceil((resetTime - Date.now()) / 1000)
-        ),
-        ...rateLimitHeaders,
-      }
-    );
   }
 
   try {
@@ -111,6 +84,49 @@ export default async function handler(request: Request): Promise<Response> {
       return jsonResponse(
         { error: "Directory listing is not available. Fetch individual startups by ID: /api/startups/{id}" },
         400
+      );
+    }
+
+    if (slug.includes("/")) {
+      const parts = slug.split("/");
+      const subEndpoint = parts[1];
+      if (BACKEND_ENDPOINTS.includes(subEndpoint)) {
+        return jsonResponse({
+          error: `The '${subEndpoint}' endpoint is only available when the backend server is running. Run 'npm run dev' locally to use this feature.`,
+        }, 501);
+      }
+      return jsonResponse(
+        { error: `Startup '${slug}' not found.` },
+        404
+      );
+    }
+
+    if (request.method !== "GET") {
+      return jsonResponse({ error: "Only GET requests are allowed for this endpoint" }, 405);
+    }
+
+    const ip = getClientIp(request);
+    const { allowed, remaining, resetTime } = checkRateLimit(ip);
+
+    const rateLimitHeaders: Record<string, string> = {
+      "X-RateLimit-Limit": String(RATE_LIMIT_REQ),
+      "X-RateLimit-Remaining": String(remaining),
+      "X-RateLimit-Reset": String(Math.ceil(resetTime / 1000)),
+    };
+
+    if (!allowed) {
+      return jsonResponse(
+        {
+          error:
+            "Too many requests. Rate limit: 60 requests per minute per IP. See https://startupwiki.com/api-docs for details.",
+        },
+        429,
+        {
+          "Retry-After": String(
+            Math.ceil((resetTime - Date.now()) / 1000)
+          ),
+          ...rateLimitHeaders,
+        }
       );
     }
 

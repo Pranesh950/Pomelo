@@ -1858,35 +1858,6 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
 
       {isAuthorisedEditor && (
         <>
-          <button type="button" onClick={handleEnhance} disabled={enhanceLoading || pendingRefresh}
-            className="fixed top-4 right-48 z-40 px-3 py-1.5 text-[10px] font-mono font-bold tracking-wider uppercase rounded-sm shadow-lg flex items-center gap-1.5 transition-all border cursor-pointer bg-emerald-600 border-emerald-700 text-white hover:bg-emerald-700 disabled:bg-gray-300 disabled:border-gray-300 disabled:cursor-not-allowed"
-            title="Auto-research and fill in missing profile details">
-            <span>{enhanceLoading ? "⟳ Enhancing..." : "Add Details"}</span>
-          </button>
-          <div className="fixed top-4 right-[21.5rem] z-40 flex items-center gap-1">
-            <button type="button" onClick={() => handleScan()} disabled={scanLoading || pendingRefresh}
-              className="px-3 py-1.5 text-[10px] font-mono font-bold tracking-wider uppercase rounded-sm shadow-lg flex items-center gap-1.5 transition-all border cursor-pointer bg-indigo-600 border-indigo-700 text-white hover:bg-indigo-700 disabled:bg-gray-300 disabled:border-gray-300 disabled:cursor-not-allowed"
-              title="Scan entire profile for issues and fix them">
-              <span>{scanLoading && !scanningSection ? "⟳ Scanning..." : "Scan & Fix"}</span>
-            </button>
-            <button type="button" onClick={() => setShowScanNote(!showScanNote)}
-              className="h-7 w-7 flex items-center justify-center rounded-sm bg-white border border-gray-200 text-gray-500 hover:text-black hover:border-gray-400 shadow-sm transition-all cursor-pointer text-xs font-bold">
-              {showScanNote ? "−" : "+"}
-            </button>
-          </div>
-          {showScanNote && (
-            <div className="fixed top-14 right-[21.5rem] z-40 w-72 bg-white border border-gray-200 rounded-sm shadow-lg p-2">
-              <input type="text" value={scanNote} onChange={(e) => setScanNote(e.target.value)}
-                placeholder="Note for AI scanner..."
-                className="w-full text-[10px] font-mono px-2 py-1.5 border border-gray-200 rounded-sm focus:border-black focus:outline-none"
-                onKeyDown={(e) => { if (e.key === "Enter") { setShowScanNote(false); handleScan(); } }}
-              />
-              <div className="flex justify-end mt-1">
-                <button type="button" onClick={() => { setShowScanNote(false); handleScan(); }}
-                  className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-1 bg-black text-white rounded-sm cursor-pointer hover:bg-gray-800">Run</button>
-              </div>
-            </div>
-          )}
           <button type="button" onClick={() => { if (!pendingRefresh) setShowAdminChat(!showAdminChat); }}
             className={`fixed top-4 right-4 z-40 px-3 py-1.5 text-[10px] font-mono font-bold tracking-wider uppercase rounded-sm shadow-lg flex items-center gap-1.5 transition-all border cursor-pointer ${pendingRefresh ? "bg-amber-50 border-amber-200 text-amber-700 animate-pulse" : "bg-black border-gray-700 text-white hover:bg-gray-800"}`}
             title="Toggle Agent Panel">
