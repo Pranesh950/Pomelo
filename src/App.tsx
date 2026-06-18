@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { Startup, PendingSubmission, MicroCompany } from "./types";
 import StartupArticle from "./components/StartupArticle";
 import ApiDocs from "./components/ApiDocs";
+import BlogIndex from "./components/BlogIndex";
 import SubmissionForm from "./components/SubmissionForm";
 import LiveStreamView from "./components/LiveStreamView";
 import MicroCompanyForm from "./components/MicroCompanyForm";
@@ -116,6 +117,9 @@ export default function App() {
 
   // API docs page
   const [showApiDocs, setShowApiDocs] = useState(false);
+
+  // Blog page
+  const [showBlog, setShowBlog] = useState(false);
 
   // Trending state
   const [trending, setTrending] = useState<any[]>([]);
@@ -275,15 +279,23 @@ export default function App() {
     } else if (location.pathname === '/about') {
       setShowAbout(true);
       setShowApiDocs(false);
+      setShowBlog(false);
       setSelectedStartupId(null);
     } else if (location.pathname === '/api-docs') {
       setShowApiDocs(true);
       setShowAbout(false);
+      setShowBlog(false);
+      setSelectedStartupId(null);
+    } else if (location.pathname === '/blog') {
+      setShowBlog(true);
+      setShowAbout(false);
+      setShowApiDocs(false);
       setSelectedStartupId(null);
     } else {
       setSelectedStartupId(null);
       setShowAbout(false);
       setShowApiDocs(false);
+      setShowBlog(false);
     }
   }, [urlStartupId, location.pathname]);
 
@@ -662,6 +674,10 @@ export default function App() {
       document.title = 'About - StartupWiki | AI Startup Research Directory';
       setMeta('name', 'description', 'StartupWiki is a community-driven AI-powered research directory of global startup ventures.');
       setMeta('property', 'og:title', 'About - StartupWiki');
+    } else if (location.pathname === '/blog') {
+      document.title = 'Blog - StartupWiki | Insights & Updates';
+      setMeta('name', 'description', 'Insights, deep dives, and updates from the StartupWiki team.');
+      setMeta('property', 'og:title', 'Blog - StartupWiki');
     } else if (urlStartupId && startups.length > 0 && !selectedStartup) {
       document.title = 'Startup not found - StartupWiki';
       setMeta('name', 'description', 'The requested startup profile could not be found.');
@@ -710,6 +726,13 @@ export default function App() {
         "@type": "WebPage",
         "name": "About - StartupWiki",
         "description": "StartupWiki is a community-driven AI-powered research directory of global startup ventures.",
+      });
+    } else if (location.pathname === '/blog') {
+      ldScript.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Blog - StartupWiki",
+        "description": "Insights, deep dives, and updates from the StartupWiki team.",
       });
     } else {
       ldScript.textContent = JSON.stringify({
@@ -781,7 +804,14 @@ export default function App() {
               API
             </button>
             <button
-              onClick={() => window.location.href = '/blog'}
+              onClick={() => {
+                setShowBlog(true);
+                setShowAbout(false);
+                setShowApiDocs(false);
+                setShowApprovals(false);
+                setShowFlags(false);
+                navigate('/blog');
+              }}
               className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer"
             >
               Blog
@@ -951,6 +981,8 @@ export default function App() {
                 </p>
               </section>
             </div>
+          ) : showBlog ? (
+            <BlogIndex />
           ) : streamingTempIds.length > 0 ? (
             <div className="w-96 shrink-0 h-[calc(100vh-3rem)] overflow-y-auto border-l border-[#e0e0d8] -mr-4 sm:-mr-6 lg:-mr-8 pl-4 sm:pl-6 lg:pl-8 space-y-4">
               {streamingTempIds.map(tempId => (
