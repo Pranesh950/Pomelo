@@ -1,8 +1,11 @@
 import fs from 'fs';
 import path from 'path';
+import matter from 'gray-matter';
+import { marked } from 'marked';
 
 const DIST = path.join(process.cwd(), 'dist');
 const STARTUPS_JSON = path.join(process.cwd(), 'startups.json');
+const CONTENT_DIR = path.join(process.cwd(), 'content', 'posts');
 const SITE_URL = process.env.SITE_URL || 'https://startupwiki.com';
 
 function escapeHtml(str) {
@@ -78,6 +81,117 @@ apiDocsHtml = apiDocsHtml.replace('</head>', apiDocsMeta + '\n</head>');
 fs.writeFileSync(path.join(apiDocsDir, 'index.html'), apiDocsHtml);
 console.log('✓ Prerendered: /api-docs');
 
+// --- BLOG PRERENDERING ---
+
+let blogSitemapEntries = [];
+
+if (fs.existsSync(CONTENT_DIR)) {
+  const blogFiles = fs.readdirSync(CONTENT_DIR).filter(f => f.endsWith('.md') || f.endsWith('.mdx'));
+
+  // Build blog index data JSON for the SPA
+  const blogIndexData = [];
+
+  for (const file of blogFiles) {
+    try {
+      const raw = fs.readFileSync(path.join(CONTENT_DIR, file), 'utf-8');
+      const { data, content } = matter(raw);
+      const slug = data.slug || file.replace(/\.mdx?$/, '');
+      const draft = data.draft === true;
+      const html = await marked(content);
+
+      if (draft) continue;
+
+      blogIndexData.push({
+        slug,
+        title: data.title || '',
+        description: data.description || '',
+        publishedDate: data.publishedDate || '',
+        featuredImage: data.featuredImage || '',
+        draft: false,
+      });
+
+      // Prerender individual blog post page
+      const title = `${data.title || slug} - StartupWiki Blog`;
+      const canonical = `${SITE_URL}/blog/${slug}`;
+
+      const imageTags = data.featuredImage ? `
+    <meta property="og:image" content="${escapeHtml(data.featuredImage.startsWith('http') ? data.featuredImage : SITE_URL + '/' + data.featuredImage.replace(/^\//, ''))}" />
+    <meta name="twitter:image" content="${escapeHtml(data.featuredImage.startsWith('http') ? data.featuredImage : SITE_URL + '/' + data.featuredImage.replace(/^\//, ''))}" />` : '';
+
+      const metaTags = `
+    <title>${escapeHtml(title)}</title>
+    <meta name="description" content="${escapeHtml(data.description || '')}" />
+    <link rel="canonical" href="${escapeHtml(canonical)}" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="${escapeHtml(canonical)}" />
+    <meta property="og:title" content="${escapeHtml(title)}" />
+    <meta property="og:description" content="${escapeHtml(data.description || '')}" />${imageTags}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${escapeHtml(title)}" />
+    <meta name="twitter:description" content="${escapeHtml(data.description || '')}" />
+    <script type="application/ld+json">
+${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: data.title,
+  description: data.description,
+  datePublished: data.publishedDate,
+  image: data.featuredImage,
+  url: canonical,
+}, null, 2)}
+    </script>
+  `.trim();
+
+      let htmlTemplate = template.replace(/<title>.*?<\/title>/g, '');
+      htmlTemplate = htmlTemplate.replace(/<meta\s[^>]*>/g, '');
+      htmlTemplate = htmlTemplate.replace(/<link\s[^>]*rel="canonical"[^>]*>/g, '');
+      htmlTemplate = htmlTemplate.replace('</head>', metaTags + '\n</head>');
+
+      const outDir = path.join(DIST, 'blog', slug);
+      fs.mkdirSync(outDir, { recursive: true });
+      fs.writeFileSync(path.join(outDir, 'index.html'), htmlTemplate);
+
+      blogSitemapEntries.push({
+        url: canonical,
+        lastmod: data.publishedDate || new Date().toISOString(),
+      });
+
+      console.log(`✓ Prerendered: /blog/${slug}`);
+    } catch (err) {
+      console.error(`✗ Failed to prerender blog post ${file}:`, err.message);
+    }
+  }
+
+  // Prerender blog index page
+  blogIndexData.sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
+  const blogDir = path.join(DIST, 'blog');
+  fs.mkdirSync(blogDir, { recursive: true });
+  let blogHtml = template.replace(/<title>.*?<\/title>/g, '');
+  blogHtml = blogHtml.replace(/<meta\s[^>]*>/g, '');
+  blogHtml = blogHtml.replace(/<link\s[^>]*rel="canonical"[^>]*>/g, '');
+  const blogMeta = `
+    <title>Blog - StartupWiki | Insights & Updates</title>
+    <meta name="description" content="StartupWiki Blog — insights, deep dives, and updates from the team." />
+    <link rel="canonical" href="${SITE_URL}/blog" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="${SITE_URL}/blog" />
+    <meta property="og:title" content="Blog - StartupWiki" />
+    <meta property="og:description" content="StartupWiki Blog — insights, deep dives, and updates from the team." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Blog - StartupWiki" />
+    <meta name="twitter:description" content="StartupWiki Blog — insights, deep dives, and updates from the team." />
+  `.trim();
+  blogHtml = blogHtml.replace('</head>', blogMeta + '\n</head>');
+  fs.writeFileSync(path.join(blogDir, 'index.html'), blogHtml);
+  console.log('✓ Prerendered: /blog');
+
+  // Generate blog-posts.json for SPA fallback
+  fs.writeFileSync(path.join(DIST, 'blog-posts.json'), JSON.stringify(blogIndexData, null, 2));
+  console.log('✓ Generated blog-posts.json');
+} else {
+  console.log('✗ Blog content directory not found at', CONTENT_DIR);
+}
+
 for (const startup of startups) {
   const id = startup.id;
   if (!id) continue;
@@ -151,6 +265,7 @@ ${JSON.stringify({
 }
 
 // Generate sitemap.xml
+const allSitemapEntries = [...sitemapEntries, ...blogSitemapEntries];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -168,7 +283,12 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
-${sitemapEntries.map(e => `  <url>
+  <url>
+    <loc>${SITE_URL}/blog</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+${allSitemapEntries.map(e => `  <url>
     <loc>${e.url}</loc>
     <lastmod>${e.lastmod}</lastmod>
     <changefreq>weekly</changefreq>
@@ -177,7 +297,7 @@ ${sitemapEntries.map(e => `  <url>
 </urlset>`;
 
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemap);
-console.log(`✓ Generated sitemap.xml with ${sitemapEntries.length + 3} URLs`);
+console.log(`✓ Generated sitemap.xml with ${allSitemapEntries.length + 4} URLs`);
 
 // Generate robots.txt
 const robots = `User-agent: *
@@ -199,4 +319,4 @@ for (const startup of startups) {
   console.log(`✓ Generated api/startups/${id}.json`);
 }
 
-console.log(`\nDone! Prerendered ${sitemapEntries.length} startup pages.`);
+console.log(`\nDone! Prerendered ${sitemapEntries.length} startup pages, ${blogSitemapEntries.length} blog posts.`);

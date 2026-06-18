@@ -8,6 +8,9 @@ import dotenv from "dotenv";
 import * as cheerio from "cheerio";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
+import matter from "gray-matter";
+import { marked } from "marked";
+import multer from "multer";
 
 dotenv.config();
 
@@ -1938,6 +1941,13 @@ async function requireAdmin(req: any, res: any, next: any) {
   } catch (err) {
     return res.status(401).json({ error: "Invalid or expired authorization token" });
   }
+}
+
+function requireDev(req: any, res: any, next: any) {
+  if (process.env.NODE_ENV === "production") {
+    return res.status(404).json({ error: "Not available in production" });
+  }
+  next();
 }
 
 // 1. List all startups from Firestore
@@ -3879,6 +3889,120 @@ ${urls.map(u => `  <url>
     res.status(500).json({ error: "Failed to generate sitemap" });
   }
 });
+// --- BLOG ROUTES ---
+
+const BLOG_CONTENT_DIR = path.join(process.cwd(), "content", "posts");
+const BLOG_IMAGES_DIR = path.join(process.cwd(), "public", "images", "blog");
+
+if (!fs.existsSync(BLOG_CONTENT_DIR)) {
+  fs.mkdirSync(BLOG_CONTENT_DIR, { recursive: true });
+}
+if (!fs.existsSync(BLOG_IMAGES_DIR)) {
+  fs.mkdirSync(BLOG_IMAGES_DIR, { recursive: true });
+}
+
+function readBlogPosts(): { slug: string; data: any; content: string; file: string }[] {
+  const files = fs.readdirSync(BLOG_CONTENT_DIR).filter((f) => f.endsWith(".md") || f.endsWith(".mdx"));
+  const posts: { slug: string; data: any; content: string; file: string }[] = [];
+  for (const file of files) {
+    try {
+      const raw = fs.readFileSync(path.join(BLOG_CONTENT_DIR, file), "utf-8");
+      const { data, content } = matter(raw);
+      const slug = data.slug || file.replace(/\.mdx?$/, "");
+      posts.push({ slug, data, content, file });
+    } catch (err) {
+      console.error(`[Blog] Error parsing ${file}:`, err);
+    }
+  }
+  return posts;
+}
+
+app.get("/api/blog/posts", async (req, res) => {
+  try {
+    const posts = readBlogPosts();
+    const showDrafts = req.query.draft === "true";
+    const published = posts
+      .filter((p) => showDrafts || p.data.draft !== true)
+      .map((p) => ({
+        slug: p.slug,
+        title: p.data.title || "",
+        description: p.data.description || "",
+        publishedDate: p.data.publishedDate || "",
+        featuredImage: p.data.featuredImage || "",
+        draft: p.data.draft !== false,
+      }));
+    published.sort((a, b) => new Date(b.publishedDate).getTime() - new Date(a.publishedDate).getTime());
+    res.json(published);
+  } catch (err: any) {
+    console.error("[Blog] Error listing posts:", err);
+    res.status(500).json({ error: "Failed to list blog posts" });
+  }
+});
+
+app.get("/api/blog/posts/:slug", async (req, res) => {
+  try {
+    const { slug } = req.params;
+    const posts = readBlogPosts();
+    const post = posts.find((p) => p.slug === slug);
+    if (!post) return res.status(404).json({ error: "Post not found" });
+    const html = await marked(post.content);
+    res.json({
+      slug: post.slug,
+      title: post.data.title || "",
+      description: post.data.description || "",
+      publishedDate: post.data.publishedDate || "",
+      featuredImage: post.data.featuredImage || "",
+      draft: post.data.draft !== false,
+      content: post.content,
+      html,
+    });
+  } catch (err: any) {
+    console.error("[Blog] Error getting post:", err);
+    res.status(500).json({ error: "Failed to get blog post" });
+  }
+});
+
+app.post("/api/blog/posts", requireDev, async (req, res) => {
+  try {
+    const { title, description, slug, content, featuredImage, draft } = req.body;
+    if (!title || !slug || !content) {
+      return res.status(400).json({ error: "title, slug, and content are required" });
+    }
+    const safeSlug = slug.toLowerCase().replace(/[^a-z0-9-]/g, "");
+    const filePath = path.join(BLOG_CONTENT_DIR, `${safeSlug}.md`);
+    const frontmatter: Record<string, any> = {
+      title,
+      description: description || "",
+      publishedDate: new Date().toISOString(),
+      slug: safeSlug,
+      featuredImage: featuredImage || "",
+      draft: draft !== false,
+    };
+    const fileContent = matter.stringify(content, frontmatter);
+    fs.writeFileSync(filePath, fileContent, "utf-8");
+    res.json({ success: true, slug: safeSlug });
+  } catch (err: any) {
+    console.error("[Blog] Error saving post:", err);
+    res.status(500).json({ error: "Failed to save blog post" });
+  }
+});
+
+const blogUpload = multer({
+  storage: multer.diskStorage({
+    destination: BLOG_IMAGES_DIR,
+    filename: (_req, file, cb) => {
+      const ext = path.extname(file.originalname) || ".png";
+      cb(null, `blog_${Date.now()}_${Math.random().toString(36).substring(2, 8)}${ext}`);
+    },
+  }),
+});
+
+app.post("/api/blog/upload", requireDev, blogUpload.single("image"), (req, res) => {
+  if (!req.file) return res.status(400).json({ error: "No image file provided" });
+  res.json({ url: `/images/blog/${req.file.filename}` });
+});
+
+// --- END BLOG ROUTES ---
 // --- END SEO ROUTES ---
 
 export default app;
@@ -3895,7 +4019,9 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), "dist");
+    const publicPath = path.join(process.cwd(), "public");
     app.use(express.static(distPath));
+    app.use("/images", express.static(path.join(publicPath, "images")));
     app.get("*", (req, res) => {
       res.sendFile(path.join(distPath, "index.html"));
     });

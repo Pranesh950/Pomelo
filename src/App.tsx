@@ -780,6 +780,21 @@ export default function App() {
             >
               API
             </button>
+            <button
+              onClick={() => window.location.href = '/blog'}
+              className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer"
+            >
+              Blog
+            </button>
+            <a href="https://www.linkedin.com/in/startup-wiki-955b53417/" target="_blank" rel="noopener noreferrer" className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer">
+              LinkedIn
+            </a>
+            <a href="https://startupwiki.substack.com/" target="_blank" rel="noopener noreferrer" className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer">
+              Substack
+            </a>
+            <a href="https://medium.com/@beelings.app" target="_blank" rel="noopener noreferrer" className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer">
+              Medium
+            </a>
           </div>
 
           <div className="flex items-center gap-4 text-xs font-mono">
