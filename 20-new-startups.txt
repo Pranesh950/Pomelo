@@ -1,0 +1,32 @@
+# ===== 20 New Startups - Diverse Stages =====
+# Pre-seed / Idea Stage
+Novalume | AI Interior Design
+Fern | Sustainable Period Care
+Cognix | AI-Powered Legal Research
+
+# Seed Stage
+Driftless | Regenerative Agriculture
+Slope | Embedded Insurance API
+Capsule | AI-Native Email Client
+Volto | EV Fleet Management Software
+
+# Series A
+Manta | Ocean Carbon Removal
+Iterate | Product Experimentation Platform
+Arcus | Zero-Knowledge Security
+Prism | AI Video Analytics for Retail
+Ember | Industrial Heat Batteries
+
+# Series B
+Stitch | AI Supply Chain Optimization
+Beacon | AI-Driven Fraud Detection
+Helios | Fusion Energy Development
+
+# Series C
+Atlas | Autonomous Construction Robotics
+Cortex | Cybersecurity AI Platform
+
+# Growth Stage
+Vale | Electric Aviation
+Zenity | No-Code Security
+Ridge | Edge Cloud Platform
