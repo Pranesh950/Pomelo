@@ -1940,30 +1940,52 @@ async function requireAdmin(req: any, res: any, next: any) {
   }
 }
 
-// 1. Get list of all startups — blocked to prevent bulk scraping
-app.get("/api/startups", (req, res) => {
-  res.status(400).json({ error: "Directory listing is not available. Fetch individual startups by ID: /api/startups/{id}" });
+// 1. List all startups from Firestore
+app.get("/api/startups", async (req, res) => {
+  if (!firestoreDb) {
+    return res.status(503).json({ error: "Firestore not available" });
+  }
+  try {
+    const snapshot = await firestoreDb.collection("startups").get();
+    const list: any[] = [];
+    snapshot.forEach((doc: any) => list.push({ id: doc.id, ...doc.data() }));
+    res.json(list);
+  } catch (err: any) {
+    res.status(500).json({ error: "Failed to fetch startups from Firestore" });
+  }
 });
 
-// 2. Get a single startup profile
-app.get("/api/startups/:id", (req, res) => {
-  const list = readStartups();
-  const startup = list.find((s) => s.id === req.params.id);
-  if (!startup) {
-    return res.status(404).json({ error: "Startup not found on the wiki" });
+// 2. Get a single startup profile from Firestore
+app.get("/api/startups/:id", async (req, res) => {
+  if (!firestoreDb) {
+    return res.status(503).json({ error: "Firestore not available" });
   }
-  res.json(startup);
+  try {
+    const doc = await firestoreDb.collection("startups").doc(req.params.id).get();
+    if (!doc.exists) {
+      return res.status(404).json({ error: "Startup not found on the wiki" });
+    }
+    res.json({ id: doc.id, ...doc.data() });
+  } catch (err: any) {
+    res.status(500).json({ error: "Failed to fetch startup from Firestore" });
+  }
 });
 
-// 3. Delete a startup
-app.delete("/api/startups/:id", requireAdmin, (req, res) => {
-  const list = readStartups();
-  const filtered = list.filter((s) => s.id !== req.params.id);
-  if (filtered.length === list.length) {
-    return res.status(404).json({ error: "Startup not found" });
+// 3. Delete a startup from Firestore
+app.delete("/api/startups/:id", requireAdmin, async (req, res) => {
+  if (!firestoreDb) {
+    return res.status(503).json({ error: "Firestore not available" });
   }
-  writeStartups(filtered);
-  res.json({ success: true, message: "Startup deleted successfully from the wiki" });
+  try {
+    const doc = await firestoreDb.collection("startups").doc(req.params.id).get();
+    if (!doc.exists) {
+      return res.status(404).json({ error: "Startup not found" });
+    }
+    await firestoreDb.collection("startups").doc(req.params.id).delete();
+    res.json({ success: true, message: "Startup deleted successfully from Firestore" });
+  } catch (err: any) {
+    res.status(500).json({ error: "Failed to delete startup from Firestore" });
+  }
 });
 
 app.get("/api/startups/progress/:tempId", (req, res) => {

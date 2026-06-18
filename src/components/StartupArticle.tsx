@@ -11,7 +11,7 @@ import {
 import { motion, AnimatePresence } from "motion/react";
 import { Startup } from "../types";
 import { auth, db, handleFirestoreError, OperationType, adminFetch } from "../firebase";
-import { doc, deleteDoc } from "firebase/firestore";
+import { doc, deleteDoc, setDoc } from "firebase/firestore";
 
 interface StartupArticleProps {
   startup: Startup;
@@ -398,17 +398,8 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
 
     try {
       setIsSaving(true);
-      const res = await adminFetch(`/api/startups/${startup.id}/save`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(updatedStartup)
-      });
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({ error: "Save failed" }));
-        throw new Error(errData.error || `HTTP ${res.status}`);
-      }
-      const result = await res.json();
-      onUpdate(result.startup);
+      await setDoc(doc(db, "startups", startup.id), updatedStartup);
+      onUpdate(updatedStartup);
       setIsEditing(false);
     } catch (err: any) {
       alert("Error saving edits: " + (err.message || String(err)));
