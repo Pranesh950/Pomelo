@@ -60,49 +60,6 @@ export default function ApiDocs() {
           Endpoints
         </h2>
 
-        <div className="bg-white border border-[#e0e0d8] rounded-sm mb-4">
-          <div className="flex items-center gap-3 px-4 py-3 border-b border-[#e0e0d8] bg-[#f6f6ef]">
-            <span className="px-2 py-0.5 rounded-sm bg-emerald-600 text-white text-[10px] font-mono font-bold uppercase tracking-wider">
-              GET
-            </span>
-            <code className="text-sm font-mono text-gray-800 font-semibold">
-              /api/startups
-            </code>
-          </div>
-          <div className="px-4 py-3 space-y-2 text-sm text-gray-700">
-            <p>
-              Returns a lightweight directory of all startups in the wiki. Each
-              entry includes the startup's id, name, industry, tagline, location,
-              founded year, website URL, and last updated timestamp.
-            </p>
-            <div className="bg-gray-50 border border-gray-200 rounded-sm p-3 font-mono text-[11px] text-gray-600 overflow-x-auto">
-              <pre>{`fetch("${baseUrl}/api/startups")
-  .then(r => r.json())
-  .then(data => console.log(data));`}</pre>
-            </div>
-            <details className="mt-2">
-              <summary className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 cursor-pointer hover:text-black">
-                Example response (truncated)
-              </summary>
-              <pre className="mt-2 bg-gray-50 border border-gray-200 rounded-sm p-3 font-mono text-[10px] text-gray-600 overflow-x-auto leading-relaxed">
-{`[
-  {
-    "id": "anthropic",
-    "name": "Anthropic",
-    "industry": "AI",
-    "tagline": "Building safe and capable AI systems",
-    "location": "San Francisco, CA",
-    "foundedYear": "2021",
-    "websiteUrl": "https://anthropic.com",
-    "lastUpdated": "2026-06-15T19:39:11.437Z"
-  },
-  ...
-]`}
-              </pre>
-            </details>
-          </div>
-        </div>
-
         <div className="bg-white border border-[#e0e0d8] rounded-sm">
           <div className="flex items-center gap-3 px-4 py-3 border-b border-[#e0e0d8] bg-[#f6f6ef]">
             <span className="px-2 py-0.5 rounded-sm bg-emerald-600 text-white text-[10px] font-mono font-bold uppercase tracking-wider">

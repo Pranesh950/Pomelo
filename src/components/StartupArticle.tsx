@@ -241,10 +241,7 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
   } as any;
   const [selectedSectionKey, setSelectedSectionKey] = useState<string>("");
 
-  const startupIdRef = React.useRef(startup.id);
-  React.useEffect(() => {
-    if (startupIdRef.current === startup.id && isEditing) return;
-    startupIdRef.current = startup.id;
+  const resetEditedState = React.useCallback(() => {
     setEditedName(startup.name || "");
     setEditedTagline(startup.tagline || "");
     setEditedIndustry(startup.industry || "");
@@ -286,7 +283,6 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
     setEditedCoreIP(profile?.coreIP || { patents: [], proprietarySystems: [], keyClaims: [] });
     setEditedDifferentiationFlags(profile?.differentiationFlags || { technicallyNovel: [], commerciallyPositioned: [] });
 
-
     setEditedMarketDrivers((profile?.marketDrivers || []).filter(Boolean));
     setEditedCompetitiveMatrix(profile?.competitiveMatrix || []);
     setEditedRiskRegister(profile?.riskRegister || []);
@@ -309,7 +305,10 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
     setEditedSources(profile?.sources || []);
     setEditedJobsUrl(typeof profile?.jobs === "string" ? profile.jobs : "");
     setEditedAdminEdits(profile?.adminEdits || []);
+  }, [startup, profile]);
 
+  React.useEffect(() => {
+    resetEditedState();
     setIsEditing(false);
   }, [startup.id]);
 
@@ -557,7 +556,10 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
           {isAuthorisedEditor && (
             <button
               onClick={() => {
-                if (!isEditing) setRawJson(JSON.stringify(startup, null, 2));
+                if (!isEditing) {
+                  setRawJson(JSON.stringify(startup, null, 2));
+                  resetEditedState();
+                }
                 setIsEditing(!isEditing);
               }}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm border text-[10px] font-mono font-bold tracking-wider uppercase transition-colors cursor-pointer ${
@@ -737,28 +739,64 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
 
       <section className="mb-6" id="section-quick-stats">
         <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-6 gap-2">
-          {statsList.map((stat, idx) => (
+          {(isEditing ? (editedQuickStats.length >= 6 ? editedQuickStats.slice(0, 6) : [...editedQuickStats, ...Array(6 - editedQuickStats.length).fill({ label: "", value: "", verified: false })] ) : statsList).map((stat, idx) => (
             <div
               key={idx}
               className="bg-white border border-gray-200/40 rounded-sm p-2 flex flex-col justify-between hover:shadow-2xs transition-shadow group"
             >
-              <span className="text-[9px] font-mono font-bold uppercase tracking-[0.05em] text-gray-400 block truncate">
-                {stat.label}
-              </span>
-              <div>
-                <span className="text-[13px] font-bold tracking-tight text-[#1a1a1a] block mt-0.5">
-                  {stat.value}
-                </span>
-                {(stat as any).context && (
-                  <span className="text-[9px] font-sans text-gray-500 block mt-0.5 truncate leading-none">
-                    {(stat as any).context}
+              {isEditing ? (
+                <>
+                  <input type="text" value={stat.label} onChange={(e) => {
+                    const next = [...editedQuickStats];
+                    if (!next[idx]) next[idx] = { label: "", value: "", verified: false };
+                    next[idx] = { ...next[idx], label: e.target.value };
+                    setEditedQuickStats(next);
+                  }}
+                    className="text-[9px] font-mono font-bold uppercase tracking-[0.05em] w-full px-1 py-0.5 rounded-sm border border-gray-200 bg-white"
+                    placeholder="Label" />
+                  <div className="mt-1">
+                    <input type="text" value={stat.value} onChange={(e) => {
+                      const next = [...editedQuickStats];
+                      if (!next[idx]) next[idx] = { label: "", value: "", verified: false };
+                      next[idx] = { ...next[idx], value: e.target.value };
+                      setEditedQuickStats(next);
+                    }}
+                      className="text-[12px] font-bold w-full px-1 py-0.5 rounded-sm border border-gray-200 bg-white"
+                      placeholder="Value" />
+                    <div className="flex items-center gap-1 mt-1">
+                      <label className="flex items-center gap-1 text-[9px] font-mono text-gray-400 cursor-pointer">
+                        <input type="checkbox" checked={(stat as any).verified} onChange={(e) => {
+                          const next = [...editedQuickStats];
+                          if (!next[idx]) next[idx] = { label: "", value: "", verified: false };
+                          next[idx] = { ...next[idx], verified: e.target.checked };
+                          setEditedQuickStats(next);
+                        }} className="w-3 h-3" />
+                        Verified
+                      </label>
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <span className="text-[9px] font-mono font-bold uppercase tracking-[0.05em] text-gray-400 block truncate">
+                    {stat.label}
                   </span>
-                )}
-                <div className="flex items-center gap-1 mt-1">
-                  {renderSourceBadge(stat.value + " " + ((stat as any).context || ""))}
-                  {renderSourceIndicator(stat.label + " " + stat.value)}
-                </div>
-              </div>
+                  <div>
+                    <span className="text-[13px] font-bold tracking-tight text-[#1a1a1a] block mt-0.5">
+                      {stat.value}
+                    </span>
+                    {(stat as any).context && (
+                      <span className="text-[9px] font-sans text-gray-500 block mt-0.5 truncate leading-none">
+                        {(stat as any).context}
+                      </span>
+                    )}
+                    <div className="flex items-center gap-1 mt-1">
+                      {renderSourceBadge(stat.value + " " + ((stat as any).context || ""))}
+                      {renderSourceIndicator(stat.label + " " + stat.value)}
+                    </div>
+                  </div>
+                </>
+              )}
             </div>
           ))}
         </div>
