@@ -439,12 +439,12 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
     }
   };
 
-  const handleScan = async (section?: string) => {
+  const handleScan = async (section?: string, noteKey?: string) => {
     if (scanLoading || pendingRefresh) return;
     setScanLoading(true);
-    setScanningSection(section || null);
+    setScanningSection(noteKey || section || null);
     try {
-      const note = section ? (sectionScanNotes[section] || "") : scanNote;
+      const note = noteKey ? (sectionScanNotes[noteKey] || "") : (section ? (sectionScanNotes[section] || "") : scanNote);
       const res = await adminFetch(`/api/startups/${startup.id}/scan`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -804,14 +804,14 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
 
       <div className="border-b border-[#e0e0d8] pb-1 mt-6 mb-8 flex flex-wrap gap-x-6 gap-y-2 text-xs font-mono" id="tabs-navigation">
         {[
-          { key: "overview", label: "Overview" },
-          { key: "financials", label: "Financials" },
-          { key: "investors", label: "Investors" },
-          { key: "products-tech", label: "Products & Tech" },
-          { key: "market", label: "Market & Risks" },
-          { key: "team", label: "Team" },
-          { key: "timeline-news", label: "Timeline & News" },
-          { key: "sources", label: "Sources" },
+          { key: "overview", label: "Overview", profileKeys: ["theTake", "about", "quickStats", "latestSignal"] },
+          { key: "financials", label: "Financials", profileKeys: ["fundingRounds", "valuationHistory", "keyFinancialMetrics", "revenueStatus", "capTableSummary"] },
+          { key: "investors", label: "Investors", profileKeys: ["investorCards", "roundByRound", "notableAngels"] },
+          { key: "products-tech", label: "Products & Tech", profileKeys: ["products", "pricingModel", "integrationEcosystem", "techStack", "proprietaryTech", "coreIP", "differentiationFlags"] },
+          { key: "market", label: "Market & Risks", profileKeys: ["marketDrivers", "competitiveMatrix", "riskRegister", "regulatoryEnvironment", "gtmMotion", "targetCustomerSegments", "distributionChannels", "salesCycleSignal", "knownCustomers", "partnershipEcosystem"] },
+          { key: "team", label: "Team", profileKeys: ["leadership", "boardOfDirectors", "keyHiresDepartures", "orgSizeByFunction"] },
+          { key: "timeline-news", label: "Timeline & News", profileKeys: ["timeline", "news"] },
+          { key: "sources", label: "Sources", profileKeys: ["sources"] },
         ].map((tab) => (
           <div key={tab.key} className="flex items-center gap-1">
             <button
@@ -826,7 +826,7 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
             </button>
             {isAuthorisedEditor && (
               <div className="relative flex items-center gap-0.5">
-                <button type="button" onClick={() => handleScan(tab.key)} disabled={scanLoading || pendingRefresh}
+                <button type="button" onClick={() => handleScan((tab as any).profileKeys?.join(",") || tab.key, tab.key)} disabled={scanLoading || pendingRefresh}
                   className={`pb-1 text-[8px] font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer ${
                     scanLoading && scanningSection === tab.key
                       ? "text-indigo-500 animate-pulse"

@@ -3725,7 +3725,10 @@ app.post("/api/startups/:id/scan", async (req, res) => {
     const sectionFilter = section && section !== "all" ? section : null;
     const sectionData: any = {};
     if (sectionFilter) {
-      sectionData[sectionFilter] = (p as any)[sectionFilter] || null;
+      const sectionKeys = sectionFilter.split(",");
+      for (const key of sectionKeys) {
+        sectionData[key.trim()] = (p as any)[key.trim()] || null;
+      }
     } else {
       const profileKeys = [
         "theTake", "about", "quickStats", "latestSignal",
@@ -3746,7 +3749,7 @@ app.post("/api/startups/:id/scan", async (req, res) => {
     const timeoutPromise = new Promise<string>(resolve => setTimeout(() => resolve(""), 8000));
     const webContext = await Promise.race([webSearchPromise, timeoutPromise]);
 
-    const prompt = `You are a QA agent for StartupWiki. Scan the ${sectionFilter ? `"${sectionFilter}" section` : "entire profile"} of "${startup.name}" (${startup.industry}) for issues and fix them.
+    const prompt = `You are a QA agent for StartupWiki. Scan the ${sectionFilter ? `${sectionFilter.split(",").length > 1 ? `"${sectionFilter}" sections` : `"${sectionFilter}" section`}` : "entire profile"} of "${startup.name}" (${startup.industry}) for issues and fix them.
 
 Current data:
 ${JSON.stringify(sectionData, null, 2)}
