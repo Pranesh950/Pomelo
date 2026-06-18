@@ -187,23 +187,9 @@ Sitemap: ${SITE_URL}/sitemap.xml
 fs.writeFileSync(path.join(DIST, 'robots.txt'), robots);
 console.log('✓ Generated robots.txt');
 
-// Generate API JSON directory
+// Generate individual API JSON files (no full directory listing)
 const apiDir = path.join(DIST, 'api', 'startups');
 fs.mkdirSync(apiDir, { recursive: true });
-
-const directory = startups.map(s => ({
-  id: s.id,
-  name: s.name,
-  industry: s.industry,
-  tagline: s.tagline || '',
-  location: s.location || '',
-  foundedYear: s.foundedYear || '',
-  websiteUrl: s.websiteUrl || '',
-  lastUpdated: s.lastUpdated || '',
-}));
-
-fs.writeFileSync(path.join(DIST, 'api', 'startups.json'), JSON.stringify(directory, null, 2));
-console.log(`✓ Generated api/startups.json (${directory.length} entries)`);
 
 for (const startup of startups) {
   const id = startup.id;

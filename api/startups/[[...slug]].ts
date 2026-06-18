@@ -108,15 +108,10 @@ export default async function handler(request: Request): Promise<Response> {
     const distRoot = join(process.cwd(), "dist");
 
     if (!slug) {
-      const filePath = join(distRoot, "api", "startups.json");
-      if (!existsSync(filePath)) {
-        return jsonResponse(
-          { error: "Directory data not available. Try again later." },
-          503
-        );
-      }
-      const data = JSON.parse(readFileSync(filePath, "utf-8"));
-      return jsonResponse(data, 200, rateLimitHeaders);
+      return jsonResponse(
+        { error: "Directory listing is not available. Fetch individual startups by ID: /api/startups/{id}" },
+        400
+      );
     }
 
     const filePath = join(distRoot, "api", "startups", `${slug}.json`);

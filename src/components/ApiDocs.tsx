@@ -237,7 +237,10 @@ export default function ApiDocs() {
           <div className="flex items-start gap-3">
             <span className="text-emerald-600 font-bold text-xs mt-0.5">✓</span>
             <span>
-              Attribute StartupWiki as the source when displaying data publicly.
+              You must attribute StartupWiki as the source and include a link to{" "}
+              <a href="https://startupwiki.com" target="_blank" rel="noopener noreferrer"
+                className="text-blue-600 hover:underline font-medium">startupwiki.com</a>{" "}
+              when displaying the data publicly.
             </span>
           </div>
           <div className="flex items-start gap-3">

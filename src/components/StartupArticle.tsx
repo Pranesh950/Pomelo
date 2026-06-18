@@ -480,8 +480,9 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
         body: JSON.stringify({ message: userMsg }),
       });
       if (!res.ok) {
+        const bodyText = await res.text();
         let errMsg = "Request failed";
-        try { const errBody = await res.json(); errMsg = errBody.error || errMsg; } catch { errMsg = await res.text().catch(() => errMsg); }
+        try { const parsed = JSON.parse(bodyText); errMsg = parsed.error || errMsg; } catch { errMsg = bodyText || errMsg; }
         throw new Error(errMsg);
       }
       const data = await res.json();
