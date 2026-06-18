@@ -4,7 +4,6 @@ import path from "path";
 import fs from "fs";
 import crypto from "crypto";
 import { execSync } from "child_process";
-import { createServer as createViteServer } from "vite";
 import dotenv from "dotenv";
 import * as cheerio from "cheerio";
 import helmet from "helmet";
@@ -250,6 +249,13 @@ if (!fs.existsSync(UPLOADS_DIR)) {
 
 app.use(express.json({ limit: "25mb" }));
 app.use(helmet({ contentSecurityPolicy: false }));
+app.use("/api/", (req, res, next) => {
+  res.header("Access-Control-Allow-Origin", "*");
+  res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+  res.header("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  if (req.method === "OPTIONS") return res.sendStatus(204);
+  next();
+});
 const apiLimiter = rateLimit({
   windowMs: 60 * 1000,
   max: 100,
@@ -1934,10 +1940,9 @@ async function requireAdmin(req: any, res: any, next: any) {
   }
 }
 
-// 1. Get list of all startups
+// 1. Get list of all startups — blocked to prevent bulk scraping
 app.get("/api/startups", (req, res) => {
-  const list = readStartups();
-  res.json(list);
+  res.status(400).json({ error: "Directory listing is not available. Fetch individual startups by ID: /api/startups/{id}" });
 });
 
 // 2. Get a single startup profile
@@ -3854,10 +3859,13 @@ ${urls.map(u => `  <url>
 });
 // --- END SEO ROUTES ---
 
+export default app;
+
 // --- VITE MIDDLEWARE / STATIC SERVING ---
 
 async function startServer() {
   if (process.env.NODE_ENV !== "production") {
+    const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: "spa",
@@ -3877,6 +3885,8 @@ async function startServer() {
   });
 }
 
-startServer().catch((err) => {
-  console.error("Failed to start server:", err);
-});
+if (!process.env.VERCEL) {
+  startServer().catch((err) => {
+    console.error("Failed to start server:", err);
+  });
+}

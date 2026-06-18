@@ -1,12 +1,9 @@
 export default function ApiDocs() {
-  const baseUrl = "https://startupwiki.com";
+  const baseUrl = "https://startupwiki.tech";
 
   return (
     <div className="py-12 md:py-20 max-w-3xl mx-auto px-4">
       <div className="mb-10">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-mono font-bold uppercase tracking-wider mb-4">
-          Free & Open
-        </div>
         <h1 className="font-sans text-3xl font-black tracking-tight text-black mb-3">
           StartupWiki API
         </h1>
@@ -195,8 +192,8 @@ export default function ApiDocs() {
             <span className="text-emerald-600 font-bold text-xs mt-0.5">✓</span>
             <span>
               You must attribute StartupWiki as the source and include a link to{" "}
-              <a href="https://startupwiki.com" target="_blank" rel="noopener noreferrer"
-                className="text-blue-600 hover:underline font-medium">startupwiki.com</a>{" "}
+              <a href="https://startupwiki.tech" target="_blank" rel="noopener noreferrer"
+                className="text-blue-600 hover:underline font-medium">startupwiki.tech</a>{" "}
               when displaying the data publicly.
             </span>
           </div>

@@ -36,13 +36,22 @@ function processStartupsList(rawList: Startup[], currentUserEmail?: string): Sta
     return !isCognition && !isStrip;
   });
 
-  // 2. Deduplicate solugen (case-insensitive)
+  // 2. Deduplicate by id (keep first occurrence)
+  const seenIds = new Set<string>();
+  filtered = filtered.filter((s) => {
+    const key = s.id ? s.id.toLowerCase().trim() : "";
+    if (!key) return true;
+    if (seenIds.has(key)) return false;
+    seenIds.add(key);
+    return true;
+  });
+
+  // 3. Deduplicate solugen by name (case-insensitive)
   const solugenItems = filtered.filter((s) => (s.name || "").toLowerCase().trim() === "solugen");
   if (solugenItems.length <= 1) {
     return filtered;
   }
 
-  // Find the best Solugen copy to keep (prefer the one with id 'solugen')
   const keepItem = solugenItems.find((s) => s.id === "solugen") || solugenItems[0];
   return filtered.filter((s) => {
     const nameLower = (s.name || "").toLowerCase().trim();
