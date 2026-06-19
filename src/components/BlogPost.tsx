@@ -101,7 +101,7 @@ export default function BlogPost() {
         )}
 
         <div
-          className="markdown-body text-sm leading-relaxed text-gray-800"
+          className="markdown-body text-sm leading-relaxed text-gray-700"
           dangerouslySetInnerHTML={{ __html: post.html }}
         />
       </article>

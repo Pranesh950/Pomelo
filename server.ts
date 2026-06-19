@@ -3966,6 +3966,28 @@ app.post("/api/startups/:id/improve", async (req, res) => {
     checkSection("Jobs URL", "profile.jobs", p.jobs);
     checkSection("Integration Ecosystem", "profile.integrationEcosystem", p.integrationEcosystem);
 
+    // Audit quickStats entries individually — filter out ones with empty values
+    if (p.quickStats && Array.isArray(p.quickStats)) {
+      const badQuickStats = p.quickStats.filter((qs: any) => !qs.value || qs.value.trim() === "");
+      if (badQuickStats.length > 0) {
+        audit.push({ section: "Quick Stats (bad entries)", path: "profile.quickStats", status: "missing", detail: `${badQuickStats.length} entries with empty values — will clean` });
+      }
+    }
+
+    // Audit top-level display fields like tagline, elevatorPitch, founders, etc.
+    const topLevelFields: { section: string; path: string; value: any }[] = [
+      { section: "Tagline", path: "tagline", value: startup.tagline },
+      { section: "Elevator Pitch", path: "elevatorPitch", value: startup.elevatorPitch },
+      { section: "Founders", path: "founders", value: startup.founders },
+      { section: "Founded Year", path: "foundedYear", value: startup.foundedYear },
+      { section: "Location", path: "location", value: startup.location },
+    ];
+    for (const tf of topLevelFields) {
+      if (isEmpty(tf.value) || (typeof tf.value === "string" && (tf.value.includes("innovative startup specialized in") || tf.value.includes("Create a realistic background")))) {
+        audit.push({ section: tf.section, path: tf.path, status: "missing", detail: "Empty or generic placeholder" });
+      }
+    }
+
     logProgress(`Audit complete: ${audit.filter(a => a.status === "missing").length} missing, ${audit.filter(a => a.status === "sparse" || a.status === "partial").length} sparse fields`, 25);
 
     if (audit.length === 0) {
@@ -4049,21 +4071,28 @@ TASK: For each missing/incomplete field above, provide realistic, well-researche
 8. For marketSize: provide TAM/SAM/SOM estimates based on industry
 9. For news: generate at least 2 realistic recent news items
 10. For timeline: generate at least 3 key milestones
-11. For quickStats: provide at least 4 meaningful stats
+11. For quickStats: provide at least 4 meaningful stats — EVERY entry MUST have a non-empty "value" field. NEVER output a stat with an empty value like "Latest Valuation: ".
 12. For techStack: list actual technologies the company likely uses
 13. DO NOT use generic phrases like "poised to disrupt", "game-changing", "revolutionary", "cutting-edge"
 14. Mark fields as "estimated: true" when values are inferred rather than verified
+
+If improving "tagline" or "elevatorPitch": write a concise, specific, non-generic description of what the company actually does. The tagline should be a short one-sentence hook. The elevatorPitch should be 2-3 sentences.
 
 Output ONLY valid JSON with this exact structure:
 {
   "summary": "Brief summary of all improvements made",
   "fields": {
+    "tagline": "short compelling tagline or null",
+    "elevatorPitch": "2-3 sentence pitch or null",
+    "founders": ["Founder 1", "Founder 2"] or null,
+    "foundedYear": "YYYY or null",
+    "location": "City, State or null",
     "header.stage": "value or null",
     "header.employeeCount": "value or null",
     "header.hq": "value or null",
     "theTake": "text or null",
     "about": "text or null",
-    "quickStats": [{"label": "...", "value": "...", "verified": false}] or null,
+    "quickStats": [{"label": "...", "value": "...", "verified": false}] or null — EVERY entry MUST have a non-empty "value" field,
     "fundingRounds": [{"date": "...", "roundType": "...", "amount": "...", "leadInvestors": "...", "valuationAtRound": "...", "roundNotes": "..."}] or null,
     "valuationHistory": [{"round": "...", "valuation": "...", "date": "..."}] or null,
     "keyFinancialMetrics": {"grossMargin": "...", "ltvCac": "...", "paybackPeriod": "...", "arr": "...", "burnMultiple": "...", "revenueGrowth": "..."} or null,
@@ -4127,19 +4156,36 @@ Output ONLY valid JSON with this exact structure:
         if (!current[keys[i]] || typeof current[keys[i]] !== "object") current[keys[i]] = {};
         current = current[keys[i]];
       }
-      const lastKey = keys[keys.length - 1];
-      const existing = current[lastKey];
-      if (Array.isArray(value) && Array.isArray(existing)) {
-        current[lastKey] = [...existing, ...value];
-      } else {
-        current[lastKey] = value;
-      }
+      current[keys[keys.length - 1]] = value;
+    }
+
+    // Top-level fields that should be set directly on startup (not profile)
+    const topLevelPaths = new Set(["tagline", "elevatorPitch", "founders", "foundedYear", "location"]);
+
+    // Clean existing quickStats — remove entries with empty values
+    if (startup.profile?.quickStats && Array.isArray(startup.profile.quickStats)) {
+      startup.profile.quickStats = startup.profile.quickStats.filter((qs: any) => qs.value && qs.value.trim() !== "");
     }
 
     let updated = false;
     for (const [path, value] of Object.entries(parsed.fields)) {
-      if (value !== null && value !== undefined && !(Array.isArray(value) && value.length === 0) && typeof value !== "object" || (typeof value === "object" && value !== null && Object.keys(value).length > 0)) {
-        if (Array.isArray(value) && value.length === 0) continue;
+      if (value === null || value === undefined) continue;
+      if (Array.isArray(value) && value.length === 0) continue;
+      if (typeof value === "object" && !Array.isArray(value) && Object.keys(value).length === 0) continue;
+
+      // Clean quickStats entries with empty values from LLM output
+      if (path === "quickStats" && Array.isArray(value)) {
+        const cleaned = value.filter((qs: any) => qs.value && qs.value.trim() !== "");
+        if (cleaned.length === 0) continue;
+        startup.profile.quickStats = cleaned;
+        updated = true;
+        continue;
+      }
+
+      if (topLevelPaths.has(path)) {
+        startup[path] = value;
+        updated = true;
+      } else {
         deepSet(startup, `profile.${path}`, value);
         updated = true;
       }

@@ -6,6 +6,7 @@ import { Startup, PendingSubmission, MicroCompany } from "./types";
 import StartupArticle from "./components/StartupArticle";
 import ApiDocs from "./components/ApiDocs";
 import BlogIndex from "./components/BlogIndex";
+import BlogPost from "./components/BlogPost";
 import SubmissionForm from "./components/SubmissionForm";
 import LiveStreamView from "./components/LiveStreamView";
 import MicroCompanyForm from "./components/MicroCompanyForm";
@@ -286,7 +287,7 @@ export default function App() {
       setShowAbout(false);
       setShowBlog(false);
       setSelectedStartupId(null);
-    } else if (location.pathname === '/blog') {
+    } else if (location.pathname === '/blog' || location.pathname.startsWith('/blog/')) {
       setShowBlog(true);
       setShowAbout(false);
       setShowApiDocs(false);
@@ -982,7 +983,7 @@ export default function App() {
               </section>
             </div>
           ) : showBlog ? (
-            <BlogIndex />
+            location.pathname.startsWith('/blog/') ? <BlogPost /> : <BlogIndex />
           ) : streamingTempIds.length > 0 ? (
             <div className="w-96 shrink-0 h-[calc(100vh-3rem)] overflow-y-auto border-l border-[#e0e0d8] -mr-4 sm:-mr-6 lg:-mr-8 pl-4 sm:pl-6 lg:pl-8 space-y-4">
               {streamingTempIds.map(tempId => (
