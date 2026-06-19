@@ -18,11 +18,21 @@ export default function BlogIndex() {
 
   useEffect(() => {
     fetch("/api/blog/posts")
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error("API unavailable");
+        return res.json();
+      })
       .then((data) => {
         if (Array.isArray(data)) setPosts(data);
       })
-      .catch(() => {})
+      .catch(() =>
+        fetch("/blog-posts.json")
+          .then((res) => res.json())
+          .then((data) => {
+            if (Array.isArray(data)) setPosts(data);
+          })
+          .catch(() => {})
+      )
       .finally(() => setLoading(false));
   }, []);
 

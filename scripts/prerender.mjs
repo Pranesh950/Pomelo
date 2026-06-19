@@ -151,6 +151,19 @@ ${JSON.stringify({
       fs.mkdirSync(outDir, { recursive: true });
       fs.writeFileSync(path.join(outDir, 'index.html'), htmlTemplate);
 
+      // Save post data as static JSON for SPA fallback
+      const postData = {
+        slug,
+        title: data.title || '',
+        description: data.description || '',
+        publishedDate: data.publishedDate || '',
+        featuredImage: data.featuredImage || '',
+        draft: false,
+        html,
+      };
+      fs.writeFileSync(path.join(outDir, 'data.json'), JSON.stringify(postData));
+      console.log(`  ✓ Saved data for /blog/${slug}`);
+
       blogSitemapEntries.push({
         url: canonical,
         lastmod: data.publishedDate || new Date().toISOString(),

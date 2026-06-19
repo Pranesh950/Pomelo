@@ -24,11 +24,19 @@ export default function BlogPost() {
     setLoading(true);
     fetch(`/api/blog/posts/${slug}`)
       .then((res) => {
-        if (!res.ok) throw new Error("Not found");
+        if (!res.ok) throw new Error("API unavailable");
         return res.json();
       })
       .then((data) => setPost(data))
-      .catch(() => setPost(null))
+      .catch(() =>
+        fetch(`/blog/${slug}/data.json`)
+          .then((res) => {
+            if (!res.ok) throw new Error("Not found");
+            return res.json();
+          })
+          .then((data) => setPost(data))
+          .catch(() => setPost(null))
+      )
       .finally(() => setLoading(false));
   }, [slug]);
 
