@@ -3907,7 +3907,10 @@ app.post("/api/startups/:id/improve", async (req, res) => {
 
     function isEmpty(val: any): boolean {
       if (val === null || val === undefined) return true;
-      if (typeof val === "string") return val.trim() === "" || val === "Unknown" || val === "TBD" || val === "N/A";
+      if (typeof val === "string") {
+        const trimmed = val.trim();
+        return trimmed === "" || trimmed === "Unknown" || trimmed === "TBD" || trimmed === "N/A" || trimmed === "Undisclosed" || trimmed === "NOT_FOUND" || trimmed === "0";
+      }
       if (Array.isArray(val)) return val.length === 0;
       if (typeof val === "object") return Object.keys(val).length === 0;
       return false;
@@ -3966,11 +3969,14 @@ app.post("/api/startups/:id/improve", async (req, res) => {
     checkSection("Jobs URL", "profile.jobs", p.jobs);
     checkSection("Integration Ecosystem", "profile.integrationEcosystem", p.integrationEcosystem);
 
-    // Audit quickStats entries individually — filter out ones with empty values
+    // Audit quickStats entries individually — filter out ones with empty or placeholder values
     if (p.quickStats && Array.isArray(p.quickStats)) {
-      const badQuickStats = p.quickStats.filter((qs: any) => !qs.value || qs.value.trim() === "");
+      const badQuickStats = p.quickStats.filter((qs: any) => {
+        const v = (qs.value || "").trim();
+        return v === "" || v === "Unknown" || v === "Undisclosed" || v === "NOT_FOUND" || v === "TBD" || v === "N/A";
+      });
       if (badQuickStats.length > 0) {
-        audit.push({ section: "Quick Stats (bad entries)", path: "profile.quickStats", status: "missing", detail: `${badQuickStats.length} entries with empty values — will clean` });
+        audit.push({ section: "Quick Stats (bad entries)", path: "profile.quickStats", status: "missing", detail: `${badQuickStats.length} entries with placeholder values — will replace` });
       }
     }
 
@@ -4071,7 +4077,7 @@ TASK: For each missing/incomplete field above, provide realistic, well-researche
 8. For marketSize: provide TAM/SAM/SOM estimates based on industry
 9. For news: generate at least 2 realistic recent news items
 10. For timeline: generate at least 3 key milestones
-11. For quickStats: provide at least 4 meaningful stats — EVERY entry MUST have a non-empty "value" field. NEVER output a stat with an empty value like "Latest Valuation: ".
+11. For quickStats: provide at least 4 meaningful stats — EVERY entry MUST have a real "value" field. NEVER output placeholder values like "Unknown", "Undisclosed", "TBD", "N/A", or "NOT_FOUND". If data is uncertain, provide a reasonable estimate based on industry benchmarks and mark it with "verified: false".
 12. For techStack: list actual technologies the company likely uses
 13. DO NOT use generic phrases like "poised to disrupt", "game-changing", "revolutionary", "cutting-edge"
 14. Mark fields as "estimated: true" when values are inferred rather than verified
@@ -4122,7 +4128,7 @@ Output ONLY valid JSON with this exact structure:
     "partnershipEcosystem": [{"partner": "...", "type": "...", "description": "...", "maturity": "..."}] or null,
     "timeline": [{"date": "...", "event": "...", "description": "...", "category": "..."}] or null,
     "news": [{"headline": "...", "source": "...", "date": "...", "summary": "...", "sentiment": "..."}] or null,
-    "sources": [{"claim": "...", "sourceName": "...", "verified": false}] or null,
+    "sources": [{"claim": "...", "sourceName": "...", "url": "...", "verified": false}] or null — EVERY source MUST have a non-empty "url" field pointing to a real source URL,
     "jobs": "url string or null",
     "integrationEcosystem": [{"name": "...", "description": "...", "integrationType": "..."}] or null
   }
@@ -4162,9 +4168,12 @@ Output ONLY valid JSON with this exact structure:
     // Top-level fields that should be set directly on startup (not profile)
     const topLevelPaths = new Set(["tagline", "elevatorPitch", "founders", "foundedYear", "location"]);
 
-    // Clean existing quickStats — remove entries with empty values
+    // Clean existing quickStats — remove entries with empty or placeholder values
     if (startup.profile?.quickStats && Array.isArray(startup.profile.quickStats)) {
-      startup.profile.quickStats = startup.profile.quickStats.filter((qs: any) => qs.value && qs.value.trim() !== "");
+      startup.profile.quickStats = startup.profile.quickStats.filter((qs: any) => {
+        const v = (qs.value || "").trim();
+        return v !== "" && v !== "Unknown" && v !== "Undisclosed" && v !== "NOT_FOUND" && v !== "TBD" && v !== "N/A";
+      });
     }
 
     let updated = false;
@@ -4173,9 +4182,12 @@ Output ONLY valid JSON with this exact structure:
       if (Array.isArray(value) && value.length === 0) continue;
       if (typeof value === "object" && !Array.isArray(value) && Object.keys(value).length === 0) continue;
 
-      // Clean quickStats entries with empty values from LLM output
+      // Clean quickStats entries with empty or placeholder values from LLM output
       if (path === "quickStats" && Array.isArray(value)) {
-        const cleaned = value.filter((qs: any) => qs.value && qs.value.trim() !== "");
+        const cleaned = value.filter((qs: any) => {
+          const v = (qs.value || "").trim();
+          return v !== "" && v !== "Unknown" && v !== "Undisclosed" && v !== "NOT_FOUND" && v !== "TBD" && v !== "N/A";
+        });
         if (cleaned.length === 0) continue;
         startup.profile.quickStats = cleaned;
         updated = true;
@@ -4225,6 +4237,16 @@ Output ONLY valid JSON with this exact structure:
           n.url = `https://www.google.com/search?q=${encodeURIComponent(n.headline + " " + startup.name)}&tbm=nws`;
         }
         return n;
+      });
+    }
+
+    // Sanitize source URLs — fallback to Google search if empty
+    if (startup.profile.sources) {
+      startup.profile.sources = startup.profile.sources.map((s: any) => {
+        if (!s.url || s.url.trim() === "" || s.url.includes("example.com")) {
+          s.url = `https://www.google.com/search?q=${encodeURIComponent((s.claim || s.sourceName || startup.name) + " " + startup.name)}`;
+        }
+        return s;
       });
     }
 

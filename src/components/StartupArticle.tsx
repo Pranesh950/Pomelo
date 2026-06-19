@@ -1798,9 +1798,13 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
                 </div>
               </div>
 
-              {sourcesList && sourcesList.length > 0 ? (
+                  {sourcesList && sourcesList.length > 0 ? (
                 <div className="grid gap-4 sm:grid-cols-2 pb-6">
-                  {sourcesList.map((source: any, idx: number) => (
+                  {sourcesList.map((source: any, idx: number) => {
+                    const sourceUrl = source.url && source.url.trim() !== ""
+                      ? source.url
+                      : `https://www.google.com/search?q=${encodeURIComponent((source.claim || source.sourceName || startup.name) + " " + startup.name)}`;
+                    return (
                     <div key={idx} className="bg-white border border-gray-200/80 rounded-xl p-4 flex flex-col justify-between hover:border-gray-300 hover:shadow-sm transition-all shadow-2xs">
                       <div>
                         <div className="flex items-center gap-2 mb-2">
@@ -1815,13 +1819,14 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
                         <span className="text-[10px] text-gray-500 font-mono block mt-1">{source.sourceName}</span>
                       </div>
                       <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
-                        <span className="text-[10px] text-gray-400 truncate max-w-[180px] font-mono">{source.url}</span>
-                        <a href={source.url} target="_blank" rel="noreferrer noopener" referrerPolicy="no-referrer" className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1A62A9] hover:underline shrink-0">
+                        <span className="text-[10px] text-gray-400 truncate max-w-[180px] font-mono">{sourceUrl}</span>
+                        <a href={sourceUrl} target="_blank" rel="noreferrer noopener" referrerPolicy="no-referrer" className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1A62A9] hover:underline shrink-0">
                           View Link <ArrowUpRight className="h-3 w-3" />
                         </a>
                       </div>
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               ) : (
                 <div className="grid gap-4 sm:grid-cols-2 pb-6">
