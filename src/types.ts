@@ -238,6 +238,26 @@ export interface MicroCompany {
   createdBy?: string;
 }
 
+export interface MicroSuggestion {
+  id: string;
+  name: string;
+  logoEmoji: string;
+  oneSentencePitch: string;
+  frontendBackend: string;
+  databaseHosting: string;
+  thirdPartyApis: string;
+  pricingModel: string;
+  fundingType: string;
+  screenshotImage?: string;
+  founderTwitter: string;
+  founderLinkedIn: string;
+  founderGithub: string;
+  status: "pending" | "approved" | "rejected";
+  submittedBy: string;
+  submitterEmail: string;
+  createdAt: string;
+}
+
 export interface StartupSubmission {
   name: string;
   industry: string;

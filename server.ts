@@ -3372,6 +3372,163 @@ app.post("/api/suggestions/:id/generate", requireAdmin, async (req, res) => {
   }
 });
 
+// --- MICRO SUGGESTIONS (Public submissions for micro businesses) ---
+
+interface MicroSuggestion {
+  id: string;
+  name: string;
+  logoEmoji: string;
+  oneSentencePitch: string;
+  frontendBackend: string;
+  databaseHosting: string;
+  thirdPartyApis: string;
+  pricingModel: string;
+  fundingType: string;
+  screenshotImage?: string;
+  founderTwitter: string;
+  founderLinkedIn: string;
+  founderGithub: string;
+  status: "pending" | "approved" | "rejected";
+  submittedBy: string;
+  submitterEmail: string;
+  createdAt: string;
+}
+
+const MICRO_SUGGESTIONS_FILE = path.join(process.cwd(), "micro-suggestions.json");
+
+function readMicroSuggestions(): MicroSuggestion[] {
+  try {
+    if (fs.existsSync(MICRO_SUGGESTIONS_FILE)) {
+      return JSON.parse(fs.readFileSync(MICRO_SUGGESTIONS_FILE, "utf-8"));
+    }
+  } catch (e) {
+    console.error("Error reading micro-suggestions file:", e);
+  }
+  return [];
+}
+
+function writeMicroSuggestions(data: MicroSuggestion[]) {
+  try {
+    fs.writeFileSync(MICRO_SUGGESTIONS_FILE, JSON.stringify(data, null, 2), "utf-8");
+  } catch (e) {
+    console.error("Error writing micro-suggestions file:", e);
+  }
+}
+
+// POST /api/micro-suggestions - Public: submit a micro business application
+app.post("/api/micro-suggestions", (req, res) => {
+  const { name, logoEmoji, oneSentencePitch, frontendBackend, databaseHosting, thirdPartyApis, pricingModel, fundingType, screenshotImage, founderTwitter, founderLinkedIn, founderGithub, submittedBy, submitterEmail } = req.body;
+  if (!name) {
+    return res.status(400).json({ error: "Name is required." });
+  }
+
+  const suggestions = readMicroSuggestions();
+  const id = "msug_" + Math.random().toString(36).substring(2, 11) + "_" + Date.now();
+  const suggestion: MicroSuggestion = {
+    id,
+    name: name.trim(),
+    logoEmoji: logoEmoji || "🚀",
+    oneSentencePitch: (oneSentencePitch || "").trim(),
+    frontendBackend: (frontendBackend || "").trim(),
+    databaseHosting: (databaseHosting || "").trim(),
+    thirdPartyApis: (thirdPartyApis || "").trim(),
+    pricingModel: (pricingModel || "").trim(),
+    fundingType: (fundingType || "Self-Funded / Bootstrapped").trim(),
+    screenshotImage: screenshotImage || "",
+    founderTwitter: (founderTwitter || "").trim(),
+    founderLinkedIn: (founderLinkedIn || "").trim(),
+    founderGithub: (founderGithub || "").trim(),
+    status: "pending",
+    submittedBy: submittedBy || "",
+    submitterEmail: submitterEmail || "",
+    createdAt: new Date().toISOString()
+  };
+  suggestions.push(suggestion);
+  writeMicroSuggestions(suggestions);
+
+  console.log(`[Micro Suggestions] New submission: ${suggestion.name} (${suggestion.id})`);
+  res.json({ success: true, id });
+});
+
+// GET /api/micro-suggestions - Admin: list all micro business applications
+app.get("/api/micro-suggestions", requireAdmin, (req, res) => {
+  const suggestions = readMicroSuggestions();
+  res.json(suggestions);
+});
+
+// PUT /api/micro-suggestions/:id/approve - Admin: approve (creates a micro company entry)
+app.put("/api/micro-suggestions/:id/approve", requireAdmin, (req, res) => {
+  const suggestions = readMicroSuggestions();
+  const index = suggestions.findIndex(s => s.id === req.params.id);
+  if (index === -1) return res.status(404).json({ error: "Micro suggestion not found" });
+
+  const sug = suggestions[index];
+  if (sug.status !== "pending") return res.status(400).json({ error: `Suggestion is ${sug.status}, not pending` });
+
+  sug.status = "approved";
+  writeMicroSuggestions(suggestions);
+
+  // Create the micro company entry
+  const microCompanies = readMicroCompanies();
+  const mcId = sug.name.toLowerCase().trim().replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-");
+  let finalId = mcId;
+  let count = 1;
+  while (microCompanies.some((m: any) => m.id === finalId)) {
+    finalId = `${mcId}-${count}`;
+    count++;
+  }
+
+  const micro = {
+    id: finalId,
+    name: sug.name,
+    logoEmoji: sug.logoEmoji,
+    launchDate: "",
+    status: "Active",
+    founderTwitter: sug.founderTwitter,
+    founderLinkedIn: sug.founderLinkedIn,
+    founderGithub: sug.founderGithub,
+    oneSentencePitch: sug.oneSentencePitch,
+    frontendBackend: sug.frontendBackend,
+    databaseHosting: sug.databaseHosting,
+    thirdPartyApis: sug.thirdPartyApis,
+    pmfIndicators: "",
+    launchHistory: "",
+    distributionChannels: "",
+    pricingModel: sug.pricingModel,
+    fundingType: sug.fundingType,
+    screenshotImage: sug.screenshotImage || "",
+    lastUpdated: new Date().toISOString(),
+    createdBy: (req as any).user?.email || "admin",
+  };
+
+  microCompanies.push(micro);
+  writeMicroCompanies(microCompanies);
+
+  res.json({ success: true, suggestion: sug, micro });
+});
+
+// PUT /api/micro-suggestions/:id/reject - Admin: reject a micro business application
+app.put("/api/micro-suggestions/:id/reject", requireAdmin, (req, res) => {
+  const suggestions = readMicroSuggestions();
+  const index = suggestions.findIndex(s => s.id === req.params.id);
+  if (index === -1) return res.status(404).json({ error: "Micro suggestion not found" });
+
+  suggestions[index].status = "rejected";
+  writeMicroSuggestions(suggestions);
+
+  res.json({ success: true });
+});
+
+// DELETE /api/micro-suggestions/:id - Admin: delete a micro suggestion
+app.delete("/api/micro-suggestions/:id", requireAdmin, (req, res) => {
+  const suggestions = readMicroSuggestions();
+  const index = suggestions.findIndex(s => s.id === req.params.id);
+  if (index === -1) return res.status(404).json({ error: "Micro suggestion not found" });
+  suggestions.splice(index, 1);
+  writeMicroSuggestions(suggestions);
+  res.json({ success: true });
+});
+
 // --- MICRO COMPANIES (Admin Curated) ---
 
 const MICRO_COMPANIES_FILE = path.join(process.cwd(), "micro-companies.json");

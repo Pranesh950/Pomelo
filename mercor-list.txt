@@ -1,0 +1,82 @@
+Mercor | AI
+Thinking Machines Lab | AI
+Altos Labs | Biotech
+Vilya | Biotech
+Generate Biomedicines | Biotech
+Insitro | Biotech
+Recursion | Biotech
+Colossal Biosciences | Biotech
+Sana Biotechnology | Biotech
+eGenesis | Biotech
+Mammoth Biosciences | Biotech
+Synthego | Biotech
+Commonwealth Fusion Systems | Climate / Energy
+Helion Energy | Climate / Energy
+Zap Energy | Climate / Energy
+Fervo Energy | Climate / Energy
+Twelve | Climate / Energy
+Form Energy | Climate / Energy
+Antora Energy | Climate / Energy
+Redwood Materials | Climate / Energy
+Heirloom | Climate / Energy
+Charm Industrial | Climate / Energy
+Anduril | Robotics / Defense
+Saronic | Robotics / Defense
+Shield AI | Robotics / Defense
+Skydio | Robotics / Defense
+Figure AI | Robotics / Defense
+Apptronik | Robotics / Defense
+Zipline | Robotics / Defense
+Saildrone | Robotics / Defense
+AeroVironment | Robotics / Defense
+Mach Industries | Robotics / Defense
+SpaceX | Space
+Relativity Space | Space
+Firefly Aerospace | Space
+Axiom Space | Space
+Astranis | Space
+Impulse Space | Space
+Rocket Lab | Space
+Varda Space | Space
+Planet Labs | Space
+Sierra Space | Space
+Vercel | Developer Tools / SaaS
+Supabase | Developer Tools / SaaS
+Neon | Developer Tools / SaaS
+PlanetScale | Developer Tools / SaaS
+PostHog | Developer Tools / SaaS
+Clerk | Developer Tools / SaaS
+Resend | Developer Tools / SaaS
+Modal | Developer Tools / SaaS
+Replicate | Developer Tools / SaaS
+Railway | Developer Tools / SaaS
+Stripe | Fintech
+Plaid | Fintech
+Brex | Fintech
+Ramp | Fintech
+Mercury | Fintech
+Deel | Fintech
+Rippling | Fintech
+Airwallex | Fintech
+Revolut | Fintech
+Kalshi | Fintech
+Ginkgo Bioworks | Synthetic Biology
+Zymergen | Synthetic Biology
+Modern Meadow | Synthetic Biology
+Perfect Day | Synthetic Biology
+Pivot Bio | Synthetic Biology
+Solugen | Synthetic Biology
+New Culture | Synthetic Biology
+The EVERY Company | Synthetic Biology
+Meati | Synthetic Biology
+Culture Biosciences | Synthetic Biology
+Canva | Misc Deep Tech
+Databricks | Misc Deep Tech
+ByteDance | Misc Deep Tech
+OpenAI | Misc Deep Tech
+Niantic | Misc Deep Tech
+Gopuff | Misc Deep Tech
+Cyera | Misc Deep Tech
+Tanium | Misc Deep Tech
+Wayve | Misc Deep Tech
+Polymarket | Misc Deep Tech

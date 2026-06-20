@@ -10,6 +10,7 @@ import BlogPost from "./components/BlogPost";
 import SubmissionForm from "./components/SubmissionForm";
 import LiveStreamView from "./components/LiveStreamView";
 import MicroCompanyForm from "./components/MicroCompanyForm";
+import MicroBusinessSubmissionForm from "./components/MicroBusinessSubmissionForm";
 import fallbackStartups from "../startups.json";
 
 import { auth, db, googleProvider, adminFetch } from "./firebase";
@@ -145,6 +146,13 @@ export default function App() {
   const [editingMicro, setEditingMicro] = useState<MicroCompany | null>(null);
   const [selectedMicroId, setSelectedMicroId] = useState<string | null>(null);
   const lastLuckyRef = useRef<string | null>(null);
+
+  // Micro business submission state
+  const [showMicroSubmissionForm, setShowMicroSubmissionForm] = useState(false);
+  const [microSuggestions, setMicroSuggestions] = useState<any[]>([]);
+  const [showMicroApprovals, setShowMicroApprovals] = useState(false);
+  const [approvingMicroIds, setApprovingMicroIds] = useState<string[]>([]);
+
   // Load pending submissions from server for admin
   useEffect(() => {
     if (!isAuthorisedEditor) {
@@ -203,6 +211,36 @@ export default function App() {
       clearInterval(interval);
     };
   }, [isAuthorisedEditor, showFlags]);
+
+  // Load micro suggestions for admin approval tab
+  useEffect(() => {
+    if (!isAuthorisedEditor) {
+      setMicroSuggestions([]);
+      return;
+    }
+
+    let cancelled = false;
+
+    const fetchMicroSuggestions = async () => {
+      try {
+        const res = await adminFetch("/api/micro-suggestions");
+        if (res.ok && !cancelled) {
+          const data = await res.json();
+          setMicroSuggestions(data);
+        }
+      } catch (err) {
+        console.error("Failed to load micro suggestions:", err);
+      }
+    };
+
+    fetchMicroSuggestions();
+    const interval = setInterval(fetchMicroSuggestions, 5000);
+
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
+  }, [isAuthorisedEditor]);
 
   // Load micro companies
   useEffect(() => {
@@ -563,6 +601,7 @@ export default function App() {
     setStreamingTempIds(prev => [...prev, tempId]);
     setShowApprovals(false);
     setShowFlags(false);
+    setShowMicroApprovals(false);
 
     // Wait for LiveStreamView to mount and establish SSE connection (with timeout)
     await Promise.race([
@@ -631,6 +670,56 @@ export default function App() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ status: "rejected" })
     }).catch(() => {});
+  };
+
+  // Approve a micro business application (creates micro company entry)
+  const handleApproveMicroSuggestion = async (sug: any) => {
+    if (!isAuthorisedEditor) return;
+    setApprovingMicroIds(prev => [...prev, sug.id]);
+    try {
+      const res = await adminFetch(`/api/micro-suggestions/${sug.id}/approve`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setMicroSuggestions(prev => prev.map(s => s.id === sug.id ? { ...s, status: "approved" } : s));
+        if (data.micro) {
+          setMicroCompanies(prev => [data.micro, ...prev]);
+        }
+      }
+    } catch (err) {
+      console.error("Failed to approve micro suggestion:", err);
+    } finally {
+      setApprovingMicroIds(prev => prev.filter(id => id !== sug.id));
+    }
+  };
+
+  // Reject a micro business application
+  const handleRejectMicroSuggestion = async (sug: any) => {
+    if (!isAuthorisedEditor) return;
+    try {
+      const res = await adminFetch(`/api/micro-suggestions/${sug.id}/reject`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+      });
+      if (res.ok) {
+        setMicroSuggestions(prev => prev.map(s => s.id === sug.id ? { ...s, status: "rejected" } : s));
+      }
+    } catch (err) {
+      console.error("Failed to reject micro suggestion:", err);
+    }
+  };
+
+  // Delete a micro business application
+  const handleDeleteMicroSuggestion = async (sug: any) => {
+    if (!isAuthorisedEditor) return;
+    try {
+      await adminFetch(`/api/micro-suggestions/${sug.id}`, { method: "DELETE" });
+      setMicroSuggestions(prev => prev.filter(s => s.id !== sug.id));
+    } catch (err) {
+      console.error("Failed to delete micro suggestion:", err);
+    }
   };
 
   // Safe fetch single startup by ID
@@ -762,6 +851,7 @@ export default function App() {
                 setMinimizedTempIds([]);
                 setShowApprovals(false);
                 setShowFlags(false);
+                setShowMicroApprovals(false);
                 setShowMicroForm(false);
                 setEditingMicro(null);
                 setSelectedMicroId(null);
@@ -776,6 +866,7 @@ export default function App() {
                 navigate('/');
                 setShowApprovals(false);
                 setShowFlags(false);
+                setShowMicroApprovals(false);
                 setSelectedMicroId(null);
               }}
               className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer"
@@ -787,6 +878,7 @@ export default function App() {
                 setShowAbout(true);
                 setShowApprovals(false);
                 setShowFlags(false);
+                setShowMicroApprovals(false);
                 navigate('/about');
               }}
               className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer"
@@ -798,6 +890,7 @@ export default function App() {
                 setShowApiDocs(true);
                 setShowApprovals(false);
                 setShowFlags(false);
+                setShowMicroApprovals(false);
                 navigate('/api-docs');
               }}
               className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer"
@@ -811,6 +904,7 @@ export default function App() {
                 setShowApiDocs(false);
                 setShowApprovals(false);
                 setShowFlags(false);
+                setShowMicroApprovals(false);
                 navigate('/blog');
               }}
               className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer"
@@ -1305,9 +1399,9 @@ export default function App() {
                 )}
               </div>
 
-              {/* Submit Startup Button — hidden during search */}
+              {/* Submit Startup Button & Add Micro Business — hidden during search */}
               {!searchQuery && (
-                <div className="mt-8 flex justify-center text-center">
+                <div className="mt-8 flex justify-center text-center gap-3">
                   <button
                     onClick={() => {
                       setPrefilledSubName("");
@@ -1318,6 +1412,13 @@ export default function App() {
                   >
                     <span>+ Suggest Startup</span>
                   </button>
+                  <button
+                    onClick={() => setShowMicroSubmissionForm(true)}
+                    className="group flex items-center justify-center rounded-sm border border-[#e0e0d8] bg-white px-6 py-2.5 text-xs font-mono font-bold tracking-wider text-black hover:border-black hover:bg-[#f6f6ef] active:scale-[0.98] transition-all cursor-pointer"
+                  >
+                    <Rocket className="h-3.5 w-3.5 mr-1.5" />
+                    <span>Add Your Micro Business</span>
+                  </button>
                 </div>
               )}
 
@@ -1325,9 +1426,9 @@ export default function App() {
               {isAuthorisedEditor && !searchQuery && (
                 <div className="mt-6 flex items-center justify-center gap-1 border border-[#e0e0d8] rounded-sm bg-white">
                   <button
-                    onClick={() => { setShowApprovals(false); setShowFlags(false); setShowNoBanner(false); }}
+                    onClick={() => { setShowApprovals(false); setShowFlags(false); setShowNoBanner(false); setShowMicroApprovals(false); }}
                     className={`px-4 py-2 text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer ${
-                      !showApprovals && !showFlags && !showNoBanner
+                      !showApprovals && !showFlags && !showNoBanner && !showMicroApprovals
                         ? "bg-black text-white"
                         : "text-gray-500 hover:text-black hover:bg-[#f6f6ef]"
                     }`}
@@ -1336,7 +1437,7 @@ export default function App() {
                   </button>
                   <div className="w-px h-4 bg-[#e0e0d8]" />
                   <button
-                    onClick={() => { setShowApprovals(true); setShowFlags(false); setShowNoBanner(false); }}
+                    onClick={() => { setShowApprovals(true); setShowFlags(false); setShowNoBanner(false); setShowMicroApprovals(false); }}
                     className={`px-4 py-2 text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer ${
                       showApprovals
                         ? "bg-black text-white"
@@ -1352,7 +1453,7 @@ export default function App() {
                   </button>
                   <div className="w-px h-4 bg-[#e0e0d8]" />
                   <button
-                    onClick={() => { setShowFlags(true); setShowApprovals(false); setShowNoBanner(false); }}
+                    onClick={() => { setShowFlags(true); setShowApprovals(false); setShowNoBanner(false); setShowMicroApprovals(false); }}
                     className={`px-4 py-2 text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer flex items-center gap-1 ${
                       showFlags
                         ? "bg-black text-white"
@@ -1369,7 +1470,7 @@ export default function App() {
                   </button>
                   <div className="w-px h-4 bg-[#e0e0d8]" />
                   <button
-                    onClick={() => { setShowNoBanner(true); setShowApprovals(false); setShowFlags(false); }}
+                    onClick={() => { setShowNoBanner(true); setShowApprovals(false); setShowFlags(false); setShowMicroApprovals(false); }}
                     className={`px-4 py-2 text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer ${
                       showNoBanner
                         ? "bg-black text-white"
@@ -1385,7 +1486,7 @@ export default function App() {
                   </button>
                   <div className="w-px h-4 bg-[#e0e0d8]" />
                   <button
-                    onClick={() => { setEditingMicro(null); setShowMicroForm(true); }}
+                    onClick={() => { setEditingMicro(null); setShowMicroForm(true); setShowMicroApprovals(false); }}
                     className={`px-4 py-2 text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer ${
                       showMicroForm
                         ? "bg-black text-white"
@@ -1397,6 +1498,22 @@ export default function App() {
                     {microCompanies.length > 0 && (
                       <span className="ml-1 inline-flex items-center justify-center h-4 w-4 rounded-full bg-black text-white text-[8px] font-bold">
                         {microCompanies.length}
+                      </span>
+                    )}
+                  </button>
+                  <div className="w-px h-4 bg-[#e0e0d8]" />
+                  <button
+                    onClick={() => { setShowMicroApprovals(true); setShowApprovals(false); setShowFlags(false); setShowNoBanner(false); setShowMicroForm(false); }}
+                    className={`px-4 py-2 text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer ${
+                      showMicroApprovals
+                        ? "bg-black text-white"
+                        : "text-gray-500 hover:text-black hover:bg-[#f6f6ef]"
+                    }`}
+                  >
+                    MICRO APPS
+                    {microSuggestions.filter(s => s.status === "pending").length > 0 && (
+                      <span className="ml-1.5 inline-flex items-center justify-center h-4 w-4 rounded-full bg-red-500 text-white text-[8px] font-bold">
+                        {microSuggestions.filter(s => s.status === "pending").length}
                       </span>
                     )}
                   </button>
@@ -1578,6 +1695,82 @@ export default function App() {
                             )}
                             <button
                               onClick={() => handleDeleteSuggestion(pending)}
+                              className="px-3 py-1.5 border border-red-300 hover:bg-red-50 text-red-600 rounded-sm text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer"
+                            >
+                              CLEAR
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : showMicroApprovals && isAuthorisedEditor ? (
+                <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
+                  <div className="flex flex-col items-center justify-center gap-2 mb-8">
+                    <h3 className="font-mono text-[10px] tracking-widest text-gray-500 text-center uppercase">
+                      MICRO BUSINESS APPLICATIONS ({microSuggestions.filter(s => s.status === "pending").length} PENDING)
+                    </h3>
+                  </div>
+
+                  {microSuggestions.length === 0 ? (
+                    <div className="mx-auto max-w-md rounded-sm border border-[#e0e0d8] bg-white p-8 text-center">
+                      <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-sm bg-[#f6f6ef] border border-[#e0e0d8]">
+                        <Rocket className="h-4 w-4 text-gray-400" />
+                      </div>
+                      <h4 className="font-sans font-semibold text-sm text-gray-900">
+                        No Applications
+                      </h4>
+                      <p className="mt-1.5 text-xs text-[#1a1a1a] leading-relaxed font-sans">
+                        No micro business applications have been submitted yet.
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="space-y-3 max-w-2xl mx-auto">
+                      {microSuggestions.map((sug) => (
+                        <div key={sug.id} className="rounded-sm border border-[#e0e0d8] bg-white p-4 flex items-start justify-between gap-4">
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-2 mb-1">
+                              <span className="text-lg">{sug.logoEmoji || "🚀"}</span>
+                              <h4 className="font-sans font-bold text-sm text-[#1a1a1a] truncate">{sug.name}</h4>
+                              <span className={`px-1.5 py-0.5 rounded-sm text-[9px] font-mono font-bold uppercase tracking-wider ${
+                                sug.status === "pending" ? "bg-yellow-50 text-yellow-700 border border-yellow-200" :
+                                sug.status === "approved" ? "bg-green-50 text-green-700 border border-green-200" :
+                                "bg-red-50 text-red-700 border border-red-200"
+                              }`}>
+                                {sug.status}
+                              </span>
+                            </div>
+                            <p className="text-[10px] font-mono text-gray-500">
+                              by {sug.submitterEmail || "anonymous"} · {new Date(sug.createdAt).toLocaleDateString()}
+                            </p>
+                            {sug.oneSentencePitch && (
+                              <p className="mt-1 text-xs text-gray-600 line-clamp-2">{sug.oneSentencePitch}</p>
+                            )}
+                            {sug.frontendBackend && (
+                              <p className="mt-1 text-[10px] font-mono text-gray-500">Stack: {sug.frontendBackend}{sug.databaseHosting ? ` · ${sug.databaseHosting}` : ""}</p>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0">
+                            {sug.status === "pending" && (
+                              <>
+                                <button
+                                  onClick={() => handleApproveMicroSuggestion(sug)}
+                                  disabled={approvingMicroIds.includes(sug.id)}
+                                  className="px-3 py-1.5 bg-black hover:bg-gray-900 text-white rounded-sm text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer disabled:bg-gray-300 disabled:cursor-not-allowed"
+                                >
+                                  {approvingMicroIds.includes(sug.id) ? "APPROVING..." : "APPROVE"}
+                                </button>
+                                <button
+                                  onClick={() => handleRejectMicroSuggestion(sug)}
+                                  className="px-3 py-1.5 border border-[#e0e0d8] hover:bg-red-50 text-gray-600 hover:text-red-700 rounded-sm text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer"
+                                >
+                                  REJECT
+                                </button>
+                              </>
+                            )}
+                            <button
+                              onClick={() => handleDeleteMicroSuggestion(sug)}
                               className="px-3 py-1.5 border border-red-300 hover:bg-red-50 text-red-600 rounded-sm text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer"
                             >
                               CLEAR
@@ -1985,7 +2178,7 @@ export default function App() {
 
       </div>
 
-      {/* Slide-over Overlay form drawer */}
+      {/* Slide-over Overlay form drawers */}
       <AnimatePresence>
         {isSubmitOpen && (
           <SubmissionForm
@@ -1996,6 +2189,18 @@ export default function App() {
             onClose={() => setIsSubmitOpen(false)}
             onSubmitSuccess={handleCreateSuccess}
             onStreamStart={(tempId) => setStreamingTempIds(prev => [...prev, tempId])}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Micro Business Submission Form */}
+      <AnimatePresence>
+        {showMicroSubmissionForm && (
+          <MicroBusinessSubmissionForm
+            currentUser={currentUser}
+            onSignIn={handleSignIn}
+            onClose={() => setShowMicroSubmissionForm(false)}
+            onSubmitSuccess={() => setShowMicroSubmissionForm(false)}
           />
         )}
       </AnimatePresence>
