@@ -1952,6 +1952,7 @@ function requireDev(req: any, res: any, next: any) {
 
 // 1. List all startups from Firestore
 app.get("/api/startups", async (req, res) => {
+  res.set("Cache-Control", "public, max-age=60, stale-while-revalidate=30");
   if (!firestoreDb) {
     return res.status(503).json({ error: "Firestore not available" });
   }
@@ -3227,6 +3228,7 @@ app.post("/api/suggestions", (req, res) => {
 
 // GET /api/suggestions - List all suggestions
 app.get("/api/suggestions", (req, res) => {
+  res.set("Cache-Control", "public, max-age=10, stale-while-revalidate=10");
   const suggestions = readSuggestions();
   res.json(suggestions);
 });
@@ -3452,6 +3454,7 @@ app.post("/api/micro-suggestions", (req, res) => {
 
 // GET /api/micro-suggestions - Admin: list all micro business applications
 app.get("/api/micro-suggestions", requireAdmin, (req, res) => {
+  res.set("Cache-Control", "private, max-age=10, stale-while-revalidate=10");
   const suggestions = readMicroSuggestions();
   res.json(suggestions);
 });
@@ -3554,6 +3557,7 @@ function writeMicroCompanies(data: any[]) {
 }
 
 app.get("/api/micro-companies", (req, res) => {
+  res.set("Cache-Control", "public, max-age=30, stale-while-revalidate=30");
   const list = readMicroCompanies();
   res.json(list);
 });

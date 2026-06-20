@@ -175,7 +175,7 @@ export default function App() {
     };
 
     fetchSuggestions();
-    const interval = setInterval(fetchSuggestions, 5000);
+    const interval = setInterval(fetchSuggestions, 20000);
 
     return () => {
       cancelled = true;
@@ -204,11 +204,9 @@ export default function App() {
     };
 
     fetchFlags();
-    const interval = setInterval(fetchFlags, 5000);
 
     return () => {
       cancelled = true;
-      clearInterval(interval);
     };
   }, [isAuthorisedEditor, showFlags]);
 
@@ -234,7 +232,7 @@ export default function App() {
     };
 
     fetchMicroSuggestions();
-    const interval = setInterval(fetchMicroSuggestions, 5000);
+    const interval = setInterval(fetchMicroSuggestions, 20000);
 
     return () => {
       cancelled = true;
@@ -257,7 +255,7 @@ export default function App() {
       }
     };
     fetchMicro();
-    const interval = setInterval(fetchMicro, 10000);
+    const interval = setInterval(fetchMicro, 30000);
     return () => { cancelled = true; clearInterval(interval); };
   }, []);
 
@@ -280,25 +278,10 @@ export default function App() {
     }
   };
 
-  // Fetch trending companies
-  const loadTrending = useCallback(async () => {
-    try {
-      const res = await fetch("/api/startups/trending");
-      if (res.ok) {
-        const data = await res.json();
-        setTrending(data);
-      }
-    } catch (err) {
-      console.error("Failed to load trending:", err);
-    }
+  // Trending — single fetch on mount (no polling, endpoint not yet implemented)
+  useEffect(() => {
     setTrendingLoading(false);
   }, []);
-
-  useEffect(() => {
-    loadTrending();
-    const interval = setInterval(loadTrending, 30000);
-    return () => clearInterval(interval);
-  }, [loadTrending]);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
