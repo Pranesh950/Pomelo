@@ -825,9 +825,9 @@ export default function App() {
     <div className="min-h-screen bg-[#f6f6ef] pb-16 text-[#1a1a1a]">
       
       {/* Dynamic Top Authentication Navigation Bar (Minimalist Light Theme Style) */}
-      <div className="w-full bg-white sticky top-0 z-40 border-b border-[#e0e0d8] h-11 flex items-center">
-        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+      <div className="w-full bg-white sticky top-0 z-40 border-b border-[#e0e0d8] min-h-11 flex items-center py-1">
+        <div className="mx-auto w-full max-w-7xl px-2 sm:px-6 lg:px-8 flex items-center justify-between gap-1">
+          <div className="flex items-center gap-1 sm:gap-3 flex-wrap">
             <button
               onClick={() => {
                 navigate('/');
@@ -896,13 +896,13 @@ export default function App() {
             >
               Blog
             </button>
-            <a href="https://www.linkedin.com/in/startup-wiki-955b53417/" target="_blank" rel="noopener noreferrer" className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer">
+            <a href="https://www.linkedin.com/in/startup-wiki-955b53417/" target="_blank" rel="noopener noreferrer" className="hidden sm:inline text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer">
               LinkedIn
             </a>
-            <a href="https://startupwiki.substack.com/" target="_blank" rel="noopener noreferrer" className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer">
+            <a href="https://startupwiki.substack.com/" target="_blank" rel="noopener noreferrer" className="hidden sm:inline text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer">
               Substack
             </a>
-            <a href="https://medium.com/@beelings.app" target="_blank" rel="noopener noreferrer" className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer">
+            <a href="https://medium.com/@beelings.app" target="_blank" rel="noopener noreferrer" className="hidden sm:inline text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer">
               Medium
             </a>
           </div>
@@ -941,7 +941,7 @@ export default function App() {
       </div>
 
       {/* Outer Layout Grid Container */}
-      <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${streamingTempIds.length > 0 ? "flex gap-6" : ""}`}>
+      <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${streamingTempIds.length > 0 ? "flex flex-col lg:flex-row gap-6" : ""}`}>
         
         {/* Left column: main content (directory) */}
         <div className={streamingTempIds.length > 0 ? "flex-1 min-w-0" : ""}>
@@ -1064,7 +1064,7 @@ export default function App() {
           ) : showBlog ? (
             location.pathname.startsWith('/blog/') ? <BlogPost /> : <BlogIndex />
           ) : streamingTempIds.length > 0 ? (
-            <div className="w-96 shrink-0 h-[calc(100vh-3rem)] overflow-y-auto border-l border-[#e0e0d8] -mr-4 sm:-mr-6 lg:-mr-8 pl-4 sm:pl-6 lg:pl-8 space-y-4">
+            <div className="w-full sm:w-96 shrink-0 h-auto sm:h-[calc(100vh-3rem)] overflow-y-auto border-l border-[#e0e0d8] -mr-4 sm:-mr-6 lg:-mr-8 pl-4 sm:pl-6 lg:pl-8 space-y-4">
               {streamingTempIds.map(tempId => (
                 <div key={tempId}>
                 <LiveStreamView
@@ -1407,7 +1407,7 @@ export default function App() {
 
               {/* Admin Tabs: Directory / Approvals — hidden during search */}
               {isAuthorisedEditor && !searchQuery && (
-                <div className="mt-6 flex items-center justify-center gap-1 border border-[#e0e0d8] rounded-sm bg-white">
+                <div className="mt-6 flex items-center justify-center gap-1 border border-[#e0e0d8] rounded-sm bg-white flex-wrap">
                   <button
                     onClick={() => { setShowApprovals(false); setShowFlags(false); setShowNoBanner(false); setShowMicroApprovals(false); }}
                     className={`px-4 py-2 text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer ${

@@ -147,7 +147,7 @@ export default function MicroBusinessSubmissionForm({ onClose, onSubmitSuccess, 
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div className="space-y-1.5">
                   <label className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-700 block">Emoji</label>
                   <input value={form.logoEmoji} onChange={e => handleChange("logoEmoji", e.target.value)} className="w-full rounded-sm border border-[#e0e0d8] bg-white px-3 py-2.5 text-sm outline-none focus:border-black transition-all" />
@@ -186,7 +186,7 @@ export default function MicroBusinessSubmissionForm({ onClose, onSubmitSuccess, 
 
               <div>
                 <label className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-700 block mb-1">Founder Social Links</label>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3">
                   <input value={form.founderTwitter} onChange={e => handleChange("founderTwitter", e.target.value)} placeholder="X/Twitter URL" className="w-full rounded-sm border border-[#e0e0d8] bg-white px-2 py-1.5 text-xs outline-none focus:border-black transition-all" />
                   <input value={form.founderLinkedIn} onChange={e => handleChange("founderLinkedIn", e.target.value)} placeholder="LinkedIn URL" className="w-full rounded-sm border border-[#e0e0d8] bg-white px-2 py-1.5 text-xs outline-none focus:border-black transition-all" />
                   <input value={form.founderGithub} onChange={e => handleChange("founderGithub", e.target.value)} placeholder="GitHub URL" className="w-full rounded-sm border border-[#e0e0d8] bg-white px-2 py-1.5 text-xs outline-none focus:border-black transition-all" />

@@ -208,7 +208,7 @@ export default function MicroCompanyForm({ micro, onClose, onSave }: Props) {
           {/* Social Links */}
           <div>
             <h3 className="font-mono text-[9px] tracking-widest text-gray-400 uppercase font-bold mb-2">Founder Social Links</h3>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3">
               <div>
                 <label className="font-mono text-[8px] tracking-wider text-gray-400 uppercase">X/Twitter</label>
                 <input value={form.founderTwitter} onChange={e => handleChange("founderTwitter", e.target.value)} placeholder="https://x.com/..." className="w-full mt-0.5 px-2 py-1.5 text-xs border border-[#e0e0d8] rounded-sm outline-none focus:border-black" />

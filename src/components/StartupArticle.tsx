@@ -1107,6 +1107,17 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
                         ))}
                       </div>
                     </div>
+                    <div className="block sm:hidden space-y-3">
+                      {profile.valuationHistory.map((v: any, idx: number) => (
+                        <div key={idx} className="bg-white border border-gray-200/40 rounded-lg p-3 space-y-1.5">
+                          <div className="flex justify-between items-center">
+                            <span className="text-xs font-bold text-gray-900">{v.round}</span>
+                            <span className="text-xs font-semibold text-gray-700 bg-gray-100 px-1.5 py-0.5 rounded">{v.valuation}</span>
+                          </div>
+                          <div className="text-[11px] text-gray-400">Date: {v.date}</div>
+                        </div>
+                      ))}
+                    </div>
                   </section>
                 </>
               )}
@@ -1963,7 +1974,7 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
             <span>{pendingRefresh ? "⟳ Refreshing..." : showAdminChat ? "✕ Close" : "Agent ▸"}</span>
           </button>
           {showAdminChat && (
-            <div className="fixed top-0 right-0 z-30 w-[400px] h-full bg-white border-l border-[#e0e0d8] shadow-xl flex flex-col">
+            <div className="fixed top-0 right-0 z-30 w-full sm:w-[400px] h-full bg-white border-l border-[#e0e0d8] shadow-xl flex flex-col">
               <div className="flex items-center justify-between px-4 py-3 border-b border-[#e0e0d8] bg-[#f6f6ef] shrink-0">
                 <div className="flex items-center gap-2">
                   <span className="text-sm">⚡</span>
