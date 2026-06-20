@@ -1,7 +1,8 @@
 import React, { useState, useRef } from "react";
 import { X, Upload } from "lucide-react";
 import { MicroCompany } from "../types";
-import { adminFetch } from "../firebase";
+import { collection, doc, setDoc } from "firebase/firestore";
+import { db } from "../firebase";
 
 interface Props {
   micro: MicroCompany | null;
@@ -83,31 +84,55 @@ export default function MicroCompanyForm({ micro, onClose, onSave }: Props) {
 
     try {
       if (micro) {
-        const res = await adminFetch(`/api/micro-companies/${micro.id}`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(form),
-        });
-        if (!res.ok) {
-          let msg = "Failed to update";
-          try { const err = await res.json(); msg = err.error || msg; } catch { msg += ` (${res.status}: ${await res.text().catch(() => "")})`; }
-          throw new Error(msg);
-        }
-        const data = await res.json();
-        onSave(data.micro);
+        const updated: MicroCompany = {
+          ...micro,
+          name: form.name,
+          logoEmoji: form.logoEmoji || "🚀",
+          launchDate: form.launchDate || "",
+          status: form.status || "Active",
+          founderTwitter: form.founderTwitter || "",
+          founderLinkedIn: form.founderLinkedIn || "",
+          founderGithub: form.founderGithub || "",
+          oneSentencePitch: form.oneSentencePitch || "",
+          frontendBackend: form.frontendBackend || "",
+          databaseHosting: form.databaseHosting || "",
+          thirdPartyApis: form.thirdPartyApis || "",
+          pmfIndicators: form.pmfIndicators || "",
+          launchHistory: form.launchHistory || "",
+          distributionChannels: form.distributionChannels || "",
+          pricingModel: form.pricingModel || "",
+          fundingType: form.fundingType || "Self-Funded / Bootstrapped",
+          screenshotImage: form.screenshotImage || "",
+          lastUpdated: new Date().toISOString(),
+        };
+        await setDoc(doc(db, "micro_companies", micro.id), updated);
+        onSave(updated);
       } else {
-        const res = await adminFetch("/api/micro-companies", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(form),
-        });
-        if (!res.ok) {
-          let msg = "Failed to create";
-          try { const err = await res.json(); msg = err.error || msg; } catch { msg += ` (${res.status}: ${await res.text().catch(() => "")})`; }
-          throw new Error(msg);
-        }
-        const data = await res.json();
-        onSave(data.micro);
+        const mcName = form.name.trim();
+        const mcId = mcName.toLowerCase().replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-");
+        const created: MicroCompany = {
+          id: mcId,
+          name: mcName,
+          logoEmoji: form.logoEmoji || "🚀",
+          launchDate: form.launchDate || "",
+          status: form.status || "Active",
+          founderTwitter: form.founderTwitter || "",
+          founderLinkedIn: form.founderLinkedIn || "",
+          founderGithub: form.founderGithub || "",
+          oneSentencePitch: form.oneSentencePitch || "",
+          frontendBackend: form.frontendBackend || "",
+          databaseHosting: form.databaseHosting || "",
+          thirdPartyApis: form.thirdPartyApis || "",
+          pmfIndicators: form.pmfIndicators || "",
+          launchHistory: form.launchHistory || "",
+          distributionChannels: form.distributionChannels || "",
+          pricingModel: form.pricingModel || "",
+          fundingType: form.fundingType || "Self-Funded / Bootstrapped",
+          screenshotImage: form.screenshotImage || "",
+          lastUpdated: new Date().toISOString(),
+        };
+        await setDoc(doc(db, "micro_companies", mcId), created);
+        onSave(created);
       }
     } catch (err: any) {
       setError(err.message || "Save failed");

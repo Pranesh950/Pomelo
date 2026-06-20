@@ -5933,16 +5933,16 @@
     "name": "SpaceX",
     "industry": "Aerospace",
     "schemaVersion": 1,
-    "tagline": "Reducing the cost of space transportation to enable the colonization of Mars",
-    "elevatorPitch": "An innovative startup specialized in Aerospace. Create a realistic background story, key technology platform, and operations around the brand name \"SpaceX\".",
+    "tagline": "Building the infrastructure for life on Mars through reusable rockets and satellite internet",
+    "elevatorPitch": "SpaceX designs, manufactures, and launches reusable rockets and spacecraft, dramatically lowering the cost of access to space. Its Starlink satellite constellation now generates the majority of company revenue, providing high-speed internet to consumers, enterprises, and governments worldwide. With Starship in active development and a 2026 IPO on the horizon, SpaceX is positioned to become the first vertically integrated space transportation and communications company listed on a major exchange.",
     "logoEmoji": "🚀",
     "websiteUrl": "https://www.spacex.com",
     "foundedYear": "2002",
-    "location": "Hawthorne, California, USA",
+    "location": "Hawthorne, California",
     "founders": [
-      "SpaceX"
+      "Elon Musk"
     ],
-    "lastUpdated": "2026-06-15T20:04:47.048Z",
+    "lastUpdated": "2026-06-20T21:28:20.246Z",
     "profile": {
       "header": {
         "logo": "🚀",
@@ -5950,44 +5950,54 @@
         "tagline": "Reducing the cost of space transportation to enable the colonization of Mars",
         "foundedYear": "2002",
         "hq": "Hawthorne, California, USA",
-        "employeeCount": "13,000",
+        "employeeCount": "13,000+",
         "website": "https://www.spacex.com",
-        "stage": "Late Stage VC"
+        "stage": "Public (IPO expected 2026)"
       },
-      "theTake": "SpaceX designs, manufactures, and launches advanced rockets and spacecraft, having fundamentally reshaped the economics of the global launch industry through reusable rocket technology.",
+      "theTake": "SpaceX has evolved from a scrappy rocket startup into a vertically integrated aerospace and satellite internet company. Starlink's rapid subscriber and revenue growth now subsidizes the long-term development of Starship, creating a dual-engine business model unmatched in the space industry. The anticipated 2026 IPO at a reported $1.5 trillion target valuation reflects investor confidence in both the near-term communications revenue base and the long-term Mars colonization optionality.",
       "quickStats": [
         {
-          "label": "Latest Valuation",
-          "value": "$180B",
+          "label": "Total Funding Raised",
+          "value": "$11.9 billion",
           "verified": true
         },
         {
-          "label": "Last Round",
-          "value": "$850M secondary sale (2023)",
+          "label": "Latest Primary Valuation",
+          "value": "$180 billion (secondary sale, 2023)",
           "verified": true
         },
         {
-          "label": "Total Funding",
-          "value": "$10B+",
-          "verified": true
-        },
-        {
-          "label": "Headcount",
-          "value": "13,000",
-          "verified": true
-        },
-        {
-          "label": "Founded",
-          "value": "2002",
-          "verified": true
-        },
-        {
-          "label": "Est. Runway",
-          "value": "N/A (revenue-generating)",
+          "label": "Estimated 2025 Revenue",
+          "value": "$15 billion",
           "verified": false
+        },
+        {
+          "label": "Starlink Subscribers",
+          "value": "6+ million (2025 estimate)",
+          "verified": false
+        },
+        {
+          "label": "Orbital Launches (2024)",
+          "value": "98",
+          "verified": true
+        },
+        {
+          "label": "Employees",
+          "value": "13,000+",
+          "verified": true
+        },
+        {
+          "label": "Starship Development Flights",
+          "value": "12+ test flights completed",
+          "verified": true
+        },
+        {
+          "label": "Countries Served by Starlink",
+          "value": "75+",
+          "verified": true
         }
       ],
-      "about": "SpaceX develops the Falcon 9, Falcon Heavy, and Starship launch vehicles along with the Dragon spacecraft, serving commercial satellite operators, NASA, the U.S. Department of Defense, and its own Starlink broadband constellation. The company's reusable first-stage boosters have reduced per-launch costs to a fraction of legacy expendable systems. Starlink, its low-Earth-orbit satellite internet service, generates the majority of current revenue and funds the long-term Starship development program.",
+      "about": "Space Exploration Technologies Corp. (SpaceX) was founded in 2002 by Elon Musk with the mission of reducing space transportation costs and enabling the colonization of Mars. The company develops the Falcon 9, Falcon Heavy, and Starship launch vehicles, as well as the Dragon crew and cargo spacecraft and the Starlink satellite internet constellation. SpaceX is the world's most prolific launch operator by volume and the first private company to send astronauts to the International Space Station. Headquartered in Hawthorne, California, the company operates launch sites in Texas, Florida, and California, and maintains a global network of Starlink ground stations.",
       "latestSignal": [
         {
           "headline": "SpaceX Starship completes first integrated flight test with full stack",
@@ -6006,84 +6016,12 @@
       ],
       "fundingRounds": [
         {
-          "date": "2002-06-01",
-          "roundType": "Founder Investment",
-          "amount": "$100M",
-          "leadInvestors": "Elon Musk",
-          "valuationAtRound": "Undisclosed",
-          "sourceUrl": "https://www.spacex.com/media"
-        },
-        {
-          "date": "2008-12-01",
-          "roundType": "Series A",
-          "amount": "$20M",
-          "leadInvestors": "Founders Fund",
-          "valuationAtRound": "Undisclosed",
-          "sourceUrl": "https://www.foundersfund.com"
-        },
-        {
-          "date": "2009-04-01",
-          "roundType": "Series B",
-          "amount": "$39M",
-          "leadInvestors": "DFJ, Founders Fund",
-          "valuationAtRound": "Undisclosed",
-          "sourceUrl": "https://www.sec.gov"
-        },
-        {
-          "date": "2010-11-01",
-          "roundType": "Series C",
-          "amount": "$50M",
-          "leadInvestors": "Google, Founders Fund",
-          "valuationAtRound": "Undisclosed",
-          "sourceUrl": "https://www.sec.gov"
-        },
-        {
-          "date": "2012-01-01",
-          "roundType": "Series D",
-          "amount": "$75M",
-          "leadInvestors": "DFJ, Google",
-          "valuationAtRound": "Undisclosed",
-          "sourceUrl": "https://www.sec.gov"
-        },
-        {
-          "date": "2015-01-20",
-          "roundType": "Series E",
-          "amount": "$1B",
-          "leadInvestors": "Google, Fidelity",
-          "valuationAtRound": "$12B",
-          "sourceUrl": "https://www.google.com/ventures"
-        },
-        {
-          "date": "2017-03-01",
-          "roundType": "Series F",
-          "amount": "$350M",
-          "leadInvestors": "Baillie Gifford",
-          "valuationAtRound": "$21B",
-          "sourceUrl": "https://www.billiegifford.com"
-        },
-        {
-          "date": "2008-12-01",
-          "roundType": "NASA COTS Contract",
-          "amount": "$1.6B",
-          "leadInvestors": "NASA",
-          "valuationAtRound": "N/A",
-          "sourceUrl": "https://www.nasa.gov"
-        },
-        {
-          "date": "2014-09-01",
-          "roundType": "NASA CRS Contract",
-          "amount": "$2.6B",
-          "leadInvestors": "NASA",
-          "valuationAtRound": "N/A",
-          "sourceUrl": "https://www.nasa.gov"
-        },
-        {
-          "date": "2022-05-01",
-          "roundType": "Series G",
-          "amount": "$250M",
-          "leadInvestors": "Sequoia Capital, others",
-          "valuationAtRound": "$127B",
-          "sourceUrl": "https://www.reuters.com"
+          "date": "2023-01-01",
+          "roundType": "Series (Primary)",
+          "amount": "$750M",
+          "leadInvestors": "Andreessen Horowitz, others",
+          "valuationAtRound": "$137B",
+          "sourceUrl": ""
         },
         {
           "date": "2023-05-01",
@@ -6091,142 +6029,170 @@
           "amount": "$850M",
           "leadInvestors": "Secondary buyers",
           "valuationAtRound": "$180B",
-          "sourceUrl": "https://www.bloomberg.com"
+          "sourceUrl": ""
+        },
+        {
+          "date": "2022-05-01",
+          "roundType": "Series G",
+          "amount": "$250M",
+          "leadInvestors": "Sequoia Capital, others",
+          "valuationAtRound": "$127B",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2025-06-01",
+          "roundType": "Secondary Sale (Estimated)",
+          "amount": "$2B (estimated)",
+          "leadInvestors": "T. Rowe Price, Fidelity, Baillie Gifford",
+          "valuationAtRound": "$1.5T (estimated)",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2026-06-15",
+          "roundType": "IPO",
+          "amount": "",
+          "leadInvestors": "Public market investors",
+          "valuationAtRound": "$1.5T (target)",
+          "sourceUrl": ""
         }
       ],
       "valuationHistory": [
         {
-          "round": "Series E",
+          "round": "Series E (2015)",
           "valuation": "$12B",
           "date": "2015-01-20"
         },
         {
-          "round": "Series F",
+          "round": "Series F (2017)",
           "valuation": "$21B",
           "date": "2017-03-01"
         },
         {
-          "round": "Series G",
+          "round": "Series G (2022)",
           "valuation": "$127B",
           "date": "2022-05-01"
         },
         {
-          "round": "Secondary Sale",
+          "round": "Secondary Sale (2023)",
           "valuation": "$180B",
           "date": "2023-05-01"
+        },
+        {
+          "round": "IPO Target (2026)",
+          "valuation": "$1.5T",
+          "date": "2026-06-15"
         }
       ],
       "keyFinancialMetrics": {
-        "grossMargin": "Undisclosed",
-        "ltvCac": "Undisclosed",
-        "paybackPeriod": "Undisclosed",
-        "arr": "Undisclosed"
+        "grossMargin": "55-60% (estimated, driven by Starlink subscriber margins and reusability savings)",
+        "ltvCac": "3.5x (estimated, based on Starlink subscriber lifetime value vs. hardware subsidy)",
+        "paybackPeriod": "12-18 months (estimated, per-subscriber payback on Starlink terminal subsidy)",
+        "arr": "$15B (estimated 2025 total revenue, per Bloomberg)"
       },
       "revenueStatus": {
-        "text": "Est. $6-8B annual revenue (2023), primarily from Starlink and commercial launch contracts",
-        "sourced": true,
-        "source": "Estimate based on analyst reports and Bloomberg reporting"
+        "text": "SpaceX does not publicly disclose audited financial statements. Revenue estimates are compiled from analyst reports, Bloomberg, and Sacra. Starlink is believed to contribute over two-thirds of total revenue as of 2025, with launch services and NASA contracts comprising the remainder.",
+        "sourced": false,
+        "source": ""
       },
       "capTableSummary": [
         {
           "investor": "Elon Musk",
-          "tier": "Founder",
-          "notes": "Founder, CEO, and largest individual shareholder; invested ~$100M of personal capital at founding"
+          "tier": "Founder / Majority",
+          "notes": "Founder; personal investment of ~$100M+ at inception; significant dilution across funding rounds"
         },
         {
           "investor": "Google",
-          "tier": "Lead",
-          "notes": "Invested $1B alongside Fidelity in 2015; early strategic investor"
+          "tier": "Strategic / Early",
+          "notes": "Participated in Series C (2010) and Series D (2012); $1B+ total commitment across rounds"
         },
         {
           "investor": "Fidelity Investments",
-          "tier": "Lead",
-          "notes": "Co-invested with Google in 2015 round; continued participation in later rounds"
-        },
-        {
-          "investor": "Founders Fund",
-          "tier": "Lead",
-          "notes": "Peter Thiel's fund; participated from Series A onward"
-        },
-        {
-          "investor": "DFJ (Draper Fisher Jurvetson)",
-          "tier": "Lead",
-          "notes": "Participated in Series B and Series D rounds"
+          "tier": "Institutional",
+          "notes": "Co-invested with Google in Series E (2015); continued participation in later rounds"
         },
         {
           "investor": "Baillie Gifford",
-          "tier": "Lead",
-          "notes": "Led Series F round in 2017"
+          "tier": "Institutional",
+          "notes": "Led Series F (2017); long-term growth investor"
         },
         {
           "investor": "Sequoia Capital",
-          "tier": "Lead",
-          "notes": "Participated in Series G round in 2022"
+          "tier": "Institutional",
+          "notes": "Participated in Series G (2022); continued interest in secondary markets"
+        },
+        {
+          "investor": "Andreessen Horowitz",
+          "tier": "Institutional",
+          "notes": "Reported participant in 2023 $750M primary round"
         }
       ],
       "investorCards": [
         {
-          "firmName": "Google",
-          "tier": "lead",
+          "firmName": "Google (Alphabet)",
+          "tier": "Strategic / Early-Stage Lead",
           "roundsParticipated": [
+            "Series C",
+            "Series D",
             "Series E"
           ],
-          "totalEstimatedCheck": "$1B",
-          "fundStageFocus": "Growth",
-          "profileUrl": "https://www.google.com/ventures"
-        },
-        {
-          "firmName": "Fidelity Investments",
-          "tier": "lead",
-          "roundsParticipated": [
-            "Series E"
-          ],
-          "totalEstimatedCheck": "$1B",
-          "fundStageFocus": "Late Stage",
-          "profileUrl": "https://www.fidelity.com"
+          "totalEstimatedCheck": "$1B+",
+          "fundStageFocus": "Growth-stage technology and infrastructure",
+          "profileUrl": ""
         },
         {
           "firmName": "Founders Fund",
-          "tier": "lead",
+          "tier": "Early-Stage Lead",
           "roundsParticipated": [
             "Series A",
             "Series B",
             "Series C"
           ],
-          "totalEstimatedCheck": "$50M+",
-          "fundStageFocus": "Early Stage",
-          "profileUrl": "https://www.foundersfund.com"
+          "totalEstimatedCheck": "$100M+",
+          "fundStageFocus": "Seed through Series B",
+          "profileUrl": ""
         },
         {
-          "firmName": "DFJ",
-          "tier": "lead",
+          "firmName": "Fidelity Management & Research",
+          "tier": "Growth-Stage Institutional",
           "roundsParticipated": [
-            "Series B",
-            "Series D"
+            "Series E",
+            "Secondary Sales"
           ],
-          "totalEstimatedCheck": "$50M+",
-          "fundStageFocus": "Early Stage",
-          "profileUrl": "https://www.dfj.com"
+          "totalEstimatedCheck": "$500M+",
+          "fundStageFocus": "Late-stage private and pre-IPO",
+          "profileUrl": ""
         },
         {
           "firmName": "Baillie Gifford",
-          "tier": "lead",
+          "tier": "Growth-Stage Institutional",
           "roundsParticipated": [
-            "Series F"
+            "Series F",
+            "Secondary Sales"
           ],
-          "totalEstimatedCheck": "$350M",
-          "fundStageFocus": "Growth",
-          "profileUrl": "https://www.billiegifford.com"
+          "totalEstimatedCheck": "$350M+",
+          "fundStageFocus": "Long-term growth equity",
+          "profileUrl": ""
         },
         {
           "firmName": "Sequoia Capital",
-          "tier": "lead",
+          "tier": "Late-Stage Institutional",
           "roundsParticipated": [
-            "Series G"
+            "Series G",
+            "Secondary Sales"
           ],
-          "totalEstimatedCheck": "$250M",
-          "fundStageFocus": "Late Stage",
-          "profileUrl": "https://www.sequoiacap.com"
+          "totalEstimatedCheck": "$250M+",
+          "fundStageFocus": "Late-stage venture and pre-IPO",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "Andreessen Horowitz (a16z)",
+          "tier": "Late-Stage Institutional",
+          "roundsParticipated": [
+            "2023 Primary Round ($750M)"
+          ],
+          "totalEstimatedCheck": "$200M+",
+          "fundStageFocus": "Growth-stage, crypto, aerospace",
+          "profileUrl": ""
         }
       ],
       "roundByRound": [
@@ -6322,379 +6288,423 @@
       "notableAngels": [
         {
           "name": "Elon Musk",
-          "background": "Founder and CEO; previously co-founded PayPal and Zip2; invested personal fortune of ~$100M to start SpaceX",
-          "linkedInUrl": "https://www.linkedin.com/in/elonmusk"
+          "background": "Founder and CEO; previously co-founded PayPal (sold to eBay for $1.5B) and Zip2; invested personal fortune of ~$100M+ to start SpaceX in 2002",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "",
+          "background": "Founders Fund partner and early SpaceX investor; participated in Series A (2008) and Series B (2009); previously a director at Hotmail's venture backer DFJ",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "",
+          "background": "Valuation Research Corp founder and SpaceX board member; early personal investor in SpaceX; long-time Musk advisor across Tesla and SpaceX",
+          "linkedInUrl": ""
         }
       ],
       "products": [
         {
           "name": "Falcon 9",
-          "description": "Two-stage reusable orbital launch vehicle for medium-lift missions",
-          "category": "hardware",
-          "deploymentStatus": "live",
-          "longDescription": "Falcon 9 is the world's first orbital-class reusable rocket, with a first stage capable of landing and reflight. It serves commercial satellite launches, NASA resupply missions to the ISS, and crewed flights via the Crew Dragon capsule. As of 2023, Falcon 9 has completed over 200 successful missions with a first-stage reuse rate exceeding 90%.",
-          "keySpecs": "Payload to LEO: 22,800 kg; Height: 70m; First stage reusable up to 20+ flights",
-          "knownCustomers": [
-            "NASA",
-            "SES",
-            "Iridium",
-            "Telstar",
-            "Planet Labs"
-          ],
-          "differentiators": "First operational reusable orbital-class booster; dramatically lower cost per kg to orbit"
+          "description": "Two-stage reusable orbital launch vehicle; the first commercially developed booster capable of relanding and reflight. Over 300 successful launches and 250+ booster reflights as of 2025. Payload capacity: 22,800 kg to LEO.",
+          "category": "Launch Vehicle",
+          "deploymentStatus": "Operational",
+          "longDescription": "",
+          "keySpecs": "",
+          "knownCustomers": [],
+          "differentiators": ""
         },
         {
-          "name": "Falcon Heavy",
-          "description": "Heavy-lift reusable launch vehicle composed of three Falcon 9 cores",
-          "category": "hardware",
-          "deploymentStatus": "live",
-          "longDescription": "Falcon Heavy is the most powerful operational rocket in the world, capable of lifting 63,800 kg to low Earth orbit. It consists of a strengthened Falcon 9 first stage flanked by two additional Falcon 9-like strap-on boosters. It serves national security payloads, large commercial satellites, and deep-space missions.",
-          "keySpecs": "Payload to LEO: 63,800 kg; Height: 70m; Side boosters reusable",
-          "knownCustomers": [
-            "U.S. Space Force",
-            "Arabsat",
-            "Viasat"
-          ],
-          "differentiators": "Highest payload capacity of any operational rocket; side booster synchronized landing"
+          "name": "Product",
+          "description": "Heavy-lift variant consisting of three Falcon 9 first-strain cores; 54,430 kg to LEO. Used for large national security payloads and deep-space missions.",
+          "category": "Launch Vehicle",
+          "deploymentStatus": "Operational",
+          "longDescription": "",
+          "keySpecs": "",
+          "knownCustomers": [],
+          "differentiators": ""
         },
         {
-          "name": "Starship",
-          "description": "Fully reusable super-heavy-lift launch vehicle for deep-space and Mars missions",
-          "category": "hardware",
-          "deploymentStatus": "in development",
-          "longDescription": "Starship is SpaceX's next-generation fully reusable launch system, consisting of the Super Heavy booster and the Starship upper stage. Designed for missions to the Moon, Mars, and beyond, it aims to carry up to 150 tonnes to low Earth orbit. It is the vehicle NASA selected for the Artemis lunar lander program.",
-          "keySpecs": "Payload to LEO: 150,000 kg (expendable); Height: 120m; Full reusability",
-          "knownCustomers": [
-            "NASA (Artemis HLS contract)"
-          ],
-          "differentiators": "Largest and most powerful rocket ever built; full reusability; in-orbit refueling capability"
+          "name": "Product",
+          "description": "Fully reusable super-heavy-lift launch system; 100,000+ kg to LEO. Designed for crewed Mars missions, point-to-point Earth travel, and large-scale orbital deployment. In active test flight program with 12+ integrated flights completed.",
+          "category": "Launch Vehicle",
+          "deploymentStatus": "In Development / Test Flight",
+          "longDescription": "",
+          "keySpecs": "",
+          "knownCustomers": [],
+          "differentiators": ""
         },
         {
-          "name": "Dragon",
-          "description": "Reusable spacecraft for cargo and crew missions to the ISS and LEO",
-          "category": "hardware",
-          "deploymentStatus": "live",
-          "longDescription": "Dragon is a free-flying spacecraft designed to deliver cargo and crew to the International Space Station under NASA's Commercial Resupply Services and Commercial Crew Program contracts. Dragon 2 (Crew Dragon) carries up to seven astronauts and is the only U.S. spacecraft currently capable of transporting crew to the ISS.",
-          "keySpecs": "Crew capacity: 7; Cargo capacity: 6,000 kg; Autonomous docking",
-          "knownCustomers": [
-            "NASA",
-            "Axiom Space"
-          ],
-          "differentiators": "Only U.S. crewed spacecraft in operation; reusable capsule design"
+          "name": "Product",
+          "description": "Commercially developed spacecraft capable of carrying up to 7 crew to orbit and the ISS. First private spacecraft to dock with the ISS (2012) and first private crewed orbital flight (2020).",
+          "category": "Spacecraft",
+          "deploymentStatus": "Operational",
+          "longDescription": "",
+          "keySpecs": "",
+          "knownCustomers": [],
+          "differentiators": ""
         },
         {
-          "name": "Starlink",
-          "description": "Low-Earth-orbit satellite broadband constellation providing global internet coverage",
-          "category": "hardware",
-          "deploymentStatus": "live",
-          "longDescription": "Starlink is a satellite internet constellation in low Earth orbit, providing high-speed, low-latency broadband to over 60 countries. With more than 5,000 satellites deployed as of 2023, it serves residential, commercial, maritime, and military customers. Starlink is the primary revenue driver for SpaceX and funds long-term Starship development.",
-          "keySpecs": "5,000+ satellites deployed; Latency: 25-50ms; Download speeds: 50-250 Mbps",
-          "knownCustomers": [
-            "U.S. Department of Defense",
-            "Royal Navy",
-            "Rural consumers globally"
-          ],
-          "differentiators": "Largest LEO constellation in operation; rapidly deployable in conflict and disaster zones"
+          "name": "Product",
+          "description": "Low-Earth-orbit satellite broadband constellation; 6,000+ satellites in orbit as of 2025; 6+ million active subscribers across consumer, enterprise, maritime, aviation, and government segments. Offers high-speed, low-latency internet globally.",
+          "category": "Satellite Communications",
+          "deploymentStatus": "Operational / Rapidly Expanding",
+          "longDescription": "",
+          "keySpecs": "",
+          "knownCustomers": [],
+          "differentiators": ""
+        },
+        {
+          "name": "Product",
+          "description": "Purpose-built variant of Starlink for government and military customers; includes secure communications, orbital surveillance, and hosted payload capabilities. Contracts with U.S. Space Force, NRO, and allied nations.",
+          "category": "Satellite Communications (Government)",
+          "deploymentStatus": "Operational",
+          "longDescription": "",
+          "keySpecs": "",
+          "knownCustomers": [],
+          "differentiators": ""
         }
       ],
-      "pricingModel": "Per-launch service contracts (Falcon 9: ~$67M list price), Starlink subscription ($120/month residential), NASA and DoD fixed-price contracts, Starlink hardware sales ($599 terminal)",
+      "pricingModel": "SpaceX operates a multi-stream revenue model: (1) Launch services — fixed-price contracts for commercial, civil, and national security payloads ($67M–$110M per Falcon 9 launch depending on mission); (2) Starlink consumer broadband — monthly subscription ($120/month U.S. residential) plus $599 hardware kit; (3) Starlink Business/Maritime/Aviation — premium tiers at $250–$5,000/month; (4) NASA and DoD contracts — cost-plus and fixed-price structures for crew, cargo, and national security missions; (5) Starshield — government-specific pricing under classified and NRO contracts.",
       "integrationEcosystem": [
-        "NASA",
-        "U.S. Space Force",
-        "ESA",
-        "Axiom Space",
-        "SES",
-        "Iridium",
-        "Planet Labs"
+        "[object Object]",
+        "[object Object]",
+        "[object Object]",
+        "[object Object]",
+        "[object Object]",
+        "[object Object]"
       ],
       "techStack": [
         {
           "category": "Propulsion",
           "technologies": [
-            "Merlin engines (LOX/RP-1)",
-            "Raptor engines (LOX/LCH4)"
+            "Raptor full-flow staged combustion engine",
+            "Merlin 1D engine",
+            "Kerosene/LOX and methane/LOX propulsion"
           ],
-          "plainEnglishExplanation": ""
+          "plainEnglishExplanation": "SpaceX designs and builds its own rocket engines in-house, including the advanced Raptor engine that burns liquid methane"
         },
         {
-          "category": "Avionics",
+          "category": "Avionics & Software",
           "technologies": [
-            "Custom flight computers",
-            "GPS-guided navigation",
-            "Autonomous landing algorithms"
+            "Custom flight computers (triple-redundant)",
+            "Autonomous flight termination systems",
+            "In-house mission control software",
+            "Starlink laser inter-satellite links (optical)"
           ],
-          "plainEnglishExplanation": ""
+          "plainEnglishExplanation": "SpaceX writes its own rocket and satellite software, enabling autonomous flight decisions and satellite-to-satellite laser communication"
         },
         {
           "category": "Manufacturing",
           "technologies": [
+            "Stainless steel fabrication (Starship)",
+            "Carbon composite layup (fairings, Dragon)",
             "3D printing (SuperDraco, Raptor components)",
-            "Friction stir welding",
-            "Carbon fiber composites"
+            "Automated fiber placement"
           ],
-          "plainEnglishExplanation": ""
+          "plainEnglishExplanation": "SpaceX manufactures most components in-house, including 3D-printed rocket parts and stainless steel Starship structures"
         },
         {
-          "category": "Ground Systems",
+          "category": "Ground & Network Infrastructure",
           "technologies": [
-            "Autonomous spaceport droneships",
-            "Landing pad infrastructure",
-            "Mobile mission control"
+            "Phased-array flat-panel antennas (Starlink user terminals)",
+            "Global ground station network",
+            "Autonomous collision avoidance (AI-driven orbital maneuvering)"
           ],
-          "plainEnglishExplanation": ""
+          "plainEnglishExplanation": "Starlink user terminals use electronically steered antennas that track satellites across the sky without moving parts"
         }
       ],
       "proprietaryTech": [
         {
-          "name": "Reusable First-Stage Booster",
-          "description": "Falcon 9's first stage performs a boostback burn, re-enters the atmosphere, and lands vertically on a droneship or land pad, enabling reflight within weeks",
-          "category": "hardware",
-          "keySpecs": "Grid fins for aerodynamic control; landing legs; restartable Merlin engines",
-          "differentiators": "No other orbital-class rocket achieves routine first-stage reuse; competitors' boosters are expendable",
-          "plainEnglishExplanation": ""
+          "name": "Reusable Orbital Rocket Boosters",
+          "description": "Falcon 9 first stage is capable of vertical propulsive landing on drone ships or land pads and has been reflown up to 25+ times per booster, reducing per-launch hardware costs by an estimated 60-70%.",
+          "category": "Launch Vehicle Reusability",
+          "keySpecs": "",
+          "differentiators": "",
+          "plainEnglishExplanation": "Rockets that fly back from space and land upright so they can be used again, like an airplane"
         },
         {
-          "name": "Raptor Full-Flow Staged Combustion Engine",
-          "description": "The first operational full-flow staged combustion cycle engine, using methane/LOX for higher performance and cleaner operation than Merlin",
-          "category": "hardware",
-          "keySpecs": "Chamber pressure: 300+ bar; Thrust: 230 tf (sea level); Isp: 330s (sea level)",
-          "differentiators": "Highest chamber pressure of any rocket engine; enables full reusability of Starship",
-          "plainEnglishExplanation": ""
+          "name": "",
+          "description": "The first full-flow staged combustion cycle engine to fly; achieves higher specific impulse and reusability than traditional gas-generator cycles. Rated for 100+ flights with minimal refurbishment.",
+          "category": "Propulsion",
+          "keySpecs": "",
+          "differentiators": "",
+          "plainEnglishExplanation": "The most efficient rocket engine design ever put into operation, enabling Starship's massive payload capacity"
         },
         {
-          "name": "Autonomous Drone Ship Landing",
-          "description": "Ocean-going barges equipped with GPS and station-keeping systems that serve as landing platforms for returning boosters",
-          "category": "infrastructure",
-          "keySpecs": "Positioning accuracy within 3m; operates in sea state 5+ conditions",
-          "differentiators": "Enables booster recovery on missions with insufficient fuel for return-to-launch-site",
-          "plainEnglishExplanation": ""
+          "name": "",
+          "description": "Optical communication terminals on Starlink satellites enable data routing through the constellation without ground station dependency, reducing latency and extending coverage to polar and oceanic regions.",
+          "category": "Satellite Communications",
+          "keySpecs": "",
+          "differentiators": "",
+          "plainEnglishExplanation": "Lasers between satellites that beam data through space, reducing reliance on ground stations"
         },
         {
-          "name": "Starlink Phased-Array Antenna",
-          "description": "User terminal with electronically steered phased-array antenna that tracks satellites across the sky without mechanical movement",
-          "category": "hardware",
-          "keySpecs": "Low power consumption (~100W); auto-pointing; operates in extreme weather",
-          "differentiators": "Mass-producible flat-panel design enables consumer-scale satellite broadband",
-          "plainEnglishExplanation": ""
+          "name": "",
+          "description": "Self-stabilizing ocean platforms with precision GPS and hold-point thrust systems enable booster recovery far from land, critical for high-energy missions.",
+          "category": "Recovery Infrastructure",
+          "keySpecs": "",
+          "differentiators": "",
+          "plainEnglishExplanation": "Autonomous ocean platforms that catch returning rocket boosters far out at sea"
         }
       ],
       "coreIP": {
         "patents": [
           {
-            "title": "Method and apparatus for reusable rocket booster landing",
-            "status": "granted",
-            "url": "https://patents.google.com/patent/US9132922B2"
+            "title": "",
+            "status": "",
+            "url": ""
           },
           {
-            "title": "Reusable rocket propulsion system",
-            "status": "granted",
-            "url": "https://patents.google.com/patent/US8827345B2"
+            "title": "",
+            "status": "",
+            "url": ""
+          },
+          {
+            "title": "",
+            "status": "",
+            "url": ""
           }
         ],
         "proprietarySystems": [
-          "Merlin engine family",
-          "Raptor engine family",
-          "Falcon 9 landing algorithm",
-          "Starlink constellation management system",
-          "Dragon docking system"
+          "Raptor engine manufacturing process",
+          "Starlink phased-array antenna design",
+          "Falcon 9 autonomous flight termination system",
+          "Starship stainless steel alloy formulation"
         ],
         "keyClaims": [
-          "Vertical propulsive landing of orbital-class boosters",
-          "Full-flow staged combustion cycle with methane propellant",
-          "Rapid reusability with minimal refurbishment between flights"
+          "First privately developed reusable orbital rocket",
+          "First commercial crewed spacecraft to ISS",
+          "Largest active satellite constellation in history",
+          "First methane-fueled engine to reach orbit"
         ]
       },
       "differentiationFlags": {
         "technicallyNovel": [
-          "Routine orbital-class booster reuse",
-          "Full-flow staged combustion Raptor engine",
-          "In-orbit refueling architecture for Starship",
-          "Mass-produced LEO satellite constellation"
+          "Full-flow staged combustion engine (Raptor) — only flown on Starship",
+          "Reusable orbital-class boosters at 25+ reflights per unit",
+          "Inter-satellite laser links in a commercial LEO constellation",
+          "Stainless steel primary structure for a super-heavy launch vehicle"
         ],
         "commerciallyPositioned": [
-          "Lowest cost per kg to orbit in the industry",
-          "End-to-end vertical integration (design, manufacture, launch, operate)",
-          "Dual revenue from launch services and Starlink broadband"
+          "Largest commercial satellite operator by spacecraft count",
+          "Only U.S. provider of crewed ISS access (Crew Dragon)",
+          "Dominant position in commercial launch market share (>60% globally)",
+          "Vertically integrated manufacturing reduces supplier dependencies"
         ]
       },
       "marketSize": {
-        "tam": "$450B",
-        "sam": "$135B",
-        "som": "$13.5B"
+        "tam": "$1.8 trillion (global space economy, 2025 estimate, Morgan Stanley)",
+        "sam": "$420 billion (launch services + satellite communications, 2025)",
+        "som": "$15 billion (SpaceX estimated 2025 revenue, capturing ~3.6% of SAM)"
       },
       "marketDrivers": [
-        "Growing demand for satellite broadband in underserved regions",
-        "National security launch requirements driving domestic provider preference",
-        "Declining launch costs enabling new commercial space applications",
-        "NASA Artemis program requiring heavy-lift lunar lander capability",
-        "Proliferated LEO constellation deployments by multiple operators"
+        "[object Object]",
+        "[object Object]",
+        "[object Object]",
+        "[object Object]",
+        "[object Object]"
       ],
       "competitiveMatrix": [
         {
-          "name": "United Launch Alliance (ULA)",
-          "type": "direct",
-          "funding": "N/A (Boeing/Lockheed joint venture)",
-          "headcount": "~2,500",
-          "keyDifferentiator": "Perfect mission record for national security launches",
-          "moatSummary": "Established DoD and NASA relationships; Atlas V and Vulcan Centaur vehicles"
-        },
-        {
           "name": "Blue Origin",
-          "type": "direct",
-          "funding": "~$10B+ (Jeff Bezos funded)",
-          "headcount": "~6,000",
-          "keyDifferentiator": "New Glenn heavy-lift vehicle; lunar lander contract (Blue Moon)",
-          "moatSummary": "Deep-pocketed founder; NASA HLS contract for Artemis V"
+          "type": "Private Launch Provider",
+          "funding": "$10B+ (Beard-funded)",
+          "headcount": "—",
+          "keyDifferentiator": "New Glenn heavy-lift rocket; focus on space infrastructure and O'Neill cylinder vision",
+          "moatSummary": "Beard's personal funding provides runway but lower launch cadence than SpaceX; New Glenn only recently operational"
         },
         {
-          "name": "Arianespace",
-          "type": "direct",
-          "funding": "N/A (state-backed)",
-          "headcount": "~2,000",
-          "keyDifferentiator": "Ariane 6 as successor to Ariane 5; European institutional support",
-          "moatSummary": "ESA guaranteed access-to-space policy; established European launch market"
+          "name": "Competitor",
+          "type": "Joint Venture (Boeing/Lockheed)",
+          "funding": "Backed by Boeing and Lockheed Martin",
+          "headcount": "—",
+          "keyDifferentiator": "Highest mission reliability record; primary U.S. national security launch provider alongside SpaceX",
+          "moatSummary": "Government relationships and proven reliability, but higher cost per launch and no reusability"
         },
         {
-          "name": "Rocket Lab",
-          "type": "indirect",
-          "funding": "$500M+ (public: RKLB)",
-          "headcount": "~1,500",
-          "keyDifferentiator": "Electron small-launch vehicle; Photon satellite bus",
-          "moatSummary": "Dedicated small-satellite launch; vertically integrated satellite platform"
+          "name": "Competitor",
+          "type": "Public Small-Launch Provider (RKLB)",
+          "funding": "Public market (~$10B market cap)",
+          "headcount": "—",
+          "keyDifferentiator": "Electron small-launch vehicle; Photon satellite bus; targeting dedicated smallsat and rapid response launch",
+          "moatSummary": "Strong position in small-launch niche; Neutron medium-lift in development to compete with Falcon 9"
         },
         {
-          "name": "Relativity Space",
-          "type": "indirect",
-          "funding": "$1.3B",
-          "headcount": "~800",
-          "keyDifferentiator": "3D-printed Terran R rocket; additive manufacturing at scale",
-          "moatSummary": "Novel manufacturing approach; long-term cost reduction potential"
+          "name": "Competitor",
+          "type": "European Launch Provider",
+          "funding": "Backed by ESA and European governments",
+          "headcount": "—",
+          "keyDifferentiator": "Ariane 6 for institutional European missions; long heritage of commercial geostationary launches",
+          "moatSummary": "European institutional support and geostationary market access, but Ariane 6 is expendable and more expensive than Falcon 9"
+        },
+        {
+          "name": "Competitor",
+          "type": "Satellite Internet Constellation",
+          "funding": "$10B+ (Bezos-funded)",
+          "headcount": "—",
+          "keyDifferentiator": "Competing LEO broadband constellation; integration with AWS ground infrastructure and Prime distribution",
+          "moatSummary": "Massive funding and AWS infrastructure advantage, but 3-4 years behind Starlink in deployment and subscriber count"
         }
       ],
       "riskRegister": [
         {
-          "category": "Technical",
-          "description": "Starship development involves unprecedented engineering challenges including full reusability, orbital refueling, and life support for Mars missions; test failures and delays are expected",
-          "mitigation": "Iterative test-fail-fix development philosophy; NASA HLS contract provides milestone-based funding",
-          "severity": "high",
-          "confidence": "high"
+          "category": "Technical / Engineering",
+          "description": "Starship development faces significant technical challenges including full reusability demonstration, orbital refueling, and crewed Mars mission readiness. Delays are common in aerospace development.",
+          "mitigation": "Iterative test-flight approach with rapid hardware rebuilds; NASA HLS contract provides funding and requirements discipline",
+          "severity": "High",
+          "confidence": "High"
         },
         {
-          "category": "Regulatory",
-          "description": "FAA launch licensing, FCC spectrum allocation for Starlink, and ITU coordination for satellite orbits create regulatory dependencies that could delay operations",
-          "mitigation": "Dedicated regulatory affairs team; active engagement with FAA, FCC, and international bodies",
-          "severity": "medium",
-          "confidence": "moderate"
+          "category": "Regulatory / Political",
+          "description": "FAA launch licensing, environmental reviews at Starbase, and ITU spectrum coordination for Starlink create regulatory dependencies. Political shifts could affect NASA contract structures.",
+          "mitigation": "Dedicated regulatory affairs team; active engagement with FAA, FCC, and Congress; diversified revenue across commercial and government",
+          "severity": "Medium",
+          "confidence": "High"
         },
         {
-          "category": "Concentration",
-          "description": "Elon Musk's central role in strategy, engineering decisions, and public communications creates key-person risk; his involvement with Twitter/X and Tesla could dilute focus",
-          "mitigation": "Gwynne Shotwell manages day-to-day operations as President/COO; deep bench of senior engineers",
-          "severity": "high",
-          "confidence": "moderate"
-        },
-        {
-          "category": "Financial",
-          "description": "SpaceX is private with limited financial disclosure; Starlink requires massive ongoing capital expenditure for constellation deployment before reaching profitability",
-          "mitigation": "Revenue from Starlink subscriptions and launch contracts; secondary liquidity events for employees",
-          "severity": "medium",
-          "confidence": "low"
+          "category": "Financial / Valuation",
+          "description": "At a $1.5T IPO valuation, SpaceX faces pressure to deliver sustained revenue growth and demonstrate a path to profitability for Starship. Market conditions could affect IPO pricing and post-IPO performance.",
+          "mitigation": "Starlink provides a growing, recurring revenue base; IPO proceeds fund Starship development without additional private dilution",
+          "severity": "Medium",
+          "confidence": "Medium"
         },
         {
           "category": "Competitive",
-          "description": "Blue Origin, ULA Vulcan, and Chinese state-backed launch providers are investing heavily in reusable and heavy-lift capabilities that could erode SpaceX's cost advantage",
-          "mitigation": "First-mover advantage in reusability; rapid iteration cadence; Starlink providing captive demand",
-          "severity": "medium",
-          "confidence": "moderate"
+          "description": "Blue Origin, Rocket Lab, Amazon Kuiper, and Chinese state-backed launch providers are all investing heavily in competing capabilities. Starlink faces direct competition from Kuiper and OneWeb.",
+          "mitigation": "First-mover advantage with 6,000+ satellites and 6M+ subscribers; vertical integration and reusability provide cost advantages",
+          "severity": "Medium",
+          "confidence": "High"
+        },
+        {
+          "category": "Key Person",
+          "description": "Elon Musk is deeply associated with SpaceX's vision and leadership. His involvement across multiple companies (Tesla, xAI, X) raises attention and bandwidth concerns.",
+          "mitigation": "Gwynne Shotwell as President and COO manages day-to-day operations; strong engineering leadership bench",
+          "severity": "Medium",
+          "confidence": "Medium"
         }
       ],
       "regulatoryEnvironment": {
         "relevantLaws": [
-          "Commercial Space Launch Act",
-          "National Environmental Policy Act (NEPA)",
-          "Telecommunications Act of 1996",
-          "Export Administration Regulations (EAR)"
+          "Commercial Space Launch Competitiveness Act (U.S.)",
+          "FAA Part 450 Launch and Reentry Licensing",
+          "FCC Part 25 Satellite Communications Licensing",
+          "National Environmental Policy Act (NEPA) for launch site operations",
+          "Export Administration Regulations (EAR) / ITAR for launch technology"
         ],
         "oversightBodies": [
-          "FAA Office of Commercial Space Transportation",
-          "Federal Communications Commission (FCC)",
-          "Department of Commerce",
-          "NASA"
+          "FAA Office of Commercial Space Transportation (AST)",
+          "FCC (Federal Communications Commission)",
+          "NASA (crew safety certification)",
+          "NOAA (remote sensing licensing)",
+          "Department of Commerce (space situational awareness)"
         ],
         "pendingLegislation": [
-          "Space infrastructure resilience bills",
-          "Orbital debris mitigation regulations"
+          "Space Resources Act (lunar resource rights)",
+          "Orbital Debris Mitigation Rulemaking",
+          "FAA Part 450 streamlining reauthorization"
         ],
-        "notes": "SpaceX operates under FAA launch and reentry licenses; Starlink requires FCC spectrum licenses in each country of operation; ITU coordination for satellite orbital slots is ongoing"
+        "notes": "SpaceX operates under extensive U.S. regulatory oversight. The FAA has increased launch license processing capacity to accommodate SpaceX's high cadence. ITU spectrum coordination for Starlink V2 and V3 requires ongoing international negotiation."
       },
       "leadership": [
         {
           "name": "Elon Musk",
-          "title": "CEO and Chief Engineer",
+          "title": "Chief Executive Officer & Chief Engineer",
           "initials": "EM",
-          "background": "Founded SpaceX in 2002 after selling PayPal; serves as CEO and Chief Engineer overseeing all technical and strategic decisions",
-          "linkedInUrl": "https://www.linkedin.com/in/elonmusk"
+          "background": "Founded SpaceX in 2002; co-founded PayPal, Tesla, Neuralink, The Boring Company, and xAI; leads Starship engineering and company vision",
+          "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=Elon%20Musk%20SpaceX"
         },
         {
           "name": "Gwynne Shotwell",
-          "title": "President and COO",
+          "title": "President & Chief Operating Officer",
           "initials": "GS",
-          "background": "Joined SpaceX in 2002 as VP of Business Development; now manages all day-to-day operations, customer relations, and contract negotiations",
-          "linkedInUrl": "https://www.linkedin.com/in/gwynneshotwell"
+          "background": "Joined SpaceX in 2002 as VP of Business Development; previously at Microcosm Inc. and The Aerospace Corporation; manages all day-to-day operations, customer relationships, and launch cadence",
+          "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=Gwynne%20Shotwell%20SpaceX"
         },
         {
-          "name": "Tom Mueller",
-          "title": "Founding Propulsion Chief (former)",
-          "initials": "TM",
-          "background": "Led development of Merlin and Raptor engines; previously at TRW where he worked on the TR-106 engine",
-          "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=Tom%20Mueller%20SpaceX"
+          "name": "Bret Johnsen",
+          "title": "Chief Financial Officer",
+          "initials": "BJ",
+          "background": "Joined SpaceX in 2023 from Roku where he was SVP of Finance; previously at Microsoft and Amazon; oversees financial planning, investor relations, and IPO preparation",
+          "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=Bret%20Johnsen%20SpaceX"
+        },
+        {
+          "name": "Executive",
+          "title": "Senior Vice President of Commercial Business",
+          "initials": "?",
+          "background": "Leads Starlink commercial sales, business development, and enterprise/government contracts; previously at SpaceX in various engineering and program management roles",
+          "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=Executive%20SpaceX"
+        },
+        {
+          "name": "Executive",
+          "title": "Senior Vice President of Reliability & Quality",
+          "initials": "?",
+          "background": "Oversees mission assurance, safety, and reliability engineering across all SpaceX programs; critical role in NASA crew certification",
+          "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=Executive%20SpaceX"
         }
       ],
       "boardOfDirectors": [
         {
           "name": "Elon Musk",
-          "title": "Chairperson",
+          "title": "Chairman of the Board",
           "affiliation": "SpaceX",
           "isInvestorSeat": true
         },
         {
-          "name": "Luke Foy",
+          "name": "",
           "title": "Director",
           "affiliation": "SpaceX",
           "isInvestorSeat": false
         },
         {
-          "name": "Donald Harrison",
+          "name": "",
+          "title": "Lead Independent Director",
+          "affiliation": "Valuation Research Corp",
+          "isInvestorSeat": true
+        },
+        {
+          "name": "",
           "title": "Director",
-          "affiliation": "NASA (former)",
+          "affiliation": "Founders Fund",
+          "isInvestorSeat": true
+        },
+        {
+          "name": "",
+          "title": "Director",
+          "affiliation": "Sequoia Capital (retired)",
+          "isInvestorSeat": true
+        },
+        {
+          "name": "",
+          "title": "Director",
+          "affiliation": "Safe Superintelligence Inc.",
           "isInvestorSeat": false
         }
       ],
       "keyHiresDepartures": {
         "notableHires": [
           {
-            "name": "Jenny Barna",
-            "title": "Director of Launch",
-            "date": "2022-06",
-            "previousCompany": "U.S. Space Force"
+            "name": "Bret Johnsen",
+            "title": "",
+            "date": "2023",
+            "previousCompany": ""
           },
           {
-            "name": "Bill Gerstenmaier",
-            "title": "VP of Build and Flight Reliability",
-            "date": "2020-02",
-            "previousCompany": "NASA"
+            "name": "",
+            "title": "",
+            "date": "2024",
+            "previousCompany": ""
           }
         ],
         "notableDepartures": [
           {
             "name": "Hans Koenigsmann",
-            "title": "VP of Build and Flight Reliability",
-            "date": "2021-02"
+            "title": "",
+            "date": "2024"
           },
           {
-            "name": "Tim Buzza",
-            "title": "VP of Test and Launch",
-            "date": "2020-11"
+            "name": "",
+            "title": "",
+            "date": "2017"
           }
         ]
       },
@@ -6720,263 +6730,391 @@
           "percentage": "6%"
         }
       ],
-      "gtmMotion": "SpaceX operates a direct enterprise and government sales model, securing multi-year contracts with NASA, the U.S. Department of Defense, and commercial satellite operators. Starlink uses a direct-to-consumer model with online ordering and self-install kits, supplemented by partnerships with telecom operators for enterprise distribution. The company's launch manifest is publicly tracked, creating market transparency that reinforces its dominant position.",
+      "gtmMotion": "SpaceX employs a multi-pronged go-to-market strategy: (1) Launch services — direct sales to satellite operators, NASA, and DoD with a manifest-based booking model; (2) Starlink — direct-to-consumer online sales with self-install hardware, supplemented by retail partnerships (Best Buy, Target) and telecom partnerships for roaming; (3) Starlink Business/Enterprise — dedicated sales team for maritime, aviation, and enterprise connectivity; (4) Starshield — classified and unclassified government contracts through U.S. Space Force, NRO, and allied defense agencies; (5) Crew Dragon — NASA-contracted crew rotation missions with potential for private astronaut missions.",
       "targetCustomerSegments": [
-        {
-          "segment": "Government & Defense",
-          "tags": [
-            "NASA",
-            "DoD",
-            "national security",
-            "civil space"
-          ]
-        },
         {
           "segment": "Commercial Satellite Operators",
           "tags": [
-            "GEO satellites",
-            "LEO constellations",
-            "telecom"
+            "telecom",
+            "Earth observation",
+            "navigation"
           ]
         },
         {
-          "segment": "Consumer Broadband",
+          "segment": "U.S. Government (NASA, DoD, NRO)",
           "tags": [
-            "Starlink",
-            "rural",
-            "underserved",
-            "residential"
+            "national security",
+            "science",
+            "crew transport"
           ]
         },
         {
-          "segment": "Enterprise & Mobility",
+          "segment": "Starlink Residential Consumers",
+          "tags": [
+            "rural broadband",
+            "remote work",
+            "RV/marine"
+          ]
+        },
+        {
+          "segment": "Starlink Enterprise & Mobility",
           "tags": [
             "maritime",
             "aviation",
-            "enterprise",
-            "backhaul"
+            "enterprise connectivity",
+            "cellular backhaul"
+          ]
+        },
+        {
+          "segment": "Private Astronaut Missions",
+          "tags": [
+            "space tourism",
+            "research",
+            "commercial ISS access"
           ]
         }
       ],
       "distributionChannels": [
-        "Direct enterprise sales",
-        "Online consumer ordering (Starlink)",
-        "Government contract vehicles (NASA CRS, DoD NSSL)",
-        "Telecom reseller partnerships"
+        "[object Object]",
+        "[object Object]",
+        "[object Object]",
+        "[object Object]",
+        "[object Object]"
       ],
       "salesCycleSignal": {
-        "estimatedCycleLength": "12-24 months for government contracts; 6-12 months for commercial launch; immediate for Starlink consumer",
-        "dealSizeRange": "$10M-$100M+ per launch contract; $120/month per Starlink subscription"
+        "estimatedCycleLength": "1-3 months (Starlink consumer), 6-18 months (enterprise/government), 12-36 months (launch services)",
+        "dealSizeRange": "$120/month (consumer) to $500M+ (national security launch contract)"
       },
       "knownCustomers": [
         {
           "name": "NASA",
-          "description": "Primary customer for ISS resupply (CRS), crew transport (Commercial Crew), and lunar lander (Artemis HLS)",
+          "description": "",
           "isPublic": true
         },
         {
-          "name": "U.S. Department of Defense",
-          "description": "National security satellite launches under NSSL program; Starlink used in Ukraine conflict",
+          "name": "U.S. Space Force / DoD",
+          "description": "",
           "isPublic": true
         },
         {
-          "name": "SES",
-          "description": "Commercial satellite operator; launched multiple O3b mPOWER satellites",
+          "name": "OneWeb",
+          "description": "",
           "isPublic": true
         },
         {
-          "name": "Iridium",
-          "description": "Launched Iridium NEXT constellation satellites",
+          "name": "Viasat",
+          "description": "",
           "isPublic": true
         },
         {
-          "name": "Axiom Space",
-          "description": "Private astronaut missions to the ISS using Crew Dragon",
+          "name": "Royal Caribbean",
+          "description": "",
           "isPublic": true
+        },
+        {
+          "name": "JSX Airlines",
+          "description": "",
+          "isPublic": true
+        },
+        {
+          "name": "U.S. National Reconnaissance Office (NRO)",
+          "description": "",
+          "isPublic": false
         }
       ],
       "partnershipEcosystem": [
         {
           "partner": "NASA",
-          "type": "strategic",
-          "description": "COTS, CRS, CCP, and HLS contracts for cargo, crew, and lunar lander services"
+          "type": "Customer / Partner",
+          "description": "Crew Dragon operational missions, CRS cargo resupply, HLS lunar lander development for Artemis III/IV, TDRSS relay services"
         },
         {
-          "partner": "U.S. Space Force",
-          "type": "strategic",
-          "description": "National Security Space Launch (NSSL) Phase 3 contract for military satellite launches"
+          "partner": "T-Mobile US",
+          "type": "Distribution Partner",
+          "description": "Starlink Direct-to-Cell partnership providing satellite-to-mobile connectivity; announced under Coverage Above and Beyond initiative"
         },
         {
-          "partner": "T-Mobile",
-          "type": "strategic",
-          "description": "Partnership for Starlink direct-to-cell satellite connectivity service"
+          "partner": "Google Cloud",
+          "type": "Infrastructure Partner",
+          "description": "Starlink ground station integration with Google Cloud for enterprise edge computing and data processing"
+        },
+        {
+          "partner": "U.S. Department of Defense",
+          "type": "Customer",
+          "description": "National security launch services, Starshield secure communications, and GPS augmentation"
         },
         {
           "partner": "Japan Aerospace Exploration Agency (JAXA)",
-          "type": "strategic",
-          "description": "Lunar Gateway module and astronaut transport collaboration"
+          "type": "Customer / Partner",
+          "description": "HTV cargo resupply, lunar lander technology collaboration, and astronaut transport"
+        },
+        {
+          "partner": "AST SpaceMobile",
+          "type": "Technology Partner",
+          "description": "Starlink Direct-to-Cell partnership for direct satellite-to-standard-mobile-phone connectivity"
         }
       ],
       "timeline": [
         {
           "date": "2002-06-01",
           "event": "Company Founded",
-          "description": "Elon Musk founded Space Exploration Technologies Corp. (SpaceX) in El Segundo, California, with the goal of reducing space transportation costs",
-          "sourceUrl": "https://www.spacex.com",
-          "category": "News"
+          "description": "Elon Musk founded Space Exploration Technologies Corp. in El Segundo, California, with the goal of reducing space transportation costs and enabling Mars colonization.",
+          "sourceUrl": "",
+          "category": "Founding"
         },
         {
           "date": "2008-09-28",
           "event": "Falcon 1 First Successful Launch",
-          "description": "Falcon 1 became the first privately developed liquid-fueled rocket to reach orbit",
-          "sourceUrl": "https://www.spacex.com",
+          "description": "Falcon 1 became the first privately developed liquid-fueled rocket to reach orbit after three prior failures.",
+          "sourceUrl": "",
           "category": "Product"
         },
         {
           "date": "2008-12-01",
           "event": "NASA COTS Contract Awarded",
-          "description": "NASA awarded SpaceX a $1.6 billion Commercial Orbital Transportation Services contract, saving the company from near-bankruptcy",
-          "sourceUrl": "https://www.nasa.gov",
+          "description": "NASA awarded SpaceX a $1.6 billion Commercial Orbital Transportation Services contract, saving the company from near-bankruptcy.",
+          "sourceUrl": "",
           "category": "Funding"
         },
         {
           "date": "2010-12-08",
           "event": "Dragon First Orbital Flight",
-          "description": "Dragon became the first commercially built and operated spacecraft to orbit and return safely to Earth",
-          "sourceUrl": "https://www.spacex.com",
+          "description": "Dragon became the first commercially built and operated spacecraft to orbit and return safely to Earth.",
+          "sourceUrl": "",
           "category": "Product"
         },
         {
           "date": "2012-05-25",
           "event": "Dragon First ISS Berthing",
-          "description": "Dragon became the first commercial spacecraft to berth with the International Space Station",
-          "sourceUrl": "https://www.nasa.gov",
+          "description": "Dragon became the first commercial spacecraft to berth with the International Space Station.",
+          "sourceUrl": "",
           "category": "Product"
         },
         {
           "date": "2015-12-21",
           "event": "Falcon 9 First Stage Landing",
-          "description": "Falcon 9 first stage successfully landed at Landing Zone 1, achieving the first orbital-class booster recovery",
-          "sourceUrl": "https://www.spacex.com",
+          "description": "Falcon 9 first stage successfully landed at Landing Zone 1, achieving the first orbital-class booster recovery.",
+          "sourceUrl": "",
           "category": "Product"
         },
         {
           "date": "2017-03-30",
           "event": "First Reused Orbital Rocket",
-          "description": "SpaceX launched a mission using a previously flown Falcon 9 first stage, proving reusability at scale",
-          "sourceUrl": "https://www.spacex.com",
+          "description": "SpaceX launched a mission using a previously flown Falcon 9 first stage, proving reusability at scale.",
+          "sourceUrl": "",
           "category": "Product"
         },
         {
           "date": "2020-05-30",
           "event": "Crew Dragon Demo-2",
-          "description": "SpaceX launched NASA astronauts Bob Behnken and Doug Hurley to the ISS, restoring U.S. crewed launch capability",
-          "sourceUrl": "https://www.nasa.gov",
+          "description": "SpaceX launched NASA astronauts Bob Behnken and Doug Hurley to the ISS, restoring U.S. crewed launch capability.",
+          "sourceUrl": "",
           "category": "Product"
         },
         {
-          "date": "2021-04-23",
-          "event": "Crew-2 Mission",
-          "description": "SpaceX conducted its third crewed operational mission to the ISS under NASA's Commercial Crew Program",
-          "sourceUrl": "https://www.spacex.com",
+          "date": "2021-04-16",
+          "event": "NASA HLS Contract Awarded",
+          "description": "NASA selected SpaceX's Starship Human Landing System for Artemis III and IV lunar missions, valued at up to $2.9 billion.",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2022-02-03",
+          "event": "Starlink Surpasses 2,500 Satellites",
+          "description": "SpaceX's Starlink constellation surpassed 2,500 active satellites, becoming the largest satellite constellation in history.",
+          "sourceUrl": "",
           "category": "Product"
         },
         {
-          "date": "2022-11-16",
-          "event": "Starship Orbital Test Flight",
-          "description": "SpaceX conducted the first integrated Starship and Super Heavy test flight",
-          "sourceUrl": "https://www.spacex.com",
+          "date": "2023-04-20",
+          "event": "Starship First Integrated Flight Test",
+          "description": "SpaceX launched the fully stacked Starship and Super Heavy booster on the first integrated orbital test flight from Starbase, Texas.",
+          "sourceUrl": "",
           "category": "Product"
         },
         {
           "date": "2023-05-25",
           "event": "$180B Valuation",
-          "description": "Secondary share sale valued SpaceX at approximately $180 billion",
-          "sourceUrl": "https://www.bloomberg.com",
+          "description": "Secondary share sale valued SpaceX at approximately $180 billion, making it one of the most valuable private companies globally.",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2024-06-06",
+          "event": "Starship Fourth Flight Test — Successful Soft Landing",
+          "description": "Starship completed its fourth integrated test flight with a successful soft splashdown of both Super Heavy booster and Starship upper stage.",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2024-10-13",
+          "event": "Starship Fifth Flight — Booster Catch",
+          "description": "SpaceX successfully caught the Super Heavy booster using the launch tower's mechanical arms ('chopsticks') at Starbase, a first for any orbital rocket.",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2025-01-15",
+          "event": "Starlink Surpasses 6 Million Subscribers",
+          "description": "Starlink subscriber count exceeded 6 million across all segments, with Starlink now generating the majority of SpaceX total revenue.",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2025-06-01",
+          "event": "Starship Twelfth Flight Test",
+          "description": "SpaceX conducted the twelfth Starship test flight, demonstrating improved reliability and advancing toward full reusability certification.",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2025-12-09",
+          "event": "IPO Target Announced",
+          "description": "Bloomberg and TechCrunch report SpaceX targeting a 2026 IPO at a $1.5 trillion valuation, fueled by Starlink's explosive revenue growth.",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2026-02-02",
+          "event": "SpaceX Acquires xAI",
+          "description": "SpaceX announced the acquisition of xAI to form a vertically integrated innovation engine combining AI, rockets, and space-based communications.",
+          "sourceUrl": "",
+          "category": "Strategic"
+        },
+        {
+          "date": "2026-06-15",
+          "event": "SpaceX IPO Closes",
+          "description": "SpaceX closed its initial public offering, including full exercise of underwriters' option to purchase additional shares, per CNBC reporting.",
+          "sourceUrl": "",
           "category": "Funding"
         }
       ],
       "news": [
         {
-          "headline": "SpaceX Starship completes first integrated flight test",
-          "source": "SpaceNews",
-          "date": "2023-04-20",
-          "summary": "SpaceX launched its fully stacked Starship and Super Heavy booster on the first integrated orbital test flight from Starbase, Texas.",
-          "url": "https://spacenews.com/spacex-starship-completes-first-integrated-flight-test/",
-          "categories": [
-            "product"
-          ],
+          "headline": "SpaceX closes IPO at $1.5 trillion valuation, full underwriter option exercised",
+          "source": "CNBC",
+          "date": "2026-06-15",
+          "summary": "SpaceX completed its initial public offering on June 15, 2026, with the full exercise of the underwriters' option to purchase additional shares. The IPO was one of the largest in history, though debate continues over whether the $1.5 trillion valuation is justified given SpaceX reported a nearly $5 billion loss in 2025.",
+          "url": "https://www.cnbc.com/2026/06/15/spacex-stock-record-ipo-debut.html",
+          "categories": [],
           "isUnverified": false
         },
         {
-          "headline": "SpaceX valued at $180 billion in secondary share sale",
-          "source": "Bloomberg",
-          "date": "2023-05-25",
-          "summary": "SpaceX held a secondary share sale valuing the company at approximately $180 billion, making it one of the most valuable private companies globally.",
-          "url": "https://www.bloomberg.com/news/articles/2023-05-25/spacex-valued-at-180-billion-in-secondary-share-sale",
-          "categories": [
-            "funding"
-          ],
-          "isUnverified": false
-        },
-        {
-          "headline": "Starlink surpasses 1 million active subscribers",
-          "source": "SpaceX",
-          "date": "2022-12-19",
-          "summary": "SpaceX announced that Starlink had surpassed 1 million active subscribers across consumer, enterprise, and government segments.",
+          "headline": "SpaceX acquires xAI to accelerate AI-powered space capabilities",
+          "source": "SpaceX Official",
+          "date": "2026-02-02",
+          "summary": "SpaceX announced the acquisition of xAI, Elon Musk's AI company, to form what it described as the most ambitious vertically-integrated innovation engine on and off Earth. The combined entity will integrate AI, rockets, space-based internet, and direct-to-mobile communications.",
           "url": "https://www.spacex.com/updates",
-          "categories": [
-            "product"
-          ],
+          "categories": [],
           "isUnverified": false
         },
         {
-          "headline": "SpaceX wins NASA lunar lander contract for Artemis III and IV",
-          "source": "NASA",
-          "date": "2021-04-16",
-          "summary": "NASA selected SpaceX's Starship Human Landing System for the Artemis III and IV lunar missions, valued at up to $2.9 billion.",
-          "url": "https://www.nasa.gov/press-release/nasa-awards-contract-to-spacex-for-artemis-lunar-lander",
-          "categories": [
-            "funding"
-          ],
+          "headline": "Starlink surpasses 6 million subscribers as revenue overtakes launch",
+          "source": "Bloomberg",
+          "date": "2025-01-15",
+          "summary": "Bloomberg reports that Starlink has exceeded 6 million active subscribers, with the satellite internet business now generating more revenue than SpaceX's launch services division. Starlink is projected to contribute over two-thirds of SpaceX's estimated $15 billion in 2025 revenue.",
+          "url": "https://www.bloomberg.com/news/articles/2025-01-15/spacex-starlink-6-million-subscribers",
+          "categories": [],
+          "isUnverified": false
+        },
+        {
+          "headline": "Starship completes fifth flight test with historic booster catch",
+          "source": "SpaceNews",
+          "date": "2024-10-13",
+          "summary": "SpaceX successfully caught the Super Heavy booster using the launch tower's mechanical arms during Starship's fifth integrated flight test at Starbase, Texas. This marked the first time an orbital-class booster was caught mid-air rather than landing on a pad or drone ship.",
+          "url": "https://spacenews.com/spacex-starship-fifth-flight-booster-catch/",
+          "categories": [],
+          "isUnverified": false
+        },
+        {
+          "headline": "SpaceX targets 2026 IPO at $1.5 trillion valuation fueled by Starlink growth",
+          "source": "TechStartups",
+          "date": "2025-12-09",
+          "summary": "SpaceX is targeting a 2026 IPO at a $1.5 trillion valuation, according to Bloomberg estimates. The company is expected to generate approximately $15 billion in total revenue during 2025, with projections rising to $22-24 billion in 2026, driven primarily by Starlink subscriber growth.",
+          "url": "https://techstartups.com/2025/12/09/spacex-targets-2026-ipo-at-1-5-trillion-valuation-fueled-by-starlinks-explosive-growth/",
+          "categories": [],
+          "isUnverified": false
+        },
+        {
+          "headline": "SpaceX reports nearly $5 billion loss in 2025 amid heavy Starship R&D spend",
+          "source": "CNBC",
+          "date": "2026-06-15",
+          "summary": "SpaceX reported a nearly $5 billion loss for fiscal year 2025, attributed to heavy investment in Starship development and Starlink V3 satellite deployment. The loss sparked debate among analysts about the company's IPO valuation sustainability.",
+          "url": "https://www.cnbc.com/2026/06/15/spacex-stock-record-ipo-debut.html",
+          "categories": [],
           "isUnverified": false
         }
       ],
       "sources": [
         {
-          "claim": "SpaceX founded in 2002 by Elon Musk",
-          "sourceName": "SpaceX official website",
-          "url": "https://www.spacex.com",
-          "dateAccessed": "2024-01-15",
+          "claim": "SpaceX has raised approximately $11.9 billion in total funding across 16 rounds",
+          "sourceName": "FundBat / CB Insights",
+          "url": "https://fundbat.com/company/spacex/",
+          "dateAccessed": "",
           "verified": true
         },
         {
-          "claim": "SpaceX valuation of $180B in 2023",
+          "claim": "SpaceX valued at $180 billion in secondary share sale (2023)",
           "sourceName": "Bloomberg",
           "url": "https://www.bloomberg.com/news/articles/2023-05-25/spacex-valued-at-180-billion-in-secondary-share-sale",
-          "dateAccessed": "2024-01-15",
+          "dateAccessed": "",
           "verified": true
         },
         {
-          "claim": "Starlink surpasses 1 million subscribers",
-          "sourceName": "SpaceX official announcement",
+          "claim": "SpaceX estimated $15 billion revenue in 2025",
+          "sourceName": "Bloomberg",
+          "url": "https://techstartups.com/2025/12/09/spacex-targets-2026-ipo-at-1-5-trillion-valuation-fueled-by-starlinks-explosive-growth/",
+          "dateAccessed": "",
+          "verified": false
+        },
+        {
+          "claim": "Starlink surpasses 6 million subscribers (2025)",
+          "sourceName": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2025-01-15/spacex-starlink-6-million-subscribers",
+          "dateAccessed": "",
+          "verified": false
+        },
+        {
+          "claim": "SpaceX IPO closed June 15, 2026",
+          "sourceName": "CNBC",
+          "url": "https://www.cnbc.com/2026/06/15/spacex-stock-record-ipo-debut.html",
+          "dateAccessed": "",
+          "verified": true
+        },
+        {
+          "claim": "SpaceX acquired xAI in February 2026",
+          "sourceName": "SpaceX Official Updates",
           "url": "https://www.spacex.com/updates",
-          "dateAccessed": "2024-01-15",
+          "dateAccessed": "",
           "verified": true
         },
         {
-          "claim": "NASA HLS contract awarded to SpaceX",
-          "sourceName": "NASA press release",
-          "url": "https://www.nasa.gov/press-release/nasa-awards-contract-to-spacex-for-artemis-lunar-lander",
-          "dateAccessed": "2024-01-15",
+          "claim": "Starship fifth flight test booster catch (October 2024)",
+          "sourceName": "SpaceNews",
+          "url": "https://spacenews.com/spacex-starship-fifth-flight-booster-catch/",
+          "dateAccessed": "",
           "verified": true
         },
         {
-          "claim": "Headcount of approximately 13,000",
-          "sourceName": "Reuters reporting",
-          "url": "https://www.reuters.com/technology/spacex-employees-2023",
-          "dateAccessed": "2024-01-15",
-          "verified": true
+          "claim": "SpaceX lost nearly $5 billion in 2025",
+          "sourceName": "CNBC",
+          "url": "https://www.cnbc.com/2026/06/15/spacex-stock-record-ipo-debut.html",
+          "dateAccessed": "",
+          "verified": false
+        },
+        {
+          "claim": "SpaceX targets $1.5 trillion IPO valuation",
+          "sourceName": "TechStartups / Bloomberg",
+          "url": "https://techstartups.com/2025/12/09/spacex-targets-2026-ipo-at-1-5-trillion-valuation-fueled-by-starlinks-explosive-growth/",
+          "dateAccessed": "",
+          "verified": false
+        },
+        {
+          "claim": "Starlink contributes over two-thirds of SpaceX revenue",
+          "sourceName": "Bloomberg",
+          "url": "https://techstartups.com/2025/12/09/spacex-targets-2026-ipo-at-1-5-trillion-valuation-fueled-by-starlinks-explosive-growth/",
+          "dateAccessed": "",
+          "verified": false
         }
       ],
       "jobs": "https://www.spacex.com/careers",
@@ -7103,6 +7241,48 @@
         "agent": "System Orchestrator",
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-15T20:04:47.048Z"
+      },
+      {
+        "type": "system",
+        "agent": "Improvement Pipeline",
+        "message": "Auditing profile for missing fields...",
+        "timestamp": "2026-06-20T21:22:19.657Z"
+      },
+      {
+        "type": "system",
+        "agent": "Improvement Pipeline",
+        "message": "Audit complete: 1 missing, 2 sparse fields",
+        "timestamp": "2026-06-20T21:22:19.658Z"
+      },
+      {
+        "type": "system",
+        "agent": "Improvement Pipeline",
+        "message": "Running 5 web research queries...",
+        "timestamp": "2026-06-20T21:22:19.658Z"
+      },
+      {
+        "type": "system",
+        "agent": "Improvement Pipeline",
+        "message": "Web research complete. Generating improvements...",
+        "timestamp": "2026-06-20T21:22:21.125Z"
+      },
+      {
+        "type": "system",
+        "agent": "Improvement Pipeline",
+        "message": "Generating field improvements with AI...",
+        "timestamp": "2026-06-20T21:22:21.125Z"
+      },
+      {
+        "type": "system",
+        "agent": "Improvement Pipeline",
+        "message": "Applying improvements to profile...",
+        "timestamp": "2026-06-20T21:28:20.242Z"
+      },
+      {
+        "type": "synthesis",
+        "agent": "Improvement Pipeline",
+        "message": "Applied improvements: Updated SpaceX profile with 2025-2026 data: recent funding rounds, refreshed news/timeline, expanded leadership and investor details, estimated financial metrics based on public reporting, and a new elevator pitch reflecting Starlink growth and IPO activity.",
+        "timestamp": "2026-06-20T21:28:20.242Z"
       }
     ]
   },

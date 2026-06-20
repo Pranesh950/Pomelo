@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { X, Upload, CheckSquare, Key, ShieldCheck } from "lucide-react";
 import { motion } from "motion/react";
 import { User } from "firebase/auth";
+import { collection, addDoc } from "firebase/firestore";
+import { db } from "../firebase";
 
 interface Props {
   onClose: () => void;
@@ -56,20 +58,13 @@ export default function MicroBusinessSubmissionForm({ onClose, onSubmitSuccess, 
     setError("");
 
     try {
-      const res = await fetch("/api/micro-suggestions", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...form,
-          submittedBy: currentUser?.uid || "",
-          submitterEmail: currentUser?.email || "",
-        }),
+      await addDoc(collection(db, "unapproved_micro_businesses"), {
+        ...form,
+        status: "pending",
+        submittedBy: currentUser?.uid || "",
+        submitterEmail: currentUser?.email || "",
+        createdAt: new Date().toISOString(),
       });
-
-      if (!res.ok) {
-        const err = await res.json();
-        throw new Error(err.error || "Submission failed");
-      }
 
       setSubmitted(true);
     } catch (err: any) {

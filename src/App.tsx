@@ -210,53 +210,34 @@ export default function App() {
     };
   }, [isAuthorisedEditor, showFlags]);
 
-  // Load micro suggestions for admin approval tab
+  // Load micro suggestions from Firestore for admin approval tab
   useEffect(() => {
     if (!isAuthorisedEditor) {
       setMicroSuggestions([]);
       return;
     }
 
-    let cancelled = false;
+    const q = query(collection(db, "unapproved_micro_businesses"));
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      const list = snapshot.docs.map(d => ({ id: d.id, ...d.data() as any }));
+      setMicroSuggestions(list);
+    }, (err) => {
+      console.error("Failed to load micro suggestions:", err);
+    });
 
-    const fetchMicroSuggestions = async () => {
-      try {
-        const res = await adminFetch("/api/micro-suggestions");
-        if (res.ok && !cancelled) {
-          const data = await res.json();
-          setMicroSuggestions(data);
-        }
-      } catch (err) {
-        console.error("Failed to load micro suggestions:", err);
-      }
-    };
-
-    fetchMicroSuggestions();
-    const interval = setInterval(fetchMicroSuggestions, 20000);
-
-    return () => {
-      cancelled = true;
-      clearInterval(interval);
-    };
+    return () => unsubscribe();
   }, [isAuthorisedEditor]);
 
-  // Load micro companies
+  // Load micro companies from Firestore
   useEffect(() => {
-    let cancelled = false;
-    const fetchMicro = async () => {
-      try {
-        const res = await fetch("/api/micro-companies");
-        if (res.ok && !cancelled) {
-          const data = await res.json();
-          setMicroCompanies(data);
-        }
-      } catch (err) {
-        console.error("Failed to load micro companies:", err);
-      }
-    };
-    fetchMicro();
-    const interval = setInterval(fetchMicro, 30000);
-    return () => { cancelled = true; clearInterval(interval); };
+    const q = query(collection(db, "micro_companies"));
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      const list = snapshot.docs.map(d => ({ id: d.id, ...d.data() as MicroCompany }));
+      setMicroCompanies(list);
+    }, (err) => {
+      console.error("Failed to load micro companies:", err);
+    });
+    return () => unsubscribe();
   }, []);
 
   const handleResolveFlag = async (flagId: string) => {
@@ -655,22 +636,48 @@ export default function App() {
     }).catch(() => {});
   };
 
-  // Approve a micro business application (creates micro company entry)
+  // Approve a micro business application (creates micro company entry in Firestore)
   const handleApproveMicroSuggestion = async (sug: any) => {
     if (!isAuthorisedEditor) return;
     setApprovingMicroIds(prev => [...prev, sug.id]);
     try {
-      const res = await adminFetch(`/api/micro-suggestions/${sug.id}/approve`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-      });
-      if (res.ok) {
-        const data = await res.json();
-        setMicroSuggestions(prev => prev.map(s => s.id === sug.id ? { ...s, status: "approved" } : s));
-        if (data.micro) {
-          setMicroCompanies(prev => [data.micro, ...prev]);
-        }
+      const mcName = (sug.name || "").trim();
+      const mcId = mcName.toLowerCase().replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-");
+      let finalId = mcId;
+      let count = 1;
+      while (microCompanies.some(m => m.id === finalId)) {
+        finalId = `${mcId}-${count}`;
+        count++;
       }
+
+      const micro: MicroCompany = {
+        id: finalId,
+        name: sug.name,
+        logoEmoji: sug.logoEmoji || "🚀",
+        launchDate: "",
+        status: "Active",
+        founderTwitter: sug.founderTwitter || "",
+        founderLinkedIn: sug.founderLinkedIn || "",
+        founderGithub: sug.founderGithub || "",
+        oneSentencePitch: sug.oneSentencePitch || "",
+        frontendBackend: sug.frontendBackend || "",
+        databaseHosting: sug.databaseHosting || "",
+        thirdPartyApis: sug.thirdPartyApis || "",
+        pmfIndicators: "",
+        launchHistory: "",
+        distributionChannels: "",
+        pricingModel: sug.pricingModel || "",
+        fundingType: sug.fundingType || "Self-Funded / Bootstrapped",
+        screenshotImage: sug.screenshotImage || "",
+        lastUpdated: new Date().toISOString(),
+        createdBy: currentUser?.email || "admin",
+      };
+
+      await setDoc(doc(db, "micro_companies", finalId), micro);
+      await deleteDoc(doc(db, "unapproved_micro_businesses", sug.id));
+
+      setMicroSuggestions(prev => prev.filter(s => s.id !== sug.id));
+      setMicroCompanies(prev => [micro, ...prev]);
     } catch (err) {
       console.error("Failed to approve micro suggestion:", err);
     } finally {
@@ -682,13 +689,8 @@ export default function App() {
   const handleRejectMicroSuggestion = async (sug: any) => {
     if (!isAuthorisedEditor) return;
     try {
-      const res = await adminFetch(`/api/micro-suggestions/${sug.id}/reject`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-      });
-      if (res.ok) {
-        setMicroSuggestions(prev => prev.map(s => s.id === sug.id ? { ...s, status: "rejected" } : s));
-      }
+      await deleteDoc(doc(db, "unapproved_micro_businesses", sug.id));
+      setMicroSuggestions(prev => prev.filter(s => s.id !== sug.id));
     } catch (err) {
       console.error("Failed to reject micro suggestion:", err);
     }
@@ -698,7 +700,7 @@ export default function App() {
   const handleDeleteMicroSuggestion = async (sug: any) => {
     if (!isAuthorisedEditor) return;
     try {
-      await adminFetch(`/api/micro-suggestions/${sug.id}`, { method: "DELETE" });
+      await deleteDoc(doc(db, "unapproved_micro_businesses", sug.id));
       setMicroSuggestions(prev => prev.filter(s => s.id !== sug.id));
     } catch (err) {
       console.error("Failed to delete micro suggestion:", err);
@@ -1164,11 +1166,9 @@ export default function App() {
                           onClick={async () => {
                             if (!confirm(`Delete "${selectedMicro.name}"?`)) return;
                             try {
-                              const res = await adminFetch(`/api/micro-companies/${selectedMicro.id}`, { method: "DELETE" });
-                              if (res.ok) {
-                                setMicroCompanies(prev => prev.filter(m => m.id !== selectedMicro.id));
-                                setSelectedMicroId(null);
-                              }
+                              await deleteDoc(doc(db, "micro_companies", selectedMicro.id));
+                              setMicroCompanies(prev => prev.filter(m => m.id !== selectedMicro.id));
+                              setSelectedMicroId(null);
                             } catch (err) {
                               console.error("Failed to delete:", err);
                             }
@@ -2116,10 +2116,8 @@ export default function App() {
                                   e.stopPropagation();
                                   if (!confirm(`Delete "${mc.name}"?`)) return;
                                   try {
-                                    const res = await adminFetch(`/api/micro-companies/${mc.id}`, { method: "DELETE" });
-                                    if (res.ok) {
-                                      setMicroCompanies(prev => prev.filter(m => m.id !== mc.id));
-                                    }
+                                    await deleteDoc(doc(db, "micro_companies", mc.id));
+                                    setMicroCompanies(prev => prev.filter(m => m.id !== mc.id));
                                   } catch (err) {
                                     console.error("Failed to delete:", err);
                                   }
