@@ -4126,6 +4126,58 @@ app.post("/api/startups/:id/improve", async (req, res) => {
     checkSection("Jobs URL", "profile.jobs", p.jobs);
     checkSection("Integration Ecosystem", "profile.integrationEcosystem", p.integrationEcosystem);
 
+    // ── Freshness / Recency Audit ──
+    const now = new Date();
+    const sixMonthsAgo = new Date(now.getTime() - 180 * 24 * 60 * 60 * 1000);
+
+    // Check when the profile was last updated
+    if (startup.lastUpdated) {
+      const lastUpdated = new Date(startup.lastUpdated);
+      if (lastUpdated < sixMonthsAgo) {
+        const monthsSince = Math.round((now.getTime() - lastUpdated.getTime()) / (30 * 24 * 60 * 60 * 1000));
+        audit.push({ section: "Last Updated", path: "lastUpdated", status: "stale", detail: `Profile last updated ${monthsSince} months ago — may be outdated` });
+      }
+    } else {
+      audit.push({ section: "Last Updated", path: "lastUpdated", status: "missing", detail: "No last updated date" });
+    }
+
+    // Check if news entries are stale (all older than 6 months)
+    if (p.news && Array.isArray(p.news) && p.news.length > 0) {
+      const allOld = p.news.every((n: any) => {
+        if (!n.date) return true;
+        const d = new Date(n.date);
+        return isNaN(d.getTime()) || d < sixMonthsAgo;
+      });
+      if (allOld) {
+        audit.push({ section: "News", path: "profile.news", status: "stale", detail: "All news entries are 6+ months old — needs recent updates" });
+      }
+    }
+
+    // Check if timeline entries are stale (all older than 6 months)
+    if (p.timeline && Array.isArray(p.timeline) && p.timeline.length > 0) {
+      const allOld = p.timeline.every((t: any) => {
+        if (!t.date) return true;
+        const d = new Date(t.date);
+        return isNaN(d.getTime()) || d < sixMonthsAgo;
+      });
+      if (allOld) {
+        audit.push({ section: "Timeline", path: "profile.timeline", status: "stale", detail: "All timeline entries are 6+ months old — needs recent milestones" });
+      }
+    }
+
+    // Check for staleness in funding rounds (all rounds older than 18 months)
+    if (p.fundingRounds && Array.isArray(p.fundingRounds) && p.fundingRounds.length > 0) {
+      const eighteenMonthsAgo = new Date(now.getTime() - 540 * 24 * 60 * 60 * 1000);
+      const allOld = p.fundingRounds.every((r: any) => {
+        if (!r.date) return true;
+        const d = new Date(r.date);
+        return isNaN(d.getTime()) || d < eighteenMonthsAgo;
+      });
+      if (allOld) {
+        audit.push({ section: "Funding Rounds", path: "profile.fundingRounds", status: "stale", detail: "All funding rounds are 18+ months old — possible newer rounds" });
+      }
+    }
+
     // Audit quickStats entries individually — filter out ones with empty or placeholder values
     if (p.quickStats && Array.isArray(p.quickStats)) {
       const badQuickStats = p.quickStats.filter((qs: any) => {
@@ -4186,6 +4238,12 @@ app.post("/api/startups/:id/improve", async (req, res) => {
       searchQueries.push(`${startup.name} headquarters employees stage`);
     }
 
+    // Always run a recency-focused search if any stale data was found
+    if (audit.some(a => a.status === "stale")) {
+      searchQueries.push(`${startup.name} 2025 2026 recent news updates funding`);
+      searchQueries.push(`${startup.name} latest developments announcements`);
+    }
+
     logProgress(`Running ${searchQueries.length} web research queries...`, 35);
     const webResults: string[] = await Promise.all(
       searchQueries.map(q =>
@@ -4223,21 +4281,22 @@ ${JSON.stringify(profileSnapshot, null, 2)}
 
 ${webContext ? `WEB RESEARCH DATA:\n${webContext}` : "No web research results available."}
 
-TASK: For each missing/incomplete field above, provide realistic, well-researched content. Follow these rules:
-1. Use web research data where available — do not fabricate specific numbers unless they are common knowledge
-2. For fields where no data exists, generate realistic but clearly labeled "estimated" content based on industry benchmarks and the company description
-3. Every array must have at least 3 real entries (competitiveMatrix, leadership, products, fundingRounds, etc.)
-4. For leadership: include CEO and at least 2 other executives
-5. For fundingRounds: include round type, amount (estimate if unknown), date, and lead investors
-6. For products: describe what the company builds with specific features
-7. For competitiveMatrix: list at least 4 real competitors with differentiators
-8. For marketSize: provide TAM/SAM/SOM estimates based on industry
-9. For news: generate at least 2 realistic recent news items
-10. For timeline: generate at least 3 key milestones
-11. For quickStats: provide at least 4 meaningful stats — EVERY entry MUST have a real "value" field. NEVER output placeholder values like "Unknown", "Undisclosed", "TBD", "N/A", or "NOT_FOUND". If data is uncertain, provide a reasonable estimate based on industry benchmarks and mark it with "verified: false".
-12. For techStack: list actual technologies the company likely uses
-13. DO NOT use generic phrases like "poised to disrupt", "game-changing", "revolutionary", "cutting-edge"
-14. Mark fields as "estimated: true" when values are inferred rather than verified
+TASK: For each missing/incomplete/stale field above, provide realistic, well-researched, UP-TO-DATE content. Follow these rules:
+1. PRIORITIZE RECENCY — use the most recent web research data available. For news, timeline, and funding rounds, prefer entries from 2025 and 2026. Flag old data as stale and replace it with current information.
+2. Use web research data where available — do not fabricate specific numbers unless they are common knowledge
+3. For fields where no data exists, generate realistic but clearly labeled "estimated" content based on industry benchmarks and the company description
+4. Every array must have at least 3 real entries (competitiveMatrix, leadership, products, fundingRounds, etc.)
+5. For leadership: include CEO and at least 2 other executives — check if leadership has changed recently
+6. For fundingRounds: include round type, amount (estimate if unknown), date, and lead investors — prefer recent rounds
+7. For products: describe what the company builds with specific features, including any recent product launches
+8. For competitiveMatrix: list at least 4 real competitors with differentiators — ensure competitor landscape is current
+9. For marketSize: provide TAM/SAM/SOM estimates based on latest industry data
+10. For news: generate at least 2 realistic RECENT news items from 2025 or 2026 — replace any stale entries
+11. For timeline: generate at least 3 key milestones including the most recent ones — extend rather than replace
+12. For quickStats: provide at least 4 meaningful stats — EVERY entry MUST have a real "value" field. NEVER output placeholder values like "Unknown", "Undisclosed", "TBD", "N/A", or "NOT_FOUND". If data is uncertain, provide a reasonable estimate based on industry benchmarks and mark it with "verified: false".
+13. For techStack: list actual technologies the company likely uses
+14. DO NOT use generic phrases like "poised to disrupt", "game-changing", "revolutionary", "cutting-edge"
+15. Mark fields as "estimated: true" when values are inferred rather than verified
 
 If improving "tagline" or "elevatorPitch": write a concise, specific, non-generic description of what the company actually does. The tagline should be a short one-sentence hook. The elevatorPitch should be 2-3 sentences.
 
