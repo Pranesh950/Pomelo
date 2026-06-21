@@ -2237,6 +2237,79 @@ export default function App() {
                 );
               })()}
 
+              {/* AI & Machine Learning — scrolling bar */}
+              {!isFilterActive && (() => {
+                const aiKeywords = ["ai", "machine learning", "deep learning", "intelligence", "vector database", "inference"];
+                const aiStartups = startups.filter(s => {
+                  const ind = (s.industry || "").toLowerCase();
+                  return aiKeywords.some(kw => ind.includes(kw));
+                });
+                if (aiStartups.length === 0) return null;
+                return (
+                  <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
+                    <div className="flex items-center justify-center mb-8">
+                      <div className="flex items-center gap-2">
+                        <Sparkles className="h-4 w-4 text-purple-500" />
+                        <h3 className="font-mono text-[10px] tracking-widest text-gray-500 text-center uppercase">
+                          AI AND MACHINE LEARNING
+                        </h3>
+                      </div>
+                    </div>
+                    <div className="relative overflow-hidden -mx-4 px-4">
+                      <style>{`
+                        @keyframes ai-scroll {
+                          0% { transform: translateX(0); }
+                          100% { transform: translateX(-50%); }
+                        }
+                        .ai-carousel-track {
+                          animation: ai-scroll 40s linear infinite;
+                        }
+                        .ai-carousel-track:hover {
+                          animation-play-state: paused;
+                        }
+                      `}</style>
+                      <div className="ai-carousel-track flex gap-4 w-max">
+                        {[...aiStartups, ...aiStartups].map((item, index) => (
+                          <div
+                            key={item.id + '-' + index}
+                            onClick={() => navigate('/startup/' + item.id)}
+                            className="shrink-0 w-56 group relative flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
+                          >
+                            <div className="p-3 flex flex-col gap-1.5">
+                              <h3 className="font-sans text-sm font-bold tracking-tight text-gray-900 group-hover:text-black transition-colors leading-tight">
+                                {item.name}
+                              </h3>
+                              {item.tagline && (
+                                <p className="text-[10px] font-sans text-gray-500 leading-snug line-clamp-2">
+                                  {item.tagline}
+                                </p>
+                              )}
+                              <div className="flex items-center gap-1.5 flex-wrap">
+                                {item.industry && (
+                                  <span className="text-[9px] font-mono uppercase tracking-wider text-gray-400 bg-[#f6f6ef] px-1.5 py-0.5 rounded-sm border border-[#e0e0d8]">
+                                    {item.industry}
+                                  </span>
+                                )}
+                                {item.profile?.header?.stage && (
+                                  <span className="text-[9px] font-mono uppercase tracking-wider text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded-sm">
+                                    {item.profile.header.stage}
+                                  </span>
+                                )}
+                                {item.location && (
+                                  <span className="text-[9px] font-mono text-gray-400">
+                                    {item.location}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
+
               {/* Recently Added Micro Businesses — hidden during search */}
               {!isFilterActive && (
               <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
