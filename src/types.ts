@@ -234,6 +234,7 @@ export interface MicroCompany {
   pricingModel: string;
   fundingType: string;
   screenshotImage?: string;
+  submitterEmail?: string;
   lastUpdated: string;
   createdBy?: string;
 }

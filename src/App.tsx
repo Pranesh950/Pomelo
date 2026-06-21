@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { useParams, useNavigate, useLocation } from "react-router-dom";
-import { Search, ArrowUp, Sparkles, BookOpen, Clock, AlertCircle, RefreshCw, HelpCircle, AlertTriangle, Flame, Star, ImageIcon, Building2, Rocket, ExternalLink, Plus, Edit3, Trash2, Github, Linkedin, Twitter } from "lucide-react";
+import { useParams, useNavigate, useLocation, useSearchParams } from "react-router-dom";
+import { Search, ArrowUp, Sparkles, BookOpen, Clock, AlertCircle, RefreshCw, HelpCircle, AlertTriangle, Flame, Star, ImageIcon, Building2, Rocket, ExternalLink, Plus, Edit3, Trash2, Github, Linkedin, Twitter, ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { Startup, PendingSubmission, MicroCompany } from "./types";
 import StartupArticle from "./components/StartupArticle";
@@ -70,24 +70,83 @@ const RECOGNIZED_SIZES = ["All", "Early Stage", "Micro", "Growth", "Scale-up"];
 const RECOGNIZED_CATEGORIES = [
   "All",
   "AI & Machine Learning",
-  "Robotics & Automation",
+  "Cloud & Infrastructure",
+  "Developer Tools",
   "Biotech & Life Sciences",
-  "Quantum Computing",
-  "CleanTech & Climate",
-  "DevTools & SaaS",
+  "Aerospace & Defense",
+  "Robotics & Automation",
   "FinTech",
-  "Cybersecurity"
+  "Cybersecurity",
+  "HR & Productivity",
+  "Creative & Design Tools",
+  "CleanTech & Climate",
+  "Quantum Computing",
 ];
+
+const RECOGNIZED_TYPES = ["All", "Startups", "Micro SaaS"];
+
+const CATEGORY_KEYWORDS: Record<string, string[]> = {
+  "AI & Machine Learning": ["ai", "machine learning", "deep learning", "intelligence", "vector database", "inference"],
+  "Cloud & Infrastructure": ["cloud computing", "cloud platform", "infrastructure", "cloud"],
+  "Developer Tools": ["developer tools", "devtools", "saas", "dev tool", "open source backend", "user management", "authentication"],
+  "Biotech & Life Sciences": ["biotech", "life science", "biology", "genomics", "life sciences"],
+  "Aerospace & Defense": ["aerospace", "defense", "space", "aviation"],
+  "Robotics & Automation": ["robot", "automation", "autonomous"],
+  "FinTech": ["fintech", "fin tech", "financial", "payments"],
+  "Cybersecurity": ["cyber", "security", "infosec"],
+  "HR & Productivity": ["hr tech", "human resources", "productivity", "workforce", "hr"],
+  "Creative & Design Tools": ["graphic design", "creative tools", "design", "creative"],
+  "CleanTech & Climate": ["clean", "climate", "energy", "renewable", "sustainable"],
+  "Quantum Computing": ["quantum"],
+};
 
 export default function App() {
   const { id: urlStartupId } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const [startups, setStartups] = useState<Startup[]>([]);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const [selectedSize, setSelectedSize] = useState("All");
+  const searchQuery = searchParams.get('q') || '';
+  const selectedCategory = searchParams.get('industry') || 'All';
+  const selectedSize = searchParams.get('stage') || 'All';
+  const selectedType = searchParams.get('type') || 'All';
+
+  const isFilterActive = !!(searchQuery || selectedCategory !== "All" || selectedSize !== "All" || selectedType !== "All");
+
+  function matchesStage(stageValue: string): boolean {
+    if (selectedSize === "All") return true;
+    const v = stageValue.toLowerCase();
+    const checks: Record<string, string[]> = {
+      "Early Stage": ["seed", "pre-seed", "angel", "pre revenue", "early stage vc"],
+      "Micro": ["micro", "solo", "bootstrapped", "side project"],
+      "Growth": ["series a", "series b", "growth"],
+      "Scale-up": ["series c", "series d", "series e", "series f", "series g", "series h", "series i", "series j", "late stage", "scale", "public"],
+    };
+    return checks[selectedSize]?.some(s => v.includes(s)) ?? false;
+  }
+
+  function updateFilter(key: string, value: string) {
+    setSearchParams(prev => {
+      const next = new URLSearchParams(prev);
+      if (!value || value === 'All') {
+        next.delete(key);
+      } else {
+        next.set(key, value);
+      }
+      return next;
+    }, { replace: true });
+  }
+
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!activeDropdown) return;
+    const handler = () => setActiveDropdown(null);
+    window.addEventListener('click', handler);
+    return () => window.removeEventListener('click', handler);
+  }, [activeDropdown]);
+
   const [selectedStartupId, setSelectedStartupId] = useState<string | null>(null);
   const [isSubmitOpen, setIsSubmitOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -153,34 +212,22 @@ export default function App() {
   const [showMicroApprovals, setShowMicroApprovals] = useState(false);
   const [approvingMicroIds, setApprovingMicroIds] = useState<string[]>([]);
 
-  // Load pending submissions from server for admin
+  // Load pending submissions from Firestore for admin
   useEffect(() => {
     if (!isAuthorisedEditor) {
       setPendingSubmissions([]);
       return;
     }
 
-    let cancelled = false;
+    const q = query(collection(db, "suggestions"));
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      const list: PendingSubmission[] = snapshot.docs.map(d => d.data() as PendingSubmission);
+      setPendingSubmissions(list);
+    }, (err) => {
+      console.error("Failed to load suggestions:", err);
+    });
 
-    const fetchSuggestions = async () => {
-      try {
-        const res = await fetch("/api/suggestions");
-        if (res.ok && !cancelled) {
-          const data = await res.json();
-          setPendingSubmissions(data);
-        }
-      } catch (err) {
-        console.error("Failed to load pending submissions:", err);
-      }
-    };
-
-    fetchSuggestions();
-    const interval = setInterval(fetchSuggestions, 20000);
-
-    return () => {
-      cancelled = true;
-      clearInterval(interval);
-    };
+    return () => unsubscribe();
   }, [isAuthorisedEditor]);
 
   useEffect(() => {
@@ -440,71 +487,70 @@ export default function App() {
   // Filter listings based on category selection & search input
   const filteredStartups = startups.filter((startup) => {
     const query = searchQuery.toLowerCase().trim();
+    const industry = (startup.industry || "").toLowerCase();
     
     // Category check
     const matchesCategory = selectedCategory === "All" || 
-      startup.industry.toLowerCase().includes(selectedCategory.toLowerCase()) ||
-      (selectedCategory === "Biotech & Life Sciences" && (startup.industry.toLowerCase().includes("biotech") || startup.industry.toLowerCase().includes("life sci") || startup.industry.toLowerCase().includes("science"))) ||
-      (selectedCategory === "Robotics & Automation" && (startup.industry.toLowerCase().includes("robot") || startup.industry.toLowerCase().includes("automat"))) ||
-      (selectedCategory === "CleanTech & Climate" && (startup.industry.toLowerCase().includes("clean") || startup.industry.toLowerCase().includes("climat") || startup.industry.toLowerCase().includes("energy"))) ||
-      (selectedCategory === "AI & Machine Learning" && (startup.industry.toLowerCase().includes("ai") || startup.industry.toLowerCase().includes("machine") || startup.industry.toLowerCase().includes("intelligence") || startup.industry.toLowerCase().includes("learning")));
+      industry.includes(selectedCategory.toLowerCase()) ||
+      (CATEGORY_KEYWORDS[selectedCategory]?.some(kw => industry.includes(kw)) ?? false);
 
     if (!matchesCategory) return false;
 
     // Size check
-    const stage = (startup.profile?.header?.stage || "").toLowerCase();
-    const matchesSize = selectedSize === "All" ||
-      (selectedSize === "Early Stage" && ["seed", "pre-seed", "angel", "pre revenue"].some(s => stage.includes(s))) ||
-      (selectedSize === "Micro" && ["micro", " solo", "bootstrapped", "side project"].some(s => stage.includes(s))) ||
-      (selectedSize === "Growth" && ["series a", "series b", "growth"].some(s => stage.includes(s))) ||
-      (selectedSize === "Scale-up" && ["series c", "series d", "late stage", "scale"].some(s => stage.includes(s)));
-    if (!matchesSize) return false;
+    if (!matchesStage(startup.profile?.header?.stage || "")) return false;
 
     if (!query) return true;
 
     return (
-      startup.name.toLowerCase().includes(query) ||
-      startup.industry.toLowerCase().includes(query) ||
-      startup.tagline.toLowerCase().includes(query) ||
-      startup.elevatorPitch.toLowerCase().includes(query)
+      (startup.name || "").toLowerCase().includes(query) ||
+      industry.includes(query) ||
+      (startup.tagline || "").toLowerCase().includes(query) ||
+      (startup.elevatorPitch || "").toLowerCase().includes(query)
     );
   });
 
   // Sort startups by lastUpdated (newest first) for the sliding bar
   const sortedStartups = [...startups].sort((a, b) => new Date(b.lastUpdated).getTime() - new Date(a.lastUpdated).getTime());
 
-  // Filter micro companies by search query
-  const filteredMicros = searchQuery
+  // Filtered micro companies (only when Micro SaaS type is selected)
+  const filteredMicroCompanies = selectedType === "Micro SaaS"
     ? microCompanies.filter(mc => {
-        const q = searchQuery.toLowerCase();
-        return mc.name.toLowerCase().includes(q) ||
-          mc.oneSentencePitch.toLowerCase().includes(q) ||
-          mc.frontendBackend.toLowerCase().includes(q) ||
-          mc.thirdPartyApis.toLowerCase().includes(q);
+        // Text search
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          const matchesText = mc.name.toLowerCase().includes(q) ||
+            mc.oneSentencePitch.toLowerCase().includes(q) ||
+            mc.frontendBackend.toLowerCase().includes(q) ||
+            mc.thirdPartyApis.toLowerCase().includes(q);
+          if (!matchesText) return false;
+        }
+
+        // Industry check — search micro's text fields for category keywords
+        if (selectedCategory !== "All") {
+          const mcText = (mc.name + " " + mc.oneSentencePitch + " " + (mc.frontendBackend || "") + " " + (mc.thirdPartyApis || "") + " " + (mc.databaseHosting || "")).toLowerCase();
+          const matchesIndustry = mcText.includes(selectedCategory.toLowerCase()) ||
+            (CATEGORY_KEYWORDS[selectedCategory]?.some(kw => mcText.includes(kw)) ?? false);
+          if (!matchesIndustry) return false;
+        }
+
+        // Stage check — map micro's status to stage keywords
+        if (selectedSize !== "All" && !matchesStage(mc.status || "")) return false;
+
+        return true;
       })
     : [];
 
-  // Display items: search results or recently added startups
-  const displayItems: any[] = (searchQuery || selectedCategory !== "All")
-    ? [
-        ...filteredStartups.map(s => {
+  // Display items: search results (startups only) or recently added startups
+  const displayItems: any[] = isFilterActive
+    ? selectedType === "Micro SaaS"
+      ? filteredMicroCompanies
+      : filteredStartups.map(s => {
           const t = (trending as any[]).find(t => t.id === s.id);
           return { ...s, starCount: t?.starCount ?? 0, trendingScore: t?.trendingScore ?? 0 };
-        }),
-        ...filteredMicros.map(mc => ({
-          id: mc.id,
-          name: (mc.logoEmoji || "🚀") + " " + mc.name,
-          tagline: mc.oneSentencePitch,
-          industry: "Micro SaaS",
-          profile: { header: { stage: mc.status || "Active" } },
-          location: mc.fundingType || "Bootstrapped",
-          screenshotImage: mc.screenshotImage,
-          _isMicro: true,
-        }))
-      ]
+        })
     : sortedStartups;
 
-  // Top 10 most recent for the carousel (only when not searching)
+  // Top 10 most recent for the carousel (only when not filtering)
   const recentStartups = sortedStartups.slice(0, 10);
 
   const handleCreateSuccess = (newStartup: Startup) => {
@@ -575,12 +621,12 @@ export default function App() {
       new Promise<void>(resolve => setTimeout(() => resolve(), 10000))
     ]);
 
-    // Mark as generating on server
-    await adminFetch(`/api/suggestions/${pending.id}/approve`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ approvedBy: currentUser.email })
-    }).catch(() => {});
+    // Mark as generating in Firestore
+    await setDoc(doc(db, "suggestions", pending.id), {
+      status: "generating",
+      approvedBy: currentUser.email,
+      approvedAt: new Date().toISOString()
+    }, { merge: true }).catch(() => {});
 
     try {
       const response = await fetch("/api/startups", {
@@ -622,18 +668,16 @@ export default function App() {
 
   // Delete a failed submission
   const handleDeleteSuggestion = async (pending: PendingSubmission) => {
-    await adminFetch(`/api/suggestions/${pending.id}`, { method: "DELETE" }).catch(() => {});
+    await deleteDoc(doc(db, "suggestions", pending.id)).catch(() => {});
     setPendingSubmissions(prev => prev.filter(s => s.id !== pending.id));
   };
 
   // Reject a pending submission
   const handleRejectSubmission = async (pending: PendingSubmission) => {
     if (!isAuthorisedEditor) return;
-    await adminFetch(`/api/suggestions/${pending.id}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ status: "rejected" })
-    }).catch(() => {});
+    await setDoc(doc(db, "suggestions", pending.id), {
+      status: "rejected"
+    }, { merge: true }).catch(() => {});
   };
 
   // Approve a micro business application (creates micro company entry in Firestore)
@@ -669,6 +713,7 @@ export default function App() {
         pricingModel: sug.pricingModel || "",
         fundingType: sug.fundingType || "Self-Funded / Bootstrapped",
         screenshotImage: sug.screenshotImage || "",
+        submitterEmail: sug.submitterEmail || "",
         lastUpdated: new Date().toISOString(),
         createdBy: currentUser?.email || "admin",
       };
@@ -831,7 +876,6 @@ export default function App() {
             <button
               onClick={() => {
                 navigate('/');
-                setSearchQuery("");
                 setStreamingTempIds([]);
                 setMinimizedTempIds([]);
                 setShowApprovals(false);
@@ -1106,14 +1150,13 @@ export default function App() {
                     } catch (e) {
                       console.error("Firestore save failed:", e);
                     }
-                    // Mark suggestion as completed
+                    // Mark suggestion as completed in Firestore
                     const pendingId = tempIdToPendingIdRef.current.get(tempId);
                     if (pendingId) {
-                      await adminFetch(`/api/suggestions/${pendingId}`, {
-                        method: "PUT",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ status: "completed", startupId: profile.id })
-                      }).catch(() => {});
+                      await setDoc(doc(db, "suggestions", pendingId), {
+                        status: "completed",
+                        startupId: profile.id
+                      }, { merge: true }).catch(() => {});
                       tempIdToPendingIdRef.current.delete(tempId);
                     }
                     setStreamingTempIds(prev => prev.filter(id => id !== tempId));
@@ -1287,6 +1330,9 @@ export default function App() {
 
                   <div className="mt-8 pt-4 border-t border-[#e0e0d8] text-[10px] font-mono text-gray-400">
                     Last updated: {new Date(selectedMicro.lastUpdated).toLocaleDateString()}
+                    {isAuthorisedEditor && selectedMicro.submitterEmail && (
+                      <span className="ml-4">· Submitted by: {selectedMicro.submitterEmail}</span>
+                    )}
                   </div>
                 </div>
               </div>
@@ -1301,8 +1347,7 @@ export default function App() {
               <StartupArticle
                 startup={selectedStartup}
                 onBack={() => {
-                  navigate('/');
-                  setSearchQuery("");
+                  navigate(-1);
                 }}
                 onDelete={handleDeleteSuccess}
                 onUpdate={handleRefineSuccess}
@@ -1314,7 +1359,7 @@ export default function App() {
             <div className="flex flex-col items-center pt-12 md:pt-20">
               
               {/* Elegant Header Pairings — hidden during search */}
-              {!searchQuery && (
+              {!isFilterActive && (
                 <header className="text-center select-none mb-8">
                   <h1 className="font-sans text-4xl font-black tracking-tight text-black md:text-5xl leading-none">
                     StartupWiki
@@ -1333,34 +1378,31 @@ export default function App() {
                     type="text"
                     placeholder="Search startup name, industry, pitch details..."
                     value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onChange={(e) => updateFilter('q', e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && searchQuery.trim()) {
+                        const matched = filteredStartups[0];
+                        if (matched) {
+                          navigate('/startup/' + matched.id);
+                        } else {
+                          setPrefilledSubName(searchQuery);
+                          setIsSubmitOpen(true);
+                        }
+                      }
+                    }}
                     className="w-full bg-transparent py-3 pl-11 pr-20 text-sm text-gray-950 outline-none"
                     id="main-search-input"
                   />
                   {searchQuery ? (
                     <button
-                      onClick={() => setSearchQuery("")}
+                      onClick={() => updateFilter('q', '')}
                       className="absolute right-2 px-3 py-1.5 text-gray-400 hover:text-black rounded-sm text-xs font-mono font-bold transition-all"
                     >
                       CLEAR
                     </button>
-                  ) : (
-                    <button
-                      onClick={() => {
-                        const matched = filteredStartups[0];
-                        if (matched) {
-                          navigate('/startup/' + matched.id);
-                        } else if (searchQuery.trim().length > 0) {
-                          setIsSubmitOpen(true);
-                        }
-                      }}
-                      className="absolute right-2 px-3 py-1.5 bg-black/5 text-black hover:bg-black hover:text-white rounded-sm text-xs font-mono font-bold transition-all"
-                    >
-                      SEARCH
-                    </button>
-                  )}
+                  ) : null}
                 </div>
-                {!searchQuery && (
+                {!isFilterActive && (
                   <div className="flex justify-center mt-3">
                     <button
                       onClick={() => {
@@ -1383,7 +1425,7 @@ export default function App() {
               </div>
 
               {/* Submit Startup Button & Add Micro Business — hidden during search */}
-              {!searchQuery && (
+              {!isFilterActive && (
                 <div className="mt-8 flex justify-center text-center gap-3">
                   <button
                     onClick={() => {
@@ -1406,7 +1448,7 @@ export default function App() {
               )}
 
               {/* Admin Tabs: Directory / Approvals — hidden during search */}
-              {isAuthorisedEditor && !searchQuery && (
+              {isAuthorisedEditor && !isFilterActive && (
                 <div className="mt-6 flex items-center justify-center gap-1 border border-[#e0e0d8] rounded-sm bg-white flex-wrap">
                   <button
                     onClick={() => { setShowApprovals(false); setShowFlags(false); setShowNoBanner(false); setShowMicroApprovals(false); }}
@@ -1820,10 +1862,12 @@ export default function App() {
                 <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
                   <div className="flex flex-col items-center justify-center gap-2 mb-8">
                     <div className="flex items-center gap-2">
-                      {searchQuery ? <Search className="h-4 w-4 text-gray-500" /> : <Flame className="h-4 w-4 text-orange-500" />}
+                      {isFilterActive ? <Search className="h-4 w-4 text-gray-500" /> : <Flame className="h-4 w-4 text-orange-500" />}
                       <h3 className="font-mono text-[10px] tracking-widest text-gray-500 text-center uppercase">
-                        {searchQuery
-                          ? `SEARCH RESULTS (${displayItems.length})`
+                        {isFilterActive
+                          ? selectedType === "Micro SaaS"
+                            ? `MICRO SAAS RESULTS (${displayItems.length})`
+                            : `SEARCH RESULTS (${displayItems.length})`
                           : `RECENTLY ADDED`}
                       </h3>
                     </div>
@@ -1839,36 +1883,102 @@ export default function App() {
                     )}
                   </div>
 
-                  {/* Category & Size filters - only visible during search */}
-                  {searchQuery && (
-                    <div className="mb-8 flex flex-wrap justify-center gap-2 px-4 max-w-4xl mx-auto">
-                      {RECOGNIZED_SIZES.map((size) => (
-                        <button
-                          key={size}
-                          onClick={() => setSelectedSize(size)}
-                          className={`px-3.5 py-1.5 rounded-full text-[10px] font-mono tracking-wider uppercase font-bold transition-all border cursor-pointer ${
-                            selectedSize === size
-                              ? "bg-black border-black text-white hover:bg-neutral-800"
-                              : "bg-[#f6f6ef]/85 hover:bg-[#f6f6ef] border-[#e0e0d8] text-gray-500 hover:text-black hover:border-gray-400"
-                          }`}
-                        >
-                          {size}
-                        </button>
-                      ))}
-                      {RECOGNIZED_CATEGORIES.map((cat) => (
-                        <button
-                          key={cat}
-                          onClick={() => setSelectedCategory(cat)}
-                          className={`px-3.5 py-1.5 rounded-full text-[10px] font-mono tracking-wider uppercase font-bold transition-all border cursor-pointer ${
-                            selectedCategory === cat
-                              ? "bg-black border-black text-white hover:bg-neutral-800"
-                              : "bg-[#f6f6ef]/85 hover:bg-[#f6f6ef] border-[#e0e0d8] text-gray-500 hover:text-black hover:border-gray-400"
-                          }`}
-                        >
-                          {cat}
-                        </button>
-                      ))}
+                  {/* Filter dropdowns — only visible during search */}
+                  {isFilterActive && (
+                  <div className="mb-8 flex flex-wrap justify-center gap-2 px-4 max-w-4xl mx-auto">
+                    <div className="relative">
+                      <button
+                        onClick={(e) => { e.stopPropagation(); setActiveDropdown(activeDropdown === 'type' ? null : 'type'); }}
+                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-[10px] font-mono tracking-wider uppercase font-bold border transition-all cursor-pointer ${
+                          selectedType !== "All"
+                            ? "bg-black border-black text-white"
+                            : "bg-[#f6f6ef]/85 hover:bg-[#f6f6ef] border-[#e0e0d8] text-gray-500 hover:text-black"
+                        }`}
+                      >
+                        {selectedType}
+                        <ChevronDown className="h-3 w-3" />
+                      </button>
+                      {activeDropdown === 'type' && (
+                        <div className="absolute top-full left-0 mt-1 z-20 bg-white border border-[#e0e0d8] rounded-sm shadow-lg min-w-[130px]">
+                          {RECOGNIZED_TYPES.map(t => (
+                            <button
+                              key={t}
+                              onClick={() => { updateFilter('type', t); setActiveDropdown(null); }}
+                              className={`block w-full text-left px-3 py-1.5 text-[10px] font-mono tracking-wider uppercase font-bold transition-all cursor-pointer ${
+                                selectedType === t
+                                  ? 'bg-black text-white'
+                                  : 'text-gray-500 hover:bg-[#f6f6ef] hover:text-black'
+                              }`}
+                            >
+                              {t}
+                            </button>
+                          ))}
+                        </div>
+                      )}
                     </div>
+
+                    <div className="relative">
+                      <button
+                        onClick={(e) => { e.stopPropagation(); setActiveDropdown(activeDropdown === 'industry' ? null : 'industry'); }}
+                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-[10px] font-mono tracking-wider uppercase font-bold border transition-all cursor-pointer ${
+                          selectedCategory !== "All"
+                            ? "bg-black border-black text-white"
+                            : "bg-[#f6f6ef]/85 hover:bg-[#f6f6ef] border-[#e0e0d8] text-gray-500 hover:text-black"
+                        }`}
+                      >
+                        {selectedCategory === "All" ? "Industry" : selectedCategory}
+                        <ChevronDown className="h-3 w-3" />
+                      </button>
+                      {activeDropdown === 'industry' && (
+                        <div className="absolute top-full left-0 mt-1 z-20 bg-white border border-[#e0e0d8] rounded-sm shadow-lg min-w-[160px] max-h-[240px] overflow-y-auto">
+                          {RECOGNIZED_CATEGORIES.map(cat => (
+                            <button
+                              key={cat}
+                              onClick={() => { updateFilter('industry', cat); setActiveDropdown(null); }}
+                              className={`block w-full text-left px-3 py-1.5 text-[10px] font-mono tracking-wider uppercase font-bold transition-all cursor-pointer ${
+                                selectedCategory === cat
+                                  ? 'bg-black text-white'
+                                  : 'text-gray-500 hover:bg-[#f6f6ef] hover:text-black'
+                              }`}
+                            >
+                              {cat}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="relative">
+                      <button
+                        onClick={(e) => { e.stopPropagation(); setActiveDropdown(activeDropdown === 'stage' ? null : 'stage'); }}
+                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-[10px] font-mono tracking-wider uppercase font-bold border transition-all cursor-pointer ${
+                          selectedSize !== "All"
+                            ? "bg-black border-black text-white"
+                            : "bg-[#f6f6ef]/85 hover:bg-[#f6f6ef] border-[#e0e0d8] text-gray-500 hover:text-black"
+                        }`}
+                      >
+                        {selectedSize === "All" ? "Stage" : selectedSize}
+                        <ChevronDown className="h-3 w-3" />
+                      </button>
+                      {activeDropdown === 'stage' && (
+                        <div className="absolute top-full left-0 mt-1 z-20 bg-white border border-[#e0e0d8] rounded-sm shadow-lg min-w-[130px]">
+                          {RECOGNIZED_SIZES.map(size => (
+                            <button
+                              key={size}
+                              onClick={() => { updateFilter('stage', size); setActiveDropdown(null); }}
+                              className={`block w-full text-left px-3 py-1.5 text-[10px] font-mono tracking-wider uppercase font-bold transition-all cursor-pointer ${
+                                selectedSize === size
+                                  ? 'bg-black text-white'
+                                  : 'text-gray-500 hover:bg-[#f6f6ef] hover:text-black'
+                              }`}
+                            >
+                              {size}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
                   )}
 
                   {isLoading ? (
@@ -1876,12 +1986,49 @@ export default function App() {
                       <RefreshCw className="h-5 w-5 animate-spin mb-3 text-black" />
                       <p className="text-xs font-mono">RETRIEVING FROM DIRECTORY ARCHIVES...</p>
                     </div>
-                  ) : searchQuery ? (
+                  ) : isFilterActive && selectedType === "Micro SaaS" ? (
                     <div className="flex flex-wrap justify-center gap-4 px-4 max-w-5xl mx-auto">
-                      {displayItems.map((item) => (
+                      {displayItems.map((mc: any) => (
+                        <div
+                          key={mc.id}
+                          onClick={() => setSelectedMicroId(mc.id)}
+                          className="shrink-0 w-56 group flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
+                        >
+                          {mc.screenshotImage && (
+                            <div className="h-28 overflow-hidden bg-gray-50 border-b border-[#e0e0d8]">
+                              <img src={mc.screenshotImage} alt={mc.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                            </div>
+                          )}
+                          <div className="p-3 flex flex-col gap-1.5">
+                            <h3 className="font-sans text-sm font-bold tracking-tight text-gray-900 group-hover:text-black transition-colors leading-tight">
+                              {mc.logoEmoji} {mc.name}
+                            </h3>
+                            {mc.oneSentencePitch && (
+                              <p className="text-[10px] font-sans text-gray-500 leading-snug line-clamp-2">
+                                {mc.oneSentencePitch}
+                              </p>
+                            )}
+                            <div className="flex items-center gap-1.5 flex-wrap">
+                              <span className="text-[9px] font-mono uppercase tracking-wider text-gray-400 bg-[#f6f6ef] px-1.5 py-0.5 rounded-sm border border-[#e0e0d8]">
+                                Micro SaaS
+                              </span>
+                              <span className="text-[9px] font-mono uppercase tracking-wider text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded-sm">
+                                {mc.status || "Active"}
+                              </span>
+                              <span className="text-[9px] font-mono text-gray-400">
+                                {mc.fundingType || "Bootstrapped"}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : isFilterActive ? (
+                    <div className="flex flex-wrap justify-center gap-4 px-4 max-w-5xl mx-auto">
+                      {displayItems.map((item: any) => (
                         <div
                           key={item.id}
-                          onClick={() => item._isMicro ? setSelectedMicroId(item.id) : navigate('/startup/' + item.id)}
+                          onClick={() => navigate('/startup/' + item.id)}
                           className="shrink-0 w-56 group flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
                         >
                           {item.screenshotImage && (
@@ -1929,7 +2076,7 @@ export default function App() {
                           100% { transform: translateX(-50%); }
                         }
                         .carousel-track {
-                          animation: scroll ${Math.max(recentStartups.length * 4, 20)}s linear infinite;
+                          animation: scroll 40s linear infinite;
                         }
                         .carousel-track:hover {
                           animation-play-state: paused;
@@ -1977,39 +2124,41 @@ export default function App() {
                     }
                     return null;
                   })()}
-                  {displayItems.length === 0 && (
-                    /* EMPTY STATE */
+                  {isFilterActive && displayItems.length === 0 && (
                     <div className="mx-auto max-w-md rounded-sm border border-[#e0e0d8] bg-white p-8 text-center" id="empty-state-card">
                       <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-sm bg-[#f6f6ef] border border-[#e0e0d8]">
-                        {searchQuery ? <BookOpen className="h-4 w-4 text-gray-400" /> : <Flame className="h-4 w-4 text-gray-400" />}
+                        <BookOpen className="h-4 w-4 text-gray-400" />
                       </div>
-
-                      {searchQuery ? (
+                      {selectedType === "Micro SaaS" ? (
                         <div>
                           <h4 className="font-sans font-bold text-sm text-gray-900">
-                            No matches found for "{searchQuery}"
+                            {searchQuery ? `No micro SaaS matches for "${searchQuery}"` : "No Micro SaaS Companies"}
                           </h4>
                           <p className="mt-1.5 text-xs text-gray-500 leading-relaxed font-sans">
-                            Be the wiki contributor who profiles this venture! Submit a short pitch and our editor will draft a comprehensive article.
+                            {searchQuery ? "Try a different search term or clear your filters." : "No micro companies match the current filters."}
                           </p>
-                          <button
-                            onClick={() => {
-                              setPrefilledSubName(searchQuery);
-                              setIsSubmitOpen(true);
-                            }}
-                            className="mt-5 rounded-sm bg-black hover:bg-gray-900 px-5 py-2.5 text-xs font-mono font-semibold tracking-wider text-white active:scale-95 transition-all inline-flex items-center gap-2 cursor-pointer"
-                          >
-                            Suggest Startup "{searchQuery.toUpperCase()}"
-                          </button>
                         </div>
                       ) : (
                         <div>
-                          <h4 className="font-sans font-semibold text-sm text-gray-900">
-                            No Startups Yet
+                          <h4 className="font-sans font-bold text-sm text-gray-900">
+                            {searchQuery ? `No matches found for "${searchQuery}"` : "No Startups Found"}
                           </h4>
-                          <p className="mt-1.5 text-xs text-[#1a1a1a] leading-relaxed font-sans">
-                            No recently added startups. Be the first to suggest one!
+                          <p className="mt-1.5 text-xs text-gray-500 leading-relaxed font-sans">
+                            {searchQuery
+                              ? "Be the wiki contributor who profiles this venture! Submit a short pitch and our editor will draft a comprehensive article."
+                              : "No startups match the current filters. Try adjusting your selection."}
                           </p>
+                          {searchQuery && (
+                            <button
+                              onClick={() => {
+                                setPrefilledSubName(searchQuery);
+                                setIsSubmitOpen(true);
+                              }}
+                              className="mt-5 rounded-sm bg-black hover:bg-gray-900 px-5 py-2.5 text-xs font-mono font-semibold tracking-wider text-white active:scale-95 transition-all inline-flex items-center gap-2 cursor-pointer"
+                            >
+                              Suggest Startup "{searchQuery.toUpperCase()}"
+                            </button>
+                          )}
                         </div>
                       )}
                     </div>
@@ -2017,8 +2166,79 @@ export default function App() {
                 </div>
               )}
 
-              {/* Recently Added Micro Businesses */}
-              {!searchQuery && (
+              {/* Popular Companies — scrolling bar */}
+              {!isFilterActive && (() => {
+                const popularIds = ["anthropic", "arcade-ai", "clerk", "anduril", "vercel"];
+                const popularStartups = startups.filter(s => popularIds.includes(s.id));
+                const sortedPopular = popularIds.map(id => popularStartups.find(s => s.id === id)).filter(Boolean) as Startup[];
+                if (sortedPopular.length === 0) return null;
+                return (
+                  <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
+                    <div className="flex items-center justify-center mb-8">
+                      <div className="flex items-center gap-2">
+                        <Star className="h-4 w-4 text-yellow-500" />
+                        <h3 className="font-mono text-[10px] tracking-widest text-gray-500 text-center uppercase">
+                          POPULAR
+                        </h3>
+                      </div>
+                    </div>
+                    <div className="relative overflow-hidden -mx-4 px-4">
+                      <style>{`
+                        @keyframes popular-scroll {
+                          0% { transform: translateX(0); }
+                          100% { transform: translateX(-50%); }
+                        }
+                        .popular-carousel-track {
+                          animation: popular-scroll 40s linear infinite;
+                        }
+                        .popular-carousel-track:hover {
+                          animation-play-state: paused;
+                        }
+                      `}</style>
+                      <div className="popular-carousel-track flex gap-4 w-max">
+                        {[...sortedPopular, ...sortedPopular].map((item, index) => (
+                          <div
+                            key={item.id + '-' + index}
+                            onClick={() => navigate('/startup/' + item.id)}
+                            className="shrink-0 w-56 group relative flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
+                          >
+                            <div className="p-3 flex flex-col gap-1.5">
+                              <h3 className="font-sans text-sm font-bold tracking-tight text-gray-900 group-hover:text-black transition-colors leading-tight">
+                                {item.name}
+                              </h3>
+                              {item.tagline && (
+                                <p className="text-[10px] font-sans text-gray-500 leading-snug line-clamp-2">
+                                  {item.tagline}
+                                </p>
+                              )}
+                              <div className="flex items-center gap-1.5 flex-wrap">
+                                {item.industry && (
+                                  <span className="text-[9px] font-mono uppercase tracking-wider text-gray-400 bg-[#f6f6ef] px-1.5 py-0.5 rounded-sm border border-[#e0e0d8]">
+                                    {item.industry}
+                                  </span>
+                                )}
+                                {item.profile?.header?.stage && (
+                                  <span className="text-[9px] font-mono uppercase tracking-wider text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded-sm">
+                                    {item.profile.header.stage}
+                                  </span>
+                                )}
+                                {item.location && (
+                                  <span className="text-[9px] font-mono text-gray-400">
+                                    {item.location}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
+
+              {/* Recently Added Micro Businesses — hidden during search */}
+              {!isFilterActive && (
               <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
                 <div className="flex items-center justify-between mb-8">
                   <div className="flex items-center gap-2">
@@ -2055,7 +2275,7 @@ export default function App() {
                         100% { transform: translateX(-50%); }
                       }
                       .micro-carousel-track {
-                        animation: micro-scroll ${Math.max(microCompanies.length * 1.2, 6)}s linear infinite;
+                        animation: micro-scroll 40s linear infinite;
                       }
                       .micro-carousel-track:hover {
                         animation-play-state: paused;
@@ -2101,6 +2321,11 @@ export default function App() {
                                 {mc.fundingType || "Bootstrapped"}
                               </span>
                             </div>
+                            {isAuthorisedEditor && mc.submitterEmail && (
+                              <div className="mt-1.5 text-[8px] font-mono text-gray-400 truncate" title={mc.submitterEmail}>
+                                Submitted by: {mc.submitterEmail}
+                              </div>
+                            )}
                           </div>
                           {isAuthorisedEditor && (
                             <div className="absolute top-1 right-1 flex gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">

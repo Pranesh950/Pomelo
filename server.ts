@@ -3500,6 +3500,7 @@ app.put("/api/micro-suggestions/:id/approve", requireAdmin, (req, res) => {
     pricingModel: sug.pricingModel,
     fundingType: sug.fundingType,
     screenshotImage: sug.screenshotImage || "",
+    submitterEmail: sug.submitterEmail || "",
     lastUpdated: new Date().toISOString(),
     createdBy: (req as any).user?.email || "admin",
   };

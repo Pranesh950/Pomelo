@@ -3,7 +3,7 @@ import { X, Sparkles, AlertCircle, RefreshCw, Globe, MapPin, Calendar, Users, Br
 import { motion, AnimatePresence } from "motion/react";
 import { Startup, StartupSubmission } from "../types";
 import { User } from "firebase/auth";
-import { setDoc, doc } from "firebase/firestore";
+import { setDoc, doc, collection } from "firebase/firestore";
 import { auth, db, handleFirestoreError, OperationType } from "../firebase";
 
 interface SubmissionFormProps {
@@ -87,16 +87,16 @@ export default function SubmissionForm({ onClose, onSubmitSuccess, prefilledName
     setSubmittedForReview(true);
 
     try {
-      await fetch("/api/suggestions", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: name.trim(),
-          industry: industry.trim(),
-          elevatorPitch: elevatorPitch.trim(),
-          submittedBy: currentUser.uid,
-          submitterEmail: currentUser.email
-        })
+      const docRef = doc(collection(db, "suggestions"));
+      await setDoc(docRef, {
+        id: docRef.id,
+        name: name.trim(),
+        industry: industry.trim(),
+        elevatorPitch: elevatorPitch.trim(),
+        submittedBy: currentUser.uid,
+        submitterEmail: currentUser.email,
+        status: "pending",
+        createdAt: new Date().toISOString()
       });
     } catch (err: any) {
       console.error("Failed to submit suggestion:", err);
