@@ -101,8 +101,10 @@ const CATEGORY_KEYWORDS: Record<string, string[]> = {
 };
 
 export default function App() {
-  const { id: urlStartupId } = useParams();
   const location = useLocation();
+  const { id: urlStartupId } = useParams();
+  const isMicroRoute = location.pathname.startsWith('/micro/');
+  const urlMicroId = isMicroRoute ? urlStartupId : null;
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -322,8 +324,14 @@ export default function App() {
 
   // Sync URL to state for deep-linking
   useEffect(() => {
-    if (urlStartupId) {
+    if (urlMicroId) {
+      setSelectedMicroId(urlMicroId);
+      setSelectedStartupId(null);
+      setShowAbout(false);
+      setShowApiDocs(false);
+    } else if (urlStartupId) {
       setSelectedStartupId(urlStartupId);
+      setSelectedMicroId(null);
       setShowAbout(false);
       setShowApiDocs(false);
     } else if (location.pathname === '/about') {
@@ -347,7 +355,7 @@ export default function App() {
       setShowApiDocs(false);
       setShowBlog(false);
     }
-  }, [urlStartupId, location.pathname]);
+  }, [urlStartupId, urlMicroId, location.pathname]);
 
 
   const handleSignIn = async () => {
@@ -776,7 +784,17 @@ export default function App() {
       if (el) el.remove();
     };
 
-    if (selectedStartup) {
+    if (selectedMicro) {
+      document.title = `${selectedMicro.name} - StartupWiki | Micro SaaS`;
+      setMeta('name', 'description', selectedMicro.oneSentencePitch || '');
+      setMeta('property', 'og:title', `${selectedMicro.name} - StartupWiki`);
+      setMeta('property', 'og:description', selectedMicro.oneSentencePitch || '');
+      setMeta('property', 'og:type', 'website');
+      setMeta('property', 'og:url', window.location.href);
+      setMeta('name', 'twitter:card', 'summary_large_image');
+      setMeta('name', 'twitter:title', `${selectedMicro.name} - StartupWiki`);
+      setMeta('name', 'twitter:description', selectedMicro.oneSentencePitch || '');
+    } else if (selectedStartup) {
       document.title = `${selectedStartup.name} - StartupWiki | AI Startup Research Directory`;
       setMeta('name', 'description', selectedStartup.elevatorPitch || selectedStartup.tagline || '');
       setMeta('property', 'og:title', `${selectedStartup.name} - StartupWiki`);
@@ -819,7 +837,20 @@ export default function App() {
 
     const ldScript = document.createElement('script');
     ldScript.type = 'application/ld+json';
-    if (selectedStartup) {
+    if (selectedMicro) {
+      ldScript.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": `${selectedMicro.name} - StartupWiki`,
+        "description": selectedMicro.oneSentencePitch || '',
+        "url": window.location.href,
+        "about": {
+          "@type": "Organization",
+          "name": selectedMicro.name,
+          "description": selectedMicro.oneSentencePitch || '',
+        }
+      });
+    } else if (selectedStartup) {
       ldScript.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "WebPage",
@@ -864,7 +895,7 @@ export default function App() {
       });
     }
     document.head.appendChild(ldScript);
-  }, [selectedStartup, urlStartupId, startups.length, location.pathname]);
+  }, [selectedMicro, selectedStartup, urlStartupId, startups.length, location.pathname]);
 
   return (
     <div className="min-h-screen bg-[#f6f6ef] pb-16 text-[#1a1a1a]">
@@ -1175,7 +1206,7 @@ export default function App() {
             >
               <div className="py-12 md:py-20 max-w-4xl mx-auto px-4">
                 <button
-                  onClick={() => { setSelectedMicroId(null); }}
+                  onClick={() => { navigate('/'); }}
                   className="mb-8 flex items-center gap-1.5 text-[10px] font-mono font-bold tracking-wider uppercase text-gray-500 hover:text-black transition-colors cursor-pointer"
                 >
                   ← Back to Directory
@@ -1194,6 +1225,11 @@ export default function App() {
                         }`}>
                           {selectedMicro.status || "N/A"}
                         </span>
+                        {isAuthorisedEditor && (selectedMicro.submitterEmail || selectedMicro.createdBy) && (
+                          <span className="block mt-1.5 text-[9px] font-mono text-gray-400">
+                            Submitted by: {selectedMicro.submitterEmail || selectedMicro.createdBy}
+                          </span>
+                        )}
                       </div>
                     </div>
                     {isAuthorisedEditor && (
@@ -1211,7 +1247,7 @@ export default function App() {
                             try {
                               await deleteDoc(doc(db, "micro_companies", selectedMicro.id));
                               setMicroCompanies(prev => prev.filter(m => m.id !== selectedMicro.id));
-                              setSelectedMicroId(null);
+                              navigate('/');
                             } catch (err) {
                               console.error("Failed to delete:", err);
                             }
@@ -1233,6 +1269,14 @@ export default function App() {
 
                   {selectedMicro.oneSentencePitch && (
                     <p className="text-sm text-gray-700 leading-relaxed mb-8 italic border-l-2 border-black pl-4">"{selectedMicro.oneSentencePitch}"</p>
+                  )}
+
+                  {isAuthorisedEditor && (
+                    <div className="mb-8 rounded-sm border border-blue-200 bg-blue-50 p-4 text-[10px] font-mono text-blue-800">
+                      <div className="font-bold uppercase tracking-wider mb-1 text-blue-600">Admin Info</div>
+                      <div>Submitted by: {selectedMicro.submitterEmail || selectedMicro.createdBy || "Unknown"}</div>
+                      {selectedMicro.lastUpdated && <div>Last updated: {new Date(selectedMicro.lastUpdated).toLocaleDateString()}</div>}
+                    </div>
                   )}
 
                   <div className="space-y-8">
@@ -1330,9 +1374,6 @@ export default function App() {
 
                   <div className="mt-8 pt-4 border-t border-[#e0e0d8] text-[10px] font-mono text-gray-400">
                     Last updated: {new Date(selectedMicro.lastUpdated).toLocaleDateString()}
-                    {isAuthorisedEditor && selectedMicro.submitterEmail && (
-                      <span className="ml-4">· Submitted by: {selectedMicro.submitterEmail}</span>
-                    )}
                   </div>
                 </div>
               </div>
@@ -1991,7 +2032,7 @@ export default function App() {
                       {displayItems.map((mc: any) => (
                         <div
                           key={mc.id}
-                          onClick={() => setSelectedMicroId(mc.id)}
+                          onClick={() => navigate('/micro/' + mc.id)}
                           className="shrink-0 w-56 group flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
                         >
                           {mc.screenshotImage && (
@@ -2358,7 +2399,7 @@ export default function App() {
                       {[...microCompanies, ...microCompanies].map((mc, index) => (
                         <div
                           key={mc.id + '-' + index}
-                          onClick={() => { setSelectedMicroId(mc.id); setSelectedStartupId(null); }}
+                          onClick={() => { navigate('/micro/' + mc.id); setSelectedStartupId(null); }}
                           className="shrink-0 w-56 group relative flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
                         >
                           {mc.screenshotImage && (
