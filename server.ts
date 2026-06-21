@@ -3631,6 +3631,31 @@ app.delete("/api/micro-companies/:id", requireAdmin, (req, res) => {
   res.json({ success: true });
 });
 
+// POST /api/micro-companies/:id/boost - Admin: boost a micro company for 1 hour
+app.post("/api/micro-companies/:id/boost", requireAdmin, async (req, res) => {
+  const list = readMicroCompanies();
+  const index = list.findIndex((m) => m.id === req.params.id);
+  if (index === -1) return res.status(404).json({ error: "Micro company not found" });
+
+  const boostedUntil = new Date(Date.now() + 3600000).toISOString();
+  list[index] = { ...list[index], boostedUntil, lastUpdated: new Date().toISOString() };
+  writeMicroCompanies(list);
+
+  // Also update Firestore for real-time reactivity
+  try {
+    if (firestoreDb) {
+      await firestoreDb.collection("micro_companies").doc(req.params.id).set(
+        { boostedUntil, lastUpdated: new Date().toISOString() },
+        { merge: true }
+      );
+    }
+  } catch (e: any) {
+    console.error("[Boost] Failed to update Firestore:", e.message);
+  }
+
+  res.json({ success: true, boostedUntil });
+});
+
 // Admin chat endpoint — fast, with web search, non-streaming
 app.post("/api/startups/:id/chat", async (req, res) => {
   try {
@@ -4597,6 +4622,466 @@ app.post("/api/startups/improve/batch-list", async (req, res) => {
   } catch (err: any) {
     console.error("[Improve Batch List Error]:", err);
     res.status(500).json({ error: getErrorMessage(err) || "Failed to list candidates." });
+  }
+});
+
+// ===== UPDATE PIPELINE: Check freshness & update stale data =====
+app.post("/api/startups/:id/update", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { tempId } = req.body;
+
+    const list = readStartups();
+    const index = list.findIndex((s: any) => s.id === id);
+    if (index === -1) return res.status(404).json({ error: "Startup not found." });
+    const startup = list[index];
+    const p = startup.profile || {};
+
+    if (tempId) {
+      generationProgresses.set(tempId, {
+        name: `Updating: ${startup.name}`,
+        stage: "Checking profile freshness...",
+        status: "running",
+        percent: 5,
+        logs: []
+      });
+    }
+
+    const agentLogs: any[] = [];
+    function logProgress(stage: string, percent: number) {
+      agentLogs.push({
+        type: "system",
+        agent: "Update Pipeline",
+        message: stage,
+        timestamp: new Date().toISOString()
+      });
+      if (tempId) {
+        const existing = generationProgresses.get(tempId) || {
+          name: `Updating: ${startup.name}`,
+          stage,
+          status: "running",
+          percent,
+          logs: []
+        };
+        existing.stage = stage;
+        existing.percent = percent;
+        existing.logs = [...agentLogs];
+        generationProgresses.set(tempId, existing);
+      }
+    }
+
+    logProgress("Auditing all fields for freshness and accuracy...", 10);
+
+    // ── Stage 1: FRESHNESS AUDIT ──
+    const now = new Date();
+    const threeMonthsAgo = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000);
+    const sixMonthsAgo = new Date(now.getTime() - 180 * 24 * 60 * 60 * 1000);
+    const eighteenMonthsAgo = new Date(now.getTime() - 540 * 24 * 60 * 60 * 1000);
+
+    const staleFields: { section: string; path: string; issue: string; detail: string }[] = [];
+
+    function isStaleOrEmpty(val: any): boolean {
+      if (val === null || val === undefined) return true;
+      if (typeof val === "string") {
+        const t = val.trim();
+        return t === "" || t === "Unknown" || t === "TBD" || t === "N/A" || t === "Undisclosed" || t === "NOT_FOUND" || t === "0";
+      }
+      if (Array.isArray(val)) return val.length === 0;
+      if (typeof val === "object") return Object.keys(val).length === 0;
+      return false;
+    }
+
+    // Check lastUpdated
+    if (startup.lastUpdated) {
+      const lu = new Date(startup.lastUpdated);
+      if (lu < threeMonthsAgo) {
+        const months = Math.round((now.getTime() - lu.getTime()) / (30 * 24 * 60 * 60 * 1000));
+        staleFields.push({ section: "Profile Age", path: "lastUpdated", issue: "stale", detail: `Profile last updated ${months} months ago` });
+      }
+    } else {
+      staleFields.push({ section: "Profile Age", path: "lastUpdated", issue: "missing", detail: "No last updated date" });
+    }
+
+    // Check news freshness
+    if (p.news && Array.isArray(p.news) && p.news.length > 0) {
+      const allOld = p.news.every((n: any) => {
+        if (!n.date) return true;
+        const d = new Date(n.date);
+        return isNaN(d.getTime()) || d < threeMonthsAgo;
+      });
+      if (allOld) {
+        staleFields.push({ section: "News", path: "profile.news", issue: "stale", detail: "All news entries are 3+ months old" });
+      }
+    } else if (isStaleOrEmpty(p.news)) {
+      staleFields.push({ section: "News", path: "profile.news", issue: "missing", detail: "No news entries" });
+    }
+
+    // Check timeline freshness
+    if (p.timeline && Array.isArray(p.timeline) && p.timeline.length > 0) {
+      const allOld = p.timeline.every((t: any) => {
+        if (!t.date) return true;
+        const d = new Date(t.date);
+        return isNaN(d.getTime()) || d < sixMonthsAgo;
+      });
+      if (allOld) {
+        staleFields.push({ section: "Timeline", path: "profile.timeline", issue: "stale", detail: "No recent timeline entries in 6+ months" });
+      }
+    } else if (isStaleOrEmpty(p.timeline)) {
+      staleFields.push({ section: "Timeline", path: "profile.timeline", issue: "missing", detail: "No timeline entries" });
+    }
+
+    // Check funding rounds freshness
+    if (p.fundingRounds && Array.isArray(p.fundingRounds) && p.fundingRounds.length > 0) {
+      const allOld = p.fundingRounds.every((r: any) => {
+        if (!r.date) return true;
+        const d = new Date(r.date);
+        return isNaN(d.getTime()) || d < eighteenMonthsAgo;
+      });
+      if (allOld) {
+        staleFields.push({ section: "Funding Rounds", path: "profile.fundingRounds", issue: "stale", detail: "All funding rounds are 18+ months old" });
+      }
+    }
+
+    // Check latestSignal freshness
+    if (p.latestSignal && Array.isArray(p.latestSignal) && p.latestSignal.length > 0) {
+      const allOld = p.latestSignal.every((s: any) => {
+        if (!s.date) return true;
+        const d = new Date(s.date);
+        return isNaN(d.getTime()) || d < threeMonthsAgo;
+      });
+      if (allOld) {
+        staleFields.push({ section: "Latest Signals", path: "profile.latestSignal", issue: "stale", detail: "All signals are 3+ months old" });
+      }
+    }
+
+    // Check for empty/placeholder fields across the profile
+    const fieldChecks: { section: string; path: string; value: any }[] = [
+      { section: "Tagline", path: "tagline", value: startup.tagline },
+      { section: "Elevator Pitch", path: "elevatorPitch", value: startup.elevatorPitch },
+      { section: "Founders", path: "founders", value: startup.founders },
+      { section: "Founded Year", path: "foundedYear", value: startup.foundedYear },
+      { section: "Location", path: "location", value: startup.location },
+      { section: "The Take", path: "profile.theTake", value: p.theTake },
+      { section: "About", path: "profile.about", value: p.about },
+      { section: "Stage", path: "profile.header.stage", value: p.header?.stage },
+      { section: "Employee Count", path: "profile.header.employeeCount", value: p.header?.employeeCount },
+      { section: "HQ", path: "profile.header.hq", value: p.header?.hq },
+      { section: "Pricing Model", path: "profile.pricingModel", value: p.pricingModel },
+      { section: "GTM Motion", path: "profile.gtmMotion", value: p.gtmMotion },
+      { section: "Key Financial Metrics", path: "profile.keyFinancialMetrics", value: p.keyFinancialMetrics },
+      { section: "Revenue Status", path: "profile.revenueStatus", value: p.revenueStatus },
+      { section: "Products", path: "profile.products", value: p.products },
+      { section: "Tech Stack", path: "profile.techStack", value: p.techStack },
+      { section: "Proprietary Tech", path: "profile.proprietaryTech", value: p.proprietaryTech },
+      { section: "Core IP", path: "profile.coreIP", value: p.coreIP },
+      { section: "Market Size", path: "profile.marketSize", value: p.marketSize },
+      { section: "Market Drivers", path: "profile.marketDrivers", value: p.marketDrivers },
+      { section: "Competitive Matrix", path: "profile.competitiveMatrix", value: p.competitiveMatrix },
+      { section: "Risk Register", path: "profile.riskRegister", value: p.riskRegister },
+      { section: "Leadership", path: "profile.leadership", value: p.leadership },
+      { section: "Board of Directors", path: "profile.boardOfDirectors", value: p.boardOfDirectors },
+      { section: "Key Hires/Departures", path: "profile.keyHiresDepartures", value: p.keyHiresDepartures },
+      { section: "Known Customers", path: "profile.knownCustomers", value: p.knownCustomers },
+      { section: "Sales Cycle Signal", path: "profile.salesCycleSignal", value: p.salesCycleSignal },
+      { section: "Target Customer Segments", path: "profile.targetCustomerSegments", value: p.targetCustomerSegments },
+      { section: "Integration Ecosystem", path: "profile.integrationEcosystem", value: p.integrationEcosystem },
+      { section: "Jobs URL", path: "profile.jobs", value: p.jobs },
+    ];
+
+    for (const fc of fieldChecks) {
+      if (isStaleOrEmpty(fc.value) || (typeof fc.value === "string" && (fc.value.includes("innovative startup specialized in") || fc.value.includes("Create a realistic background")))) {
+        staleFields.push({ section: fc.section, path: fc.path, issue: "missing", detail: "Empty or placeholder content" });
+      }
+    }
+
+    // Check quickStats for placeholder values
+    if (p.quickStats && Array.isArray(p.quickStats)) {
+      const badStats = p.quickStats.filter((qs: any) => {
+        const v = (qs.value || "").trim();
+        return v === "" || v === "Unknown" || v === "Undisclosed" || v === "NOT_FOUND" || v === "TBD" || v === "N/A";
+      });
+      if (badStats.length > 0) {
+        staleFields.push({ section: "Quick Stats", path: "profile.quickStats", issue: "missing", detail: `${badStats.length} entries with placeholder values` });
+      }
+    }
+
+    logProgress(`Audit complete: ${staleFields.length} fields need updating`, 25);
+
+    if (staleFields.length === 0) {
+      logProgress("All fields are fresh and up to date!", 100);
+      return res.json({ success: true, summary: "All fields are current and up to date.", staleFields: [], updated: false, startup });
+    }
+
+    // ── Stage 2: TARGETED WEB RESEARCH ──
+    const staleSections = staleFields.map(f => f.section);
+    const searchQueries: string[] = [];
+
+    if (staleSections.some(s => ["News", "Timeline", "Latest Signals", "Funding Rounds"].includes(s))) {
+      searchQueries.push(`${startup.name} 2025 2026 news updates announcements`);
+      searchQueries.push(`${startup.name} latest funding investors round`);
+    }
+    if (staleSections.some(s => ["Leadership", "Key Hires/Departures", "Board of Directors"].includes(s))) {
+      searchQueries.push(`${startup.name} CEO executive team changes 2025 2026`);
+    }
+    if (staleSections.some(s => ["Products", "Tech Stack", "Proprietary Tech", "Pricing Model", "Core IP"].includes(s))) {
+      searchQueries.push(`${startup.name} product launch features technology 2025 2026`);
+    }
+    if (staleSections.some(s => ["Competitive Matrix", "Market Size", "Market Drivers", "Known Customers"].includes(s))) {
+      searchQueries.push(`${startup.name} competitors market position customers 2025 2026`);
+    }
+    if (staleSections.some(s => ["Founders", "Founder Year", "Location", "Stage", "Employee Count", "HQ"].includes(s))) {
+      searchQueries.push(`${startup.name} headquarters employees founders stage`);
+    }
+    if (staleSections.some(s => ["The Take", "About", "Tagline", "Elevator Pitch", "GTM Motion"].includes(s))) {
+      searchQueries.push(`${startup.name} business model overview what they do`);
+    }
+
+    // Always add a general fresh search
+    searchQueries.push(`${startup.name} latest news updates 2026`);
+    searchQueries.push(`${startup.name} recent developments announcements`);
+
+    logProgress(`Running ${searchQueries.length} web research queries...`, 35);
+    const webResults: string[] = await Promise.all(
+      searchQueries.map(q =>
+        runWebSearch(q, tempId).catch(() => "")
+      )
+    );
+    const webContext = webResults.filter(r => r && !r.startsWith("Search results unavailable")).join("\n\n---\n\n");
+
+    logProgress("Web research complete. Generating updated content...", 50);
+
+    // ── Stage 3: GENERATE UPDATES ──
+    const staleSnapshot: any = {};
+    for (const f of staleFields) {
+      const keys = f.path.replace("profile.", "").split(".");
+      let val: any = f.path.startsWith("profile.") ? p : startup;
+      for (const k of keys) {
+        if (val && typeof val === "object") val = val[k];
+        else { val = undefined; break; }
+      }
+      staleSnapshot[f.path] = val;
+    }
+
+    const updatePrompt = `You are a startup research analyst running an UPDATE PIPELINE for the profile of "${startup.name}". Your job is to find and replace any OUTDATED or INACCURATE information with CURRENT data from 2025/2026.
+
+STARTUP: ${startup.name}
+INDUSTRY: ${startup.industry}
+TAGLINE: ${startup.tagline}
+WEBSITE: ${startup.websiteUrl || "N/A"}
+
+The following fields are STALE, MISSING, or need UPDATING:
+${staleFields.map(f => `  [${f.issue.toUpperCase()}] ${f.section}: ${f.detail}`).join("\n")}
+
+Current values for these fields:
+${JSON.stringify(staleSnapshot, null, 2)}
+
+${webContext ? `LIVE WEB RESEARCH DATA:\n${webContext}` : "No web research results available."}
+
+CRITICAL RULES:
+1. REPLACE stale data with current information — do NOT keep old news, old funding rounds, or outdated team info. Prefer data from 2025 and 2026.
+2. For fields with "[stale]" status: the existing data is too old. Replace it with fresh content from the web research or generate realistic current content.
+3. For fields with "[missing]" status: fill them with well-researched content from the web data.
+4. Every array field must have 3+ entries (competitiveMatrix, products, leadership, fundingRounds, etc.)
+5. For news: provide at least 2 entries from 2025 or 2026 with realistic headlines, sources, and dates.
+6. For timeline: extend with recent milestones, don't just overwrite — add 2-3 new entries from 2025/2026.
+7. For fundingRounds: check if new rounds have been raised since the last entry.
+8. For leadership: check if there have been any executive changes.
+9. For competitiveMatrix: ensure competitors are still relevant — add any new notable competitors.
+10. Never use placeholder values like "Unknown", "TBD", "N/A", "NOT_FOUND", "Undisclosed".
+11. NEVER use generic hype phrases like "poised to disrupt", "game-changing", "revolutionary", "cutting-edge".
+12. Mark estimated values with "verified: false" — only mark "verified: true" when confident from web data.
+13. quickStats: EVERY entry MUST have a real non-empty "value" field.
+14. sources: EVERY source MUST have a non-empty "url" field pointing to a real URL.
+
+Output ONLY valid JSON with this exact structure:
+{
+  "summary": "Brief summary of all updates applied",
+  "fields": {
+    "tagline": "short compelling tagline or null",
+    "elevatorPitch": "2-3 sentence pitch or null",
+    "founders": ["Name 1", "Name 2"] or null,
+    "foundedYear": "YYYY or null",
+    "location": "City, State or null",
+    "header.stage": "value or null",
+    "header.employeeCount": "value or null",
+    "header.hq": "value or null",
+    "theTake": "Updated editorial verdict or null",
+    "about": "Updated company description or null",
+    "quickStats": [{"label": "...", "value": "...", "verified": false}] or null,
+    "latestSignal": [{"headline": "...", "abstract": "...", "publisher": "...", "date": "2025-...", "url": "..."}] or null,
+    "fundingRounds": [{"date": "...", "roundType": "...", "amount": "...", "leadInvestors": "...", "valuationAtRound": "...", "roundNotes": "..."}] or null,
+    "keyFinancialMetrics": {"grossMargin": "...", "ltvCac": "...", "paybackPeriod": "...", "arr": "...", "burnMultiple": "...", "revenueGrowth": "..."} or null,
+    "revenueStatus": {"text": "...", "sourced": false} or null,
+    "products": [{"name": "...", "description": "...", "category": "...", "deploymentStatus": "...", "plainEnglishExplanation": "..."}] or null,
+    "pricingModel": "text or null",
+    "techStack": [{"category": "...", "technologies": ["..."], "plainEnglishExplanation": "..."}] or null,
+    "proprietaryTech": [{"name": "...", "description": "...", "category": "...", "plainEnglishExplanation": "..."}] or null,
+    "coreIP": {"patents": [], "proprietarySystems": [], "keyClaims": [], "plainLanguageSummary": "..."} or null,
+    "marketSize": {"tam": "...", "sam": "...", "som": "...", "marketGrowthRate": "..."} or null,
+    "marketDrivers": [{"driver": "...", "impact": "..."}] or null,
+    "competitiveMatrix": [{"name": "...", "type": "...", "funding": "...", "keyDifferentiator": "...", "moatSummary": "...", "plainLanguageMoat": "..."}] or null,
+    "riskRegister": [{"category": "...", "description": "...", "mitigation": "...", "severity": "...", "confidence": "..."}] or null,
+    "regulatoryEnvironment": {"relevantLaws": [], "oversightBodies": [], "pendingLegislation": [], "notes": "...", "overallRisk": "..."} or null,
+    "leadership": [{"name": "...", "title": "...", "background": "...", "linkedInUrl": "...", "tenure": "..."}] or null,
+    "boardOfDirectors": [{"name": "...", "title": "...", "affiliation": "...", "isInvestorSeat": false, "tenure": "..."}] or null,
+    "keyHiresDepartures": {"notableHires": [{"name": "...", "title": "...", "date": "2025-...", "impact": "..."}], "notableDepartures": []} or null,
+    "gtmMotion": "text or null",
+    "targetCustomerSegments": [{"segment": "...", "tags": [], "segmentSize": "..."}] or null,
+    "knownCustomers": [{"name": "...", "useCase": "...", "isPublic": false}] or null,
+    "salesCycleSignal": {"estimatedCycleLength": "...", "dealSizeRange": "...", "winRate": "..."} or null,
+    "integrationEcosystem": [{"name": "...", "description": "...", "integrationType": "..."}] or null,
+    "timeline": [{"date": "2025-...", "event": "...", "description": "...", "category": "..."}] or null,
+    "news": [{"headline": "...", "source": "...", "date": "2025-...", "summary": "...", "url": "...", "sentiment": "positive|neutral|negative"}] or null,
+    "sources": [{"claim": "...", "sourceName": "...", "url": "...", "verified": false}] or null,
+    "jobs": "url string or null"
+  }
+}`;
+
+    logProgress("Generating updated content with AI...", 60);
+
+    const raw = await callOpenRouter({
+      userPrompt: updatePrompt,
+      systemPrompt: `You are a startup research update pipeline. Your function is to find and replace stale information with current 2025/2026 data. Output ONLY valid JSON with "summary" and "fields". Every array must have real content (3+ entries). Never use placeholders. Prioritize freshness — prefer data from 2025/2026 over older data.`,
+      responseJson: true,
+      temperature: 0.3,
+      maxTokens: 16000,
+      tempId,
+    });
+
+    const parsed = (() => { try { return JSON.parse(raw || "{}"); } catch { return null; } })();
+    if (!parsed?.fields || typeof parsed.fields !== "object") {
+      logProgress("AI returned no usable updates.", 100);
+      return res.json({ success: false, summary: "Failed to generate updates.", staleFields, updated: false, startup });
+    }
+
+    logProgress("Applying updates to profile...", 85);
+
+    // ── Stage 4: APPLY UPDATES ──
+    function deepSet(obj: any, path: string, value: any) {
+      if (value === null || value === undefined) return;
+      const keys = path.split(".");
+      let current = obj;
+      for (let i = 0; i < keys.length - 1; i++) {
+        if (!current[keys[i]] || typeof current[keys[i]] !== "object") current[keys[i]] = {};
+        current = current[keys[i]];
+      }
+      current[keys[keys.length - 1]] = value;
+    }
+
+    const topLevelPaths = new Set(["tagline", "elevatorPitch", "founders", "foundedYear", "location"]);
+
+    if (startup.profile?.quickStats && Array.isArray(startup.profile.quickStats)) {
+      startup.profile.quickStats = startup.profile.quickStats.filter((qs: any) => {
+        const v = (qs.value || "").trim();
+        return v !== "" && v !== "Unknown" && v !== "Undisclosed" && v !== "NOT_FOUND" && v !== "TBD" && v !== "N/A";
+      });
+    }
+
+    let updated = false;
+    for (const [path, value] of Object.entries(parsed.fields)) {
+      if (value === null || value === undefined) continue;
+      if (Array.isArray(value) && value.length === 0) continue;
+      if (typeof value === "object" && !Array.isArray(value) && Object.keys(value).length === 0) continue;
+
+      if (path === "quickStats" && Array.isArray(value)) {
+        const cleaned = value.filter((qs: any) => {
+          const v = (qs.value || "").trim();
+          return v !== "" && v !== "Unknown" && v !== "Undisclosed" && v !== "NOT_FOUND" && v !== "TBD" && v !== "N/A";
+        });
+        if (cleaned.length === 0) continue;
+        startup.profile.quickStats = cleaned;
+        updated = true;
+        continue;
+      }
+
+      if (topLevelPaths.has(path)) {
+        startup[path] = value;
+        updated = true;
+      } else {
+        deepSet(startup, `profile.${path}`, value);
+        updated = true;
+      }
+    }
+
+    if (!updated) {
+      logProgress("No fields were updated.", 100);
+      return res.json({ success: true, summary: "No fields needed updating.", staleFields, updated: false, startup });
+    }
+
+    // ── Stage 5: FINALIZE & SAVE ──
+    agentLogs.push({
+      type: "synthesis",
+      agent: "Update Pipeline",
+      message: `Applied updates: ${parsed.summary || "Updated stale fields"}`,
+      timestamp: new Date().toISOString()
+    });
+
+    startup.profile = sanitizeStartupProfile(startup.profile);
+    startup.lastUpdated = new Date().toISOString();
+    startup.agentLogs = [...(startup.agentLogs || []), ...agentLogs];
+
+    if (startup.profile.leadership) {
+      startup.profile.leadership = startup.profile.leadership.map((l: any) => {
+        if (!l.linkedInUrl || l.linkedInUrl.trim() === "" || l.linkedInUrl.includes("example.com")) {
+          l.linkedInUrl = `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(l.name + " " + startup.name)}`;
+        }
+        return l;
+      });
+    }
+
+    if (startup.profile.news) {
+      startup.profile.news = startup.profile.news.map((n: any) => {
+        if (!n.url || n.url.trim() === "" || n.url.includes("example.com")) {
+          n.url = `https://www.google.com/search?q=${encodeURIComponent(n.headline + " " + startup.name)}&tbm=nws`;
+        }
+        return n;
+      });
+    }
+
+    if (startup.profile.sources) {
+      startup.profile.sources = startup.profile.sources.map((s: any) => {
+        if (!s.url || s.url.trim() === "" || s.url.includes("example.com")) {
+          s.url = `https://www.google.com/search?q=${encodeURIComponent((s.claim || s.sourceName || startup.name) + " " + startup.name)}`;
+        }
+        return s;
+      });
+    }
+
+    list[index] = startup;
+    writeStartups(list);
+
+    if (firestoreDb) {
+      firestoreDb.collection("startups").doc(startup.id).set({
+        ...startup,
+        schemaVersion: 1,
+      }).then(() => {
+        console.log(`[Update Pipeline] Synced ${startup.id} to Firestore.`);
+      }).catch((e: any) => {
+        console.warn(`[Update Pipeline] Firestore sync failed for ${startup.id}:`, e.message);
+      });
+    }
+
+    logProgress("Update pipeline complete!", 100);
+
+    res.json({
+      success: true,
+      summary: parsed.summary || "Profile updated successfully.",
+      staleFields: staleFields.filter(f => {
+        const keys = f.path.replace("profile.", "").split(".");
+        let val: any = f.path.startsWith("profile.") ? startup.profile : startup;
+        for (const k of keys) {
+          if (val && typeof val === "object") val = val[k];
+          else return true;
+        }
+        return isStaleOrEmpty(val);
+      }),
+      updated: true,
+      startup
+    });
+
+  } catch (err: any) {
+    console.error("[Update Pipeline Error]:", err);
+    res.status(500).json({ error: getErrorMessage(err) || "Update pipeline failed." });
   }
 });
 

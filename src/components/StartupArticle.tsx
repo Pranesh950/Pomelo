@@ -98,6 +98,7 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
   const [rawJsonError, setRawJsonError] = useState("");
   const [showAdminChat, setShowAdminChat] = useState(false);
   const [enhanceLoading, setEnhanceLoading] = useState(false);
+  const [updateLoading, setUpdateLoading] = useState(false);
   const [scanLoading, setScanLoading] = useState(false);
   const [scanNote, setScanNote] = useState("");
   const [showScanNote, setShowScanNote] = useState(false);
@@ -441,6 +442,29 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
     }
   };
 
+  const handleUpdate = async () => {
+    if (updateLoading || pendingRefresh) return;
+    setUpdateLoading(true);
+    try {
+      const res = await adminFetch(`/api/startups/${startup.id}/update`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+      });
+      if (!res.ok) throw new Error((await res.json().catch(() => ({ error: "Update failed" }))).error);
+      const data = await res.json();
+      if (data.updated) {
+        onUpdate(data.startup);
+        setPendingRefresh(true);
+        setTimeout(() => window.location.reload(), 1200);
+      }
+      alert(data.summary || "Update complete.");
+    } catch (err: any) {
+      alert("Update failed: " + (err.message || String(err)));
+    } finally {
+      setUpdateLoading(false);
+    }
+  };
+
   const handleScan = async (section?: string, noteKey?: string) => {
     if (scanLoading || pendingRefresh) return;
     setScanLoading(true);
@@ -573,6 +597,18 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
             >
               <Zap className="h-3.5 w-3.5 shrink-0 text-amber-400" />
               {isEditing ? "STOP EDITING" : "EDIT PROFILE"}
+            </button>
+          )}
+
+          {isAuthorisedEditor && (
+            <button
+              onClick={handleUpdate}
+              disabled={updateLoading || pendingRefresh}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-[10px] font-mono font-bold tracking-wider uppercase transition-colors cursor-pointer disabled:bg-gray-100 disabled:border-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed"
+              id="admin-update-btn"
+              title="Check and update stale profile fields"
+            >
+              {updateLoading ? "⟳" : "↻"} {updateLoading ? "UPDATING..." : "UPDATE"}
             </button>
           )}
 

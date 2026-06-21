@@ -237,6 +237,7 @@ export interface MicroCompany {
   submitterEmail?: string;
   lastUpdated: string;
   createdBy?: string;
+  boostedUntil?: string;
 }
 
 export interface MicroSuggestion {

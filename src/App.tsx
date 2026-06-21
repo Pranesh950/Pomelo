@@ -760,6 +760,27 @@ export default function App() {
     }
   };
 
+  // Boost a micro company — sets boostedUntil to 1 hour from now
+  const handleBoostMicro = async (mc: MicroCompany) => {
+    if (!isAuthorisedEditor) return;
+    const boostedUntil = new Date(Date.now() + 3600000).toISOString();
+    try {
+      await setDoc(doc(db, "micro_companies", mc.id), { boostedUntil }, { merge: true });
+      setMicroCompanies(prev => prev.map(m => m.id === mc.id ? { ...m, boostedUntil } : m));
+    } catch (err) {
+      console.error("Failed to boost micro company:", err);
+    }
+  };
+
+  // Top 8 micro companies for main page: boosted (non-expired) first, then most recent
+  const displayMicroCompanies = (() => {
+    const now = Date.now();
+    const boosted = microCompanies.filter(mc => mc.boostedUntil && new Date(mc.boostedUntil).getTime() > now);
+    const rest = microCompanies.filter(mc => !mc.boostedUntil || new Date(mc.boostedUntil).getTime() <= now);
+    rest.sort((a, b) => new Date(b.lastUpdated).getTime() - new Date(a.lastUpdated).getTime());
+    return [...boosted, ...rest].slice(0, 8);
+  })();
+
   // Safe fetch single startup by ID
   const selectedStartup = startups.find((s) => s.id === selectedStartupId);
   const selectedMicro = microCompanies.find((m) => m.id === selectedMicroId);
@@ -1235,6 +1256,13 @@ export default function App() {
                     {isAuthorisedEditor && (
                       <div className="flex items-center gap-1.5">
                         <button
+                          onClick={() => handleBoostMicro(selectedMicro)}
+                          className="p-1.5 bg-white border border-[#e0e0d8] rounded-sm text-gray-400 hover:text-amber-600 hover:border-amber-300 transition-all cursor-pointer"
+                          title="Boost (1 hour)"
+                        >
+                          <Flame className="h-3.5 w-3.5" />
+                        </button>
+                        <button
                           onClick={() => { setEditingMicro(selectedMicro); setShowMicroForm(true); }}
                           className="p-1.5 bg-white border border-[#e0e0d8] rounded-sm text-gray-400 hover:text-black hover:border-black transition-all cursor-pointer"
                           title="Edit"
@@ -1276,6 +1304,13 @@ export default function App() {
                       <div className="font-bold uppercase tracking-wider mb-1 text-blue-600">Admin Info</div>
                       <div>Submitted by: {selectedMicro.submitterEmail || selectedMicro.createdBy || "Unknown"}</div>
                       {selectedMicro.lastUpdated && <div>Last updated: {new Date(selectedMicro.lastUpdated).toLocaleDateString()}</div>}
+                      {selectedMicro.boostedUntil && new Date(selectedMicro.boostedUntil).getTime() > Date.now() ? (
+                        <div className="mt-1 flex items-center gap-1 text-amber-700">
+                          <Flame className="h-3 w-3" /> Boosted until {new Date(selectedMicro.boostedUntil).toLocaleTimeString()}
+                        </div>
+                      ) : selectedMicro.boostedUntil ? (
+                        <div className="mt-1 text-gray-500">Boost expired</div>
+                      ) : null}
                     </div>
                   )}
 
@@ -2358,7 +2393,7 @@ export default function App() {
                   <div className="flex items-center gap-2">
                     <Rocket className="h-4 w-4 text-gray-500" />
                     <h3 className="font-mono text-[10px] tracking-widest text-gray-500 text-center uppercase">
-                      RECENTLY ADDED MICRO BUSINESSES ({microCompanies.length})
+                      RECENTLY ADDED MICRO BUSINESSES ({displayMicroCompanies.length})
                     </h3>
                   </div>
                   {isAuthorisedEditor && (
@@ -2396,7 +2431,7 @@ export default function App() {
                       }
                     `}</style>
                     <div className="micro-carousel-track flex gap-4 w-max">
-                      {[...microCompanies, ...microCompanies].map((mc, index) => (
+                      {[...displayMicroCompanies, ...displayMicroCompanies].map((mc, index) => (
                         <div
                           key={mc.id + '-' + index}
                           onClick={() => { navigate('/micro/' + mc.id); setSelectedStartupId(null); }}
@@ -2410,6 +2445,11 @@ export default function App() {
                           <div className="p-3 flex flex-col gap-1.5">
                             <h3 className="font-sans text-sm font-bold tracking-tight text-gray-900 group-hover:text-black transition-colors leading-tight">
                               {mc.logoEmoji || "🚀"} {mc.name}
+                              {mc.boostedUntil && new Date(mc.boostedUntil).getTime() > Date.now() && (
+                                <span className="ml-1.5 inline-flex items-center px-1 py-0.5 rounded-sm bg-amber-50 text-amber-700 border border-amber-200 text-[8px] font-mono font-bold uppercase tracking-wider align-middle">
+                                  <Flame className="h-2 w-2 mr-0.5" /> Boosted
+                                </span>
+                              )}
                             </h3>
                             {mc.oneSentencePitch && (
                               <p className="text-[10px] font-sans text-gray-500 leading-snug line-clamp-2">
@@ -2443,6 +2483,13 @@ export default function App() {
                           </div>
                           {isAuthorisedEditor && (
                             <div className="absolute top-1 right-1 flex gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                              <button
+                                onClick={(e) => { e.stopPropagation(); handleBoostMicro(mc); }}
+                                className="p-1 bg-white/90 hover:bg-white rounded-sm text-gray-400 hover:text-amber-600 shadow-sm cursor-pointer"
+                                title="Boost (1 hour)"
+                              >
+                                <Flame className="h-3 w-3" />
+                              </button>
                               <button
                                 onClick={(e) => { e.stopPropagation(); setEditingMicro(mc); setShowMicroForm(true); }}
                                 className="p-1 bg-white/90 hover:bg-white rounded-sm text-gray-400 hover:text-black shadow-sm cursor-pointer"
