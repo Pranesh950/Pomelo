@@ -2064,11 +2064,10 @@ function registerProgressLog(
 }
 
 app.post("/api/startups", async (req, res) => {
-  const { name, industry: industryRaw, tagline, elevatorPitch, foundedYear, location, founders, websiteUrl, answers, skipClarification, tempId, suggestionId } = req.body;
-  let industry = industryRaw;
+  const { name, industry, tagline, elevatorPitch, foundedYear, location, founders, websiteUrl, answers, skipClarification, tempId, suggestionId } = req.body;
 
-  if (!name) {
-    return res.status(400).json({ error: "Name is required." });
+  if (!name || !industry) {
+    return res.status(400).json({ error: "Name and sector/industry are required." });
   }
 
   const userAnswersText = answers && Object.keys(answers).length > 0
@@ -2080,7 +2079,7 @@ app.post("/api/startups", async (req, res) => {
 
   const normalizedElevatorPitch = combinedContextText.trim() !== ""
     ? combinedContextText
-    : `An innovative startup. Create a realistic background story, key technology platform, and operations around the brand name "${name}".`;
+    : `An innovative startup specialized in ${industry}. Create a realistic background story, key technology platform, and operations around the brand name "${name}".`;
 
   if (tempId) {
     generationProgresses.set(tempId, {
@@ -2113,9 +2112,6 @@ app.post("/api/startups", async (req, res) => {
       if (lagnt === "system orchestrator" && lmsg.includes("initialized")) {
         existing.stage = "Spawning research pipeline processes...";
         existing.percent = 8;
-      } else if (lmsg.includes("business status")) {
-        existing.stage = "Checking if company is still actively operating...";
-        existing.percent = 13;
       } else if (lmsg.includes("sec pre-clearance")) {
         existing.stage = "Analyzing SEC listing database records...";
         existing.percent = 18;
@@ -2154,7 +2150,7 @@ app.post("/api/startups", async (req, res) => {
   agentLogs.push({
     type: "system",
     agent: "System Orchestrator",
-    message: `Initialized AI multi-agent workflow for profiling "${name}"${industry ? ` [${industry}]` : ""}. Provisioning workspace and sandboxing engines.`,
+    message: `Initialized AI multi-agent workflow for profiling "${name}" [${industry}]. Provisioning workspace and sandboxing engines.`,
     timestamp: new Date().toISOString()
   });
 
@@ -2212,82 +2208,12 @@ app.post("/api/startups", async (req, res) => {
       });
     } else {
       // ==========================================
-      // BUSINESS STATUS CHECK: Verify company is still actively operating
-      // ==========================================
-      agentLogs.push({
-        type: "research",
-        agent: "System Orchestrator",
-        message: `Step 0: Business Status Check — checking if "${name}" is still actively operating...`,
-        timestamp: new Date().toISOString()
-      });
-      broadcastStream(tempId, "agent", { agent: "Business Status Check", content: `Checking if "${name}" is still actively operating...` });
-
-      const qBusinessStatus = `"${name}" acquired shut down defunct "out of business" "no longer operating" OR startup`;
-      const resBusinessStatus = await runWebSearch(qBusinessStatus, tempId);
-
-      const businessStatusPrompt = `You are a Business Status Analyst. Determine if "${name}" [industry: ${industry}] is STILL ACTIVELY OPERATING as an independent business or if it has been acquired, shut down, or gone defunct.
-
-SEARCH RESULTS:
-${resBusinessStatus}
-
-CRITICAL RULES:
-1. A company that was ACQUIRED is NO LONGER an independent operating business — classify as "NOT_OPERATING".
-2. A company that has SHUT DOWN or is DEFUNCT — classify as "NOT_OPERATING".
-3. A company that is still actively operating as an independent entity — classify as "OPERATING".
-4. If search results show the company is actively hiring, releasing products, or has recent news, it is likely OPERATING.
-5. If results show "acquired by", "shut down", "defunct", "out of business", "no longer operating" — classify as "NOT_OPERATING".
-6. If uncertain, default to "OPERATING" (benefit of the doubt).
-
-Your response must start with EXACTLY one of these on the first line:
-STATUS: OPERATING | EVIDENCE: [1-sentence explanation]
-STATUS: NOT_OPERATING | EVIDENCE: [reason: acquired by X / shut down / defunct]
-
-Do not output any introductory or concluding pleasantries. Just output the status line.`;
-
-      const businessStatusOutput = await callOpenRouter({
-        userPrompt: businessStatusPrompt,
-        systemPrompt: "You are a Business Status Analyst that checks if companies are still actively operating.",
-        temperature: 0.05,
-        maxTokens: 500,
-        tempId
-      });
-
-      const isNotOperating = businessStatusOutput.toUpperCase().includes("STATUS: NOT_OPERATING");
-
-      agentLogs.push({
-        type: "research",
-        agent: "Business Status Check",
-        message: `Business status analysis: ${isNotOperating ? "NOT OPERATING (acquired/shut down/defunct)" : "OPERATING"}. Decision: ${businessStatusOutput}`,
-        timestamp: new Date().toISOString(),
-        metadata: { decision: businessStatusOutput, operating: !isNotOperating }
-      });
-      broadcastStream(tempId, "agent", { agent: "Business Status Check", content: businessStatusOutput });
-
-      if (isNotOperating) {
-        agentLogs.push({
-          type: "research",
-          agent: "System Orchestrator",
-          message: `CRITICAL HALT: "${name}" is no longer an independent operating company. Terminating research pipeline.`,
-          timestamp: new Date().toISOString(),
-          metadata: { status: "REJECTED", reason: "Company is no longer operating independently." }
-        });
-        if (tempId) {
-          preferredProviderForPipeline.delete(tempId);
-          workingOpenRouterConfig.delete(tempId);
-          geminiExhaustedPipelines.delete(tempId);
-        }
-        return res.status(400).json({
-          error: `Generation halted: "${name}" is no longer an independent operating company (acquired/shut down/defunct). StartupWiki is strictly reserved for active independent startups.`
-        });
-      }
-
-      // ==========================================
       // PRE-CLEARANCE: EARLY SEC STATUS VERIFICATION (AGENT-0)
       // ==========================================
       agentLogs.push({
         type: "research",
         agent: "System Orchestrator",
-        message: `Step 1: Initiating Early SEC Pre-Clearance Guard for "${name}". Running targeted IPO/stock listing scan.`,
+        message: `Step 0: Initiating Early SEC Pre-Clearance Guard for "${name}". Running targeted IPO/stock listing scan.`,
         timestamp: new Date().toISOString()
       });
       broadcastStream(tempId, "agent", { agent: "Agent-0", content: "Agent-0: SEC Pre-Clearance Guard — scanning public listing status..." });
@@ -2355,7 +2281,7 @@ Do not output any introductory or concluding pleasantries. Just output the decis
       agentLogs.push({
         type: "research",
         agent: "System Orchestrator",
-        message: `Step 1: Beginning Phase 1: Deep Research & Verification for "${name}" [${industry}]. Dispatched company main page & 5 grouped research scan tracks concurrently (including Jobs & Careers).`,
+        message: "Step 1: Beginning Phase 1: Deep Research & Verification. Dispatched company main page & 5 grouped research scan tracks concurrently (including Jobs & Careers).",
         timestamp: new Date().toISOString()
       });
       broadcastStream(tempId, "agent", { agent: "Agent-1", content: "Agent-1: Fact Finder & Auditor — running web research scans..." });
@@ -2891,69 +2817,6 @@ Output valid JSON only — no markdown, no comments, no explanation.
       profile: generatedProfile,
       agentLogs
     };
-
-    // ==========================================
-    // INDUSTRY CLASSIFIER: Auto-detect industry from generated profile
-    // ==========================================
-    if (!industry || industry.trim() === "") {
-      const profileText = [
-        generatedProfile.about,
-        generatedProfile.tagline,
-        generatedProfile.theTake,
-        ...(generatedProfile.products || []).map((p: any) => p.description),
-        ...(generatedProfile.products || []).map((p: any) => p.name),
-      ].filter(Boolean).join("\n").substring(0, 3000);
-
-      agentLogs.push({
-        type: "research",
-        agent: "System Orchestrator",
-        message: `No industry provided for "${name}". Classifying from generated profile content...`,
-        timestamp: new Date().toISOString()
-      });
-      broadcastStream(tempId, "agent", { agent: "Industry Classifier", content: `Classifying "${name}" based on generated profile content...` });
-
-      const recognizedCategories = [
-        "AI & Machine Learning", "Cloud & Infrastructure", "Developer Tools",
-        "Biotech & Life Sciences", "Aerospace & Defense", "Robotics & Automation",
-        "FinTech", "Cybersecurity", "HR & Productivity",
-        "Creative & Design Tools", "CleanTech & Climate", "Quantum Computing"
-      ];
-
-      const classifyPrompt = `You are an Industry Classifier. Given a company name and its generated startup profile, classify the company into EXACTLY ONE of these categories:
-
-${recognizedCategories.map((c, i) => `${i + 1}. ${c}`).join("\n")}
-
-COMPANY: "${name}"
-GENERATED PROFILE CONTENT:
-${profileText}
-
-Rules:
-- Choose the SINGLE best matching category from the list above based on what the company actually does (products, market, description).
-- If uncertain, pick the closest fit based on the profile content.
-- If absolutely no information is available, default to "Developer Tools".
-- Output ONLY the category name — nothing else, no explanation.`;
-
-      const detectedIndustry = await callOpenRouter({
-        userPrompt: classifyPrompt,
-        systemPrompt: "You classify companies into industry categories. Output ONLY the category name.",
-        temperature: 0.1,
-        maxTokens: 50,
-        tempId
-      });
-
-      const matched = recognizedCategories.find(c => detectedIndustry.trim().toLowerCase() === c.toLowerCase());
-      industry = matched || "Developer Tools";
-      newStartup.industry = industry;
-      newStartup.tagline = tagline || generatedProfile.header?.tagline || (generatedProfile.about || "").substring(0, 50) + "...";
-
-      agentLogs.push({
-        type: "research",
-        agent: "Industry Classifier",
-        message: `Auto-detected industry for "${name}": ${industry}`,
-        timestamp: new Date().toISOString()
-      });
-      broadcastStream(tempId, "agent", { agent: "Industry Classifier", content: `Classified "${name}" as: ${industry}` });
-    }
 
     agentLogs.push({
       type: "system",
