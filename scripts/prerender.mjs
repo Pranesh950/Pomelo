@@ -6,7 +6,7 @@ import { marked } from 'marked';
 const DIST = path.join(process.cwd(), 'dist');
 const STARTUPS_JSON = path.join(process.cwd(), 'startups.json');
 const CONTENT_DIR = path.join(process.cwd(), 'content', 'posts');
-const SITE_URL = process.env.SITE_URL || 'https://startupwiki.com';
+const SITE_URL = process.env.SITE_URL || 'https://startupwiki.tech';
 
 function escapeHtml(str) {
   if (!str) return '';
@@ -164,9 +164,10 @@ ${JSON.stringify({
       fs.writeFileSync(path.join(outDir, 'data.json'), JSON.stringify(postData));
       console.log(`  ✓ Saved data for /blog/${slug}`);
 
+      const pubDate = data.publishedDate ? new Date(data.publishedDate).toISOString() : new Date().toISOString();
       blogSitemapEntries.push({
         url: canonical,
-        lastmod: data.publishedDate || new Date().toISOString(),
+        lastmod: pubDate,
       });
 
       console.log(`✓ Prerendered: /blog/${slug}`);
