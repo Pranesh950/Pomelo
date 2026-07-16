@@ -1085,7 +1085,7 @@ export default function App() {
         "item": {
           "@type": "Organization",
           "name": s.name,
-          "url": `https://startupwiki.com/startup/${encodeURIComponent(s.id)}`,
+          "url": `${window.location.origin}/startup/${encodeURIComponent(s.id)}`,
           "description": s.tagline || s.elevatorPitch || '',
         }
       }));
@@ -1100,7 +1100,7 @@ export default function App() {
         "breadcrumb": {
           "@type": "BreadcrumbList",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://startupwiki.com/" },
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": window.location.origin + "/" },
             { "@type": "ListItem", "position": 2, "name": catName, "item": window.location.href }
           ]
         }
@@ -1111,7 +1111,7 @@ export default function App() {
         "@type": "WebSite",
         "name": "StartupWiki",
         "description": "AI-Powered Startup Research Directory",
-        "url": "https://startupwiki.com/",
+        "url": window.location.origin + "/",
       });
     }
     document.head.appendChild(ldScript);

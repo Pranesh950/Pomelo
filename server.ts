@@ -5368,10 +5368,11 @@ Output ONLY valid JSON with this exact structure:
 });
 
 // --- SEO ROUTES ---
+const SITE_URL = process.env.SITE_URL || "https://startupwiki.tech";
 app.get("/robots.txt", (req, res) => {
   res.type("text/plain").send(`User-agent: *
 Allow: /
-Sitemap: https://startupwiki.com/sitemap.xml
+Sitemap: ${SITE_URL}/sitemap.xml
 `);
 });
 
@@ -5399,22 +5400,22 @@ app.get("/sitemap.xml", (req, res) => {
       "Quantum Computing": "quantum-computing"
     };
     const urls: any[] = [
-      { loc: "https://startupwiki.com/", priority: "1.0" },
-      { loc: "https://startupwiki.com/about", priority: "0.5" },
-      { loc: "https://startupwiki.com/api-docs", priority: "0.5" },
-      { loc: "https://startupwiki.com/blog", priority: "0.7" },
+      { loc: `${SITE_URL}/`, priority: "1.0" },
+      { loc: `${SITE_URL}/about`, priority: "0.5" },
+      { loc: `${SITE_URL}/api-docs`, priority: "0.5" },
+      { loc: `${SITE_URL}/blog`, priority: "0.7" },
     ];
     // Category pages
     for (const cat of RECOGNIZED_CATEGORIES) {
       const slug = CATEGORY_SLUGS[cat];
       if (slug) {
-        urls.push({ loc: `https://startupwiki.com/category/${slug}`, priority: "0.7" });
+        urls.push({ loc: `${SITE_URL}/category/${slug}`, priority: "0.7" });
       }
     }
     // Startup pages
     for (const s of list) {
       if (s.visibility !== "admin_only") {
-        urls.push({ loc: `https://startupwiki.com/startup/${encodeURIComponent(s.id)}`, priority: "0.8", lastmod: s.lastUpdated });
+        urls.push({ loc: `${SITE_URL}/startup/${encodeURIComponent(s.id)}`, priority: "0.8", lastmod: s.lastUpdated });
       }
     }
     const xml = `<?xml version="1.0" encoding="UTF-8"?>

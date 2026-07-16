@@ -1,6 +1,8 @@
 {
   "cleanUrls": true,
+  "installCommand": "npm install --legacy-peer-deps",
   "rewrites": [
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
