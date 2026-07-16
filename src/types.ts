@@ -19,6 +19,7 @@ export interface Startup {
   bannerImage?: string;
   bannerAttribution?: string;
   stars?: { [email: string]: string };
+  profileQuality?: number;
 }
 
 export interface AgentLogEntry {

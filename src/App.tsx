@@ -520,6 +520,39 @@ export default function App() {
   // Sort startups by lastUpdated (newest first) for the sliding bar
   const sortedStartups = [...startups].sort((a, b) => new Date(b.lastUpdated).getTime() - new Date(a.lastUpdated).getTime());
 
+  // Fill a carousel with up to `limit` profiles by walking quality brackets from
+  // highest to lowest, sorting each bracket by recency (lastUpdated desc). Falls
+  // through to lower brackets until the requested count is reached or the pool
+  // is exhausted.
+  function fillByQualityTiers(pool: Startup[], limit: number = 10): Startup[] {
+    const sortedByTime = [...pool].sort(
+      (a, b) => new Date(b.lastUpdated).getTime() - new Date(a.lastUpdated).getTime()
+    );
+    const brackets: ((s: Startup) => boolean)[] = [
+      (s) => (s.profileQuality ?? 0) >= 1,
+      (s) => (s.profileQuality ?? 0) >= 0.95,
+      (s) => (s.profileQuality ?? 0) >= 0.9,
+      (s) => (s.profileQuality ?? 0) >= 0.85,
+      (s) => (s.profileQuality ?? 0) >= 0.8,
+      (_s) => true,
+    ];
+    const picked: Startup[] = [];
+    const used = new Set<string>();
+    for (const matches of brackets) {
+      if (picked.length >= limit) break;
+      for (const s of sortedByTime) {
+        if (picked.length >= limit) break;
+        const key = s.id || s.name;
+        if (!key || used.has(key)) continue;
+        if (matches(s)) {
+          picked.push(s);
+          used.add(key);
+        }
+      }
+    }
+    return picked;
+  }
+
   // Filtered micro companies (only when Micro SaaS type is selected)
   const filteredMicroCompanies = selectedType === "Micro SaaS"
     ? microCompanies.filter(mc => {
@@ -558,8 +591,8 @@ export default function App() {
         })
     : sortedStartups;
 
-  // Top 10 most recent for the carousel (only when not filtering)
-  const recentStartups = sortedStartups.slice(0, 10);
+  // Tiered top 10 for the carousel — highest quality brackets first, recency within (only when not filtering)
+  const recentStartups = fillByQualityTiers(sortedStartups, 10);
 
   const handleCreateSuccess = (newStartup: Startup) => {
     setStartups((prev) => [newStartup, ...prev]);
@@ -2244,10 +2277,8 @@ export default function App() {
 
               {/* Popular Companies — scrolling bar */}
               {!isFilterActive && (() => {
-                const popularIds = ["anthropic", "arcade-ai", "clerk", "anduril", "vercel"];
-                const popularStartups = startups.filter(s => popularIds.includes(s.id));
-                const sortedPopular = popularIds.map(id => popularStartups.find(s => s.id === id)).filter(Boolean) as Startup[];
-                if (sortedPopular.length === 0) return null;
+                const popularStartups = fillByQualityTiers(startups, 10);
+                if (popularStartups.length === 0) return null;
                 return (
                   <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
                     <div className="flex items-center justify-center mb-8">
@@ -2272,7 +2303,7 @@ export default function App() {
                         }
                       `}</style>
                       <div className="popular-carousel-track flex gap-4 w-max">
-                        {[...sortedPopular, ...sortedPopular].map((item, index) => (
+                        {[...popularStartups, ...popularStartups].map((item, index) => (
                           <div
                             key={item.id + '-' + index}
                             onClick={() => navigate('/startup/' + item.id)}
@@ -2316,10 +2347,11 @@ export default function App() {
               {/* AI & Machine Learning — scrolling bar */}
               {!isFilterActive && (() => {
                 const aiKeywords = ["ai", "machine learning", "deep learning", "intelligence", "vector database", "inference"];
-                const aiStartups = startups.filter(s => {
+                const aiPool = startups.filter(s => {
                   const ind = (s.industry || "").toLowerCase();
                   return aiKeywords.some(kw => ind.includes(kw));
                 });
+                const aiStartups = fillByQualityTiers(aiPool, 10);
                 if (aiStartups.length === 0) return null;
                 return (
                   <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">

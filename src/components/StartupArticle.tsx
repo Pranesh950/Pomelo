@@ -32,6 +32,7 @@ function getAgentColor(agentName: string): { badge: string; border: string } {
 
 export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: StartupArticleProps) {
   const { profile } = startup;
+  const headerData: any = profile?.header || {};
 
   const findSource = (keyword: string) => {
     if (!sourcesList) return null;
@@ -59,11 +60,13 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
     );
   };
 
+  const isSeedCompany = (headerData.stage || "").toLowerCase().includes("seed");
+
   const renderSourceBadge = (val: string) => {
     const lower = (val || "").toLowerCase();
     if (lower.includes("est") || lower.includes("approx") || lower.includes("estimate") || lower.includes("calculation") || lower.includes("projection")) {
       return (
-        <span className="text-[9px] font-mono font-bold uppercase tracking-wider bg-amber-50 text-amber-705 border border-amber-200/50 px-1.5 py-0.5 rounded mt-1.5 inline-block">
+        <span className="text-[9px] font-mono font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200/50 px-1.5 py-0.5 rounded mt-1.5 inline-block">
           Estimate
         </span>
       );
@@ -72,6 +75,14 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
       return (
         <span className="text-[9px] font-mono font-bold uppercase tracking-wider bg-gray-100 text-gray-500 border border-gray-200/50 px-1.5 py-0.5 rounded mt-1.5 inline-block">
           Unknown
+        </span>
+      );
+    }
+    // Seed-stage companies are too small to have verified data — show Estimate instead
+    if (isSeedCompany) {
+      return (
+        <span className="text-[9px] font-mono font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200/50 px-1.5 py-0.5 rounded mt-1.5 inline-block">
+          Estimate
         </span>
       );
     }
@@ -154,7 +165,7 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
   const [editedDifferentiationFlags, setEditedDifferentiationFlags] = useState<any>(profile?.differentiationFlags || { technicallyNovel: [], commerciallyPositioned: [] });
 
 
-  const [editedMarketDrivers, setEditedMarketDrivers] = useState<string[]>((profile?.marketDrivers || []).filter(Boolean));
+  const [editedMarketDrivers, setEditedMarketDrivers] = useState<Array<{ driver: string; impact: string }>>((profile?.marketDrivers || []).filter(Boolean));
   const [editedCompetitiveMatrix, setEditedCompetitiveMatrix] = useState<any[]>(profile?.competitiveMatrix || []);
   const [editedRiskRegister, setEditedRiskRegister] = useState<any[]>(profile?.riskRegister || []);
   const [editedRegulatoryEnvironment, setEditedRegulatoryEnvironment] = useState<any>(profile?.regulatoryEnvironment || { relevantLaws: [], oversightBodies: [], pendingLegislation: [], notes: "" });
@@ -525,16 +536,37 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
 
   const firstLetter = startup.name ? startup.name.charAt(0).toUpperCase() : "S";
 
-  const headerData: any = profile?.header || {};
+  function deriveValuation(): string {
+    const vh = profile?.valuationHistory;
+    if (vh && vh.length > 0) {
+      const last = vh[vh.length - 1];
+      if (last.valuation) return last.valuation;
+    }
+    const fr = profile?.fundingRounds;
+    if (fr && fr.length > 0) {
+      const latest = fr[fr.length - 1];
+      if (latest.valuationAtRound) return latest.valuationAtRound;
+    }
+    return "";
+  }
+
+  function ensureValuationCard(cards: { label: string; value: string; verified: boolean; context: string }[]) {
+    const hasValuation = cards.some(c => c.label.toUpperCase() === "VALUATION");
+    if (!hasValuation) {
+      cards[cards.length - 1] = { label: "VALUATION", value: deriveValuation() || "Unknown", context: "", verified: false };
+    }
+    return cards;
+  }
+
   const statsList = (profile?.quickStats && profile.quickStats.length > 0)
-    ? profile.quickStats.slice(0, 6).map(s => ({ ...s, context: "", verified: !!s.verified }))
+    ? ensureValuationCard(profile.quickStats.slice(0, 6).map(s => ({ ...s, context: "", verified: !!s.verified })))
     : [
         { label: "STAGE", value: headerData.stage || "Unknown", context: "", verified: false },
         { label: "EMPLOYEES", value: headerData.employeeCount || "Unknown", context: "", verified: false },
         { label: "FOUNDED", value: headerData.foundedYear || startup.foundedYear || "Unknown", context: "", verified: false },
         { label: "HQ", value: headerData.hq || startup.location || "Unknown", context: "", verified: false },
         { label: "WEBSITE", value: headerData.website || startup.websiteUrl || "Unknown", context: "", verified: false },
-        { label: "BACKERS", value: "Unknown", context: "", verified: false },
+        { label: "VALUATION", value: deriveValuation() || "Unknown", context: "", verified: false },
       ];
 
   const signalList = (profile?.latestSignal && profile.latestSignal.length > 0) ? profile.latestSignal : null;
@@ -801,15 +833,14 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
                     }}
                       className="text-[12px] font-bold w-full px-1 py-0.5 rounded-sm border border-gray-200 bg-white"
                       placeholder="Value" />
-                    <div className="flex items-center gap-1 mt-1">
-                      <label className="flex items-center gap-1 text-[9px] font-mono text-gray-400 cursor-pointer">
+                    <div className="flex items-center gap-1 mt-1">                        <label className="flex items-center gap-1 text-[9px] font-mono text-gray-400 cursor-pointer">
                         <input type="checkbox" checked={(stat as any).verified} onChange={(e) => {
                           const next = [...editedQuickStats];
                           if (!next[idx]) next[idx] = { label: "", value: "", verified: false };
                           next[idx] = { ...next[idx], verified: e.target.checked };
                           setEditedQuickStats(next);
                         }} className="w-3 h-3" />
-                        Verified
+                        {isSeedCompany ? "Estimate" : "Verified"}
                       </label>
                     </div>
                   </div>
@@ -1530,12 +1561,21 @@ export default function StartupArticle({ startup, onBack, onDelete, onUpdate }: 
                       Market Drivers
                     </h3>
                     <ul className="space-y-2.5">
-                      {profile.marketDrivers.map((driver: string, idx: number) => (
-                        <li key={idx} className="text-xs leading-relaxed text-gray-700 flex items-start gap-2">
-                          <span className="text-emerald-500 font-extrabold text-xs select-none">{"\u2192"}</span>
-                          <span>{driver}</span>
-                        </li>
-                      ))}
+                      {profile.marketDrivers.map((d: any, idx: number) => {
+                        const driverText = typeof d === "string" ? d : d?.driver ?? "";
+                        const impactText = typeof d === "string" ? "" : d?.impact ?? "";
+                        return (
+                          <li key={idx} className="text-xs leading-relaxed text-gray-700 flex items-start gap-2">
+                            <span className="text-emerald-500 font-extrabold text-xs select-none">{"\u2192"}</span>
+                            <span>
+                              {driverText}
+                              {impactText && (
+                                <span className="block mt-1 text-[11px] text-gray-500">{impactText}</span>
+                              )}
+                            </span>
+                          </li>
+                        );
+                      })}
                     </ul>
                   </section>
                 </>

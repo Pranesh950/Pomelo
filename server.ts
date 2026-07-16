@@ -11,6 +11,17 @@ import rateLimit from "express-rate-limit";
 import matter from "gray-matter";
 import { marked } from "marked";
 import multer from "multer";
+import readline from "readline";
+import {
+  generateStartupProfile,
+  improveStartupProfile,
+  updateStartupProfile,
+  applyImprovements,
+  sanitizeProfile,
+  computeQualityScore,
+} from "./src/pipelines/new-pipeline.js";
+import { runWritePipeline } from "./src/pipelines/write-pipeline";
+import { startInteractiveCli } from "./src/cli/index.js";
 
 dotenv.config();
 
@@ -242,6 +253,7 @@ const GROUNDING_KNOWLEDGE_BASE: Record<string, any> = {
 };
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = 3000;
 
 const UPLOADS_DIR = path.join(process.cwd(), "uploads");
@@ -528,6 +540,47 @@ function closeStream(tempId: string) {
   }
   profileStreams.delete(tempId);
 }
+
+// Simple semaphore for throttling concurrent operations
+class Semaphore {
+  private permits: number;
+  private waitQueue: Array<() => void> = [];
+
+  constructor(permits: number) {
+    this.permits = permits;
+  }
+
+  async acquire(): Promise<void> {
+    if (this.permits > 0) {
+      this.permits--;
+      return;
+    }
+    return new Promise(resolve => this.waitQueue.push(resolve));
+  }
+
+  release(): void {
+    this.permits++;
+    if (this.waitQueue.length > 0) {
+      const next = this.waitQueue.shift();
+      if (next) {
+        this.permits--;
+        next();
+      }
+    }
+  }
+
+  async run<T>(fn: () => Promise<T>): Promise<T> {
+    await this.acquire();
+    try {
+      return await fn();
+    } finally {
+      this.release();
+    }
+  }
+}
+
+// Global search semaphore: max 4 concurrent searches
+const SEARCH_SEMAPHORE = new Semaphore(4);
 
 // Helper: read a stream chunk with a timeout, properly cleaning up the timer
 async function readStreamChunk(
@@ -1450,12 +1503,106 @@ ${text}`;
   }
 }
 
+const PLACEHOLDER_STRINGS: Set<string> = new Set([
+  "",
+  "—",
+  "-",
+  "n/a",
+  "na",
+  "tbd",
+  "to be determined",
+  "unknown",
+  "undisclosed",
+  "not disclosed",
+  "not_found",
+  "notfound",
+  "none",
+  "null",
+  "no company description available.",
+  "no editorial verdict available.",
+  "no public revenue disclosed",
+  "not available",
+  "no editorial verdict",
+  "no description available",
+  "metric",
+  "product",
+  "competitor",
+  "executive",
+  "general",
+  "milestone",
+  "news article",
+  "not specified",
+  "innovative startup specialized in",
+  "create a realistic background",
+  "no information available",
+  "no data available",
+]);
+
+const URL_PLACEHOLDER_PATTERNS: RegExp[] = [
+  /^https?:\/\/(www\.)?linkedin\.com\/search\/results\/people\//i,
+  /^https?:\/\/(www\.)?google\.com\/search\?/i,
+  /^https?:\/\/(www\.)?example\.com\//i,
+  /^https?:\/\/linkedin\.com\/search\//i,
+];
+
+function isPlaceholderString(v: any): boolean {
+  if (typeof v !== "string") return false;
+  return PLACEHOLDER_STRINGS.has(v.trim().toLowerCase());
+}
+
+function isPlaceholderUrl(v: any): boolean {
+  if (typeof v !== "string") return false;
+  const t = v.trim();
+  if (!t) return true;
+  if (isPlaceholderString(t)) return true;
+  return URL_PLACEHOLDER_PATTERNS.some((p) => p.test(t));
+}
+
+function isEmptyOrPlaceholder(v: any): boolean {
+  if (v === null || v === undefined) return true;
+  if (typeof v === "string") {
+    const t = v.trim();
+    if (!t) return true;
+    if (isPlaceholderString(t)) return true;
+    return false;
+  }
+  if (Array.isArray(v)) {
+    if (v.length === 0) return true;
+    return v.every((x) => isEmptyOrPlaceholder(x));
+  }
+  if (typeof v === "object") {
+    return Object.values(v).every((x) => isEmptyOrPlaceholder(x));
+  }
+  if (typeof v === "number") return v === 0;
+  if (typeof v === "boolean") return false;
+  return false;
+}
+
 function sanitizeStartupProfile(raw: any): any {
   if (!raw || typeof raw !== "object") raw = {};
   const safeArr = (a: any): any[] => Array.isArray(a) ? a : [];
-  const safeStr = (v: any, def: string = "") => typeof v === "string" ? v : def;
-  const safeStrArr = (a: any): string[] => safeArr(a).map(v => String(v ?? ""));
+  const safeStr = (v: any): string | null => {
+    if (v === null || v === undefined) return null;
+    if (typeof v !== "string") return null;
+    const t = v.trim();
+    if (!t) return null;
+    if (isPlaceholderString(t)) return null;
+    return t;
+  };
+  const safeStrOrFallback = (v: any, fallback: string): string => {
+    const r = safeStr(v);
+    return r === null ? fallback : r;
+  };
+  const safeStrArr = (a: any): string[] =>
+    safeArr(a).map((v) => String(v ?? "")).filter((v) => v && v.trim() !== "");
   const safeBool = (v: any, def: boolean = false): boolean => typeof v === "boolean" ? v : def;
+  const safeUrl = (v: any): string | null => {
+    if (v === null || v === undefined) return null;
+    if (typeof v !== "string") return null;
+    const t = v.trim();
+    if (!t || isPlaceholderUrl(t)) return null;
+    return t;
+  };
 
   const s = (obj: any, key: string, def: any) =>
     obj && typeof obj[key] !== "undefined" ? obj[key] : def;
@@ -1471,99 +1618,109 @@ function sanitizeStartupProfile(raw: any): any {
       website: s(raw.header, "website", ""),
       stage: s(raw.header, "stage", ""),
     },
-    theTake: safeStr(raw.theTake, "No editorial verdict available."),
-    quickStats: safeArr(raw.quickStats).map((q: any) => ({
-      label: safeStr(q.label, "Metric"),
-      value: safeStr(q.value, "—"),
-      verified: safeBool(q.verified, false),
-    })),
-    about: safeStr(raw.about, "No company description available."),
-    latestSignal: safeArr(raw.latestSignal).map((n: any) => ({
-      headline: safeStr(n.headline, "News"),
-      abstract: safeStr(n.abstract, ""),
-      publisher: safeStr(n.publisher, ""),
-      date: safeStr(n.date, ""),
-      url: safeStr(n.url, ""),
-    })),
+    theTake: safeStr(raw.theTake) ?? null,
+    quickStats: safeArr(raw.quickStats)
+      .map((q: any) => ({
+        label: safeStr(q.label),
+        value: safeStr(q.value),
+        verified: safeBool(q.verified, false),
+      }))
+      // Keep all items with valid labels even if values are placeholder markers like "—"
+      .filter((q: any) => q.label !== null)
+      .map((q: any) => ({
+        label: q.label || "Metric",
+        value: q.value || "—",
+        verified: q.verified,
+      })),
+    about: safeStr(raw.about) ?? null,
+    latestSignal: safeArr(raw.latestSignal)
+      .map((n: any) => ({
+        headline: safeStr(n.headline),
+        abstract: safeStr(n.abstract),
+        publisher: safeStr(n.publisher),
+        date: safeStr(n.date),
+        url: safeUrl(n.url),
+      }))
+      .filter((n: any) => n.headline !== null || n.abstract !== null),
     fundingRounds: safeArr(raw.fundingRounds).map((r: any) => ({
-      date: safeStr(r.date, ""),
-      roundType: safeStr(r.roundType, r.roundName || ""),
-      amount: safeStr(r.amount, ""),
-      leadInvestors: safeStr(r.leadInvestors, ""),
-      valuationAtRound: safeStr(r.valuationAtRound, ""),
-      sourceUrl: safeStr(r.sourceUrl, ""),
+      date: safeStr(r.date),
+      roundType: safeStr(r.roundType) ?? safeStr(r.roundName),
+      amount: safeStr(r.amount),
+      leadInvestors: safeStr(r.leadInvestors),
+      valuationAtRound: safeStr(r.valuationAtRound),
+      sourceUrl: safeUrl(r.sourceUrl),
     })),
     valuationHistory: safeArr(raw.valuationHistory).map((v: any) => ({
-      round: safeStr(v.round, ""),
-      valuation: safeStr(v.valuation, ""),
-      date: safeStr(v.date, ""),
+      round: safeStr(v.round),
+      valuation: safeStr(v.valuation),
+      date: safeStr(v.date),
     })),
     keyFinancialMetrics: {
-      grossMargin: safeStr(s(raw.keyFinancialMetrics, "grossMargin", ""), "—"),
-      ltvCac: safeStr(s(raw.keyFinancialMetrics, "ltvCac", ""), "—"),
-      paybackPeriod: safeStr(s(raw.keyFinancialMetrics, "paybackPeriod", ""), "—"),
-      arr: safeStr(s(raw.keyFinancialMetrics, "arr", ""), "—"),
+      grossMargin: safeStr(s(raw.keyFinancialMetrics, "grossMargin", null)),
+      ltvCac: safeStr(s(raw.keyFinancialMetrics, "ltvCac", null)),
+      paybackPeriod: safeStr(s(raw.keyFinancialMetrics, "paybackPeriod", null)),
+      arr: safeStr(s(raw.keyFinancialMetrics, "arr", null)),
     },
     revenueStatus: {
-      text: safeStr(s(raw.revenueStatus, "text", ""), "No public revenue disclosed"),
+      text: safeStr(s(raw.revenueStatus, "text", null)),
       sourced: safeBool(s(raw.revenueStatus, "sourced", false)),
-      source: safeStr(s(raw.revenueStatus, "source", ""), ""),
+      source: safeUrl(s(raw.revenueStatus, "source", null)),
     },
     capTableSummary: safeArr(raw.capTableSummary).map((c: any) => ({
-      investor: safeStr(c.investor, ""),
-      tier: safeStr(c.tier, ""),
-      notes: safeStr(c.notes, ""),
+      investor: safeStr(c.investor),
+      tier: safeStr(c.tier),
+      notes: safeStr(c.notes),
     })),
     investorCards: safeArr(raw.investorCards).map((c: any) => ({
-      firmName: safeStr(c.firmName, ""),
-      tier: safeStr(c.tier, ""),
+      firmName: safeStr(c.firmName),
+      tier: safeStr(c.tier),
       roundsParticipated: safeStrArr(c.roundsParticipated),
-      totalEstimatedCheck: safeStr(c.totalEstimatedCheck, ""),
-      fundStageFocus: safeStr(c.fundStageFocus, ""),
-      profileUrl: safeStr(c.profileUrl, ""),
+      totalEstimatedCheck: safeStr(c.totalEstimatedCheck),
+      fundStageFocus: safeStr(c.fundStageFocus),
+      profileUrl: safeUrl(c.profileUrl),
     })),
     roundByRound: safeArr(raw.roundByRound).map((r: any) => ({
-      round: safeStr(r.round, ""),
+      round: safeStr(r.round),
       investors: safeArr(r.investors).map((i: any) => ({
-        name: safeStr(i.name, ""),
-        role: safeStr(i.role, ""),
+        name: safeStr(i.name),
+        role: safeStr(i.role),
       })),
     })),
     notableAngels: safeArr(raw.notableAngels).map((a: any) => ({
-      name: safeStr(a.name, ""),
-      background: safeStr(a.background, ""),
-      linkedInUrl: safeStr(a.linkedInUrl, ""),
+      name: safeStr(a.name),
+      background: safeStr(a.background),
+      linkedInUrl: safeUrl(a.linkedInUrl),
     })),
     products: safeArr(raw.products).map((p: any) => ({
-      name: safeStr(p.name, "Product"),
-      description: safeStr(p.description, ""),
-      category: safeStr(p.category, "software"),
-      deploymentStatus: safeStr(p.deploymentStatus, "live"),
-      longDescription: safeStr(p.longDescription, ""),
-      keySpecs: safeStr(p.keySpecs, ""),
+      name: safeStrOrFallback(p.name, "Product"),
+      description: safeStr(p.description),
+      category: safeStr(p.category) ?? "software",
+      deploymentStatus: safeStr(p.deploymentStatus) ?? "live",
+      longDescription: safeStr(p.longDescription),
+      keySpecs: safeStr(p.keySpecs),
       knownCustomers: safeStrArr(p.knownCustomers),
-      differentiators: safeStr(p.differentiators, ""),
+      differentiators: safeStr(p.differentiators),
     })),
-    pricingModel: safeStr(raw.pricingModel, "Not disclosed"),
+    pricingModel: safeStr(raw.pricingModel),
     integrationEcosystem: safeStrArr(raw.integrationEcosystem),
     techStack: safeArr(raw.techStack).map((t: any) => ({
-      category: safeStr(t.category, ""),
+      category: safeStr(t.category),
       technologies: safeStrArr(t.technologies),
-      plainEnglishExplanation: safeStr(t.plainEnglishExplanation, ""),
+      plainEnglishExplanation: safeStr(t.plainEnglishExplanation),
     })),
     proprietaryTech: safeArr(raw.proprietaryTech).map((p: any) => ({
-      name: safeStr(p.name, ""),
-      description: safeStr(p.description, ""),
-      category: safeStr(p.category, ""),
-      keySpecs: safeStr(p.keySpecs, ""),
-      differentiators: safeStr(p.differentiators, ""),
-      plainEnglishExplanation: safeStr(p.plainEnglishExplanation, ""),
+      name: safeStr(p.name),
+      description: safeStr(p.description),
+      category: safeStr(p.category),
+      keySpecs: safeStr(p.keySpecs),
+      differentiators: safeStr(p.differentiators),
+      plainEnglishExplanation: safeStr(p.plainEnglishExplanation),
     })),
     coreIP: {
       patents: safeArr(s(raw.coreIP, "patents", [])).map((p: any) => ({
-        title: safeStr(p.title, ""),
-        status: safeStr(p.status, ""),
-        url: safeStr(p.url, ""),
+        title: safeStrOrFallback(p.title, ""),
+        status: safeStrOrFallback(p.status, ""),
+        url: safeUrl(p.url) ?? "",
       })),
       proprietarySystems: safeStrArr(s(raw.coreIP, "proprietarySystems", [])),
       keyClaims: safeStrArr(s(raw.coreIP, "keyClaims", [])),
@@ -1573,108 +1730,166 @@ function sanitizeStartupProfile(raw: any): any {
       commerciallyPositioned: safeStrArr(s(raw.differentiationFlags, "commerciallyPositioned", [])),
     },
     marketSize: {
-      tam: safeStr(s(raw.marketSize, "tam", ""), "Not disclosed"),
-      sam: safeStr(s(raw.marketSize, "sam", ""), "Not disclosed"),
-      som: safeStr(s(raw.marketSize, "som", ""), "Not disclosed"),
+      tam: safeStr(s(raw.marketSize, "tam", null)),
+      sam: safeStr(s(raw.marketSize, "sam", null)),
+      som: safeStr(s(raw.marketSize, "som", null)),
     },
     marketDrivers: safeStrArr(raw.marketDrivers),
     competitiveMatrix: safeArr(raw.competitiveMatrix).map((c: any) => ({
-      name: safeStr(c.name, "Competitor"),
-      type: safeStr(c.type, "direct"),
-      funding: safeStr(c.funding, "—"),
-      headcount: safeStr(c.headcount, "—"),
-      keyDifferentiator: safeStr(c.keyDifferentiator, ""),
-      moatSummary: safeStr(c.moatSummary, ""),
+      name: safeStrOrFallback(c.name, "Competitor"),
+      type: safeStr(c.type) ?? "direct",
+      funding: safeStr(c.funding),
+      headcount: safeStr(c.headcount),
+      keyDifferentiator: safeStr(c.keyDifferentiator),
+      moatSummary: safeStr(c.moatSummary),
     })),
     riskRegister: safeArr(raw.riskRegister).map((r: any) => ({
-      category: safeStr(r.category, "Execution"),
-      description: safeStr(r.description, ""),
-      mitigation: safeStr(r.mitigation, ""),
-      severity: safeStr(r.severity, "medium"),
-      confidence: safeStr(r.confidence, "unverified"),
+      category: safeStr(r.category) ?? "Execution",
+      description: safeStr(r.description),
+      mitigation: safeStr(r.mitigation),
+      severity: safeStr(r.severity) ?? "medium",
+      confidence: safeStr(r.confidence) ?? "unverified",
     })),
     regulatoryEnvironment: {
       relevantLaws: safeStrArr(s(raw.regulatoryEnvironment, "relevantLaws", [])),
       oversightBodies: safeStrArr(s(raw.regulatoryEnvironment, "oversightBodies", [])),
       pendingLegislation: safeStrArr(s(raw.regulatoryEnvironment, "pendingLegislation", [])),
-      notes: safeStr(s(raw.regulatoryEnvironment, "notes", ""), ""),
+      notes: safeStr(s(raw.regulatoryEnvironment, "notes", null)),
     },
     leadership: safeArr(raw.leadership).map((l: any) => ({
-      name: safeStr(l.name, "Executive"),
-      title: safeStr(l.title, ""),
-      initials: safeStr(l.initials, l.name ? l.name.split(" ").map((s: string) => s[0]).join("").toUpperCase() : "?"),
-      background: safeStr(l.background, ""),
-      linkedInUrl: safeStr(l.linkedInUrl, ""),
+      name: safeStrOrFallback(l.name, "Executive"),
+      title: safeStr(l.title),
+      initials: safeStrOrFallback(l.initials, l.name ? l.name.split(" ").map((s: string) => s[0]).join("").toUpperCase() : "?"),
+      background: safeStr(l.background),
+      linkedInUrl: safeUrl(l.linkedInUrl),
     })),
     boardOfDirectors: safeArr(raw.boardOfDirectors).map((b: any) => ({
-      name: safeStr(b.name, ""),
-      title: safeStr(b.title, ""),
-      affiliation: safeStr(b.affiliation, ""),
+      name: safeStr(b.name),
+      title: safeStr(b.title),
+      affiliation: safeStr(b.affiliation),
       isInvestorSeat: safeBool(b.isInvestorSeat, false),
     })),
     keyHiresDepartures: {
       notableHires: safeArr(s(raw.keyHiresDepartures, "notableHires", [])).map((h: any) => ({
-        name: safeStr(h.name, ""),
-        title: safeStr(h.title, ""),
-        date: safeStr(h.date, ""),
-        previousCompany: safeStr(h.previousCompany, ""),
+        name: safeStr(h.name),
+        title: safeStr(h.title),
+        date: safeStr(h.date),
+        previousCompany: safeStr(h.previousCompany),
       })),
       notableDepartures: safeArr(s(raw.keyHiresDepartures, "notableDepartures", [])).map((d: any) => ({
-        name: safeStr(d.name, ""),
-        title: safeStr(d.title, ""),
-        date: safeStr(d.date, ""),
+        name: safeStr(d.name),
+        title: safeStr(d.title),
+        date: safeStr(d.date),
       })),
     },
     orgSizeByFunction: safeArr(raw.orgSizeByFunction).map((o: any) => ({
-      function: safeStr(o.function, "General"),
-      percentage: safeStr(o.percentage, "—"),
+      function: safeStrOrFallback(o.function, "General"),
+      percentage: safeStr(o.percentage),
     })),
-    gtmMotion: safeStr(raw.gtmMotion, "Not disclosed"),
+    gtmMotion: safeStr(raw.gtmMotion),
     targetCustomerSegments: safeArr(raw.targetCustomerSegments).map((s: any) => ({
-      segment: safeStr(s.segment, ""),
+      segment: safeStr(s.segment),
       tags: safeStrArr(s.tags),
     })),
     distributionChannels: safeStrArr(raw.distributionChannels),
     salesCycleSignal: {
-      estimatedCycleLength: safeStr(s(raw.salesCycleSignal, "estimatedCycleLength", ""), "—"),
-      dealSizeRange: safeStr(s(raw.salesCycleSignal, "dealSizeRange", ""), "—"),
+      estimatedCycleLength: safeStr(s(raw.salesCycleSignal, "estimatedCycleLength", null)),
+      dealSizeRange: safeStr(s(raw.salesCycleSignal, "dealSizeRange", null)),
     },
     knownCustomers: safeArr(raw.knownCustomers).map((c: any) => ({
-      name: safeStr(c.name, ""),
-      description: safeStr(c.description, ""),
+      name: safeStr(c.name),
+      description: safeStr(c.description),
       isPublic: safeBool(c.isPublic, false),
     })),
     partnershipEcosystem: safeArr(raw.partnershipEcosystem).map((p: any) => ({
-      partner: safeStr(p.partner, ""),
-      type: safeStr(p.type, ""),
-      description: safeStr(p.description, ""),
+      partner: safeStr(p.partner),
+      type: safeStr(p.type),
+      description: safeStr(p.description),
     })),
     timeline: safeArr(raw.timeline).map((t: any) => ({
-      date: safeStr(t.date, ""),
-      event: safeStr(t.event, "Milestone"),
-      description: safeStr(t.description, ""),
-      sourceUrl: safeStr(t.sourceUrl, ""),
-      category: safeStr(t.category, "News"),
+      date: safeStr(t.date),
+      event: safeStrOrFallback(t.event, "Milestone"),
+      description: safeStr(t.description),
+      sourceUrl: safeUrl(t.sourceUrl),
+      category: safeStrOrFallback(t.category, "News"),
     })),
     news: safeArr(raw.news).map((n: any) => ({
-      headline: safeStr(n.headline, "News"),
-      source: safeStr(n.source, n.publisher || ""),
-      date: safeStr(n.date, ""),
-      summary: safeStr(n.summary, n.abstract || ""),
-      url: safeStr(n.url, ""),
+      headline: safeStrOrFallback(n.headline, "News"),
+      source: safeStr(n.source) ?? safeStr(n.publisher),
+      date: safeStr(n.date),
+      summary: safeStr(n.summary) ?? safeStr(n.abstract),
+      url: safeUrl(n.url),
       categories: safeStrArr(n.categories),
       isUnverified: safeBool(n.isUnverified, false),
     })),
     sources: safeArr(raw.sources).map((s: any) => ({
-      claim: safeStr(s.claim, ""),
-      sourceName: safeStr(s.sourceName, s.title || ""),
-      url: safeStr(s.url, ""),
-      dateAccessed: safeStr(s.dateAccessed, ""),
+      claim: safeStr(s.claim),
+      sourceName: safeStr(s.sourceName) ?? safeStr(s.title),
+      url: safeUrl(s.url),
+      dateAccessed: safeStr(s.dateAccessed),
       verified: safeBool(s.verified, false),
     })),
-    jobs: safeStr(raw.jobs, ""),
+    jobs: safeUrl(raw.jobs),
     schemaVersion: 1,
   };
+}
+
+const QUALITY_WEIGHTED_FIELDS: { path: string; weight: number }[] = [
+  { path: "theTake", weight: 3 },
+  { path: "about", weight: 3 },
+  { path: "header.stage", weight: 2 },
+  { path: "header.hq", weight: 1 },
+  { path: "header.employeeCount", weight: 1 },
+  { path: "header.foundedYear", weight: 1 },
+  { path: "quickStats", weight: 3 },
+  { path: "fundingRounds", weight: 4 },
+  { path: "keyFinancialMetrics", weight: 3 },
+  { path: "revenueStatus", weight: 2 },
+  { path: "products", weight: 4 },
+  { path: "competitiveMatrix", weight: 3 },
+  { path: "leadership", weight: 3 },
+  { path: "marketSize", weight: 2 },
+  { path: "timeline", weight: 2 },
+  { path: "news", weight: 3 },
+  { path: "sources", weight: 2 },
+  { path: "techStack", weight: 1 },
+  { path: "pricingModel", weight: 1 },
+  { path: "gtmMotion", weight: 1 },
+  { path: "knownCustomers", weight: 2 },
+  { path: "riskRegister", weight: 1 },
+  { path: "differentiationFlags", weight: 1 },
+  { path: "proprietaryTech", weight: 1 },
+  { path: "targetCustomerSegments", weight: 1 },
+  { path: "partnershipEcosystem", weight: 1 },
+  { path: "latestSignal", weight: 2 },
+  { path: "investorCards", weight: 2 },
+  { path: "integrationEcosystem", weight: 1 },
+];
+
+function computeQualityScore(profile: any): number {
+  if (!profile || typeof profile !== "object") return 0;
+  let totalWeight = 0;
+  let filledWeight = 0;
+
+  for (const f of QUALITY_WEIGHTED_FIELDS) {
+    totalWeight += f.weight;
+    let val: any = profile;
+    for (const k of f.path.split(".")) {
+      if (val && typeof val === "object") val = val[k];
+      else { val = undefined; break; }
+    }
+    if (!isEmptyOrPlaceholder(val)) {
+      if (Array.isArray(val) && val.length >= 2) {
+        filledWeight += f.weight;
+      } else if (!Array.isArray(val)) {
+        filledWeight += f.weight;
+      } else {
+        filledWeight += f.weight * 0.3;
+      }
+    }
+  }
+
+  return totalWeight > 0 ? Math.round((filledWeight / totalWeight) * 100) / 100 : 0;
 }
 
 // Sandbox execution engine for calculation blocks
@@ -1724,13 +1939,79 @@ const Type = { OBJECT: "object", STRING: "string", ARRAY: "array" };
 // --- WEB SEARCH AND SANDBOX UTILITIES (REDESIGNED ENGINE) ---
 
 /**
- * Scrapes and parses DuckDuckGo HTML results directly from the live web.
+ * Searches the live web using multiple providers with fallback chain.
+ * Returns structured results for better downstream processing.
  */
-async function runDuckDuckGoSearch(query: string): Promise<string> {
+interface SearchResult {
+  title: string;
+  url: string;
+  snippet: string;
+}
+
+interface WebSearchResponse {
+  provider: string;
+  query: string;
+  results: SearchResult[];
+  error?: string;
+}
+
+async function runBingSearch(query: string): Promise<SearchResult[]> {
+  const bingKey = process.env.BING_API_KEY;
+  if (!bingKey || bingKey.trim() === "") {
+    throw new Error("BING_API_KEY not configured");
+  }
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 5000);
+  try {
+    const resp = await fetch(`https://api.bing.microsoft.com/v7.0/search?q=${encodeURIComponent(query)}&count=8`, {
+      method: "GET",
+      headers: { "Ocp-Apim-Subscription-Key": bingKey },
+      signal: controller.signal,
+    });
+    clearTimeout(timeoutId);
+    if (!resp.ok) throw new Error(`Bing API returned ${resp.status}`);
+    const data = await resp.json();
+    return (data.webPages?.value || []).slice(0, 8).map((r: any, idx: number) => ({
+      title: r.name || "",
+      url: r.url || "",
+      snippet: r.snippet || "",
+    })).filter(r => r.title && r.url);
+  } catch (e: any) {
+    clearTimeout(timeoutId);
+    throw e;
+  }
+}
+
+async function runSerperSearch(query: string): Promise<SearchResult[]> {
+  const serperKey = process.env.SERPER_API_KEY;
+  if (!serperKey || serperKey.trim() === "") throw new Error("SERPER_API_KEY not configured");
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 3000);
+  try {
+    const resp = await fetch("https://google.serper.dev/search", {
+      method: "POST",
+      headers: { "X-API-KEY": serperKey, "Content-Type": "application/json" },
+      body: JSON.stringify({ q: query, num: 8 }),
+      signal: controller.signal,
+    });
+    clearTimeout(timeoutId);
+    if (!resp.ok) throw new Error(`Serper returned ${resp.status}`);
+    const data = await resp.json();
+    return (data.organic || []).slice(0, 8).map((r: any) => ({
+      title: r.title || "",
+      url: r.link || "",
+      snippet: r.snippet || "",
+    })).filter(r => r.title && r.url);
+  } catch (e: any) {
+    clearTimeout(timeoutId);
+    throw e;
+  }
+}
+
+async function runDuckDuckGoSearch(query: string): Promise<SearchResult[]> {
   const url = `https://html.duckduckgo.com/html/?q=${encodeURIComponent(query)}`;
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 6000);
-  
+  const timeoutId = setTimeout(() => controller.abort(), 8000);
   try {
     const response = await fetch(url, {
       method: "GET",
@@ -1743,50 +2024,36 @@ async function runDuckDuckGoSearch(query: string): Promise<string> {
       },
       signal: controller.signal
     });
-    
     clearTimeout(timeoutId);
-    
-    if (!response.ok) {
-      throw new Error(`DuckDuckGo HTML returned status code ${response.status}`);
-    }
-    
+    if (!response.ok) throw new Error(`DuckDuckGo HTML returned status code ${response.status}`);
     const htmlText = await response.text();
     const $ = cheerio.load(htmlText);
-    const results: string[] = [];
-    
+    const results: SearchResult[] = [];
+
     $(".result").each((index, element) => {
-      if (results.length >= 4) return;
-      
+      if (results.length >= 8) return;
       const titleEl = $(element).find(".result__title a");
       const title = titleEl.text().trim();
       let rawUrl = titleEl.attr("href") || "";
-      
       let realUrl = rawUrl;
       if (rawUrl.includes("/r/?uddg=")) {
         try {
           const searchParams = new URL(rawUrl, "https://duckduckgo.com").searchParams;
           const uddg = searchParams.get("uddg");
-          if (uddg) {
-            realUrl = decodeURIComponent(uddg);
-          }
+          if (uddg) realUrl = decodeURIComponent(uddg);
         } catch (e) {}
       } else if (rawUrl.startsWith("//")) {
         realUrl = "https:" + rawUrl;
       } else if (rawUrl.startsWith("/")) {
         realUrl = "https://duckduckgo.com" + rawUrl;
       }
-      
       const snippet = $(element).find(".result__snippet").text().trim();
-      
-      if (title && realUrl) {
-        results.push(`Result [${results.length + 1}]:\nTitle: ${title}\nURL: ${realUrl}\nSnippet: ${snippet || "No snippet available."}`);
-      }
+      if (title && realUrl) results.push({ title, url: realUrl, snippet: snippet || "No snippet available." });
     });
-    
-    // Alternative selectors if table structures are used
+
     if (results.length === 0) {
       $("tr").each((index, element) => {
-        if (results.length >= 4) return;
+        if (results.length >= 8) return;
         const titleEl = $(element).find(".result-link, a.result__url");
         if (titleEl.length > 0) {
           const title = titleEl.text().trim();
@@ -1799,70 +2066,43 @@ async function runDuckDuckGoSearch(query: string): Promise<string> {
             } catch (e) {}
           }
           const snippet = $(element).next().find(".result-snippet, .result__snippet").text().trim();
-          if (title && realUrl) {
-            results.push(`Result [${results.length + 1}]:\nTitle: ${title}\nURL: ${realUrl}\nSnippet: ${snippet || "No snippet available."}`);
-          }
+          if (title && realUrl) results.push({ title, url: realUrl, snippet: snippet || "No snippet available." });
         }
       });
     }
-    
-    return results.join("\n\n");
+
+    return results;
   } catch (err: any) {
     clearTimeout(timeoutId);
     throw err;
   }
 }
 
-/**
- * Searches the live web using Serper API when available.
- * If not, falls back to a live DuckDuckGo web search crawler,
- * and if that fails, a high-fidelity grounding engine query simulation.
- */
-async function runWebSearch(query: string, tempId?: string): Promise<string> {
-  const serperKey = process.env.SERPER_API_KEY;
-  if (serperKey && serperKey.trim() !== "") {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 2000);
+async function runWebSearch(query: string, tempId?: string): Promise<WebSearchResponse> {
+  return SEARCH_SEMAPHORE.run(async () => {
+  const providers: { name: string; fn: (q: string) => Promise<SearchResult[]> }[] = [
+    { name: "Bing", fn: runBingSearch },
+    { name: "Serper", fn: runSerperSearch },
+    { name: "DuckDuckGo", fn: runDuckDuckGoSearch },
+  ];
+
+  for (const provider of providers) {
     try {
-      console.log(`[Research Engine] Querying Serper Live Index: "${query}"`);
-      const resp = await fetch("https://google.serper.dev/search", {
-        method: "POST",
-        headers: {
-          "X-API-KEY": serperKey,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ q: query, num: 4 }),
-        signal: controller.signal
-      });
-      clearTimeout(timeoutId);
-      if (resp.ok) {
-        const data = await resp.json();
-        const results = (data.organic || []).map((r: any, idx: number) => 
-          `Result [${idx + 1}]:\nTitle: ${r.title}\nURL: ${r.link}\nSnippet: ${r.snippet}`
-        ).join("\n\n");
-        if (results) return results;
+      console.log(`[Research Engine] Querying ${provider.name} for: "${query}"`);
+      const results = await provider.fn(query);
+      if (results && results.length > 0) {
+        console.log(`[Research Engine] ${provider.name} succeeded! Captured ${results.length} real-time web results.`);
+        return { provider: provider.name, query, results };
       }
+      console.log(`[Research Engine] ${provider.name} returned 0 results, trying next...`);
     } catch (e: any) {
-      clearTimeout(timeoutId);
-      console.error("[Research Engine] Serper search query failed or timed out:", e.message || e);
+      console.error(`[Research Engine] ${provider.name} search failed:`, e.message || e);
     }
   }
 
-  // --- SECONDARY LIVE INTEGRATION: DUCKDUCKGO WEB CRAWLER ---
-  try {
-    console.log(`[Research Engine] Querying Live DuckDuckGo Web Engine for: "${query}"`);
-    const ddgResults = await runDuckDuckGoSearch(query);
-    if (ddgResults && ddgResults.trim() !== "") {
-      console.log(`[Research Engine] DuckDuckGo Live Search succeeded! Captured ${ddgResults.split("Result [").length - 1} real-time web results.`);
-      return ddgResults;
-    }
-  } catch (ddgErr: any) {
-    console.error("[Research Engine] Live DuckDuckGo Web Engine attempt failed or was rate-limited:", ddgErr.message || ddgErr);
-  }
-
-  // Fallback: return empty results rather than fabricating search URLs
   console.log(`[Research Engine] No live search available for: "${query}" — returning empty results.`);
-  return `Search results unavailable for query: "${query}". Live search (Serper or DuckDuckGo) was not available. No fabricated or simulated results were generated.`;
+  return { provider: "none", query, results: [], error: "All search providers unavailable" };
+  });
 }
 
 /**
@@ -1953,33 +2193,45 @@ function requireDev(req: any, res: any, next: any) {
 // 1. List all startups from Firestore
 app.get("/api/startups", async (req, res) => {
   res.set("Cache-Control", "public, max-age=60, stale-while-revalidate=30");
-  if (!firestoreDb) {
-    return res.status(503).json({ error: "Firestore not available" });
+  // Collect from both Firestore and local, merge by ID
+  let firestoreList: any[] = [];
+  if (firestoreDb) {
+    try {
+      const snapshot = await firestoreDb.collection("startups").get();
+      snapshot.forEach((doc: any) => firestoreList.push({ id: doc.id, ...doc.data() }));
+    } catch (err: any) {
+      console.warn("Firestore fetch failed:", err.message);
+    }
   }
-  try {
-    const snapshot = await firestoreDb.collection("startups").get();
-    const list: any[] = [];
-    snapshot.forEach((doc: any) => list.push({ id: doc.id, ...doc.data() }));
-    res.json(list);
-  } catch (err: any) {
-    res.status(500).json({ error: "Failed to fetch startups from Firestore" });
+  const local = readStartups();
+  // Merge: Firestore data wins for duplicates, local-only items fill gaps
+  const firestoreIds = new Set(firestoreList.map((s: any) => s.id));
+  for (const s of local) {
+    if (!firestoreIds.has(s.id)) {
+      firestoreList.push(s);
+    }
   }
+  res.json(firestoreList);
 });
 
 // 2. Get a single startup profile from Firestore
 app.get("/api/startups/:id", async (req, res) => {
-  if (!firestoreDb) {
-    return res.status(503).json({ error: "Firestore not available" });
-  }
-  try {
-    const doc = await firestoreDb.collection("startups").doc(req.params.id).get();
-    if (!doc.exists) {
-      return res.status(404).json({ error: "Startup not found on the wiki" });
+  const { id } = req.params;
+  if (firestoreDb) {
+    try {
+      const doc = await firestoreDb.collection("startups").doc(id).get();
+      if (doc.exists) {
+        return res.json({ id: doc.id, ...doc.data() });
+      }
+    } catch (err: any) {
+      console.warn("Firestore fetch failed, falling back to local file:", err.message);
     }
-    res.json({ id: doc.id, ...doc.data() });
-  } catch (err: any) {
-    res.status(500).json({ error: "Failed to fetch startup from Firestore" });
   }
+  const local = readStartups().find((s: any) => s.id === id);
+  if (!local) {
+    return res.status(404).json({ error: "Startup not found on the wiki" });
+  }
+  res.json(local);
 });
 
 // 3. Delete a startup from Firestore
@@ -2068,6 +2320,17 @@ app.post("/api/startups", async (req, res) => {
 
   if (!name || !industry) {
     return res.status(400).json({ error: "Name and sector/industry are required." });
+  }
+
+  const existingStartups = readStartups();
+  const normalizedName = name.toLowerCase().trim();
+  const existing = existingStartups.find(
+    (s: any) => s.name?.toLowerCase().trim() === normalizedName
+  );
+  if (existing) {
+    return res.status(409).json({
+      error: `Company profile for "${name}" already exists (id: ${existing.id}). Use the improve/update pipeline instead.`
+    });
   }
 
   const userAnswersText = answers && Object.keys(answers).length > 0
@@ -2220,11 +2483,14 @@ app.post("/api/startups", async (req, res) => {
 
       const qEarlyIpo = `"${name}" stock exchange listing IPO SEC ticker symbol ticker OR is it a public company NASDAQ NYSE IPO SEC Form 10-K`;
       const resEarly = await runWebSearch(qEarlyIpo, tempId);
+      const resEarlyStr = resEarly.results.map((r, idx) => 
+        `Result [${idx + 1}]:\nTitle: ${r.title}\nURL: ${r.url}\nSnippet: ${r.snippet}`
+      ).join("\n\n");
 
       const secGuardPrompt = `You are Agent-0 (SEC Pre-Clearance Guard), an elite regulatory classification model. Your sole function is to determine if "${name}" [industry: ${industry}] is currently a publicly traded corporation (has completed an IPO and trades on a public exchange with a stock ticker) or is a private company/early-stage startup.
 
 RAW STOCK LISTING SEARCH RECORDS FOR "${name}":
-${resEarly}
+${resEarlyStr}
 
 CRITICAL RULES FOR DETERMINATION:
 1. Search results may contain simulated snippets or discussions about unrelated things with similar words. Do NOT invent a stock IPO.
@@ -2292,7 +2558,7 @@ Do not output any introductory or concluding pleasantries. Just output the decis
       const qMarketNews = `"${name}" market size target audience competitors alternatives rivals CEO interview press release news`;
       const qJobs = `"${name}" hiring careers jobs openings positions remote software engineer product manager`;
 
-      let searchTasks: Promise<string>[] = [
+      let searchTasks: Promise<WebSearchResponse>[] = [
         runWebSearch(qPeople, tempId),
         runWebSearch(qFinancing, tempId),
         runWebSearch(qProductBusiness, tempId),
@@ -2322,12 +2588,18 @@ Do not output any introductory or concluding pleasantries. Just output the decis
       }
 
       const searchResults = await Promise.all(searchTasks);
-      resPeople = searchResults[0];
-      resFinancing = searchResults[1];
-      resProduct = searchResults[2];
-      resSectors = searchResults[3];
-      resJobs = searchResults[4];
-      resWebsite = searchResults[5] || "No website found.";
+      const formatResults = (r: WebSearchResponse): string => {
+        if (!r.results || r.results.length === 0) return `No results from ${r.provider}. ${r.error || ""}`;
+        return r.results.map((res, idx) => 
+          `Result [${idx + 1}]:\nTitle: ${res.title}\nURL: ${res.url}\nSnippet: ${res.snippet}`
+        ).join("\n\n");
+      };
+      resPeople = formatResults(searchResults[0]);
+      resFinancing = formatResults(searchResults[1]);
+      resProduct = formatResults(searchResults[2]);
+      resSectors = formatResults(searchResults[3]);
+      resJobs = formatResults(searchResults[4]);
+      resWebsite = formatResults(searchResults[5]) || "No website found.";
 
       agentLogs.push({
         type: "research",
@@ -2760,14 +3032,14 @@ Output valid JSON only — no markdown, no comments, no explanation.
     }
 
     generatedProfile.leadership = (generatedProfile.leadership || []).map((t: any) => {
-      if (!t.linkedInUrl || t.linkedInUrl.trim() === "" || t.linkedInUrl.includes("example.com")) {
-        t.linkedInUrl = `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(t.name + " " + name)}`;
+      if (!t.linkedInUrl || t.linkedInUrl.trim() === "" || t.linkedInUrl.includes("example.com") || isPlaceholderUrl(t.linkedInUrl)) {
+        t.linkedInUrl = null;
       }
       return t;
     });
     generatedProfile.news = (generatedProfile.news || []).map((art: any) => {
-      if (!art.url || art.url.trim() === "" || art.url.includes("example.com")) {
-        art.url = `https://www.google.com/search?q=${encodeURIComponent(art.headline + " " + name)}&tbm=nws`;
+      if (!art.url || art.url.trim() === "" || art.url.includes("example.com") || isPlaceholderUrl(art.url)) {
+        art.url = null;
       }
       return art;
     });
@@ -2806,16 +3078,17 @@ Output valid JSON only — no markdown, no comments, no explanation.
       name,
       industry,
       schemaVersion: 1,
-      tagline: tagline || h.tagline || (generatedProfile.about || "").substring(0, 50) + "...",
+      tagline: tagline || h.tagline || null,
       elevatorPitch: normalizedElevatorPitch,
       logoEmoji: h.logo || "🚀",
       websiteUrl: websiteUrl || h.website || undefined,
-      foundedYear: foundedYear || h.foundedYear || "2024",
-      location: location || h.hq || "Remote",
-      founders: foundersArray.length > 0 ? foundersArray : (h.name ? [h.name] : ["Undisclosed Founders"]),
+      foundedYear: foundedYear || h.foundedYear || null,
+      location: location || h.hq || null,
+      founders: foundersArray.length > 0 ? foundersArray : (h.name ? [h.name] : []),
       lastUpdated: new Date().toISOString(),
       profile: generatedProfile,
-      agentLogs
+      agentLogs,
+      profileQuality: computeQualityScore(generatedProfile),
     };
 
     agentLogs.push({
@@ -3064,15 +3337,15 @@ app.post("/api/startups/:id/refine", requireAdmin, async (req, res) => {
     const generatedProfile = sanitizeStartupProfile(await cleanAndParseJSONAsync(outputText));
 
     generatedProfile.leadership = (generatedProfile.leadership || []).map((t: any) => {
-      if (!t.linkedInUrl || t.linkedInUrl.trim() === "" || t.linkedInUrl.includes("example.com")) {
-        t.linkedInUrl = `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(t.name + " " + oldStartup.name)}`;
+      if (!t.linkedInUrl || t.linkedInUrl.trim() === "" || t.linkedInUrl.includes("example.com") || isPlaceholderUrl(t.linkedInUrl)) {
+        t.linkedInUrl = null;
       }
       return t;
     });
 
     generatedProfile.news = (generatedProfile.news || []).map((art: any) => {
-      if (!art.url || art.url.trim() === "" || art.url.includes("example.com")) {
-        art.url = `https://www.google.com/search?q=${encodeURIComponent(art.headline + " " + oldStartup.name)}&tbm=nws`;
+      if (!art.url || art.url.trim() === "" || art.url.includes("example.com") || isPlaceholderUrl(art.url)) {
+        art.url = null;
       }
       return art;
     });
@@ -3669,9 +3942,13 @@ app.post("/api/startups/:id/chat", async (req, res) => {
     const startup = list[index];
     const p = startup.profile || {};
 
-    const webSearchPromise = runWebSearch(`${startup.name} ${message}`).catch(() => "");
-    const timeoutPromise = new Promise<string>(resolve => setTimeout(() => resolve(""), 4000));
-    const webContext = await Promise.race([webSearchPromise, timeoutPromise]);
+    const webSearchPromise = runWebSearch(`${startup.name} ${message}`)
+      .catch(() => ({ provider: "none", query: `${startup.name} ${message}`, results: [], error: "Request failed" }));
+    const timeoutPromise = new Promise<WebSearchResponse>(resolve => setTimeout(() => resolve({ provider: "none", query: "", results: [], error: "Timeout" }), 4000));
+    const webSearchResponse = await Promise.race([webSearchPromise, timeoutPromise]);
+    const webContext = webSearchResponse.results.map((r, idx) => 
+      `Result [${idx + 1}]:\nTitle: ${r.title}\nURL: ${r.url}\nSnippet: ${r.snippet}`
+    ).join("\n\n");
 
     const profileSummary = {
       name: startup.name,
@@ -3786,9 +4063,13 @@ app.post("/api/startups/:id/enhance", async (req, res) => {
     const p = startup.profile || {};
 
     // Research the startup via web search
-    const webSearchPromise = runWebSearch(`${startup.name} ${startup.industry} funding investors team products`).catch(() => "");
-    const timeoutPromise = new Promise<string>(resolve => setTimeout(() => resolve(""), 8000));
-    const webContext = await Promise.race([webSearchPromise, timeoutPromise]);
+    const webSearchPromise = runWebSearch(`${startup.name} ${startup.industry} funding investors team products`)
+      .catch(() => ({ provider: "none", query: `${startup.name} ${startup.industry} funding investors team products`, results: [], error: "Request failed" }));
+    const timeoutPromise = new Promise<WebSearchResponse>(resolve => setTimeout(() => resolve({ provider: "none", query: "", results: [], error: "Timeout" }), 8000));
+    const webSearchResponse = await Promise.race([webSearchPromise, timeoutPromise]);
+    const webContext = webSearchResponse.results.map((r, idx) => 
+      `Result [${idx + 1}]:\nTitle: ${r.title}\nURL: ${r.url}\nSnippet: ${r.snippet}`
+    ).join("\n\n");
 
     const profileSnapshot = {
       name: startup.name,
@@ -3969,9 +4250,13 @@ app.post("/api/startups/:id/scan", async (req, res) => {
       }
     }
 
-    const webSearchPromise = runWebSearch(`${startup.name} ${startup.industry} ${note || ""}`).catch(() => "");
-    const timeoutPromise = new Promise<string>(resolve => setTimeout(() => resolve(""), 8000));
-    const webContext = await Promise.race([webSearchPromise, timeoutPromise]);
+    const webSearchPromise = runWebSearch(`${startup.name} ${startup.industry} ${note || ""}`)
+      .catch(() => ({ provider: "none", query: `${startup.name} ${startup.industry} ${note || ""}`, results: [], error: "Request failed" }));
+    const timeoutPromise = new Promise<WebSearchResponse>(resolve => setTimeout(() => resolve({ provider: "none", query: "", results: [], error: "Timeout" }), 8000));
+    const webSearchResponse = await Promise.race([webSearchPromise, timeoutPromise]);
+    const webContext = webSearchResponse.results.map((r, idx) => 
+      `Result [${idx + 1}]:\nTitle: ${r.title}\nURL: ${r.url}\nSnippet: ${r.snippet}`
+    ).join("\n\n");
 
     const prompt = `You are a QA agent for StartupWiki. Scan the ${sectionFilter ? `${sectionFilter.split(",").length > 1 ? `"${sectionFilter}" sections` : `"${sectionFilter}" section`}` : "entire profile"} of "${startup.name}" (${startup.industry}) for issues and fix them.
 
@@ -4045,7 +4330,7 @@ If no issues, set "fields" to null. Use dot notation for nested fields.`;
 app.post("/api/startups/:id/improve", async (req, res) => {
   try {
     const { id } = req.params;
-    const { tempId } = req.body;
+    const { tempId, context } = req.body;
 
     const list = readStartups();
     const index = list.findIndex((s: any) => s.id === id);
@@ -4093,14 +4378,7 @@ app.post("/api/startups/:id/improve", async (req, res) => {
     const audit: { section: string; path: string; status: string; detail: string }[] = [];
 
     function isEmpty(val: any): boolean {
-      if (val === null || val === undefined) return true;
-      if (typeof val === "string") {
-        const trimmed = val.trim();
-        return trimmed === "" || trimmed === "Unknown" || trimmed === "TBD" || trimmed === "N/A" || trimmed === "Undisclosed" || trimmed === "NOT_FOUND" || trimmed === "0";
-      }
-      if (Array.isArray(val)) return val.length === 0;
-      if (typeof val === "object") return Object.keys(val).length === 0;
-      return false;
+      return isEmptyOrPlaceholder(val);
     }
 
     function checkSection(label: string, path: string, value: any) {
@@ -4275,12 +4553,17 @@ app.post("/api/startups/:id/improve", async (req, res) => {
     }
 
     logProgress(`Running ${searchQueries.length} web research queries...`, 35);
-    const webResults: string[] = await Promise.all(
+    const webSearchResponses: WebSearchResponse[] = await Promise.all(
       searchQueries.map(q =>
-        runWebSearch(q, tempId).catch(() => "")
+        runWebSearch(q, tempId).catch(() => ({ provider: "none", query: q, results: [], error: "Request failed" }))
       )
     );
-    const webContext = webResults.filter(r => r && !r.startsWith("Search results unavailable")).join("\n\n---\n\n");
+    const webContext = webSearchResponses
+      .filter(r => r.results && r.results.length > 0)
+      .map(r => r.results.map((res, idx) => 
+        `Result [${idx + 1}]:\nTitle: ${res.title}\nURL: ${res.url}\nSnippet: ${res.snippet}`
+      ).join("\n\n"))
+      .join("\n\n---\n\n");
 
     logProgress("Web research complete. Generating improvements...", 50);
 
@@ -4311,7 +4594,7 @@ ${JSON.stringify(profileSnapshot, null, 2)}
 
 ${webContext ? `WEB RESEARCH DATA:\n${webContext}` : "No web research results available."}
 
-TASK: For each missing/incomplete/stale field above, provide realistic, well-researched, UP-TO-DATE content. Follow these rules:
+${context ? `ADDITIONAL CONTEXT FROM REQUESTER:\n${context}\n\n` : ""}TASK: For each missing/incomplete/stale field above, provide realistic, well-researched, UP-TO-DATE content. Follow these rules:
 1. PRIORITIZE RECENCY — use the most recent web research data available. For news, timeline, and funding rounds, prefer entries from 2025 and 2026. Flag old data as stale and replace it with current information.
 2. Use web research data where available — do not fabricate specific numbers unless they are common knowledge
 3. For fields where no data exists, generate realistic but clearly labeled "estimated" content based on industry benchmarks and the company description
@@ -4466,35 +4749,34 @@ Output ONLY valid JSON with this exact structure:
     startup.lastUpdated = new Date().toISOString();
     startup.agentLogs = [...(startup.agentLogs || []), ...agentLogs];
 
-    // Sanitize LinkedIn URLs in leadership
     if (startup.profile.leadership) {
       startup.profile.leadership = startup.profile.leadership.map((l: any) => {
-        if (!l.linkedInUrl || l.linkedInUrl.trim() === "" || l.linkedInUrl.includes("example.com")) {
-          l.linkedInUrl = `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(l.name + " " + startup.name)}`;
+        if (!l.linkedInUrl || l.linkedInUrl.trim() === "" || l.linkedInUrl.includes("example.com") || isPlaceholderUrl(l.linkedInUrl)) {
+          l.linkedInUrl = null;
         }
         return l;
       });
     }
 
-    // Sanitize news URLs
     if (startup.profile.news) {
       startup.profile.news = startup.profile.news.map((n: any) => {
-        if (!n.url || n.url.trim() === "" || n.url.includes("example.com")) {
-          n.url = `https://www.google.com/search?q=${encodeURIComponent(n.headline + " " + startup.name)}&tbm=nws`;
+        if (!n.url || n.url.trim() === "" || n.url.includes("example.com") || isPlaceholderUrl(n.url)) {
+          n.url = null;
         }
         return n;
       });
     }
 
-    // Sanitize source URLs — fallback to Google search if empty
     if (startup.profile.sources) {
       startup.profile.sources = startup.profile.sources.map((s: any) => {
-        if (!s.url || s.url.trim() === "" || s.url.includes("example.com")) {
-          s.url = `https://www.google.com/search?q=${encodeURIComponent((s.claim || s.sourceName || startup.name) + " " + startup.name)}`;
+        if (!s.url || s.url.trim() === "" || s.url.includes("example.com") || isPlaceholderUrl(s.url)) {
+          s.url = null;
         }
         return s;
       });
     }
+
+    startup.profileQuality = computeQualityScore(startup.profile);
 
     list[index] = startup;
     writeStartups(list);
@@ -4681,14 +4963,7 @@ app.post("/api/startups/:id/update", async (req, res) => {
     const staleFields: { section: string; path: string; issue: string; detail: string }[] = [];
 
     function isStaleOrEmpty(val: any): boolean {
-      if (val === null || val === undefined) return true;
-      if (typeof val === "string") {
-        const t = val.trim();
-        return t === "" || t === "Unknown" || t === "TBD" || t === "N/A" || t === "Undisclosed" || t === "NOT_FOUND" || t === "0";
-      }
-      if (Array.isArray(val)) return val.length === 0;
-      if (typeof val === "object") return Object.keys(val).length === 0;
-      return false;
+      return isEmptyOrPlaceholder(val);
     }
 
     // Check lastUpdated
@@ -4841,12 +5116,17 @@ app.post("/api/startups/:id/update", async (req, res) => {
     searchQueries.push(`${startup.name} recent developments announcements`);
 
     logProgress(`Running ${searchQueries.length} web research queries...`, 35);
-    const webResults: string[] = await Promise.all(
+    const webSearchResponses: WebSearchResponse[] = await Promise.all(
       searchQueries.map(q =>
-        runWebSearch(q, tempId).catch(() => "")
+        runWebSearch(q, tempId).catch(() => ({ provider: "none", query: q, results: [], error: "Request failed" }))
       )
     );
-    const webContext = webResults.filter(r => r && !r.startsWith("Search results unavailable")).join("\n\n---\n\n");
+    const webContext = webSearchResponses
+      .filter(r => r.results && r.results.length > 0)
+      .map(r => r.results.map((res, idx) => 
+        `Result [${idx + 1}]:\nTitle: ${res.title}\nURL: ${res.url}\nSnippet: ${res.snippet}`
+      ).join("\n\n"))
+      .join("\n\n---\n\n");
 
     logProgress("Web research complete. Generating updated content...", 50);
 
@@ -5022,8 +5302,8 @@ Output ONLY valid JSON with this exact structure:
 
     if (startup.profile.leadership) {
       startup.profile.leadership = startup.profile.leadership.map((l: any) => {
-        if (!l.linkedInUrl || l.linkedInUrl.trim() === "" || l.linkedInUrl.includes("example.com")) {
-          l.linkedInUrl = `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(l.name + " " + startup.name)}`;
+        if (!l.linkedInUrl || l.linkedInUrl.trim() === "" || l.linkedInUrl.includes("example.com") || isPlaceholderUrl(l.linkedInUrl)) {
+          l.linkedInUrl = null;
         }
         return l;
       });
@@ -5031,8 +5311,8 @@ Output ONLY valid JSON with this exact structure:
 
     if (startup.profile.news) {
       startup.profile.news = startup.profile.news.map((n: any) => {
-        if (!n.url || n.url.trim() === "" || n.url.includes("example.com")) {
-          n.url = `https://www.google.com/search?q=${encodeURIComponent(n.headline + " " + startup.name)}&tbm=nws`;
+        if (!n.url || n.url.trim() === "" || n.url.includes("example.com") || isPlaceholderUrl(n.url)) {
+          n.url = null;
         }
         return n;
       });
@@ -5040,12 +5320,14 @@ Output ONLY valid JSON with this exact structure:
 
     if (startup.profile.sources) {
       startup.profile.sources = startup.profile.sources.map((s: any) => {
-        if (!s.url || s.url.trim() === "" || s.url.includes("example.com")) {
-          s.url = `https://www.google.com/search?q=${encodeURIComponent((s.claim || s.sourceName || startup.name) + " " + startup.name)}`;
+        if (!s.url || s.url.trim() === "" || s.url.includes("example.com") || isPlaceholderUrl(s.url)) {
+          s.url = null;
         }
         return s;
       });
     }
+
+    startup.profileQuality = computeQualityScore(startup.profile);
 
     list[index] = startup;
     writeStartups(list);
@@ -5261,7 +5543,33 @@ async function startServer() {
   // Bind to Port 3000 and Host 0.0.0.0 (Mandatory)
   app.listen(PORT, "0.0.0.0", () => {
     console.log(`[StartupWiki Server] Active at http://0.0.0.0:${PORT} in ${process.env.NODE_ENV || "development"} mode`);
+    syncLocalToFirestore();
+    startInteractiveCli(firestoreDb);
   });
+}
+async function syncLocalToFirestore() {
+  if (!firestoreDb) return;
+  try {
+    const local = readStartups();
+    const snapshot = await firestoreDb.collection("startups").get();
+    const firestoreIds = new Set<string>();
+    snapshot.forEach((doc: any) => firestoreIds.add(doc.id));
+    let synced = 0;
+    for (const startup of local) {
+      if (!firestoreIds.has(startup.id) && startup.id) {
+        await firestoreDb.collection("startups").doc(startup.id).set({
+          ...startup,
+          schemaVersion: 1,
+        });
+        synced++;
+      }
+    }
+    if (synced > 0) {
+      console.log(`[Firestore] Synced ${synced} local-only startup(s) to Firestore`);
+    }
+  } catch (err: any) {
+    console.warn("[Firestore] Startup sync failed:", err.message);
+  }
 }
 
 if (!process.env.VERCEL) {
@@ -5269,3 +5577,8 @@ if (!process.env.VERCEL) {
     console.error("Failed to start server:", err);
   });
 }
+
+
+
+
+

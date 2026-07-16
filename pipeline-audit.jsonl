@@ -1,0 +1,103 @@
+{"operation":"write","id":"scale-ai","name":"Scale AI","version":"a31dd3e11c40","firestoreSync":false,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-06T17:53:43.283Z"}
+{"operation":"write","id":"scale-ai","name":"Scale AI","version":"ef582345ea52","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-06T18:44:56.818Z"}
+{"operation":"write","id":"scale-ai","name":"Scale AI","version":"2fe3c149b25a","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-06T18:56:59.370Z"}
+{"operation":"write","id":"scale-ai","name":"Scale AI","version":"86a4bde5b11b","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-06T19:14:35.164Z"}
+{"operation":"write","id":"scale-ai","name":"Scale AI","version":"d7b8bb39a305","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-06T19:18:19.793Z"}
+{"operation":"write","id":"scale-ai","name":"Scale AI","version":"412ce32cd697","firestoreSync":true,"evidenceClaimCount":12,"verifiedClaims":2,"timestamp":"2026-07-06T19:35:01.300Z"}
+{"operation":"write","id":"scale-ai","name":"Scale AI","version":"250e374cc0ff","firestoreSync":true,"evidenceClaimCount":22,"verifiedClaims":5,"timestamp":"2026-07-06T19:40:33.223Z"}
+{"operation":"write","id":"optimizely","name":"Optimizely","version":"b458cc29137a","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-06T20:06:47.681Z"}
+{"operation":"write","id":"cognito","name":"Cognito","version":"c50d456fc9bb","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-06T20:06:53.318Z"}
+{"operation":"write","id":"algolia","name":"Algolia","version":"df3ca341677c","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-06T20:10:47.671Z"}
+{"operation":"write","id":"gitprime","name":"GitPrime","version":"c726cbc8258b","firestoreSync":false,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T14:58:35.944Z"}
+{"operation":"write","id":"mio","name":"Mio","version":"bb4847968af0","firestoreSync":false,"evidenceClaimCount":16,"verifiedClaims":1,"timestamp":"2026-07-08T14:58:50.954Z"}
+{"operation":"write","id":"flock-safety","name":"Flock Safety","version":"4b6fb9885781","firestoreSync":false,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T15:01:36.595Z"}
+{"operation":"write","id":"deepgram","name":"Deepgram","version":"f48bf2e54951","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T15:13:12.586Z"}
+{"operation":"write","id":"zeplin","name":"Zeplin","version":"4c7e4f50408e","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T15:14:33.332Z"}
+{"operation":"write","id":"font-awesome","name":"Font Awesome","version":"ad5bf05076a6","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T15:15:06.282Z"}
+{"operation":"write","id":"chatfuel","name":"Chatfuel","version":"6aaf25eef45b","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T15:16:40.774Z"}
+{"operation":"write","id":"snapmagic","name":"SnapMagic","version":"8de6ee9507d2","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T15:18:23.705Z"}
+{"operation":"write","id":"sails-co","name":"Sails Co.","version":"cfca78ffaadc","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T15:19:47.267Z"}
+{"operation":"write","id":"readme","name":"ReadMe","version":"e76c504c3703","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T15:33:04.319Z"}
+{"operation":"write","id":"povio","name":"Povio","version":"cb5ffb26c064","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T15:33:10.051Z"}
+{"operation":"write","id":"circuitlab","name":"CircuitLab","version":"18aafd7e2d18","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T16:03:42.583Z"}
+{"operation":"write","id":"rainforest","name":"Rainforest","version":"6f1655667142","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T16:05:51.446Z"}
+{"operation":"write","id":"simantic","name":"Simantic","version":"b0c7e62775b7","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T16:18:00.663Z"}
+{"operation":"write","id":"hyperprobe","name":"HyperProbe","version":"da64988b5c5d","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T16:23:45.064Z"}
+{"operation":"write","id":"prized","name":"Prized","version":"086835e9222e","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T16:28:23.422Z"}
+{"operation":"write","id":"insforge","name":"InsForge","version":"8b03fc258844","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T16:29:33.694Z"}
+{"operation":"write","id":"gigacatalyst","name":"Gigacatalyst","version":"61d812b2aa12","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T16:32:42.071Z"}
+{"operation":"write","id":"runtime","name":"Runtime","version":"74d5ae253281","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T16:34:46.161Z"}
+{"operation":"write","id":"openprose","name":"OpenProse","version":"117defb44db3","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T16:36:18.034Z"}
+{"operation":"write","id":"testerarmy","name":"TesterArmy","version":"654bdd34a137","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T16:37:45.813Z"}
+{"operation":"write","id":"armature","name":"Armature","version":"72cb085149c6","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T16:39:14.152Z"}
+{"operation":"write","id":"oddpool","name":"Oddpool","version":"88e5ea02e4e2","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T16:40:21.907Z"}
+{"operation":"write","id":"lamina-labs","name":"Lamina Labs","version":"6b9c8df29728","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T16:41:49.218Z"}
+{"operation":"write","id":"superlog","name":"Superlog","version":"a0c4a649573c","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T16:43:37.256Z"}
+{"operation":"write","id":"atrisa","name":"Atrisa","version":"d7e40679b337","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T16:45:04.361Z"}
+{"operation":"write","id":"zenbu","name":"Zenbu","version":"18aa152f042a","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T16:46:31.241Z"}
+{"operation":"write","id":"lightsprint","name":"Lightsprint","version":"a5a941dc8e20","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T16:48:02.225Z"}
+{"operation":"write","id":"replicas","name":"Replicas","version":"9af866242d24","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T16:49:40.116Z"}
+{"operation":"write","id":"stage","name":"Stage","version":"8695f00fa02a","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T16:50:55.945Z"}
+{"operation":"write","id":"martini","name":"Martini","version":"d2c28972046a","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T16:52:36.699Z"}
+{"operation":"write","id":"aurorin-cad","name":"Aurorin CAD","version":"f9539ad36f3f","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T16:54:08.098Z"}
+{"operation":"write","id":"canary","name":"Canary","version":"359cdfa67792","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T16:55:34.808Z"}
+{"operation":"write","id":"corelayer","name":"Corelayer","version":"d96f7b0b070c","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T16:57:00.162Z"}
+{"operation":"write","id":"glue","name":"Glue","version":"0ea510fa6ba7","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T16:59:32.858Z"}
+{"operation":"write","id":"superset","name":"Superset","version":"69e35d40c548","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:01:16.046Z"}
+{"operation":"write","id":"reframe","name":"Reframe","version":"f247969591b6","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:01:32.141Z"}
+{"operation":"write","id":"approxima","name":"Approxima","version":"acd5d5344db5","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:03:08.767Z"}
+{"operation":"write","id":"visibl-semiconductors","name":"Visibl Semiconductors","version":"77774f55d95e","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:03:34.910Z"}
+{"operation":"write","id":"synthetic-sciences","name":"Synthetic Sciences","version":"361760df5f9c","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:04:59.043Z"}
+{"operation":"write","id":"sparkles","name":"Sparkles","version":"6fc74d4e652a","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:05:39.590Z"}
+{"operation":"write","id":"ashr","name":"Ashr","version":"9765ea68ebdb","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:07:13.664Z"}
+{"operation":"write","id":"zatanna","name":"Zatanna","version":"d51a0476a926","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:07:20.617Z"}
+{"operation":"write","id":"21st","name":"21st","version":"4d7e420f463a","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:08:45.118Z"}
+{"operation":"write","id":"sentrial","name":"Sentrial","version":"c70c81c09a35","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:09:05.783Z"}
+{"operation":"write","id":"rev1","name":"REV1","version":"7c4cb1063f5b","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:10:36.034Z"}
+{"operation":"write","id":"shortkit","name":"shortkit","version":"1da3dd32f4cf","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:10:55.925Z"}
+{"operation":"write","id":"sonarly","name":"Sonarly","version":"b36dee9c2c94","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:12:30.771Z"}
+{"operation":"write","id":"valgo","name":"Valgo","version":"11624b02e9ad","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:12:42.934Z"}
+{"operation":"write","id":"linzumi","name":"Linzumi","version":"2866ca46e54b","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:14:09.036Z"}
+{"operation":"write","id":"coasts","name":"Coasts","version":"fbf77121fe28","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:14:28.264Z"}
+{"operation":"write","id":"rivet","name":"Rivet","version":"91738bcf7810","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:15:58.349Z"}
+{"operation":"write","id":"fastshot","name":"Fastshot","version":"e297ddda130c","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:16:09.058Z"}
+{"operation":"write","id":"antigen","name":"Antigen","version":"82d5a475899b","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:17:36.852Z"}
+{"operation":"write","id":"lemma","name":"Lemma","version":"23b732bb47ba","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:18:14.047Z"}
+{"operation":"write","id":"perseus","name":"Perseus","version":"5d6cf82a0829","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:19:38.461Z"}
+{"operation":"write","id":"arcten","name":"Arcten","version":"0b84229c4bb6","firestoreSync":true,"evidenceClaimCount":3,"verifiedClaims":0,"timestamp":"2026-07-08T17:19:57.853Z"}
+{"operation":"write","id":"specific","name":"Specific","version":"57f84e72bf20","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:20:54.197Z"}
+{"operation":"write","id":"sourcebot","name":"Sourcebot","version":"a29eace411a3","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:21:03.808Z"}
+{"operation":"write","id":"compyle","name":"Compyle","version":"a32c70da2654","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:22:02.451Z"}
+{"operation":"write","id":"hillclimb","name":"hillclimb","version":"d12fcec1e438","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:22:57.553Z"}
+{"operation":"write","id":"atlasgrid","name":"AtlasGrid","version":"ae52b1d36a2d","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:35:22.844Z"}
+{"operation":"write","id":"minro","name":"Minro","version":"343ca274eb63","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:36:38.931Z"}
+{"operation":"write","id":"daridev","name":"dari.dev","version":"7c0b253eea0c","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:37:12.094Z"}
+{"operation":"write","id":"the-context-company","name":"The Context Company","version":"db2b79bb8650","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:38:44.696Z"}
+{"operation":"write","id":"caddy","name":"Caddy","version":"ab0c5e2885af","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:39:14.277Z"}
+{"operation":"write","id":"aspect","name":"Aspect","version":"c99cbbb8f5d5","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:41:08.297Z"}
+{"operation":"write","id":"locus","name":"Locus","version":"2a5bf3999d47","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:41:08.590Z"}
+{"operation":"write","id":"movedot","name":"MOVEdot","version":"a913275158a9","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-08T17:42:02.503Z"}
+{"operation":"write","id":"sol","name":"Sol","version":"ccb339c0888b","firestoreSync":true,"evidenceClaimCount":22,"verifiedClaims":0,"timestamp":"2026-07-09T16:35:45.827Z"}
+{"operation":"write","id":"f2","name":"F2","version":"bbefab35db88","firestoreSync":true,"evidenceClaimCount":4,"verifiedClaims":0,"timestamp":"2026-07-09T16:37:04.900Z"}
+{"operation":"write","id":"semiotic","name":"Semiotic","version":"9a2757104042","firestoreSync":true,"evidenceClaimCount":2,"verifiedClaims":0,"timestamp":"2026-07-09T16:40:37.747Z"}
+{"operation":"write","id":"interfere","name":"Interfere","version":"eac06174f7b9","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-09T16:41:17.453Z"}
+{"operation":"write","id":"button-computer","name":"Button Computer","version":"7cd780ca9bbc","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-09T16:44:13.438Z"}
+{"operation":"write","id":"stagewise","name":"stagewise","version":"8911f1d0dfdb","firestoreSync":true,"evidenceClaimCount":2,"verifiedClaims":0,"timestamp":"2026-07-09T16:44:48.148Z"}
+{"operation":"write","id":"sigmanticai","name":"SigmanticAI","version":"c1688e818bd2","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-09T16:47:56.666Z"}
+{"operation":"write","id":"hera","name":"Hera","version":"10aa49ba2f27","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-09T16:48:13.294Z"}
+{"operation":"write","id":"floot","name":"Floot","version":"c689bdb49968","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-09T16:51:04.125Z"}
+{"operation":"write","id":"idler","name":"Idler","version":"a357fcf473dc","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-09T16:51:20.632Z"}
+{"operation":"write","id":"retool","name":"Retool","version":"582a4e55b13d","firestoreSync":false,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-10T17:59:22.886Z"}
+{"operation":"write","id":"yardbook","name":"Yardbook","version":"0c5be9d41e00","firestoreSync":false,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-10T20:36:56.208Z"}
+{"operation":"write","id":"tesorio","name":"Tesorio","version":"3e86203f9db4","firestoreSync":false,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-10T20:51:38.174Z"}
+{"operation":"write","id":"giveffect","name":"Giveffect","version":"37945e2beace","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-12T16:29:11.094Z"}
+{"operation":"write","id":"rex","name":"Rex","version":"e0d92ec1d2df","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-12T17:52:09.230Z"}
+{"operation":"write","id":"cohesion","name":"Cohesion","version":"656a9538f291","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-13T16:24:37.310Z"}
+{"operation":"write","id":"cohesion","name":"Cohesion","version":"c9ef5502a4f9","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-13T16:45:30.142Z"}
+{"operation":"write","id":"cohesion","name":"Cohesion","version":"afecd8f7e09e","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-13T17:36:10.951Z"}
+{"operation":"write","id":"cohesion","name":"Cohesion","version":"08983ee9e48d","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-13T18:30:17.067Z"}
+{"operation":"write","id":"cohesion","name":"Cohesion","version":"5b71ef64b2d1","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-13T18:32:19.843Z"}
+{"operation":"write","id":"cohesion","name":"Cohesion","version":"326d68b95820","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-13T18:45:58.988Z"}
+{"operation":"write","id":"cohesion","name":"Cohesion","version":"08efebf34a05","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-13T19:28:30.327Z"}
+{"operation":"write","id":"cohesion","name":"Cohesion","version":"e668c21f87bf","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-13T19:56:40.423Z"}
+{"operation":"write","id":"cohesion","name":"Cohesion","version":"5256be14a309","firestoreSync":false,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-13T20:12:59.461Z"}
