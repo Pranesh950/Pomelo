@@ -25,6 +25,88 @@ if (!Array.isArray(startups) || startups.length === 0) {
   process.exit(1);
 }
 
+// Category configuration (must match src/App.tsx)
+const RECOGNIZED_CATEGORIES = [
+  "AI & Machine Learning",
+  "Cloud & Infrastructure",
+  "Developer Tools",
+  "Biotech & Life Sciences",
+  "Aerospace & Defense",
+  "Robotics & Automation",
+  "FinTech",
+  "Cybersecurity",
+  "HR & Productivity",
+  "Creative & Design Tools",
+  "CleanTech & Climate",
+  "Quantum Computing",
+];
+
+const CATEGORY_SLUGS = {
+  "AI & Machine Learning": "ai-machine-learning",
+  "Cloud & Infrastructure": "cloud-infrastructure",
+  "Developer Tools": "developer-tools",
+  "Biotech & Life Sciences": "biotech-life-sciences",
+  "Aerospace & Defense": "aerospace-defense",
+  "Robotics & Automation": "robotics-automation",
+  "FinTech": "fintech",
+  "Cybersecurity": "cybersecurity",
+  "HR & Productivity": "hr-productivity",
+  "Creative & Design Tools": "creative-design-tools",
+  "CleanTech & Climate": "cleantech-climate",
+  "Quantum Computing": "quantum-computing",
+};
+
+const CATEGORY_CONTENT = {
+  "AI & Machine Learning": {
+    intro: "Explore AI and Machine Learning startups — companies building foundation models, LLMs, computer vision systems, vector databases, inference infrastructure, and vertical AI applications.",
+    description: "Browse our directory of AI & Machine Learning startups with AI-researched profiles, funding data, financial metrics, competitive analysis, and more.",
+  },
+  "Cloud & Infrastructure": {
+    intro: "Browse cloud computing and infrastructure startups — companies building cloud platforms, DevOps tools, database systems, networking solutions, and edge computing infrastructure.",
+    description: "Browse our directory of Cloud & Infrastructure startups with AI-researched profiles, funding data, financial metrics, competitive analysis, and more.",
+  },
+  "Developer Tools": {
+    intro: "Discover developer tools and DevTools startups — companies building IDEs, code editors, API platforms, testing frameworks, monitoring tools, and productivity software for engineers.",
+    description: "Browse our directory of Developer Tools startups with AI-researched profiles, funding data, financial metrics, competitive analysis, and more.",
+  },
+  "Biotech & Life Sciences": {
+    intro: "Explore biotech and life sciences startups — companies advancing drug discovery, genomics, synthetic biology, medical devices, diagnostics, and therapeutic platforms.",
+    description: "Browse our directory of Biotech & Life Sciences startups with AI-researched profiles, funding data, financial metrics, competitive analysis, and more.",
+  },
+  "Aerospace & Defense": {
+    intro: "Discover aerospace and defense startups — companies building satellites, launch vehicles, space infrastructure, defense technology, drone systems, and advanced aviation.",
+    description: "Browse our directory of Aerospace & Defense startups with AI-researched profiles, funding data, financial metrics, competitive analysis, and more.",
+  },
+  "Robotics & Automation": {
+    intro: "Browse robotics and automation startups — companies developing industrial robots, collaborative robots, autonomous mobile robots, RPA, and intelligent automation platforms.",
+    description: "Browse our directory of Robotics & Automation startups with AI-researched profiles, funding data, financial metrics, competitive analysis, and more.",
+  },
+  "FinTech": {
+    intro: "Explore FinTech startups — companies revolutionizing payments, banking, lending, insurance, wealth management, capital markets, and blockchain-based financial services.",
+    description: "Browse our directory of FinTech startups with AI-researched profiles, funding data, financial metrics, competitive analysis, and more.",
+  },
+  "Cybersecurity": {
+    intro: "Discover cybersecurity startups — companies building solutions for network security, endpoint protection, cloud security, identity management, threat intelligence, and zero trust.",
+    description: "Browse our directory of Cybersecurity startups with AI-researched profiles, funding data, financial metrics, competitive analysis, and more.",
+  },
+  "HR & Productivity": {
+    intro: "Browse HR and productivity startups — companies building workforce management platforms, collaboration tools, employee engagement solutions, and talent acquisition software.",
+    description: "Browse our directory of HR & Productivity startups with AI-researched profiles, funding data, financial metrics, competitive analysis, and more.",
+  },
+  "Creative & Design Tools": {
+    intro: "Discover creative and design tool startups — companies building graphic design platforms, video editing software, 3D modeling tools, and AI-powered creative tools.",
+    description: "Browse our directory of Creative & Design Tools startups with AI-researched profiles, funding data, financial metrics, competitive analysis, and more.",
+  },
+  "CleanTech & Climate": {
+    intro: "Explore CleanTech and climate tech startups — companies advancing renewable energy, carbon capture, electric vehicles, battery storage, sustainable materials, and climate analytics.",
+    description: "Browse our directory of CleanTech & Climate startups with AI-researched profiles, funding data, financial metrics, competitive analysis, and more.",
+  },
+  "Quantum Computing": {
+    intro: "Discover quantum computing startups — companies building quantum processors, quantum annealers, error correction technology, quantum software platforms, and quantum-as-a-service solutions.",
+    description: "Browse our directory of Quantum Computing startups with AI-researched profiles, funding data, financial metrics, competitive analysis, and more.",
+  },
+};
+
 // Read the built index.html template
 const templatePath = path.join(DIST, 'index.html');
 if (!fs.existsSync(templatePath)) {
@@ -206,6 +288,83 @@ ${JSON.stringify({
   console.log('✗ Blog content directory not found at', CONTENT_DIR);
 }
 
+// --- CATEGORY PRERENDERING ---
+const catSitemapEntries = [];
+
+for (const catName of RECOGNIZED_CATEGORIES) {
+  const slug = CATEGORY_SLUGS[catName];
+  if (!slug) continue;
+  
+  const content = CATEGORY_CONTENT[catName] || {};
+  const canonical = `${SITE_URL}/category/${slug}`;
+  const title = `${catName} Startups - StartupWiki Directory`;
+  const description = content.description || content.intro || `Browse our directory of ${catName} startups.`;
+  const filteredStartups = startups.filter(s => {
+    const ind = (s.industry || "").toLowerCase();
+    return ind.includes(catName.toLowerCase());
+  });
+
+  const listItems = filteredStartups.slice(0, 30).map((s, i) => `      {
+        "@type": "ListItem",
+        "position": ${i + 1},
+        "item": {
+          "@type": "Organization",
+          "name": "${escapeHtml(s.name || '')}",
+          "url": "${SITE_URL}/startup/${encodeURIComponent(s.id)}",
+          "description": "${escapeHtml(s.tagline || s.elevatorPitch || '')}"
+        }
+      }`).join(',\n');
+
+  const metaTags = `
+    <title>${escapeHtml(title)}</title>
+    <meta name="description" content="${escapeHtml(description)}" />
+    <link rel="canonical" href="${escapeHtml(canonical)}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="${escapeHtml(canonical)}" />
+    <meta property="og:title" content="${escapeHtml(catName + ' Startups - StartupWiki')}" />
+    <meta property="og:description" content="${escapeHtml(description)}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${escapeHtml(catName + ' Startups - StartupWiki')}" />
+    <meta name="twitter:description" content="${escapeHtml(description)}" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["CollectionPage", "ItemList"],
+  "name": "${escapeHtml(catName)} Startups Directory",
+  "description": "${escapeHtml(description)}",
+  "url": "${escapeHtml(canonical)}",
+  "numberOfItems": ${filteredStartups.length},
+  "itemListElement": [
+${listItems}
+  ],
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "${SITE_URL}/" },
+      { "@type": "ListItem", "position": 2, "name": "${escapeHtml(catName)}", "item": "${escapeHtml(canonical)}" }
+    ]
+  }
+}
+    </script>
+  `.trim();
+
+  let html = template.replace(/<title>.*?<\/title>/g, '');
+  html = html.replace(/<meta\s[^>]*>/g, '');
+  html = html.replace(/<link\s[^>]*rel="canonical"[^>]*>/g, '');
+  html = html.replace('</head>', metaTags + '\n</head>');
+
+  const outDir = path.join(DIST, 'category', slug);
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, 'index.html'), html);
+
+  catSitemapEntries.push({
+    url: canonical,
+    lastmod: new Date().toISOString(),
+  });
+
+  console.log(`✓ Prerendered: /category/${slug}`);
+}
+
 for (const startup of startups) {
   const id = startup.id;
   if (!id) continue;
@@ -279,7 +438,7 @@ ${JSON.stringify({
 }
 
 // Generate sitemap.xml
-const allSitemapEntries = [...sitemapEntries, ...blogSitemapEntries];
+const allSitemapEntries = [...sitemapEntries, ...blogSitemapEntries, ...catSitemapEntries];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>

@@ -17,6 +17,7 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/api-docs" element={<App />} />
         <Route path="/blog" element={<App />} />
         <Route path="/blog/:slug" element={<App />} />
+        <Route path="/category/:slug" element={<App />} />
         <Route path="/admin" element={<AdminDashboard />} />
       </Routes>
     </BrowserRouter>

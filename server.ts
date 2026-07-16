@@ -5378,10 +5378,40 @@ Sitemap: https://startupwiki.com/sitemap.xml
 app.get("/sitemap.xml", (req, res) => {
   try {
     const list = readStartups();
+    const RECOGNIZED_CATEGORIES = [
+      "AI & Machine Learning", "Cloud & Infrastructure", "Developer Tools",
+      "Biotech & Life Sciences", "Aerospace & Defense", "Robotics & Automation",
+      "FinTech", "Cybersecurity", "HR & Productivity", "Creative & Design Tools",
+      "CleanTech & Climate", "Quantum Computing"
+    ];
+    const CATEGORY_SLUGS: Record<string, string> = {
+      "AI & Machine Learning": "ai-machine-learning",
+      "Cloud & Infrastructure": "cloud-infrastructure",
+      "Developer Tools": "developer-tools",
+      "Biotech & Life Sciences": "biotech-life-sciences",
+      "Aerospace & Defense": "aerospace-defense",
+      "Robotics & Automation": "robotics-automation",
+      "FinTech": "fintech",
+      "Cybersecurity": "cybersecurity",
+      "HR & Productivity": "hr-productivity",
+      "Creative & Design Tools": "creative-design-tools",
+      "CleanTech & Climate": "cleantech-climate",
+      "Quantum Computing": "quantum-computing"
+    };
     const urls: any[] = [
       { loc: "https://startupwiki.com/", priority: "1.0" },
       { loc: "https://startupwiki.com/about", priority: "0.5" },
+      { loc: "https://startupwiki.com/api-docs", priority: "0.5" },
+      { loc: "https://startupwiki.com/blog", priority: "0.7" },
     ];
+    // Category pages
+    for (const cat of RECOGNIZED_CATEGORIES) {
+      const slug = CATEGORY_SLUGS[cat];
+      if (slug) {
+        urls.push({ loc: `https://startupwiki.com/category/${slug}`, priority: "0.7" });
+      }
+    }
+    // Startup pages
     for (const s of list) {
       if (s.visibility !== "admin_only") {
         urls.push({ loc: `https://startupwiki.com/startup/${encodeURIComponent(s.id)}`, priority: "0.8", lastmod: s.lastUpdated });
@@ -5392,7 +5422,7 @@ app.get("/sitemap.xml", (req, res) => {
 ${urls.map(u => `  <url>
     <loc>${u.loc}</loc>
     ${u.lastmod ? `    <lastmod>${new Date(u.lastmod).toISOString().split('T')[0]}</lastmod>` : ''}
-    <changefreq>monthly</changefreq>
+    <changefreq>${u.loc.includes('startup') ? 'monthly' : 'weekly'}</changefreq>
     <priority>${u.priority}</priority>
   </url>`).join('\n')}
 </urlset>`;

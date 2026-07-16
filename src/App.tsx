@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { useParams, useNavigate, useLocation, useSearchParams } from "react-router-dom";
-import { Search, ArrowUp, Sparkles, BookOpen, Clock, AlertCircle, RefreshCw, HelpCircle, AlertTriangle, Flame, Star, ImageIcon, Building2, Rocket, ExternalLink, Plus, Edit3, Trash2, Github, Linkedin, Twitter, ChevronDown } from "lucide-react";
+import { useParams, useNavigate, useLocation, useSearchParams, Link } from "react-router-dom";
+import { Search, ArrowUp, Sparkles, BookOpen, Clock, AlertCircle, RefreshCw, HelpCircle, AlertTriangle, Flame, Star, ImageIcon, Building2, Rocket, ExternalLink, Plus, Edit3, Trash2, Github, Linkedin, Twitter, ChevronDown, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { Startup, PendingSubmission, MicroCompany } from "./types";
 import StartupArticle from "./components/StartupArticle";
@@ -100,10 +100,110 @@ const CATEGORY_KEYWORDS: Record<string, string[]> = {
   "Quantum Computing": ["quantum"],
 };
 
+const CATEGORY_SLUGS: Record<string, string> = {
+  "AI & Machine Learning": "ai-machine-learning",
+  "Cloud & Infrastructure": "cloud-infrastructure",
+  "Developer Tools": "developer-tools",
+  "Biotech & Life Sciences": "biotech-life-sciences",
+  "Aerospace & Defense": "aerospace-defense",
+  "Robotics & Automation": "robotics-automation",
+  "FinTech": "fintech",
+  "Cybersecurity": "cybersecurity",
+  "HR & Productivity": "hr-productivity",
+  "Creative & Design Tools": "creative-design-tools",
+  "CleanTech & Climate": "cleantech-climate",
+  "Quantum Computing": "quantum-computing",
+};
+
+const SLUG_TO_CATEGORY: Record<string, string> = Object.fromEntries(
+  Object.entries(CATEGORY_SLUGS).map(([cat, slug]) => [slug, cat])
+);
+
+const CATEGORY_CONTENT: Record<string, { intro: string; editorial: string; faq?: { q: string; a: string }[] }> = {
+  "AI & Machine Learning": {
+    intro: "Explore our directory of AI and Machine Learning startups — companies building foundation models, LLMs, computer vision systems, vector databases, inference infrastructure, and vertical AI applications. These startups span generative AI, enterprise AI, robotics intelligence, and more.",
+    editorial: "The AI and Machine Learning sector continues to attract the largest share of venture capital globally. From seed-stage foundation model labs to growth-stage enterprise AI platforms, this category covers the full spectrum of artificial intelligence innovation. Key sub-sectors include large language models (LLMs), computer vision, natural language processing, AI infrastructure (GPUs, vector databases), and vertical AI applications for healthcare, finance, legal, and creative industries.",
+    faq: [
+      { q: "What is the difference between AI and Machine Learning?", a: "AI (Artificial Intelligence) is the broad field of creating intelligent systems. Machine Learning is a subset of AI where systems learn from data without explicit programming. Deep Learning is a further subset using neural networks." },
+      { q: "What are the top AI startup categories?", a: "Top categories include foundation models/LLMs, AI infrastructure, vertical AI applications (healthcare, legal, finance), computer vision, NLP, and AI-powered developer tools." },
+      { q: "How much VC funding do AI startups raise?", a: "AI startups raised over $50 billion globally in 2024-2025, with foundation models and AI infrastructure capturing the largest rounds." },
+    ]
+  },
+  "Cloud & Infrastructure": {
+    intro: "Browse cloud computing and infrastructure startups — companies building cloud platforms, DevOps tools, database systems, networking solutions, and edge computing infrastructure that power the modern internet.",
+    editorial: "Cloud and infrastructure startups form the backbone of the digital economy. This category includes cloud-native platforms, database systems (SQL, NoSQL, vector), DevOps and CI/CD tools, observability platforms, edge computing solutions, and content delivery networks. These companies typically serve developer and enterprise customers with infrastructure-as-a-service models.",
+    faq: [
+      { q: "What is cloud infrastructure?", a: "Cloud infrastructure refers to the hardware and software components needed for cloud computing — including servers, storage, networking, virtualization, and management software that enable on-demand computing resources." },
+      { q: "What are the main types of cloud startups?", a: "Key types include IaaS (Infrastructure as a Service), PaaS (Platform as a Service), database-as-a-service, DevOps tools, observability platforms, and edge computing solutions." },
+    ]
+  },
+  "Developer Tools": {
+    intro: "Discover developer tools and DevTools startups — companies building IDEs, code editors, version control systems, API platforms, testing frameworks, monitoring tools, and productivity software for software engineers.",
+    editorial: "Developer tools startups serve the growing global population of software engineers. This category encompasses API development platforms, code generation tools, testing and QA automation, performance monitoring, feature management, developer portals, and open-source infrastructure. Many DevTools companies use open-core business models with free tiers for individual developers and paid enterprise plans.",
+    faq: [
+      { q: "What are DevTools startups?", a: "DevTools (Developer Tools) startups build products that help software engineers write, test, deploy, and monitor code more efficiently. Examples include GitHub, GitLab, Datadog, and HashiCorp." },
+      { q: "How do DevTools companies make money?", a: "Most use a freemium or open-core model — free for individual developers, with paid tiers for teams and enterprises needing advanced features, security, and support." },
+    ]
+  },
+  "Biotech & Life Sciences": {
+    intro: "Explore biotech and life sciences startups — companies advancing drug discovery, genomics, synthetic biology, medical devices, diagnostics, and therapeutic platforms that are transforming healthcare.",
+    editorial: "The biotech and life sciences sector spans early-stage research to clinical-stage therapeutics. Key areas include CRISPR gene editing, mRNA therapeutics, AI-powered drug discovery, precision medicine, synthetic biology, and novel diagnostic platforms. These companies often require significant capital for R&D and clinical trials, with long development timelines but transformative potential.",
+  },
+  "Aerospace & Defense": {
+    intro: "Discover aerospace and defense startups — companies building satellites, launch vehicles, space infrastructure, defense technology, drone systems, and advanced aviation solutions.",
+    editorial: "The aerospace and defense startup ecosystem has expanded dramatically with declining launch costs and growing commercial space markets. Key segments include satellite manufacturing and operations, launch services, space situational awareness, defense technology (C4ISR, autonomous systems), advanced air mobility (eVTOL), and drone infrastructure.",
+  },
+  "Robotics & Automation": {
+    intro: "Browse robotics and automation startups — companies developing industrial robots, collaborative robots (cobots), autonomous mobile robots (AMRs), robotic process automation (RPA), and intelligent automation platforms.",
+    editorial: "Robotics and automation startups are transforming manufacturing, logistics, healthcare, and service industries. Key categories include industrial robotics, warehouse automation, last-mile delivery robots, surgical robots, exoskeletons, and software automation (RPA, workflow automation). Advances in AI vision and manipulation are expanding robotics capabilities beyond structured environments.",
+  },
+  "FinTech": {
+    intro: "Explore FinTech startups — companies revolutionizing payments, banking, lending, insurance, wealth management, capital markets, and blockchain-based financial services.",
+    editorial: "FinTech remains one of the most active VC categories globally. Key segments include payments infrastructure, neobanking, buy-now-pay-later (BNPL), embedded finance, insurance tech (InsurTech), wealth management (WealthTech), regulatory technology (RegTech), and blockchain/crypto infrastructure. FinTech startups often face significant regulatory requirements but address massive addressable markets.",
+    faq: [
+      { q: "What is FinTech?", a: "Financial Technology (FinTech) refers to companies that use technology to improve or automate financial services and processes, from mobile payments to algorithmic trading and cryptocurrency." },
+      { q: "What are the biggest FinTech categories?", a: "Major categories include payments, digital banking, lending, insurance, wealth management, regulatory compliance, and blockchain/crypto infrastructure." },
+    ]
+  },
+  "Cybersecurity": {
+    intro: "Discover cybersecurity startups — companies building solutions for network security, endpoint protection, cloud security, identity management, threat intelligence, zero trust, and security operations.",
+    editorial: "Cybersecurity startups address an ever-expanding threat landscape. Key categories include security information and event management (SIEM), extended detection and response (XDR), cloud security posture management (CSPM), identity and access management (IAM), zero-trust networking, application security (AppSec), and managed security services. The cybersecurity market continues to grow as organizations face increasing attack sophistication and regulatory pressure.",
+    faq: [
+      { q: "What is cybersecurity?", a: "Cybersecurity is the practice of protecting systems, networks, and programs from digital attacks. It encompasses technologies, processes, and controls designed to protect data confidentiality, integrity, and availability." },
+      { q: "What are the main areas of cybersecurity?", a: "Key areas include network security, endpoint security, cloud security, application security, identity management, data security, and security operations/SOC." },
+    ]
+  },
+  "HR & Productivity": {
+    intro: "Browse HR and productivity startups — companies building workforce management platforms, collaboration tools, employee engagement solutions, talent acquisition software, and workplace productivity tools.",
+    editorial: "HR and productivity startups serve the evolving workplace. Key segments include human resource information systems (HRIS), applicant tracking systems (ATS), performance management, employee engagement, collaboration platforms, project management tools, and workforce analytics. The shift to remote and hybrid work has accelerated demand for digital workplace solutions.",
+  },
+  "Creative & Design Tools": {
+    intro: "Discover creative and design tool startups — companies building graphic design platforms, video editing software, 3D modeling tools, creative collaboration platforms, AI-powered creative tools, and digital asset management.",
+    editorial: "Creative and design tools startups serve the growing creator economy and professional design market. Key categories include graphic design (Canva-style platforms), video editing and production, 3D modeling and rendering, UI/UX design tools, digital asset management (DAM), and AI-powered creative tools for image generation, video synthesis, and design automation.",
+  },
+  "CleanTech & Climate": {
+    intro: "Explore CleanTech and climate tech startups — companies advancing renewable energy, carbon capture, electric vehicles, battery storage, sustainable materials, circular economy solutions, and climate analytics.",
+    editorial: "CleanTech and climate tech represent one of the fastest-growing VC sectors. Key areas include renewable energy generation (solar, wind, geothermal), energy storage (lithium-ion, solid-state, flow batteries), electric vehicle infrastructure, carbon capture and removal, sustainable agriculture, green hydrogen, circular economy platforms, and climate risk analytics. These companies often combine deep tech with regulatory tailwinds.",
+    faq: [
+      { q: "What is CleanTech?", a: "Clean Technology (CleanTech) refers to products, services, and processes that use renewable materials and energy sources, reduce emissions, or minimize environmental impact through resource efficiency." },
+      { q: "What is climate tech vs cleantech?", a: "Climate tech is a broader term encompassing technologies specifically focused on reducing greenhouse gas emissions and addressing climate change, while cleantech traditionally covers a wider range of environmental technologies including water, air, and waste." },
+    ]
+  },
+  "Quantum Computing": {
+    intro: "Discover quantum computing startups — companies building quantum processors, quantum annealers, error correction technology, quantum software platforms, and quantum-as-a-service solutions.",
+    editorial: "Quantum computing startups are working to build the next paradigm of computation. Key approaches include superconducting qubits, trapped ions, photonic quantum computing, neutral atoms, and topological qubits. Beyond hardware, the ecosystem includes quantum software platforms, error correction, quantum networking, and quantum sensing. While still early-stage, quantum computing has potential applications in drug discovery, materials science, cryptography, and optimization.",
+    faq: [
+      { q: "What is quantum computing?", a: "Quantum computing uses quantum-mechanical phenomena like superposition and entanglement to perform computations that would be intractable for classical computers." },
+      { q: "When will quantum computers be commercially useful?", a: "Estimates range from 2027-2035 for fault-tolerant quantum computers capable of solving practically useful problems beyond classical capabilities." },
+    ]
+  },
+};
+
 export default function App() {
   const location = useLocation();
-  const { id: urlStartupId } = useParams();
+  const { id: urlStartupId, slug: categorySlug } = useParams();
   const isMicroRoute = location.pathname.startsWith('/micro/');
+  const isCategoryRoute = location.pathname.startsWith('/category/');
   const urlMicroId = isMicroRoute ? urlStartupId : null;
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -180,6 +280,10 @@ export default function App() {
 
   // API docs page
   const [showApiDocs, setShowApiDocs] = useState(false);
+
+  // Category page state
+  const [showCategory, setShowCategory] = useState(false);
+  const [selectedCategoryRoute, setSelectedCategoryRoute] = useState<string | null>(null);
 
   // Blog page
   const [showBlog, setShowBlog] = useState(false);
@@ -348,14 +452,33 @@ export default function App() {
       setShowBlog(true);
       setShowAbout(false);
       setShowApiDocs(false);
+      setShowCategory(false);
       setSelectedStartupId(null);
+    } else if (isCategoryRoute && categorySlug) {
+      const resolvedCategory = SLUG_TO_CATEGORY[categorySlug] || null;
+      setShowCategory(true);
+      setSelectedCategoryRoute(resolvedCategory);
+      setShowAbout(false);
+      setShowApiDocs(false);
+      setShowBlog(false);
+      setSelectedStartupId(null);
+      // Apply the category filter
+      if (resolvedCategory && resolvedCategory !== 'All') {
+        setSearchParams(prev => {
+          const next = new URLSearchParams(prev);
+          next.set('industry', resolvedCategory);
+          return next;
+        }, { replace: true });
+      }
     } else {
       setSelectedStartupId(null);
       setShowAbout(false);
       setShowApiDocs(false);
       setShowBlog(false);
+      setShowCategory(false);
+      setSelectedCategoryRoute(null);
     }
-  }, [urlStartupId, urlMicroId, location.pathname]);
+  }, [urlStartupId, urlMicroId, categorySlug, isCategoryRoute, location.pathname]);
 
 
   const handleSignIn = async () => {
@@ -870,6 +993,19 @@ export default function App() {
       document.title = 'Blog - StartupWiki | Insights & Updates';
       setMeta('name', 'description', 'Insights, deep dives, and updates from the StartupWiki team.');
       setMeta('property', 'og:title', 'Blog - StartupWiki');
+    } else if (isCategoryRoute && selectedCategoryRoute) {
+      const catName = selectedCategoryRoute;
+      const content = CATEGORY_CONTENT[catName];
+      const catDesc = content?.intro || `Browse our directory of ${catName} startups with AI-researched profiles.`;
+      document.title = `${catName} Startups - StartupWiki Directory`;
+      setMeta('name', 'description', catDesc);
+      setMeta('property', 'og:title', `${catName} Startups - StartupWiki`);
+      setMeta('property', 'og:description', catDesc);
+      setMeta('property', 'og:type', 'website');
+      setMeta('property', 'og:url', window.location.href);
+      setMeta('name', 'twitter:card', 'summary_large_image');
+      setMeta('name', 'twitter:title', `${catName} Startups - StartupWiki`);
+      setMeta('name', 'twitter:description', catDesc);
     } else if (urlStartupId && startups.length > 0 && !selectedStartup) {
       document.title = 'Startup not found - StartupWiki';
       setMeta('name', 'description', 'The requested startup profile could not be found.');
@@ -939,6 +1075,36 @@ export default function App() {
         "name": "Blog - StartupWiki",
         "description": "Insights, deep dives, and updates from the StartupWiki team.",
       });
+    } else if (isCategoryRoute && selectedCategoryRoute) {
+      const catName = selectedCategoryRoute;
+      const content = CATEGORY_CONTENT[catName];
+      const catDesc = content?.intro || `Browse our directory of ${catName} startups.`;
+      const filteredForSchema = filteredStartups.slice(0, 30).map((s, i) => ({
+        "@type": "ListItem",
+        "position": i + 1,
+        "item": {
+          "@type": "Organization",
+          "name": s.name,
+          "url": `https://startupwiki.com/startup/${encodeURIComponent(s.id)}`,
+          "description": s.tagline || s.elevatorPitch || '',
+        }
+      }));
+      ldScript.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": ["CollectionPage", "ItemList"],
+        "name": `${catName} Startups Directory`,
+        "description": catDesc,
+        "url": window.location.href,
+        "numberOfItems": filteredStartups.length,
+        "itemListElement": filteredForSchema,
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://startupwiki.com/" },
+            { "@type": "ListItem", "position": 2, "name": catName, "item": window.location.href }
+          ]
+        }
+      });
     } else {
       ldScript.textContent = JSON.stringify({
         "@context": "https://schema.org",
@@ -949,7 +1115,7 @@ export default function App() {
       });
     }
     document.head.appendChild(ldScript);
-  }, [selectedMicro, selectedStartup, urlStartupId, startups.length, location.pathname]);
+  }, [selectedMicro, selectedStartup, urlStartupId, startups.length, location.pathname, isCategoryRoute, selectedCategoryRoute, filteredStartups]);
 
   return (
     <div className="min-h-screen bg-[#f6f6ef] pb-16 text-[#1a1a1a]">
@@ -1025,6 +1191,31 @@ export default function App() {
             >
               Blog
             </button>
+            <Link
+              to="/category/ai-machine-learning"
+              className="hidden sm:inline text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer"
+            >
+              AI
+            </Link>
+            <Link
+              to="/category/fintech"
+              className="hidden sm:inline text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer"
+            >
+              FinTech
+            </Link>
+            <Link
+              to="/category/cybersecurity"
+              className="hidden sm:inline text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer"
+            >
+              Security
+            </Link>
+            <Link
+              to="/category/cleantech-climate"
+              className="hidden sm:inline text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer"
+            >
+              Climate
+            </Link>
+            <span className="hidden sm:inline text-gray-300">|</span>
             <a href="https://www.linkedin.com/in/startup-wiki-955b53417/" target="_blank" rel="noopener noreferrer" className="hidden sm:inline text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer">
               LinkedIn
             </a>
@@ -1464,11 +1655,41 @@ export default function App() {
             </motion.div>
           ) : (
             
-            /* VIEW: Interactive Directory Grid and Search */
+              /* VIEW: Interactive Directory Grid and Search */
             <div className="flex flex-col items-center pt-12 md:pt-20">
               
+              {/* Category Page Header */}
+              {showCategory && selectedCategoryRoute && (
+                <div className="w-full max-w-4xl mx-auto px-4 mb-8">
+                  {/* Breadcrumb */}
+                  <nav className="flex items-center gap-1.5 text-[10px] font-mono text-gray-400 mb-4" aria-label="Breadcrumb">
+                    <Link to="/" className="hover:text-black transition-colors">Home</Link>
+                    <ChevronRight className="h-3 w-3" />
+                    <span className="text-black font-semibold">{selectedCategoryRoute}</span>
+                  </nav>
+                  {/* Category Title */}
+                  <h1 className="font-sans text-3xl font-black tracking-tight text-black md:text-4xl leading-none">
+                    {selectedCategoryRoute} Startups
+                  </h1>
+                  <p className="mt-3 text-xs font-sans text-gray-600 leading-relaxed max-w-2xl">
+                    {CATEGORY_CONTENT[selectedCategoryRoute]?.intro || `Browse our directory of ${selectedCategoryRoute} startups.`}
+                  </p>
+                  <div className="mt-3 flex items-center gap-2">
+                    <span className="text-[10px] font-mono text-gray-500 bg-[#f6f6ef] px-2 py-0.5 rounded-sm border border-[#e0e0d8]">
+                      {filteredStartups.length} {filteredStartups.length === 1 ? 'startup' : 'startups'} listed
+                    </span>
+                    <Link
+                      to="/"
+                      className="text-[10px] font-mono text-gray-500 hover:text-black hover:underline transition-colors"
+                    >
+                      View All Categories →
+                    </Link>
+                  </div>
+                </div>
+              )}
+
               {/* Elegant Header Pairings — hidden during search */}
-              {!isFilterActive && (
+              {!isFilterActive && !showCategory && (
                 <header className="text-center select-none mb-8">
                   <h1 className="font-sans text-4xl font-black tracking-tight text-black md:text-5xl leading-none">
                     StartupWiki
@@ -2270,6 +2491,51 @@ export default function App() {
                           )}
                         </div>
                       )}
+                    </div>
+                  )}
+
+                  {/* Category Editorial Content (below grid) */}
+                  {showCategory && selectedCategoryRoute && CATEGORY_CONTENT[selectedCategoryRoute]?.editorial && (
+                    <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
+                      <div className="max-w-3xl mx-auto">
+                        <h2 className="font-sans text-xl font-bold text-black mb-4">About the {selectedCategoryRoute} Startup Ecosystem</h2>
+                        <div className="prose prose-sm prose-gray max-w-none">
+                          <p className="text-sm text-gray-700 leading-relaxed font-sans">
+                            {CATEGORY_CONTENT[selectedCategoryRoute].editorial}
+                          </p>
+                        </div>
+                        {CATEGORY_CONTENT[selectedCategoryRoute].faq && CATEGORY_CONTENT[selectedCategoryRoute].faq!.length > 0 && (
+                          <div className="mt-10">
+                            <h3 className="font-sans text-lg font-bold text-black mb-4">Frequently Asked Questions</h3>
+                            <div className="space-y-3">
+                              {CATEGORY_CONTENT[selectedCategoryRoute].faq!.map((item, idx) => (
+                                <div key={idx} className="rounded-sm border border-[#e0e0d8] bg-white p-4">
+                                  <h4 className="font-sans font-bold text-sm text-black mb-1">{item.q}</h4>
+                                  <p className="text-xs text-gray-700 leading-relaxed font-sans">{item.a}</p>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                        {/* Related Categories */}
+                        <div className="mt-10">
+                          <h3 className="font-sans text-lg font-bold text-black mb-4">Related Categories</h3>
+                          <div className="flex flex-wrap gap-2">
+                            {RECOGNIZED_CATEGORIES.filter(c => c !== 'All' && c !== selectedCategoryRoute).slice(0, 8).map(cat => {
+                              const slug = CATEGORY_SLUGS[cat];
+                              return slug ? (
+                                <Link
+                                  key={cat}
+                                  to={`/category/${slug}`}
+                                  className="px-3 py-1.5 text-[10px] font-mono font-bold tracking-wider uppercase bg-white border border-[#e0e0d8] rounded-sm text-gray-600 hover:text-black hover:border-black transition-all"
+                                >
+                                  {cat}
+                                </Link>
+                              ) : null;
+                            })}
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   )}
                 </div>
