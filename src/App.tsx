@@ -100,6 +100,45 @@ const CATEGORY_KEYWORDS: Record<string, string[]> = {
   "Quantum Computing": ["quantum"],
 };
 
+const CATEGORY_STARTUPS: Record<string, string[]> = {
+  "AI & Machine Learning": [
+    "anthropic", "pinecone", "replicate", "arcade-ai", "mercor", "thinking-machines-lab",
+    "poka-labs", "scale-ai", "deepgram", "snapmagic", "testerarmy", "martini",
+    "corelayer", "reframe", "synthetic-sciences", "valgo", "hillclimb", "caddy",
+    "f2", "hera", "diligencesquared", "foresight", "theora", "preseen", "bitboard",
+    "getcrux", "voicepanel", "pandasai", "upsolve-ai", "netter", "sharpe",
+    "overstand-labs", "betterbasket"
+  ],
+  "Cloud & Infrastructure": [
+    "modal", "supabase", "vercel", "clerk", "sails-co", "button-computer"
+  ],
+  "Developer Tools": [
+    "replit", "optimizely", "cognito", "algolia", "retool", "gitprime", "mio",
+    "flock-safety", "font-awesome", "chatfuel", "readme", "circuitlab", "rainforest",
+    "simantic", "hyperprobe", "prized", "insforge", "gigacatalyst", "runtime",
+    "openprose", "armature", "oddpool", "lamina-labs", "superlog", "atrisa",
+    "zenbu", "lightsprint", "replicas", "stage", "aurorin-cad", "canary", "glue",
+    "superset", "approxima", "visibl-semiconductors", "sparkles", "ashr", "zatanna",
+    "21st", "sentrial", "rev1", "sonarly", "linzumi", "coasts", "rivet", "fastshot",
+    "lemma", "perseus", "arcten", "specific", "sourcebot", "compyle", "atlasgrid",
+    "minro", "daridev", "the-context-company", "locus", "movedot", "sol",
+    "interfere", "stagewise", "floot", "idler",
+    "segment", "mixpanel", "heap", "datost"
+  ],
+  "Biotech & Life Sciences": [
+    "solugen", "benchling-1", "altos-labs", "vilya", "insitro",
+    "colossal-biosciences", "egenesis", "mammoth-biosciences", "synthego"
+  ],
+  "Aerospace & Defense": ["anduril"],
+  "Robotics & Automation": [],
+  "FinTech": ["cohesion"],
+  "Cybersecurity": ["antigen"],
+  "HR & Productivity": ["rippling", "deel", "giveffect"],
+  "Creative & Design Tools": ["canva", "zeplin", "povio", "shortkit", "aspect", "semiotic", "sigmanticai"],
+  "CleanTech & Climate": [],
+  "Quantum Computing": [],
+};
+
 const CATEGORY_SLUGS: Record<string, string> = {
   "AI & Machine Learning": "ai-machine-learning",
   "Cloud & Infrastructure": "cloud-infrastructure",
@@ -1676,7 +1715,7 @@ export default function App() {
                   </p>
                   <div className="mt-3 flex items-center gap-2">
                     <span className="text-[10px] font-mono text-gray-500 bg-[#f6f6ef] px-2 py-0.5 rounded-sm border border-[#e0e0d8]">
-                      {filteredStartups.length} {filteredStartups.length === 1 ? 'startup' : 'startups'} listed
+                      {(CATEGORY_STARTUPS[selectedCategoryRoute] || []).filter(id => startups.some(s => s.id === id)).length} {((CATEGORY_STARTUPS[selectedCategoryRoute] || []).filter(id => startups.some(s => s.id === id)).length) === 1 ? 'startup' : 'startups'} listed
                     </span>
                     <Link
                       to="/"
@@ -1688,7 +1727,76 @@ export default function App() {
                 </div>
               )}
 
-              {/* Elegant Header Pairings — hidden during search */}
+              {/* Curated Startup Grid for Category Pages */}
+              {showCategory && selectedCategoryRoute && (
+                <div className="w-full max-w-5xl mx-auto px-4 mb-8">
+                  {(() => {
+                    const curatedIds = CATEGORY_STARTUPS[selectedCategoryRoute] || [];
+                    const curatedStartups = curatedIds
+                      .map(id => startups.find(s => s.id === id))
+                      .filter((s): s is Startup => s !== undefined);
+                    if (curatedStartups.length === 0) {
+                      return (
+                        <div className="mx-auto max-w-md rounded-sm border border-[#e0e0d8] bg-white p-8 text-center">
+                          <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-sm bg-[#f6f6ef] border border-[#e0e0d8]">
+                            <BookOpen className="h-4 w-4 text-gray-400" />
+                          </div>
+                          <h4 className="font-sans font-bold text-sm text-gray-900">No Startups in This Category Yet</h4>
+                          <p className="mt-1.5 text-xs text-gray-500 leading-relaxed font-sans">
+                            This category doesn't have any curated startups yet. Check back soon or suggest a startup.
+                          </p>
+                        </div>
+                      );
+                    }
+                    return (
+                      <div className="flex flex-wrap justify-center gap-4">
+                        {curatedStartups.map((item) => (
+                          <div
+                            key={item.id}
+                            onClick={() => navigate('/startup/' + item.id)}
+                            className="shrink-0 w-56 group flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
+                          >
+                            {item.screenshotImage && (
+                              <div className="h-28 overflow-hidden bg-gray-50 border-b border-[#e0e0d8]">
+                                <img src={item.screenshotImage} alt={item.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                              </div>
+                            )}
+                            <div className="p-3 flex flex-col gap-1.5">
+                              <h3 className="font-sans text-sm font-bold tracking-tight text-gray-900 group-hover:text-black transition-colors leading-tight">
+                                {item.name}
+                              </h3>
+                              {item.tagline && (
+                                <p className="text-[10px] font-sans text-gray-500 leading-snug line-clamp-2">
+                                  {item.tagline}
+                                </p>
+                              )}
+                              <div className="flex items-center gap-1.5 flex-wrap">
+                                {item.industry && (
+                                  <span className="text-[9px] font-mono uppercase tracking-wider text-gray-400 bg-[#f6f6ef] px-1.5 py-0.5 rounded-sm border border-[#e0e0d8]">
+                                    {item.industry}
+                                  </span>
+                                )}
+                                {item.profile?.header?.stage && (
+                                  <span className="text-[9px] font-mono uppercase tracking-wider text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded-sm">
+                                    {item.profile.header.stage}
+                                  </span>
+                                )}
+                                {item.location && (
+                                  <span className="text-[9px] font-mono text-gray-400">
+                                    {item.location}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    );
+                  })()}
+                </div>
+              )}
+
+              {/* Elegant Header Pairings — hidden during search and category pages */}
               {!isFilterActive && !showCategory && (
                 <header className="text-center select-none mb-8">
                   <h1 className="font-sans text-4xl font-black tracking-tight text-black md:text-5xl leading-none">
@@ -1700,7 +1808,8 @@ export default function App() {
                 </header>
               )}
 
-              {/* Flat styled Search Input Bar */}
+              {/* Flat styled Search Input Bar — hidden on category pages */}
+              {!showCategory && (
               <div className="relative mx-auto w-full max-w-xl px-4">
                 <div className="relative flex items-center bg-white border border-[#e0e0d8] focus-within:border-black rounded-sm shadow-none transition-all">
                   <Search className="absolute left-4 h-4 w-4 text-gray-400" />
@@ -1753,9 +1862,10 @@ export default function App() {
                   </div>
                 )}
               </div>
+              )}
 
-              {/* Submit Startup Button & Add Micro Business — hidden during search */}
-              {!isFilterActive && (
+              {/* Submit Startup Button & Add Micro Business — hidden during search and category pages */}
+              {!isFilterActive && !showCategory && (
                 <div className="mt-8 flex justify-center text-center gap-3">
                   <button
                     onClick={() => {
@@ -1777,8 +1887,8 @@ export default function App() {
                 </div>
               )}
 
-              {/* Admin Tabs: Directory / Approvals — hidden during search */}
-              {isAuthorisedEditor && !isFilterActive && (
+              {/* Admin Tabs: Directory / Approvals — hidden during search and category pages */}
+              {isAuthorisedEditor && !isFilterActive && !showCategory && (
                 <div className="mt-6 flex items-center justify-center gap-1 border border-[#e0e0d8] rounded-sm bg-white flex-wrap">
                   <button
                     onClick={() => { setShowApprovals(false); setShowFlags(false); setShowNoBanner(false); setShowMicroApprovals(false); }}
@@ -1883,8 +1993,8 @@ export default function App() {
                 </div>
               )}
 
-              {/* Admin Approvals List */}
-              {showFlags && isAuthorisedEditor ? (
+              {/* Admin Approvals List — hidden on category pages */}
+              {!showCategory && (showFlags && isAuthorisedEditor ? (
                 <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
                   <div className="flex flex-col items-center justify-center gap-2 mb-8">
                     <h3 className="font-mono text-[10px] tracking-widest text-gray-500 text-center uppercase">
@@ -2213,8 +2323,8 @@ export default function App() {
                     )}
                   </div>
 
-                  {/* Filter dropdowns — only visible during search */}
-                  {isFilterActive && (
+                  {/* Filter dropdowns — only visible during search, hidden on category pages */}
+                  {isFilterActive && !showCategory && (
                   <div className="mb-8 flex flex-wrap justify-center gap-2 px-4 max-w-4xl mx-auto">
                     <div className="relative">
                       <button
@@ -2493,6 +2603,7 @@ export default function App() {
                       )}
                     </div>
                   )}
+                )}
 
                   {/* Category Editorial Content (below grid) */}
                   {showCategory && selectedCategoryRoute && CATEGORY_CONTENT[selectedCategoryRoute]?.editorial && (
