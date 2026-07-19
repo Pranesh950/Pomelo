@@ -2603,7 +2603,6 @@ export default function App() {
                       )}
                     </div>
                   )}
-                )}
 
                   {/* Category Editorial Content (below grid) */}
                   {showCategory && selectedCategoryRoute && CATEGORY_CONTENT[selectedCategoryRoute]?.editorial && (
@@ -2650,7 +2649,7 @@ export default function App() {
                     </div>
                   )}
                 </div>
-              )}
+              ))}
 
               {/* Popular Companies — scrolling bar */}
               {!isFilterActive && (() => {

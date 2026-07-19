@@ -6,6 +6,7 @@ import { marked } from 'marked';
 const DIST = path.join(process.cwd(), 'dist');
 const STARTUPS_JSON = path.join(process.cwd(), 'startups.json');
 const CONTENT_DIR = path.join(process.cwd(), 'content', 'posts');
+const SERVICE_ACCOUNT_PATH = path.join(process.cwd(), 'firebase-service-account.json');
 const SITE_URL = process.env.SITE_URL || 'https://startupwiki.tech';
 
 function escapeHtml(str) {
@@ -18,10 +19,62 @@ function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
-const startups = JSON.parse(fs.readFileSync(STARTUPS_JSON, 'utf-8'));
+// Fetch startups from Firestore (optional — falls back to local JSON if unavailable)
+async function fetchStartupsFromFirestore() {
+  try {
+    const admin = await import('firebase-admin');
+    if (admin.getApps().length === 0) {
+      if (fs.existsSync(SERVICE_ACCOUNT_PATH)) {
+        const sa = JSON.parse(fs.readFileSync(SERVICE_ACCOUNT_PATH, 'utf-8'));
+        admin.initializeApp({ credential: admin.cert(sa) });
+        console.log('[Prerender] Firebase initialized with service account.');
+      } else {
+        admin.initializeApp({ projectId: 'startupwiki-bf552' });
+        console.log('[Prerender] Firebase initialized with default credentials.');
+      }
+    }
+    const { getFirestore } = await import('firebase-admin/firestore');
+    const db = getFirestore();
+    db.settings({ ignoreUndefinedProperties: true });
+    const snapshot = await db.collection('startups').get();
+    const list = [];
+    snapshot.forEach((doc) => list.push({ id: doc.id, ...doc.data() }));
+    console.log(`[Prerender] Fetched ${list.length} startups from Firestore.`);
+    return list;
+  } catch (e) {
+    console.warn('[Prerender] Firestore unavailable, falling back to local JSON:', e.message);
+    return [];
+  }
+}
+
+// Load and merge startups from Firestore + local JSON (deduplicate by id, prefer Firestore)
+const firestoreStartups = await fetchStartupsFromFirestore();
+const localStartups = (() => {
+  try {
+    if (fs.existsSync(STARTUPS_JSON)) {
+      return JSON.parse(fs.readFileSync(STARTUPS_JSON, 'utf-8'));
+    }
+  } catch (e) {
+    console.warn('[Prerender] Failed to read startups.json:', e.message);
+  }
+  return [];
+})();
+
+// Merge: Firestore first, then local entries not already present
+const seenIds = new Set(firestoreStartups.map(s => s.id));
+const additionalLocal = localStartups.filter(s => s.id && !seenIds.has(s.id));
+const startups = [...firestoreStartups, ...additionalLocal]
+  .filter(s => s.visibility !== 'admin_only')
+  .filter(s => {
+    const n = (s.name || '').toLowerCase();
+    const i = (s.id || '').toLowerCase();
+    return !n.includes('cognition') && !i.includes('cognition') && !n.includes('strip') && !i.includes('strip');
+  });
+
+console.log(`[Prerender] Total startups: ${startups.length} (${firestoreStartups.length} from Firestore, ${additionalLocal.length} from local JSON)`);
 
 if (!Array.isArray(startups) || startups.length === 0) {
-  console.error('No startups found in startups.json');
+  console.error('No startups found (neither Firestore nor local JSON).');
   process.exit(1);
 }
 
