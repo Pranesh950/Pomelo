@@ -282,6 +282,17 @@ ${JSON.stringify({
       htmlTemplate = htmlTemplate.replace(/<link\s[^>]*rel="canonical"[^>]*>/g, '');
       htmlTemplate = htmlTemplate.replace('</head>', metaTags + '\n</head>');
 
+      // Inject noscript content for blog posts
+      const blogNoscript = `
+  <noscript>
+    <h1>${escapeHtml(data.title || slug)} - StartupWiki Blog</h1>
+    <p>${escapeHtml(data.description || '')}</p>
+    <p>Published: ${escapeHtml(data.publishedDate || '')}</p>
+    <p><a href="${escapeHtml(canonical)}">Read full article on StartupWiki</a></p>
+  </noscript>
+`;
+      htmlTemplate = htmlTemplate.replace('<div id="root"></div>', blogNoscript + '  <div id="root"></div>');
+
       const outDir = path.join(DIST, 'blog', slug);
       fs.mkdirSync(outDir, { recursive: true });
       fs.writeFileSync(path.join(outDir, 'index.html'), htmlTemplate);
@@ -406,6 +417,21 @@ ${listItems}
   html = html.replace(/<link\s[^>]*rel="canonical"[^>]*>/g, '');
   html = html.replace('</head>', metaTags + '\n</head>');
 
+  // Inject noscript content for category pages
+  const catNoscript = `
+  <noscript>
+    <h1>${escapeHtml(catName)} Startups Directory</h1>
+    <p>${escapeHtml(description)}</p>
+    <p>Featured startups: ${filteredStartups.slice(0, 10).map(s => {
+      const sname = escapeHtml(s.name || '');
+      const sslug = encodeURIComponent(s.id);
+      return `<a href="${SITE_URL}/startup/${sslug}">${sname}</a>`;
+    }).join(', ')}</p>
+    <p><a href="${escapeHtml(canonical)}">Browse all ${filteredStartups.length} ${escapeHtml(catName.toLowerCase())} startups on StartupWiki</a></p>
+  </noscript>
+`;
+  html = html.replace('<div id="root"></div>', catNoscript + '  <div id="root"></div>');
+
   const outDir = path.join(DIST, 'category', slug);
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'index.html'), html);
@@ -476,6 +502,21 @@ ${JSON.stringify({
 
   // Inject our meta tags before </head>, keeping Vite's module scripts/links
   html = html.replace('</head>', metaTags + '\n</head>');
+
+  // Inject noscript content for crawlers that don't execute JS
+  const detailsParts = [];
+  if (industry) detailsParts.push(`Industry: ${escapeHtml(industry)}`);
+  if (foundedYear) detailsParts.push(`Founded: ${escapeHtml(foundedYear)}`);
+  if (location) detailsParts.push(`Location: ${escapeHtml(location)}`);
+  const detailsLine = detailsParts.length > 0 ? `<p>${detailsParts.join(' | ')}</p>` : '';
+  const noscriptContent = `
+  <noscript>
+    <h1>${escapeHtml(name)} - StartupWiki</h1>
+    <p>${escapeHtml(description)}</p>
+${detailsParts.length > 0 ? '    ' + detailsLine + '\n' : ''}    <p><a href="${escapeHtml(canonical)}">View full profile on StartupWiki</a></p>
+  </noscript>
+`;
+  html = html.replace('<div id="root"></div>', noscriptContent + '  <div id="root"></div>');
 
   // Write to dist/startup/[slug]/index.html
   const outDir = path.join(DIST, 'startup', slug);

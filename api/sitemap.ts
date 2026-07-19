@@ -136,7 +136,7 @@ ${urls.map(u => `  <url>
 </urlset>`;
 
     res.setHeader("Content-Type", "application/xml");
-    res.setHeader("Cache-Control", "public, max-age=3600, s-maxage=3600");
+    res.setHeader("Cache-Control", "public, max-age=600, s-maxage=600, stale-while-revalidate=3600");
     res.status(200).send(xml);
   } catch (err: any) {
     console.error("[Sitemap Error]:", err);

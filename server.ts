@@ -5370,6 +5370,7 @@ Output ONLY valid JSON with this exact structure:
 // --- SEO ROUTES ---
 const SITE_URL = process.env.SITE_URL || "https://startupwiki.tech";
 app.get("/robots.txt", (req, res) => {
+  res.setHeader("Cache-Control", "public, max-age=86400, s-maxage=86400");
   res.type("text/plain").send(`User-agent: *
 Allow: /
 Sitemap: ${SITE_URL}/sitemap.xml
