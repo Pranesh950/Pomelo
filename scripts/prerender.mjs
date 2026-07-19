@@ -283,11 +283,12 @@ ${JSON.stringify({
       htmlTemplate = htmlTemplate.replace('</head>', metaTags + '\n</head>');
 
       // Inject noscript content for blog posts
+      const pubDateStr = data.publishedDate ? new Date(data.publishedDate).toISOString().split('T')[0] : '';
       const blogNoscript = `
   <noscript>
     <h1>${escapeHtml(data.title || slug)} - StartupWiki Blog</h1>
     <p>${escapeHtml(data.description || '')}</p>
-    <p>Published: ${escapeHtml(data.publishedDate || '')}</p>
+    <p>Published: ${escapeHtml(pubDateStr)}</p>
     <p><a href="${escapeHtml(canonical)}">Read full article on StartupWiki</a></p>
   </noscript>
 `;
