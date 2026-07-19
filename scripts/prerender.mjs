@@ -19,19 +19,19 @@ function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
-// Fetch startups from Firestore (optional — falls back to local JSON if unavailable)
+// Fetch startups from Firestore (only if service account file exists —
+// Vercel build machines don't have GCP credentials, so this only runs locally)
 async function fetchStartupsFromFirestore() {
+  if (!fs.existsSync(SERVICE_ACCOUNT_PATH)) {
+    console.log('[Prerender] No service account file — skipping Firestore, using local JSON only.');
+    return [];
+  }
   try {
     const admin = await import('firebase-admin');
     if (admin.getApps().length === 0) {
-      if (fs.existsSync(SERVICE_ACCOUNT_PATH)) {
-        const sa = JSON.parse(fs.readFileSync(SERVICE_ACCOUNT_PATH, 'utf-8'));
-        admin.initializeApp({ credential: admin.cert(sa) });
-        console.log('[Prerender] Firebase initialized with service account.');
-      } else {
-        admin.initializeApp({ projectId: 'startupwiki-bf552' });
-        console.log('[Prerender] Firebase initialized with default credentials.');
-      }
+      const sa = JSON.parse(fs.readFileSync(SERVICE_ACCOUNT_PATH, 'utf-8'));
+      admin.initializeApp({ credential: admin.cert(sa) });
+      console.log('[Prerender] Firebase initialized with service account.');
     }
     const { getFirestore } = await import('firebase-admin/firestore');
     const db = getFirestore();
