@@ -170,14 +170,26 @@ if (!fs.existsSync(templatePath)) {
 
 const template = fs.readFileSync(templatePath, 'utf-8');
 
+// Helper to fix head: strip old meta/title/canonical, then inject new tags right after <head>
+function rebuildHead(html, newMeta) {
+  let h = html.replace(/<title>.*?<\/title>/g, '');
+  h = h.replace(/<meta\s[^>]*>/g, '');
+  h = h.replace(/<link\s[^>]*rel="canonical"[^>]*>/g, '');
+  // Clean up blank lines left by removals in the head section
+  h = h.replace(/<head>([\s\S]*?)<\/head>/, (match, inner) => {
+    const cleaned = inner.replace(/\n\s*\n\s*\n+/g, '\n');
+    return '<head>' + cleaned + '</head>';
+  });
+  // Inject new meta right after <head> so title comes before scripts
+  h = h.replace('<head>', '<head>\n' + newMeta);
+  return h;
+}
+
 let sitemapEntries = [];
 
 // Prerender the /about page
 const aboutDir = path.join(DIST, 'about');
 fs.mkdirSync(aboutDir, { recursive: true });
-let aboutHtml = template.replace(/<title>.*?<\/title>/g, '');
-aboutHtml = aboutHtml.replace(/<meta\s[^>]*>/g, '');
-aboutHtml = aboutHtml.replace(/<link\s[^>]*rel="canonical"[^>]*>/g, '');
 const aboutMeta = `
     <title>About - StartupWiki | AI Startup Research Directory</title>
     <meta name="description" content="StartupWiki is a community-driven AI-powered research directory of global startup ventures. Learn about our mission, how it works, and the technology behind it." />
@@ -189,17 +201,15 @@ const aboutMeta = `
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="About - StartupWiki" />
     <meta name="twitter:description" content="Learn about the StartupWiki project." />
+    <meta name="robots" content="index, follow" />
 `.trim();
-aboutHtml = aboutHtml.replace('</head>', aboutMeta + '\n</head>');
+let aboutHtml = rebuildHead(template, aboutMeta);
 fs.writeFileSync(path.join(aboutDir, 'index.html'), aboutHtml);
 console.log('✓ Prerendered: /about');
 
 // Prerender the /api-docs page
 const apiDocsDir = path.join(DIST, 'api-docs');
 fs.mkdirSync(apiDocsDir, { recursive: true });
-let apiDocsHtml = template.replace(/<title>.*?<\/title>/g, '');
-apiDocsHtml = apiDocsHtml.replace(/<meta\s[^>]*>/g, '');
-apiDocsHtml = apiDocsHtml.replace(/<link\s[^>]*rel="canonical"[^>]*>/g, '');
 const apiDocsMeta = `
     <title>API Docs - StartupWiki | Free Startup Research API</title>
     <meta name="description" content="Free and open API for StartupWiki — access AI-researched startup profiles, funding data, financial metrics, and more. No API key required." />
@@ -211,8 +221,9 @@ const apiDocsMeta = `
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="API Docs - StartupWiki" />
     <meta name="twitter:description" content="Free and open API for StartupWiki." />
+    <meta name="robots" content="index, follow" />
 `.trim();
-apiDocsHtml = apiDocsHtml.replace('</head>', apiDocsMeta + '\n</head>');
+let apiDocsHtml = rebuildHead(template, apiDocsMeta);
 fs.writeFileSync(path.join(apiDocsDir, 'index.html'), apiDocsHtml);
 console.log('✓ Prerendered: /api-docs');
 
@@ -277,10 +288,7 @@ ${JSON.stringify({
     </script>
   `.trim();
 
-      let htmlTemplate = template.replace(/<title>.*?<\/title>/g, '');
-      htmlTemplate = htmlTemplate.replace(/<meta\s[^>]*>/g, '');
-      htmlTemplate = htmlTemplate.replace(/<link\s[^>]*rel="canonical"[^>]*>/g, '');
-      htmlTemplate = htmlTemplate.replace('</head>', metaTags + '\n</head>');
+      let htmlTemplate = rebuildHead(template, metaTags);
 
       // Inject noscript content for blog posts
       const pubDateStr = data.publishedDate ? new Date(data.publishedDate).toISOString().split('T')[0] : '';
@@ -327,9 +335,6 @@ ${JSON.stringify({
   blogIndexData.sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
   const blogDir = path.join(DIST, 'blog');
   fs.mkdirSync(blogDir, { recursive: true });
-  let blogHtml = template.replace(/<title>.*?<\/title>/g, '');
-  blogHtml = blogHtml.replace(/<meta\s[^>]*>/g, '');
-  blogHtml = blogHtml.replace(/<link\s[^>]*rel="canonical"[^>]*>/g, '');
   const blogMeta = `
     <title>Blog - StartupWiki | Insights & Updates</title>
     <meta name="description" content="StartupWiki Blog — insights, deep dives, and updates from the team." />
@@ -342,6 +347,7 @@ ${JSON.stringify({
     <meta name="twitter:title" content="Blog - StartupWiki" />
     <meta name="twitter:description" content="StartupWiki Blog — insights, deep dives, and updates from the team." />
   `.trim();
+  let blogHtml = rebuildHead(template, blogMeta);
   blogHtml = blogHtml.replace('</head>', blogMeta + '\n</head>');
   fs.writeFileSync(path.join(blogDir, 'index.html'), blogHtml);
   console.log('✓ Prerendered: /blog');
@@ -413,10 +419,7 @@ ${listItems}
     </script>
   `.trim();
 
-  let html = template.replace(/<title>.*?<\/title>/g, '');
-  html = html.replace(/<meta\s[^>]*>/g, '');
-  html = html.replace(/<link\s[^>]*rel="canonical"[^>]*>/g, '');
-  html = html.replace('</head>', metaTags + '\n</head>');
+  let html = rebuildHead(template, metaTags);
 
   // Inject noscript content for category pages
   const catNoscript = `
@@ -497,12 +500,7 @@ ${JSON.stringify({
   `.trim();
 
   // Strip all existing meta tags, title, and link canonical from the template head
-  let html = template.replace(/<title>.*?<\/title>/g, '');
-  html = html.replace(/<meta\s[^>]*>/g, '');
-  html = html.replace(/<link\s[^>]*rel="canonical"[^>]*>/g, '');
-
-  // Inject our meta tags before </head>, keeping Vite's module scripts/links
-  html = html.replace('</head>', metaTags + '\n</head>');
+  let html = rebuildHead(template, metaTags);
 
   // Inject noscript content for crawlers that don't execute JS
   const detailsParts = [];
