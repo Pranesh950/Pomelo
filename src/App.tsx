@@ -974,7 +974,7 @@ export default function App() {
     const rest = microCompanies.filter(mc => !mc.boostedUntil || new Date(mc.boostedUntil).getTime() <= now);
     rest.sort((a, b) => new Date(b.lastUpdated).getTime() - new Date(a.lastUpdated).getTime());
     return [...boosted, ...rest].slice(0, 8);
-  })();do
+  })();
 
   // Safe fetch single startup by ID
   const selectedStartup = startups.find((s) => s.id === selectedStartupId);
