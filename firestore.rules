@@ -1,75 +1,141 @@
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Global Safety Net (Rule 1): Default Deny
+    // ──────────────────────────────────────────────
+    // GLOBAL DEFAULT: Deny all
+    // ──────────────────────────────────────────────
     match /{document=**} {
       allow read, write: if false;
     }
 
-    // Main validation function for startup payload
+    // ──────────────────────────────────────────────
+    // HELPERS
+    // ──────────────────────────────────────────────
+
+    // User is signed in with a verified email
+    function isAuthenticated() {
+      return request.auth != null
+        && request.auth.token.email_verified == true;
+    }
+
+    // Super admin — the site owner
+    function isAdmin() {
+      return isAuthenticated()
+        && request.auth.token.email == 'pranesh.shivaraj.k@gmail.com';
+    }
+
+    // ──────────────────────────────────────────────
+    // INPUT VALIDATION
+    // ──────────────────────────────────────────────
+
     function isValidStartup(data) {
       return data.keys().hasAll(['id', 'name', 'industry', 'createdBy'])
-        && data.id is string && data.id.size() >= 2 && data.id.size() <= 128
-        && data.name is string && data.name.size() >= 1 && data.name.size() <= 256
-        && data.industry is string && data.industry.size() >= 1 && data.industry.size() <= 128
-        && data.createdBy is string && data.createdBy.size() <= 128
+        && data.id is string
+        && data.id.size() >= 2
+        && data.id.size() <= 128
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 256
+        && data.industry is string
+        && data.industry.size() >= 1
+        && data.industry.size() <= 128
+        && data.createdBy is string
+        && data.createdBy.size() <= 128
         && (!('tagline' in data) || (data.tagline is string && data.tagline.size() <= 512))
         && (!('websiteUrl' in data) || (data.websiteUrl is string && data.websiteUrl.size() <= 512))
         && (!('location' in data) || (data.location is string && data.location.size() <= 256))
         && (!('foundedYear' in data) || (data.foundedYear is string && data.foundedYear.size() <= 32));
     }
 
-    // Helper to identify super administrative accounts
-    function isSuperAdmin() {
-      return request.auth != null
-        && request.auth.token.email_verified == true
-        && request.auth.token.email == 'pranesh.shivaraj.k@gmail.com';
+    function isValidSuggestion(data) {
+      return data.keys().hasAll(['name', 'industry'])
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 256
+        && data.industry is string
+        && data.industry.size() <= 128
+        && (!('tagline' in data) || (data.tagline is string && data.tagline.size() <= 512))
+        && (!('websiteUrl' in data) || (data.websiteUrl is string && data.websiteUrl.size() <= 512));
     }
 
-    // Rules for Startup Profiles Collection
+    function isValidMicroBusiness(data) {
+      return data.keys().hasAll(['name', 'submittedBy'])
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 256
+        && data.submittedBy is string
+        && data.submittedBy.size() <= 128
+        && (!('description' in data) || (data.description is string && data.description.size() <= 2048))
+        && (!('websiteUrl' in data) || (data.websiteUrl is string && data.websiteUrl.size() <= 512));
+    }
+
+    // ──────────────────────────────────────────────
+    // COLLECTION: startups  (main profiles)
+    // ──────────────────────────────────────────────
     match /startups/{startupId} {
-      // Allow any visitor to view the encyclopedia profiles
+      // Public encyclopedia — anyone can read
       allow read: if true;
 
-      // Submission / Modification require a verified user account
-      allow create: if request.auth != null 
-                    && request.auth.token.email_verified == true
-                    && request.resource.data.createdBy == request.auth.uid
-                    && isValidStartup(request.resource.data);
+      // Any verified user can submit a new profile
+      allow create: if isAuthenticated()
+        && request.resource.data.createdBy == request.auth.uid
+        && isValidStartup(request.resource.data);
 
-      allow update: if request.auth != null
-                    && request.auth.token.email_verified == true
-                    && isSuperAdmin()
-                    && isValidStartup(request.resource.data)
-                    && request.resource.data.id == resource.data.id;
-
-      allow delete: if request.auth != null && isSuperAdmin();
+      // Only admin can modify or delete existing profiles
+      allow update, delete: if isAdmin();
     }
 
-    // Rules for Pending Submissions Collection (suggestion queue)
-    match /pending_submissions/{submissionId} {
-      allow read: if request.auth != null && request.auth.token.email_verified == true;
-      allow create: if request.auth != null && request.auth.token.email_verified == true;
-      allow update: if request.auth != null && isSuperAdmin();
-      allow delete: if request.auth != null && isSuperAdmin();
+    // ──────────────────────────────────────────────
+    // COLLECTION: suggestions  (user-submitted startup ideas)
+    // ──────────────────────────────────────────────
+    match /suggestions/{suggestionId} {
+      // Only admin can view the suggestion queue
+      allow read: if isAdmin();
+
+      // Any verified user can submit a suggestion
+      allow create: if isAuthenticated()
+        && isValidSuggestion(request.resource.data);
+
+      // Only admin can update or remove suggestions
+      allow update, delete: if isAdmin();
     }
 
-    // Rules for Unapproved Micro Businesses (submitted by users, awaiting admin approval)
-    match /unapproved_micro_businesses/{docId} {
-      allow read, list: if request.auth != null && isSuperAdmin();
-      allow create: if request.auth != null && request.auth.token.email_verified == true
-                    && request.resource.data.submittedBy == request.auth.uid;
-      allow update: if request.auth != null && isSuperAdmin();
-      allow delete: if request.auth != null && isSuperAdmin();
-    }
-
-    // Rules for Approved Micro Companies (public directory)
-    match /micro_companies/{docId} {
+    // ──────────────────────────────────────────────
+    // COLLECTION: micro_companies  (public micro-business directory)
+    // ──────────────────────────────────────────────
+    match /micro_companies/{companyId} {
+      // Public directory — anyone can browse
       allow read: if true;
-      allow create: if request.auth != null && isSuperAdmin();
-      allow update: if request.auth != null && isSuperAdmin();
-      allow delete: if request.auth != null && isSuperAdmin();
+
+      // Only admin can add, modify, or remove listings
+      allow write: if isAdmin();
+    }
+
+    // ──────────────────────────────────────────────
+    // COLLECTION: unapproved_micro_businesses  (user submissions awaiting review)
+    // ──────────────────────────────────────────────
+    match /unapproved_micro_businesses/{submissionId} {
+      // Only admin can review the queue
+      allow read: if isAdmin();
+
+      // Any verified user can submit their business for review
+      allow create: if isAuthenticated()
+        && request.resource.data.submittedBy == request.auth.uid
+        && isValidMicroBusiness(request.resource.data);
+
+      // Only admin can approve or reject submissions
+      allow update, delete: if isAdmin();
+    }
+
+    // ──────────────────────────────────────────────
+    // COLLECTION: test  (connection health check)
+    // ──────────────────────────────────────────────
+    match /test/{docId} {
+      // Allow read for connection test; no writes from client
+      allow read: if true;
+      allow write: if false;
     }
   }
 }
