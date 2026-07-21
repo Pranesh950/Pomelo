@@ -21,6 +21,13 @@
       ]
     },
     {
+      "source": "/directory",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "index, follow, max-snippet:-1, max-image-preview:large" },
+        { "key": "Content-Disposition", "value": "inline" }
+      ]
+    },
+    {
       "source": "/blog",
       "headers": [
         { "key": "X-Robots-Tag", "value": "index, follow, max-snippet:-1, max-image-preview:large" },

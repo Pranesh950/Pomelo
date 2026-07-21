@@ -207,6 +207,71 @@ let aboutHtml = rebuildHead(template, aboutMeta);
 fs.writeFileSync(path.join(aboutDir, 'index.html'), aboutHtml);
 console.log('✓ Prerendered: /about');
 
+// Prerender the /directory page
+const dirDir = path.join(DIST, 'directory');
+fs.mkdirSync(dirDir, { recursive: true });
+
+// Group startups by category for noscript content
+const dirCategories = {};
+for (const cat of RECOGNIZED_CATEGORIES) {
+  const matches = startups.filter(s => {
+    const ind = (s.industry || "").toLowerCase();
+    return ind.includes(cat.toLowerCase());
+  });
+  if (matches.length > 0) dirCategories[cat] = matches;
+}
+
+const dirNoscriptSections = Object.entries(dirCategories).map(([cat, catStartups]) => {
+  const catSlug = CATEGORY_SLUGS[cat] || '';
+  const links = catStartups.slice(0, 50).map(s =>
+    `<li><a href="${SITE_URL}/startup/${encodeURIComponent(s.id)}">${escapeHtml(s.name || s.id)}</a></li>`
+  ).join('\n');
+  return `    <h3>${escapeHtml(cat)} (${catStartups.length})${catSlug ? ' — <a href="' + escapeHtml(SITE_URL + '/category/' + catSlug) + '">view category</a>' : ''}</h3>\n    <ul>\n${links}\n    </ul>`;
+}).join('\n');
+
+const dirMeta = `
+    <title>All Startups Directory - StartupWiki | Browse by Category</title>
+    <meta name="description" content="Browse all ${startups.length} startups in the StartupWiki directory. Organized by industry category with AI-researched profiles on funding, financials, competitors, and team insights." />
+    <link rel="canonical" href="${SITE_URL}/directory" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="${SITE_URL}/directory" />
+    <meta property="og:title" content="All Startups Directory - StartupWiki" />
+    <meta property="og:description" content="Browse all ${startups.length} startups in the StartupWiki directory." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="All Startups Directory - StartupWiki" />
+    <meta name="twitter:description" content="Browse all ${startups.length} startups by category." />
+    <meta name="robots" content="index, follow" />
+    <script type="application/ld+json">
+${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  'name': 'All Startups Directory - StartupWiki',
+  'description': `Browse all ${startups.length} startups in the StartupWiki directory.`,
+  'url': `${SITE_URL}/directory`,
+  'breadcrumb': {
+    '@type': 'BreadcrumbList',
+    'itemListElement': [
+      { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${SITE_URL}/` },
+      { '@type': 'ListItem', 'position': 2, 'name': 'All Startups Directory', 'item': `${SITE_URL}/directory` }
+    ]
+  }
+}, null, 2)}
+    </script>
+`.trim();
+let dirHtml = rebuildHead(template, dirMeta);
+const dirNoscript = `
+  <noscript>
+    <h1>All Startups Directory — StartupWiki</h1>
+    <p>Browse all ${startups.length} startups in the StartupWiki directory, organized by industry category.</p>
+${dirNoscriptSections}
+    <hr>
+    <p><strong>Browse:</strong> <a href="${SITE_URL}/">Home</a> | <a href="${SITE_URL}/blog">Blog</a> | <a href="${SITE_URL}/about">About</a> | <a href="${SITE_URL}/directory">All Startups Directory</a></p>
+  </noscript>
+`;
+dirHtml = dirHtml.replace('<div id="root"></div>', dirNoscript + '  <div id="root"></div>');
+fs.writeFileSync(path.join(dirDir, 'index.html'), dirHtml);
+console.log('✓ Prerendered: /directory');
+
 // Prerender the /api-docs page
 const apiDocsDir = path.join(DIST, 'api-docs');
 fs.mkdirSync(apiDocsDir, { recursive: true });
@@ -631,6 +696,11 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
     <loc>${SITE_URL}/blog</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>${SITE_URL}/directory</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
   </url>
 ${allSitemapEntries.map(e => `  <url>
     <loc>${e.url}</loc>

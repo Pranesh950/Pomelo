@@ -11,6 +11,7 @@ import SubmissionForm from "./components/SubmissionForm";
 import LiveStreamView from "./components/LiveStreamView";
 import MicroCompanyForm from "./components/MicroCompanyForm";
 import MicroBusinessSubmissionForm from "./components/MicroBusinessSubmissionForm";
+import DirectoryPage from "./components/DirectoryPage";
 import fallbackStartups from "../startups.json";
 
 import { auth, db, googleProvider, adminFetch } from "./firebase";
@@ -336,6 +337,9 @@ export default function App() {
   // Blog page
   const [showBlog, setShowBlog] = useState(false);
 
+  // Directory page
+  const [showDirectory, setShowDirectory] = useState(false);
+
   // Trending state
   const [trending, setTrending] = useState<any[]>([]);
   const [trendingLoading, setTrendingLoading] = useState(true);
@@ -495,11 +499,20 @@ export default function App() {
       setShowApiDocs(true);
       setShowAbout(false);
       setShowBlog(false);
+      setShowDirectory(false);
+      setSelectedStartupId(null);
+    } else if (location.pathname === '/directory') {
+      setShowDirectory(true);
+      setShowAbout(false);
+      setShowApiDocs(false);
+      setShowBlog(false);
+      setShowCategory(false);
       setSelectedStartupId(null);
     } else if (location.pathname === '/blog' || location.pathname.startsWith('/blog/')) {
       setShowBlog(true);
       setShowAbout(false);
       setShowApiDocs(false);
+      setShowDirectory(false);
       setShowCategory(false);
       setSelectedStartupId(null);
     } else if (isCategoryRoute && categorySlug) {
@@ -509,6 +522,7 @@ export default function App() {
       setShowAbout(false);
       setShowApiDocs(false);
       setShowBlog(false);
+      setShowDirectory(false);
       setSelectedStartupId(null);
       // Apply the category filter
       if (resolvedCategory && resolvedCategory !== 'All') {
@@ -523,6 +537,7 @@ export default function App() {
       setShowAbout(false);
       setShowApiDocs(false);
       setShowBlog(false);
+      setShowDirectory(false);
       setShowCategory(false);
       setSelectedCategoryRoute(null);
     }
@@ -1049,6 +1064,16 @@ export default function App() {
       document.title = 'Blog - StartupWiki | Insights & Updates';
       setMeta('name', 'description', 'Insights, deep dives, and updates from the StartupWiki team.');
       setMeta('property', 'og:title', 'Blog - StartupWiki');
+    } else if (location.pathname === '/directory') {
+      document.title = 'All Startups Directory - StartupWiki | Browse by Category';
+      setMeta('name', 'description', `Browse all ${startups.length} startups in the StartupWiki directory. Organized by industry category with AI-researched profiles on funding, financials, competitors, and team insights.`);
+      setMeta('property', 'og:title', 'All Startups Directory - StartupWiki');
+      setMeta('property', 'og:description', `Browse all ${startups.length} startups in the StartupWiki directory.`);
+      setMeta('property', 'og:type', 'website');
+      setMeta('property', 'og:url', window.location.href);
+      setMeta('name', 'twitter:card', 'summary_large_image');
+      setMeta('name', 'twitter:title', 'All Startups Directory - StartupWiki');
+      setMeta('name', 'twitter:description', `Browse all ${startups.length} startups by category.`);
     } else if (isCategoryRoute && selectedCategoryRoute) {
       const catName = selectedCategoryRoute;
       const content = CATEGORY_CONTENT[catName];
@@ -1131,6 +1156,21 @@ export default function App() {
         "name": "Blog - StartupWiki",
         "description": "Insights, deep dives, and updates from the StartupWiki team.",
       });
+    } else if (location.pathname === '/directory') {
+      ldScript.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "All Startups Directory - StartupWiki",
+        "description": `Browse all ${startups.length} startups in the StartupWiki directory. Organized by industry category with AI-researched profiles.`,
+        "url": window.location.href,
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": window.location.origin + "/" },
+            { "@type": "ListItem", "position": 2, "name": "All Startups Directory", "item": window.location.href }
+          ]
+        }
+      });
     } else if (isCategoryRoute && selectedCategoryRoute) {
       const catName = selectedCategoryRoute;
       const content = CATEGORY_CONTENT[catName];
@@ -1207,7 +1247,19 @@ export default function App() {
               }}
               className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer"
             >
-              Directory
+              Home
+            </button>
+            <button
+              onClick={() => {
+                setShowDirectory(true);
+                setShowApprovals(false);
+                setShowFlags(false);
+                setShowMicroApprovals(false);
+                navigate('/directory');
+              }}
+              className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer"
+            >
+              All Startups
             </button>
             <button
               onClick={() => {
@@ -1321,7 +1373,9 @@ export default function App() {
         
         {/* Left column: main content (directory) */}
         <div className={streamingTempIds.length > 0 ? "flex-1 min-w-0" : ""}>
-          {showApiDocs ? (
+          {showDirectory ? (
+            <DirectoryPage startups={startups} />
+          ) : showApiDocs ? (
             <ApiDocs />
           ) : showAbout ? (
             <div className="py-12 md:py-20 max-w-3xl mx-auto px-4">
@@ -2969,6 +3023,33 @@ export default function App() {
         </div>
 
       </div>
+
+      {/* Site Footer */}
+      {!showAbout && !showApiDocs && !showBlog && !showDirectory && !isCategoryRoute && !selectedStartupId && !selectedMicro && !isSubmitOpen && !showMicroSubmissionForm && (
+        <footer className="w-full mt-16 pt-12 pb-8 border-t border-[#e0e0d8]">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col items-center gap-6">
+              <div className="text-center">
+                <Link
+                  to="/directory"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-black text-white rounded-sm text-xs font-mono font-bold tracking-wider uppercase hover:bg-gray-900 transition-all"
+                >
+                  📋 Browse All {startups.length} Startups
+                </Link>
+                <p className="mt-3 text-[10px] font-mono text-gray-400">
+                  Explore the complete StartupWiki directory organized by industry
+                </p>
+              </div>
+              <div className="flex gap-6 text-[10px] font-mono text-gray-400">
+                <Link to="/about" className="hover:text-black hover:underline">About</Link>
+                <Link to="/blog" className="hover:text-black hover:underline">Blog</Link>
+                <Link to="/api-docs" className="hover:text-black hover:underline">API</Link>
+                <Link to="/directory" className="hover:text-black hover:underline">All Startups</Link>
+              </div>
+            </div>
+          </div>
+        </footer>
+      )}
 
       {/* Slide-over Overlay form drawers */}
       <AnimatePresence>

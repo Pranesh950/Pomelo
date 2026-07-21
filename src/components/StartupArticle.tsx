@@ -21,6 +21,33 @@ interface StartupArticleProps {
   onUpdate: (updatedStartup: Startup) => void;
 }
 
+const CATEGORY_SLUGS: Record<string, string> = {
+  "AI & Machine Learning": "ai-machine-learning",
+  "Cloud & Infrastructure": "cloud-infrastructure",
+  "Developer Tools": "developer-tools",
+  "Biotech & Life Sciences": "biotech-life-sciences",
+  "Aerospace & Defense": "aerospace-defense",
+  "Robotics & Automation": "robotics-automation",
+  "FinTech": "fintech",
+  "Cybersecurity": "cybersecurity",
+  "HR & Productivity": "hr-productivity",
+  "Creative & Design Tools": "creative-design-tools",
+  "CleanTech & Climate": "cleantech-climate",
+  "Quantum Computing": "quantum-computing",
+};
+
+function getCategorySlug(industry: string | undefined | null): string | null {
+  if (!industry) return null;
+  if (CATEGORY_SLUGS[industry]) return CATEGORY_SLUGS[industry];
+  const lower = industry.toLowerCase();
+  for (const [cat, slug] of Object.entries(CATEGORY_SLUGS)) {
+    if (cat.toLowerCase() === lower || lower.includes(cat.toLowerCase()) || cat.toLowerCase().includes(lower)) {
+      return slug;
+    }
+  }
+  return null;
+}
+
 function getAgentColor(agentName: string): { badge: string; border: string } {
   if (agentName.includes("Agent-0")) return { badge: "bg-[#3e1d1d] text-[#ff6666] border-[#5e2d2d]", border: "border-l-[#ff6666]" };
   if (agentName.includes("Agent-1")) return { badge: "bg-[#1d2e3e] text-[#66b3ff] border-[#2d455e]", border: "border-l-[#66b3ff]" };
@@ -599,13 +626,33 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
     <div className="mx-auto max-w-[860px] px-4 py-8 sm:px-6 md:py-12 bg-white text-[#1a1a1a] border border-[#e0e0d8] rounded-sm mt-6 mb-12 shadow-none" id="startup-article-view">
 
       <div className="mb-8 flex items-center justify-between border-b border-gray-200/50 pb-4">
-        <button
-          onClick={onBack}
-          className="flex items-center text-xs font-mono font-semibold tracking-wider text-gray-500 hover:text-black transition-colors focus:outline-none cursor-pointer"
-          id="back-dir-btn"
-        >
-          {"←"} BACK TO WIKI INDEX
-        </button>
+        <div>
+          <button
+            onClick={onBack}
+            className="flex items-center text-xs font-mono font-semibold tracking-wider text-gray-500 hover:text-black transition-colors focus:outline-none cursor-pointer"
+            id="back-dir-btn"
+          >
+            {"←"} BACK TO WIKI INDEX
+          </button>
+          {/* Breadcrumb navigation with outgoing links */}
+          <div className="mt-1.5 flex items-center gap-1 text-[10px] font-mono text-gray-400">
+            <a href="/" className="hover:text-black hover:underline">Home</a>
+            <span className="text-gray-300">›</span>
+            <a href="/directory" className="hover:text-black hover:underline">All Startups</a>
+            {(() => {
+              const catSlug = getCategorySlug(startup.industry);
+              if (catSlug) {
+                return (
+                  <>
+                    <span className="text-gray-300">›</span>
+                    <a href={`/category/${catSlug}`} className="hover:text-black hover:underline">{startup.industry}</a>
+                  </>
+                );
+              }
+              return null;
+            })()}
+          </div>
+        </div>
 
         <div className="flex items-center gap-3">
           <span className="text-[10px] font-mono text-gray-400 uppercase tracking-widest">
@@ -2163,7 +2210,29 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
         </>
       )}
 
-      <div className="mt-12 pt-6 border-t border-[#e0e0d8] text-[10px] text-gray-400 font-mono leading-relaxed space-y-1">
+      {/* Navigation links to category and directory — always visible for SEO */}
+      <div className="mt-12 pt-6 border-t border-[#e0e0d8]">
+        <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-gray-500 mb-4">
+          <span className="text-gray-400">Explore more:</span>
+          <a href="/directory" className="hover:text-black hover:underline font-semibold text-gray-600">📋 All Startups Directory</a>
+          <span className="text-gray-300">|</span>
+          {(() => {
+            const catSlug = getCategorySlug(startup.industry);
+            if (catSlug) {
+              return (
+                <a href={`/category/${catSlug}`} className="hover:text-black hover:underline font-semibold text-gray-600">{startup.industry} Startups</a>
+              );
+            }
+            return null;
+          })()}
+          <span className="text-gray-300">|</span>
+          <a href="/" className="hover:text-black hover:underline">Home</a>
+          <span className="text-gray-300">|</span>
+          <a href="/blog" className="hover:text-black hover:underline">Blog</a>
+        </div>
+      </div>
+
+      <div className="pt-4 border-t border-[#e0e0d8] text-[10px] text-gray-400 font-mono leading-relaxed space-y-1">
         <p className="font-bold uppercase tracking-wider text-gray-500">Disclaimer</p>
         <p>The content on this page is generated for informational and research purposes only. It does not constitute financial advice, investment recommendation, or solicitation. Data is sourced from public registries and indexed media; AI-generated estimates are labeled as such. Always verify critical information independently before making any decisions.</p>
       </div>

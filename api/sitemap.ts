@@ -59,6 +59,7 @@ export default async function handler(_req: any, res: any) {
       { loc: `${SITE_URL}/about`, priority: "0.5" },
       { loc: `${SITE_URL}/api-docs`, priority: "0.5" },
       { loc: `${SITE_URL}/blog`, priority: "0.7" },
+      { loc: `${SITE_URL}/directory`, priority: "0.8" },
     ];
 
     // Category pages
