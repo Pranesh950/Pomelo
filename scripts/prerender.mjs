@@ -290,14 +290,19 @@ ${JSON.stringify({
 
       let htmlTemplate = rebuildHead(template, metaTags);
 
-      // Inject noscript content for blog posts
+      // Inject noscript content for blog posts with full article HTML
       const pubDateStr = data.publishedDate ? new Date(data.publishedDate).toISOString().split('T')[0] : '';
+      // Strip the blog post HTML to a reasonable length for noscript (first ~3000 chars)
+      const blogContentSnippet = escapeHtml(html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().substring(0, 3000));
       const blogNoscript = `
   <noscript>
-    <h1>${escapeHtml(data.title || slug)} - StartupWiki Blog</h1>
-    <p>${escapeHtml(data.description || '')}</p>
+    <h1>${escapeHtml(data.title || slug)} — StartupWiki Blog</h1>
+    <p><em>${escapeHtml(data.description || '')}</em></p>
     <p>Published: ${escapeHtml(pubDateStr)}</p>
-    <p><a href="${escapeHtml(canonical)}">Read full article on StartupWiki</a></p>
+    <hr>
+    ${blogContentSnippet}
+    <hr>
+    <p><strong>Browse:</strong> <a href="${SITE_URL}/">Home</a> | <a href="${SITE_URL}/blog">All Posts</a> | <a href="${escapeHtml(canonical)}">Read full article on StartupWiki</a></p>
   </noscript>
 `;
       htmlTemplate = htmlTemplate.replace('<div id="root"></div>', blogNoscript + '  <div id="root"></div>');
