@@ -502,49 +502,93 @@ ${JSON.stringify({
   // Strip all existing meta tags, title, and link canonical from the template head
   let html = rebuildHead(template, metaTags);
 
-  // Resolve similar startups from similarStartupIds
-  const similarLinks = [];
+  // Build rich noscript content with real profile data for crawlers
+  const p = startup.profile || {};
+  const h = p.header || {};
+  const theTake = (p.theTake || '').substring(0, 500);
+  const about = (p.about || '').substring(0, 800);
+  const fundingRounds = (p.fundingRounds || []).slice(0, 5);
+  const leadership = (p.leadership || []).slice(0, 4);
+  const competitors = (p.competitiveMatrix || []).slice(0, 4);
+  const timeline = (p.timeline || []).slice(-5).reverse();
+  const news = (p.news || []).slice(0, 3);
+  const quickStats = (p.quickStats || []).slice(0, 6);
+
+  // Build funding round HTML
+  const fundingHtml = fundingRounds.length > 0
+    ? `\n        <h3>Funding Rounds</h3>\n        <ul>\n${fundingRounds.map(r => `          <li><strong>${escapeHtml(r.roundName || 'Round')}:</strong> ${escapeHtml(r.amount || 'Undisclosed')}${r.date ? ' (' + escapeHtml(r.date) + ')' : ''}${r.leadInvestors ? ' — ' + escapeHtml(typeof r.leadInvestors === 'string' ? r.leadInvestors : r.leadInvestors.join?.(', ') || '') : ''}</li>`).join('\n')}\n        </ul>`
+    : '';
+
+  // Build leadership HTML
+  const leadershipHtml = leadership.length > 0
+    ? `\n        <h3>Key People</h3>\n        <ul>\n${leadership.map(l => `          <li><strong>${escapeHtml(l.name || '')}</strong>${l.role ? ' — ' + escapeHtml(l.role) : ''}${l.bioSnippet ? '<br><small>' + escapeHtml(l.bioSnippet.substring(0, 150)) + '</small>' : ''}</li>`).join('\n')}\n        </ul>`
+    : '';
+
+  // Build competitors HTML
+  const competitorsHtml = competitors.length > 0
+    ? `\n        <h3>Key Competitors</h3>\n        <ul>\n${competitors.map(c => `          <li><strong>${escapeHtml(c.name || '')}</strong> — ${escapeHtml((c.description || '').substring(0, 200))}</li>`).join('\n')}\n        </ul>`
+    : '';
+
+  // Build timeline HTML
+  const timelineHtml = timeline.length > 0
+    ? `\n        <h3>Timeline Highlights</h3>\n        <ul>\n${timeline.map(t => `          <li><strong>${escapeHtml(t.date || '')}:</strong> ${escapeHtml(t.event || t.description || '')}</li>`).join('\n')}\n        </ul>`
+    : '';
+
+  // Build news HTML
+  const newsHtml = news.length > 0
+    ? `\n        <h3>Recent News</h3>\n        <ul>\n${news.map(n => `          <li><strong>${escapeHtml(n.headline || '')}</strong>${n.publisher ? ' — ' + escapeHtml(n.publisher) : ''}${n.date ? ' (' + escapeHtml(n.date) + ')' : ''}<br><small>${escapeHtml((n.abstract || '').substring(0, 250))}</small></li>`).join('\n')}\n        </ul>`
+    : '';
+
+  // Build quick stats HTML
+  const quickStatsHtml = quickStats.length > 0
+    ? `\n        <h3>Key Metrics</h3>\n        <ul>\n${quickStats.map(s => `          <li><strong>${escapeHtml(s.label || '')}:</strong> ${escapeHtml(s.value || 'Unknown')}</li>`).join('\n')}\n        </ul>`
+    : '';
+
+  // Category link and similar startups links for crawler discovery
+  const categorySlug = (CATEGORY_SLUGS[industry] || '');
+  const categoryLinkHtml = categorySlug
+    ? `        <p><strong>Category:</strong> <a href="${SITE_URL}/category/${escapeHtml(categorySlug)}">${escapeHtml(industry)} Startups</a></p>\n`
+    : '';
+
+  // Similar startups from prerendered data
+  const similarStartupLinks = [];
   if (startup.similarStartupIds && Array.isArray(startup.similarStartupIds)) {
-    for (const sid of startup.similarStartupIds.slice(0, 3)) {
+    for (const sid of startup.similarStartupIds.slice(0, 5)) {
       const similar = startups.find(s => s.id === sid);
       if (similar) {
-        const sname = escapeHtml(similar.name || '');
-        const sslug = encodeURIComponent(similar.id);
-        const semoji = similar.logoEmoji || '🚀';
-        const stagline = escapeHtml((similar.tagline || similar.elevatorPitch || '').substring(0, 120));
-        similarLinks.push(`<a href="${SITE_URL}/startup/${sslug}" style="display:inline-block;margin:6px;padding:12px;border:1px solid #e0e0d8;border-radius:2px;text-decoration:none;color:#1a1a1a;width:200px;vertical-align:top;font-family:sans-serif;">
-  <span style="font-size:20px;display:inline-block;margin-right:6px;vertical-align:middle;">${semoji}</span>
-  <strong style="font-size:14px;display:block;margin-bottom:4px;">${sname}</strong>
-  <span style="font-size:11px;color:#666;display:block;">${stagline}</span>
-</a>`);
+        similarStartupLinks.push(`<li><a href="${SITE_URL}/startup/${encodeURIComponent(similar.id)}">${escapeHtml(similar.name || similar.id)}</a>${similar.tagline ? ' — ' + escapeHtml(similar.tagline.substring(0, 100)) : ''}</li>`);
       }
     }
   }
-
-  const similarHtml = similarLinks.length > 0
-    ? `
-  <section style="margin-top:32px;padding-top:24px;border-top:1px solid #e0e0d8;max-width:860px;margin-left:auto;margin-right:auto;">
-    <h2 style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#999;margin-bottom:16px;">Similar Startups</h2>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;">
-      ${similarLinks.join('\n      ')}
-    </div>
-  </section>`
+  const similarStartupHtml = similarStartupLinks.length > 0
+    ? `\n        <h3>Similar Startups</h3>\n        <ul>\n${similarStartupLinks.join('\n')}\n        </ul>`
     : '';
 
-  // Inject noscript content for crawlers that don't execute JS
+  // Discover links — more startups from the same industry
+  const sameIndustryStartups = startups
+    .filter(s => s.id !== startup.id && (s.industry || '').toLowerCase() === industry.toLowerCase())
+    .slice(0, 5);
+  const sameIndustryHtml = sameIndustryStartups.length > 0
+    ? `\n        <h3>More ${escapeHtml(industry)} Startups</h3>\n        <ul>\n${sameIndustryStartups.map(s => `          <li><a href="${SITE_URL}/startup/${encodeURIComponent(s.id)}">${escapeHtml(s.name || s.id)}</a>${s.tagline ? ' — ' + escapeHtml(s.tagline.substring(0, 100)) : ''}</li>`).join('\n')}\n        </ul>`
+    : '';
+
   const detailsParts = [];
-  if (industry) detailsParts.push(`Industry: ${escapeHtml(industry)}`);
-  if (foundedYear) detailsParts.push(`Founded: ${escapeHtml(foundedYear)}`);
-  if (location) detailsParts.push(`Location: ${escapeHtml(location)}`);
+  if (h.hq || location) detailsParts.push(`HQ: ${escapeHtml(h.hq || location)}`);
+  if (h.foundedYear || foundedYear) detailsParts.push(`Founded: ${escapeHtml(h.foundedYear || foundedYear)}`);
+  if (h.employeeCount) detailsParts.push(`Employees: ${escapeHtml(h.employeeCount)}`);
+  if (h.stage) detailsParts.push(`Stage: ${escapeHtml(h.stage)}`);
+  if (startup.fundingTotal) detailsParts.push(`Funding: ${escapeHtml(startup.fundingTotal)}`);
+  if (h.website || website) detailsParts.push(`Website: ${escapeHtml(h.website || website)}`);
   const detailsLine = detailsParts.length > 0 ? `<p>${detailsParts.join(' | ')}</p>` : '';
+
   const noscriptContent = `
   <noscript>
-    <h1>${escapeHtml(name)} - StartupWiki</h1>
-    <p>${escapeHtml(description)}</p>
-${detailsParts.length > 0 ? '    ' + detailsLine + '\n' : ''}    <p><a href="${escapeHtml(canonical)}">View full profile on StartupWiki</a></p>
+    <h1>${escapeHtml(name)} — Startup Profile</h1>
+    <p><strong>${escapeHtml(startup.tagline || h.tagline || description)}</strong></p>
+${detailsParts.length > 0 ? '    ' + detailsLine + '\n' : ''}${about ? '    <h2>About</h2>\n    <p>' + escapeHtml(about).replace(/\n\n/g, '</p><p>') + '</p>\n' : ''}${theTake && !about ? '    <p>' + escapeHtml(theTake) + '</p>\n' : ''}${quickStatsHtml}${fundingHtml}${leadershipHtml}${competitorsHtml}${timelineHtml}${newsHtml}${similarStartupHtml}${sameIndustryHtml}${categoryLinkHtml}    <p><strong>Browse:</strong> <a href="${SITE_URL}/">Home</a> | <a href="${SITE_URL}/blog">Blog</a>${categorySlug ? ' | <a href="' + escapeHtml(SITE_URL + '/category/' + categorySlug) + '">' + escapeHtml(industry) + ' Startups</a>' : ''} | <a href="${escapeHtml(canonical)}">View full profile on StartupWiki</a></p>
   </noscript>
 `;
-  html = html.replace('<div id="root"></div>', noscriptContent + similarHtml + '  <div id="root"></div>');
+  html = html.replace('<div id="root"></div>', noscriptContent + '  <div id="root"></div>');
 
   // Write to dist/startup/[slug]/index.html
   const outDir = path.join(DIST, 'startup', slug);
