@@ -286,6 +286,19 @@ export async function runWritePipeline(
     metadata: { gatesPassed: gateReport.passed, score: profileQuality },
   });
 
+  emit(ctx, "similar-startups", 97, "Finding similar startups in same industry...");
+
+  const similarIds = findSimilarStartups(existingStartups, name, industry);
+  if (similarIds.length > 0) {
+    agentLogs.push({
+      type: "synthesis",
+      agent: "Similar Startups",
+      message: `Linked ${similarIds.length} similar startup(s) in "${industry}": ${similarIds.join(", ")}`,
+      timestamp: new Date().toISOString(),
+      metadata: { similarIds },
+    });
+  }
+
   emit(ctx, "persist", 98, "Persisting atomically...");
 
   const baseId = makeStartupId(name);
@@ -306,6 +319,7 @@ export async function runWritePipeline(
     profile: sanitizedProfile,
     agentLogs,
     profileQuality,
+    similarStartupIds: similarIds.length > 0 ? similarIds : undefined,
     createdBy: "write-pipeline",
     creatorEmail: "pipeline@system",
   };
@@ -336,4 +350,46 @@ export async function runWritePipeline(
     agentLogs,
     evidence: { claims: [], entityName: name, extractedAt: new Date().toISOString() },
   };
+}
+
+/**
+ * Finds 2-3 similar startups in the same industry by profileQuality (highest first),
+ * excluding the current startup by name. Used to populate similarStartupIds.
+ */
+export function findSimilarStartups(
+  allStartups: any[],
+  currentName: string,
+  industry: string
+): string[] {
+  const currentNameLower = (currentName || "").toLowerCase().trim();
+  const industryLower = (industry || "").toLowerCase().trim();
+
+  // Build a map of candidate startups in the same or overlapping industry
+  const candidates: { id: string; quality: number }[] = [];
+
+  for (const s of allStartups) {
+    const sName = (s.name || "").toLowerCase().trim();
+    if (!sName || sName === currentNameLower) continue;
+
+    const sIndustry = (s.industry || "").toLowerCase().trim();
+    if (!sIndustry) continue;
+
+    // Match if industries overlap (e.g. "AI & Machine Learning" contains "ai")
+    const industryMatch =
+      sIndustry.includes(industryLower) ||
+      industryLower.includes(sIndustry) ||
+      sIndustry.split(/[&,]/).some((part: string) => industryLower.includes(part.trim())) ||
+      industryLower.split(/[&,]/).some((part: string) => sIndustry.includes(part.trim()));
+
+    if (!industryMatch) continue;
+
+    candidates.push({
+      id: s.id,
+      quality: s.profileQuality ?? 0,
+    });
+  }
+
+  // Sort by quality descending, then pick up to 3
+  candidates.sort((a, b) => b.quality - a.quality);
+  return candidates.slice(0, 3).map(c => c.id);
 }

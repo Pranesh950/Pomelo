@@ -20,6 +20,7 @@ export interface Startup {
   bannerAttribution?: string;
   stars?: { [email: string]: string };
   profileQuality?: number;
+  similarStartupIds?: string[];
 }
 
 export interface AgentLogEntry {

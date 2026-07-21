@@ -502,6 +502,35 @@ ${JSON.stringify({
   // Strip all existing meta tags, title, and link canonical from the template head
   let html = rebuildHead(template, metaTags);
 
+  // Resolve similar startups from similarStartupIds
+  const similarLinks = [];
+  if (startup.similarStartupIds && Array.isArray(startup.similarStartupIds)) {
+    for (const sid of startup.similarStartupIds.slice(0, 3)) {
+      const similar = startups.find(s => s.id === sid);
+      if (similar) {
+        const sname = escapeHtml(similar.name || '');
+        const sslug = encodeURIComponent(similar.id);
+        const semoji = similar.logoEmoji || '🚀';
+        const stagline = escapeHtml((similar.tagline || similar.elevatorPitch || '').substring(0, 120));
+        similarLinks.push(`<a href="${SITE_URL}/startup/${sslug}" style="display:inline-block;margin:6px;padding:12px;border:1px solid #e0e0d8;border-radius:2px;text-decoration:none;color:#1a1a1a;width:200px;vertical-align:top;font-family:sans-serif;">
+  <span style="font-size:20px;display:inline-block;margin-right:6px;vertical-align:middle;">${semoji}</span>
+  <strong style="font-size:14px;display:block;margin-bottom:4px;">${sname}</strong>
+  <span style="font-size:11px;color:#666;display:block;">${stagline}</span>
+</a>`);
+      }
+    }
+  }
+
+  const similarHtml = similarLinks.length > 0
+    ? `
+  <section style="margin-top:32px;padding-top:24px;border-top:1px solid #e0e0d8;max-width:860px;margin-left:auto;margin-right:auto;">
+    <h2 style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#999;margin-bottom:16px;">Similar Startups</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      ${similarLinks.join('\n      ')}
+    </div>
+  </section>`
+    : '';
+
   // Inject noscript content for crawlers that don't execute JS
   const detailsParts = [];
   if (industry) detailsParts.push(`Industry: ${escapeHtml(industry)}`);
@@ -515,7 +544,7 @@ ${JSON.stringify({
 ${detailsParts.length > 0 ? '    ' + detailsLine + '\n' : ''}    <p><a href="${escapeHtml(canonical)}">View full profile on StartupWiki</a></p>
   </noscript>
 `;
-  html = html.replace('<div id="root"></div>', noscriptContent + '  <div id="root"></div>');
+  html = html.replace('<div id="root"></div>', noscriptContent + similarHtml + '  <div id="root"></div>');
 
   // Write to dist/startup/[slug]/index.html
   const outDir = path.join(DIST, 'startup', slug);

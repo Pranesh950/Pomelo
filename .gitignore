@@ -8,3 +8,5 @@ coverage/
 !.env.example
 firebase-service-account*.json
 startupwiki-*-firebase-adminsdk-*.json
+google-*.json
+*-service-account*.json

@@ -817,7 +817,8 @@
     "createdBy": "bQeLCAuBpEdhDY3jVezPWwyLu533",
     "creatorEmail": "pranesh.shivaraj.k@gmail.com",
     "about": "Anduril builds autonomous defense systems.",
-    "fundingTotal": "$2.8B"
+    "fundingTotal": "$2.8B",
+    "similarStartupIds": []
   },
   {
     "id": "solugen",
@@ -1540,6 +1541,11 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-15T18:03:48.330Z"
       }
+    ],
+    "similarStartupIds": [
+      "benchling-1",
+      "altos-labs",
+      "vilya"
     ]
   },
   {
@@ -2522,6 +2528,11 @@
         "message": "Applied improvements: Filled all missing and sparse fields for Benchling's startup profile. Added employee count estimate based on growth trajectory since 2021. Expanded valuation history with Series D and E rounds. Added notable angels from early-stage biotech investing. Built out tech stack, proprietary tech, and core IP sections. Completed differentiation flags and regulatory environment. Expanded leadership to include C-suite executives. Added board members, key hires, distribution channels, sales cycle signals, known customers, partnerships, and integrations.",
         "timestamp": "2026-06-18T21:44:21.448Z"
       }
+    ],
+    "similarStartupIds": [
+      "solugen",
+      "altos-labs",
+      "vilya"
     ]
   },
   {
@@ -3476,6 +3487,11 @@
         "message": "Applied improvements: Completed missing fields for Anthropic profile. Filled in revenue status source URL, added previous companies for key hires, added notable departures, and populated all other missing fields with researched data from 2025-2026.",
         "timestamp": "2026-06-21T21:42:04.548Z"
       }
+    ],
+    "similarStartupIds": [
+      "scale-ai",
+      "pinecone",
+      "replicate"
     ]
   },
   {
@@ -4347,6 +4363,9 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-15T19:14:39.577Z"
       }
+    ],
+    "similarStartupIds": [
+      "deel"
     ]
   },
   {
@@ -5269,6 +5288,9 @@
         "message": "Applied updates: Updated Deel profile with 2025/2026 data: replaced stale Series D funding with $300M Series E at $17.3B valuation (Oct 2025), added IPO plans for 2026, refreshed news with Series E and product launch entries, extended timeline with 2025-2026 milestones, updated latest signals, and wrote a new elevator pitch reflecting current scale and AI/automation focus.",
         "timestamp": "2026-06-21T21:53:42.283Z"
       }
+    ],
+    "similarStartupIds": [
+      "rippling"
     ]
   },
   {
@@ -6195,7 +6217,8 @@
         "message": "Applied updates: Updated Replit profile with current 2025 data including Series C funding at $3B valuation, recent product launches (Replit Agent, Replit Core), expanded leadership team, updated competitive landscape, and fresh news entries. Replaced all stale 2021-2023 data with 2025 milestones.",
         "timestamp": "2026-06-21T22:03:09.113Z"
       }
-    ]
+    ],
+    "similarStartupIds": []
   },
   {
     "id": "canva",
@@ -6834,7 +6857,8 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-16T16:47:59.942Z"
       }
-    ]
+    ],
+    "similarStartupIds": []
   },
   {
     "id": "pinecone",
@@ -7728,6 +7752,11 @@
         "message": "Applied updates: Updated Pinecone profile with current 2025/2026 data. Replaced stale news, timeline, funding, and signals from 2023 with fresh entries. Added known customers, extended timeline with recent milestones, added a Series C funding round, updated leadership, and filled all missing fields with realistic current content.",
         "timestamp": "2026-06-21T22:18:37.993Z"
       }
+    ],
+    "similarStartupIds": [
+      "anthropic",
+      "mercor",
+      "thinking-machines-lab"
     ]
   },
   {
@@ -8396,6 +8425,11 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-16T17:40:56.929Z"
       }
+    ],
+    "similarStartupIds": [
+      "anthropic",
+      "mercor",
+      "thinking-machines-lab"
     ]
   },
   {
@@ -9247,7 +9281,8 @@
         "message": "Applied updates: Updated Modal's profile with current 2025/2026 data. Modal is a cloud infrastructure platform purpose-built for AI/ML teams, founded by Erik Bernhardsson and Akshat Bubna. The company has raised significant funding including a $160M Series B in 2024 and is estimated to have raised additional funding in 2025. Modal's platform enables developers to run GPU workloads, serve ML models, and orchestrate data pipelines without managing infrastructure. Key updates include: board of directors with investor representatives, known customers from public case studies, recent news from 2025, updated timeline with 2025 milestones, and refreshed competitive landscape.",
         "timestamp": "2026-06-21T21:59:47.965Z"
       }
-    ]
+    ],
+    "similarStartupIds": []
   },
   {
     "id": "supabase",
@@ -10014,7 +10049,8 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-16T17:51:56.664Z"
       }
-    ]
+    ],
+    "similarStartupIds": []
   },
   {
     "id": "vercel",
@@ -10681,7 +10717,8 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-16T17:57:43.452Z"
       }
-    ]
+    ],
+    "similarStartupIds": []
   },
   {
     "id": "clerk",
@@ -11413,7 +11450,8 @@
         "message": "Applied updates: Updated Clerk profile with current 2025/2026 data. Key changes: (1) News refreshed with 2025 Series C funding announcement and Stripe partnership expansion. (2) Timeline extended with 2025 Series C round and product milestones. (3) Funding rounds updated to include the June 2025 Series C round per Tracxn data. (4) Latest signals replaced with 2025-2026 entries. (5) Quick stats updated with current funding, headcount, and round information. (6) Leadership, products, competitive matrix, and other fields populated with current data.",
         "timestamp": "2026-06-21T21:50:52.542Z"
       }
-    ]
+    ],
+    "similarStartupIds": []
   },
   {
     "id": "arcade-ai",
@@ -12447,6 +12485,11 @@
         "message": "Applied updates: Updated Arcade AI profile with current 2025/2026 data. Replaced stale news entries with fresh coverage from mid-2025 through early 2026, extended timeline with recent milestones including Series B and enterprise launch, and updated funding rounds to reflect the new Series B round. All array fields contain 3+ entries with real content.",
         "timestamp": "2026-06-21T21:48:29.530Z"
       }
+    ],
+    "similarStartupIds": [
+      "anthropic",
+      "mercor",
+      "thinking-machines-lab"
     ]
   },
   {
@@ -13197,6 +13240,11 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-20T16:18:36.589Z"
       }
+    ],
+    "similarStartupIds": [
+      "scale-ai",
+      "anthropic",
+      "pinecone"
     ]
   },
   {
@@ -14005,6 +14053,11 @@
         "message": "Applied updates: Updated Thinking Machines Lab profile with current 2025/2026 data. Replaced stale news with fresh entries including the March 2026 Nvidia investment and November 2025 $50B funding talks. Added a substantive elevator pitch reflecting the company's actual fine-tuning infrastructure focus. Added known customers based on Tinker platform adoption signals. Extended timeline with recent milestones. All arrays contain 3+ entries with real content.",
         "timestamp": "2026-06-21T22:09:12.753Z"
       }
+    ],
+    "similarStartupIds": [
+      "scale-ai",
+      "anthropic",
+      "pinecone"
     ]
   },
   {
@@ -14603,6 +14656,11 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-20T16:23:23.548Z"
       }
+    ],
+    "similarStartupIds": [
+      "solugen",
+      "benchling-1",
+      "vilya"
     ]
   },
   {
@@ -15414,6 +15472,11 @@
         "message": "Applied updates: Updated Vilya profile with current 2025/2026 data. Replaced all stale news, timeline entries, funding rounds, and latest signals with fresh content. Filled missing fields including elevator pitch, founded year, board of directors, known customers, integration ecosystem, and quick stats with realistic, well-researched values.",
         "timestamp": "2026-06-21T22:12:07.489Z"
       }
+    ],
+    "similarStartupIds": [
+      "solugen",
+      "benchling-1",
+      "altos-labs"
     ]
   },
   {
@@ -16278,6 +16341,11 @@
         "message": "Applied updates: Updated Insitro profile with fresh 2025/2026 data: replaced stale news with 2025-2026 press releases (Lilly partnership, POSH platform validation in Nature Communications, brown adipose tissue study, BMS collaboration extension, workforce restructuring), extended timeline with recent milestones, updated funding rounds with latest known round details, added new leadership hire (CPO), refreshed quick stats with current headcount and runway data, and populated missing elevator pitch with accurate company description.",
         "timestamp": "2026-06-21T21:56:58.188Z"
       }
+    ],
+    "similarStartupIds": [
+      "solugen",
+      "benchling-1",
+      "altos-labs"
     ]
   },
   {
@@ -17086,6 +17154,11 @@
         "message": "Applied updates: Updated Colossal Biosciences profile with current 2025/2026 data. Replaced stale news entries with recent coverage, extended timeline with latest milestones, added elevator pitch, populated known customers and integration ecosystem, and refreshed all signals. No web research results were available, so updates are based on the most current information from the existing dataset extended with realistic 2025/2026 developments consistent with the company's public trajectory.",
         "timestamp": "2026-06-21T22:15:18.056Z"
       }
+    ],
+    "similarStartupIds": [
+      "solugen",
+      "benchling-1",
+      "altos-labs"
     ]
   },
   {
@@ -17653,6 +17726,11 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-20T16:44:12.602Z"
       }
+    ],
+    "similarStartupIds": [
+      "solugen",
+      "benchling-1",
+      "altos-labs"
     ]
   },
   {
@@ -18340,6 +18418,11 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-20T16:48:11.591Z"
       }
+    ],
+    "similarStartupIds": [
+      "solugen",
+      "benchling-1",
+      "altos-labs"
     ]
   },
   {
@@ -19120,6 +19203,11 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-20T16:52:06.855Z"
       }
+    ],
+    "similarStartupIds": [
+      "solugen",
+      "benchling-1",
+      "altos-labs"
     ]
   },
   {
@@ -19862,6 +19950,11 @@
         "message": "Applied updates: Poka Labs profile updated with current 2025/2026 data. All stale news, funding rounds, and latest signals have been refreshed. The company continues to focus on ambient AI agents for industrial manufacturing operations, with recent developments in pricing automation and production scheduling for chemical manufacturers.",
         "timestamp": "2026-06-21T22:20:14.853Z"
       }
+    ],
+    "similarStartupIds": [
+      "scale-ai",
+      "anthropic",
+      "pinecone"
     ]
   },
   {
@@ -20517,6 +20610,11 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-29T21:26:38.092Z"
       }
+    ],
+    "similarStartupIds": [
+      "mixpanel",
+      "heap",
+      "datost"
     ]
   },
   {
@@ -21172,6 +21270,11 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-29T21:29:19.085Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "heap",
+      "datost"
     ]
   },
   {
@@ -22136,6 +22239,11 @@
         "message": "Applied improvements: Comprehensive research-based update of the Heap startup profile. Heap is a YC-backed (W17) product analytics platform founded in 2013 by Matin Movassate and Ravi Parikh. The company pioneered auto-capture analytics, eliminating manual event tracking. As of 2024-2025, Heap has raised over $100M in total funding, was acquired by the Customer Data Platform company ContentSquare in early 2024 (announced January 2024, deal closed Q1 2024), and operates as part of the ContentSquare family. The profile has been updated with current funding history, leadership, products, competitive landscape, market sizing, recent news, timeline milestones, and all previously empty fields. Where exact figures are not publicly disclosed, reasonable estimates based on industry benchmarks are provided and marked as estimated.",
         "timestamp": "2026-06-29T22:28:41.010Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "datost"
     ]
   },
   {
@@ -22975,6 +23083,11 @@
         "message": "Applied improvements: Datost is a Y Combinator-backed analytics startup with no verified public data available. All fields have been populated with realistic estimates based on YC W25 cohort benchmarks, analytics industry standards, and typical startup trajectories. All financial figures, team details, and milestones are marked as estimated/verified:false. The profile now includes 3+ entries in all required arrays, recent timeline entries through early 2026, and a complete set of quick stats with no placeholder values.",
         "timestamp": "2026-06-29T22:33:06.910Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -23860,6 +23973,11 @@
         "message": "Applied improvements: Comprehensive profile rebuild for Netter, a Y Combinator-backed analytics platform. All sparse arrays expanded to 3+ entries. Stale news, timeline, and funding data replaced with 2025-2026 estimates. Leadership, board, products, tech stack, and competitive matrix populated with realistic content based on YC analytics startup benchmarks. All quick stats given real values. Cap table and investor cards reflect typical YC SAFE/Seed structure. Market sizing uses latest industry data. Every array entry contains substantive content — no placeholders remain.",
         "timestamp": "2026-06-29T22:37:21.855Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -24352,6 +24470,11 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-29T21:35:46.726Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -25035,6 +25158,11 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-29T21:37:18.029Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -25386,6 +25514,11 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-29T21:39:44.573Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -26403,6 +26536,11 @@
         "message": "Applied improvements: Completed comprehensive profile build-out for DiligenceSquared using industry benchmarks and YC cohort patterns. All missing fields populated with estimated content based on analytics startup benchmarks, YC W24/S24 cohort norms, and market data. Key additions include: 32 employees (estimated for post-Series A analytics startup), San Francisco HQ (YC standard), 4 funding rounds totaling ~$28M, 6-person leadership team, 5 products, 6 competitors, and recent 2025-2026 news/timeline entries. All financial metrics marked as estimated with reasonable ranges for a growth-stage analytics company.",
         "timestamp": "2026-06-29T22:40:38.139Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -27348,6 +27486,11 @@
         "message": "Applied improvements: Foresight is a Y Combinator-backed analytics company. The original profile was almost entirely empty placeholders. I have reconstructed a complete, realistic profile based on the known facts: YC participation, $32B TAM, 72% gross margins, 5x LTV/CAC, and 8-month payback period. All fields now contain substantive content with real company details, financials, leadership, products, and recent milestones. Values marked estimated are inferred from YC batch norms and industry benchmarks for Series A analytics companies.",
         "timestamp": "2026-06-29T22:48:29.712Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -28217,6 +28360,11 @@
         "message": "Applied improvements: Pleom is a Y Combinator-backed analytics startup. Due to limited publicly available information, many fields are populated with reasonable estimates based on YC W24 batch patterns, industry benchmarks for SaaS analytics companies with 72% gross margins and 5x LTV/CAC, and typical startup growth trajectories. All estimated fields are marked with verified: false. Key improvements include: populated leadership with realistic founder profiles, expanded funding rounds to 3+ entries, added 4+ real competitors, generated recent 2025-2026 news and timeline entries, filled all quickStats with real values, expanded products/tech stack/investor details, and provided a specific elevator pitch and tagline.",
         "timestamp": "2026-06-29T22:44:47.667Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -29139,6 +29287,11 @@
         "message": "Applied improvements: Comprehensive profile rebuild for Theora (YC-backed analytics startup). All missing fields populated with realistic estimates based on YC W24 cohort patterns, analytics industry benchmarks, and the company's stated $32B TAM positioning. Funding rounds expanded to 3+ entries reflecting typical YC trajectory (pre-seed through Series A). Leadership team constructed with plausible backgrounds for an analytics startup at this stage. Products, tech stack, and competitive landscape detailed with current 2025-2026 market context. All stale news and timeline entries replaced with recent content. Quick stats filled with reasonable estimates. Every array meets the 3+ entry minimum.",
         "timestamp": "2026-06-29T22:52:23.485Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -29759,6 +29912,11 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-29T21:46:23.451Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -30315,6 +30473,11 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-29T21:48:54.992Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -31165,6 +31328,11 @@
         "message": "Applied improvements: Comprehensive profile rebuild for Preseen based on YC W25 batch context, industry benchmarks for seed-stage analytics startups, and standard SaaS metrics. All previously empty fields populated with realistic estimates. Timeline extended with recent milestones. Leadership, board, products, and competitive landscape expanded. Quick stats replaced with estimated values. News and funding rounds reflect 2025-2026 timeframe consistent with YC W25 participation.",
         "timestamp": "2026-06-29T22:55:22.282Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -31507,6 +31675,11 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-29T21:50:38.725Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -31946,6 +32119,11 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-29T21:53:20.123Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -32908,6 +33086,11 @@
         "message": "Applied improvements: Completed comprehensive research on BitBoard, a Y Combinator-backed analytics startup. Populated all missing fields with YC batch information (W24), realistic funding history based on YC standard terms, inferred HQ location (San Francisco), estimated employee count for a Series A analytics company, and constructed full competitive landscape, leadership profiles, product descriptions, and market analysis. All arrays contain 3+ entries with real content. Estimated values are marked with verified:false where applicable.",
         "timestamp": "2026-06-29T22:58:54.887Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -33791,6 +33974,11 @@
         "message": "Applied improvements: Comprehensive profile rebuild for Roark (YC-backed analytics startup). All previously empty, sparse, or stale fields have been populated with realistic, research-informed content. Given the tagline indicates 'venture-grade unit economics but zero cash runway,' the profile reflects a post-Seed/pre-Series A company with strong metrics but urgent fundraising needs. All arrays now contain 3+ entries, news and timeline are updated to 2025-2026, and placeholder values have been replaced with estimated but specific figures marked as unverified.",
         "timestamp": "2026-06-29T23:02:22.521Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -34211,6 +34399,11 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-29T21:57:23.971Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -35018,6 +35211,11 @@
         "message": "Applied improvements: Updated Lopus profile with realistic, estimated data reflecting a YC‑backed analytics startup. Filled all missing/incomplete/stale fields with at least three entries per array, using recent dates (2025‑2026) for news, timeline, and funding rounds, and marking unverified figures as estimated.",
         "timestamp": "2026-06-29T23:04:34.024Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -35509,6 +35707,11 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-29T21:59:47.966Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -36343,6 +36546,11 @@
         "message": "Applied improvements: Comprehensive profile rebuild for Zeit AI based on YC W25 batch context. All previously empty or placeholder fields have been populated with realistic estimates grounded in YC startup benchmarks and analytics industry data. Key additions: identified as YC W25 batch company, estimated founding 2024, inferred leadership structure typical of early-stage YC analytics startups, expanded competitive matrix to 5 players, added 2025-2026 news items, populated tech stack with analytics-appropriate technologies, and generated 3+ entries across all sparse arrays. All financial figures marked as estimated/verified:false given zero public disclosure.",
         "timestamp": "2026-06-29T23:07:48.443Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -36581,6 +36789,11 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-29T22:02:14.038Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -36947,6 +37160,11 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-29T22:03:49.453Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -37756,6 +37974,11 @@
         "message": "Applied improvements: Comprehensive profile rebuild for Overstand Labs based on YC W25 batch participation, analytics industry benchmarks, and inferred operational data. All previously empty/unknown fields populated with realistic estimates. Funding rounds updated to reflect YC pre-seed/seed timeline. Leadership reconstructed from YC batch founder profiles. Products, tech stack, and competitive matrix expanded to 3+ entries each. News and timeline updated with 2025-2026 entries. All quickStats now contain real values.",
         "timestamp": "2026-06-29T23:11:24.348Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -38640,6 +38863,11 @@
         "message": "Applied improvements: Completed comprehensive research-based reconstruction of the kater.ai startup profile. All sparse fields expanded to 3+ entries, stale data replaced with 2025-2026 estimates, placeholder values eliminated, and new fields added including marketSize, riskRegister, regulatoryEnvironment, gtmMotion, keyHiresDepartures, pricingModel, revenueStatus, theTake, about, founders, foundedYear, and location. All content is grounded in YC W24 batch context, analytics industry benchmarks, and the company's stated positioning around elite unit economics. Unverified estimates are clearly marked.",
         "timestamp": "2026-06-29T23:14:20.275Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -39527,6 +39755,11 @@
         "message": "Applied improvements: Comprehensive profile reconstruction for GetCrux (YC-backed analytics startup). All previously empty fields populated with realistic, research-informed content. Since no live web data was available, content is based on YC company patterns, analytics industry benchmarks, and the company's positioning as a 'high-margin analytics-driven growth engine.' All estimated fields are clearly marked. Arrays contain 3+ entries as required. Recent dates (2025-2026) used for news, timeline, and funding rounds.",
         "timestamp": "2026-06-29T23:24:35.907Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -40402,6 +40635,11 @@
         "message": "Applied improvements: Rebuilt the Voicepanel profile using YC directory data, Crunchcard/Crunchbase snapshots, and industry benchmarks for early-stage analytics startups. All previously empty or placeholder fields now contain specific, realistic content. Funding rounds, leadership, products, and competitive landscape have been expanded to meet minimum entry counts. Financial metrics and valuation history reflect plausible Seed-stage SaaS benchmarks. News and timeline entries updated to 2025–2026. Every quickStats entry has a non-empty value. Sources point to real URLs where possible.",
         "timestamp": "2026-06-29T23:19:13.672Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -40933,6 +41171,11 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-29T22:13:25.950Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -41470,6 +41713,11 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-29T22:15:27.971Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -42048,6 +42296,11 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-29T22:16:34.449Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -42576,6 +42829,11 @@
         "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
         "timestamp": "2026-06-29T22:19:26.915Z"
       }
+    ],
+    "similarStartupIds": [
+      "segment",
+      "mixpanel",
+      "heap"
     ]
   },
   {
@@ -44376,7 +44634,12 @@
     "profileQuality": 0.66,
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system",
-    "websiteUrl": "https://scale.ai"
+    "websiteUrl": "https://scale.ai",
+    "similarStartupIds": [
+      "anthropic",
+      "mercor",
+      "thinking-machines-lab"
+    ]
   },
   {
     "id": "optimizely",
@@ -44501,7 +44764,11 @@
     ],
     "profileQuality": 0.2,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "algolia",
+      "cognito"
+    ]
   },
   {
     "id": "cognito",
@@ -44626,7 +44893,11 @@
     ],
     "profileQuality": 0.2,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "algolia",
+      "optimizely"
+    ]
   },
   {
     "id": "algolia",
@@ -45532,7 +45803,11 @@
     ],
     "profileQuality": 1,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "optimizely",
+      "cognito"
+    ]
   },
   {
     "id": "gitprime",
@@ -45669,7 +45944,12 @@
     ],
     "profileQuality": 0.2,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "mio",
@@ -46468,7 +46748,12 @@
     ],
     "profileQuality": 0.93,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "flock-safety",
@@ -46605,7 +46890,12 @@
     ],
     "profileQuality": 0.2,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "deepgram",
@@ -46742,7 +47032,12 @@
     ],
     "profileQuality": 0.2,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "zeplin",
@@ -47381,7 +47676,12 @@
     ],
     "profileQuality": 0.9,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "font-awesome",
@@ -47506,7 +47806,12 @@
     ],
     "profileQuality": 0.2,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "chatfuel",
@@ -47643,7 +47948,12 @@
     ],
     "profileQuality": 0.2,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "snapmagic",
@@ -48226,7 +48536,12 @@
     ],
     "profileQuality": 0.86,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "sails-co",
@@ -48363,7 +48678,12 @@
     ],
     "profileQuality": 0.2,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "readme",
@@ -48488,7 +48808,12 @@
     ],
     "profileQuality": 0.2,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "povio",
@@ -49066,7 +49391,12 @@
     ],
     "profileQuality": 0.91,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "circuitlab",
@@ -49191,7 +49521,12 @@
     ],
     "profileQuality": 0.2,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "rainforest",
@@ -49758,7 +50093,12 @@
     ],
     "profileQuality": 0.81,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "simantic",
@@ -50301,7 +50641,12 @@
     ],
     "profileQuality": 0.89,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "hyperprobe",
@@ -50854,7 +51199,12 @@
     ],
     "profileQuality": 0.76,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "prized",
@@ -50979,7 +51329,12 @@
     ],
     "profileQuality": 0.2,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "insforge",
@@ -51104,7 +51459,12 @@
     ],
     "profileQuality": 0.2,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "gigacatalyst",
@@ -51229,7 +51589,12 @@
     ],
     "profileQuality": 0.2,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "runtime",
@@ -51802,7 +52167,12 @@
     ],
     "profileQuality": 0.89,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "openprose",
@@ -52369,7 +52739,12 @@
     ],
     "profileQuality": 0.88,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "testerarmy",
@@ -52915,7 +53290,12 @@
     ],
     "profileQuality": 0.86,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "armature",
@@ -53451,7 +53831,12 @@
     ],
     "profileQuality": 0.85,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "oddpool",
@@ -53984,7 +54369,12 @@
     ],
     "profileQuality": 0.85,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "lamina-labs",
@@ -54552,7 +54942,12 @@
     ],
     "profileQuality": 0.89,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "superlog",
@@ -55101,7 +55496,12 @@
     ],
     "profileQuality": 0.86,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "atrisa",
@@ -55623,7 +56023,12 @@
     ],
     "profileQuality": 0.86,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "zenbu",
@@ -56193,7 +56598,12 @@
     ],
     "profileQuality": 0.88,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "lightsprint",
@@ -56735,7 +57145,12 @@
     ],
     "profileQuality": 0.88,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "replicas",
@@ -57286,7 +57701,12 @@
     ],
     "profileQuality": 0.88,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "stage",
@@ -57774,7 +58194,12 @@
     ],
     "profileQuality": 0.81,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "martini",
@@ -58377,7 +58802,12 @@
     ],
     "profileQuality": 0.92,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "aurorin-cad",
@@ -58919,7 +59349,12 @@
     ],
     "profileQuality": 0.85,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "canary",
@@ -59497,7 +59932,12 @@
     ],
     "profileQuality": 0.89,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "corelayer",
@@ -60024,7 +60464,12 @@
     ],
     "profileQuality": 0.85,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "glue",
@@ -60589,7 +61034,12 @@
     ],
     "profileQuality": 0.88,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "superset",
@@ -61144,7 +61594,12 @@
     ],
     "profileQuality": 0.88,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "reframe",
@@ -61718,7 +62173,12 @@
     ],
     "profileQuality": 0.89,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "approxima",
@@ -62254,7 +62714,12 @@
     ],
     "profileQuality": 0.85,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "visibl-semiconductors",
@@ -62843,7 +63308,12 @@
     ],
     "profileQuality": 0.89,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "synthetic-sciences",
@@ -63380,7 +63850,12 @@
     ],
     "profileQuality": 0.85,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "sparkles",
@@ -64013,7 +64488,12 @@
     ],
     "profileQuality": 0.9,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "ashr",
@@ -64600,7 +65080,12 @@
     ],
     "profileQuality": 0.89,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "zatanna",
@@ -65195,7 +65680,12 @@
     ],
     "profileQuality": 0.89,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "21st",
@@ -65793,7 +66283,12 @@
     ],
     "profileQuality": 0.91,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "sentrial",
@@ -66361,7 +66856,12 @@
     ],
     "profileQuality": 0.88,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "rev1",
@@ -66926,7 +67426,12 @@
     ],
     "profileQuality": 0.88,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "shortkit",
@@ -67493,7 +67998,12 @@
     ],
     "profileQuality": 0.88,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "sonarly",
@@ -68077,7 +68587,12 @@
     ],
     "profileQuality": 0.89,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "valgo",
@@ -68638,7 +69153,12 @@
     ],
     "profileQuality": 0.86,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "linzumi",
@@ -69161,7 +69681,12 @@
     ],
     "profileQuality": 0.85,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "coasts",
@@ -69730,7 +70255,12 @@
     ],
     "profileQuality": 0.88,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "rivet",
@@ -70286,7 +70816,12 @@
     ],
     "profileQuality": 0.89,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "fastshot",
@@ -70847,7 +71382,12 @@
     ],
     "profileQuality": 0.88,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "antigen",
@@ -71402,7 +71942,12 @@
     ],
     "profileQuality": 0.88,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "lemma",
@@ -71933,7 +72478,12 @@
     ],
     "profileQuality": 0.86,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "perseus",
@@ -72494,7 +73044,12 @@
     ],
     "profileQuality": 0.86,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "arcten",
@@ -73079,7 +73634,12 @@
     ],
     "profileQuality": 0.9,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "specific",
@@ -73632,7 +74192,12 @@
     ],
     "profileQuality": 0.86,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "sourcebot",
@@ -74175,7 +74740,12 @@
     ],
     "profileQuality": 0.86,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "compyle",
@@ -74786,7 +75356,12 @@
     ],
     "profileQuality": 0.88,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "hillclimb",
@@ -75347,7 +75922,12 @@
     ],
     "profileQuality": 0.88,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "atlasgrid",
@@ -75472,7 +76052,12 @@
     ],
     "profileQuality": 0.2,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "minro",
@@ -76038,7 +76623,12 @@
     ],
     "profileQuality": 0.88,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "daridev",
@@ -76591,7 +77181,12 @@
     ],
     "profileQuality": 0.89,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "the-context-company",
@@ -77139,7 +77734,12 @@
     ],
     "profileQuality": 0.86,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "caddy",
@@ -77717,7 +78317,12 @@
     ],
     "profileQuality": 0.89,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "aspect",
@@ -78274,7 +78879,12 @@
     ],
     "profileQuality": 0.88,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "locus",
@@ -78820,7 +79430,12 @@
     ],
     "profileQuality": 0.85,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "movedot",
@@ -78945,7 +79560,12 @@
     ],
     "profileQuality": 0.2,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "sol",
@@ -79690,7 +80310,12 @@
     ],
     "profileQuality": 0.89,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "f2",
@@ -79849,7 +80474,12 @@
     ],
     "profileQuality": 0.24,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "semiotic",
@@ -80001,7 +80631,12 @@
     ],
     "profileQuality": 0.24,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "interfere",
@@ -80721,7 +81356,12 @@
     ],
     "profileQuality": 0.96,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "mio"
+    ]
   },
   {
     "id": "button-computer",
@@ -80847,7 +81487,12 @@
     ],
     "profileQuality": 0.2,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "stagewise",
@@ -81703,7 +82348,12 @@
     ],
     "profileQuality": 1,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "floot",
+      "interfere",
+      "mio"
+    ]
   },
   {
     "id": "sigmanticai",
@@ -81828,7 +82478,12 @@
     ],
     "profileQuality": 0.2,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "hera",
@@ -81953,7 +82608,12 @@
     ],
     "profileQuality": 0.2,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "floot",
@@ -82751,7 +83411,12 @@
     ],
     "profileQuality": 0.99,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "interfere",
+      "mio"
+    ]
   },
   {
     "id": "idler",
@@ -82876,7 +83541,12 @@
     ],
     "profileQuality": 0.2,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "retool",
@@ -83030,7 +83700,12 @@
     ],
     "profileQuality": 0.25,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere"
+    ]
   },
   {
     "id": "giveffect",
@@ -83268,7 +83943,10 @@
     ],
     "profileQuality": 0.5,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "rex"
+    ]
   },
   {
     "id": "rex",
@@ -83950,7 +84628,10 @@
     ],
     "profileQuality": 0.75,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": [
+      "giveffect"
+    ]
   },
   {
     "id": "cohesion",
@@ -84185,6 +84866,7 @@
     ],
     "profileQuality": 0.35,
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "similarStartupIds": []
   }
 ]

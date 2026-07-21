@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useParams, useNavigate, useLocation, useSearchParams, Link } from "react-router-dom";
 import { Search, ArrowUp, Sparkles, BookOpen, Clock, AlertCircle, RefreshCw, HelpCircle, AlertTriangle, Flame, Star, ImageIcon, Building2, Rocket, ExternalLink, Plus, Edit3, Trash2, Github, Linkedin, Twitter, ChevronDown, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
@@ -84,6 +84,15 @@ const RECOGNIZED_CATEGORIES = [
 ];
 
 const RECOGNIZED_TYPES = ["All", "Startups", "Micro SaaS"];
+
+/** Matches a startup's industry string against a category name using CATEGORY_KEYWORDS */
+function matchesCategoryIndustry(industry: string | undefined | null, categoryName: string): boolean {
+  const ind = (industry || "").toLowerCase();
+  const cat = (categoryName || "").toLowerCase();
+  if (!ind || !cat) return false;
+  if (ind.includes(cat) || cat.includes(ind)) return true;
+  return (CATEGORY_KEYWORDS[categoryName] || []).some(kw => ind.includes(kw));
+}
 
 const CATEGORY_KEYWORDS: Record<string, string[]> = {
   "AI & Machine Learning": ["ai", "machine learning", "deep learning", "intelligence", "vector database", "inference"],
@@ -980,6 +989,14 @@ export default function App() {
   const selectedStartup = startups.find((s) => s.id === selectedStartupId);
   const selectedMicro = microCompanies.find((m) => m.id === selectedMicroId);
 
+  // Resolve similar startups from similarStartupIds for the selected startup
+  const similarStartups: Startup[] = useMemo(() => {
+    if (!selectedStartup?.similarStartupIds || selectedStartup.similarStartupIds.length === 0) return [];
+    return selectedStartup.similarStartupIds
+      .map(id => startups.find(s => s.id === id))
+      .filter((s): s is Startup => s !== undefined);
+  }, [selectedStartup, startups]);
+
   // Update meta tags for SEO based on selected startup
   useEffect(() => {
     const setMeta = (attr: string, name: string, content: string) => {
@@ -1685,6 +1702,7 @@ export default function App() {
             >
               <StartupArticle
                 startup={selectedStartup}
+                similarStartups={similarStartups}
                 onBack={() => {
                   navigate(-1);
                 }}
@@ -1715,7 +1733,7 @@ export default function App() {
                   </p>
                   <div className="mt-3 flex items-center gap-2">
                     <span className="text-[10px] font-mono text-gray-500 bg-[#f6f6ef] px-2 py-0.5 rounded-sm border border-[#e0e0d8]">
-                      {(CATEGORY_STARTUPS[selectedCategoryRoute] || []).filter(id => startups.some(s => s.id === id)).length} {((CATEGORY_STARTUPS[selectedCategoryRoute] || []).filter(id => startups.some(s => s.id === id)).length) === 1 ? 'startup' : 'startups'} listed
+                      {startups.filter(s => matchesCategoryIndustry(s.industry, selectedCategoryRoute)).length} {startups.filter(s => matchesCategoryIndustry(s.industry, selectedCategoryRoute)).length === 1 ? 'startup' : 'startups'} listed
                     </span>
                     <Link
                       to="/"
@@ -1727,15 +1745,14 @@ export default function App() {
                 </div>
               )}
 
-              {/* Curated Startup Grid for Category Pages */}
+              {/* Dynamic Startup Grid for Category Pages — ALL startups matching this industry */}
               {showCategory && selectedCategoryRoute && (
                 <div className="w-full max-w-5xl mx-auto px-4 mb-8">
                   {(() => {
-                    const curatedIds = CATEGORY_STARTUPS[selectedCategoryRoute] || [];
-                    const curatedStartups = curatedIds
-                      .map(id => startups.find(s => s.id === id))
-                      .filter((s): s is Startup => s !== undefined);
-                    if (curatedStartups.length === 0) {
+                    const categoryStartups = startups.filter(s =>
+                      matchesCategoryIndustry(s.industry, selectedCategoryRoute)
+                    );
+                    if (categoryStartups.length === 0) {
                       return (
                         <div className="mx-auto max-w-md rounded-sm border border-[#e0e0d8] bg-white p-8 text-center">
                           <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-sm bg-[#f6f6ef] border border-[#e0e0d8]">
@@ -1743,14 +1760,14 @@ export default function App() {
                           </div>
                           <h4 className="font-sans font-bold text-sm text-gray-900">No Startups in This Category Yet</h4>
                           <p className="mt-1.5 text-xs text-gray-500 leading-relaxed font-sans">
-                            This category doesn't have any curated startups yet. Check back soon or suggest a startup.
+                            This category doesn't have any startups yet. New profiles are being generated daily. Check back soon or browse our other categories.
                           </p>
                         </div>
                       );
                     }
                     return (
                       <div className="flex flex-wrap justify-center gap-4">
-                        {curatedStartups.map((item) => (
+                        {categoryStartups.map((item) => (
                           <div
                             key={item.id}
                             onClick={() => navigate('/startup/' + item.id)}
