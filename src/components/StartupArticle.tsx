@@ -1980,7 +1980,7 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
                     <div className="flex items-center gap-2">
                       <Terminal className="h-4 w-4 text-gray-500" />
                       <span className="font-mono text-[10px] tracking-widest text-gray-500 uppercase font-bold">
-                        Agent Ledger ({startup.agentLogs.length} entries)
+                        Agent Ledger ({startup.agentLogs.filter(l => l.agent !== "Quality Gates").length} entries)
                       </span>
                     </div>
                     {showAgentLedger ? (
@@ -1998,7 +1998,9 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
                         <span className="ml-2 text-[10px] text-gray-500 tracking-wide font-bold uppercase">agent-ledger</span>
                       </div>
                       <div className="p-4 space-y-2">
-                        {startup.agentLogs.map((log, i) => {
+                        {startup.agentLogs
+                          .filter(log => log.agent !== "Quality Gates")
+                          .map((log, i) => {
                           const colors = getAgentColor(log.agent);
                           return (
                             <div
