@@ -71,13 +71,7 @@ async function syncStartupsToFirestore() {
     return;
   }
 
-  // Quick staleness check: skip if Firestore already has data
-  // (The vercel-build script syncs on deploy, so this is mainly for dev mode)
-  const checkSnapshot = await firestoreDb.collection("startups").limit(1).get();
-  if (!checkSnapshot.empty) {
-    console.log("[Firebase Sync] Firestore already has data — skipping.");
-    return;
-  }
+
 
   const startups = readStartups();
   if (!Array.isArray(startups) || startups.length === 0) {

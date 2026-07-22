@@ -637,41 +637,30 @@ async function runSync(firestoreDb: any) {
   }
 
   let synced = 0;
-  let skipped = 0;
   let failed = 0;
 
-  try {
-    const snapshot = await firestoreDb.collection("startups").get();
-    const firestoreIds = new Set<string>();
-    snapshot.forEach((doc: any) => firestoreIds.add(doc.id));
+  console.log(`  ${S.gray(`Pushing ${local.length} startups to Firestore...`)}\n`);
 
-    for (const startup of local) {
-      if (!startup.id) { skipped++; continue; }
-      if (firestoreIds.has(startup.id)) {
-        skipped++;
-        continue;
-      }
-      try {
-        await firestoreDb.collection("startups").doc(startup.id).set({
-          ...startup,
-          schemaVersion: 1,
-        });
-        synced++;
-        console.log(`  ${S.green("✔")} ${startup.name}`);
-      } catch (err: any) {
-        failed++;
-        console.log(`  ${S.red("✘")} ${startup.name}: ${err.message.substring(0, 80)}`);
-      }
+  for (const startup of local) {
+    if (!startup.id) { continue; }
+    try {
+      await firestoreDb.collection("startups").doc(startup.id).set({
+        ...startup,
+        schemaVersion: startup.schemaVersion || 1,
+      });
+      synced++;
+      process.stdout.write(`  ${S.green("✔")} ${startup.name || startup.id}  `);
+    } catch (err: any) {
+      failed++;
+      process.stdout.write(`  ${S.red("✘")} ${startup.name || startup.id}: ${err.message.substring(0, 60)}  `);
     }
-  } catch (err: any) {
-    console.log(`  ${S.red("Firestore query failed:")} ${err.message}`);
-    return;
   }
 
+  console.log(`\n`);
   console.log(`${S.dbl()}`);
   const status = failed === 0
-    ? `${S.green("✔" + synced)} synced, ${S.gray(skipped + " already in Firestore")}`
-    : `${S.green("✔" + synced)} synced, ${S.red("✘" + failed)} failed, ${S.gray(skipped + " skipped")}`;
+    ? `${S.green("✔ All " + synced + " pushed to Firestore")}`
+    : `${S.green("✔" + synced)} pushed, ${S.red("✘" + failed)} failed`;
   console.log(`  ${status}`);
   console.log(`${S.dbl()}\n`);
 }
