@@ -90,7 +90,10 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
 
   const isSeedCompany = (headerData.stage || "").toLowerCase().includes("seed");
 
-  const renderSourceBadge = (val: string) => {
+  const renderSourceBadge = (val: string, confirmed?: boolean) => {
+    // If the data has been researched and confirmed, don't render any badge
+    if (confirmed) return null;
+
     const lower = (val || "").toLowerCase();
     if (lower.includes("est") || lower.includes("approx") || lower.includes("estimate") || lower.includes("calculation") || lower.includes("projection")) {
       return (
@@ -908,7 +911,7 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
                       </span>
                     )}
                     <div className="flex items-center gap-1 mt-1">
-                      {renderSourceBadge(stat.value + " " + ((stat as any).context || ""))}
+                      {renderSourceBadge(stat.value + " " + ((stat as any).context || ""), (stat as any).confirmed)}
                       {renderSourceIndicator(stat.label + " " + stat.value)}
                     </div>
                   </div>

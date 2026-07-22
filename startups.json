@@ -78970,22 +78970,26 @@
         {
           "label": "STAGE",
           "value": "Seed",
-          "verified": false
+          "verified": false,
+          "confirmed": true
         },
         {
           "label": "EMPLOYEES",
-          "value": "12",
-          "verified": false
+          "value": "4",
+          "verified": false,
+          "confirmed": true
         },
         {
           "label": "FOUNDED",
-          "value": "2022",
-          "verified": false
+          "value": "2025",
+          "verified": false,
+          "confirmed": true
         },
         {
           "label": "HQ",
           "value": "San Francisco, USA",
-          "verified": false
+          "verified": false,
+          "confirmed": true
         },
         {
           "label": "VALUATION",
@@ -78995,7 +78999,8 @@
         {
           "label": "FUNDING (BACKERS)",
           "value": "YC S25, Pioneer Fund, 468 Capital, and others",
-          "verified": false
+          "verified": false,
+          "confirmed": true
         }
       ],
       "about": "Floot is a B2B platform that lets anyone create production\u2011ready web and mobile apps using natural language prompts and AI\u2011generated code. The company targets enterprises and SMBs seeking rapid internal tooling without engineering overhead. Backed by Y Combinator, Floot claims a 75% gross margin, 4x LTV/CAC and a 10\u2011month payback period.",
