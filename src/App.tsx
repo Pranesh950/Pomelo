@@ -1873,35 +1873,33 @@ export default function App() {
                   <h1 className="font-sans text-4xl font-black tracking-tight text-black md:text-5xl leading-none">
                     StartupWiki
                   </h1>
-                  <p className="mt-2 text-[10px] tracking-widest font-mono text-gray-500 uppercase">
-                    THE COMMUNITY RESEARCH DIRECTORY OF GLOBAL VENTURES
-                  </p>
                 </header>
               )}
 
               {/* Flat styled Search Input Bar — hidden on category pages */}
               {!showCategory && (
               <div className="relative mx-auto w-full max-w-xl px-4">
-                <div className="relative flex items-center bg-white border border-[#e0e0d8] focus-within:border-black rounded-sm shadow-none transition-all">
-                  <Search className="absolute left-4 h-4 w-4 text-gray-400" />
-                  <input
-                    type="text"
-                    placeholder="Search startup name, industry, pitch details..."
-                    value={searchQuery}
-                    onChange={(e) => updateFilter('q', e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' && searchQuery.trim()) {
-                        const matched = filteredStartups[0];
-                        if (matched) {
-                          navigate('/startup/' + matched.id);
-                        } else {
-                          setPrefilledSubName(searchQuery);
-                          setIsSubmitOpen(true);
-                        }
-                      }
-                    }}
-                    className="w-full bg-transparent py-3 pl-11 pr-20 text-sm text-gray-950 outline-none"
-                    id="main-search-input"
+                <div className="relative flex items-center bg-white border border-[#e0e0d8] focus-within:border-blackrounded-full shadow-none transition-all"
+                          >
+                            <Search className="absolute left-4 h-4 w-4 text-gray-400" />
+                            <input
+                              type="text"
+                              placeholder="Search startup name, industry, pitch details..."
+                              value={searchQuery}
+                              onChange={(e) => updateFilter('q', e.target.value)}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter' && searchQuery.trim()) {
+                                  const matched = filteredStartups[0];
+                                  if (matched) {
+                                    navigate('/startup/' + matched.id);
+                                  } else {
+                                    setPrefilledSubName(searchQuery);
+                                    setIsSubmitOpen(true);
+                                  }
+                                }
+                              }}
+                              className="w-full bg-transparent py-3 pl-11 pr-20 text-sm text-gray-950 outline-none"
+                              id="main-search-input"
                   />
                   {searchQuery ? (
                     <button

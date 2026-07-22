@@ -51,9 +51,72 @@ async function initFirebase() {
 
     // Auto-create Firestore database if it doesn't exist
     await ensureFirestoreExists();
+
+    // Sync startups.json to Firestore on startup (non-blocking)
+    syncStartupsToFirestore().catch(err => {
+      console.warn("[Firebase] Background sync failed:", err.message);
+    });
   } catch (e: any) {
     console.warn("[Firebase] Not available — skipping Firestore writes:", e.message);
   }
+}
+
+/**
+ * Syncs all startups from startups.json to Firestore.
+ * Runs in the background so it doesn't block server startup.
+ */
+async function syncStartupsToFirestore() {
+  if (!firestoreDb) {
+    console.warn("[Firebase Sync] Skipped — Firestore not initialized.");
+    return;
+  }
+
+  // Quick staleness check: skip if Firestore already has data
+  // (The vercel-build script syncs on deploy, so this is mainly for dev mode)
+  const checkSnapshot = await firestoreDb.collection("startups").limit(1).get();
+  if (!checkSnapshot.empty) {
+    console.log("[Firebase Sync] Firestore already has data — skipping.");
+    return;
+  }
+
+  const startups = readStartups();
+  if (!Array.isArray(startups) || startups.length === 0) {
+    console.warn("[Firebase Sync] Skipped — no startups found in startups.json.");
+    return;
+  }
+
+  console.log(`[Firebase Sync] Syncing ${startups.length} startups to Firestore...`);
+  
+  let synced = 0;
+  let failed = 0;
+  const batchSize = 50;
+
+  for (let i = 0; i < startups.length; i += batchSize) {
+    const batch = startups.slice(i, i + batchSize);
+    const results = await Promise.allSettled(
+      batch.map(async (startup: any) => {
+        const id = startup.id;
+        if (!id) return;
+        await firestoreDb.collection("startups").doc(id).set({
+          ...startup,
+          schemaVersion: startup.schemaVersion || 1,
+          createdBy: startup.createdBy || "sync-script",
+          creatorEmail: startup.creatorEmail || "sync@system",
+          lastUpdated: startup.lastUpdated || new Date().toISOString(),
+        });
+      })
+    );
+
+    for (const result of results) {
+      if (result.status === "fulfilled") {
+        synced++;
+      } else {
+        failed++;
+      }
+    }
+  }
+
+  console.log(`[Firebase Sync] ✅ ${synced} synced, ${failed} failed`);
 }
 
 async function ensureFirestoreExists() {

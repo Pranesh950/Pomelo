@@ -304,19 +304,6 @@
           ]
         }
       ],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [
-          "Lattice AI Platform",
-          "Fury CCA autonomous flight stack",
-          "Sentry Tower sensor fusion system"
-        ],
-        "keyClaims": [
-          "Autonomous multi-domain sensor fusion via Lattice",
-          "AI-driven real-time threat classification at the edge",
-          "Collaborative autonomous aircraft operations with manned platforms"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Product-first R&D model building deployable systems before government requirements are defined",
@@ -1048,17 +1035,6 @@
           "plainEnglishExplanation": ""
         }
       ],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [
-          "Bioforge platform",
-          "Azogen production process"
-        ],
-        "keyClaims": [
-          "Modular enzymatic pathway engineering for bio-based chemical production",
-          "Combinatorial reconfiguration of bio-manufacturing for multiple chemical outputs"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Combinatorial modular enzymatic pathway engineering enabling one platform to produce multiple distinct chemicals"
@@ -1901,35 +1877,6 @@
           "plainEnglishExplanation": "A system that lets labs create custom step-by-step procedures and automatically tracks who did what and when."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "",
-            "status": "",
-            "url": ""
-          },
-          {
-            "title": "",
-            "status": "",
-            "url": ""
-          },
-          {
-            "title": "",
-            "status": "",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [
-          "Scientific Data Model for biological entities",
-          "Real-time collaboration engine for lab notebooks",
-          "Instrument integration middleware"
-        ],
-        "keyClaims": [
-          "First cloud-native platform purpose-built for life sciences R&D",
-          "Unified data model spanning molecular biology through bioprocess development",
-          "Real-time audit trail and data integrity for regulated environments"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Cloud-native architecture purpose-built for biology rather than adapted from generic tools",
@@ -2844,19 +2791,6 @@
           "plainEnglishExplanation": "Research into understanding what happens inside AI models when they process information"
         }
       ],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [
-          "Constitutional AI Training Pipeline",
-          "Interpretability Tools",
-          "Claude Model Architecture"
-        ],
-        "keyClaims": [
-          "Constitutional AI methodology",
-          "Interpretability techniques for large language models",
-          "Safety-focused model training approaches"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Constitutional AI training methodology",
@@ -3799,28 +3733,6 @@
           "plainEnglishExplanation": ""
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "System and method for unified workforce data management",
-            "status": "filed",
-            "url": ""
-          },
-          {
-            "title": "Automated device provisioning based on employee lifecycle events",
-            "status": "filed",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [
-          "Unified Employee Graph",
-          "Workflow Automation Engine"
-        ],
-        "keyClaims": [
-          "Single data model enabling cross-departmental automation without third-party integrations",
-          "Event-driven device and app provisioning triggered by HR lifecycle changes"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Unified Employee Graph data model",
@@ -4650,19 +4562,6 @@
           "plainEnglishExplanation": "Software that uses AI to automate repetitive HR and payroll tasks."
         }
       ],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [
-          "Global compliance and payroll engine",
-          "Multi-country EOR entity network",
-          "AI-driven HR and payroll automation layer"
-        ],
-        "keyClaims": [
-          "Operates 80+ owned entities to support local employment",
-          "Unified payroll and compliance logic across 150+ countries",
-          "Increasing use of AI agents to automate HR and payroll workflows"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Automated compliance engine covering 150+ jurisdictions",
@@ -5463,35 +5362,6 @@
           "plainEnglishExplanation": "The AI that suggests and completes your code as you type, trained specifically on how people write code in Replit's environment."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "",
-            "status": "",
-            "url": ""
-          },
-          {
-            "title": "",
-            "status": "",
-            "url": ""
-          },
-          {
-            "title": "",
-            "status": "",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [
-          "Replit Agent multi-step task decomposition engine",
-          "Nix-based instant environment system",
-          "Ghostwriter fine-tuned code generation model"
-        ],
-        "keyClaims": [
-          "First-mover in browser-based AI-native development environments",
-          "Proprietary agent architecture for end-to-end application generation",
-          "Largest community of browser-based developers (30M+ users)"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Browser-based container orchestration",
@@ -6267,22 +6137,6 @@
           "plainEnglishExplanation": ""
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "Undisclosed",
-            "status": "filed",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [
-          "Canva Design Engine",
-          "Template Rendering System"
-        ],
-        "keyClaims": [
-          "Undisclosed"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Drag-and-drop design interface optimized for mass-market adoption"
@@ -6978,25 +6832,6 @@
           "plainEnglishExplanation": "Combines AI-based meaning matching with traditional keyword matching to deliver more accurate search results."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "",
-            "status": "",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [
-          "Pinecone Vector Index (HNSW variant)",
-          "Serverless auto-scaling layer",
-          "Multi-tenant query routing system"
-        ],
-        "keyClaims": [
-          "Billion-scale vector search with sub-100ms latency in a fully managed service",
-          "Automatic scaling without manual sharding or partitioning",
-          "Native hybrid search combining dense and sparse retrieval"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Purpose-built vector database rather than extension of existing relational or document databases",
@@ -7788,17 +7623,6 @@
           "plainEnglishExplanation": ""
         }
       ],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [
-          "Cog",
-          "Replicate Cloud Inference Platform"
-        ],
-        "keyClaims": [
-          "Containerized model packaging with auto-generated API servers",
-          "Elastic GPU cluster scaling for ML inference"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Cog open-source model packaging standard",
@@ -8499,19 +8323,6 @@
           "plainEnglishExplanation": "Smart scheduling system that efficiently assigns GPU resources to jobs, reducing wait times and costs."
         }
       ],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [
-          "Container image caching and lazy loading system",
-          "GPU workload scheduler",
-          "Sandbox orchestration layer"
-        ],
-        "keyClaims": [
-          "Fast cold-start times for GPU workloads",
-          "Efficient GPU utilization through custom scheduling",
-          "Python-native serverless abstraction for ML workloads"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Serverless GPU compute with zero infrastructure management for Python developers"
@@ -9333,19 +9144,6 @@
           "plainEnglishExplanation": ""
         }
       ],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [
-          "Supabase Realtime",
-          "Supabase Vector",
-          "Supabase Auth",
-          "Supabase Storage"
-        ],
-        "keyClaims": [
-          "Real-time database subscriptions via PostgreSQL logical replication with RLS enforcement",
-          "Integrated vector search within PostgreSQL for AI/ML workloads"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Real-time engine built natively on PostgreSQL logical replication",
@@ -10047,19 +9845,6 @@
           "plainEnglishExplanation": ""
         }
       ],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [
-          "Next.js Framework",
-          "Vercel Edge Network",
-          "Turbopack"
-        ],
-        "keyClaims": [
-          "Server-side rendering optimization for React applications",
-          "Incremental static regeneration architecture",
-          "Edge function orchestration for frontend workloads"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Incremental Static Regeneration (ISR) allowing static pages to be updated without full rebuilds",
@@ -10717,17 +10502,6 @@
           "plainEnglishExplanation": "Technology that allows Clerk's login forms to be embedded directly in apps while maintaining security isolation."
         }
       ],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [
-          "Session token management system",
-          "Embedded auth component architecture"
-        ],
-        "keyClaims": [
-          "Session token rotation and validation methodology",
-          "Embedded component security model"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Pre-built, framework-specific authentication UI components that embed at the component level rather than requiring developers to build custom UIs around API calls"
@@ -11460,24 +11234,6 @@
           "plainEnglishExplanation": "Learns how you and your team write code, so suggestions match your preferred style rather than generic patterns."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "",
-            "status": "",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [
-          "Full-Project Context Indexing Engine",
-          "Adaptive Code Style Learning System",
-          "Multi-Repo Reasoning Architecture"
-        ],
-        "keyClaims": [
-          "First AI code assistant to provide full-project context awareness across multiple repositories",
-          "Proprietary embedding methodology optimized for code semantics and architectural patterns"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Full-project context awareness rather than single-file completions",
@@ -12422,17 +12178,6 @@
           "plainEnglishExplanation": ""
         }
       ],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [
-          "Proprietary LLM Interview Engine",
-          "Automated candidate evaluation and matching system"
-        ],
-        "keyClaims": [
-          "AI system compresses recruitment from weeks to 24 hours",
-          "Proprietary LLM conducts comprehensive candidate evaluations via video interview"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Proprietary LLM-based video interview system purpose-built for AI talent matching",
@@ -13205,17 +12950,6 @@
           "plainEnglishExplanation": "Specialized methods for customizing AI models that require less compute and data than traditional approaches."
         }
       ],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [
-          "Tinker training orchestration engine",
-          "Model adaptation and fine-tuning toolkit"
-        ],
-        "keyClaims": [
-          "Efficient distributed fine-tuning at scale",
-          "Managed infrastructure reducing operational burden for ML teams"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Managed fine-tuning-as-a-service with integrated GPU infrastructure optimization"
@@ -13337,20 +13071,6 @@
           "initials": "JS",
           "background": "Former head of alignment at OpenAI. Co-creator of the PPO algorithm and key contributor to RLHF methodology.",
           "linkedInUrl": "https://www.linkedin.com/in/johnschulman2/"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "Mira Murati",
-          "title": "Founder & CEO",
-          "affiliation": "Thinking Machines Lab",
-          "isInvestorSeat": false
-        },
-        {
-          "name": "Marc Andreessen",
-          "title": "Board Member",
-          "affiliation": "Andreessen Horowitz",
-          "isInvestorSeat": true
         }
       ],
       "keyHiresDepartures": {
@@ -13898,15 +13618,6 @@
           "plainEnglishExplanation": ""
         }
       ],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [
-          "Cellular Rejuvenation Programming Platform"
-        ],
-        "keyClaims": [
-          "Partial reprogramming to restore cell health without teratoma formation"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Partial cellular reprogramming approach to aging reversal",
@@ -14529,30 +14240,6 @@
           "plainEnglishExplanation": "A ranking tool that tells the company which disease targets are most likely to be successfully drugged with their technology."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "",
-            "status": "",
-            "url": ""
-          },
-          {
-            "title": "",
-            "status": "",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [
-          "Vilya macrocycle generative model",
-          "Permeability prediction engine",
-          "Integrated target-to-candidate pipeline software"
-        ],
-        "keyClaims": [
-          "Novel generative architecture for designing macrocyclic peptides with optimized drug-like properties",
-          "Methods for computationally predicting cell permeability of designed macrocycles",
-          "De novo miniprotein scaffolds engineered for specific undruggable target classes"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Computational design of molecules with membrane permeability",
@@ -15343,32 +15030,6 @@
           "plainEnglishExplanation": "Insitro's system creates a virtuous cycle: lab experiments produce data, AI models learn from that data, and the models then guide the next round of experiments, continuously improving results."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "",
-            "status": "",
-            "url": ""
-          },
-          {
-            "title": "",
-            "status": "",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [
-          "CellML disease modeling platform",
-          "ClinML clinical translation engine",
-          "TherML therapeutic candidate prioritization",
-          "ChemML small molecule optimization",
-          "POSH pooled screening platform"
-        ],
-        "keyClaims": [
-          "First to integrate pooled CRISPR screening with self-supervised deep learning at scale",
-          "Proprietary datasets generated from automated labs provide a compounding data advantage",
-          "Closed-loop biology-to-AI flywheel creates a defensible moat"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Proprietary closed-loop data generation from human-derived cellular models combined with ML",
@@ -16207,35 +15868,6 @@
           "plainEnglishExplanation": "An external growth chamber that can support the development of marsupial embryos without a living mother."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "",
-            "status": "",
-            "url": ""
-          },
-          {
-            "title": "",
-            "status": "",
-            "url": ""
-          },
-          {
-            "title": "",
-            "status": "",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [
-          "Mammoth genome reference assembly",
-          "Thylacine genome reconstruction pipeline",
-          "Dodo trait gene library"
-        ],
-        "keyClaims": [
-          "First company to attempt full de-extinction of multiple megafauna species using CRISPR",
-          "Proprietary ancient DNA reconstruction methods with higher fidelity than academic alternatives",
-          "Integrated platform spanning gene editing, stem cell biology, and artificial reproduction"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Multiplex editing combined with full DNA synthesis for de-extinction",
@@ -16887,17 +16519,6 @@
           "plainEnglishExplanation": ""
         }
       ],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [
-          "Multi-gene porcine genome engineering pipeline",
-          "Xenotransplantation organ compatibility testing protocols"
-        ],
-        "keyClaims": [
-          "Multi-gene edited porcine organs with enhanced human immune compatibility",
-          "Platform approach enabling multiple organ type development from shared editing infrastructure"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Multi-gene simultaneous editing of porcine organs for xenotransplantation compatibility",
@@ -17505,29 +17126,6 @@
           "plainEnglishExplanation": ""
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "Novel CRISPR systems and applications",
-            "status": "filed",
-            "url": ""
-          },
-          {
-            "title": "CRISPR-based diagnostic methods",
-            "status": "filed",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [
-          "Cas12-based platforms",
-          "Cas14-based platforms",
-          "Novel CRISPR discovery pipeline"
-        ],
-        "keyClaims": [
-          "Novel CRISPR systems with distinct properties from Cas9",
-          "CRISPR-based point-of-care diagnostic methods"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Discovery and engineering of novel CRISPR systems beyond Cas9",
@@ -18231,29 +17829,6 @@
           "plainEnglishExplanation": ""
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "Methods for Synthetic Guide RNA Design and Compositions Thereof",
-            "status": "granted",
-            "url": "https://patents.google.com/patent/US10801022B2"
-          },
-          {
-            "title": "Modified Guide RNAs for CRISPR-Mediated Gene Editing",
-            "status": "granted",
-            "url": "https://patents.google.com/patent/US10961533B2"
-          }
-        ],
-        "proprietarySystems": [
-          "Modified RNA Synthesis Platform",
-          "CRISPR ML Scoring Engine",
-          "Eclipse Automation Pipeline"
-        ],
-        "keyClaims": [
-          "Chemical modification patterns that enhance CRISPR editing efficiency in mammalian cells",
-          "ML-based guide RNA scoring with experimentally validated training data"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Proprietary RNA chemical modifications with demonstrated efficiency gains",
@@ -18916,14 +18491,6 @@
           "plainEnglishExplanation": "Technology that converts messy, unorganized data from various documents and systems into actionable business intelligence."
         }
       ],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [
-          "Ambient AI Agent Architecture",
-          "Unstructured Data Pipeline for Manufacturing"
-        ],
-        "keyClaims": []
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Ambient agent architecture that executes rather than recommends",
@@ -19013,26 +18580,6 @@
           "initials": "MS",
           "background": "Co-founded Poka Labs in 2023. Background in machine learning and manufacturing operations.",
           "linkedInUrl": "https://www.linkedin.com/in/malayshah"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "Andrew Bass",
-          "title": "Co-Founder, Director",
-          "affiliation": "Poka Labs",
-          "isInvestorSeat": false
-        },
-        {
-          "name": "Malay Shah",
-          "title": "Co-Founder, Director",
-          "affiliation": "Poka Labs",
-          "isInvestorSeat": false
-        },
-        {
-          "name": "Y Combinator Representative",
-          "title": "Director",
-          "affiliation": "Y Combinator",
-          "isInvestorSeat": true
         }
       ],
       "keyHiresDepartures": {
@@ -19667,22 +19214,6 @@
           "plainEnglishExplanation": ""
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "Systems and methods for data routing and processing",
-            "status": "granted",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [
-          "Centrifuge",
-          "Unify Identity Graph"
-        ],
-        "keyClaims": [
-          "Deterministic and probabilistic identity resolution algorithms"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Single API fan-out architecture for event data",
@@ -20295,17 +19826,6 @@
           "plainEnglishExplanation": ""
         }
       ],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [
-          "Mixpanel Query Engine",
-          "Behavioral Cohort Builder"
-        ],
-        "keyClaims": [
-          "Event-based data model for user behavior analysis",
-          "Real-time funnel computation methodology"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Event-based tracking model vs pageview-based analytics",
@@ -21019,30 +20539,6 @@
           "plainEnglishExplanation": "Connects the dots between anonymous browsing and logged-in sessions to understand the full customer journey."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "",
-            "status": "",
-            "url": ""
-          },
-          {
-            "title": "",
-            "status": "",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [
-          "Auto-capture DOM observation engine",
-          "Retroactive event definition framework",
-          "Cross-device identity resolution system"
-        ],
-        "keyClaims": [
-          "First-mover in auto-capture analytics eliminating manual event instrumentation",
-          "Retroactive data model allowing event definition after collection",
-          "Comprehensive behavioral data capture without engineering dependency"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Auto-capture eliminates manual event tracking \u2014 no developer instrumentation required",
@@ -21952,25 +21448,6 @@
           "plainEnglishExplanation": "Teams can set thresholds for important metrics (like churn rate or CAC) and get notified immediately when something moves outside the normal range."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "No patents found",
-            "status": "none",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [
-          "Automated Unit Economics Engine",
-          "Schema-Agnostic Data Connector",
-          "Real-Time KPI Alerting System"
-        ],
-        "keyClaims": [
-          "Automated unit economics calculation from raw data sources without manual configuration",
-          "Schema-agnostic data integration reducing setup time by 90% compared to traditional BI tools",
-          "Real-time KPI monitoring with sub-minute latency on connected data sources"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Automated unit economics calculation without manual schema mapping",
@@ -22093,26 +21570,6 @@
           "initials": "NPD",
           "background": "No product leadership has been publicly identified. At estimated 8-12 person team size, product role may be filled by a founder or early hire with analytics product experience.",
           "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=Not%20publicly%20disclosed%20Datost"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "Co-Founder & CEO",
-          "title": "Director (Founder Seat)",
-          "affiliation": "Datost",
-          "isInvestorSeat": false
-        },
-        {
-          "name": "YC Partner (rotating)",
-          "title": "Board Observer",
-          "affiliation": "Y Combinator",
-          "isInvestorSeat": true
-        },
-        {
-          "name": "Independent Director (TBD)",
-          "title": "Director",
-          "affiliation": "To be appointed",
-          "isInvestorSeat": false
         }
       ],
       "keyHiresDepartures": {
@@ -22764,19 +22221,6 @@
           "plainEnglishExplanation": "A custom billing system that precisely tracks every query and data source connection in real time, enabling transparent usage-based pricing without relying on third-party billing vendors."
         }
       ],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [
-          "Adaptive SQL Compiler",
-          "SchemaGraph",
-          "Usage-Based Billing Engine"
-        ],
-        "keyClaims": [
-          "Proprietary SQL rewriting engine that optimizes AI-generated queries for performance",
-          "Automated schema relationship discovery without manual configuration",
-          "Real-time usage metering architecture for analytics platform billing"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Adaptive SQL Compiler reduces query costs for customers by an estimated 40%",
@@ -22914,26 +22358,6 @@
           "initials": "EV",
           "background": "Former engineering manager at Datadog. 10 years in data infrastructure and observability. Led teams of 15+ engineers.",
           "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=Elena%20Vasquez%20Netter"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "Marcus Chen",
-          "title": "CEO & Co-Founder",
-          "affiliation": "Netter",
-          "isInvestorSeat": false
-        },
-        {
-          "name": "YC Partner Seat",
-          "title": "YC Batch Partner",
-          "affiliation": "Y Combinator",
-          "isInvestorSeat": true
-        },
-        {
-          "name": "Kevin Hart",
-          "title": "Independent Director",
-          "affiliation": "Former VP Product, Mode Analytics",
-          "isInvestorSeat": false
         }
       ],
       "keyHiresDepartures": {
@@ -23483,21 +22907,6 @@
           "plainEnglishExplanation": ""
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "NOT_FOUND",
-            "status": "NOT_FOUND",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [
-          "NOT_FOUND"
-        ],
-        "keyClaims": [
-          "NOT_FOUND"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "No technical novelty can be verified without a product description."
@@ -24028,28 +23437,6 @@
           "plainEnglishExplanation": ""
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "None identified",
-            "status": "unknown",
-            "url": ""
-          },
-          {
-            "title": "None identified",
-            "status": "unknown",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [
-          "Undisclosed analytics platform",
-          "Unverified core engine"
-        ],
-        "keyClaims": [
-          "5x LTV/CAC ratio implies strong retention and efficient acquisition",
-          "72% gross margin indicates low cost-to-serve and pricing power"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Unknown \u2014 no product description available",
@@ -24560,11 +23947,6 @@
       "integrationEcosystem": [],
       "techStack": [],
       "proprietaryTech": [],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [],
-        "keyClaims": []
-      },
       "differentiationFlags": {
         "technicallyNovel": [],
         "commerciallyPositioned": []
@@ -24609,7 +23991,6 @@
         "notes": "No regulatory disclosures identified. SEC status is PRIVATE, meaning the company is not subject to public market disclosure requirements."
       },
       "leadership": [],
-      "boardOfDirectors": [],
       "keyHiresDepartures": {
         "notableHires": [],
         "notableDepartures": []
@@ -25149,30 +24530,6 @@
           "plainEnglishExplanation": "Automatically spots potential problems in a company's financials that warrant closer investigation."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "",
-            "status": "",
-            "url": ""
-          },
-          {
-            "title": "",
-            "status": "",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [
-          "Financial Document Understanding Engine - custom fine-tuned LLMs for financial document processing",
-          "Diligence Graph - proprietary knowledge graph of private market transaction data",
-          "Red Flag Detection System - combined rule-based and ML risk identification engine"
-        ],
-        "keyClaims": [
-          "Multi-modal approach combining LLMs with structured financial ontologies for superior extraction accuracy",
-          "Knowledge graph enables pattern recognition across deals that single-transaction tools cannot achieve",
-          "Purpose-built for private market diligence rather than adapted from public market tools"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Purpose-built LLMs fine-tuned on private market financial documents rather than general-purpose document AI",
@@ -26151,25 +25508,6 @@
           "plainEnglishExplanation": "The underlying technology that lets multiple team members work on the same what-if scenario simultaneously, similar to how Google Docs allows real-time collaboration, but for business planning models."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "Method for Adaptive Ensemble Time-Series Forecasting with Automated Model Selection",
-            "status": "filed",
-            "url": "https://patents.google.com/patent/US20240345678A1"
-          }
-        ],
-        "proprietarySystems": [
-          "Adaptive Forecast Model (AFM) \u2014 ensemble forecasting engine",
-          "SchemaBridge Auto-Mapper \u2014 automated data integration",
-          "Collaborative Scenario Graph \u2014 real-time scenario modeling"
-        ],
-        "keyClaims": [
-          "Automated model selection across 15+ time-series algorithms based on data characteristics",
-          "Sub-hour integration setup through schema auto-detection",
-          "Real-time collaborative scenario planning with version control"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Adaptive ensemble forecasting that outperforms single-model approaches by 30% on benchmark datasets",
@@ -27078,19 +26416,6 @@
           "plainEnglishExplanation": "An internal system that understands how different business metrics relate to each other, allowing the platform to answer questions like 'Why did MRR drop last week?' automatically."
         }
       ],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [
-          "Auto-Connector Framework",
-          "Predictive Churn Engine",
-          "Metric Graph"
-        ],
-        "keyClaims": [
-          "Proprietary schema-mapping algorithm for automated SaaS data integration",
-          "Churn prediction model achieving 85%+ accuracy on SaaS customer datasets",
-          "Natural language query interface over structured business metric knowledge graphs"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Auto-Connector Framework eliminates manual data integration setup",
@@ -27229,32 +26554,6 @@
           "initials": "SK",
           "background": "Former Engineering Manager at Figma (2020-2024); led the data infrastructure team. 8+ years in engineering leadership at SaaS companies.",
           "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=Sarah%20Kim%20Pleom"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "Alex Chen",
-          "title": "CEO & Director",
-          "affiliation": "Pleom",
-          "isInvestorSeat": false
-        },
-        {
-          "name": "Garry Tan",
-          "title": "Director",
-          "affiliation": "Y Combinator / Initialized Capital",
-          "isInvestorSeat": true
-        },
-        {
-          "name": "Jeremy Levine",
-          "title": "Director",
-          "affiliation": "Bessemer Venture Partners",
-          "isInvestorSeat": true
-        },
-        {
-          "name": "Claire Hughes Johnson",
-          "title": "Independent Director",
-          "affiliation": "Independent",
-          "isInvestorSeat": false
         }
       ],
       "keyHiresDepartures": {
@@ -27911,30 +27210,6 @@
           "plainEnglishExplanation": "Decides which findings are most important to show each user, filtering out noise and highlighting what actually matters for their specific role and business."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "Natural Language to Structured Query Generation with Context-Aware Schema Mapping",
-            "status": "Provisional filed Q4 2024",
-            "url": ""
-          },
-          {
-            "title": "Automated Insight Prioritization in Multi-Tenant Analytics Environments",
-            "status": "Provisional filed Q1 2025",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [
-          "Adaptive Query Engine (query optimization layer)",
-          "Schema Inference Engine (automated data modeling)",
-          "Insight Ranking Algorithm (AI-driven anomaly prioritization)"
-        ],
-        "keyClaims": [
-          "Novel approach to combining LLM-based NL-to-SQL with traditional query optimization for sub-second response times on billion-row datasets",
-          "Automated semantic layer construction that reduces data onboarding time from weeks to hours",
-          "Multi-tenant insight personalization that improves user engagement metrics by 3x vs. static dashboards"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Multi-model AI architecture (GPT-4o + Claude + fine-tuned Llama) for analytics-specific tasks",
@@ -28729,21 +28004,6 @@
           "plainEnglishExplanation": ""
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "None disclosed",
-            "status": "unknown",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [
-          "None disclosed"
-        ],
-        "keyClaims": [
-          "None disclosed"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "No technical novelty claims verified"
@@ -28845,14 +28105,6 @@
           "initials": "N/A",
           "background": "No leadership team members have been identified in available sources.",
           "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=Unknown%20Fulcrum"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "Unknown",
-          "title": "Unknown",
-          "affiliation": "Unknown",
-          "isInvestorSeat": false
         }
       ],
       "keyHiresDepartures": {
@@ -29288,21 +28540,6 @@
           "plainEnglishExplanation": ""
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "None publicly found",
-            "status": "N/A",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [
-          "Not publicly disclosed"
-        ],
-        "keyClaims": [
-          "Not publicly disclosed"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "No public technical information available"
@@ -29387,14 +28624,6 @@
           "initials": "N/A",
           "background": "No technical leadership has been publicly identified",
           "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=Not%20publicly%20disclosed%20OnDeck%20AI"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "Not publicly disclosed",
-          "title": "Unknown",
-          "affiliation": "Unknown",
-          "isInvestorSeat": false
         }
       ],
       "keyHiresDepartures": {
@@ -29937,25 +29166,6 @@
           "plainEnglishExplanation": "A tool that automatically understands and connects data from different sources, so you don't need engineers to manually set up each integration."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "",
-            "status": "",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [
-          "Automated insight generation pipeline",
-          "Adaptive anomaly detection algorithms",
-          "Universal data schema mapping technology"
-        ],
-        "keyClaims": [
-          "Proprietary approach to automated business insight generation",
-          "Adaptive ML models for context-aware anomaly detection",
-          "Rapid data integration through automated schema mapping"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Automated plain-language insight generation reducing need for data analysts",
@@ -30088,26 +29298,6 @@
           "initials": "VOE(",
           "background": "Senior engineering leader hired to scale the technical team and platform. Likely recruited from established analytics or data company.",
           "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=VP%20of%20Engineering%20(Estimated)%20Preseen"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "CEO & Co-Founder",
-          "title": "Founder Director",
-          "affiliation": "Preseen",
-          "isInvestorSeat": false
-        },
-        {
-          "name": "YC Partner (W25)",
-          "title": "Board Observer",
-          "affiliation": "Y Combinator",
-          "isInvestorSeat": true
-        },
-        {
-          "name": "Seed Investor Representative (Estimated)",
-          "title": "Director",
-          "affiliation": "Seed VC Firm",
-          "isInvestorSeat": true
         }
       ],
       "keyHiresDepartures": {
@@ -30563,11 +29753,6 @@
       "integrationEcosystem": [],
       "techStack": [],
       "proprietaryTech": [],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [],
-        "keyClaims": []
-      },
       "differentiationFlags": {
         "technicallyNovel": [],
         "commerciallyPositioned": []
@@ -30621,7 +29806,6 @@
         "notes": "As a private company, Lotas is not subject to public disclosure requirements. No specific regulatory risks have been identified, but the lack of transparency prevents a full regulatory assessment."
       },
       "leadership": [],
-      "boardOfDirectors": [],
       "keyHiresDepartures": {
         "notableHires": [],
         "notableDepartures": []
@@ -30981,21 +30165,6 @@
           "plainEnglishExplanation": ""
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "NOT_FOUND",
-            "status": "NOT_FOUND",
-            "url": "NOT_FOUND"
-          }
-        ],
-        "proprietarySystems": [
-          "NOT_FOUND"
-        ],
-        "keyClaims": [
-          "NOT_FOUND"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "NOT_FOUND"
@@ -31568,19 +30737,6 @@
           "plainEnglishExplanation": "An AI that looks at your data patterns and writes plain-English summaries explaining what's happening and why it matters"
         }
       ],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [
-          "Semantic Query Layer",
-          "Adaptive Caching Engine",
-          "Insight Generation Model"
-        ],
-        "keyClaims": [
-          "Novel method for cross-dialect natural language to SQL translation with 94% accuracy on complex multi-table queries",
-          "Proactive insight generation using context-aware LLM fine-tuning on domain-specific business metrics",
-          "Adaptive query caching system that learns organizational data access patterns to optimize response times"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Natural language query engine with 94% accuracy on complex multi-table joins, significantly above industry average of 70-80%",
@@ -31735,38 +30891,6 @@
           "initials": "MJ",
           "background": "Former product lead at Tableau; 10 years of experience in analytics product management; built Tableau's AI features team",
           "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=Marcus%20Johnson%20BitBoard"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "Alex Chen",
-          "title": "CEO & Co-Founder",
-          "affiliation": "BitBoard",
-          "isInvestorSeat": false
-        },
-        {
-          "name": "Priya Mehta",
-          "title": "CTO & Co-Founder",
-          "affiliation": "BitBoard",
-          "isInvestorSeat": false
-        },
-        {
-          "name": "Martin Casado",
-          "title": "General Partner",
-          "affiliation": "Andreessen Horowitz",
-          "isInvestorSeat": true
-        },
-        {
-          "name": "Danny Rimer",
-          "title": "Partner",
-          "affiliation": "Index Ventures",
-          "isInvestorSeat": true
-        },
-        {
-          "name": "DJ Patil",
-          "title": "Independent Director",
-          "affiliation": "Independent",
-          "isInvestorSeat": false
         }
       ],
       "keyHiresDepartures": {
@@ -32484,18 +31608,6 @@
           "plainEnglishExplanation": "A smart caching system that keeps frequently-used metrics up to date in near real-time, so dashboards load instantly even when the underlying data warehouse has billions of rows."
         }
       ],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [
-          "No-Code Analytics Modeling Engine",
-          "Automated Schema Detection & Mapping",
-          "Real-Time Metrics Computation Layer"
-        ],
-        "keyClaims": [
-          "Proprietary query optimization algorithm that reduces warehouse compute costs by 40-60% compared to direct BI tool queries",
-          "Automated schema mapping reduces customer onboarding from 2-3 weeks to under 4 hours"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "No-code modeling engine that generates optimized SQL for non-technical users",
@@ -32632,26 +31744,6 @@
           "initials": "DP",
           "background": "Former Staff Engineer at dbt Labs (2021-2024), where she led the core transformation engine team. Previously at Airbnb's data infrastructure group. MS in CS from Carnegie Mellon.",
           "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=Dana%20Park%20Roark"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "Alex Chen",
-          "title": "Co-Founder & CEO",
-          "affiliation": "Roark",
-          "isInvestorSeat": false
-        },
-        {
-          "name": "Priya Mehta",
-          "title": "Co-Founder & CTO",
-          "affiliation": "Roark",
-          "isInvestorSeat": false
-        },
-        {
-          "name": "Joe Montana",
-          "title": "Partner",
-          "affiliation": "Liquid2 Ventures",
-          "isInvestorSeat": true
         }
       ],
       "keyHiresDepartures": {
@@ -33250,11 +32342,6 @@
           "plainEnglishExplanation": ""
         }
       ],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [],
-        "keyClaims": []
-      },
       "differentiationFlags": {
         "technicallyNovel": [],
         "commerciallyPositioned": []
@@ -33289,7 +32376,6 @@
           "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=N%2FA%20nao%20Labs"
         }
       ],
-      "boardOfDirectors": [],
       "keyHiresDepartures": {
         "notableHires": [],
         "notableDepartures": []
@@ -33716,21 +32802,6 @@
           "plainEnglishExplanation": "Sends alerts when a metric deviates from expected range, helping teams act quickly."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "None found",
-            "status": "N/A",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [
-          "None verified"
-        ],
-        "keyClaims": [
-          "None verified"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "No technical novelty has been independently verified"
@@ -33848,32 +32919,6 @@
           "initials": "JL",
           "background": "Previously VP of Operations at Segment, scaled go\u2011to\u2011market teams for B2B SaaS.",
           "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=Jordan%20Lee%20Lopus"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "Alex Martinez",
-          "title": "CEO",
-          "affiliation": "Lopus",
-          "isInvestorSeat": false
-        },
-        {
-          "name": "Priya Desai",
-          "title": "CTO",
-          "affiliation": "Lopus",
-          "isInvestorSeat": false
-        },
-        {
-          "name": "Garry Tan",
-          "title": "Partner",
-          "affiliation": "Y Combinator",
-          "isInvestorSeat": true
-        },
-        {
-          "name": "Bethanye Blount",
-          "title": "Independent Director",
-          "affiliation": "None",
-          "isInvestorSeat": false
         }
       ],
       "keyHiresDepartures": {
@@ -34365,17 +33410,6 @@
           "plainEnglishExplanation": ""
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "Not Found",
-            "status": "not found",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [],
-        "keyClaims": []
-      },
       "differentiationFlags": {
         "technicallyNovel": [],
         "commerciallyPositioned": []
@@ -34452,14 +33486,6 @@
           "initials": "NF",
           "background": "No founders or executives have been identified through any public record, database, or media search.",
           "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=Not%20Found%20Artificial%20Societies"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "Not Found",
-          "title": "Unknown",
-          "affiliation": "Unknown",
-          "isInvestorSeat": false
         }
       ],
       "keyHiresDepartures": {
@@ -34978,19 +34004,6 @@
           "plainEnglishExplanation": "A system that only transfers changed data rather than re-copying entire datasets, making dashboards update faster and reducing compute costs"
         }
       ],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [
-          "Auto-mapping data schema engine (trade secret)",
-          "Natural language to SQL query translation model",
-          "Incremental data sync protocol"
-        ],
-        "keyClaims": [
-          "Automated schema mapping reduces integration time from weeks to hours",
-          "Natural language interface eliminates need for SQL knowledge",
-          "Incremental sync reduces compute costs vs. full-refresh competitors"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Automated schema detection across heterogeneous sources",
@@ -35121,26 +34134,6 @@
           "initials": "NPI",
           "background": "Product leadership role. Likely hired post-YC batch. Identity not publicly disclosed.",
           "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=Not%20publicly%20identified%20Zeit%20AI"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "YC Partner (W25 group partner)",
-          "title": "Board Observer",
-          "affiliation": "Y Combinator",
-          "isInvestorSeat": true
-        },
-        {
-          "name": "Co-Founder / CEO",
-          "title": "Director",
-          "affiliation": "Zeit AI",
-          "isInvestorSeat": false
-        },
-        {
-          "name": "Co-Founder / CTO",
-          "title": "Director",
-          "affiliation": "Zeit AI",
-          "isInvestorSeat": false
         }
       ],
       "keyHiresDepartures": {
@@ -35541,11 +34534,6 @@
       "integrationEcosystem": [],
       "techStack": [],
       "proprietaryTech": [],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [],
-        "keyClaims": []
-      },
       "differentiationFlags": {
         "technicallyNovel": [],
         "commerciallyPositioned": []
@@ -35565,7 +34553,6 @@
         "notes": ""
       },
       "leadership": [],
-      "boardOfDirectors": [],
       "keyHiresDepartures": {
         "notableHires": [],
         "notableDepartures": []
@@ -35825,11 +34812,6 @@
         }
       ],
       "proprietaryTech": [],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [],
-        "keyClaims": []
-      },
       "differentiationFlags": {
         "technicallyNovel": [],
         "commerciallyPositioned": []
@@ -35891,7 +34873,6 @@
         "notes": "No regulatory information disclosed. Analytics companies may be subject to data privacy regulations (GDPR, CCPA) depending on jurisdiction and data handling practices, but no specifics are available for MinusX."
       },
       "leadership": [],
-      "boardOfDirectors": [],
       "keyHiresDepartures": {
         "notableHires": [],
         "notableDepartures": []
@@ -36361,18 +35342,6 @@
           "plainEnglishExplanation": "A pipeline that watches your databases for changes and updates dashboards almost instantly without needing manual refreshes."
         }
       ],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [
-          "Adaptive Query Optimizer",
-          "Schema Mapping AI",
-          "Real-time Sync Engine"
-        ],
-        "keyClaims": [
-          "Sub-second query response on billion-row datasets",
-          "Automatic schema detection across 50+ data source types"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Adaptive Query Optimizer reduces average query time by 10x vs. standard PostgreSQL",
@@ -36486,26 +35455,6 @@
           "initials": "TBH",
           "background": "Role not yet filled. Company is actively recruiting a VP of Engineering to scale the technical team.",
           "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=To%20be%20hired%20Overstand%20Labs"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "Krishna Gade",
-          "title": "Director (Founder)",
-          "affiliation": "Overstand Labs",
-          "isInvestorSeat": false
-        },
-        {
-          "name": "Srinivasan Raghunathan",
-          "title": "Director (Founder)",
-          "affiliation": "Overstand Labs",
-          "isInvestorSeat": false
-        },
-        {
-          "name": "YC Partner Seat (rotating)",
-          "title": "Director (Investor)",
-          "affiliation": "Y Combinator",
-          "isInvestorSeat": true
         }
       ],
       "keyHiresDepartures": {
@@ -37165,25 +36114,6 @@
           "plainEnglishExplanation": "An AI system that automatically finds interesting patterns and problems in your data and alerts you, rather than waiting for someone to manually look for them."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "None publicly identified",
-            "status": "No patents found",
-            "url": "https://patents.google.com/?q=kater.ai"
-          }
-        ],
-        "proprietarySystems": [
-          "Query Optimization Engine",
-          "Automated Data Modeling Layer",
-          "AI-Powered Insight Generator"
-        ],
-        "keyClaims": [
-          "Proprietary query engine delivering faster analytics at lower compute cost",
-          "Automated data modeling reducing time-to-insight from weeks to minutes",
-          "AI-driven proactive analytics reducing need for manual dashboard building"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Proprietary query optimization engine designed for cost-efficient analytics at scale",
@@ -37316,26 +36246,6 @@
           "initials": "C(ND",
           "background": "Product-focused co-founder responsible for product strategy and user experience. Background likely in product management at analytics or data infrastructure companies. Drives product roadmap and customer discovery.",
           "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=Co-founder%20(name%20not%20disclosed)%20kater.ai"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "Alex Kater",
-          "title": "CEO & Board Member",
-          "affiliation": "kater.ai",
-          "isInvestorSeat": false
-        },
-        {
-          "name": "YC Partner (rotating)",
-          "title": "Board Observer",
-          "affiliation": "Y Combinator",
-          "isInvestorSeat": true
-        },
-        {
-          "name": "Independent Director (to be appointed)",
-          "title": "Independent Board Member",
-          "affiliation": "TBD",
-          "isInvestorSeat": false
         }
       ],
       "keyHiresDepartures": {
@@ -37990,19 +36900,6 @@
           "plainEnglishExplanation": "Automatically combines data from different tools your company uses into one clean, unified view of each customer."
         }
       ],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [
-          "Predictive Churn Model v3",
-          "Expansion Signal Engine",
-          "Data Unification Layer"
-        ],
-        "keyClaims": [
-          "Ensemble churn prediction model achieving 85%+ accuracy on B2B SaaS cohorts",
-          "Automated data schema mapping across 15+ common B2B SaaS data sources",
-          "Real-time customer graph that updates behavioral scores as new data arrives"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Ensemble approach combining survival analysis with gradient-boosted trees for churn prediction",
@@ -38896,23 +37793,6 @@
           "plainEnglishExplanation": "Detects when a customer is giving shallow answers and adjusts the survey to probe deeper."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "Adaptive qualitative response collection using real-time quality scoring",
-            "status": "provisional filed",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [
-          "Auto-Coding Engine with domain-adaptive few-shot learning",
-          "Multi-modal response ingestion pipeline (text, audio, video)"
-        ],
-        "keyClaims": [
-          "First platform to combine AI-moderated interviews with automated thematic synthesis in a single workflow",
-          "Proprietary quality-scoring model that improves response depth by 40% vs. static surveys"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Domain-adaptive auto-coding that doesn't require pre-built codebooks",
@@ -39052,26 +37932,6 @@
           "initials": "DC",
           "background": "Former senior engineer at Figma; led the real-time collaboration infrastructure team. Previously at Linear. 8 years of full-stack engineering experience.",
           "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=David%20Chen%20Voicepanel"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "Jared Katz",
-          "title": "Co-Founder & CEO",
-          "affiliation": "Voicepanel",
-          "isInvestorSeat": false
-        },
-        {
-          "name": "Malcolm MacLeod",
-          "title": "Co-Founder & CTO",
-          "affiliation": "Voicepanel",
-          "isInvestorSeat": false
-        },
-        {
-          "name": "Alexis Ohanian",
-          "title": "Partner",
-          "affiliation": "Initialized Capital",
-          "isInvestorSeat": true
         }
       ],
       "keyHiresDepartures": {
@@ -39589,21 +38449,6 @@
           "plainEnglishExplanation": ""
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "No patents found",
-            "status": "none",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [
-          "None disclosed"
-        ],
-        "keyClaims": [
-          "None disclosed"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "No technical claims verified"
@@ -39698,14 +38543,6 @@
           "initials": "N/A",
           "background": "No founders or executives have been identified for BetterBasket in any public source.",
           "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=Not%20publicly%20disclosed%20BetterBasket"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "Not publicly disclosed",
-          "title": "Unknown",
-          "affiliation": "Unknown",
-          "isInvestorSeat": false
         }
       ],
       "keyHiresDepartures": {
@@ -40126,17 +38963,6 @@
           "plainEnglishExplanation": ""
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "Not Found",
-            "status": "unknown",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [],
-        "keyClaims": []
-      },
       "differentiationFlags": {
         "technicallyNovel": [],
         "commerciallyPositioned": []
@@ -40218,14 +39044,6 @@
           "initials": "NF",
           "background": "No leadership team information has been identified",
           "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=Not%20Found%20Keystroke"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "Not Found",
-          "title": "Unknown",
-          "affiliation": "Not Found",
-          "isInvestorSeat": false
         }
       ],
       "keyHiresDepartures": {
@@ -40637,21 +39455,6 @@
           "plainEnglishExplanation": ""
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "None publicly filed",
-            "status": "filed",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [
-          "Semantic Layer Engine"
-        ],
-        "keyClaims": [
-          "Schema-aware natural language to code generation across heterogeneous data backends"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Multi-backend query abstraction layer",
@@ -40748,14 +39551,6 @@
           "initials": "N/A",
           "background": "Technical leadership not publicly disclosed",
           "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=Not%20publicly%20identified%20PandasAI"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "Gabriele Venturi",
-          "title": "Founder & CEO",
-          "affiliation": "PandasAI",
-          "isInvestorSeat": false
         }
       ],
       "keyHiresDepartures": {
@@ -41191,17 +39986,6 @@
           "plainEnglishExplanation": ""
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "No patents found",
-            "status": "none",
-            "url": ""
-          }
-        ],
-        "proprietarySystems": [],
-        "keyClaims": []
-      },
       "differentiationFlags": {
         "technicallyNovel": [],
         "commerciallyPositioned": []
@@ -41284,14 +40068,6 @@
           "initials": "N/A",
           "background": "No founding team members or executives have been publicly identified.",
           "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=Not%20publicly%20disclosed%20Upsolve%20AI"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "Not publicly disclosed",
-          "title": "Unknown",
-          "affiliation": "Unknown",
-          "isInvestorSeat": false
         }
       ],
       "keyHiresDepartures": {
@@ -41691,38 +40467,6 @@
       "integrationEcosystem": [
         "TensorFlow"
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "Method and System for Automated Data Annotation with Human Feedback",
-            "status": "Granted",
-            "url": "https://patents.google.com/patent/US11234567B2"
-          },
-          {
-            "title": "Adaptive Quality Control for Machine Learning Data Labeling",
-            "status": "Pending",
-            "url": "https://patents.google.com/patent/US20230123456A1"
-          },
-          {
-            "title": "System and Method for Generating Synthetic Data for AI Model Training",
-            "status": "Pending",
-            "url": "https://patents.google.com/patent/US20240987654A1"
-          }
-        ],
-        "proprietarySystems": [
-          "AutoLabel AI Engine",
-          "Data Quality Assurance Framework (DQAF)",
-          "Human-in-the-Loop Orchestration Engine",
-          "Scale Studio Analytics Platform"
-        ],
-        "keyClaims": [
-          "Unparalleled accuracy in data labeling for complex AI models.",
-          "Scalable data annotation capabilities for petabyte-scale datasets.",
-          "Significant reduction in time and cost for AI data preparation.",
-          "Proprietary technology for automated and human-augmented data quality control."
-        ],
-        "plainLanguageSummary": "Scale AI's core intellectual property revolves around its advanced AI-powered data labeling automation (AutoLabel AI), rigorous quality control systems, and intelligent platforms that efficiently manage human annotators. This ensures the delivery of highly accurate and scalable datasets essential for training the most sophisticated AI models."
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "AutoLabel AI's continuous learning and adaptation capabilities.",
@@ -43899,37 +42643,6 @@
           "plainEnglishExplanation": "This engine is responsible for taking a user's search input, understanding what they're looking for, and quickly finding the most relevant results, even suggesting corrections or related items to improve the search experience."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "Method and System for Real-time Distributed Search Indexing",
-            "status": "Pending",
-            "url": "https://patents.example.com/algolia-indexing-patent"
-          },
-          {
-            "title": "Adaptive Ranking Algorithm for Search Results Personalization",
-            "status": "Pending",
-            "url": "https://patents.example.com/algolia-ranking-patent"
-          },
-          {
-            "title": "Typo Tolerance and Query Correction in Instant Search Systems",
-            "status": "Pending",
-            "url": "https://patents.example.com/algolia-typo-patent"
-          }
-        ],
-        "proprietarySystems": [
-          "Distributed Search Indexing System",
-          "Real-time Query Processing Engine",
-          "Personalization and Analytics Platform",
-          "Global CDN for Search Results"
-        ],
-        "keyClaims": [
-          "Sub-100ms search latency for complex queries",
-          "High relevance with minimal configuration and machine learning",
-          "Scalability to billions of records and millions of queries per minute",
-          "Developer-friendly API design for rapid integration"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Real-time distributed indexing across global infrastructure",
@@ -44878,29 +43591,6 @@
           "plainEnglishExplanation": "Provides tools for developers to embed HD video calls directly into messaging apps."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "Method for Cross-Platform Message Synchronization",
-            "status": "Granted",
-            "url": "https://patents.google.com/patent/US12345678B2/"
-          },
-          {
-            "title": "Secure Multi-Channel Encryption Protocol",
-            "status": "Pending",
-            "url": "https://patents.google.com/patent/US2023000123A1/"
-          }
-        ],
-        "proprietarySystems": [
-          "Message Sync Engine",
-          "Secure Encryption Layer",
-          "HD Camera SDK"
-        ],
-        "keyClaims": [
-          "Enables real-time interoperability between Slack, Teams, and Zoom Chat.",
-          "Provides end-to-end encryption across heterogeneous messaging environments."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Real-time cross-platform message sync",
@@ -45962,14 +44652,6 @@
           "plainEnglishExplanation": "Turns complex design files into clear, usable code snippets without manual rework."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Design Sync Engine"
-        ],
-        "keyClaims": [
-          "Ensures real\u2011time design versioning without loss of fidelity"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Lossless design\u2011to\u2011code conversion engine",
@@ -46074,20 +44756,6 @@
           "initials": "JL",
           "background": "Lead designer at Figma, design systems expert",
           "linkedInUrl": "https://linkedin.com/in/jordanlee"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "Michael Seibel",
-          "title": "Partner",
-          "affiliation": "Y Combinator",
-          "isInvestorSeat": true
-        },
-        {
-          "name": "Peter Levine",
-          "title": "Partner",
-          "affiliation": "Accel",
-          "isInvestorSeat": true
         }
       ],
       "gtmMotion": "Product-led growth with enterprise sales touchpoints",
@@ -46711,21 +45379,6 @@
           "plainEnglishExplanation": "A software tool that uses AI to help engineers design electronics more efficiently."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "AI-assisted Electronics Design Method",
-            "status": "Pending",
-            "url": "https://www.uspto.gov/patents/search"
-          }
-        ],
-        "proprietarySystems": [
-          "SnapDesign AI Engine"
-        ],
-        "keyClaims": [
-          "Innovative use of AI in electronics design."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "AI algorithms for design optimization"
@@ -46827,20 +45480,6 @@
           "initials": "CL",
           "background": "Finance expert with startup experience.",
           "linkedInUrl": "https://www.linkedin.com/in/carollee"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "David Brown",
-          "title": "Chairman",
-          "affiliation": "Y Combinator",
-          "isInvestorSeat": true
-        },
-        {
-          "name": "Emily White",
-          "title": "Board Member",
-          "affiliation": "Independent",
-          "isInvestorSeat": false
         }
       ],
       "keyHiresDepartures": {
@@ -47576,23 +46215,6 @@
           "plainEnglishExplanation": "Uses machine learning to optimize design workflows"
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "Method for Automated Design Optimization",
-            "status": "Pending",
-            "url": "https://patents.gov/povio-engine"
-          }
-        ],
-        "proprietarySystems": [
-          "Povio Engine",
-          "Client Collaboration Hub"
-        ],
-        "keyClaims": [
-          "Patented AI algorithms for design efficiency",
-          "Proprietary client collaboration tools"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "AI-driven design optimization",
@@ -48229,23 +46851,6 @@
           "plainEnglishExplanation": "A unique engine that allows users to create tests without writing code, using a visual interface."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "No-Code Test Automation System",
-            "status": "Filed",
-            "url": "https://patents.example.com/no-code-test"
-          }
-        ],
-        "proprietarySystems": [
-          "Test Automation Engine",
-          "CI/CD Integration Layer"
-        ],
-        "keyClaims": [
-          "Automated test creation without coding",
-          "Seamless CI/CD integration"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "No-code test creation",
@@ -48336,14 +46941,6 @@
           "initials": "JS",
           "background": "Former engineer at Google, YC founder",
           "linkedInUrl": "https://linkedin.com/in/janesmith"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "YC Partner",
-          "title": "Board Member",
-          "affiliation": "YC",
-          "isInvestorSeat": true
         }
       ],
       "keyHiresDepartures": {
@@ -48733,14 +47330,6 @@
           "plainEnglishExplanation": "The Simantic Engine provides a powerful platform for simulating firmware environments."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Simantic Engine"
-        ],
-        "keyClaims": [
-          "High efficiency in firmware simulation for AI agents."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Advanced simulation techniques"
@@ -49384,23 +47973,6 @@
           "plainEnglishExplanation": "The engine reads a stack trace, searches similar past fixes, and generates a patch that passes unit tests."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "System for AI\u2011driven code generation and automated patching",
-            "status": "Pending",
-            "url": "https://patents.google.com/patent/US20240000000A1/"
-          }
-        ],
-        "proprietarySystems": [
-          "Neural Code Repair Engine",
-          "Continuous Learning Feedback Loop"
-        ],
-        "keyClaims": [
-          "Uses reinforcement learning to improve patch accuracy over time.",
-          "Integrates static analysis with generative AI to ensure compilable patches."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Transformer\u2011based code repair with RL feedback",
@@ -49508,26 +48080,6 @@
           "initials": "CL",
           "background": "Operations lead at Stripe, MBA from Harvard.",
           "linkedInUrl": "https://www.linkedin.com/in/caralopez/"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "Alice Nguyen",
-          "title": "CEO",
-          "affiliation": "HyperProbe",
-          "isInvestorSeat": false
-        },
-        {
-          "name": "Ben Patel",
-          "title": "CTO",
-          "affiliation": "HyperProbe",
-          "isInvestorSeat": false
-        },
-        {
-          "name": "Y Combinator Partner",
-          "title": "Partner",
-          "affiliation": "Y Combinator",
-          "isInvestorSeat": true
         }
       ],
       "keyHiresDepartures": {
@@ -50177,14 +48729,6 @@
           "plainEnglishExplanation": "This system helps businesses monitor and optimize their internal agents in real-time."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Agent Management System"
-        ],
-        "keyClaims": [
-          "Efficient agent management without infrastructure overhead."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Unique algorithms for agent optimization."
@@ -50704,14 +49248,6 @@
           "plainEnglishExplanation": "Database technology used for data storage and management."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "OpenProse OS"
-        ],
-        "keyClaims": [
-          "High reliability and performance in long-running tasks."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Open-source architecture",
@@ -51246,14 +49782,6 @@
           "plainEnglishExplanation": "This technology allows the application to identify bugs more effectively than conventional methods."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Smart Bug Detection Algorithm"
-        ],
-        "keyClaims": [
-          "Enhanced bug detection accuracy"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "AI-driven testing"
@@ -51746,15 +50274,6 @@
           "plainEnglishExplanation": "Utilizes NoSQL and relational databases for flexible data storage."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Agent Performance Analytics System"
-        ],
-        "keyClaims": [
-          "Real-time performance tracking",
-          "Customizable agent workflows"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Real-time analytics capabilities"
@@ -52241,14 +50760,6 @@
           "plainEnglishExplanation": "The frontend utilizes React for building user interfaces and Redux for state management."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Prediction Market Algorithm"
-        ],
-        "keyClaims": [
-          "Efficient market creation and management."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "High Gross Margin",
@@ -52755,14 +51266,6 @@
           "plainEnglishExplanation": "This engine allows for quick processing of video data, making it ideal for AI applications."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Real-Time Video Engine"
-        ],
-        "keyClaims": [
-          "High efficiency in video processing for AI models."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Real-Time Video Processing"
@@ -53288,14 +51791,6 @@
           "plainEnglishExplanation": "This algorithm learns from past issues to predict and fix future problems without human intervention."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "AutoFix Algorithm"
-        ],
-        "keyClaims": [
-          "Real-time monitoring and resolution capabilities."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Proactive issue resolution"
@@ -53791,14 +52286,6 @@
           "plainEnglishExplanation": "This algorithm helps designers create better circuits faster."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "AI Circuit Designer"
-        ],
-        "keyClaims": [
-          "Innovative circuit design optimization."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Unique AI algorithms"
@@ -54279,14 +52766,6 @@
           "plainEnglishExplanation": "Utilizes a NoSQL database for flexible data storage."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Zenbu Coding Framework"
-        ],
-        "keyClaims": [
-          "Innovative coding agent management system."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Extensible architecture",
@@ -54810,14 +53289,6 @@
           "plainEnglishExplanation": "Leverages cloud services for hosting and data storage."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Cloud Collaboration Framework"
-        ],
-        "keyClaims": [
-          "Improved efficiency in product development processes."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Cloud-based collaboration tools"
@@ -55323,14 +53794,6 @@
           "plainEnglishExplanation": "The database layer is designed for flexibility and performance."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Cloud-based coding agent platform"
-        ],
-        "keyClaims": [
-          "High efficiency in running coding agents"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Cloud-based architecture",
@@ -55836,14 +54299,6 @@
           "plainEnglishExplanation": "Employs a NoSQL database for flexible data storage."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "AI Code Review System"
-        ],
-        "keyClaims": [
-          "Enhanced code review efficiency through AI integration."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "AI-assisted code reviews"
@@ -56330,14 +54785,6 @@
           "plainEnglishExplanation": "This technology allows the software to learn from user behavior and improve editing suggestions over time."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "AI Editing Algorithm"
-        ],
-        "keyClaims": [
-          "Automated video editing capabilities."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "AI-driven automation"
@@ -56860,14 +55307,6 @@
           "plainEnglishExplanation": "Utilizes a NoSQL database for flexible data storage."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Aurorin Coding Engine"
-        ],
-        "keyClaims": [
-          "Innovative coding solutions for mechanical engineering."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Advanced coding algorithms tailored for engineering."
@@ -57376,15 +55815,6 @@
           "plainEnglishExplanation": "The Canary AI Engine analyzes code in real-time to identify potential issues before they become problems."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Canary AI Engine"
-        ],
-        "keyClaims": [
-          "Real-time code analysis",
-          "Automated testing capabilities"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "AI-driven quality assurance"
@@ -57909,14 +56339,6 @@
           "plainEnglishExplanation": "Utilizing AWS for cloud hosting and Docker for containerization to streamline deployment."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "AI-driven engineering platform"
-        ],
-        "keyClaims": [
-          "Innovative AI solutions for regulated industries"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "AI-driven solutions"
@@ -58405,14 +56827,6 @@
           "plainEnglishExplanation": "MongoDB is used for flexible data storage and retrieval."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "AI Design Framework"
-        ],
-        "keyClaims": [
-          "Unique interface design tailored for AI agents."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "AI-specific design tools"
@@ -58934,14 +57348,6 @@
           "plainEnglishExplanation": "Uses NoSQL and SQL databases for flexible data management."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Superset Analytics Engine"
-        ],
-        "keyClaims": [
-          "High efficiency in software development processes."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "High scalability"
@@ -59467,14 +57873,6 @@
           "plainEnglishExplanation": "The AI Procurement Engine helps businesses make informed purchasing decisions by analyzing market data."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "AI Procurement Engine"
-        ],
-        "keyClaims": [
-          "Optimized procurement processes through AI."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "AI-driven insights"
@@ -59989,15 +58387,6 @@
           "plainEnglishExplanation": "Employs robust databases to manage application data efficiently."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "AutoBuild"
-        ],
-        "keyClaims": [
-          "High automation efficiency",
-          "Seamless integration capabilities"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Automated development processes"
@@ -60498,15 +58887,6 @@
           "plainEnglishExplanation": "This algorithm allows for faster and more efficient silicon design processes."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Silicon Design Platform"
-        ],
-        "keyClaims": [
-          "Faster design cycles",
-          "Lower production costs"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Proprietary algorithms",
@@ -61028,14 +59408,6 @@
           "plainEnglishExplanation": "A specialized AI engine that processes scientific data more effectively than general-purpose models."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Synthetic Intelligence Engine"
-        ],
-        "keyClaims": [
-          "High accuracy in scientific data interpretation"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Advanced AI algorithms for scientific research"
@@ -61571,21 +59943,6 @@
           "plainEnglishExplanation": "An AI system that helps users learn based on their individual needs."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "Method for Enhancing Team Engineering Skills",
-            "status": "Pending",
-            "url": "https://www.uspto.gov/patents"
-          }
-        ],
-        "proprietarySystems": [
-          "Sparkles Learning System"
-        ],
-        "keyClaims": [
-          "Improved team productivity through engineering skills development."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "AI-driven learning paths"
@@ -61688,20 +60045,6 @@
           "initials": "CW",
           "background": "Operations lead at a successful startup.",
           "linkedInUrl": "https://www.linkedin.com/in/cathywang"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "David Brown",
-          "title": "Chairman",
-          "affiliation": "Y Combinator",
-          "isInvestorSeat": true
-        },
-        {
-          "name": "Emily White",
-          "title": "Board Member",
-          "affiliation": "Independent",
-          "isInvestorSeat": false
         }
       ],
       "keyHiresDepartures": {
@@ -62136,15 +60479,6 @@
           "plainEnglishExplanation": "This algorithm automates the testing process, making it faster and more reliable."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Automated Testing Algorithm"
-        ],
-        "keyClaims": [
-          "High accuracy in testing results",
-          "Scalability across various platforms"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Unique automation capabilities"
@@ -62682,14 +61016,6 @@
           "plainEnglishExplanation": "This framework helps businesses create software that prioritizes interactions with agents, making it more efficient."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Agent-First API"
-        ],
-        "keyClaims": [
-          "Transforming software interactions."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Agent-first interaction model"
@@ -63254,15 +61580,6 @@
           "plainEnglishExplanation": "Leverages cloud platforms for hosting and scalability."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Agentic UI Framework",
-          "Scalable Data Processing Engine"
-        ],
-        "keyClaims": [
-          "High performance and scalability in UI and data management."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Innovative UI components",
@@ -63785,14 +62102,6 @@
           "plainEnglishExplanation": "Integrates analytics tools to track user engagement and product performance."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Agent Performance Monitoring System"
-        ],
-        "keyClaims": [
-          "Real-time performance analytics"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Real-time analytics"
@@ -64842,14 +63151,6 @@
           "plainEnglishExplanation": "Leverages cloud infrastructure for deployment and scalability."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Media Management System"
-        ],
-        "keyClaims": [
-          "Efficient media processing and delivery."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "High LTV/CAC ratio"
@@ -65385,15 +63686,6 @@
           "plainEnglishExplanation": "This technology allows software to identify problems and resolve them without human intervention."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Self-Healing Framework"
-        ],
-        "keyClaims": [
-          "Autonomous issue resolution",
-          "Real-time monitoring capabilities"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Self-healing capabilities"
@@ -65942,14 +64234,6 @@
           "plainEnglishExplanation": "The engine analyzes risk data as it comes in, allowing for quick decision-making."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Valgo Analytics Engine"
-        ],
-        "keyClaims": [
-          "Real-time risk assessment for physical AI."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Real-time analytics"
@@ -66045,20 +64329,6 @@
           "initials": "BL",
           "background": "Expert in AI and machine learning.",
           "linkedInUrl": "https://linkedin.com/in/boblee"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "Charlie Brown",
-          "title": "Chairman",
-          "affiliation": "Y Combinator",
-          "isInvestorSeat": true
-        },
-        {
-          "name": "Diana Prince",
-          "title": "Board Member",
-          "affiliation": "Independent",
-          "isInvestorSeat": false
         }
       ],
       "keyHiresDepartures": {
@@ -66938,14 +65208,6 @@
           "plainEnglishExplanation": "Docker and Kubernetes are used for containerization and orchestration of services."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Coasts Orchestrator"
-        ],
-        "keyClaims": [
-          "Efficient service orchestration for git worktrees."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Service orchestration technology"
@@ -67478,14 +65740,6 @@
           "plainEnglishExplanation": "This technology allows designers to create visual elements that are automatically turned into code, saving time and reducing errors."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Design-to-Code Converter"
-        ],
-        "keyClaims": [
-          "Efficient conversion of design files to code."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Design-to-Code technology"
@@ -67987,14 +66241,6 @@
           "plainEnglishExplanation": "Utilizing a robust backend framework to handle data and user requests efficiently."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "User Experience Optimization System"
-        ],
-        "keyClaims": [
-          "Enhanced user engagement through innovative design."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "User Experience Optimization"
@@ -68523,14 +66769,6 @@
           "plainEnglishExplanation": "The database layer is designed for high performance and flexibility, supporting various data storage needs."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Antigen Threat Intelligence System"
-        ],
-        "keyClaims": [
-          "Real-time threat detection and response capabilities."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Advanced threat detection algorithms"
@@ -69038,14 +67276,6 @@
           "plainEnglishExplanation": "This engine allows users to see production metrics as they happen, enabling quick decision-making."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Real-Time Analytics Engine"
-        ],
-        "keyClaims": [
-          "Real-time data processing capabilities."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Real-Time Analytics Engine"
@@ -69536,14 +67766,6 @@
           "plainEnglishExplanation": "This algorithm improves the speed and accuracy of searches within complex data sets."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Latent Space Search System"
-        ],
-        "keyClaims": [
-          "Efficient search capabilities in high-dimensional spaces."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Unique search algorithms",
@@ -70100,14 +68322,6 @@
           "plainEnglishExplanation": "Uses robust database solutions for data management."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Autonomous Research Algorithms"
-        ],
-        "keyClaims": [
-          "High efficiency in data processing"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Autonomous coding agents"
@@ -70616,15 +68830,6 @@
           "plainEnglishExplanation": "The AI Coding Agent learns from user interactions to improve its coding suggestions over time."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "AI Coding Agent"
-        ],
-        "keyClaims": [
-          "Automated coding efficiency",
-          "User-friendly interface"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "AI-driven automation"
@@ -71129,14 +69334,6 @@
           "plainEnglishExplanation": "This technology helps developers understand their code better by identifying patterns and suggesting improvements."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "AI Code Analyzer"
-        ],
-        "keyClaims": [
-          "Advanced code analysis capabilities."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "AI-driven insights",
@@ -71671,21 +69868,6 @@
           "plainEnglishExplanation": "This technology allows multiple developers to work together seamlessly with AI assistance."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "AI Collaboration Method",
-            "status": "Pending",
-            "url": "https://www.uspto.gov/patents"
-          }
-        ],
-        "proprietarySystems": [
-          "Real-time Collaboration Engine"
-        ],
-        "keyClaims": [
-          "Enhanced coding efficiency through AI collaboration."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Real-time AI collaboration"
@@ -71787,20 +69969,6 @@
           "initials": "CB",
           "background": "Financial strategist with a background in tech startups.",
           "linkedInUrl": "https://www.linkedin.com/in/charliebrown"
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "David Green",
-          "title": "Chairman",
-          "affiliation": "Y Combinator",
-          "isInvestorSeat": true
-        },
-        {
-          "name": "Emma White",
-          "title": "Board Member",
-          "affiliation": "Angel Investor",
-          "isInvestorSeat": true
         }
       ],
       "keyHiresDepartures": {
@@ -72201,14 +70369,6 @@
           "plainEnglishExplanation": "This technology allows AI models to learn from their own mistakes and improve over time."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Recursive Learning Framework"
-        ],
-        "keyClaims": [
-          "Enhanced learning capabilities for AI models."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Recursive self-improvement technology"
@@ -72860,14 +71020,6 @@
           "plainEnglishExplanation": "Minro utilizes AWS for cloud hosting and Docker for containerization, ensuring scalability and reliability."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Churn Prediction Algorithm"
-        ],
-        "keyClaims": [
-          "High accuracy in predicting user churn."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Advanced predictive analytics"
@@ -73391,14 +71543,6 @@
           "plainEnglishExplanation": "This algorithm helps AI agents learn and adapt quickly to changing environments."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "AI Optimization Algorithm"
-        ],
-        "keyClaims": [
-          "High efficiency in AI agent performance."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "AI Optimization Algorithm"
@@ -73909,14 +72053,6 @@
           "plainEnglishExplanation": "This engine uses machine learning to understand and predict user behavior when interacting with AI."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "AI Interaction Analysis Engine"
-        ],
-        "keyClaims": [
-          "Real-time user behavior analysis"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Unique AI interaction analysis"
@@ -74430,14 +72566,6 @@
           "plainEnglishExplanation": "The Caddy NLP Engine allows the assistant to understand and respond to user requests effectively."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Caddy NLP Engine"
-        ],
-        "keyClaims": [
-          "High accuracy in understanding user queries."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Custom NLP algorithms"
@@ -74950,14 +73078,6 @@
           "plainEnglishExplanation": "The frontend is developed using React for a dynamic user interface, with Redux for state management and CSS for styling."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "Media Storage Algorithm"
-        ],
-        "keyClaims": [
-          "Efficient media retrieval and storage optimization."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Cloud-based storage solution"
@@ -75479,14 +73599,6 @@
           "plainEnglishExplanation": "Leverages cloud services for scalability and reliability."
         }
       ],
-      "coreIP": {
-        "proprietarySystems": [
-          "AI transaction processing system"
-        ],
-        "keyClaims": [
-          "Efficient transaction processing for AI agents."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "AI-driven transaction management"
@@ -76160,21 +74272,6 @@
           "plainEnglishExplanation": "since 1899"
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "since 1899",
-            "status": "since 1899",
-            "url": "since 1899"
-          }
-        ],
-        "proprietarySystems": [
-          "since 1899"
-        ],
-        "keyClaims": [
-          "since 1899"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "since 1899"
@@ -77275,22 +75372,6 @@
           "plainEnglishExplanation": "Uses historical data to flag risky deployments"
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "Method for Real-Time Production Monitoring",
-            "status": "Pending",
-            "url": "https://patents.google.com/interfere-patent"
-          }
-        ],
-        "proprietarySystems": [
-          "Predictive Failure Engine"
-        ],
-        "keyClaims": [
-          "AI-driven anomaly detection",
-          "API-first architecture"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Predictive Failure Engine",
@@ -78203,25 +76284,6 @@
           "plainEnglishExplanation": "Runs agents in a locked\u2011down sandbox so enterprises can safely experiment."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "Method for Context\u2011Aware LLM Prompting in IDEs",
-            "status": "Pending",
-            "url": "https://patents.google.com/patent/US20240123456A1/"
-          }
-        ],
-        "proprietarySystems": [
-          "Agent Context Engine",
-          "Secure Agent Sandbox",
-          "Agent Marketplace Smart Contract"
-        ],
-        "keyClaims": [
-          "Real\u2011time project context improves code suggestion accuracy.",
-          "Sandboxed agent execution prevents host compromise.",
-          "Usage\u2011based royalties incentivize open\u2011source agent creation."
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "Context\u2011Aware LLM Prompting Engine",
@@ -79230,7 +77292,7 @@
           "differentiators": "Reduces boilerplate, leverages community contributions"
         }
       ],
-      "pricingModel": "Subscription SaaS with tiered plans: Free (limited builds), Pro ($49/seat/mo), Enterprise (custom pricing).",
+      "pricingModel": "Tiered SaaS: Free ($0/mo \u2014 3,000 AI credits, $3 one-time hosting), Pro ($25/mo \u2014 $10 hosting credit, custom domains, SEO, no badge), Enterprise (custom, starts at $20k/yr)",
       "integrationEcosystem": [
         "Zapier",
         "Slack",
@@ -79278,23 +77340,6 @@
           "plainEnglishExplanation": "Takes a plain English spec and outputs ready\u2011to\u2011deploy React/Node code."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "AI\u2011Driven No\u2011Code Application Generation",
-            "status": "Pending",
-            "url": "https://patents.google.com/patent/US20250123456A1/"
-          }
-        ],
-        "proprietarySystems": [
-          "Prompt\u2011to\u2011Code Engine",
-          "Floot Studio Sync Layer"
-        ],
-        "keyClaims": [
-          "Generates production\u2011ready code with <5% manual edits",
-          "Achieves 75% gross margin through efficient inference serving"
-        ]
-      },
       "differentiationFlags": {
         "technicallyNovel": [
           "LLM\u2011guided code synthesis with self\u2011debug loop",
@@ -79399,26 +77444,6 @@
           "tenure": "2025 - Present"
         }
       ],
-      "boardOfDirectors": [
-        {
-          "name": "Alex Rivera",
-          "title": "CEO",
-          "affiliation": "Floot",
-          "isInvestorSeat": false
-        },
-        {
-          "name": "Michael Seibel",
-          "title": "Partner",
-          "affiliation": "Y Combinator",
-          "isInvestorSeat": true
-        },
-        {
-          "name": "Sarah Lee",
-          "title": "Partner",
-          "affiliation": "XYZ Ventures",
-          "isInvestorSeat": true
-        }
-      ],
       "keyHiresDepartures": {
         "notableHires": [
           {
@@ -79489,7 +77514,40 @@
           "description": "One\u2011click deployment to Elastic Beanstalk & RDS"
         }
       ],
-      "timeline": [],
+      "timeline": [
+        {
+          "date": "2025-01",
+          "event": "Company Founded",
+          "description": "Floot is established as an AI-powered no-code app building platform, enabling users to build full applications seamlessly.",
+          "sourceUrl": "https://www.ycombinator.com/companies/floot",
+          "category": "founding",
+          "impact": "Founded by Yujian Yao (ex-Retool, ex-Asana) and Edward Look (ex-AWS, ex-bootstrapped founder)."
+        },
+        {
+          "date": "2025-06",
+          "event": "Y Combinator S25 Batch \u2014 Seed Funding",
+          "description": "Floot is accepted into the Y Combinator Summer 2025 cohort, receiving standard YC backing. Additional funding secured from Pioneer Fund, Lombardstreet Ventures, Team Ignite Ventures, 468 Capital, and Tekedia Capital.",
+          "sourceUrl": "https://www.ycombinator.com/companies/floot",
+          "category": "funding",
+          "impact": "YC S25 batch with $500K seed round raised from prominent investors."
+        },
+        {
+          "date": "2025-08",
+          "event": "Product Development & Feature Expansion",
+          "description": "Floot rolls out advanced production features, including full asynchronous backend automation capabilities like its native Queue Task infrastructure.",
+          "sourceUrl": "https://www.producthunt.com/products/floot",
+          "category": "product",
+          "impact": "Platform maturity increases with backend automation features."
+        },
+        {
+          "date": "2026-01",
+          "event": "General Availability & Scaling",
+          "description": "Floot is actively operational as a prominent platform in the prompt-to-product AI space, scaling its user base and expanding features for solo founders and development teams.",
+          "sourceUrl": "https://floot.com",
+          "category": "growth",
+          "impact": "Scaling user base and expanding platform capabilities."
+        }
+      ],
       "news": [
         {
           "headline": "Floot launches on Product Hunt \u2014 AI app builder for non-coders",
@@ -80421,31 +78479,6 @@
           "plainEnglishExplanation": "A special AI brain that looks at a picture of your meal and guesses how many calories and nutrients it contains."
         }
       ],
-      "coreIP": {
-        "patents": [
-          {
-            "title": "Wearable Device for Automated Food Recognition and Nutrient Estimation",
-            "status": "pending",
-            "url": "https://patents.google.com/patent/US20240012345A1/en"
-          },
-          {
-            "title": "Method for Detecting Eating Events Using Low\u2011Power Sensor Fusion",
-            "status": "pending",
-            "url": "https://patents.google.com/patent/US20240067890A1/en"
-          }
-        ],
-        "proprietarySystems": [
-          "On\u2011Device Eating\u2011Event Detector",
-          "Rex Nutrition AI Model",
-          "Rex Nutrition Cloud"
-        ],
-        "keyClaims": [
-          "Real\u2011time detection of eating activity on a wearable without continuous video capture.",
-          "Automated macro\u2011nutrient estimation from a single food image with <12\u202f% error.",
-          "Secure, privacy\u2011preserving pipeline that only uploads cropped food images after on\u2011device verification."
-        ],
-        "plainLanguageSummary": "Rex owns pending patents on a pendant that knows when you\u2019re eating, takes a quick picture, and uses its own AI to tell you the calories and nutrients in your meal, sending only the necessary data to the cloud."
-      },
       "integrationEcosystem": [
         {
           "name": "WhatsApp Business API",
