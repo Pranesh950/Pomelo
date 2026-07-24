@@ -1,7 +1,2 @@
-We just published a profile on Lamina Labs on StartupWiki.
-
-Near-real-time video infrastructure for LLMs
-
-Raised $2M Seed.  Founded by Lamina Labs.  Based in San Francisco, USA. 
-
-Full profile: https://startupwiki.com/startup/lamina-labs
+Near-real-time video infrastructure for LLMs. @sudip_rokaya's Lamina Labs builds low-latency video processing that LLMs can use. YC W26 · 0.89 · $2M. Video gen at low latency is brutal infra work — solve it and AI video apps explode.
+https://startupwiki.com/startup/lamina-labs

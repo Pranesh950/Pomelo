@@ -1,7 +1,2 @@
-We just published a profile on Replicas on StartupWiki.
-
-Run any coding agent harness in the cloud
-
-Raised $1M Seed.  Founded by Replicas.  Based in San Francisco, USA. 
-
-Full profile: https://startupwiki.com/startup/replicas
+"Run any coding agent harness in the cloud." @connortbot's Replicas spins up coding agents (Devin, Cursor) without local setup or GPU management. YC W26 · 0.88 · $1M. As coding agents multiply, infra to run them becomes its own category.
+https://startupwiki.com/startup/replicas

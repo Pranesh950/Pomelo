@@ -1,16 +1,11 @@
-We just published a detailed profile on Superset over at StartupWiki.
+Software manufacturing at industrial scale. That is the future Superset is building, and with 50 employees, they are moving fast.
 
-Superset is building the platform for software factories
+Kiet Hua founded Superset as "the platform for software factories." The core idea: physical manufacturing evolved from artisans to assembly lines. Software development will evolve from individual engineers to AI-orchestrated production pipelines. Superset provides the platform that manages those pipelines: the AI agents, the quality gates, the deployment orchestration.
 
-Stage: Seed | HQ: San Francisco, USA | Team: 50 | Founded: 2026
+YC W26. 0.88 quality score. $2M Seed.
 
-Key milestones:
-  - $2,000,000 Seed led by Y Combinator
-
-Founded by Superset.
-
-Our profiles are researched from public sources and we aim for accuracy. If you are a founder or team member and spot something incorrect, let us know and we will fix it right away.
+If software gets 10x cheaper to produce, the question changes. It's not "how do we build faster?" It's "what gets built that was never feasible before?" Superset bets the answer is "everything." Building the factory may be worth more than building any single product.
 
 Full profile: https://startupwiki.com/startup/superset
 
-#B2B #SaaS #StartupWiki #Startups
+#AI #SoftwareEngineering #YCombinator #Automation #DevTools

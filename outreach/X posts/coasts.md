@@ -1,7 +1,2 @@
-We just published a profile on Coasts on StartupWiki.
-
-Localhost service isolation and orchestration for git worktrees
-
-Raised $2M Seed.  Founded by Coasts.  Based in San Francisco, USA. 
-
-Full profile: https://startupwiki.com/startup/coasts
+Juggling multiple git worktrees without collisions. @jamierawsthorne's Coasts handles localhost isolation and orchestration. YC W26 · 0.88 · $2M. Dev productivity is a $25B market — the most painful problems are the closest to the metal.
+https://startupwiki.com/startup/coasts

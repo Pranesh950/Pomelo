@@ -258,10 +258,9 @@ ${JSON.stringify({
 }, null, 2)}
     </script>
 `.trim();
-let dirHtml = rebuildHead(template, dirMeta);
-const dirNoscript = `
+let dirHtml = rebuildHead(template, dirMeta);  const dirNoscript = `
   <noscript>
-    <h1>All Startups Directory — StartupWiki</h1>
+    <h2>All Startups Directory — StartupWiki</h2>
     <p>Browse all ${startups.length} startups in the StartupWiki directory, organized by industry category.</p>
 ${dirNoscriptSections}
     <hr>
@@ -329,17 +328,20 @@ if (fs.existsSync(CONTENT_DIR)) {
     <meta property="og:image" content="${escapeHtml(data.featuredImage.startsWith('http') ? data.featuredImage : SITE_URL + '/' + data.featuredImage.replace(/^\//, ''))}" />
     <meta name="twitter:image" content="${escapeHtml(data.featuredImage.startsWith('http') ? data.featuredImage : SITE_URL + '/' + data.featuredImage.replace(/^\//, ''))}" />` : '';
 
+      const blogDesc = (data.description || '');
+      const truncatedBlogDesc = blogDesc.length > 155 ? blogDesc.substring(0, 152) + '...' : blogDesc;
+
       const metaTags = `
     <title>${escapeHtml(title)}</title>
-    <meta name="description" content="${escapeHtml(data.description || '')}" />
+    <meta name="description" content="${escapeHtml(truncatedBlogDesc)}" />
     <link rel="canonical" href="${escapeHtml(canonical)}" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="${escapeHtml(canonical)}" />
     <meta property="og:title" content="${escapeHtml(title)}" />
-    <meta property="og:description" content="${escapeHtml(data.description || '')}" />${imageTags}
+    <meta property="og:description" content="${escapeHtml(truncatedBlogDesc)}" />${imageTags}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(title)}" />
-    <meta name="twitter:description" content="${escapeHtml(data.description || '')}" />
+    <meta name="twitter:description" content="${escapeHtml(truncatedBlogDesc)}" />
     <script type="application/ld+json">
 ${JSON.stringify({
   '@context': 'https://schema.org',
@@ -361,7 +363,7 @@ ${JSON.stringify({
       const blogContentSnippet = escapeHtml(html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().substring(0, 3000));
       const blogNoscript = `
   <noscript>
-    <h1>${escapeHtml(data.title || slug)} — StartupWiki Blog</h1>
+    <h2>${escapeHtml(data.title || slug)} — StartupWiki Blog</h2>
     <p><em>${escapeHtml(data.description || '')}</em></p>
     <p>Published: ${escapeHtml(pubDateStr)}</p>
     <hr>
@@ -456,17 +458,20 @@ for (const catName of RECOGNIZED_CATEGORIES) {
         }
       }`).join(',\n');
 
+  const truncatedDesc = description.length > 155 ? description.substring(0, 152) + '...' : description;
+  const truncatedOgDesc = truncatedDesc.length > 155 ? truncatedDesc.substring(0, 152) + '...' : truncatedDesc;
+
   const metaTags = `
     <title>${escapeHtml(title)}</title>
-    <meta name="description" content="${escapeHtml(description)}" />
+    <meta name="description" content="${escapeHtml(truncatedDesc)}" />
     <link rel="canonical" href="${escapeHtml(canonical)}" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="${escapeHtml(canonical)}" />
     <meta property="og:title" content="${escapeHtml(catName + ' Startups - StartupWiki')}" />
-    <meta property="og:description" content="${escapeHtml(description)}" />
+    <meta property="og:description" content="${escapeHtml(truncatedOgDesc)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(catName + ' Startups - StartupWiki')}" />
-    <meta name="twitter:description" content="${escapeHtml(description)}" />
+    <meta name="twitter:description" content="${escapeHtml(truncatedOgDesc)}" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -494,7 +499,7 @@ ${listItems}
   // Inject noscript content for category pages
   const catNoscript = `
   <noscript>
-    <h1>${escapeHtml(catName)} Startups Directory</h1>
+    <h2>${escapeHtml(catName)} Startups Directory</h2>
     <p>${escapeHtml(description)}</p>
     <p>Featured startups: ${filteredStartups.slice(0, 10).map(s => {
       const sname = escapeHtml(s.name || '');
@@ -538,19 +543,24 @@ for (const startup of startups) {
 
   const imageTags = banner ? `
     <meta property="og:image" content="${escapeHtml(banner.startsWith('http') ? banner : SITE_URL + '/' + banner.replace(/^\//, ''))}" />
-    <meta name="twitter:image" content="${escapeHtml(banner.startsWith('http') ? banner : SITE_URL + '/' + banner.replace(/^\//, ''))}" />` : '';
+    <meta name="twitter:image" content="${escapeHtml(banner.startsWith('http') ? banner : SITE_URL + '/' + banner.replace(/^\//, ''))}" />` : `
+    <meta property="og:image" content="${SITE_URL}/images/startupwiki-og.png" />
+    <meta name="twitter:image" content="${SITE_URL}/images/startupwiki-og.png" />`;
+
+  const truncatedDesc = description.length > 155 ? description.substring(0, 152) + '...' : description;
+  const truncatedOgDesc = truncatedDesc.length > 155 ? truncatedDesc.substring(0, 152) + '...' : truncatedDesc;
 
   const metaTags = `
     <title>${escapeHtml(title)}</title>
-    <meta name="description" content="${escapeHtml(description)}" />
+    <meta name="description" content="${escapeHtml(truncatedDesc)}" />
     <link rel="canonical" href="${escapeHtml(canonical)}" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="${escapeHtml(canonical)}" />
     <meta property="og:title" content="${escapeHtml(name + ' - StartupWiki')}" />
-    <meta property="og:description" content="${escapeHtml(description)}" />${imageTags}
+    <meta property="og:description" content="${escapeHtml(truncatedOgDesc)}" />${imageTags}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(name + ' - StartupWiki')}" />
-    <meta name="twitter:description" content="${escapeHtml(description)}" />
+    <meta name="twitter:description" content="${escapeHtml(truncatedOgDesc)}" />
     <script type="application/ld+json">
 ${JSON.stringify({
   "@context": "https://schema.org",
@@ -653,7 +663,7 @@ ${JSON.stringify({
 
   const noscriptContent = `
   <noscript>
-    <h1>${escapeHtml(name)} — Startup Profile</h1>
+    <h2>${escapeHtml(name)} — Startup Profile</h2>
     <p><strong>${escapeHtml(startup.tagline || h.tagline || description)}</strong></p>
 ${detailsParts.length > 0 ? '    ' + detailsLine + '\n' : ''}${about ? '    <h2>About</h2>\n    <p>' + escapeHtml(about).replace(/\n\n/g, '</p><p>') + '</p>\n' : ''}${theTake && !about ? '    <p>' + escapeHtml(theTake) + '</p>\n' : ''}${quickStatsHtml}${fundingHtml}${leadershipHtml}${competitorsHtml}${timelineHtml}${newsHtml}${similarStartupHtml}${sameIndustryHtml}${categoryLinkHtml}    <p><strong>Browse:</strong> <a href="${SITE_URL}/">Home</a> | <a href="${SITE_URL}/blog">Blog</a>${categorySlug ? ' | <a href="' + escapeHtml(SITE_URL + '/category/' + categorySlug) + '">' + escapeHtml(industry) + ' Startups</a>' : ''} | <a href="${escapeHtml(canonical)}">View full profile on StartupWiki</a></p>
   </noscript>

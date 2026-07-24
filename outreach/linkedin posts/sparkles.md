@@ -1,16 +1,11 @@
-We just published a detailed profile on Sparkles over at StartupWiki.
+One person. $2 million in Seed funding. A 0.90 quality score on StartupWiki. And a product that lets anyone on your team contribute code.
 
-Sparkles is make everyone on your team an engineer
+Sparkles is the YC W26 company that ignores every convention about what a venture-backed startup looks like. Solo founder Daniil Bekirov raised $2M to build a platform where non-engineering team members ship code directly. No CS degree needed.
 
-Stage: Seed | HQ: San Francisco, USA | Team: 50 | Founded: 2026
+The thesis: engineering talent is the single biggest bottleneck in software. What if the PM who thinks in systems, the designer who understands frontend patterns, the data analyst who writes SQL could all contribute to the codebase?
 
-Key milestones:
-  - $2M Seed led by Y Combinator, Angel Investors
+This expands who gets to build. If Daniil pulls it off as a solo founder with $2M, it rewrites the playbook on what early-stage capital can produce.
 
-Founded by Sparkles.
+Full profile with competitive analysis: https://startupwiki.com/startup/sparkles
 
-Our profiles are researched from public sources and we aim for accuracy. If you are a founder or team member and spot something incorrect, let us know and we will fix it right away.
-
-Full profile: https://startupwiki.com/startup/sparkles
-
-#B2B #SaaS #StartupWiki #Startups
+#DeveloperTools #YCombinator #Startups #NoCode #Engineering

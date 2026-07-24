@@ -1,16 +1,11 @@
-We just published a detailed profile on Replicas over at StartupWiki.
+Coding agents like Devin and Cursor are powerful. Until you need to run them at scale. That is where Replicas comes in.
 
-Replicas is run any coding agent harness in the cloud
+Connor Tobin founded Replicas to let you spin up any coding agent harness in the cloud. No local GPU management. No environment setup. No wrestling with Docker. Need a fleet of Devin instances working on different parts of your codebase? Replicas handles the infrastructure.
 
-Stage: Seed | HQ: San Francisco, USA | Team: 10-50 | Founded: 2026
+YC W26. 0.88 quality score. $1M Seed.
 
-Key milestones:
-  - $1M Seed led by Y Combinator
-
-Founded by Replicas.
-
-Our profiles are researched from public sources and we aim for accuracy. If you are a founder or team member and spot something incorrect, let us know and we will fix it right away.
+This is an infrastructure play that seems obvious only in retrospect. Coding agents are multiplying: Devin, Cursor, Copilot, Claude Code, Codeium. Each one needs compute, orchestration, and management. Replicas builds the layer that makes running any of them as simple as an API call. As coding agents become ubiquitous, the infrastructure to run them becomes its own category.
 
 Full profile: https://startupwiki.com/startup/replicas
 
-#B2B #CloudComputing #Infrastructure #SaaS #StartupWiki #Startups
+#DevTools #AI #CodingAgents #YCombinator #Cloud

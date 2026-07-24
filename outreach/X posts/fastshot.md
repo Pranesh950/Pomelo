@@ -1,7 +1,2 @@
-We just published a profile on Fastshot on StartupWiki.
-
-Lovable for mobile apps
-
-Raised $2M Seed.  Founded by Fastshot.  Based in San Francisco, USA. 
-
-Full profile: https://startupwiki.com/startup/fastshot
+"Lovable for mobile apps" — @elvirafortune's Fastshot generates fully functional mobile apps from natural language descriptions. YC W26 · 0.88 · $2M · 20 employees. AI app builders are the hottest devtools category. Fastshot targets mobile.
+https://startupwiki.com/startup/fastshot

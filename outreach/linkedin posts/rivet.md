@@ -1,16 +1,11 @@
-We just published a detailed profile on Rivet over at StartupWiki.
+Visual editors have promised to replace code for 20 years. They all failed for the same reason: the output is never production quality. Rivet takes a different approach. It's a visual editor that works directly in production code.
 
-Rivet is visual editor to design in production code
+Sam Gorman founded Rivet to bridge the gap between design tools and actual engineering. You design visually, but what you get is real, deployable code. Not a prototype. Not a mockup. Not something an engineer needs to rebuild.
 
-Stage: Seed | HQ: San Francisco, USA | Team: 10-50 | Founded: 2025
+YC W26. 0.89 quality score on StartupWiki. $1M Seed.
 
-Key milestones:
-  - $1M Seed led by Y Combinator
-
-Founded by Rivet.
-
-Our profiles are researched from public sources and we aim for accuracy. If you are a founder or team member and spot something incorrect, let us know and we will fix it right away.
+The design-to-code gap costs engineering teams thousands of hours every year. Most tools try to eliminate code altogether. Rivet tries to make code visual. That distinction matters and it is why we scored them highly.
 
 Full profile: https://startupwiki.com/startup/rivet
 
-#B2B #SaaS #StartupWiki #Startups
+#DeveloperTools #DesignTools #YCombinator #Frontend #UX

@@ -1,16 +1,12 @@
-We just published a detailed profile on Floot over at StartupWiki.
+The top-scoring YC W26 startup on StartupWiki isn't an AI infrastructure company. It's a no-code app builder founded by two people who believe anyone should be able to build software.
 
-Floot is the easiest way for non-coders to build apps with AI.
+Floot scored 0.99/1.0 on our quality assessment. Top score across the entire batch. They built a product that lets non-coders create real, functional applications using natural language and AI. You describe what you want, and Floot builds a working app. Not a wireframe. Not a prototype.
 
-Stage: Seed | HQ: San Francisco, USA | Team: 4 | Founded: 2025
+The no-code market is already at $20B and accelerating. But most no-code tools cap out at simple forms and landing pages. Floot operates at a different level. AI agents plus accessible software creation. That combination is rare.
 
-Key milestones:
-  - $500K Seed led by Y Combinator (Summer 2025 batch)
+Yujian Yao and Edward Look raised $500K Seed with a team of 4. YC backed them. So did our scoring algorithm.
 
-Founded by Yujian Yao, Edward Look.
+Full profile with funding breakdown, competitive analysis, and risk assessment:
+https://startupwiki.com/startup/floot
 
-Our profiles are researched from public sources and we aim for accuracy. If you are a founder or team member and spot something incorrect, let us know and we will fix it right away.
-
-Full profile: https://startupwiki.com/startup/floot
-
-#AI #B2B #MachineLearning #SaaS #StartupWiki #Startups
+#Startups #NoCode #YCombinator #AI #VentureCapital

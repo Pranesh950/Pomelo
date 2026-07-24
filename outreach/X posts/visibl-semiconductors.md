@@ -1,7 +1,2 @@
-We just published a profile on Visibl Semiconductors on StartupWiki.
-
-A faster, lower cost path to custom silicon
-
-Raised $2M Seed.  Founded by Visibl Semiconductors.  Based in San Francisco, USA.  Y Combinator backed. 
-
-Full profile: https://startupwiki.com/startup/visibl-semiconductors
+Custom chip design is absurdly expensive. Visibl Semiconductors applies AI coordination to the entire workflow. YC W26 · 0.89 · $2M. The CHIPS Act pumps $52B into domestic manufacturing — faster chip design is the other half.
+https://startupwiki.com/startup/visibl-semiconductors

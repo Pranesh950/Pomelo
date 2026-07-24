@@ -1,7 +1,2 @@
-We just published a profile on Superset on StartupWiki.
-
-Building the platform for software factories
-
-Raised $2,000,000 Seed.  Founded by Superset.  Based in San Francisco, USA. 
-
-Full profile: https://startupwiki.com/startup/superset
+"Building the platform for software factories." @FlyaKiet's Superset: software manufactured at industrial scale, AI agents as the assembly line. YC W26 · 0.88 · $2M · 50 employees. If software gets 10x cheaper, what do we build next?
+https://startupwiki.com/startup/superset

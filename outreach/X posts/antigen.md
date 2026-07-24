@@ -1,7 +1,2 @@
-We just published a profile on Antigen on StartupWiki.
-
-Continuous offensive security for the enterprise.
-
-Raised $2M Seed.  Founded by Antigen.  Based in San Francisco, USA. 
-
-Full profile: https://startupwiki.com/startup/antigen
+"Continuous offensive security for the enterprise." @sadjamz_'s Antigen doesn't just scan — it actively attacks systems to find weaknesses before adversaries do. YC W26 · 0.88 · $2M · 50 employees. Automating the $30B red team market.
+https://startupwiki.com/startup/antigen

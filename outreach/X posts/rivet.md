@@ -1,7 +1,2 @@
-We just published a profile on Rivet on StartupWiki.
-
-Visual editor to design in production code
-
-Raised $1M Seed.  Founded by Rivet.  Based in San Francisco, USA. 
-
-Full profile: https://startupwiki.com/startup/rivet
+Visual editor for production code. @gormankind's Rivet bridges the design↔engineering gap. YC W26 · 0.89 score · $1M Seed. Design-to-code friction costs teams thousands of hours. Rivet makes it zero.
+https://startupwiki.com/startup/rivet

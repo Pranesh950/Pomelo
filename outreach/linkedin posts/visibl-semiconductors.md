@@ -1,16 +1,11 @@
-We just published a detailed profile on Visibl Semiconductors over at StartupWiki.
+Custom chip design costs $50M to $100M and takes 2 to 3 years. Architecture, RTL design, verification, physical layout, tapeout. Every step is complex enough to kill a company. Visibl Semiconductors applies AI to change that math.
 
-Visibl Semiconductors is a faster, lower cost path to custom silicon
+Bryce Neil founded Visibl Semiconductors to provide AI coordination across the entire chip design workflow. Instead of engineering teams manually managing dependencies between design stages, Visibl's AI agents orchestrate the process. They catch errors earlier, optimize layouts faster, and reduce the time from concept to tapeout.
 
-Stage: Seed | HQ: San Francisco, USA | Team: 10-50 | Founded: 2026
+YC W26. 0.89 quality score. $2M Seed.
 
-Key milestones:
-  - $2M Seed led by Y Combinator
-
-Founded by Visibl Semiconductors.
-
-Our profiles are researched from public sources and we aim for accuracy. If you are a founder or team member and spot something incorrect, let us know and we will fix it right away.
+The CHIPS Act is pumping $52 billion into domestic semiconductor manufacturing. But manufacturing is only half the equation. Chip design needs to get faster and cheaper. Visibl is targeting the design side of the semiconductor stack at exactly the right moment.
 
 Full profile: https://startupwiki.com/startup/visibl-semiconductors
 
-#B2B #SaaS #StartupWiki #Startups
+#Semiconductors #AI #CHIPSAct #YCombinator #DeepTech

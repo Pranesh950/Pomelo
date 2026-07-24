@@ -1,7 +1,2 @@
-We just published a profile on Sonarly on StartupWiki.
-
-Makes software self-healing
-
-Raised $2M Seed.  Founded by Sonarly.  Based in San Francisco, USA. 
-
-Full profile: https://startupwiki.com/startup/sonarly
+"Makes software self-healing." @dachoudhury's Sonarly detects bugs and fixes them automatically — no human intervention. YC W26 · 0.89 · $2M · 20 employees. If software can write software, it can also fix it. Self-healing infra is shipping.
+https://startupwiki.com/startup/sonarly

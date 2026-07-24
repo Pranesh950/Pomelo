@@ -1,7 +1,2 @@
-We just published a profile on Lightsprint on StartupWiki.
-
-Collaborative product development with cloud agents
-
-Raised $2M Seed.  Founded by Lightsprint.  Based in San Francisco, USA.  Y Combinator backed. 
-
-Full profile: https://startupwiki.com/startup/lightsprint
+Collaborative product dev with cloud agents — a virtual product team powered by AI. @benj_ong's Lightsprint automates coordination across design, engineering, and PM. YC W26 · 0.88 · $2M. Humans decide; agents handle the status updates.
+https://startupwiki.com/startup/lightsprint

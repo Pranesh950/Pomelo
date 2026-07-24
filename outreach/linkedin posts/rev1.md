@@ -1,16 +1,11 @@
-We just published a detailed profile on REV1 over at StartupWiki.
+"Claude Code for Mechanical Engineers." That is REV1's pitch, and it is one of the best analogies in YC W26.
 
-REV1 is claude Code for Mechanical Engineers
+Alex Rivero founded REV1 to bring AI-assisted engineering to the physical world. A mechanical engineer writes specifications: dimensions, materials, load requirements, tolerances. REV1 generates production-ready CAD models. The engineer validates and iterates. No manual drafting required.
 
-Stage: Seed | HQ: San Francisco, USA | Team: 50 | Founded: 2026
+YC W26. 0.88 quality score. $1M Seed. 50 employees.
 
-Key milestones:
-  - $1M Seed led by Y Combinator
-
-Founded by REV1.
-
-Our profiles are researched from public sources and we aim for accuracy. If you are a founder or team member and spot something incorrect, let us know and we will fix it right away.
+Mechanical engineering is a $1 trillion industry that AI has barely touched. Software engineers have Copilot, Cursor, and Devin. Mechanical engineers still do manual CAD work and run simulations one at a time. REV1 is one of the first startups taking AI-assisted design seriously for the physical world, and the market is enormous.
 
 Full profile: https://startupwiki.com/startup/rev1
 
-#B2B #SaaS #StartupWiki #Startups
+#Engineering #AI #CAD #YCombinator #Manufacturing
