@@ -792,7 +792,7 @@ export default function App() {
           const t = (trending as any[]).find(t => t.id === s.id);
           return { ...s, starCount: t?.starCount ?? 0, trendingScore: t?.trendingScore ?? 0 };
         })
-    : sortedStartups;
+    : fillByQualityTiers(sortedStartups, 30);
 
   // Tiered top 10 for the carousel — highest quality brackets first, recency within (only when not filtering)
   const recentStartups = fillByQualityTiers(sortedStartups, 10);
