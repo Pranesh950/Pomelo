@@ -795,7 +795,7 @@ export default function App() {
     : fillByQualityTiers(sortedStartups, 30);
 
   // Tiered top 10 for the carousel — highest quality brackets first, recency within (only when not filtering)
-  const recentStartups = fillByQualityTiers(sortedStartups, 10);
+  const recentStartups = sortedStartups.slice(0, 10);
 
   const handleCreateSuccess = (newStartup: Startup) => {
     setStartups((prev) => [newStartup, ...prev]);
@@ -2394,7 +2394,77 @@ export default function App() {
                   })()}
                 </div>
               ) : (
-                /* Startup grid: boxes with banner + name */
+                <>
+                {/* Popular Companies — scrolling bar (on homepage, quality-ranked) */}
+                {!isFilterActive && (() => {
+                  const popularStartups = fillByQualityTiers(startups, 10);
+                  if (popularStartups.length === 0) return null;
+                  return (
+                    <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
+                      <div className="flex items-center justify-center mb-8">
+                        <div className="flex items-center gap-2">
+                          <Star className="h-4 w-4 text-yellow-500" />
+                          <h3 className="font-mono text-[10px] tracking-widest text-gray-500 text-center uppercase">
+                            POPULAR
+                          </h3>
+                        </div>
+                      </div>
+                      <div className="relative overflow-hidden -mx-4 px-4">
+                        <style>{`
+                          @keyframes popular-scroll {
+                            0% { transform: translateX(-50%); }
+                            100% { transform: translateX(0); }
+                          }
+                          .popular-carousel-track {
+                            animation: popular-scroll 40s linear infinite;
+                          }
+                          .popular-carousel-track:hover {
+                            animation-play-state: paused;
+                          }
+                        `}</style>
+                        <div className="popular-carousel-track flex gap-4 w-max">
+                          {[...popularStartups, ...popularStartups].map((item, index) => (
+                            <div
+                              key={item.id + '-' + index}
+                              onClick={() => navigate('/startup/' + item.id)}
+                              className="shrink-0 w-56 group relative flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
+                            >
+                              <div className="p-3 flex flex-col gap-1.5">
+                                <h3 className="font-sans text-sm font-bold tracking-tight text-gray-900 group-hover:text-black transition-colors leading-tight">
+                                  {item.name}
+                                </h3>
+                                {item.tagline && (
+                                  <p className="text-[10px] font-sans text-gray-500 leading-snug line-clamp-2">
+                                    {item.tagline}
+                                  </p>
+                                )}
+                                <div className="flex items-center gap-1.5 flex-wrap">
+                                  {item.industry && (
+                                    <span className="text-[9px] font-mono uppercase tracking-wider text-gray-400 bg-[#f6f6ef] px-1.5 py-0.5 rounded-sm border border-[#e0e0d8]">
+                                      {item.industry}
+                                    </span>
+                                  )}
+                                  {item.profile?.header?.stage && (
+                                    <span className="text-[9px] font-mono uppercase tracking-wider text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded-sm">
+                                      {item.profile.header.stage}
+                                    </span>
+                                  )}
+                                  {item.location && (
+                                    <span className="text-[9px] font-mono text-gray-400">
+                                      {item.location}
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })()}
+
+                {/* Startup grid: boxes with banner + name */}
                 <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
                   <div className="flex flex-col items-center justify-center gap-2 mb-8">
                     <div className="flex items-center gap-2">
@@ -2745,76 +2815,7 @@ export default function App() {
                     </div>
                   )}
                 </div>
-              ))}
-
-              {/* Popular Companies — scrolling bar */}
-              {!isFilterActive && (() => {
-                const popularStartups = fillByQualityTiers(startups, 10);
-                if (popularStartups.length === 0) return null;
-                return (
-                  <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
-                    <div className="flex items-center justify-center mb-8">
-                      <div className="flex items-center gap-2">
-                        <Star className="h-4 w-4 text-yellow-500" />
-                        <h3 className="font-mono text-[10px] tracking-widest text-gray-500 text-center uppercase">
-                          POPULAR
-                        </h3>
-                      </div>
-                    </div>
-                    <div className="relative overflow-hidden -mx-4 px-4">
-                      <style>{`
-                        @keyframes popular-scroll {
-                          0% { transform: translateX(-50%); }
-                          100% { transform: translateX(0); }
-                        }
-                        .popular-carousel-track {
-                          animation: popular-scroll 40s linear infinite;
-                        }
-                        .popular-carousel-track:hover {
-                          animation-play-state: paused;
-                        }
-                      `}</style>
-                      <div className="popular-carousel-track flex gap-4 w-max">
-                        {[...popularStartups, ...popularStartups].map((item, index) => (
-                          <div
-                            key={item.id + '-' + index}
-                            onClick={() => navigate('/startup/' + item.id)}
-                            className="shrink-0 w-56 group relative flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
-                          >
-                            <div className="p-3 flex flex-col gap-1.5">
-                              <h3 className="font-sans text-sm font-bold tracking-tight text-gray-900 group-hover:text-black transition-colors leading-tight">
-                                {item.name}
-                              </h3>
-                              {item.tagline && (
-                                <p className="text-[10px] font-sans text-gray-500 leading-snug line-clamp-2">
-                                  {item.tagline}
-                                </p>
-                              )}
-                              <div className="flex items-center gap-1.5 flex-wrap">
-                                {item.industry && (
-                                  <span className="text-[9px] font-mono uppercase tracking-wider text-gray-400 bg-[#f6f6ef] px-1.5 py-0.5 rounded-sm border border-[#e0e0d8]">
-                                    {item.industry}
-                                  </span>
-                                )}
-                                {item.profile?.header?.stage && (
-                                  <span className="text-[9px] font-mono uppercase tracking-wider text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded-sm">
-                                    {item.profile.header.stage}
-                                  </span>
-                                )}
-                                {item.location && (
-                                  <span className="text-[9px] font-mono text-gray-400">
-                                    {item.location}
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })()}
+              </>))}
 
               {/* AI & Machine Learning — scrolling bar */}
               {!isFilterActive && (() => {
