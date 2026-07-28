@@ -1,16 +1,11 @@
-We just published a detailed profile on Lightsprint over at StartupWiki.
+Product development is a coordination problem. Design needs engineering. Engineering needs PM. PM needs stakeholders. Everyone needs status updates. Lightsprint automates all of it.
 
-Lightsprint is collaborative product development with cloud agents
+Ben Ong founded Lightsprint for collaborative product development with cloud agents. It functions as a virtual product team powered by AI. Instead of the endless coordination overhead that kills velocity, Lightsprint deploys AI agents that handle the handoffs, track dependencies, flag blockers, and keep everyone aligned.
 
-Stage: Seed | HQ: San Francisco, USA | Team: 10-50 | Founded: 2026
+YC W26. 0.88 quality score. $2M Seed.
 
-Key milestones:
-  - $2M Seed led by Y Combinator
-
-Founded by Lightsprint.
-
-Our profiles are researched from public sources and we aim for accuracy. If you are a founder or team member and spot something incorrect, let us know and we will fix it right away.
+The insight is sharp: most product velocity is not limited by how fast individuals work. It is limited by how fast teams coordinate. Lightsprint does not try to make individual contributors faster. It makes the coordination layer invisible so humans can focus on decisions, not status updates.
 
 Full profile: https://startupwiki.com/startup/lightsprint
 
-#B2B #CloudComputing #Infrastructure #SaaS #StartupWiki #Startups
+#ProductManagement #AI #YCombinator #Collaboration #DevTools

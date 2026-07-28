@@ -1,7 +1,2 @@
-We just published a profile on Sentrial on StartupWiki.
-
-Datadog for Agent Reliability
-
-Raised $1M Seed.  Founded by Sentrial.  Based in San Francisco, USA. 
-
-Full profile: https://startupwiki.com/startup/sentrial
+"Datadog for Agent Reliability." @theneelshar's Sentrial monitors AI agents in production — tracking performance, catching failures, giving teams visibility. YC W26 · 0.88 · $1M. Every infra layer needs observability. Agents are next.
+https://startupwiki.com/startup/sentrial

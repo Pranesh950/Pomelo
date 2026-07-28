@@ -1,7 +1,2 @@
-We just published a profile on shortkit on StartupWiki.
-
-Media infra for consumer apps
-
-Raised $1M Seed.  Founded by shortkit.  Based in San Francisco, USA. 
-
-Full profile: https://startupwiki.com/startup/shortkit
+Media infrastructure for consumer apps. @neilbhammar's shortkit handles video processing, streaming, and delivery. YC W26 · 0.88 · $1M. Every consumer app becomes a media app eventually. The companies providing the pipes win.
+https://startupwiki.com/startup/shortkit

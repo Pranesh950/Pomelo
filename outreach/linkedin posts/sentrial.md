@@ -1,16 +1,11 @@
-We just published a detailed profile on Sentrial over at StartupWiki.
+"Datadog for Agent Reliability." The pitch is so clean it almost needs no explanation. But the details matter.
 
-Sentrial is datadog for Agent Reliability
+Neel Sharma founded Sentrial to monitor AI agents in production. Tracking performance. Catching failures. Giving engineering teams visibility into what their autonomous agents are doing. Every infrastructure layer needs observability. Cloud got Datadog. APIs got Postman. Agents need Sentrial.
 
-Stage: Seed | HQ: San Francisco, USA | Team: 10-50 | Founded: 2026
+YC W26. 0.88 quality score. $1M Seed.
 
-Key milestones:
-  - $1M Seed led by Y Combinator
-
-Founded by Sentrial.
-
-Our profiles are researched from public sources and we aim for accuracy. If you are a founder or team member and spot something incorrect, let us know and we will fix it right away.
+The real danger with agents is not that they crash. It is that they fail silently. An agent generating slightly wrong data for three weeks before anyone notices is far worse than one that crashes immediately. Sentrial is building the monitoring layer that makes agents auditable, observable, and trustworthy at scale.
 
 Full profile: https://startupwiki.com/startup/sentrial
 
-#B2B #SaaS #StartupWiki #Startups
+#AI #Observability #Agents #YCombinator #DevOps

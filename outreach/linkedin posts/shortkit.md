@@ -1,16 +1,11 @@
-We just published a detailed profile on shortkit over at StartupWiki.
+Every consumer app eventually becomes a media app. Instagram added video. Twitter added Spaces. Even Strava is a media platform now. shortkit provides the pipes.
 
-shortkit is media infra for consumer apps
+Neil Bhammar founded shortkit to handle video processing, streaming, and delivery for consumer apps. Instead of every app building its own video infrastructure from scratch (encoding pipelines, CDN configuration, adaptive bitrate streaming), shortkit provides it as a service. Plug in, get media infrastructure.
 
-Stage: Seed | HQ: San Francisco, USA | Team: 10-50 | Founded: 2026
+YC W26. 0.88 quality score. $1M Seed.
 
-Key milestones:
-  - $1M Seed led by Y Combinator
-
-Founded by shortkit.
-
-Our profiles are researched from public sources and we aim for accuracy. If you are a founder or team member and spot something incorrect, let us know and we will fix it right away.
+The companies that provide foundational infrastructure for a platform shift capture enormous value. AWS for cloud. Stripe for payments. Twilio for messaging. shortkit is betting that media infrastructure is next. Every consumer app's inevitable pivot to video makes shortkit essential.
 
 Full profile: https://startupwiki.com/startup/shortkit
 
-#B2B #SaaS #StartupWiki #Startups
+#MediaInfra #Video #YCombinator #SaaS #Infrastructure

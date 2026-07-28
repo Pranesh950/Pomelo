@@ -1,16 +1,11 @@
-We just published a detailed profile on Lamina Labs over at StartupWiki.
+AI video products need infrastructure that does not exist yet. Lamina Labs is building it.
 
-Lamina Labs is near-real-time video infrastructure for LLMs
+Sudip Rokaya founded Lamina Labs to provide near-real-time video infrastructure for LLMs. Every AI video product (real-time dubbing, AI avatars, video editing agents) needs low-latency video processing that today's infrastructure was not designed for.
 
-Stage: Seed | HQ: San Francisco, USA | Team: 10-50 | Founded: 2026
+YC W26. 0.89 quality score. $2M Seed.
 
-Key milestones:
-  - $2M Seed led by Y Combinator
-
-Founded by Lamina Labs.
-
-Our profiles are researched from public sources and we aim for accuracy. If you are a founder or team member and spot something incorrect, let us know and we will fix it right away.
+Video generation at low latency is brutal engineering. Massive file sizes. Real-time encoding and decoding. GPU memory constraints that make LLM hosting look easy. Lamina Labs is building the pipes that the next generation of AI video products will depend on. Whoever solves this unlocks applications that are not possible today.
 
 Full profile: https://startupwiki.com/startup/lamina-labs
 
-#B2B #SaaS #StartupWiki #Startups
+#AI #Video #Infrastructure #YCombinator #DeepTech

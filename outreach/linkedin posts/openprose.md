@@ -1,16 +1,11 @@
-We just published a detailed profile on OpenProse over at StartupWiki.
+Agents that run for 5 minutes are demos. Agents that run for 5 days are products. OpenProse is building for the second category.
 
-OpenProse is an open-source operating system for reliable long-running agents
+Dan Brown founded OpenProse as an open-source operating system for reliable, long-running AI agents. It handles the hard problems that kill agent reliability: context management over hours-long sessions, graceful error recovery, state persistence, and multi-agent coordination. These are not features. They are table stakes for agents that need to do real work.
 
-Stage: Seed | HQ: San Francisco, USA | Team: 10-50 | Founded: 2026
+YC W26. 0.88 quality score. $1M Seed.
 
-Key milestones:
-  - $1M Seed led by Y Combinator
-
-Founded by OpenProse.
-
-Our profiles are researched from public sources and we aim for accuracy. If you are a founder or team member and spot something incorrect, let us know and we will fix it right away.
+The open-source angle matters. Agent infrastructure is too important to be proprietary. OpenProse is betting that the OS for the agent economy should be auditable, forkable, and community-governed. They are building it that way from day one.
 
 Full profile: https://startupwiki.com/startup/openprose
 
-#B2B #SaaS #StartupWiki #Startups
+#OpenSource #AI #Agents #YCombinator #Infrastructure

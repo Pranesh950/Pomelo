@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import {
   Building, Calendar, Users, Globe, ChevronRight, ChevronDown,
   Sparkles, ShieldCheck, TrendingUp, AlertTriangle, AlertCircle,
-  Trash2, ArrowUpRight, Linkedin, Award, Terminal,
+  Trash2, ArrowUpRight, Linkedin, Award,
   ShieldAlert, Newspaper, Compass, Target, DollarSign, Layers,
   PieChart, Activity, HelpCircle, BarChart3,
   TrendingDown, Percent, Zap, Cpu, ShoppingBag, Banknote,
@@ -46,16 +46,6 @@ function getCategorySlug(industry: string | undefined | null): string | null {
     }
   }
   return null;
-}
-
-function getAgentColor(agentName: string): { badge: string; border: string } {
-  if (agentName.includes("Agent-0")) return { badge: "bg-[#3e1d1d] text-[#ff6666] border-[#5e2d2d]", border: "border-l-[#ff6666]" };
-  if (agentName.includes("Agent-1")) return { badge: "bg-[#1d2e3e] text-[#66b3ff] border-[#2d455e]", border: "border-l-[#66b3ff]" };
-  if (agentName.includes("Agent-2")) return { badge: "bg-[#1d3e1d] text-[#66ff66] border-[#2d5e2d]", border: "border-l-[#66ff66]" };
-  if (agentName.includes("Agent-3")) return { badge: "bg-[#2e1d3e] text-[#b366ff] border-[#452d5e]", border: "border-l-[#b366ff]" };
-  if (agentName.includes("Agent-4")) return { badge: "bg-[#3d331d] text-[#ffcc66] border-[#5c4a2d]", border: "border-l-[#ffcc66]" };
-  if (agentName.includes("System") || agentName.includes("Orchestrator")) return { badge: "bg-gray-800 text-slate-300 border-gray-700", border: "border-l-slate-400" };
-  return { badge: "bg-gray-800 text-gray-400 border-gray-700", border: "border-l-gray-500" };
 }
 
 export default function StartupArticle({ startup, similarStartups, onBack, onDelete, onUpdate }: StartupArticleProps) {
@@ -218,7 +208,6 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
   const [editedSources, setEditedSources] = useState<any[]>(profile?.sources || []);
   const [editedJobsUrl, setEditedJobsUrl] = useState<string>(typeof profile?.jobs === "string" ? profile.jobs : "");
   const [editedAdminEdits, setEditedAdminEdits] = useState<any[]>(profile?.adminEdits || []);
-  const [showAgentLedger, setShowAgentLedger] = useState(false);
 
   const [cropTarget, setCropTarget] = useState<"logo" | null>(null);
   const [cropFileUrl, setCropFileUrl] = useState("");
@@ -1972,64 +1961,6 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
           )}
           {activeTab === "sources" && (
             <div className="space-y-6 text-left" id="tab-sources-content">
-
-              {/* Agent Ledger - Collapsible Terminal View */}
-              {startup.agentLogs && startup.agentLogs.length > 0 && (
-                <div className="mb-6">
-                  <button
-                    onClick={() => setShowAgentLedger(!showAgentLedger)}
-                    className="w-full flex items-center justify-between text-left cursor-pointer group bg-white border border-[#e0e0d8] rounded-sm p-4 hover:border-black transition-all"
-                  >
-                    <div className="flex items-center gap-2">
-                      <Terminal className="h-4 w-4 text-gray-500" />
-                      <span className="font-mono text-[10px] tracking-widest text-gray-500 uppercase font-bold">
-                        Agent Ledger ({startup.agentLogs.filter(l => l.agent !== "Quality Gates").length} entries)
-                      </span>
-                    </div>
-                    {showAgentLedger ? (
-                      <ChevronDown className="h-4 w-4 text-gray-400" />
-                    ) : (
-                      <ChevronRight className="h-4 w-4 text-gray-400" />
-                    )}
-                  </button>
-                  {showAgentLedger && (
-                    <div className="mt-1 bg-[#0d0d0f] border border-[#2a2a2c] rounded-sm max-h-[70vh] overflow-y-auto">
-                      <div className="sticky top-0 z-10 flex items-center gap-1.5 px-4 py-2 bg-[#1a1a1c] border-b border-[#2a2a2c] select-none">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
-                        <span className="ml-2 text-[10px] text-gray-500 tracking-wide font-bold uppercase">agent-ledger</span>
-                      </div>
-                      <div className="p-4 space-y-2">
-                        {startup.agentLogs
-                          .filter(log => log.agent !== "Quality Gates")
-                          .map((log, i) => {
-                          const colors = getAgentColor(log.agent);
-                          return (
-                            <div
-                              key={i}
-                              className={`border-l-2 ${colors.border} pl-3 py-1 hover:bg-[#ffffff08] transition-colors rounded-r-sm`}
-                            >
-                              <div className="flex items-center gap-2 mb-1">
-                                <span className="text-[9px] text-gray-500 whitespace-nowrap">
-                                  {log.timestamp ? new Date(log.timestamp).toLocaleTimeString() : ""}
-                                </span>
-                                <span className={`px-1.5 py-0.5 rounded-sm border text-[9px] font-bold tracking-wide uppercase select-none ${colors.badge}`}>
-                                  {log.agent}
-                                </span>
-                              </div>
-                              <pre className="text-gray-300 whitespace-pre-wrap break-words leading-relaxed text-[11px] font-mono">
-                                {log.message}
-                              </pre>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
-
               <div className="mb-4 bg-white border border-[#e0e0d8] rounded-sm p-4 text-xs text-[#1a1a1a] leading-relaxed font-sans shadow-none space-y-2">
                 <span className="font-bold uppercase tracking-wider block mb-1 text-black">Fact-Check Sources & Verification References</span>
                 <p>Bibliography items representing reference search configurations, public registries, records, and journalism indices.</p>

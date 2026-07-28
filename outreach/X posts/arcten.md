@@ -1,7 +1,2 @@
-We just published a profile on Arcten on StartupWiki.
-
-Lab working on long-horizon autonomous research and coding agents
-
-Raised $5M Seed.  Founded by Arcten. 
-
-Full profile: https://startupwiki.com/startup/arcten
+Arcten lets companies ship AI agents with a few lines of code. YC F25 · 0.90 score · $5M Seed · 4 employees. Founded by Armeet Jatyani and Michael Nguyen Jr. The agent deployment layer is as important as the agents themselves.
+https://startupwiki.com/startup/arcten

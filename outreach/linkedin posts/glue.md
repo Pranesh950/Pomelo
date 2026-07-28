@@ -1,16 +1,11 @@
-We just published a detailed profile on Glue over at StartupWiki.
+AI agents are the new apps. What is the new UI framework for them? Glue is building the answer.
 
-Glue is the Interface Design Canvas for AI agents
+Perbhat Kumar founded Glue as the interface design canvas for AI agents. The design layer for how agents present information, interact with humans, and compose multi-step workflows that users can understand and trust. If agents are the new computing paradigm, Glue is defining the design language.
 
-Stage: Seed | HQ: San Francisco, USA | Team: 20 | Founded: 2026
+YC W26. 0.88 quality score. $1M Seed. 20 employees.
 
-Key milestones:
-  - $1M Seed led by Y Combinator
-
-Founded by Glue.
-
-Our profiles are researched from public sources and we aim for accuracy. If you are a founder or team member and spot something incorrect, let us know and we will fix it right away.
+Every new computing platform has needed a design framework. Mac had Human Interface Guidelines. iOS had UIKit. The web had Material Design. The agent era does not have one yet. That is a vacuum someone will fill. Glue is betting it will be them.
 
 Full profile: https://startupwiki.com/startup/glue
 
-#AI #B2B #MachineLearning #SaaS #StartupWiki #Startups
+#UX #AI #Agents #DesignTools #YCombinator

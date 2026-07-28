@@ -1,7 +1,2 @@
-We just published a profile on Runtime on StartupWiki.
-
-Build and run internal agents, without managing the infrastructure
-
-Raised $2M Seed.  Founded by Runtime.  Based in San Francisco, USA. 
-
-Full profile: https://startupwiki.com/startup/runtime
+"Build and run internal agents without managing infrastructure." Runtime abstracts away the ops layer so companies focus on what agents DO. YC W26 · 0.89 · $2M. Agent infra will be a $50B market — the winners make deployment invisible.
+https://startupwiki.com/startup/runtime

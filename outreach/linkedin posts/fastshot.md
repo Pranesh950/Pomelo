@@ -1,16 +1,11 @@
-We just published a detailed profile on Fastshot over at StartupWiki.
+"Lovable for mobile apps." Fastshot's positioning is so clean it almost undersells what they are actually doing. They generate fully functional, deployable mobile applications from natural language descriptions.
 
-Fastshot is lovable for mobile apps
+Elvira Fortune founded Fastshot to apply the Lovable and Replit model specifically to mobile development. Describe what you want. Fastshot produces a complete mobile app: frontend, backend integration, auth, data persistence. Not a prototype. Not a template. A real app.
 
-Stage: Seed | HQ: San Francisco, USA | Team: 20 | Founded: 2025
+YC W26. 0.88 quality score. $2M Seed. 20 employees.
 
-Key milestones:
-  - $2M Seed led by Y Combinator
-
-Founded by Fastshot.
-
-Our profiles are researched from public sources and we aim for accuracy. If you are a founder or team member and spot something incorrect, let us know and we will fix it right away.
+AI app builders are the hottest category in devtools right now, with billions in venture capital pouring in. The reason: if software creation costs drop 90 percent, demand does not stay flat. It explodes. Fastshot is betting mobile is the largest beachhead for that explosion.
 
 Full profile: https://startupwiki.com/startup/fastshot
 
-#B2B #SaaS #StartupWiki #Startups
+#AI #MobileApps #YCombinator #NoCode #DevTools

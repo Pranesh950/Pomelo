@@ -1,17 +1,11 @@
-We just published a detailed profile on Zeplin over at StartupWiki.
+Twelve years. That is how long Zeplin has been solving one of the hardest problems in software: the handoff between designers and developers.
 
-Zeplin is deliver on the Promise of Design
+Pelin Kenez, Ismail Ceylan, Merih Akar, and Berk Cebi founded Zeplin in 2014. They went through YC S15 and grew to 140 employees while remaining private and independent. The entire time they have focused on one thing: making design-to-development workflows function at scale.
 
-Stage: Seed | HQ: San Francisco, USA (estimated) | Team: 5 (estimated) | Founded: 2015
+The design handoff sounds simple. Designer makes mockups. Developer builds them. Anyone who ships software knows the reality is different. Specs vanish, spacing drifts, design systems diverge from code. Zeplin bridges that gap with a shared source of truth for specs, assets, and components.
 
-Key milestones:
-  - $500k (estimated) Pre-seed led by Y Combinator
-  - $2M (estimated) Seed led by Y Combinator
-
-Founded by Zeplin.
-
-Our profiles are researched from public sources and we aim for accuracy. If you are a founder or team member and spot something incorrect, let us know and we will fix it right away.
+0.90 quality score on StartupWiki. $8M+ raised. Enterprise engineering orgs use them daily. In a moment obsessed with AI hype, Zeplin is proof that great startups pick a real problem and stay with it.
 
 Full profile: https://startupwiki.com/startup/zeplin
 
-#B2B #SaaS #StartupWiki #Startups
+#DesignTools #DeveloperTools #YCombinator #UX #SaaS

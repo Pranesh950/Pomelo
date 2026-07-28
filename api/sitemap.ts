@@ -62,19 +62,44 @@ export default async function handler(_req: any, res: any) {
       { loc: `${SITE_URL}/directory`, priority: "0.8" },
     ];
 
-    // Category pages
-    for (const cat of RECOGNIZED_CATEGORIES) {
-      const slug = CATEGORY_SLUGS[cat];
-      if (slug) {
-        urls.push({ loc: `${SITE_URL}/category/${slug}`, priority: "0.7" });
-      }
-    }
-
     // Startup pages: primary from Firestore, fallback to local JSON
     let firestoreStartups: any[] = [];
     try {
       firestoreStartups = await fetchStartupsFromFirestore();
     } catch {}
+
+    // Build the full startup pool for category filtering (Firestore + local JSON fallback)
+    const allStartups = firestoreStartups.length > 0
+      ? firestoreStartups
+      : (existsSync(STARTUPS_JSON) ? JSON.parse(readFileSync(STARTUPS_JSON, "utf-8")) : []);
+
+    // Category pages — only include categories that actually have startups
+    const CATEGORY_KEYWORDS: Record<string, string[]> = {
+      "AI & Machine Learning": ["ai", "machine learning", "deep learning", "intelligence"],
+      "Cloud & Infrastructure": ["cloud", "infrastructure"],
+      "Developer Tools": ["developer tools", "devtools", "saas", "dev tool"],
+      "Biotech & Life Sciences": ["biotech", "life science", "biology", "genomics"],
+      "Aerospace & Defense": ["aerospace", "defense", "space"],
+      "Robotics & Automation": ["robot", "automation"],
+      "FinTech": ["fintech", "fin tech", "financial"],
+      "Cybersecurity": ["cyber", "security", "infosec"],
+      "HR & Productivity": ["hr", "human resources", "productivity"],
+      "Creative & Design Tools": ["design", "creative"],
+      "CleanTech & Climate": ["clean", "climate", "energy", "renewable"],
+      "Quantum Computing": ["quantum"],
+    };
+    for (const cat of RECOGNIZED_CATEGORIES) {
+      const slug = CATEGORY_SLUGS[cat];
+      if (!slug) continue;
+      const kw = CATEGORY_KEYWORDS[cat] || [];
+      const hasStartups = allStartups.some((s: any) => {
+        const ind = (s.industry || "").toLowerCase();
+        return ind.includes(cat.toLowerCase()) || kw.some(k => ind.includes(k));
+      });
+      if (hasStartups) {
+        urls.push({ loc: `${SITE_URL}/category/${slug}`, priority: "0.7" });
+      }
+    }
 
     const firestoreIds = new Set(firestoreStartups.map((s: any) => s.id));
     const seenIds = new Set<string>();

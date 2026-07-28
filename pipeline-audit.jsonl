@@ -101,3 +101,45 @@
 {"operation":"write","id":"cohesion","name":"Cohesion","version":"08efebf34a05","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-13T19:28:30.327Z"}
 {"operation":"write","id":"cohesion","name":"Cohesion","version":"e668c21f87bf","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-13T19:56:40.423Z"}
 {"operation":"write","id":"cohesion","name":"Cohesion","version":"5256be14a309","firestoreSync":false,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-13T20:12:59.461Z"}
+{"operation":"write","id":"pulley","name":"Pulley","version":"919f0fef552d","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T16:45:19.070Z"}
+{"operation":"write","id":"captivateiq","name":"CaptivateIQ","version":"b2f96c00ddde","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T16:48:37.413Z"}
+{"operation":"write","id":"bonsai","name":"Bonsai","version":"6a88c59690dd","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T16:50:39.536Z"}
+{"operation":"write","id":"lago","name":"Lago","version":"929882ffb27f","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T16:57:12.148Z"}
+{"operation":"write","id":"double","name":"Double","version":"25e1ad743fc7","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T17:02:01.479Z"}
+{"operation":"write","id":"synder","name":"Synder","version":"def8f3b5351c","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T17:02:07.760Z"}
+{"operation":"write","id":"synder","name":"Synder","version":"ea8381736b02","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T17:17:19.028Z"}
+{"operation":"write","id":"double","name":"Double","version":"9c1efe01fec8","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T17:22:48.598Z"}
+{"operation":"write","id":"indinero","name":"inDinero","version":"bc71f9b971ac","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T17:24:10.706Z"}
+{"operation":"write","id":"indinero","name":"inDinero","version":"5808d4216885","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T17:27:33.684Z"}
+{"operation":"write","id":"routable","name":"Routable","version":"5278ba5d3b6e","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T17:35:44.310Z"}
+{"operation":"write","id":"simetrik","name":"Simetrik","version":"bbc8cced653d","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T17:35:47.458Z"}
+{"operation":"write","id":"routable","name":"Routable","version":"2b43af51cea1","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T17:41:58.614Z"}
+{"operation":"write","id":"liveflow","name":"LiveFlow","version":"0cc9f7989d38","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T17:46:36.369Z"}
+{"operation":"write","id":"simetrik","name":"Simetrik","version":"092838924290","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T17:48:47.869Z"}
+{"operation":"write","id":"abacum","name":"Abacum","version":"0f3487dade46","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T17:52:13.164Z"}
+{"operation":"write","id":"abacum","name":"Abacum","version":"295184d9b100","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T17:59:56.236Z"}
+{"operation":"write","id":"fondo","name":"Fondo","version":"9c299dca6c22","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T18:00:08.973Z"}
+{"operation":"write","id":"fondo","name":"Fondo","version":"341012fd9d83","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T18:00:27.201Z"}
+{"operation":"write","id":"vectorshift","name":"VectorShift","version":"2a92d06e56af","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T18:00:42.550Z"}
+{"operation":"write","id":"modern-treasury","name":"Modern Treasury","version":"169dab5c0b03","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T18:21:34.042Z"}
+{"operation":"write","id":"vectorshift","name":"VectorShift","version":"41b020ce7543","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T18:22:36.207Z"}
+{"operation":"write","id":"liveflow","name":"LiveFlow","version":"120d777c68a2","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T18:26:10.051Z"}
+{"operation":"write","id":"campfire","name":"Campfire","version":"912b05311932","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T18:31:14.928Z"}
+{"operation":"write","id":"truewind","name":"Truewind","version":"96aaa435440b","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T18:34:05.988Z"}
+{"operation":"write","id":"campfire","name":"Campfire","version":"77522fe0c6f7","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T18:38:12.517Z"}
+{"operation":"write","id":"quotabook","name":"QuotaBook","version":"942ff2b31242","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T18:39:11.183Z"}
+{"operation":"write","id":"toku","name":"Toku","version":"dab555be13b0","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T18:42:05.864Z"}
+{"operation":"write","id":"truewind","name":"Truewind","version":"46d58a5b9fb2","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T18:43:02.182Z"}
+{"operation":"write","id":"chipax","name":"Chipax","version":"a751930d907c","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T18:54:11.905Z"}
+{"operation":"write","id":"kontacom","name":"Konta.com","version":"3abc60f4ec84","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T18:56:42.737Z"}
+{"operation":"write","id":"porto-3","name":"Portão 3","version":"475309c62c1d","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T18:58:46.998Z"}
+{"operation":"write","id":"chipax","name":"Chipax","version":"aff1d28bc63e","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T19:01:10.158Z"}
+{"operation":"write","id":"numeral","name":"Numeral","version":"0a4f4e3eed63","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T19:02:31.775Z"}
+{"operation":"write","id":"quotabook","name":"QuotaBook","version":"b4b963ffd16c","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T19:06:57.419Z"}
+{"operation":"write","id":"fintool","name":"Fintool","version":"e9952729e523","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T19:11:53.336Z"}
+{"operation":"write","id":"numeral","name":"Numeral","version":"cf4114950055","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T19:12:09.937Z"}
+{"operation":"write","id":"trayd","name":"Trayd","version":"8b19fde82de8","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T19:15:44.394Z"}
+{"operation":"write","id":"blue-onion","name":"Blue Onion","version":"8eb30821a07c","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T19:16:18.869Z"}
+{"operation":"write","id":"taxgpt","name":"TaxGPT","version":"d2ca70194fd0","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T19:16:38.213Z"}
+{"operation":"write","id":"aleph","name":"Aleph","version":"39720bba98b0","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T19:19:00.759Z"}
+{"operation":"write","id":"trayd","name":"Trayd","version":"069ee77aae20","firestoreSync":true,"evidenceClaimCount":0,"verifiedClaims":0,"timestamp":"2026-07-28T19:22:06.633Z"}

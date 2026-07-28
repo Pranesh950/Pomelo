@@ -1,16 +1,11 @@
-We just published a detailed profile on Reframe over at StartupWiki.
+Hardware procurement is a $10 trillion market that still relies on spreadsheets, email chains, and phone calls. Reframe is bringing AI agents to the buying process. It may be the most overlooked opportunity in enterprise AI.
 
-Reframe is aI-native, hardware procurement marketplace
+Bryan Zin founded Reframe as an AI-native hardware procurement marketplace. Instead of RFPs, manual price comparisons, and supply chain guesswork, Reframe deploys AI agents that negotiate with suppliers, optimize order quantities, and flag supply chain risks before they become problems.
 
-Stage: Seed | HQ: San Francisco, USA | Team: 10-50 | Founded: 2026
+YC W26. 0.89 quality score. $4M Seed. One of the larger rounds in this batch, which tells you something about the market size.
 
-Key milestones:
-  - $4M Seed led by Y Combinator
-
-Founded by Reframe.
-
-Our profiles are researched from public sources and we aim for accuracy. If you are a founder or team member and spot something incorrect, let us know and we will fix it right away.
+Most people see procurement as boring. The best founders see "boring" and think "massive, defensible, and overlooked." Reframe's bet: AI makes procurement faster and fundamentally different. And that is a $10T opportunity.
 
 Full profile: https://startupwiki.com/startup/reframe
 
-#AI #B2B #MachineLearning #SaaS #StartupWiki #Startups
+#Enterprise #AI #Procurement #YCombinator #SupplyChain

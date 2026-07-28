@@ -370,6 +370,23 @@ export default function App() {
   const [showMicroApprovals, setShowMicroApprovals] = useState(false);
   const [approvingMicroIds, setApprovingMicroIds] = useState<string[]>([]);
 
+  // Scroll-to-top visibility
+  const [showScrollTop, setShowScrollTop] = useState(false);
+  useEffect(() => {
+    const handleScroll = () => setShowScrollTop(window.scrollY > 500);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Recent blog posts for homepage teaser
+  const [recentBlogPosts, setRecentBlogPosts] = useState<any[]>([]);
+  useEffect(() => {
+    fetch('/api/blog/posts')
+      .then(res => res.ok ? res.json() : Promise.reject())
+      .then(data => { if (Array.isArray(data)) setRecentBlogPosts(data.filter((p: any) => !p.draft).slice(0, 3)); })
+      .catch(() => {});
+  }, []);
+
   // Load pending submissions from Firestore for admin
   useEffect(() => {
     if (!isAuthorisedEditor) {
@@ -1087,14 +1104,21 @@ export default function App() {
       setMeta('name', 'twitter:card', 'summary_large_image');
       setMeta('name', 'twitter:title', `${catName} Startups - StartupWiki`);
       setMeta('name', 'twitter:description', catDesc);
+      if (filteredStartups.length === 0) {
+        setMeta('name', 'robots', 'noindex');
+      } else {
+        removeMeta('name', 'robots');
+      }
     } else if (urlStartupId && startups.length > 0 && !selectedStartup) {
       document.title = 'Startup not found - StartupWiki';
       setMeta('name', 'description', 'The requested startup profile could not be found.');
+      setMeta('name', 'robots', 'noindex');
     } else {
       document.title = 'StartupWiki - AI-Powered Startup Research Directory';
       removeMeta('property', 'og:title');
       removeMeta('name', 'description');
       removeMeta('property', 'og:description');
+      removeMeta('name', 'robots');
       removeMeta('property', 'og:type');
       removeMeta('property', 'og:url');
       removeMeta('name', 'twitter:card');
@@ -1245,7 +1269,9 @@ export default function App() {
                 setShowMicroApprovals(false);
                 setSelectedMicroId(null);
               }}
-              className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer"
+              className={`text-xs font-mono cursor-pointer transition-colors ${
+                location.pathname === '/' && !isFilterActive ? 'text-black font-bold' : 'text-gray-500 hover:text-black hover:underline'
+              }`}
             >
               Home
             </button>
@@ -1257,7 +1283,9 @@ export default function App() {
                 setShowMicroApprovals(false);
                 navigate('/directory');
               }}
-              className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer"
+              className={`text-xs font-mono cursor-pointer transition-colors ${
+                location.pathname === '/directory' ? 'text-black font-bold' : 'text-gray-500 hover:text-black hover:underline'
+              }`}
             >
               All Startups
             </button>
@@ -1269,7 +1297,9 @@ export default function App() {
                 setShowMicroApprovals(false);
                 navigate('/about');
               }}
-              className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer"
+              className={`text-xs font-mono cursor-pointer transition-colors ${
+                location.pathname === '/about' ? 'text-black font-bold' : 'text-gray-500 hover:text-black hover:underline'
+              }`}
             >
               About
             </button>
@@ -1281,7 +1311,9 @@ export default function App() {
                 setShowMicroApprovals(false);
                 navigate('/api-docs');
               }}
-              className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer"
+              className={`text-xs font-mono cursor-pointer transition-colors ${
+                location.pathname === '/api-docs' ? 'text-black font-bold' : 'text-gray-500 hover:text-black hover:underline'
+              }`}
             >
               API
             </button>
@@ -1295,7 +1327,9 @@ export default function App() {
                 setShowMicroApprovals(false);
                 navigate('/blog');
               }}
-              className="text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer"
+              className={`text-xs font-mono cursor-pointer transition-colors ${
+                location.pathname.startsWith('/blog') ? 'text-black font-bold' : 'text-gray-500 hover:text-black hover:underline'
+              }`}
             >
               Blog
             </button>
@@ -1933,7 +1967,7 @@ export default function App() {
               </div>
               )}
 
-              {/* Submit Startup Button & Add Micro Business — hidden during search and category pages */}
+              {/* Submit Startup Button — hidden during search and category pages */}
               {!isFilterActive && !showCategory && (
                 <div className="mt-8 flex justify-center text-center gap-3">
                   <button
@@ -1945,13 +1979,6 @@ export default function App() {
                     id="submit-startup-outline-btn"
                   >
                     <span>+ Suggest Startup</span>
-                  </button>
-                  <button
-                    onClick={() => setShowMicroSubmissionForm(true)}
-                    className="group flex items-center justify-center rounded-sm border border-[#e0e0d8] bg-white px-6 py-2.5 text-xs font-mono font-bold tracking-wider text-black hover:border-black hover:bg-[#f6f6ef] active:scale-[0.98] transition-all cursor-pointer"
-                  >
-                    <Rocket className="h-3.5 w-3.5 mr-1.5" />
-                    <span>Add Your Micro Business</span>
                   </button>
                 </div>
               )}
@@ -3021,6 +3048,52 @@ export default function App() {
         </div>
 
       </div>
+
+      {/* Scroll-to-top button */}
+      {showScrollTop && (
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="fixed bottom-6 right-6 z-50 flex h-9 w-9 items-center justify-center rounded-sm border border-[#e0e0d8] bg-white text-gray-400 hover:text-black hover:border-black shadow-sm transition-all duration-200 cursor-pointer"
+          aria-label="Scroll to top"
+        >
+          <ArrowUp className="h-4 w-4" />
+        </button>
+      )}
+
+      {/* Blog posts teaser — homepage only */}
+      {!showAbout && !showApiDocs && !showBlog && !showDirectory && !isCategoryRoute && !selectedStartupId && !selectedMicro && !isSubmitOpen && !showMicroSubmissionForm && recentBlogPosts.length > 0 && (
+        <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
+          <div className="mx-auto max-w-4xl px-4">
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center gap-2">
+                <BookOpen className="h-4 w-4 text-gray-500" />
+                <h3 className="font-mono text-[10px] tracking-widest text-gray-500 uppercase">
+                  Latest from the Blog
+                </h3>
+              </div>
+              <Link to="/blog" className="text-[10px] font-mono text-gray-400 hover:text-black hover:underline">
+                View all →
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {recentBlogPosts.map((post: any) => (
+                <Link
+                  key={post.slug}
+                  to={`/blog/${post.slug}`}
+                  className="group bg-white border border-[#e0e0d8] rounded-sm p-4 hover:border-black transition-all"
+                >
+                  <p className="text-[10px] font-mono text-gray-400 mb-2">
+                    {new Date(post.publishedDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                  </p>
+                  <h4 className="font-sans text-sm font-bold text-black group-hover:underline leading-snug line-clamp-2">
+                    {post.title}
+                  </h4>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Site Footer */}
       {!showAbout && !showApiDocs && !showBlog && !showDirectory && !isCategoryRoute && !selectedStartupId && !selectedMicro && !isSubmitOpen && !showMicroSubmissionForm && (

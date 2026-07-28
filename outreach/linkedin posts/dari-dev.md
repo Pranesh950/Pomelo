@@ -1,16 +1,11 @@
-We just published a detailed profile on dari.dev over at StartupWiki.
+When a company ships AI agents, the code is the easy part. Getting them to run reliably in production is where everything falls apart.
 
-dari.dev is the Production Layer for AI Agents
+dari.dev is building that layer. Founded by Avyay, they call it "The Production Layer for AI Agents." It handles the runtime infrastructure agents need to operate at scale: scheduling, state management, error recovery, resource allocation. All the unglamorous ops work that separates a demo from a product.
 
-Stage: Seed | HQ: San Francisco, USA | Team: 25 | Founded: 2025
+YC W26. 0.89 quality score on StartupWiki. $2M Seed. 25 employees. That headcount at seed stage says something about demand.
 
-Key milestones:
-  - $2M Seed led by Y Combinator
-
-Founded by dari.dev.
-
-Our profiles are researched from public sources and we aim for accuracy. If you are a founder or team member and spot something incorrect, let us know and we will fix it right away.
+Most of the agent ecosystem focuses on what agents can do. dari.dev is one of the few companies focused on how they will actually run at scale. In any technology wave, the infrastructure layer captures disproportionate value. dari.dev is positioning for exactly that outcome.
 
 Full profile: https://startupwiki.com/startup/daridev
 
-#AI #B2B #MachineLearning #SaaS #StartupWiki #Startups
+#AI #Agents #Infrastructure #YCombinator #DevOps

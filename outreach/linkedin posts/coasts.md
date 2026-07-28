@@ -1,16 +1,11 @@
-We just published a detailed profile on Coasts over at StartupWiki.
+Every developer knows this pain: three branches open, each needing different services running locally, all fighting over the same ports. Coasts fixes it.
 
-Coasts is localhost service isolation and orchestration for git worktrees
+Jamie Rawsthorne built Coasts to handle localhost service isolation and orchestration for git worktrees. Instead of manually managing port conflicts and environment variables per branch, Coasts does it automatically. The kind of tool that, after one day of using it, you cannot go back.
 
-Stage: Seed | HQ: San Francisco, USA | Team: 10-50 | Founded: 2025
+YC W26. 0.88 quality score. $2M Seed.
 
-Key milestones:
-  - $2M Seed led by Y Combinator
-
-Founded by Coasts.
-
-Our profiles are researched from public sources and we aim for accuracy. If you are a founder or team member and spot something incorrect, let us know and we will fix it right away.
+Developer productivity is a $25B market. The most valuable tools are rarely the flashy ones. They eliminate a daily source of friction that costs 30 minutes per engineer per day. Coasts is that kind of tool.
 
 Full profile: https://startupwiki.com/startup/coasts
 
-#B2B #SaaS #StartupWiki #Startups
+#DeveloperTools #DevOps #YCombinator #Engineering #Productivity
