@@ -10,7 +10,10 @@ const SERVICE_ACCOUNT_PATH = path.join(process.cwd(), 'firebase-service-account.
 const SITE_URL = process.env.SITE_URL || 'https://startupwiki.tech';
 
 function escapeHtml(str) {
-  if (!str) return '';
+  if (str === undefined || str === null) return '';
+  // Data (e.g. foundedYear, employeeCount, fundingTotal) can arrive as numbers —
+  // coerce before escaping so the prerender never crashes on non-string input.
+  str = String(str);
   return str
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
