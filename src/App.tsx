@@ -12,6 +12,7 @@ import LiveStreamView from "./components/LiveStreamView";
 import MicroCompanyForm from "./components/MicroCompanyForm";
 import MicroBusinessSubmissionForm from "./components/MicroBusinessSubmissionForm";
 import DirectoryPage from "./components/DirectoryPage";
+import SubstackPromoBanner from "./components/SubstackPromoBanner";
 import fallbackStartups from "../startups.json";
 
 import { auth, db, googleProvider, adminFetch } from "./firebase";
@@ -1401,6 +1402,9 @@ export default function App() {
           </div>
         </div>
       </div>
+
+      {/* Promoted Substack newsletters — slim, auto-rotating, dismissible */}
+      <SubstackPromoBanner />
 
       {/* Outer Layout Grid Container */}
       <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${streamingTempIds.length > 0 ? "flex flex-col lg:flex-row gap-6" : ""}`}>
