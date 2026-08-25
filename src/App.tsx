@@ -12,8 +12,7 @@ import LiveStreamView from "./components/LiveStreamView";
 import MicroCompanyForm from "./components/MicroCompanyForm";
 import MicroBusinessSubmissionForm from "./components/MicroBusinessSubmissionForm";
 import DirectoryPage from "./components/DirectoryPage";
-import { LoginPage, SubscribePage, SUBSTACK_URL } from "./components/AuthPages";
-import SubstackPromoBanner from "./components/SubstackPromoBanner";
+import { LoginPage, SubscribePage, SignupPage, SUBSTACK_URL, type InviteStatus } from "./components/AuthPages";
 import fallbackStartups from "../startups.json";
 
 import { auth, db, googleProvider, adminFetch } from "./firebase";
@@ -331,6 +330,31 @@ export default function App() {
   const ANON_VIEWED_PROFILES_KEY = "sw_anon_viewed_profiles";
   const [showSignupPrompt, setShowSignupPrompt] = useState(false);
   const [pendingProfilePath, setPendingProfilePath] = useState<string | null>(null);
+  const [inviteStatus, setInviteStatus] = useState<InviteStatus>("idle");
+
+  // Validate the Substack magic-link invite key on /signup
+  useEffect(() => {
+    if (location.pathname !== '/signup') return;
+    try {
+      if (sessionStorage.getItem("sw_invite_valid") === "1") {
+        setInviteStatus("valid");
+        return;
+      }
+    } catch {}
+    const key = searchParams.get('key') || "";
+    setInviteStatus("checking");
+    fetch(`/api/invite/check?key=${encodeURIComponent(key)}`)
+      .then(res => res.json())
+      .then(data => {
+        if (data?.valid) {
+          try { sessionStorage.setItem("sw_invite_valid", "1"); } catch {}
+          setInviteStatus("valid");
+        } else {
+          setInviteStatus("invalid");
+        }
+      })
+      .catch(() => setInviteStatus("invalid"));
+  }, [location.pathname, searchParams]);
 
   const getAnonViewedProfiles = useCallback((): string[] => {
     try {
@@ -643,14 +667,22 @@ export default function App() {
   }, [urlStartupId, urlMicroId, categorySlug, isCategoryRoute, location.pathname, currentUser, authLoading, canOpenProfile]);
 
 
-  const handleSignIn = async () => {
+  // Signup via the Substack magic link: sessionStorage flag set after the
+  // invite key validates. Lets invited users create accounts while everyone
+  // else is still redirected to /subscribe.
+  const hasValidInvite = () => {
+    try { return sessionStorage.getItem("sw_invite_valid") === "1"; } catch { return false; }
+  };
+
+  const handleSignIn = async (allowNewAccounts = false) => {
     try {
       const cred = await signInWithPopup(auth, googleProvider);
       // Login is for existing accounts only — if this Google sign-in just
-      // created a brand-new account, send them to the Substack signup flow.
+      // created a brand-new account and they weren't invited, send them to
+      // the Substack signup flow.
       const createdAt = new Date(cred.user.metadata.creationTime || 0).getTime();
       const lastSignInAt = new Date(cred.user.metadata.lastSignInTime || 0).getTime();
-      if (Math.abs(lastSignInAt - createdAt) < 60_000) {
+      if (!allowNewAccounts && !hasValidInvite() && Math.abs(lastSignInAt - createdAt) < 60_000) {
         await signOut(auth);
         navigate('/subscribe', { replace: true });
       }
@@ -1492,9 +1524,6 @@ export default function App() {
         </div>
       </div>
 
-      {/* Promoted Substack newsletters — slim, auto-rotating, dismissible */}
-      <SubstackPromoBanner />
-
       {/* Outer Layout Grid Container */}
       <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${streamingTempIds.length > 0 ? "flex flex-col lg:flex-row gap-6" : ""}`}>
         
@@ -1504,6 +1533,14 @@ export default function App() {
             <LoginPage onSignIn={handleSignIn} />
           ) : location.pathname === '/subscribe' ? (
             <SubscribePage />
+          ) : location.pathname === '/signup' ? (
+            <SignupPage
+              status={inviteStatus}
+              onSignUp={async () => {
+                await handleSignIn(true);
+                if (auth.currentUser) navigate('/');
+              }}
+            />
           ) : showDirectory ? (
             <DirectoryPage startups={startups} />
           ) : showApiDocs ? (

@@ -2247,6 +2247,26 @@ function requireDev(req: any, res: any, next: any) {
   next();
 }
 
+// Invite-key validation for the Substack welcome-email signup link.
+// Set SUBSTACK_INVITE_KEY (long random string) in the environment; rotate it
+// anytime by changing the value — old links stop working immediately.
+const SUBSTACK_INVITE_KEY = process.env.SUBSTACK_INVITE_KEY || "";
+const inviteCheckLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 20,
+  message: { valid: false, error: "Too many attempts, try again later" },
+});
+app.get("/api/invite/check", inviteCheckLimiter, (req, res) => {
+  res.set("Cache-Control", "no-store");
+  if (!SUBSTACK_INVITE_KEY) {
+    return res.status(503).json({ valid: false, error: "Invite system not configured" });
+  }
+  const provided = Buffer.from(String(req.query.key || ""));
+  const expected = Buffer.from(SUBSTACK_INVITE_KEY);
+  const valid = provided.length === expected.length && crypto.timingSafeEqual(provided, expected);
+  res.json({ valid });
+});
+
 // 1. List all startups from Firestore
 app.get("/api/startups", async (req, res) => {
   res.set("Cache-Control", "public, max-age=60, stale-while-revalidate=30");
