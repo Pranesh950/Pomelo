@@ -12,6 +12,7 @@ import LiveStreamView from "./components/LiveStreamView";
 import MicroCompanyForm from "./components/MicroCompanyForm";
 import MicroBusinessSubmissionForm from "./components/MicroBusinessSubmissionForm";
 import DirectoryPage from "./components/DirectoryPage";
+import { LoginPage, SubscribePage, SUBSTACK_URL } from "./components/AuthPages";
 import SubstackPromoBanner from "./components/SubstackPromoBanner";
 import fallbackStartups from "../startups.json";
 
@@ -325,6 +326,45 @@ export default function App() {
   const userEmail = currentUser?.email?.toLowerCase().trim();
   const isAuthorisedEditor = userEmail === "pranesh.shivaraj.k@gmail.com";
 
+  // Anonymous profile view gating — signed-out visitors can open exactly one
+  // profile before being asked to sign up. Views are tracked in localStorage.
+  const ANON_VIEWED_PROFILES_KEY = "sw_anon_viewed_profiles";
+  const [showSignupPrompt, setShowSignupPrompt] = useState(false);
+  const [pendingProfilePath, setPendingProfilePath] = useState<string | null>(null);
+
+  const getAnonViewedProfiles = useCallback((): string[] => {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(ANON_VIEWED_PROFILES_KEY) || "[]");
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }, []);
+
+  // Returns true if the profile may be opened. Grants signed-out visitors their
+  // one free view by recording it; any different profile is blocked.
+  const canOpenProfile = useCallback((profileId: string): boolean => {
+    if (currentUser) return true;
+    const viewed = getAnonViewedProfiles();
+    if (viewed.includes(profileId)) return true;
+    if (viewed.length === 0) {
+      try { localStorage.setItem(ANON_VIEWED_PROFILES_KEY, JSON.stringify([profileId])); } catch {}
+      return true;
+    }
+    return false;
+  }, [currentUser, getAnonViewedProfiles]);
+
+  // Central navigation handler for opening startup/micro profiles.
+  const handleProfileNavigation = useCallback((path: string) => {
+    const profileId = path.replace(/^\/(startup|micro)\//, "");
+    if (canOpenProfile(profileId)) {
+      navigate(path);
+    } else {
+      setPendingProfilePath(path);
+      setShowSignupPrompt(true);
+    }
+  }, [canOpenProfile, navigate]);
+
   // About page
   const [showAbout, setShowAbout] = useState(false);
 
@@ -496,18 +536,59 @@ export default function App() {
     return () => { unsubscribe(); clearTimeout(timeout); };
   }, []);
 
+  // After sign-in: clear anonymous view tracking and continue to the profile
+  // that triggered the signup prompt (if any).
+  useEffect(() => {
+    if (!currentUser) return;
+    try { localStorage.removeItem(ANON_VIEWED_PROFILES_KEY); } catch {}
+    if (pendingProfilePath) {
+      const target = pendingProfilePath;
+      setPendingProfilePath(null);
+      setShowSignupPrompt(false);
+      navigate(target);
+    }
+  }, [currentUser]);
+
   // Sync URL to state for deep-linking
   useEffect(() => {
     if (urlMicroId) {
-      setSelectedMicroId(urlMicroId);
-      setSelectedStartupId(null);
-      setShowAbout(false);
-      setShowApiDocs(false);
+      if (!authLoading && !canOpenProfile(urlMicroId)) {
+        // Signed-out visitor already used their one free profile view
+        navigate('/', { replace: true });
+        setShowAbout(false);
+        setShowApiDocs(false);
+        setShowBlog(false);
+        setShowDirectory(false);
+        setShowCategory(false);
+        setSelectedCategoryRoute(null);
+        setSelectedStartupId(null);
+        setSelectedMicroId(null);
+        setShowSignupPrompt(true);
+      } else {
+        setSelectedMicroId(urlMicroId);
+        setSelectedStartupId(null);
+        setShowAbout(false);
+        setShowApiDocs(false);
+      }
     } else if (urlStartupId) {
-      setSelectedStartupId(urlStartupId);
-      setSelectedMicroId(null);
-      setShowAbout(false);
-      setShowApiDocs(false);
+      if (!authLoading && !canOpenProfile(urlStartupId)) {
+        // Signed-out visitor already used their one free profile view
+        navigate('/', { replace: true });
+        setShowAbout(false);
+        setShowApiDocs(false);
+        setShowBlog(false);
+        setShowDirectory(false);
+        setShowCategory(false);
+        setSelectedCategoryRoute(null);
+        setSelectedStartupId(null);
+        setSelectedMicroId(null);
+        setShowSignupPrompt(true);
+      } else {
+        setSelectedStartupId(urlStartupId);
+        setSelectedMicroId(null);
+        setShowAbout(false);
+        setShowApiDocs(false);
+      }
     } else if (location.pathname === '/about') {
       setShowAbout(true);
       setShowApiDocs(false);
@@ -559,12 +640,20 @@ export default function App() {
       setShowCategory(false);
       setSelectedCategoryRoute(null);
     }
-  }, [urlStartupId, urlMicroId, categorySlug, isCategoryRoute, location.pathname]);
+  }, [urlStartupId, urlMicroId, categorySlug, isCategoryRoute, location.pathname, currentUser, authLoading, canOpenProfile]);
 
 
   const handleSignIn = async () => {
     try {
-      await signInWithPopup(auth, googleProvider);
+      const cred = await signInWithPopup(auth, googleProvider);
+      // Login is for existing accounts only — if this Google sign-in just
+      // created a brand-new account, send them to the Substack signup flow.
+      const createdAt = new Date(cred.user.metadata.creationTime || 0).getTime();
+      const lastSignInAt = new Date(cred.user.metadata.lastSignInTime || 0).getTime();
+      if (Math.abs(lastSignInAt - createdAt) < 60_000) {
+        await signOut(auth);
+        navigate('/subscribe', { replace: true });
+      }
     } catch (err: any) {
       if (err.code === 'auth/popup-blocked') {
         setError("Sign in popup was blocked. Please allow popups for this site and try again.");
@@ -1393,7 +1482,7 @@ export default function App() {
               </div>
             ) : (
               <button
-                onClick={handleSignIn}
+                onClick={() => navigate('/login')}
                 className="hover:underline cursor-pointer font-bold uppercase tracking-wider text-[10px] text-gray-700"
               >
                 login
@@ -1411,7 +1500,11 @@ export default function App() {
         
         {/* Left column: main content (directory) */}
         <div className={streamingTempIds.length > 0 ? "flex-1 min-w-0" : ""}>
-          {showDirectory ? (
+          {location.pathname === '/login' ? (
+            <LoginPage onSignIn={handleSignIn} />
+          ) : location.pathname === '/subscribe' ? (
+            <SubscribePage />
+          ) : showDirectory ? (
             <DirectoryPage startups={startups} />
           ) : showApiDocs ? (
             <ApiDocs />
@@ -1862,7 +1955,7 @@ export default function App() {
                         {categoryStartups.map((item) => (
                           <div
                             key={item.id}
-                            onClick={() => navigate('/startup/' + item.id)}
+                            onClick={() => handleProfileNavigation('/startup/' + item.id)}
                             className="shrink-0 w-56 group flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
                           >
                             {item.screenshotImage && (
@@ -1929,7 +2022,7 @@ export default function App() {
                                 if (e.key === 'Enter' && searchQuery.trim()) {
                                   const matched = filteredStartups[0];
                                   if (matched) {
-                                    navigate('/startup/' + matched.id);
+                                    handleProfileNavigation('/startup/' + matched.id);
                                   } else {
                                     setPrefilledSubName(searchQuery);
                                     setIsSubmitOpen(true);
@@ -1959,7 +2052,7 @@ export default function App() {
                             idx = (idx + 1) % pickFrom.length;
                           }
                           lastLuckyRef.current = pickFrom[idx].id;
-                          navigate('/startup/' + pickFrom[idx].id);
+                          handleProfileNavigation('/startup/' + pickFrom[idx].id);
                         }
                       }}
                       className="px-4 py-2 text-[10px] font-mono font-bold tracking-wider text-gray-500 hover:text-black hover:bg-white border border-transparent hover:border-[#e0e0d8] rounded-sm transition-all cursor-pointer"
@@ -2376,7 +2469,7 @@ export default function App() {
                         {noBannerList.map((item) => (
                           <div
                             key={item.id}
-                            onClick={() => { navigate('/startup/' + item.id); setShowNoBanner(false); }}
+                            onClick={() => { handleProfileNavigation('/startup/' + item.id); setShowNoBanner(false); }}
                             className="rounded-sm border border-[#e0e0d8] bg-white p-3 flex items-center justify-between gap-4 cursor-pointer hover:border-black hover:bg-[#f6f6ef] transition-all"
                           >
                             <div className="flex items-center gap-3 min-w-0">
@@ -2430,7 +2523,7 @@ export default function App() {
                           {[...popularStartups, ...popularStartups].map((item, index) => (
                             <div
                               key={item.id + '-' + index}
-                              onClick={() => navigate('/startup/' + item.id)}
+                              onClick={() => handleProfileNavigation('/startup/' + item.id)}
                               className="shrink-0 w-56 group relative flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
                             >
                               <div className="p-3 flex flex-col gap-1.5">
@@ -2601,7 +2694,7 @@ export default function App() {
                       {displayItems.map((mc: any) => (
                         <div
                           key={mc.id}
-                          onClick={() => navigate('/micro/' + mc.id)}
+                          onClick={() => handleProfileNavigation('/micro/' + mc.id)}
                           className="shrink-0 w-56 group flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
                         >
                           {mc.screenshotImage && (
@@ -2638,7 +2731,7 @@ export default function App() {
                       {displayItems.map((item: any) => (
                         <div
                           key={item.id}
-                          onClick={() => navigate('/startup/' + item.id)}
+                          onClick={() => handleProfileNavigation('/startup/' + item.id)}
                           className="shrink-0 w-56 group flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
                         >
                           {item.screenshotImage && (
@@ -2696,7 +2789,7 @@ export default function App() {
                         {[...recentStartups, ...recentStartups].map((item, index) => (
                           <div
                             key={item.id + '-' + index}
-                            onClick={() => navigate('/startup/' + item.id)}
+                            onClick={() => handleProfileNavigation('/startup/' + item.id)}
                             className="shrink-0 w-56 group relative flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
                           >
                             <div className="p-3 flex flex-col gap-1.5">
@@ -2857,7 +2950,7 @@ export default function App() {
                         {[...aiStartups, ...aiStartups].map((item, index) => (
                           <div
                             key={item.id + '-' + index}
-                            onClick={() => navigate('/startup/' + item.id)}
+                            onClick={() => handleProfileNavigation('/startup/' + item.id)}
                             className="shrink-0 w-56 group relative flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
                           >
                             <div className="p-3 flex flex-col gap-1.5">
@@ -2943,7 +3036,7 @@ export default function App() {
                       {[...displayMicroCompanies, ...displayMicroCompanies].map((mc, index) => (
                         <div
                           key={mc.id + '-' + index}
-                          onClick={() => { navigate('/micro/' + mc.id); setSelectedStartupId(null); }}
+                          onClick={() => { handleProfileNavigation('/micro/' + mc.id); setSelectedStartupId(null); }}
                           className="shrink-0 w-56 group relative flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
                         >
                           {mc.screenshotImage && (
@@ -3134,7 +3227,7 @@ export default function App() {
             // Pre-fill startup name if they typed in search query
             prefilledName={prefilledSubName}
             currentUser={currentUser}
-            onSignIn={handleSignIn}
+            onSignIn={() => navigate('/login')}
             onClose={() => setIsSubmitOpen(false)}
             onSubmitSuccess={handleCreateSuccess}
             onStreamStart={(tempId) => setStreamingTempIds(prev => [...prev, tempId])}
@@ -3147,10 +3240,59 @@ export default function App() {
         {showMicroSubmissionForm && (
           <MicroBusinessSubmissionForm
             currentUser={currentUser}
-            onSignIn={handleSignIn}
+            onSignIn={() => navigate('/login')}
             onClose={() => setShowMicroSubmissionForm(false)}
             onSubmitSuccess={() => setShowMicroSubmissionForm(false)}
           />
+        )}
+      </AnimatePresence>
+
+      {/* Subscription prompt — shown when an anonymous visitor tries to open a second profile */}
+      <AnimatePresence>
+        {showSignupPrompt && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 p-4"
+            onClick={() => setShowSignupPrompt(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.95, y: 10 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.95, y: 10 }}
+              transition={{ duration: 0.15 }}
+              className="w-full max-w-sm rounded-sm border border-[#e0e0d8] bg-white p-6 text-center shadow-xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-sm bg-[#f6f6ef] border border-[#e0e0d8]">
+                <Sparkles className="h-4 w-4 text-black" />
+              </div>
+              <h3 className="font-sans text-lg font-black tracking-tight text-gray-900">
+                You've used your free profile view
+              </h3>
+              <p className="mt-2 text-xs font-sans text-gray-500 leading-relaxed">
+                StartupWiki requires a subscription — but we&apos;re giving away{" "}
+                <span className="font-bold text-black">free lifetime access</span>. Subscribe to our
+                Substack and you&apos;ll receive a magic signup link.
+              </p>
+              <a
+                href={SUBSTACK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 block w-full rounded-sm bg-black px-4 py-2.5 text-xs font-mono font-bold tracking-wider uppercase text-white hover:bg-gray-800 transition-colors"
+              >
+                Subscribe on Substack →
+              </a>
+              <button
+                onClick={() => setShowSignupPrompt(false)}
+                className="mt-2 w-full rounded-sm px-4 py-2 text-[10px] font-mono font-bold tracking-wider uppercase text-gray-500 hover:text-black hover:bg-[#f6f6ef] transition-all cursor-pointer"
+              >
+                Maybe Later
+              </button>
+            </motion.div>
+          </motion.div>
         )}
       </AnimatePresence>
       
