@@ -94,45 +94,11 @@ export function LoginPage({ onSignIn }: LoginPageProps) {
   );
 }
 
-export type InviteStatus = "idle" | "checking" | "valid" | "invalid";
-
 interface SignupPageProps {
-  status: InviteStatus;
   onSignUp: () => void;
 }
 
-export function SignupPage({ status, onSignUp }: SignupPageProps) {
-  if (status === "checking" || status === "idle") {
-    return (
-      <div className="py-12 md:py-20 max-w-sm mx-auto px-4 text-center">
-        <div className="mx-auto mb-4 h-6 w-6 animate-spin rounded-full border-2 border-gray-200 border-t-black"></div>
-        <p className="text-xs font-mono uppercase tracking-wider text-gray-400">Validating your link...</p>
-      </div>
-    );
-  }
-
-  if (status === "invalid") {
-    return (
-      <div className="py-12 md:py-20 max-w-md mx-auto px-4 text-center">
-        <h1 className="font-sans text-2xl font-black tracking-tight text-black leading-none">
-          This signup link isn&apos;t valid
-        </h1>
-        <p className="mt-4 text-xs font-sans text-gray-500 leading-relaxed">
-          The link may have been rotated or mistyped. Subscribe to our Substack to get
-          a working magic signup link with free lifetime Pro access.
-        </p>
-        <a
-          href={SUBSTACK_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-6 inline-block w-full rounded-sm bg-black px-4 py-3 text-xs font-mono font-bold tracking-wider uppercase text-white hover:bg-gray-800 transition-colors"
-        >
-          Subscribe on Substack →
-        </a>
-      </div>
-    );
-  }
-
+export function SignupPage({ onSignUp }: SignupPageProps) {
   return (
     <div className="py-12 md:py-20 max-w-sm mx-auto px-4 text-center">
       <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-sm bg-[#f6f6ef] border border-[#e0e0d8]">

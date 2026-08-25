@@ -12,7 +12,7 @@ import LiveStreamView from "./components/LiveStreamView";
 import MicroCompanyForm from "./components/MicroCompanyForm";
 import MicroBusinessSubmissionForm from "./components/MicroBusinessSubmissionForm";
 import DirectoryPage from "./components/DirectoryPage";
-import { LoginPage, SubscribePage, SignupPage, SUBSTACK_URL, type InviteStatus } from "./components/AuthPages";
+import { LoginPage, SubscribePage, SignupPage, SUBSTACK_URL } from "./components/AuthPages";
 import fallbackStartups from "../startups.json";
 
 import { auth, db, googleProvider, adminFetch } from "./firebase";
@@ -330,31 +330,6 @@ export default function App() {
   const ANON_VIEWED_PROFILES_KEY = "sw_anon_viewed_profiles";
   const [showSignupPrompt, setShowSignupPrompt] = useState(false);
   const [pendingProfilePath, setPendingProfilePath] = useState<string | null>(null);
-  const [inviteStatus, setInviteStatus] = useState<InviteStatus>("idle");
-
-  // Validate the Substack magic-link invite key on /signup
-  useEffect(() => {
-    if (location.pathname !== '/signup') return;
-    try {
-      if (sessionStorage.getItem("sw_invite_valid") === "1") {
-        setInviteStatus("valid");
-        return;
-      }
-    } catch {}
-    const key = searchParams.get('key') || "";
-    setInviteStatus("checking");
-    fetch(`/api/invite/check?key=${encodeURIComponent(key)}`)
-      .then(res => res.json())
-      .then(data => {
-        if (data?.valid) {
-          try { sessionStorage.setItem("sw_invite_valid", "1"); } catch {}
-          setInviteStatus("valid");
-        } else {
-          setInviteStatus("invalid");
-        }
-      })
-      .catch(() => setInviteStatus("invalid"));
-  }, [location.pathname, searchParams]);
 
   const getAnonViewedProfiles = useCallback((): string[] => {
     try {
@@ -667,13 +642,6 @@ export default function App() {
   }, [urlStartupId, urlMicroId, categorySlug, isCategoryRoute, location.pathname, currentUser, authLoading, canOpenProfile]);
 
 
-  // Signup via the Substack magic link: sessionStorage flag set after the
-  // invite key validates. Lets invited users create accounts while everyone
-  // else is still redirected to /subscribe.
-  const hasValidInvite = () => {
-    try { return sessionStorage.getItem("sw_invite_valid") === "1"; } catch { return false; }
-  };
-
   const handleSignIn = async (allowNewAccounts = false) => {
     try {
       const cred = await signInWithPopup(auth, googleProvider);
@@ -682,7 +650,7 @@ export default function App() {
       // the Substack signup flow.
       const createdAt = new Date(cred.user.metadata.creationTime || 0).getTime();
       const lastSignInAt = new Date(cred.user.metadata.lastSignInTime || 0).getTime();
-      if (!allowNewAccounts && !hasValidInvite() && Math.abs(lastSignInAt - createdAt) < 60_000) {
+      if (!allowNewAccounts && Math.abs(lastSignInAt - createdAt) < 60_000) {
         await signOut(auth);
         navigate('/subscribe', { replace: true });
       }
@@ -1535,7 +1503,6 @@ export default function App() {
             <SubscribePage />
           ) : location.pathname === '/signup' ? (
             <SignupPage
-              status={inviteStatus}
               onSignUp={async () => {
                 await handleSignIn(true);
                 if (auth.currentUser) navigate('/');
