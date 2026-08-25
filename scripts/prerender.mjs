@@ -294,8 +294,8 @@ let apiDocsHtml = rebuildHead(template, apiDocsMeta);
 fs.writeFileSync(path.join(apiDocsDir, 'index.html'), apiDocsHtml);
 console.log('✓ Prerendered: /api-docs');
 
-// Prerender the signup page so the magic link works on hosts that serve
-// clean URLs from generated directories without applying the SPA fallback.
+// Prerender the public signup page for hosts that serve clean URLs from
+// generated directories without applying the SPA fallback.
 const signupDir = path.join(DIST, 'signup');
 fs.mkdirSync(signupDir, { recursive: true });
 const signupMeta = `

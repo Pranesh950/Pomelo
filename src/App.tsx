@@ -340,10 +340,10 @@ export default function App() {
     }
   }, []);
 
-  // Returns true if the profile may be opened. Grants signed-out visitors their
-  // one free view by recording it; any different profile is blocked.
+  // Signed-in accounts can open unlimited profiles. Only signed-out visitors
+  // receive the one-profile preview limit.
   const canOpenProfile = useCallback((profileId: string): boolean => {
-    if (currentUser) return true;
+    if (currentUser || auth.currentUser) return true;
     const viewed = getAnonViewedProfiles();
     if (viewed.includes(profileId)) return true;
     if (viewed.length === 0) {
@@ -645,9 +645,7 @@ export default function App() {
   const handleSignIn = async (allowNewAccounts = false) => {
     try {
       const cred = await signInWithPopup(auth, googleProvider);
-      // Login is for existing accounts only — if this Google sign-in just
-      // created a brand-new account and they weren't invited, send them to
-      // the Substack signup flow.
+      // Login is for existing accounts only. New accounts use /signup.
       const createdAt = new Date(cred.user.metadata.creationTime || 0).getTime();
       const lastSignInAt = new Date(cred.user.metadata.lastSignInTime || 0).getTime();
       if (!allowNewAccounts && Math.abs(lastSignInAt - createdAt) < 60_000) {
@@ -3277,18 +3275,14 @@ export default function App() {
                 You've used your free profile view
               </h3>
               <p className="mt-2 text-xs font-sans text-gray-500 leading-relaxed">
-                StartupWiki requires a subscription — but we&apos;re giving away{" "}
-                <span className="font-bold text-black">free lifetime access</span>. Subscribe to our
-                Substack and you&apos;ll receive a magic signup link.
+                Create a free StartupWiki account to browse unlimited profiles.
               </p>
-              <a
-                href={SUBSTACK_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/signup"
                 className="mt-5 block w-full rounded-sm bg-black px-4 py-2.5 text-xs font-mono font-bold tracking-wider uppercase text-white hover:bg-gray-800 transition-colors"
               >
-                Subscribe on Substack →
-              </a>
+                Create Account →
+              </Link>
               <button
                 onClick={() => setShowSignupPrompt(false)}
                 className="mt-2 w-full rounded-sm px-4 py-2 text-[10px] font-mono font-bold tracking-wider uppercase text-gray-500 hover:text-black hover:bg-[#f6f6ef] transition-all cursor-pointer"

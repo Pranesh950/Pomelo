@@ -20,7 +20,7 @@ export function SubscribePage() {
       <div className="mt-8 space-y-3 text-left border border-[#e0e0d8] rounded-sm p-4 bg-white">
         {[
           "Subscribe to the StartupWiki Substack (it's free)",
-          "Your welcome email includes your magic signup link",
+          "Use the public signup link to create your account",
           "Enjoy free lifetime Pro access to StartupWiki",
         ].map((step, i) => (
           <div key={i} className="flex items-start gap-2.5 text-xs font-sans text-gray-600">
@@ -86,8 +86,7 @@ export function LoginPage({ onSignIn }: LoginPageProps) {
           </Link>
         </p>
         <p className="mt-2 text-[10px] font-mono text-gray-400 leading-relaxed">
-          Signup is via our Substack — subscribe for free and receive a magic
-          link with lifetime Pro access.
+          Create your account through the public signup page.
         </p>
       </div>
     </div>
@@ -105,11 +104,10 @@ export function SignupPage({ onSignUp }: SignupPageProps) {
         <PartyPopper className="h-5 w-5 text-black" />
       </div>
       <h1 className="font-sans text-2xl font-black tracking-tight text-black leading-none">
-        Free lifetime access unlocked!
+        Create your StartupWiki account
       </h1>
       <p className="mt-3 text-xs font-sans text-gray-500 leading-relaxed">
-        Your Substack subscription pays off. Create your account below to claim
-        your free lifetime Pro access to StartupWiki.
+        Create your free StartupWiki account below to get started.
       </p>
       <button
         onClick={onSignUp}
