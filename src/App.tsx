@@ -329,7 +329,7 @@ export default function App() {
 
   // Anonymous visitors can browse every profile. A one-time prompt introduces
   // the limited-time lifetime Pro giveaway after their first profile view.
-  const GIVEAWAY_PROMPT_KEY = "startupwiki:giveawayPromptShown";
+  const GIVEAWAY_PROMPT_KEY = "startupwiki:giveawayPromptShown:v2";
   const [showGiveawayPrompt, setShowGiveawayPrompt] = useState(false);
 
   const handleProfileNavigation = useCallback((path: string) => {
@@ -511,21 +511,27 @@ export default function App() {
   }, []);
 
   // Show the giveaway prompt once after the first profile view in this browser.
+  // Mark it as shown only when it is actually displayed, so re-renders cannot
+  // cancel the timer after consuming the one-time flag.
   useEffect(() => {
     if (authLoading || currentUser || (!selectedStartupId && !selectedMicroId)) return;
     const profileLoaded = selectedStartupId
       ? startups.some((startup) => startup.id === selectedStartupId)
       : microCompanies.some((company) => company.id === selectedMicroId);
     if (!profileLoaded) return;
-    try {
-      if (localStorage.getItem(GIVEAWAY_PROMPT_KEY) === "1") return;
-      localStorage.setItem(GIVEAWAY_PROMPT_KEY, "1");
-    } catch {
-      // Without localStorage, this remains a once-per-session prompt.
-    }
-    const timer = window.setTimeout(() => setShowGiveawayPrompt(true), 450);
+
+    const timer = window.setTimeout(() => {
+      try {
+        if (localStorage.getItem(GIVEAWAY_PROMPT_KEY) === "1") return;
+        localStorage.setItem(GIVEAWAY_PROMPT_KEY, "1");
+      } catch {
+        // Without localStorage, this remains a once-per-session prompt.
+      }
+      setShowGiveawayPrompt(true);
+    }, 450);
+
     return () => window.clearTimeout(timer);
-  }, [authLoading, currentUser, selectedStartupId, selectedMicroId, startups, microCompanies]);
+  }, [authLoading, currentUser, selectedStartupId, selectedMicroId, startups.length, microCompanies.length]);
 
   // Sync URL to state for deep-linking
   useEffect(() => {
