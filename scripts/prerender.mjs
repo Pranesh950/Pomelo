@@ -308,6 +308,26 @@ const signupHtml = rebuildHead(template, signupMeta);
 fs.writeFileSync(path.join(signupDir, 'index.html'), signupHtml);
 console.log('✓ Prerendered: /signup');
 
+// Prerender the lifetime Pro giveaway page
+const giveawayDir = path.join(DIST, 'giveaway');
+fs.mkdirSync(giveawayDir, { recursive: true });
+const giveawayMeta = `
+    <title>Lifetime Pro Giveaway - StartupWiki</title>
+    <meta name="description" content="Get the magic sign-up link for a limited-time giveaway of lifetime StartupWiki Pro subscriptions by subscribing to the StartupWiki Substack." />
+    <link rel="canonical" href="${SITE_URL}/giveaway" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="${SITE_URL}/giveaway" />
+    <meta property="og:title" content="Lifetime Pro Giveaway - StartupWiki" />
+    <meta property="og:description" content="A limited-time giveaway of lifetime StartupWiki Pro subscriptions for Substack subscribers." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lifetime Pro Giveaway - StartupWiki" />
+    <meta name="twitter:description" content="Get the magic sign-up link by subscribing to the StartupWiki Substack." />
+    <meta name="robots" content="index, follow" />
+`.trim();
+const giveawayHtml = rebuildHead(template, giveawayMeta);
+fs.writeFileSync(path.join(giveawayDir, 'index.html'), giveawayHtml);
+console.log('✓ Prerendered: /giveaway');
+
 // --- BLOG PRERENDERING ---
 
 let blogSitemapEntries = [];
@@ -729,6 +749,11 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>${SITE_URL}/giveaway</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
 ${allSitemapEntries.map(e => `  <url>
     <loc>${e.url}</loc>
     <lastmod>${e.lastmod}</lastmod>
@@ -738,7 +763,7 @@ ${allSitemapEntries.map(e => `  <url>
 </urlset>`;
 
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemap);
-console.log(`✓ Generated sitemap.xml with ${allSitemapEntries.length + 4} URLs`);
+console.log(`✓ Generated sitemap.xml with ${allSitemapEntries.length + 5} URLs`);
 
 // Generate robots.txt
 const robots = `User-agent: *

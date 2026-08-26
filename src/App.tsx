@@ -1,12 +1,14 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useParams, useNavigate, useLocation, useSearchParams, Link } from "react-router-dom";
-import { Search, ArrowUp, Sparkles, BookOpen, Clock, AlertCircle, RefreshCw, HelpCircle, AlertTriangle, Flame, Star, ImageIcon, Building2, Rocket, ExternalLink, Plus, Edit3, Trash2, Github, Linkedin, Twitter, ChevronDown, ChevronRight } from "lucide-react";
+import { Search, ArrowUp, BookOpen, Clock, AlertCircle, RefreshCw, HelpCircle, AlertTriangle, Flame, Star, ImageIcon, Building2, Rocket, ExternalLink, Plus, Edit3, Trash2, Github, Linkedin, Twitter, ChevronDown, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { Startup, PendingSubmission, MicroCompany } from "./types";
 import StartupArticle from "./components/StartupArticle";
 import ApiDocs from "./components/ApiDocs";
 import BlogIndex from "./components/BlogIndex";
 import BlogPost from "./components/BlogPost";
+import GiveawayBanner from "./components/GiveawayBanner";
+import GiveawayPage from "./components/GiveawayPage";
 import SubmissionForm from "./components/SubmissionForm";
 import LiveStreamView from "./components/LiveStreamView";
 import MicroCompanyForm from "./components/MicroCompanyForm";
@@ -325,44 +327,14 @@ export default function App() {
   const userEmail = currentUser?.email?.toLowerCase().trim();
   const isAuthorisedEditor = userEmail === "pranesh.shivaraj.k@gmail.com";
 
-  // Anonymous profile view gating — signed-out visitors can open exactly one
-  // profile before being asked to sign up. Views are tracked in localStorage.
-  const ANON_VIEWED_PROFILES_KEY = "sw_anon_viewed_profiles";
-  const [showSignupPrompt, setShowSignupPrompt] = useState(false);
-  const [pendingProfilePath, setPendingProfilePath] = useState<string | null>(null);
+  // Anonymous visitors can browse every profile. A one-time prompt introduces
+  // the limited-time lifetime Pro giveaway after their first profile view.
+  const GIVEAWAY_PROMPT_KEY = "startupwiki:giveawayPromptShown";
+  const [showGiveawayPrompt, setShowGiveawayPrompt] = useState(false);
 
-  const getAnonViewedProfiles = useCallback((): string[] => {
-    try {
-      const parsed = JSON.parse(localStorage.getItem(ANON_VIEWED_PROFILES_KEY) || "[]");
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
-  }, []);
-
-  // Signed-in accounts can open unlimited profiles. Only signed-out visitors
-  // receive the one-profile preview limit.
-  const canOpenProfile = useCallback((profileId: string): boolean => {
-    if (currentUser || auth.currentUser) return true;
-    const viewed = getAnonViewedProfiles();
-    if (viewed.includes(profileId)) return true;
-    if (viewed.length === 0) {
-      try { localStorage.setItem(ANON_VIEWED_PROFILES_KEY, JSON.stringify([profileId])); } catch {}
-      return true;
-    }
-    return false;
-  }, [currentUser, getAnonViewedProfiles]);
-
-  // Central navigation handler for opening startup/micro profiles.
   const handleProfileNavigation = useCallback((path: string) => {
-    const profileId = path.replace(/^\/(startup|micro)\//, "");
-    if (canOpenProfile(profileId)) {
-      navigate(path);
-    } else {
-      setPendingProfilePath(path);
-      setShowSignupPrompt(true);
-    }
-  }, [canOpenProfile, navigate]);
+    navigate(path);
+  }, [navigate]);
 
   // About page
   const [showAbout, setShowAbout] = useState(false);
@@ -379,6 +351,9 @@ export default function App() {
 
   // Directory page
   const [showDirectory, setShowDirectory] = useState(false);
+
+  // Lifetime Pro giveaway page
+  const [showGiveaway, setShowGiveaway] = useState(false);
 
   // Trending state
   const [trending, setTrending] = useState<any[]>([]);
@@ -535,68 +510,48 @@ export default function App() {
     return () => { unsubscribe(); clearTimeout(timeout); };
   }, []);
 
-  // After sign-in: clear anonymous view tracking and continue to the profile
-  // that triggered the signup prompt (if any).
+  // Show the giveaway prompt once after the first profile view in this browser.
   useEffect(() => {
-    if (!currentUser) return;
-    try { localStorage.removeItem(ANON_VIEWED_PROFILES_KEY); } catch {}
-    if (pendingProfilePath) {
-      const target = pendingProfilePath;
-      setPendingProfilePath(null);
-      setShowSignupPrompt(false);
-      navigate(target);
+    if (authLoading || currentUser || (!selectedStartupId && !selectedMicroId)) return;
+    const profileLoaded = selectedStartupId
+      ? startups.some((startup) => startup.id === selectedStartupId)
+      : microCompanies.some((company) => company.id === selectedMicroId);
+    if (!profileLoaded) return;
+    try {
+      if (localStorage.getItem(GIVEAWAY_PROMPT_KEY) === "1") return;
+      localStorage.setItem(GIVEAWAY_PROMPT_KEY, "1");
+    } catch {
+      // Without localStorage, this remains a once-per-session prompt.
     }
-  }, [currentUser]);
+    const timer = window.setTimeout(() => setShowGiveawayPrompt(true), 450);
+    return () => window.clearTimeout(timer);
+  }, [authLoading, currentUser, selectedStartupId, selectedMicroId, startups, microCompanies]);
 
   // Sync URL to state for deep-linking
   useEffect(() => {
     if (urlMicroId) {
-      if (!authLoading && !canOpenProfile(urlMicroId)) {
-        // Signed-out visitor already used their one free profile view
-        navigate('/', { replace: true });
-        setShowAbout(false);
-        setShowApiDocs(false);
-        setShowBlog(false);
-        setShowDirectory(false);
-        setShowCategory(false);
-        setSelectedCategoryRoute(null);
-        setSelectedStartupId(null);
-        setSelectedMicroId(null);
-        setShowSignupPrompt(true);
-      } else {
-        setSelectedMicroId(urlMicroId);
-        setSelectedStartupId(null);
-        setShowAbout(false);
-        setShowApiDocs(false);
-      }
+      setSelectedMicroId(urlMicroId);
+      setSelectedStartupId(null);
+      setShowAbout(false);
+      setShowApiDocs(false);
+      setShowGiveaway(false);
     } else if (urlStartupId) {
-      if (!authLoading && !canOpenProfile(urlStartupId)) {
-        // Signed-out visitor already used their one free profile view
-        navigate('/', { replace: true });
-        setShowAbout(false);
-        setShowApiDocs(false);
-        setShowBlog(false);
-        setShowDirectory(false);
-        setShowCategory(false);
-        setSelectedCategoryRoute(null);
-        setSelectedStartupId(null);
-        setSelectedMicroId(null);
-        setShowSignupPrompt(true);
-      } else {
-        setSelectedStartupId(urlStartupId);
-        setSelectedMicroId(null);
-        setShowAbout(false);
-        setShowApiDocs(false);
-      }
+      setSelectedStartupId(urlStartupId);
+      setSelectedMicroId(null);
+      setShowAbout(false);
+      setShowApiDocs(false);
+      setShowGiveaway(false);
     } else if (location.pathname === '/about') {
       setShowAbout(true);
       setShowApiDocs(false);
       setShowBlog(false);
+      setShowGiveaway(false);
       setSelectedStartupId(null);
     } else if (location.pathname === '/api-docs') {
       setShowApiDocs(true);
       setShowAbout(false);
       setShowBlog(false);
+      setShowGiveaway(false);
       setShowDirectory(false);
       setSelectedStartupId(null);
     } else if (location.pathname === '/directory') {
@@ -604,13 +559,24 @@ export default function App() {
       setShowAbout(false);
       setShowApiDocs(false);
       setShowBlog(false);
+      setShowGiveaway(false);
       setShowCategory(false);
       setSelectedStartupId(null);
+    } else if (location.pathname === '/giveaway') {
+      setShowGiveaway(true);
+      setShowAbout(false);
+      setShowApiDocs(false);
+      setShowBlog(false);
+      setShowDirectory(false);
+      setShowCategory(false);
+      setSelectedStartupId(null);
+      setSelectedMicroId(null);
     } else if (location.pathname === '/blog' || location.pathname.startsWith('/blog/')) {
       setShowBlog(true);
       setShowAbout(false);
       setShowApiDocs(false);
       setShowDirectory(false);
+      setShowGiveaway(false);
       setShowCategory(false);
       setSelectedStartupId(null);
     } else if (isCategoryRoute && categorySlug) {
@@ -621,6 +587,7 @@ export default function App() {
       setShowApiDocs(false);
       setShowBlog(false);
       setShowDirectory(false);
+      setShowGiveaway(false);
       setSelectedStartupId(null);
       // Apply the category filter
       if (resolvedCategory && resolvedCategory !== 'All') {
@@ -636,10 +603,11 @@ export default function App() {
       setShowApiDocs(false);
       setShowBlog(false);
       setShowDirectory(false);
+      setShowGiveaway(false);
       setShowCategory(false);
       setSelectedCategoryRoute(null);
     }
-  }, [urlStartupId, urlMicroId, categorySlug, isCategoryRoute, location.pathname, currentUser, authLoading, canOpenProfile]);
+  }, [urlStartupId, urlMicroId, categorySlug, isCategoryRoute, location.pathname]);
 
 
   const handleSignIn = async () => {
@@ -1177,6 +1145,16 @@ export default function App() {
       document.title = 'Blog - StartupWiki | Insights & Updates';
       setMeta('name', 'description', 'Insights, deep dives, and updates from the StartupWiki team.');
       setMeta('property', 'og:title', 'Blog - StartupWiki');
+    } else if (location.pathname === '/giveaway') {
+      document.title = 'Lifetime Pro Giveaway - StartupWiki';
+      setMeta('name', 'description', 'Get the magic sign-up link for a limited-time giveaway of lifetime StartupWiki Pro subscriptions by subscribing to the StartupWiki Substack.');
+      setMeta('property', 'og:title', 'Lifetime Pro Giveaway - StartupWiki');
+      setMeta('property', 'og:description', 'A limited-time giveaway of lifetime StartupWiki Pro subscriptions for Substack subscribers.');
+      setMeta('property', 'og:type', 'website');
+      setMeta('property', 'og:url', window.location.href);
+      setMeta('name', 'twitter:card', 'summary_large_image');
+      setMeta('name', 'twitter:title', 'Lifetime Pro Giveaway - StartupWiki');
+      setMeta('name', 'twitter:description', 'Get the magic sign-up link by subscribing to the StartupWiki Substack.');
     } else if (location.pathname === '/directory') {
       document.title = 'All Startups Directory - StartupWiki | Browse by Category';
       setMeta('name', 'description', `Browse all ${startups.length} startups in the StartupWiki directory. Organized by industry category with AI-researched profiles on funding, financials, competitors, and team insights.`);
@@ -1275,6 +1253,14 @@ export default function App() {
         "@type": "WebPage",
         "name": "Blog - StartupWiki",
         "description": "Insights, deep dives, and updates from the StartupWiki team.",
+      });
+    } else if (location.pathname === '/giveaway') {
+      ldScript.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Lifetime Pro Giveaway - StartupWiki",
+        "description": "A limited-time giveaway of lifetime StartupWiki Pro subscriptions for Substack subscribers.",
+        "url": window.location.href,
       });
     } else if (location.pathname === '/directory') {
       ldScript.textContent = JSON.stringify({
@@ -1498,6 +1484,8 @@ export default function App() {
         </div>
       </div>
 
+      {!currentUser && <GiveawayBanner />}
+
       {/* Outer Layout Grid Container */}
       <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${streamingTempIds.length > 0 ? "flex flex-col lg:flex-row gap-6" : ""}`}>
         
@@ -1509,6 +1497,8 @@ export default function App() {
             <SignupPage />
           ) : showDirectory ? (
             <DirectoryPage startups={startups} />
+          ) : showGiveaway ? (
+            <GiveawayPage />
           ) : showApiDocs ? (
             <ApiDocs />
           ) : showAbout ? (
@@ -3162,7 +3152,7 @@ export default function App() {
       )}
 
       {/* Blog posts teaser — homepage only */}
-      {!showAbout && !showApiDocs && !showBlog && !showDirectory && !isCategoryRoute && !selectedStartupId && !selectedMicro && !isSubmitOpen && !showMicroSubmissionForm && recentBlogPosts.length > 0 && (
+      {!showAbout && !showApiDocs && !showBlog && !showDirectory && !showGiveaway && !isCategoryRoute && !selectedStartupId && !selectedMicro && !isSubmitOpen && !showMicroSubmissionForm && recentBlogPosts.length > 0 && (
         <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
           <div className="mx-auto max-w-4xl px-4">
             <div className="flex items-center justify-between mb-6">
@@ -3197,7 +3187,7 @@ export default function App() {
       )}
 
       {/* Site Footer */}
-      {!showAbout && !showApiDocs && !showBlog && !showDirectory && !isCategoryRoute && !selectedStartupId && !selectedMicro && !isSubmitOpen && !showMicroSubmissionForm && (
+      {!showAbout && !showApiDocs && !showBlog && !showDirectory && !showGiveaway && !isCategoryRoute && !selectedStartupId && !selectedMicro && !isSubmitOpen && !showMicroSubmissionForm && (
         <footer className="w-full mt-16 pt-12 pb-8 border-t border-[#e0e0d8]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col items-center gap-6">
@@ -3250,16 +3240,16 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Subscription prompt — shown when an anonymous visitor tries to open a second profile */}
+      {/* Giveaway prompt — shown once after an anonymous visitor opens a profile */}
       <AnimatePresence>
-        {showSignupPrompt && (
+        {showGiveawayPrompt && !currentUser && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 p-4"
-            onClick={() => setShowSignupPrompt(false)}
+            onClick={() => setShowGiveawayPrompt(false)}
           >
             <motion.div
               initial={{ scale: 0.95, y: 10 }}
@@ -3269,26 +3259,28 @@ export default function App() {
               className="w-full max-w-sm rounded-sm border border-[#e0e0d8] bg-white p-6 text-center shadow-xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-sm bg-[#f6f6ef] border border-[#e0e0d8]">
+              <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-sm bg-[#fff4c2] border border-[#ead77e]">
                 <Sparkles className="h-4 w-4 text-black" />
               </div>
-              <h3 className="font-sans text-lg font-black tracking-tight text-gray-900">
-                You've used your free profile view
+              <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-gray-500">Limited-time offer</p>
+              <h3 className="mt-2 font-sans text-lg font-black tracking-tight text-gray-900">
+                We are giving away lifetime Pro subscriptions
               </h3>
-              <p className="mt-2 text-xs font-sans text-gray-500 leading-relaxed">
-                Subscribe to StartupWiki on Substack to receive the welcome email with your magic link.
+              <p className="mt-2 text-xs font-sans leading-relaxed text-gray-500">
+                Get the magic sign-up link by subscribing to the StartupWiki Substack, then keep exploring the directory with Pro access.
               </p>
               <Link
-                to={SIGNUP_URL}
-                className="mt-5 block w-full rounded-sm bg-black px-4 py-2.5 text-xs font-mono font-bold tracking-wider uppercase text-white hover:bg-gray-800 transition-colors"
+                to="/giveaway"
+                onClick={() => setShowGiveawayPrompt(false)}
+                className="mt-5 block w-full rounded-sm bg-black px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-white hover:bg-gray-800 transition-colors"
               >
-                Get Access →
+                Find out how <span aria-hidden="true">→</span>
               </Link>
               <button
-                onClick={() => setShowSignupPrompt(false)}
-                className="mt-2 w-full rounded-sm px-4 py-2 text-[10px] font-mono font-bold tracking-wider uppercase text-gray-500 hover:text-black hover:bg-[#f6f6ef] transition-all cursor-pointer"
+                onClick={() => setShowGiveawayPrompt(false)}
+                className="mt-2 w-full rounded-sm px-4 py-2 text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 hover:bg-[#f6f6ef] hover:text-black transition-all cursor-pointer"
               >
-                Maybe Later
+                Continue browsing
               </button>
             </motion.div>
           </motion.div>
