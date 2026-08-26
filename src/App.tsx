@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useParams, useNavigate, useLocation, useSearchParams, Link } from "react-router-dom";
-import { Search, ArrowUp, BookOpen, Clock, AlertCircle, RefreshCw, HelpCircle, AlertTriangle, Flame, Star, ImageIcon, Building2, Rocket, ExternalLink, Plus, Edit3, Trash2, Github, Linkedin, Twitter, ChevronDown, ChevronRight } from "lucide-react";
+import { Search, ArrowUp, Sparkles, BookOpen, Clock, AlertCircle, RefreshCw, HelpCircle, AlertTriangle, Flame, Star, ImageIcon, Building2, Rocket, ExternalLink, Plus, Edit3, Trash2, Github, Linkedin, Twitter, ChevronDown, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { Startup, PendingSubmission, MicroCompany } from "./types";
 import StartupArticle from "./components/StartupArticle";
