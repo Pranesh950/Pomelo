@@ -2240,6 +2240,32 @@ async function requireAdmin(req: any, res: any, next: any) {
   }
 }
 
+// Remove a Firebase identity when Google sign-in provisioned an unauthorized new account.
+app.post("/api/auth/remove-new-user", requireAuthenticatedUser, async (req: any, res: any) => {
+  try {
+    const admin = await import("firebase-admin");
+    await admin.auth().deleteUser(req.user.uid);
+    res.status(204).end();
+  } catch (err: any) {
+    console.error("Failed to remove unauthorized new Firebase user:", err);
+    res.status(500).json({ error: "Unable to remove unauthorized account" });
+  }
+});
+
+function requireAuthenticatedUser(req: any, res: any, next: any) {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return res.status(401).json({ error: "Missing or invalid authorization token" });
+  }
+  const idToken = authHeader.slice(7);
+  import("firebase-admin").then(admin => admin.auth().verifyIdToken(idToken)).then(decoded => {
+    req.user = decoded;
+    next();
+  }).catch(() => {
+    res.status(401).json({ error: "Invalid or expired authorization token" });
+  });
+}
+
 function requireDev(req: any, res: any, next: any) {
   if (process.env.NODE_ENV === "production") {
     return res.status(404).json({ error: "Not available in production" });

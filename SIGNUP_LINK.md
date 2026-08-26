@@ -1,9 +1,9 @@
-# Signup Link
+# StartupWiki Access Link
 
-Use this normal public signup link wherever you want people to create a StartupWiki account:
+The access instructions page is available at:
 
 ```text
-https://startupwiki.tech/signup
+https://startupwiki.tech/signup?key=d8f5ba373f651964ebc7facdb6bea0000df41b40f09c79dc
 ```
 
-Opening the link takes visitors directly to the Google account creation page. No key, query parameter, or subscription validation is required.
+This page does not create accounts. Visitors must subscribe to the StartupWiki Substack, then use the magic link in the welcome email to access StartupWiki. Existing account holders can use the login page.

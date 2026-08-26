@@ -12,11 +12,11 @@ import LiveStreamView from "./components/LiveStreamView";
 import MicroCompanyForm from "./components/MicroCompanyForm";
 import MicroBusinessSubmissionForm from "./components/MicroBusinessSubmissionForm";
 import DirectoryPage from "./components/DirectoryPage";
-import { LoginPage, SubscribePage, SignupPage, SUBSTACK_URL } from "./components/AuthPages";
+import { LoginPage, SignupPage, SIGNUP_KEY, SIGNUP_URL } from "./components/AuthPages";
 import fallbackStartups from "../startups.json";
 
 import { auth, db, googleProvider, adminFetch } from "./firebase";
-import { onAuthStateChanged, signInWithPopup, signOut, User } from "firebase/auth";
+import { deleteUser, getAdditionalUserInfo, onAuthStateChanged, signInWithPopup, signOut, User } from "firebase/auth";
 import { doc, deleteDoc, setDoc, collection, getDocs, onSnapshot, query } from "firebase/firestore";
 
 // Helper to filter Cognition, Strip, duplicate Solugen, and visibility-restricted entries
@@ -642,15 +642,23 @@ export default function App() {
   }, [urlStartupId, urlMicroId, categorySlug, isCategoryRoute, location.pathname, currentUser, authLoading, canOpenProfile]);
 
 
-  const handleSignIn = async (allowNewAccounts = false) => {
+  const handleSignIn = async () => {
     try {
       const cred = await signInWithPopup(auth, googleProvider);
-      // Login is for existing accounts only. New accounts use /signup.
-      const createdAt = new Date(cred.user.metadata.creationTime || 0).getTime();
-      const lastSignInAt = new Date(cred.user.metadata.lastSignInTime || 0).getTime();
-      if (!allowNewAccounts && Math.abs(lastSignInAt - createdAt) < 60_000) {
-        await signOut(auth);
-        navigate('/subscribe', { replace: true });
+      if (getAdditionalUserInfo(cred)?.isNewUser) {
+        try {
+          await deleteUser(cred.user);
+        } catch (deleteErr) {
+          console.error("Browser could not remove unauthorized new account; trying server cleanup:", deleteErr);
+          try {
+            await adminFetch("/api/auth/remove-new-user", { method: "POST" });
+          } catch (serverErr) {
+            console.error("Server could not remove unauthorized new account:", serverErr);
+          }
+        }
+        await signOut(auth).catch(() => {});
+        navigate(SIGNUP_URL, { replace: true });
+        return;
       }
     } catch (err: any) {
       if (err.code === 'auth/popup-blocked') {
@@ -1497,15 +1505,8 @@ export default function App() {
         <div className={streamingTempIds.length > 0 ? "flex-1 min-w-0" : ""}>
           {location.pathname === '/login' ? (
             <LoginPage onSignIn={handleSignIn} />
-          ) : location.pathname === '/subscribe' ? (
-            <SubscribePage />
-          ) : location.pathname === '/signup' ? (
-            <SignupPage
-              onSignUp={async () => {
-                await handleSignIn(true);
-                if (auth.currentUser) navigate('/');
-              }}
-            />
+          ) : location.pathname === '/signup' && location.search === `?key=${SIGNUP_KEY}` ? (
+            <SignupPage />
           ) : showDirectory ? (
             <DirectoryPage startups={startups} />
           ) : showApiDocs ? (
@@ -3275,13 +3276,13 @@ export default function App() {
                 You've used your free profile view
               </h3>
               <p className="mt-2 text-xs font-sans text-gray-500 leading-relaxed">
-                Create a free StartupWiki account to browse unlimited profiles.
+                Subscribe to StartupWiki on Substack to receive the welcome email with your magic link.
               </p>
               <Link
-                to="/signup"
+                to={SIGNUP_URL}
                 className="mt-5 block w-full rounded-sm bg-black px-4 py-2.5 text-xs font-mono font-bold tracking-wider uppercase text-white hover:bg-gray-800 transition-colors"
               >
-                Create Account →
+                Get Access →
               </Link>
               <button
                 onClick={() => setShowSignupPrompt(false)}
