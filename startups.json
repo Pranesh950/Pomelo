@@ -42040,22 +42040,25 @@
   {
     "id": "optimizely",
     "name": "Optimizely",
-    "industry": "Engineering, Product and Design",
+    "industry": "Marketing",
     "schemaVersion": 1,
-    "tagline": "The first all-in-one operating system for marketing",
-    "elevatorPitch": "An innovative startup specialized in Engineering, Product and Design. Create a realistic background story, key technology platform, and operations around the brand name \"Optimizely\".",
+    "tagline": "All-in-one operating system for marketing and digital experience optimization",
+    "elevatorPitch": "Optimizely provides a SaaS digital experience platform for marketing and product teams to create, optimize, experiment on, and monetize digital experiences across channels.",
     "logoEmoji": "🚀",
     "foundedYear": null,
-    "location": null,
-    "founders": [
-      "Optimizely"
-    ],
-    "lastUpdated": "2026-07-06T20:06:47.190Z",
+    "location": "San Francisco",
+    "founders": [],
+    "lastUpdated": "2026-08-26T20:24:28.795Z",
     "profile": {
       "header": {
         "logo": "🚀",
         "name": "Optimizely",
-        "tagline": "The first all-in-one operating system for marketing"
+        "tagline": "All-in-one operating system for marketing and digital experience optimization",
+        "foundedYear": "",
+        "hq": "San Francisco",
+        "employeeCount": "1500",
+        "website": "https://www.optimizely.com",
+        "stage": "Acquired"
       },
       "theTake": "Optimizely is an emerging company in the Engineering, Product and Design sector with potential for growth and market expansion.",
       "about": "Optimizely is an emerging company focused on innovation in the Engineering, Product and Design sector.",
@@ -42085,9 +42088,64 @@
           "event": "Profile Generated",
           "description": "Profile generation completed with limited data.",
           "category": "Metadata"
+        },
+        {
+          "date": "2019",
+          "event": "Series D Funding",
+          "description": "Optimizely announced a $50M Series D.",
+          "sourceUrl": "https://techcrunch.com/2019/06/18/optimizely-raises-50m-series-d-round-for-its-experimentation-platform/",
+          "category": "Funding"
+        },
+        {
+          "date": "2020-09-03",
+          "event": "Acquisition",
+          "description": "Optimizely was acquired by Episerver, according to TechCrunch.",
+          "sourceUrl": "https://techcrunch.com/2020/09/03/optimizely-acquired-by-content-management-company-episerver/",
+          "category": "Company"
         }
       ],
-      "sources": []
+      "sources": [
+        {
+          "claim": "Optimizely announced a $50M Series D in 2019; later public company pages also reference acquisition status.",
+          "sourceName": "Y Combinator",
+          "url": "https://www.ycombinator.com/companies/optimizely",
+          "dateAccessed": "2026-08-26",
+          "verified": true
+        },
+        {
+          "claim": "Optimizely provides an all-in-one operating system for marketing through Optimizely One, a SaaS and composable digital experience platform. Its capabilities cover content lifecycle orchestration, experimentation, and digital experience optimization. YC says Optimizely has nearly 1,500 employees, 700+ partners, and more than 10,000 business customers.",
+          "sourceName": "Y Combinator",
+          "url": "https://www.ycombinator.com/companies/optimizely",
+          "dateAccessed": "2026-08-26",
+          "verified": true
+        }
+      ],
+      "pricingModel": "B2B SaaS pricing; current public pricing was not established in the reviewed sources.",
+      "gtmMotion": "B2B SaaS sales motion targeting finance, operations, marketing, or e-commerce teams depending on the product category.",
+      "news": [
+        {
+          "headline": "Optimizely raises $50M Series D",
+          "source": "TechCrunch",
+          "date": "2019-06-18",
+          "summary": "Optimizely announced a $50M Series D for its experimentation platform.",
+          "url": "https://techcrunch.com/2019/06/18/optimizely-raises-50m-series-d-round-for-its-experimentation-platform/",
+          "categories": [
+            "company"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Optimizely acquired by Episerver",
+          "source": "TechCrunch",
+          "date": "2020-09-03",
+          "summary": "TechCrunch reported that Optimizely was acquired by content management company Episerver.",
+          "url": "https://techcrunch.com/2020/09/03/optimizely-acquired-by-content-management-company-episerver/",
+          "categories": [
+            "company"
+          ],
+          "isUnverified": false
+        }
+      ]
     },
     "agentLogs": [
       {
@@ -42164,7 +42222,8 @@
     "similarStartupIds": [
       "algolia",
       "cognito"
-    ]
+    ],
+    "websiteUrl": "https://www.optimizely.com"
   },
   {
     "id": "cognito",
@@ -77203,38 +77262,107 @@
   {
     "id": "pulley",
     "name": "Pulley",
-    "industry": "Technology",
-    "tagline": "Pulley helps founders and finance teams manage their equity and cap… (https://www.ycombinator.com/companies/pulley)",
-    "elevatorPitch": "Pulley helps founders and finance teams manage their equity and cap… (https://www.ycombinator.com/companies/pulley)",
+    "industry": "Finance",
+    "tagline": "Cap table and equity management for founders and finance teams",
+    "elevatorPitch": "Pulley is an equity management platform that helps founders and finance teams manage cap tables, model fundraising and dilution scenarios, issue employee equity, support 409A and compliance workflows, and manage liquidity.",
     "logoEmoji": "🚀",
-    "websiteUrl": "https://www.ycombinator.com/companies/pulley",
-    "foundedYear": null,
-    "location": null,
+    "websiteUrl": "https://pulley.com",
+    "foundedYear": "2020",
+    "location": "San Francisco, CA",
     "founders": [
-      "Pulley"
+      "Yin Wu",
+      "Grant Oladipo"
     ],
-    "lastUpdated": "2026-07-28T16:45:18.505Z",
+    "lastUpdated": "2026-08-26T20:20:15.513Z",
     "profile": {
       "header": {
         "name": "Pulley",
-        "website": "https://www.ycombinator.com/companies/pulley"
+        "website": "https://pulley.com",
+        "tagline": "Cap table and equity management for founders and finance teams",
+        "foundedYear": "2020",
+        "hq": "San Francisco, CA",
+        "employeeCount": "68",
+        "stage": "Series B"
       },
       "revenueStatus": {
         "sourced": false
       },
       "products": [
         {
-          "name": "Pulley",
-          "description": "Helps founders and finance teams manage their equity and cap table",
-          "category": "software",
-          "plainEnglishExplanation": "Helps founders and finance teams manage their equity and cap table"
+          "name": "Pulley Equity Management Platform",
+          "description": "Cap table and equity management platform for founders and finance teams.",
+          "category": "Equity management SaaS",
+          "plainEnglishExplanation": "A system of record for ownership that helps companies model fundraising, issue equity, support compliance, and explain ownership to employees.",
+          "deploymentStatus": "live"
         }
       ],
-      "theTake": "Pulley is an emerging company.",
-      "about": "Pulley is an emerging company in the technology sector.",
+      "theTake": "Pulley is an equity management platform purpose-built for founders and finance teams, combining cap table management, pro forma modeling, equity grants, compliance workflows, and liquidity tools.",
+      "about": "Pulley helps startups and growing companies manage equity and ownership. Its platform supports cap tables, fundraising and dilution scenario modeling, SAFEs, employee equity grants, 409A valuation workflows, compliance reporting, stakeholder management, and liquidity programs. Pulley positions itself around founder-focused usability and transparent pricing, with support for companies from seed through scale.",
       "regulatoryEnvironment": {
         "overallRisk": "Moderate"
-      }
+      },
+      "pricingModel": "Subscription SaaS pricing. The official pricing page lists Startup at $1,200 per year with the first 25 stakeholders included, Growth at $3,500 per year with the first 40 stakeholders included, and custom Enterprise pricing.",
+      "gtmMotion": "Founder- and finance-team-focused B2B SaaS motion with self-serve product discovery, demos, managed services, and implementation support.",
+      "timeline": [
+        {
+          "date": "2020",
+          "event": "Company Founded",
+          "description": "Pulley was founded by Yin Wu and Grant Oladipo and joined Y Combinator’s Winter 2020 batch.",
+          "sourceUrl": "https://www.ycombinator.com/companies/pulley",
+          "category": "Company"
+        },
+        {
+          "date": "2022-07-13",
+          "event": "Series B Funding",
+          "description": "Pulley announced a $40M Series B led by Founders Fund.",
+          "sourceUrl": "https://www.ycombinator.com/companies/pulley",
+          "category": "Funding"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Pulley announces $40M Series B",
+          "source": "Y Combinator",
+          "date": "2022-07-13",
+          "summary": "Pulley announced a $40M Series B led by Founders Fund to expand its equity management platform for founders and finance teams.",
+          "url": "https://www.ycombinator.com/companies/pulley",
+          "categories": [
+            "funding",
+            "company"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "Pulley was founded in 2020 by Yin Wu and Grant Oladipo, has 68 employees, and is based in San Francisco.",
+          "sourceName": "Y Combinator",
+          "url": "https://www.ycombinator.com/companies/pulley",
+          "dateAccessed": "2026-08-26",
+          "verified": true
+        },
+        {
+          "claim": "Pulley provides cap table and equity management, fundraising scenario modeling, employee equity grants, compliance, 409A, and liquidity workflows.",
+          "sourceName": "Pulley",
+          "url": "https://pulley.com/",
+          "dateAccessed": "2026-08-26",
+          "verified": true
+        },
+        {
+          "claim": "Pulley pricing lists Startup at $1,200 per year, Growth at $3,500 per year, and custom Enterprise pricing.",
+          "sourceName": "Pulley",
+          "url": "https://pulley.com/pricing",
+          "dateAccessed": "2026-08-26",
+          "verified": true
+        },
+        {
+          "claim": "Pulley announced a $40M Series B led by Founders Fund in July 2022.",
+          "sourceName": "Y Combinator",
+          "url": "https://www.ycombinator.com/companies/pulley",
+          "dateAccessed": "2026-08-26",
+          "verified": true
+        }
+      ]
     },
     "agentLogs": [
       {
@@ -77372,19 +77500,23 @@
   {
     "id": "captivateiq",
     "name": "CaptivateIQ",
-    "industry": "Technology",
-    "tagline": "Agile commission software to design, deploy & adapt commission plans. (https://www.ycombinator.com/companies/captivateiq)",
-    "elevatorPitch": "Agile commission software to design, deploy & adapt commission plans. (https://www.ycombinator.com/companies/captivateiq)",
+    "industry": "SaaS",
+    "tagline": "Agile commission software to design, deploy, and adapt incentive compensation plans",
+    "elevatorPitch": "CaptivateIQ is a SaaS platform for designing, deploying, and adapting sales commission and incentive compensation plans.",
     "logoEmoji": "🚀",
-    "foundedYear": null,
-    "location": null,
-    "founders": [
-      "CaptivateIQ"
-    ],
-    "lastUpdated": "2026-07-28T16:48:37.172Z",
+    "foundedYear": "2017",
+    "location": "San Francisco",
+    "founders": [],
+    "lastUpdated": "2026-08-26T20:24:28.795Z",
     "profile": {
       "header": {
-        "name": "CaptivateIQ (Technology)"
+        "name": "CaptivateIQ",
+        "tagline": "Agile commission software to design, deploy, and adapt incentive compensation plans",
+        "foundedYear": "2017",
+        "hq": "San Francisco",
+        "employeeCount": "280",
+        "website": "https://www.captivateiq.com",
+        "stage": "Late Stage VC"
       },
       "theTake": "CaptivateIQ provides agile commission software to design, deploy, and adapt commission plans.",
       "about": "CaptivateIQ offers an agile commission software platform that enables companies to design, deploy, and adapt commission plans efficiently. Their solution focuses on flexibility and adaptability in commission structures. The company is listed on Y Combinator's directory, indicating a startup origin.",
@@ -77405,7 +77537,47 @@
       ],
       "revenueStatus": {
         "sourced": false
-      }
+      },
+      "pricingModel": "B2B SaaS pricing; current public pricing was not established in the reviewed sources.",
+      "gtmMotion": "B2B SaaS sales motion targeting finance, operations, marketing, or e-commerce teams depending on the product category.",
+      "timeline": [
+        {
+          "date": "2017",
+          "event": "Company Founded",
+          "description": "CaptivateIQ launched in 2017.",
+          "sourceUrl": "https://www.ycombinator.com/companies/captivateiq",
+          "category": "Company"
+        }
+      ],
+      "news": [
+        {
+          "headline": "CaptivateIQ raises $100M at a $1.25B valuation",
+          "source": "TechCrunch",
+          "date": "2022-01-26",
+          "summary": "CaptivateIQ announced a $100M financing at a $1.25B valuation to help companies design customized sales commission plans.",
+          "url": "https://techcrunch.com/2022/01/26/captivateiq-raises-100m-at-a-1-25b-valuation-to-help-companies-design-customized-sales-commission-plans/",
+          "categories": [
+            "company"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "Since launching in 2017, CaptivateIQ reported $63M raised; YC also lists a later $100M financing announcement in 2022.",
+          "sourceName": "Y Combinator",
+          "url": "https://www.ycombinator.com/companies/captivateiq",
+          "dateAccessed": "2026-08-26",
+          "verified": true
+        },
+        {
+          "claim": "CaptivateIQ modernizes incentive compensation with software for designing, deploying, and adapting commission plans. The platform is used by companies including Carta, Intercom, Gong, and Newfront Insurance. YC says the company launched in 2017, has 280 employees, and is based in San Francisco.",
+          "sourceName": "Y Combinator",
+          "url": "https://www.ycombinator.com/companies/captivateiq",
+          "dateAccessed": "2026-08-26",
+          "verified": true
+        }
+      ]
     },
     "agentLogs": [
       {
@@ -77568,34 +77740,127 @@
       "giveffect"
     ],
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "websiteUrl": "https://www.captivateiq.com"
   },
   {
     "id": "bonsai",
     "name": "Bonsai",
     "industry": "Technology",
-    "tagline": "The all-in-one solution for small businesses and self-employed. (https://www.ycombinator.com/companies/bonsai)",
-    "elevatorPitch": "The all-in-one solution for small businesses and self-employed. (https://www.ycombinator.com/companies/bonsai)",
+    "tagline": "All-in-one back-office software for small businesses and self-employed professionals",
+    "elevatorPitch": "Bonsai is a SaaS platform that helps freelancers, agencies, and service businesses manage clients, projects, contracts, time, invoicing, payments, and financial workflows in one place.",
     "logoEmoji": "🚀",
-    "foundedYear": null,
-    "location": null,
+    "foundedYear": "2016",
+    "location": "Boulder, CO, USA",
     "founders": [
-      "Bonsai"
+      "Matt Nish",
+      "Matt Brown",
+      "Redon Gjika"
     ],
-    "lastUpdated": "2026-07-28T16:50:39.263Z",
+    "lastUpdated": "2026-08-26T20:07:24.033Z",
     "profile": {
       "revenueStatus": {
         "sourced": false
       },
       "header": {
         "logo": "🚀",
-        "name": "Bonsai"
+        "name": "Bonsai",
+        "foundedYear": "2016",
+        "hq": "Boulder, CO, USA",
+        "employeeCount": "25",
+        "website": "https://www.hellobonsai.com",
+        "stage": "Acquired"
       },
-      "theTake": "Bonsai is an emerging company.",
-      "about": "Bonsai is an emerging company in the technology sector.",
+      "theTake": "Bonsai is an all-in-one back-office SaaS platform for freelancers, agencies, and service businesses, combining client management, project delivery, contracts, time tracking, invoicing, payments, and financial reporting.",
+      "about": "Bonsai provides integrated business-management software for freelancers, agencies, and small service businesses. Its product covers CRM and pipeline management, proposals and agreements, client portals, project and task management, time tracking, invoicing, payments, expenses, budgeting, reporting, and accounting integrations. The company states that its platform serves more than 500,000 small businesses and self-employed users globally.",
       "regulatoryEnvironment": {
         "overallRisk": "Moderate"
-      }
+      },
+      "products": [
+        {
+          "name": "Bonsai Business Management Platform",
+          "description": "Integrated workspace for managing clients, projects, billing, and business operations.",
+          "category": "SaaS",
+          "deploymentStatus": "live",
+          "plainEnglishExplanation": "A unified operating system for service businesses that brings client work, delivery, and billing together."
+        },
+        {
+          "name": "Client Management",
+          "description": "CRM, pipeline, estimates, proposals, contracts, forms, scheduling, and client portal tools.",
+          "category": "SaaS",
+          "deploymentStatus": "live",
+          "plainEnglishExplanation": "Tools to move a prospect from first contact through signed agreement and ongoing client communication."
+        },
+        {
+          "name": "Project Management",
+          "description": "Tasks, Gantt charts, time tracking, budgets, timesheets, resource planning, and reports.",
+          "category": "SaaS",
+          "deploymentStatus": "live",
+          "plainEnglishExplanation": "Tools for organizing delivery work, monitoring time and budgets, and keeping projects on schedule."
+        },
+        {
+          "name": "Financial Management",
+          "description": "Invoicing, payments, expenses, rate cards, forecasting, bookkeeping, and accounting integrations.",
+          "category": "SaaS",
+          "deploymentStatus": "live",
+          "plainEnglishExplanation": "Tools that help service businesses track revenue and automate billing after work is delivered."
+        }
+      ],
+      "pricingModel": "Subscription SaaS pricing with plan tiers and optional add-ons; official pricing should be checked for current rates.",
+      "gtmMotion": "Self-serve SaaS acquisition for freelancers and small businesses, supplemented by sales-assisted onboarding for larger teams and firms.",
+      "knownCustomers": [],
+      "timeline": [
+        {
+          "date": "2016",
+          "event": "Company Founded",
+          "description": "Bonsai was founded and joined Y Combinator in the Winter 2016 batch.",
+          "sourceUrl": "https://www.ycombinator.com/companies/bonsai",
+          "category": "Company"
+        },
+        {
+          "date": "2026",
+          "event": "Current Product Positioning",
+          "description": "Bonsai positions itself as a unified platform for service businesses, combining client management, project management, and financial management.",
+          "sourceUrl": "https://www.hellobonsai.com/",
+          "category": "Product"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Bonsai provides an integrated platform for service businesses",
+          "source": "Bonsai",
+          "date": "2026",
+          "summary": "The official Bonsai website describes a unified platform covering CRM, projects, time tracking, invoicing, payments, expenses, reporting, and accounting integrations.",
+          "url": "https://www.hellobonsai.com/",
+          "categories": [
+            "company"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "Bonsai was founded in 2016, is an acquired SaaS company, has 25 employees, and is based in Boulder, Colorado.",
+          "sourceName": "Y Combinator",
+          "url": "https://www.ycombinator.com/companies/bonsai",
+          "dateAccessed": "2026-08-26",
+          "verified": true
+        },
+        {
+          "claim": "Bonsai provides client management, project management, and financial management software for service businesses, freelancers, and small businesses.",
+          "sourceName": "Bonsai",
+          "url": "https://www.hellobonsai.com/",
+          "dateAccessed": "2026-08-26",
+          "verified": true
+        },
+        {
+          "claim": "Bonsai pricing uses subscription plans and optional add-ons; current pricing is published on the official pricing page.",
+          "sourceName": "Bonsai",
+          "url": "https://www.hellobonsai.com/pricing",
+          "dateAccessed": "2026-08-26",
+          "verified": true
+        }
+      ]
     },
     "agentLogs": [
       {
@@ -77749,7 +78014,8 @@
       "giveffect"
     ],
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "websiteUrl": "https://www.hellobonsai.com"
   },
   {
     "id": "lago",
@@ -77938,26 +78204,97 @@
   {
     "id": "double",
     "name": "Double",
-    "industry": "Technology",
-    "tagline": "We make software for bookkeepers. (https://www.ycombinator.com/companies/double)",
-    "elevatorPitch": "We make software for bookkeepers. (https://www.ycombinator.com/companies/double)",
+    "industry": "Accounting Software",
+    "tagline": "Software for bookkeepers and accounting firms",
+    "elevatorPitch": "Double makes software that helps bookkeepers and accounting firms manage clients, close books, and run financial operations more efficiently.",
     "logoEmoji": "🚀",
-    "foundedYear": null,
-    "location": null,
+    "foundedYear": "2020",
+    "location": "New York City, NY",
     "founders": [
-      "Double"
+      "Kenny Song",
+      "Ben Stein"
     ],
-    "lastUpdated": "2026-07-28T17:22:48.036Z",
+    "lastUpdated": "2026-08-26T20:25:26.165Z",
     "profile": {
       "revenueStatus": {
         "sourced": false
       },
       "header": {
         "logo": "🚀",
-        "name": "Double"
+        "name": "Double",
+        "tagline": "Software for bookkeepers and accounting firms",
+        "foundedYear": "2020",
+        "hq": "New York City, NY",
+        "employeeCount": "80",
+        "website": "https://doublehq.com",
+        "stage": "Series A"
       },
-      "theTake": "Double is an emerging company.",
-      "about": "Double is an emerging company in the technology sector."
+      "theTake": "Double builds software for bookkeepers and accounting firms, bringing client back-office workflows and month-end close management into one operating system.",
+      "about": "Double provides software for bookkeepers and accounting firms. Its platform is designed to help accounting professionals manage client work and close the books more efficiently, with workflows focused on back-office operations and month-end close.",
+      "products": [
+        {
+          "name": "Double accounting operations platform",
+          "description": "Software for bookkeepers and accounting firms to manage client back-office workflows and close the books.",
+          "category": "Accounting software",
+          "deploymentStatus": "live",
+          "plainEnglishExplanation": "A workspace that helps accounting teams organize client work and complete recurring bookkeeping and close processes."
+        }
+      ],
+      "pricingModel": "B2B SaaS pricing; current public rates were not established in the reviewed sources.",
+      "gtmMotion": "B2B SaaS motion targeting bookkeepers, accounting firms, and finance teams.",
+      "timeline": [
+        {
+          "date": "2020",
+          "event": "Company Founded",
+          "description": "Double was founded by Kenny Song and Ben Stein and joined Y Combinator.",
+          "sourceUrl": "https://www.ycombinator.com/companies/doublehq",
+          "category": "Company"
+        },
+        {
+          "date": "2025-12-11",
+          "event": "Series A Funding",
+          "description": "Double announced a $6.5M Series A led by Album Ventures, with participation from Jack Altman and Y Combinator.",
+          "sourceUrl": "https://doublehq.com/blog/a-note-on-our-series-a-and-the-future-were-building/",
+          "category": "Funding"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Double announces $6.5M Series A",
+          "source": "Double",
+          "date": "2025-12-11",
+          "summary": "Double announced a $6.5M Series A to expand software that improves accounting-firm productivity.",
+          "url": "https://doublehq.com/blog/a-note-on-our-series-a-and-the-future-were-building/",
+          "categories": [
+            "funding",
+            "company"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "Double was founded in 2020 by Kenny Song and Ben Stein, has 80 employees, and is based in New York City.",
+          "sourceName": "Y Combinator",
+          "url": "https://www.ycombinator.com/companies/doublehq",
+          "dateAccessed": "2026-08-26",
+          "verified": true
+        },
+        {
+          "claim": "Double makes software for bookkeepers and accounting firms.",
+          "sourceName": "Double",
+          "url": "https://doublehq.com/about-us/",
+          "dateAccessed": "2026-08-26",
+          "verified": true
+        },
+        {
+          "claim": "Double announced a $6.5M Series A in December 2025.",
+          "sourceName": "Double",
+          "url": "https://doublehq.com/blog/a-note-on-our-series-a-and-the-future-were-building/",
+          "dateAccessed": "2026-08-26",
+          "verified": true
+        }
+      ]
     },
     "agentLogs": [
       {
@@ -78119,21 +78456,20 @@
       "captivateiq"
     ],
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "websiteUrl": "https://doublehq.com"
   },
   {
     "id": "synder",
     "name": "Synder",
-    "industry": "Technology",
-    "tagline": "Easy accounting for e-commerce (https://www.ycombinator.com/companies/synder)",
-    "elevatorPitch": "Easy accounting for e-commerce (https://www.ycombinator.com/companies/synder)",
+    "industry": "E-Commerce",
+    "tagline": "Accounting automation for e-commerce businesses",
+    "elevatorPitch": "Synder is an accounting platform for e-commerce that connects sales platforms such as Shopify, Stripe, Amazon, and Etsy into a consolidated accounting, cash-flow, inventory, and tax workflow.",
     "logoEmoji": "🚀",
-    "foundedYear": null,
-    "location": null,
-    "founders": [
-      "Synder"
-    ],
-    "lastUpdated": "2026-07-28T17:17:18.719Z",
+    "foundedYear": "2019",
+    "location": "San Francisco",
+    "founders": [],
+    "lastUpdated": "2026-08-26T20:24:28.795Z",
     "profile": {
       "products": [
         {
@@ -78147,16 +78483,62 @@
       ],
       "header": {
         "logo": "🚀",
-        "name": "Synder"
+        "name": "Synder",
+        "tagline": "Accounting automation for e-commerce businesses",
+        "foundedYear": "2019",
+        "hq": "San Francisco",
+        "employeeCount": "",
+        "website": "https://synder.com",
+        "stage": "Seed"
       },
-      "theTake": "Synder is an emerging company.",
-      "about": "Synder is an emerging company in the technology sector.",
+      "theTake": "Synder connects fragmented e-commerce sales data to accounting and bookkeeping workflows, helping online businesses automate reconciliation and maintain a consolidated view of finances.",
+      "about": "Synder provides accounting automation for e-commerce businesses. Its platform connects sales channels such as Shopify, Stripe, Amazon, and Etsy, giving businesses consolidated cash-flow visibility, automated accounting, inventory management, and a source of truth for analytics, accounting, and tax filing.",
       "revenueStatus": {
         "sourced": false
       },
       "regulatoryEnvironment": {
         "overallRisk": "Moderate"
-      }
+      },
+      "pricingModel": "B2B SaaS pricing; current public pricing was not established in the reviewed sources.",
+      "gtmMotion": "B2B SaaS sales motion targeting finance, operations, marketing, or e-commerce teams depending on the product category.",
+      "timeline": [
+        {
+          "date": "2019",
+          "event": "Company Founded",
+          "description": "Synder was founded in 2019.",
+          "sourceUrl": "https://www.ycombinator.com/companies/synder",
+          "category": "Company"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Synder raises $2M to automate e-commerce bookkeeping",
+          "source": "Y Combinator",
+          "date": "2021-08-27",
+          "summary": "Synder announced a $2M funding round to automate bookkeeping for e-commerce businesses.",
+          "url": "https://www.ycombinator.com/companies/synder",
+          "categories": [
+            "company"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "Synder announced a $2M funding round in August 2021.",
+          "sourceName": "Y Combinator",
+          "url": "https://www.ycombinator.com/companies/synder",
+          "dateAccessed": "2026-08-26",
+          "verified": true
+        },
+        {
+          "claim": "Synder provides accounting automation for e-commerce businesses. Its platform connects sales channels such as Shopify, Stripe, Amazon, and Etsy, giving businesses consolidated cash-flow visibility, automated accounting, inventory management, and a source of truth for analytics, accounting, and tax filing.",
+          "sourceName": "Y Combinator",
+          "url": "https://www.ycombinator.com/companies/synder",
+          "dateAccessed": "2026-08-26",
+          "verified": true
+        }
+      ]
     },
     "agentLogs": [
       {
@@ -78324,21 +78706,20 @@
       "captivateiq"
     ],
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "websiteUrl": "https://synder.com"
   },
   {
     "id": "indinero",
     "name": "inDinero",
-    "industry": "Technology",
-    "tagline": "Financial dashboard for businesses. (https://www.ycombinator.com/companies/indinero)",
-    "elevatorPitch": "Financial dashboard for businesses. (https://www.ycombinator.com/companies/indinero)",
+    "industry": "FinOps",
+    "tagline": "Financial operations and accounting for startups and small businesses",
+    "elevatorPitch": "inDinero combines bookkeeping, accounting, tax expertise, and real-time financial software to help startups and small businesses understand and manage their financial health.",
     "logoEmoji": "💰",
-    "foundedYear": null,
-    "location": null,
-    "founders": [
-      "inDinero"
-    ],
-    "lastUpdated": "2026-07-28T17:27:33.433Z",
+    "foundedYear": "2010",
+    "location": "San Francisco",
+    "founders": [],
+    "lastUpdated": "2026-08-26T20:24:28.795Z",
     "profile": {
       "products": [
         {
@@ -78354,13 +78735,46 @@
       "header": {
         "logo": "💰",
         "name": "inDinero",
-        "tagline": "Financial dashboard for businesses."
+        "tagline": "Financial operations and accounting for startups and small businesses",
+        "foundedYear": "2010",
+        "hq": "San Francisco",
+        "employeeCount": "250",
+        "website": "https://www.indinero.com",
+        "stage": "Active"
       },
       "theTake": "inDinero provides a financial dashboard designed to help businesses manage their finances.",
       "about": "inDinero offers a financial dashboard for businesses. It is a Y Combinator company.",
       "revenueStatus": {
         "sourced": false
-      }
+      },
+      "pricingModel": "B2B SaaS pricing; current public pricing was not established in the reviewed sources.",
+      "gtmMotion": "B2B SaaS sales motion targeting finance, operations, marketing, or e-commerce teams depending on the product category.",
+      "timeline": [
+        {
+          "date": "2010",
+          "event": "Company Founded",
+          "description": "inDinero was founded in 2010.",
+          "sourceUrl": "https://www.ycombinator.com/companies/indinero",
+          "category": "Company"
+        }
+      ],
+      "news": [],
+      "sources": [
+        {
+          "claim": "Public sources reviewed did not establish a reliable current total-funding figure.",
+          "sourceName": "Y Combinator",
+          "url": "https://www.ycombinator.com/companies/indinero",
+          "dateAccessed": "2026-08-26",
+          "verified": true
+        },
+        {
+          "claim": "inDinero provides financial operations services and software for startups and small businesses. Its offering combines bookkeepers, accountants, CPAs, tax experts, and real-time accounting software to help clients understand financial health, prepare taxes, and make better decisions with their money.",
+          "sourceName": "Y Combinator",
+          "url": "https://www.ycombinator.com/companies/indinero",
+          "dateAccessed": "2026-08-26",
+          "verified": true
+        }
+      ]
     },
     "agentLogs": [
       {
@@ -78546,7 +78960,8 @@
       "captivateiq"
     ],
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "websiteUrl": "https://www.indinero.com"
   },
   {
     "id": "routable",
@@ -80120,28 +80535,119 @@
     "id": "modern-treasury",
     "name": "Modern Treasury",
     "industry": "Technology",
-    "tagline": "Payment operations tools for money movement. (https://www.ycombinator.com/companies/modern-treasury)",
-    "elevatorPitch": "Payment operations tools for money movement. (https://www.ycombinator.com/companies/modern-treasury)",
+    "tagline": "Payment operations infrastructure for companies that move money",
+    "elevatorPitch": "Modern Treasury provides payment operations software and APIs that help businesses initiate, approve, track, and reconcile money movement across bank and payment rails.",
     "logoEmoji": "🚀",
-    "foundedYear": null,
-    "location": null,
+    "foundedYear": "2018",
+    "location": "San Francisco, CA, USA",
     "founders": [
-      "Modern Treasury"
+      "Sam Aarons",
+      "Dimitri Dadiomov",
+      "Matt Marcus"
     ],
-    "lastUpdated": "2026-07-28T18:21:33.767Z",
+    "lastUpdated": "2026-08-26T20:11:00.007Z",
     "profile": {
       "header": {
         "logo": "🚀",
-        "name": "Modern Treasury"
+        "name": "Modern Treasury",
+        "foundedYear": "2018",
+        "hq": "San Francisco, CA, USA",
+        "website": "https://www.moderntreasury.com",
+        "stage": "Series C"
       },
-      "theTake": "Modern Treasury is an emerging company.",
-      "about": "Modern Treasury is an emerging company in the technology sector.",
+      "theTake": "Modern Treasury is a payment operations platform that combines APIs, programmable accounts, payment orchestration, real-time reporting, compliance tooling, and a proprietary ledger for businesses moving money at scale.",
+      "about": "Modern Treasury provides payment operations software for companies, automating the lifecycle of money movement from payment initiation and approvals through reconciliation and reporting. Its current platform supports fiat and stablecoin workflows, programmable accounts, wallet infrastructure, stablecoin orchestration, and a unified ledger. The company says its infrastructure has powered $600 billion in payments.",
       "revenueStatus": {
         "sourced": false
       },
       "regulatoryEnvironment": {
         "overallRisk": "Moderate"
-      }
+      },
+      "products": [
+        {
+          "name": "Payment Operations Platform",
+          "description": "Software and APIs for initiating, approving, tracking, and reconciling business payments.",
+          "category": "Fintech SaaS",
+          "deploymentStatus": "live",
+          "plainEnglishExplanation": "A control layer that connects a company’s product and finance systems to the banking and payment infrastructure used to move money."
+        },
+        {
+          "name": "Programmable Accounts",
+          "description": "Accounts for individuals and businesses with fiat and stablecoin payment support backed by a real-time ledger.",
+          "category": "Payments infrastructure",
+          "deploymentStatus": "live",
+          "plainEnglishExplanation": "Programmatic accounts that let platforms hold and move money while keeping balances and activity synchronized."
+        },
+        {
+          "name": "Stablecoin Orchestration",
+          "description": "Tools for moving money across stablecoin and traditional payment rails.",
+          "category": "Payments infrastructure",
+          "deploymentStatus": "live",
+          "plainEnglishExplanation": "A way to coordinate on-ramp, off-ramp, and cross-border flows across digital-asset and bank payment networks."
+        },
+        {
+          "name": "Wallet Infrastructure",
+          "description": "Infrastructure for wallets that hold fiat and stablecoins under one ledger.",
+          "category": "Payments infrastructure",
+          "deploymentStatus": "live",
+          "plainEnglishExplanation": "Backend infrastructure for products that need to maintain wallets and balances across multiple asset types."
+        }
+      ],
+      "pricingModel": "Usage-based pricing that scales with the customer’s payment platform; exact pricing is discussed with Modern Treasury sales.",
+      "gtmMotion": "Enterprise and developer-led fintech sales focused on companies building or operating payment products, with sales-assisted implementation and bank-partner integrations.",
+      "timeline": [
+        {
+          "date": "2018",
+          "event": "Company Founded",
+          "description": "Modern Treasury was founded and built during Y Combinator’s Summer 2018 batch.",
+          "sourceUrl": "https://www.moderntreasury.com/journal/why-were-building-modern-treasury",
+          "category": "Company"
+        },
+        {
+          "date": "2021-10-06",
+          "event": "Series C Funding",
+          "description": "Modern Treasury announced an $85M Series C led by Altimeter Capital, with participation from Benchmark and Quiet Capital, at a valuation above $2B.",
+          "sourceUrl": "https://www.moderntreasury.com/newsroom/press-releases/modern-treasury-raises-85m-passes-2b-valuation",
+          "category": "Funding"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Modern Treasury raises $85M and passes a $2B valuation",
+          "source": "Modern Treasury",
+          "date": "2021-10-06",
+          "summary": "Modern Treasury announced an $85M Series C led by Altimeter Capital and said the financing valued the company above $2B.",
+          "url": "https://www.moderntreasury.com/newsroom/press-releases/modern-treasury-raises-85m-passes-2b-valuation",
+          "categories": [
+            "funding",
+            "company"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "Modern Treasury was founded in 2018, is based in San Francisco, and was part of Y Combinator’s Summer 2018 batch.",
+          "sourceName": "Modern Treasury",
+          "url": "https://www.moderntreasury.com/journal/why-were-building-modern-treasury",
+          "dateAccessed": "2026-08-26",
+          "verified": true
+        },
+        {
+          "claim": "Modern Treasury provides payment operations software that automates payment initiation, approvals, tracking, and reconciliation.",
+          "sourceName": "Modern Treasury",
+          "url": "https://www.moderntreasury.com/newsroom/press-releases/modern-treasury-raises-85m-passes-2b-valuation",
+          "dateAccessed": "2026-08-26",
+          "verified": true
+        },
+        {
+          "claim": "Modern Treasury’s current platform includes programmable accounts, stablecoin orchestration, wallet infrastructure, a unified ledger, and usage-based pricing.",
+          "sourceName": "Modern Treasury",
+          "url": "https://www.moderntreasury.com/",
+          "dateAccessed": "2026-08-26",
+          "verified": true
+        }
+      ]
     },
     "agentLogs": [
       {
@@ -80292,7 +80798,8 @@
       "giveffect"
     ],
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "websiteUrl": "https://www.moderntreasury.com"
   },
   {
     "id": "campfire",
@@ -83400,24 +83907,30 @@
   {
     "id": "aleph",
     "name": "Aleph",
-    "industry": "Technology",
-    "tagline": "One source of truth for financial data. (https://www.ycombinator.com/companies/aleph)",
-    "elevatorPitch": "One source of truth for financial data. (https://www.ycombinator.com/companies/aleph)",
+    "industry": "Finance",
+    "tagline": "AI-native FP&A platform and one source of truth for financial data",
+    "elevatorPitch": "Aleph is an AI-native financial planning and analysis platform that centralizes financial data, syncs spreadsheet models with 150+ integrations, and supports budgeting, forecasting, reporting, and no-code dashboards.",
     "logoEmoji": "📊",
-    "foundedYear": null,
-    "location": null,
+    "foundedYear": "2020",
+    "location": "New York City, NY",
     "founders": [
-      "Aleph"
+      "Albert Gozzi",
+      "Santiago Perez De Rosso"
     ],
-    "lastUpdated": "2026-07-28T19:19:00.155Z",
+    "lastUpdated": "2026-08-26T20:11:41.776Z",
     "profile": {
       "header": {
         "logo": "📊",
         "name": "Aleph",
-        "tagline": "One source of truth for financial data."
+        "tagline": "AI-native FP&A platform and one source of truth for financial data",
+        "foundedYear": "2020",
+        "hq": "New York City, NY",
+        "employeeCount": "30",
+        "website": "https://www.getaleph.com",
+        "stage": "Series B"
       },
-      "theTake": "Aleph provides a centralized, reliable source for financial data.",
-      "about": "Aleph is a technology company that serves as a single source of truth for financial data.",
+      "theTake": "Aleph is an AI-native FP&A platform that helps finance teams centralize financial data, automate models, and work from spreadsheet-based workflows with connected integrations and no-code dashboards.",
+      "about": "Aleph helps finance teams plan, report, and forecast by ingesting and transforming data from connected business systems, syncing spreadsheet models, and surfacing information in no-code dashboards. The company describes its approach as spreadsheet-first FP&A: preserving the flexibility of spreadsheets while adding centralized data, automation, and real-time visibility. YC says Aleph has 30 employees and is based in New York City.",
       "revenueStatus": {
         "sourced": false
       },
@@ -83426,6 +83939,94 @@
           "description": "One source of truth for financial data.",
           "category": "platform",
           "plainEnglishExplanation": "Aleph provides a centralized system for managing and accessing financial data, acting as a single reliable source."
+        }
+      ],
+      "pricingModel": "B2B SaaS pricing; public search results do not establish current rates.",
+      "gtmMotion": "Sales-assisted B2B SaaS motion targeting finance teams and FP&A users at growing businesses, supported by implementation and integration workflows.",
+      "timeline": [
+        {
+          "date": "2020",
+          "event": "Company Founded",
+          "description": "Aleph was founded by Albert Gozzi and Santiago Perez De Rosso.",
+          "sourceUrl": "https://www.ycombinator.com/companies/aleph",
+          "category": "Company"
+        },
+        {
+          "date": "2023-10-24",
+          "event": "Emerges from Stealth",
+          "description": "Aleph announced $16.7M in funding as it introduced its financial planning and analysis platform.",
+          "sourceUrl": "https://www.getaleph.com/blog/y-combinator-conversation",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-09-17",
+          "event": "Series B Funding",
+          "description": "Aleph announced a $29M Series B funding round.",
+          "sourceUrl": "https://www.ycombinator.com/companies/aleph",
+          "category": "Funding"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Aleph announces $29M Series B",
+          "source": "Y Combinator",
+          "date": "2025-09-17",
+          "summary": "Aleph announced a $29M Series B and continued positioning its product as an AI-native FP&A platform.",
+          "url": "https://www.ycombinator.com/companies/aleph",
+          "categories": [
+            "funding",
+            "company"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Aleph emerges from stealth with $16.7M",
+          "source": "Aleph",
+          "date": "2023-10-24",
+          "summary": "Aleph introduced its financial planning and analysis platform after emerging from stealth with $16.7M in funding.",
+          "url": "https://www.getaleph.com/blog/y-combinator-conversation",
+          "categories": [
+            "funding",
+            "company"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "Aleph was founded in 2020 by Albert Gozzi and Santiago Perez De Rosso, has 30 employees, and is based in New York City.",
+          "sourceName": "Y Combinator",
+          "url": "https://www.ycombinator.com/companies/aleph",
+          "dateAccessed": "2026-08-26",
+          "verified": true
+        },
+        {
+          "claim": "Aleph helps finance teams automate financial models, budgeting, forecasting, reporting, and dashboards while syncing spreadsheet models with data from 150+ integrations.",
+          "sourceName": "Y Combinator",
+          "url": "https://www.ycombinator.com/companies/aleph",
+          "dateAccessed": "2026-08-26",
+          "verified": true
+        },
+        {
+          "claim": "Aleph describes its product as a spreadsheet-first FP&A platform and names Albert Gozzi as CEO and Santiago Perez De Rosso as CTO.",
+          "sourceName": "Aleph",
+          "url": "https://www.getaleph.com/about-us",
+          "dateAccessed": "2026-08-26",
+          "verified": true
+        },
+        {
+          "claim": "Aleph announced $16.7M in funding when it emerged from stealth in October 2023.",
+          "sourceName": "Aleph",
+          "url": "https://www.getaleph.com/blog/y-combinator-conversation",
+          "dateAccessed": "2026-08-26",
+          "verified": true
+        },
+        {
+          "claim": "Aleph announced a $29M Series B in September 2025.",
+          "sourceName": "Y Combinator",
+          "url": "https://www.ycombinator.com/companies/aleph",
+          "dateAccessed": "2026-08-26",
+          "verified": true
         }
       ]
     },
@@ -83622,7 +84223,8 @@
       "campfire"
     ],
     "createdBy": "write-pipeline",
-    "creatorEmail": "pipeline@system"
+    "creatorEmail": "pipeline@system",
+    "websiteUrl": "https://www.getaleph.com"
   },
   {
     "id": "afternoon-co",
