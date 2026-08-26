@@ -3,6 +3,10 @@ import { Link } from "react-router-dom";
 import { SIGNUP_URL, SUBSTACK_URL } from "./AuthPages";
 
 const benefits = [
+  "Everything in Pro, free for life: no ads and uninterrupted access to the research platform",
+  "API access for building workflows and bringing StartupWiki research into your own tools",
+  "Save and export research as PDF and CSV files for offline reading, analysis, and sharing",
+  "An AI assistant is coming soon to help you search, understand, and act on startup research",
   "Deep, AI-researched profiles of startups across AI, biotech, fintech, climate, cybersecurity, and more",
   "Funding, financial, market, competitive, leadership, and risk context brought together in one readable profile",
   "A growing directory built for investor research, competitive intelligence, and discovering what is being built next",
@@ -51,6 +55,7 @@ export default function GiveawayPage() {
           <h2 className="mt-3 font-sans text-2xl font-black tracking-tight text-black sm:text-3xl">
             Research that helps you see the market earlier.
           </h2>
+          <p className="mt-4 text-sm leading-relaxed text-gray-600">Lifetime Pro is built for serious research: useful exports, programmable access, a clean reading experience, and more intelligent tools on the way.</p>
         </div>
         <div className="space-y-5">
           {benefits.map((benefit) => (
@@ -64,7 +69,26 @@ export default function GiveawayPage() {
         </div>
       </section>
 
-      <section className="grid gap-4 py-12 sm:grid-cols-3">
+      <section className="grid gap-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="border-2 border-black bg-[#f1eadb] p-5">
+          <h3 className="text-sm font-bold text-black">Pro, for life</h3>
+          <p className="mt-2 text-xs leading-relaxed text-gray-700">Keep the full experience without ads, including API access and research exports.</p>
+        </div>
+        <div className="border border-[#e0e0d8] bg-white p-5">
+          <h3 className="text-sm font-bold text-black">Export your work</h3>
+          <p className="mt-2 text-xs leading-relaxed text-gray-600">Save profiles and research as PDF or CSV whenever you need to read, analyze, or share them.</p>
+        </div>
+        <div className="border border-[#e0e0d8] bg-white p-5">
+          <h3 className="text-sm font-bold text-black">Build with the API</h3>
+          <p className="mt-2 text-xs leading-relaxed text-gray-600">Connect StartupWiki data to your own research workflows with Pro API access.</p>
+        </div>
+        <div className="border border-[#e0e0d8] bg-white p-5">
+          <h3 className="text-sm font-bold text-black">AI assistant soon</h3>
+          <p className="mt-2 text-xs leading-relaxed text-gray-600">A forthcoming AI assistant will make exploring startup intelligence faster and more useful.</p>
+        </div>
+      </section>
+
+      <section className="grid gap-4 pb-12 sm:grid-cols-3">
         <div className="border border-[#e0e0d8] bg-white p-5">
           <Search className="h-5 w-5 text-black" aria-hidden="true" />
           <h3 className="mt-4 text-sm font-bold text-black">Find signal</h3>
