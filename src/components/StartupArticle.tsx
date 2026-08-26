@@ -123,6 +123,53 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
   const isAuthorisedEditor = userEmail === "pranesh.shivaraj.k@gmail.com";
   const isLoggedIn = !!auth.currentUser;
 
+  const escapeCsv = (value: unknown): string => {
+    const text = value === null || value === undefined ? "" : String(value);
+    return /[",\\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+  };
+
+  const flattenForExport = (value: unknown, prefix = ""): Array<[string, string]> => {
+    if (value === null || value === undefined) return prefix ? [[prefix, ""]] : [];
+    if (Array.isArray(value)) {
+      return value.flatMap((item, index) => flattenForExport(item, prefix ? `${prefix}.${index + 1}` : String(index + 1)));
+    }
+    if (typeof value === "object") {
+      return Object.entries(value as Record<string, unknown>).flatMap(([key, item]) =>
+        flattenForExport(item, prefix ? `${prefix}.${key}` : key)
+      );
+    }
+    return [[prefix, String(value)]];
+  };
+
+  const downloadCsv = () => {
+    if (!isLoggedIn) return;
+    const rows = flattenForExport(startup);
+    const csv = [["Field", "Value"], ...rows].map(row => row.map(escapeCsv).join(",")).join("\\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${startup.id}-startupwiki-profile.csv`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  const downloadPdf = () => {
+    if (!isLoggedIn) return;
+    const printWindow = window.open("", "_blank", "noopener,noreferrer,width=900,height=700");
+    if (!printWindow) {
+      alert("Please allow pop-ups to export the PDF.");
+      return;
+    }
+    const rows = flattenForExport(startup).map(([field, value]) =>
+      `<tr><td>${field.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</td><td>${value.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</td></tr>`
+    ).join("");
+    printWindow.document.write(`<!doctype html><html><head><title>${startup.name.replace(/</g, "&lt;") } — StartupWiki</title><style>body{font-family:Arial,sans-serif;color:#111;padding:32px}h1{font-size:24px;margin:0 0 6px}p{color:#666;margin:0 0 24px}table{border-collapse:collapse;width:100%;font-size:11px}td{border:1px solid #ddd;padding:7px;vertical-align:top}td:first-child{font-weight:bold;width:28%;background:#f6f6ef;word-break:break-word}td:last-child{white-space:pre-wrap;word-break:break-word}@media print{body{padding:0}}</style></head><body><h1>${startup.name.replace(/</g, "&lt;")}</h1><p>StartupWiki profile · Exported ${new Date().toLocaleDateString()}</p><table>${rows}</table><script>window.onload=function(){window.print();}</script></body></html>`);
+    printWindow.document.close();
+  };
+
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [rawJson, setRawJson] = useState("");
@@ -650,6 +697,25 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
           <span className="text-[10px] font-mono text-gray-400 uppercase tracking-widest">
             LEDGER ENTRY: {new Date(startup.lastUpdated).toLocaleDateString()}
           </span>
+
+          {isLoggedIn && (
+            <div className="flex items-center gap-1.5">
+              <button
+                onClick={downloadCsv}
+                className="rounded-sm border border-[#e0e0d8] bg-white px-2.5 py-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-gray-600 transition-colors hover:border-black hover:text-black"
+                title="Download this profile as CSV"
+              >
+                CSV
+              </button>
+              <button
+                onClick={downloadPdf}
+                className="rounded-sm border border-[#e0e0d8] bg-white px-2.5 py-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-gray-600 transition-colors hover:border-black hover:text-black"
+                title="Print or save this profile as PDF"
+              >
+                PDF
+              </button>
+            </div>
+          )}
 
           {isAuthorisedEditor && (
             <button
