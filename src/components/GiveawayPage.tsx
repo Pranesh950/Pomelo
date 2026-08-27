@@ -1,6 +1,6 @@
-import { ArrowRight, Check, Gift, Mail, Search, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Gift, Search, ShieldCheck, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
-import { SIGNUP_URL, SUBSTACK_URL } from "./AuthPages";
+import { SIGNUP_URL } from "./AuthPages";
 
 const benefits = [
   "Everything in Pro, free for life: no ads and uninterrupted access to the research platform",
@@ -33,19 +33,22 @@ export default function GiveawayPage() {
           Free lifetime Pro subscriptions to StartupWiki.
         </h1>
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-gray-700 sm:text-lg">
-          We are giving away lifetime Pro subscriptions for a limited period. Subscribe to the StartupWiki Substack to get the magic sign-up link and keep access to the research platform as it grows.
+          We are giving away lifetime Pro subscriptions for a limited period. Subscribe to the StartupWiki Substack below to get the magic sign-up link and keep access to the research platform as it grows.
         </p>
-        <a
-          href={SUBSTACK_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-8 inline-flex items-center justify-center gap-2 rounded-sm bg-black px-5 py-3 text-xs font-mono font-bold uppercase tracking-wider text-white transition-colors hover:bg-gray-800"
-        >
-          Subscribe to get the magic link
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </a>
+        <div className="mt-8 overflow-hidden rounded-sm border border-[#e0e0d8] bg-white">
+          <iframe
+            src="https://startupwiki.substack.com/embed"
+            width="480"
+            height="320"
+            style={{ border: '1px solid #EEE', background: 'white' }}
+            frameBorder="0"
+            scrolling="no"
+            title="Subscribe on Substack"
+            className="block w-full max-w-[480px]"
+          />
+        </div>
         <p className="mt-3 text-[10px] font-mono text-gray-400">
-          Free to subscribe · startupwiki.substack.com
+          After subscribing, check your email (and spam / junk folder) for the magic sign-up link.
         </p>
       </section>
 
@@ -113,7 +116,7 @@ export default function GiveawayPage() {
           <div className="mt-6 space-y-4">
             <div className="flex gap-4">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm bg-black text-xs font-bold text-white">1</span>
-              <p className="text-sm leading-relaxed text-gray-700"><strong className="text-black">Subscribe to the Substack.</strong> It is where we share research notes, new profiles, and the giveaway access link.</p>
+              <p className="text-sm leading-relaxed text-gray-700"><strong className="text-black">Subscribe to the Substack.</strong> Enter your email in the form above (or on Substack). Check your inbox — and spam / junk folder — for the welcome email with the magic link.</p>
             </div>
             <div className="flex gap-4">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm bg-black text-xs font-bold text-white">2</span>
@@ -126,15 +129,6 @@ export default function GiveawayPage() {
           </div>
         </div>
         <div className="mt-8 flex flex-wrap items-center gap-4">
-          <a
-            href={SUBSTACK_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-sm bg-black px-5 py-3 text-xs font-mono font-bold uppercase tracking-wider text-white transition-colors hover:bg-gray-800"
-          >
-            <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-            Subscribe on Substack
-          </a>
           <Link to={SIGNUP_URL} className="text-xs font-mono font-bold uppercase tracking-wider text-gray-600 underline underline-offset-2 hover:text-black">
             Already subscribed? Sign up <span aria-hidden="true">→</span>
           </Link>

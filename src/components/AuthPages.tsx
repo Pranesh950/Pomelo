@@ -50,7 +50,7 @@ export function SignupPage() {
         <Mail className="h-5 w-5 text-black" />
       </div>
       <h1 className="font-sans text-3xl font-black tracking-tight text-black leading-none">
-        Get StartupWiki access
+        Claim your free lifetime Pro subscription
       </h1>
       <p className="mt-4 text-sm font-sans text-gray-600 leading-relaxed">
         StartupWiki accounts are available through our Substack community. Subscribe free to receive the welcome email with your magic link.

@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { Search } from "lucide-react";
 import { Startup } from "../types";
 
 const RECOGNIZED_CATEGORIES = [
@@ -55,10 +57,24 @@ function matchesCategory(industry: string | undefined | null, categoryName: stri
 }
 
 export default function DirectoryPage({ startups }: { startups: Startup[] }) {
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const query = searchQuery.toLowerCase().trim();
+
+  const filteredStartups = query
+    ? startups.filter(s => {
+        const name = (s.name || "").toLowerCase();
+        const tagline = (s.tagline || "").toLowerCase();
+        const industry = (s.industry || "").toLowerCase();
+        const pitch = (s.elevatorPitch || "").toLowerCase();
+        return name.includes(query) || tagline.includes(query) || industry.includes(query) || pitch.includes(query);
+      })
+    : startups;
+
   const grouped: Record<string, Startup[]> = {};
 
   for (const cat of RECOGNIZED_CATEGORIES) {
-    const matches = startups.filter(s => matchesCategory(s.industry, cat));
+    const matches = filteredStartups.filter(s => matchesCategory(s.industry, cat));
     if (matches.length > 0) {
       grouped[cat] = matches;
     }
@@ -68,12 +84,12 @@ export default function DirectoryPage({ startups }: { startups: Startup[] }) {
   const categorizedIds = new Set(
     Object.values(grouped).flat().map(s => s.id)
   );
-  const uncategorized = startups.filter(s => !categorizedIds.has(s.id));
+  const uncategorized = filteredStartups.filter(s => !categorizedIds.has(s.id));
   if (uncategorized.length > 0) {
     grouped["Other"] = uncategorized;
   }
 
-  const totalCount = startups.length;
+  const totalCount = filteredStartups.length;
   const categoryEntries = Object.entries(grouped);
 
   return (
@@ -87,6 +103,25 @@ export default function DirectoryPage({ startups }: { startups: Startup[] }) {
           Browse all {totalCount} startups in the StartupWiki directory, organized by industry category. 
           Each profile includes AI-researched data on funding, financial metrics, competitive analysis, and team insights.
         </p>
+      </div>
+
+      {/* Search bar */}
+      <div className="mb-8 max-w-md">
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search startups..."
+            className="w-full pl-9 pr-3 py-2 text-sm font-mono bg-white border border-[#e0e0d8] rounded-md text-black placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-gray-300 transition-colors"
+          />
+        </div>
+        {query && (
+          <p className="mt-2 text-xs font-mono text-gray-400">
+            {totalCount} result{totalCount !== 1 ? "s" : ""} for "{searchQuery}"
+          </p>
+        )}
       </div>
 
       {/* Category sections */}
