@@ -677,7 +677,6 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
           <div className="mt-1.5 flex items-center gap-1 text-[10px] font-mono text-gray-400">
             <a href="/" className="hover:text-black hover:underline">Home</a>
             <span className="text-gray-300">›</span>
-            <a href="/directory" className="hover:text-black hover:underline">All Startups</a>
             {(() => {
               const catSlug = getCategorySlug(startup.industry);
               if (catSlug) {
@@ -2216,8 +2215,6 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
       <div className="mt-12 pt-6 border-t border-[#e0e0d8]">
         <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-gray-500 mb-4">
           <span className="text-gray-400">Explore more:</span>
-          <a href="/directory" className="hover:text-black hover:underline font-semibold text-gray-600">📋 All Startups Directory</a>
-          <span className="text-gray-300">|</span>
           {(() => {
             const catSlug = getCategorySlug(startup.industry);
             if (catSlug) {

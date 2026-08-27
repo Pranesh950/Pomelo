@@ -1,9 +1,8 @@
 import { Link } from "react-router-dom";
-import { CheckSquare, KeyRound, Mail } from "lucide-react";
+import { KeyRound } from "lucide-react";
 
 export const SIGNUP_KEY = "d8f5ba373f651964ebc7facdb6bea0000df41b40f09c79dc";
 export const SIGNUP_URL = `/signup?key=${SIGNUP_KEY}`;
-export const SUBSTACK_URL = "https://startupwiki.substack.com";
 
 interface LoginPageProps {
   onSignIn: () => void;
@@ -28,62 +27,33 @@ export function LoginPage({ onSignIn }: LoginPageProps) {
         LOG IN WITH GOOGLE
       </button>
 
-      <div className="mt-8 pt-5 border-t border-[#e0e0d8]">
-        <p className="text-xs font-sans text-gray-500">
-          Need access?{" "}
-          <Link to={SIGNUP_URL} className="font-bold text-black hover:underline">
-            Read the access instructions
-          </Link>
-        </p>
-        <p className="mt-2 text-[10px] font-mono text-gray-400 leading-relaxed">
-          Subscribe to the StartupWiki Substack to receive your magic link.
-        </p>
-      </div>
+
     </div>
   );
 }
 
-export function SignupPage() {
+export function SignupPage({ onSignIn }: LoginPageProps) {
   return (
-    <div className="py-12 md:py-20 max-w-md mx-auto px-4 text-center">
+    <div className="py-12 md:py-20 max-w-sm mx-auto px-4 text-center">
       <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-sm bg-[#f6f6ef] border border-[#e0e0d8]">
-        <Mail className="h-5 w-5 text-black" />
+        <KeyRound className="h-5 w-5 text-black" />
       </div>
-      <h1 className="font-sans text-3xl font-black tracking-tight text-black leading-none">
-        Claim your free lifetime Pro subscription
+      <h1 className="font-sans text-2xl font-black tracking-tight text-black leading-none">
+        Create your StartupWiki account
       </h1>
-      <p className="mt-4 text-sm font-sans text-gray-600 leading-relaxed">
-        StartupWiki accounts are available through our Substack community. Subscribe free to receive the welcome email with your magic link.
+      <p className="mt-3 text-xs font-sans text-gray-500 leading-relaxed">
+        You’re almost there. Sign in with Google to create your account and start exploring.
       </p>
 
-      <div className="mt-8 space-y-3 text-left border border-[#e0e0d8] rounded-sm p-4 bg-white">
-        {[
-          "Subscribe to the StartupWiki Substack",
-          "Open the welcome email and use its magic link",
-          "Use that link whenever you want to access StartupWiki",
-        ].map((step, index) => (
-          <div key={step} className="flex items-start gap-2.5 text-xs font-sans text-gray-600">
-            <CheckSquare className="h-3.5 w-3.5 mt-0.5 text-black shrink-0" />
-            <span>
-              <span className="font-mono text-[10px] font-bold text-gray-400 mr-1.5">{index + 1}.</span>
-              {step}
-            </span>
-          </div>
-        ))}
-      </div>
-
-      <a
-        href={SUBSTACK_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-6 block w-full rounded-sm bg-black px-4 py-3 text-xs font-mono font-bold tracking-wider uppercase text-white hover:bg-gray-800 transition-colors"
+      <button
+        onClick={onSignIn}
+        className="mt-8 w-full flex items-center justify-center gap-2 rounded-sm bg-black py-3 px-4 text-xs font-mono font-bold tracking-wider text-white hover:bg-gray-900 active:scale-95 transition-all cursor-pointer"
       >
-        Subscribe on Substack →
-      </a>
-      <p className="mt-3 text-[10px] font-mono text-gray-400">startupwiki.substack.com</p>
+        SIGN UP WITH GOOGLE
+      </button>
 
       <p className="mt-6 text-xs font-sans text-gray-500">
-        Already have access?{" "}
+        Already have an account?{" "}
         <Link to="/login" className="font-bold text-black hover:underline">
           Log in
         </Link>

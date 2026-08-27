@@ -13,7 +13,6 @@ import SubmissionForm from "./components/SubmissionForm";
 import LiveStreamView from "./components/LiveStreamView";
 import MicroCompanyForm from "./components/MicroCompanyForm";
 import MicroBusinessSubmissionForm from "./components/MicroBusinessSubmissionForm";
-import DirectoryPage from "./components/DirectoryPage";
 import { LoginPage, SignupPage, SIGNUP_KEY, SIGNUP_URL } from "./components/AuthPages";
 import fallbackStartups from "../startups.json";
 
@@ -349,8 +348,6 @@ export default function App() {
   // Blog page
   const [showBlog, setShowBlog] = useState(false);
 
-  // Directory page
-  const [showDirectory, setShowDirectory] = useState(false);
 
   // Lifetime Pro giveaway page
   const [showGiveaway, setShowGiveaway] = useState(false);
@@ -558,22 +555,12 @@ export default function App() {
       setShowAbout(false);
       setShowBlog(false);
       setShowGiveaway(false);
-      setShowDirectory(false);
-      setSelectedStartupId(null);
-    } else if (location.pathname === '/directory') {
-      setShowDirectory(true);
-      setShowAbout(false);
-      setShowApiDocs(false);
-      setShowBlog(false);
-      setShowGiveaway(false);
-      setShowCategory(false);
       setSelectedStartupId(null);
     } else if (location.pathname === '/giveaway') {
       setShowGiveaway(true);
       setShowAbout(false);
       setShowApiDocs(false);
       setShowBlog(false);
-      setShowDirectory(false);
       setShowCategory(false);
       setSelectedStartupId(null);
       setSelectedMicroId(null);
@@ -581,7 +568,6 @@ export default function App() {
       setShowBlog(true);
       setShowAbout(false);
       setShowApiDocs(false);
-      setShowDirectory(false);
       setShowGiveaway(false);
       setShowCategory(false);
       setSelectedStartupId(null);
@@ -592,7 +578,6 @@ export default function App() {
       setShowAbout(false);
       setShowApiDocs(false);
       setShowBlog(false);
-      setShowDirectory(false);
       setShowGiveaway(false);
       setSelectedStartupId(null);
       // Apply the category filter
@@ -608,7 +593,6 @@ export default function App() {
       setShowAbout(false);
       setShowApiDocs(false);
       setShowBlog(false);
-      setShowDirectory(false);
       setShowGiveaway(false);
       setShowCategory(false);
       setSelectedCategoryRoute(null);
@@ -1161,16 +1145,6 @@ export default function App() {
       setMeta('name', 'twitter:card', 'summary_large_image');
       setMeta('name', 'twitter:title', 'Lifetime Pro Giveaway - StartupWiki');
       setMeta('name', 'twitter:description', 'Get the magic sign-up link by subscribing to the StartupWiki Substack.');
-    } else if (location.pathname === '/directory') {
-      document.title = 'All Startups Directory - StartupWiki | Browse by Category';
-      setMeta('name', 'description', `Browse all ${startups.length} startups in the StartupWiki directory. Organized by industry category with AI-researched profiles on funding, financials, competitors, and team insights.`);
-      setMeta('property', 'og:title', 'All Startups Directory - StartupWiki');
-      setMeta('property', 'og:description', `Browse all ${startups.length} startups in the StartupWiki directory.`);
-      setMeta('property', 'og:type', 'website');
-      setMeta('property', 'og:url', window.location.href);
-      setMeta('name', 'twitter:card', 'summary_large_image');
-      setMeta('name', 'twitter:title', 'All Startups Directory - StartupWiki');
-      setMeta('name', 'twitter:description', `Browse all ${startups.length} startups by category.`);
     } else if (isCategoryRoute && selectedCategoryRoute) {
       const catName = selectedCategoryRoute;
       const content = CATEGORY_CONTENT[catName];
@@ -1268,21 +1242,6 @@ export default function App() {
         "description": "A limited-time giveaway of lifetime StartupWiki Pro subscriptions for Substack subscribers.",
         "url": window.location.href,
       });
-    } else if (location.pathname === '/directory') {
-      ldScript.textContent = JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "CollectionPage",
-        "name": "All Startups Directory - StartupWiki",
-        "description": `Browse all ${startups.length} startups in the StartupWiki directory. Organized by industry category with AI-researched profiles.`,
-        "url": window.location.href,
-        "breadcrumb": {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": window.location.origin + "/" },
-            { "@type": "ListItem", "position": 2, "name": "All Startups Directory", "item": window.location.href }
-          ]
-        }
-      });
     } else if (isCategoryRoute && selectedCategoryRoute) {
       const catName = selectedCategoryRoute;
       const content = CATEGORY_CONTENT[catName];
@@ -1362,20 +1321,6 @@ export default function App() {
               }`}
             >
               Home
-            </button>
-            <button
-              onClick={() => {
-                setShowDirectory(true);
-                setShowApprovals(false);
-                setShowFlags(false);
-                setShowMicroApprovals(false);
-                navigate('/directory');
-              }}
-              className={`text-xs font-mono cursor-pointer transition-colors ${
-                location.pathname === '/directory' ? 'text-black font-bold' : 'text-gray-500 hover:text-black hover:underline'
-              }`}
-            >
-              All Startups
             </button>
             <button
               onClick={() => {
@@ -1500,9 +1445,7 @@ export default function App() {
           {location.pathname === '/login' ? (
             <LoginPage onSignIn={handleSignIn} />
           ) : location.pathname === '/signup' && location.search === `?key=${SIGNUP_KEY}` ? (
-            <SignupPage />
-          ) : showDirectory ? (
-            <DirectoryPage startups={startups} />
+            <SignupPage onSignIn={handleSignIn} />
           ) : showGiveaway ? (
             <GiveawayPage />
           ) : showApiDocs ? (
@@ -3158,7 +3101,7 @@ export default function App() {
       )}
 
       {/* Blog posts teaser — homepage only */}
-      {!showAbout && !showApiDocs && !showBlog && !showDirectory && !showGiveaway && !isCategoryRoute && !selectedStartupId && !selectedMicro && !isSubmitOpen && !showMicroSubmissionForm && recentBlogPosts.length > 0 && (
+      {!showAbout && !showApiDocs && !showBlog && !showGiveaway && !isCategoryRoute && !selectedStartupId && !selectedMicro && !isSubmitOpen && !showMicroSubmissionForm && recentBlogPosts.length > 0 && (
         <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
           <div className="mx-auto max-w-4xl px-4">
             <div className="flex items-center justify-between mb-6">
@@ -3193,26 +3136,14 @@ export default function App() {
       )}
 
       {/* Site Footer */}
-      {!showAbout && !showApiDocs && !showBlog && !showDirectory && !showGiveaway && !isCategoryRoute && !selectedStartupId && !selectedMicro && !isSubmitOpen && !showMicroSubmissionForm && (
+      {!showAbout && !showApiDocs && !showBlog && !showGiveaway && !isCategoryRoute && !selectedStartupId && !selectedMicro && !isSubmitOpen && !showMicroSubmissionForm && (
         <footer className="w-full mt-16 pt-12 pb-8 border-t border-[#e0e0d8]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col items-center gap-6">
-              <div className="text-center">
-                <Link
-                  to="/directory"
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-black text-white rounded-sm text-xs font-mono font-bold tracking-wider uppercase hover:bg-gray-900 transition-all"
-                >
-                  📋 Browse All {startups.length} Startups
-                </Link>
-                <p className="mt-3 text-[10px] font-mono text-gray-400">
-                  Explore the complete StartupWiki directory organized by industry
-                </p>
-              </div>
               <div className="flex gap-6 text-[10px] font-mono text-gray-400">
                 <Link to="/about" className="hover:text-black hover:underline">About</Link>
                 <Link to="/blog" className="hover:text-black hover:underline">Blog</Link>
                 <Link to="/api-docs" className="hover:text-black hover:underline">API</Link>
-                <Link to="/directory" className="hover:text-black hover:underline">All Startups</Link>
               </div>
             </div>
           </div>

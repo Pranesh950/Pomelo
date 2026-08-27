@@ -1,6 +1,5 @@
 import { ArrowRight, Check, Gift, Search, ShieldCheck, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
-import { SIGNUP_URL } from "./AuthPages";
 
 const benefits = [
   "Everything in Pro, free for life: no ads and uninterrupted access to the research platform",
@@ -128,11 +127,7 @@ export default function GiveawayPage() {
             </div>
           </div>
         </div>
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <Link to={SIGNUP_URL} className="text-xs font-mono font-bold uppercase tracking-wider text-gray-600 underline underline-offset-2 hover:text-black">
-            Already subscribed? Sign up <span aria-hidden="true">→</span>
-          </Link>
-        </div>
+
       </section>
     </main>
   );
