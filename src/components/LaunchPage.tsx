@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { motion } from "motion/react";
 import { ArrowRight, ArrowUp, Check, Clock, ExternalLink, Plus, Rocket, Sparkles, Trophy } from "lucide-react";
 import { Link } from "react-router-dom";
 import { User } from "firebase/auth";
