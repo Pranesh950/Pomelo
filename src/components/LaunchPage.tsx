@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { ArrowRight, ArrowUp, Check, Clock, ExternalLink, Plus, Rocket, Sparkles, Trophy } from "lucide-react";
 import { Link } from "react-router-dom";
 import { User } from "firebase/auth";
-import { LaunchRecord, MicroCompany, Startup } from "../types";
+import { LaunchRecord } from "../types";
 import LaunchSubmissionForm from "./LaunchSubmissionForm";
 
 interface LaunchProduct {
@@ -24,8 +24,6 @@ interface LaunchProduct {
 
 interface LaunchPageProps {
   launches: LaunchRecord[];
-  microCompanies: MicroCompany[];
-  startups: Startup[];
   currentUser: User | null;
   onSignIn: () => void;
   onSubmitted: (launch: LaunchRecord) => void;
@@ -44,10 +42,12 @@ function dateLabel(value?: string) {
   return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
-function toProducts(launches: LaunchRecord[], microCompanies: MicroCompany[], startups: Startup[]): LaunchProduct[] {
-  const active = launches.filter((launch) => timeOf(launch.launchUntil) > Date.now());
-  if (active.length) {
-    return active.map((launch) => ({
+// The board only ever shows launches that were actually submitted and are still
+// within their one-week window — never directory companies backfilled as filler.
+function toProducts(launches: LaunchRecord[]): LaunchProduct[] {
+  return launches
+    .filter((launch) => timeOf(launch.launchUntil) > Date.now())
+    .map((launch) => ({
       id: `launch-${launch.id}`,
       name: launch.name,
       pitch: launch.tagline || launch.about,
@@ -61,37 +61,6 @@ function toProducts(launches: LaunchRecord[], microCompanies: MicroCompany[], st
       votes: launch.votes || 0,
       isVerified: true,
     }));
-  }
-
-  const microProducts = [...microCompanies].sort((a, b) => timeOf(b.lastUpdated) - timeOf(a.lastUpdated)).map((company) => ({
-    id: `micro-${company.id}`,
-    name: company.name,
-    pitch: company.oneSentencePitch || "An independent product built by a small, focused team.",
-    image: company.screenshotImage,
-    emoji: company.logoEmoji || "🚀",
-    category: "Micro SaaS",
-    maker: "Independent maker",
-    websiteUrl: "",
-    launchDate: company.launchDate || company.lastUpdated,
-    votes: 0,
-    isVerified: false,
-    internalHref: `/micro/${company.id}`,
-  }));
-
-  return [...microProducts, ...startups.slice(0, 12).map((startup) => ({
-    id: `startup-${startup.id}`,
-    name: startup.name,
-    pitch: startup.tagline || startup.elevatorPitch || "A company worth watching in the StartupWiki directory.",
-    image: startup.bannerImage,
-    emoji: startup.logoEmoji || "🚀",
-    category: startup.industry || "Startup",
-    maker: "StartupWiki directory",
-    websiteUrl: startup.websiteUrl || "",
-    launchDate: startup.lastUpdated,
-    votes: 0,
-    isVerified: false,
-    internalHref: `/startup/${startup.id}`,
-  }))];
 }
 
 function useVotes() {
@@ -176,8 +145,8 @@ function RankedProducts({ products, votes, voted, vote }: { products: LaunchProd
   return <div className="space-y-3">{products.map((product, index) => <div key={product.id}><LaunchCard product={product} rank={index + 1} count={product.votes + (votes[product.id] || 0)} hasVoted={!!voted[product.id]} onVote={() => vote(product.id)} /></div>)}</div>;
 }
 
-export function LaunchSpotlight({ launches, microCompanies, startups }: { launches: LaunchRecord[]; microCompanies: MicroCompany[]; startups: Startup[] }) {
-  const products = useMemo(() => toProducts(launches, microCompanies, startups), [launches, microCompanies, startups]);
+export function LaunchSpotlight({ launches }: { launches: LaunchRecord[] }) {
+  const products = useMemo(() => toProducts(launches), [launches]);
   const { votes, voted, vote } = useVotes();
   const topProduct = [...products].sort((a, b) => (b.votes + (votes[b.id] || 0)) - (a.votes + (votes[a.id] || 0)) || timeOf(b.launchDate) - timeOf(a.launchDate))[0];
   if (!topProduct) return null;
@@ -197,10 +166,10 @@ export function LaunchSpotlight({ launches, microCompanies, startups }: { launch
   );
 }
 
-export default function LaunchPage({ launches, microCompanies, startups, currentUser, onSignIn, onSubmitted }: LaunchPageProps) {
+export default function LaunchPage({ launches, currentUser, onSignIn, onSubmitted }: LaunchPageProps) {
   const [showSubmission, setShowSubmission] = useState(false);
   const [sort, setSort] = useState<"ranked" | "newest">("ranked");
-  const products = useMemo(() => toProducts(launches, microCompanies, startups), [launches, microCompanies, startups]);
+  const products = useMemo(() => toProducts(launches), [launches]);
   const { votes, voted, vote } = useVotes();
   const displayedProducts = useMemo(() => sort === "newest" ? [...products].sort((a, b) => timeOf(b.launchDate) - timeOf(a.launchDate)) : [...products].sort((a, b) => (b.votes + (votes[b.id] || 0)) - (a.votes + (votes[a.id] || 0)) || timeOf(b.launchDate) - timeOf(a.launchDate)), [products, sort, votes]);
 

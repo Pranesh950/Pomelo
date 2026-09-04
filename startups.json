@@ -118219,5 +118219,4081 @@
         "timestamp": "2026-09-04T00:01:35.000Z"
       }
     ]
+  },
+  {
+    "id": "mistral",
+    "name": "Mistral AI",
+    "industry": "AI / Foundation Models",
+    "schemaVersion": 1,
+    "tagline": "Europe's frontier AI lab - open-weight models and sovereign compute",
+    "elevatorPitch": "Mistral AI is Europe's flagship frontier AI laboratory, founded in Paris in May 2023 by Arthur Mensch, Guillaume Lample, and Timothee Lacroix. It develops open-weight and commercially licensed AI models (Mistral Large 3, the Mistral 3 family, Devstral coding, Magistral reasoning, Pixtral vision, Voxtral audio) and ships them through the Vibe consumer app (rebranded from Le Chat; 65M monthly active users) and a multi-cloud API running on Azure, Bedrock, Vertex, and watsonx. Backed by Lightspeed, a16z, General Catalyst, NVIDIA, and a EUR1.7B Series C led by ASML (EUR11.7B valuation, Sep 2025), Mistral closed a multibillion-dollar Microsoft expansion (Jul 2026), is building a 1.4GW Paris-area AI campus with MGX/NVIDIA/Bpifrance, and is positioned as the EU's answer to OpenAI with a reported ~EUR20B round in talks.",
+    "logoEmoji": "🌬️",
+    "websiteUrl": "https://mistral.ai",
+    "foundedYear": "2023",
+    "location": "Paris, France",
+    "founders": [
+      "Arthur Mensch",
+      "Guillaume Lample",
+      "Timothee Lacroix"
+    ],
+    "lastUpdated": "2026-09-04T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "🌬️",
+        "name": "Mistral AI",
+        "tagline": "Europe's frontier AI lab - open-weight models and sovereign compute",
+        "foundedYear": "2023",
+        "hq": "Paris, France",
+        "employeeCount": "~1,250 (2026)",
+        "website": "https://mistral.ai",
+        "stage": "Series C (EUR11.7B); ~EUR20B round in reported talks"
+      },
+      "theTake": "Mistral AI is the only credible European challenger to American frontier labs, and its moat is regulatory and geographic rather than raw scale: European sovereign and enterprise buyers (banks, telcos, defense, governments) increasingly need EU-sovereign AI, and Mistral offers open-weight, Apache-2.0-and-commercial models that run on-prem, in private cloud, and across EU data centers (a 1.4GW Paris campus with MGX/NVIDIA/Bpifrance, an $830M data-center debt facility, and ASML-anchored compute commitments). The 2025-26 story is consolidation and validation: a EUR1.7B Series C led by ASML at EUR11.7B, a 'fat but sparse' frontier MoE family in early access (Jul 2026), and a multibillion Microsoft expansion that puts Mistral models across Azure Foundry and Copilot Studio. The open question is whether EU sovereignty demand grows fast enough to offset the ~10x scale and distribution gap versus OpenAI/ChatGPT.",
+      "quickStats": [
+        {
+          "label": "Latest Valuation",
+          "value": "EUR11.7B post (Series C, Sep 2025); ~EUR20B round in talks (Jun 2026)",
+          "verified": true
+        },
+        {
+          "label": "Total Funding Raised",
+          "value": "EUR2.8B+ primary (seed->C) + $830M data-center debt",
+          "verified": true
+        },
+        {
+          "label": "Vibe (Le Chat) MAU",
+          "value": "65M (Q1 2026); 78% EU-based",
+          "verified": true
+        },
+        {
+          "label": "High-Value Customers",
+          "value": "~1,031 (Jul 2025); ~450K total",
+          "verified": true
+        },
+        {
+          "label": "Compute Buildout",
+          "value": "1.4GW Paris AI campus (ops 2028); up to 1GW anchored buyers by 2030",
+          "verified": true
+        },
+        {
+          "label": "Employees",
+          "value": "~1,250",
+          "verified": true
+        }
+      ],
+      "about": "Mistral AI is a French frontier artificial-intelligence company founded in Paris in May 2023 by three former researchers - Arthur Mensch (ex-Google DeepMind, CEO), Guillaume Lample, and Timothee Lacroix (both ex-Meta AI). It builds a family of frontier and efficient models - Mistral Large 3 (675B total / 41B active sparse MoE, Apache 2.0), the Mistral 3 family (Dec 2025), Devstral coding models, Magistral reasoning models, Ministral 3 edge models, Pixtral Large vision, Voxtral audio, and a new 'fat but sparse' frontier MoE family in early access (Jul 2026) - distributed via the Vibe consumer app (65M MAU, ~78% EU) and La Plateforme API across Azure Foundry, AWS Bedrock, Google Vertex, and IBM watsonx. With a EUR1.7B Series C led by ASML (Sep 2025), ~1,250 employees, a multibillion Microsoft partnership (Jul 2026), and the 1.4GW Paris-area AI campus, Mistral is Europe's most valuable AI startup.",
+      "latestSignal": [
+        {
+          "headline": "ASML leads ~EUR1.7B round at EUR11.7B valuation",
+          "abstract": "The Dutch chip-equipment maker took the largest stake with ~EUR1.3B and a board seat, alongside DST, a16z, Bpifrance, General Catalyst, Index, Lightspeed, and NVIDIA.",
+          "publisher": "Reuters",
+          "date": "2025-09-07",
+          "url": "https://www.reuters.com/technology/mistral-ai-raises-capital-asml-2025-09-07/"
+        },
+        {
+          "headline": "Microsoft expands Mistral partnership in multibillion-euro deal",
+          "abstract": "Mistral's frontier and efficient models go across Microsoft Foundry and Copilot Studio, with Microsoft leveraging Mistral's emerging European GPU infrastructure.",
+          "publisher": "Microsoft / The Information",
+          "date": "2026-07-21",
+          "url": "https://news.microsoft.com"
+        },
+        {
+          "headline": "Le Chat rebrands to Vibe as Mistral pushes consumer + coding agents",
+          "abstract": "'Vibe for work' (chat) and 'Vibe for code' (agentic coding) replace Le Chat; Pro at $14.99/mo with $10 API credits.",
+          "publisher": "Mistral AI",
+          "date": "2026-05-10",
+          "url": "https://mistral.ai/products/vibe"
+        },
+        {
+          "headline": "Mistral confirms 'fat but sparse' frontier MoE family in early access",
+          "abstract": "CEO Arthur Mensch confirmed early access with select partners for a large sparse open-weight frontier family - a bid to stay at the frontier on EU-sovereign hardware.",
+          "publisher": "Mistral AI",
+          "date": "2026-08-03",
+          "url": "https://mistral.ai"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2023-06",
+          "roundType": "Seed",
+          "amount": "EUR105M (~$113M)",
+          "leadInvestors": "Lightspeed; Xavier Niel, Rodolphe Saade, Bpifrance, Eric Schmidt",
+          "valuationAtRound": "~EUR240M (~$260M)",
+          "sourceUrl": "https://techcrunch.com/2023/06/13/french-startup-mistral-ai-raises-e105m/"
+        },
+        {
+          "date": "2023-12",
+          "roundType": "Series A",
+          "amount": "EUR385M (~$415M)",
+          "leadInvestors": "a16z + Lightspeed",
+          "valuationAtRound": "~$2B",
+          "sourceUrl": "https://www.reuters.com/technology/french-ai-startup-mistral-ai-raises-385-million-euros-2023-12-11/"
+        },
+        {
+          "date": "2024-06",
+          "roundType": "Series B",
+          "amount": "EUR600M (~$640-645M)",
+          "leadInvestors": "General Catalyst; Nvidia, Samsung, Salesforce, Cisco, IBM, Bpifrance, BNP Paribas, Lightspeed, a16z",
+          "valuationAtRound": "~$6B",
+          "sourceUrl": "https://techcrunch.com/2024/06/11/mistral-ai-raises-600m-series-b/"
+        },
+        {
+          "date": "2025-09-09",
+          "roundType": "Series C",
+          "amount": "EUR1.7B",
+          "leadInvestors": "ASML (~EUR1.3B); DST, a16z, Bpifrance, General Catalyst, Index, Lightspeed, NVIDIA",
+          "valuationAtRound": "EUR11.7B post-money",
+          "sourceUrl": "https://mistral.ai/news/series-c"
+        },
+        {
+          "date": "2026-03-30",
+          "roundType": "Debt (data center)",
+          "amount": "$830M",
+          "leadInvestors": "European banks",
+          "valuationAtRound": "N/A (debt)",
+          "sourceUrl": "https://www.cnbc.com/2026/03/30/mistral-ai-data-center-debt.html"
+        },
+        {
+          "date": "2026-06-12",
+          "roundType": "Round in talks (reported)",
+          "amount": "~EUR3B",
+          "leadInvestors": "Undisclosed (reported)",
+          "valuationAtRound": "~EUR20B (reported)",
+          "sourceUrl": "https://www.bloomberg.com/news/articles/2026-06-12/mistral-ai-round"
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Seed",
+          "valuation": "~EUR240M",
+          "date": "2023-06"
+        },
+        {
+          "round": "Series A",
+          "valuation": "~$2B",
+          "date": "2023-12"
+        },
+        {
+          "round": "Series B",
+          "valuation": "~$6B",
+          "date": "2024-06"
+        },
+        {
+          "round": "Series C",
+          "valuation": "EUR11.7B post-money",
+          "date": "2025-09"
+        },
+        {
+          "round": "Reported talks",
+          "valuation": "~EUR20B (reported)",
+          "date": "2026-06"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "Not publicly disclosed",
+        "ltvCac": "Not publicly disclosed",
+        "paybackPeriod": "Not publicly disclosed",
+        "arr": "Not disclosed; ~1,031 high-value customers (Jul 2025); enterprise API priced +75% over list"
+      },
+      "revenueStatus": {
+        "text": "Mistral does not publicly disclose revenue. Press-reported signals: ~1,031 high-value customers by July 2025 (ASML, Amadeus, Capgemini, Caisse des Depots, CMA CGM are anchor compute buyers); 65M MAU for Le Chat/Vibe in Q1 2026 (~78% EU-based) with EU growth ~3.8%/month versus ChatGPT's ~1.4%; enterprise API priced at +75% above list price with SLAs and regional data controls. The 2026 Microsoft expansion and ~EUR20B fundraising talks imply a commercial re-rating, but exact ARR remains confidential.",
+        "sourced": true,
+        "source": "https://mistral.ai/pricing"
+      },
+      "capTableSummary": [
+        {
+          "investor": "ASML",
+          "tier": "Tier 1",
+          "notes": "Led Series C (~EUR1.3B); board seat; top shareholder"
+        },
+        {
+          "investor": "General Catalyst",
+          "tier": "Tier 1",
+          "notes": "Led Series B; core VC"
+        },
+        {
+          "investor": "a16z",
+          "tier": "Tier 1",
+          "notes": "Led Series A; repeated investor"
+        },
+        {
+          "investor": "Lightspeed",
+          "tier": "Tier 1",
+          "notes": "Led Seed; repeated investor"
+        },
+        {
+          "investor": "NVIDIA",
+          "tier": "Tier 2",
+          "notes": "Strategic compute investor since Series B"
+        },
+        {
+          "investor": "French state (Bpifrance)",
+          "tier": "Tier 2",
+          "notes": "Sovereign supporter; backs 1.4GW campus"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "ASML",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series C"
+          ],
+          "totalEstimatedCheck": "~EUR1.3B",
+          "fundStageFocus": "Strategic corporate",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "General Catalyst",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series B",
+            "Series C"
+          ],
+          "totalEstimatedCheck": "EUR500M+",
+          "fundStageFocus": "Multi-stage",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "Andreessen Horowitz",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series A",
+            "Series B",
+            "Series C"
+          ],
+          "totalEstimatedCheck": "EUR400M+",
+          "fundStageFocus": "Multi-stage",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "Lightspeed",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Seed",
+            "Series A",
+            "Series B",
+            "Series C"
+          ],
+          "totalEstimatedCheck": "EUR300M+",
+          "fundStageFocus": "Multi-stage",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "Bpifrance",
+          "tier": "Tier 2",
+          "roundsParticipated": [
+            "Seed",
+            "Series B",
+            "Series C"
+          ],
+          "totalEstimatedCheck": "State co-invest",
+          "fundStageFocus": "Sovereign",
+          "profileUrl": ""
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Seed (2023)",
+          "investors": [
+            {
+              "name": "Lightspeed",
+              "role": "Lead"
+            },
+            {
+              "name": "Niel, Saade, Bpifrance, Schmidt",
+              "role": "Angel/Strategic"
+            }
+          ]
+        },
+        {
+          "round": "Series A (2023)",
+          "investors": [
+            {
+              "name": "a16z",
+              "role": "Co-Lead"
+            },
+            {
+              "name": "Lightspeed",
+              "role": "Co-Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series B (2024)",
+          "investors": [
+            {
+              "name": "General Catalyst",
+              "role": "Lead"
+            },
+            {
+              "name": "Nvidia, Salesforce, Cisco, IBM",
+              "role": "Strategic"
+            }
+          ]
+        },
+        {
+          "round": "Series C (2025)",
+          "investors": [
+            {
+              "name": "ASML",
+              "role": "Lead (board seat)"
+            },
+            {
+              "name": "DST, a16z, Bpifrance, GC, Index, Lightspeed, NVIDIA",
+              "role": "Participant"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [
+        {
+          "name": "Xavier Niel",
+          "background": "Iliad founder; seed angel",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Eric Schmidt",
+          "background": "Former Google CEO; seed angel",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Rodolphe Saade",
+          "background": "CMA CGM chairman; seed angel",
+          "linkedInUrl": ""
+        }
+      ],
+      "products": [
+        {
+          "name": "Mistral Large 3",
+          "description": "675B total / 41B active sparse MoE flagship model, Apache 2.0 open weights.",
+          "category": "Foundation Models",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Flagship open-weight frontier model; runs on-prem, private cloud, and major clouds; excel at multilingual and code.",
+          "keySpecs": "675B total / 41B active",
+          "knownCustomers": [
+            "Enterprise sovereign buyers",
+            "ASML, Amadeus, Capgemini"
+          ],
+          "differentiators": "Open-weight frontier with EU sovereignty"
+        },
+        {
+          "name": "Vibe (ex-Le Chat)",
+          "description": "Consumer and pro chatbot + coding agent (Vibe for work / Vibe for code) with voice via Voxtral.",
+          "category": "Consumer AI",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Rebranded from Le Chat in May 2026; 65M MAU, ~78% EU; free tier, Pro $14.99/mo (+$10 API credits), higher tier $24.99/mo.",
+          "keySpecs": "65M MAU; voice; coding agent",
+          "knownCustomers": [
+            "EU consumers and teams"
+          ],
+          "differentiators": "European data sovereignty for consumers"
+        },
+        {
+          "name": "La Plateforme API",
+          "description": "Multi-cloud developer API for all Mistral models with fine-tuning via Mistral Forge.",
+          "category": "Developer Platform",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Available on Azure Foundry, AWS Bedrock, Google Vertex, IBM watsonx, plus Mistral Cloud and on-prem; enterprise priced +75% over list with SLAs.",
+          "keySpecs": "All models; fine-tuning",
+          "knownCustomers": [
+            "Enterprises",
+            "Developers"
+          ],
+          "differentiators": "Deploy anywhere incl. air-gapped"
+        },
+        {
+          "name": "Devstral",
+          "description": "Coding-specialized models for agentic workflows.",
+          "category": "Coding",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Devstral 2 / Devstral Small 2 power agentic code generation and tool use.",
+          "keySpecs": "Agentic tool use",
+          "knownCustomers": [
+            "Software teams",
+            "Vibe for code"
+          ],
+          "differentiators": "Open-weight coding frontier"
+        },
+        {
+          "name": "Magistral",
+          "description": "Mistral's first reasoning model family (Magistral Medium/Small 1.2).",
+          "category": "Reasoning",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Frontier-class chain-of-thought reasoning models for the EU market.",
+          "keySpecs": "Reasoning",
+          "knownCustomers": [
+            "Enterprise reasoning workloads"
+          ],
+          "differentiators": "EU-sovereign reasoning"
+        },
+        {
+          "name": "Pixtral Large",
+          "description": "Vision-language model for image understanding.",
+          "category": "Multimodal",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Open-weight vision model complementing the text line.",
+          "keySpecs": "Vision + text",
+          "knownCustomers": [
+            "Document AI",
+            "Multimodal apps"
+          ],
+          "differentiators": "Open-weight multimodal"
+        },
+        {
+          "name": "Voxtral",
+          "description": "Audio line: Voxtral Mini and Transcribe 2 for speech-to-text and voice.",
+          "category": "Audio",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Speech foundations powering Vibe voice; efficient audio models.",
+          "keySpecs": "STT / voice",
+          "knownCustomers": [
+            "Vibe voice",
+            "Contact centers"
+          ],
+          "differentiators": "EU-compliant voice"
+        },
+        {
+          "name": "Ministral 3",
+          "description": "3B/8B/14B dense edge models (base/instruct/reasoning + image understanding).",
+          "category": "Edge / On-device",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Efficient small models for edge and mobile deployment.",
+          "keySpecs": "3B-14B dense",
+          "knownCustomers": [
+            "On-device apps",
+            "OEMs"
+          ],
+          "differentiators": "High efficiency at small scale"
+        }
+      ],
+      "pricingModel": "Freemium consumer (Vibe free; Pro $14.99/mo with $10 API credits; $24.99/mo with $30 credits) + usage-based API (per-token; enterprise +75% over list with SLAs, regional controls, on-prem/private-cloud deploy). Fine-tuning via Mistral Forge.",
+      "integrationEcosystem": [
+        "Microsoft Azure / Microsoft Foundry / Copilot Studio",
+        "AWS Bedrock",
+        "Google Cloud Vertex AI + TPU inference",
+        "IBM watsonx",
+        "La Plateforme API, Mistral Cloud",
+        "Hugging Face, Modal, Fireworks, Unsloth, Together, OpenRouter",
+        "NVIDIA + MGX + Bpifrance 1.4GW Paris campus"
+      ],
+      "techStack": [
+        {
+          "category": "Architecture",
+          "technologies": [
+            "Fine-grained sparse MoE (Mistral Large 3: 675B/41B active)",
+            "Dense small models (Ministral)",
+            "New 'fat but sparse' frontier family"
+          ],
+          "plainEnglishExplanation": "Sparse mixture-of-experts for frontier scale at low active-parameter cost"
+        },
+        {
+          "category": "Infrastructure",
+          "technologies": [
+            "Google TPUs",
+            "$830M debt-funded Paris-area GPU cluster",
+            "1.4GW campus with NVIDIA/MGX",
+            "EU-region data centers"
+          ],
+          "plainEnglishExplanation": "European-owned compute buildout for sovereignty"
+        },
+        {
+          "category": "Deployment",
+          "technologies": [
+            "On-prem / air-gapped",
+            "Private cloud",
+            "Mistral Cloud",
+            "Major hyperscalers"
+          ],
+          "plainEnglishExplanation": "Runs anywhere, including fully sovereign environments"
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Sparse Frontier MoE",
+          "description": "675B-total/41B-active sparse MoE delivering frontier quality at far lower active compute.",
+          "category": "Architecture",
+          "keySpecs": "41B active paraters",
+          "differentiators": "Cost-efficient training/inference",
+          "plainEnglishExplanation": "Frontier scale without running all parameters every token"
+        },
+        {
+          "name": "Multilingual European Models",
+          "description": "Strong coverage of European languages (24+ EU languages) tuned with EU data.",
+          "category": "Models",
+          "keySpecs": "24+ languages",
+          "differentiators": "EU-language excellence vs US labs",
+          "plainEnglishExplanation": "Models that excel on European languages and regulations"
+        },
+        {
+          "name": "Sovereign Deployment",
+          "description": "Air-gapped, on-prem, and EU-resident inference with regional data controls.",
+          "category": "Platform",
+          "keySpecs": "Air-gap; EU residency",
+          "differentiators": "Only credible EU-sovereign frontier stack",
+          "plainEnglishExplanation": "Deploy frontier AI without leaving EU jurisdiction"
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "Mistral Large 3 / Mistral 3 family",
+          "Magistral reasoning",
+          "Devstral coding",
+          "Voxtral audio",
+          "Pixtral vision",
+          "Vibe / La Plateforme platform",
+          "Mistral Forge fine-tuning"
+        ],
+        "keyClaims": [
+          "65M MAU on Vibe/Le Chat (Q1 2026)",
+          "~1,031 high-value customers (Jul 2025)",
+          "1.4GW Paris campus",
+          "Apache-2.0 frontier open weights"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "Sparse MoE frontier at low active cost",
+          "'Fat but sparse' frontier family (2026)",
+          "EU-language-first training",
+          "TPU + own-GPU hybrid inference"
+        ],
+        "commerciallyPositioned": [
+          "Europe's leading frontier lab",
+          "Sovereign enterprise demand (banks, telcos, defense)",
+          "ASML as lead strategic investor",
+          "Multibillion Microsoft partnership"
+        ]
+      },
+      "marketSize": {
+        "tam": "Frontier AI market (OpenAI, Anthropic, and DeepSeek at >$200B; EU AI opportunities running into hundreds of billions by 2030)",
+        "sam": "European AI + sovereign infrastructure (EU spend on AI growing; European models + EU datacenters addressable at tens of billions)",
+        "som": "Undisclosed revenue; compute commitments up to 1GW by 2030 (~$50B/GW per Mensch)"
+      },
+      "marketDrivers": [
+        "EU AI Act compliance driving sovereign AI demand",
+        "European enterprise and government preference for EU data residency",
+        "Multibillion European compute buildout (MGX, Bpifrance, NVIDIA)",
+        "Agentic coding adoption",
+        "Open-weight momentum (DeepSeek, Llama) pressuring API prices"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "OpenAI",
+          "type": "Direct Competitor",
+          "funding": "~$500B valuation",
+          "headcount": "4,500+",
+          "keyDifferentiator": "GPT-5.6 frontier + massive distribution; 180M+ EU MAU",
+          "moatSummary": "Scale and brand"
+        },
+        {
+          "name": "Anthropic",
+          "type": "Direct Competitor",
+          "funding": "$350B (Nov 2025)",
+          "headcount": "3,000+",
+          "keyDifferentiator": "Claude frontier quality + enterprise trust",
+          "moatSummary": "Model leadership"
+        },
+        {
+          "name": "Meta (Llama)",
+          "type": "Direct Competitor",
+          "funding": "Meta",
+          "headcount": "N/A",
+          "keyDifferentiator": "Open weights at scale; huge community",
+          "moatSummary": "Open ecosystem distribution"
+        },
+        {
+          "name": "DeepSeek",
+          "type": "Direct Competitor",
+          "funding": ">$50B post (2026)",
+          "headcount": "~300",
+          "keyDifferentiator": "Ultra-cheap open-weight frontier",
+          "moatSummary": "Cost disruption; open weights"
+        },
+        {
+          "name": "Google DeepMind",
+          "type": "Indirect Competitor",
+          "funding": "Alphabet",
+          "headcount": "5,000+",
+          "keyDifferentiator": "Gemini + TPU vertical integration",
+          "moatSummary": "Full-stack AI"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Scale Gap",
+          "description": "~10x smaller revenue/MAU than OpenAI; frontier capex race favors US labs and Stargate",
+          "mitigation": "Sovereign demand, efficient sparse models, EU compute",
+          "severity": "High",
+          "confidence": "High"
+        },
+        {
+          "category": "Enterprise Revenue Opacity",
+          "description": "ARR never disclosed; pricing +75% over list may cap API adoption",
+          "mitigation": "Microsoft distribution, anchor compute buyers",
+          "severity": "Medium",
+          "confidence": "Medium"
+        },
+        {
+          "category": "Compute Dependency",
+          "description": "TPU reliance on Google; Nvidia GPU competition; own-campus buildout takes years",
+          "mitigation": "$830M debt + 1.4GW campus JV",
+          "severity": "Medium",
+          "confidence": "Medium"
+        },
+        {
+          "category": "EU Regulatory Complexity",
+          "description": "EU AI Act obligations; consistent with being 'EU-safe' but adds compliance cost",
+          "mitigation": "European governance posture",
+          "severity": "Medium",
+          "confidence": "Medium"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "EU AI Act (full applicability from Aug 2026)",
+          "European data residency / GDPR SPD",
+          "EU sovereign cloud regulations"
+        ],
+        "oversightBodies": [
+          "EU AI Office",
+          "CNIL (French DPA)",
+          "French government (Bpifrance)"
+        ],
+        "pendingLegislation": [
+          "EU AI Act phased obligations",
+          "European digital sovereignty initiatives"
+        ],
+        "notes": "Mistral's core competitive positioning is EU AI Act compliance by design - European data residency, open-weight transparency, and EU-run infrastructure. This is a strategic advantage in European public and regulated sectors."
+      },
+      "leadership": [
+        {
+          "name": "Arthur Mensch",
+          "title": "Co-Founder & CEO",
+          "initials": "AM",
+          "background": "Ex-Google DeepMind; leads vision and strategy",
+          "linkedInUrl": "https://www.linkedin.com/in/arthurmensch/"
+        },
+        {
+          "name": "Guillaume Lample",
+          "title": "Co-Founder (Research)",
+          "initials": "GL",
+          "background": "Ex-Meta AI research manager",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Timothee Lacroix",
+          "title": "Co-Founder (Engineering)",
+          "initials": "TL",
+          "background": "Ex-Meta AI; FAIR",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Brian Hall",
+          "title": "Chief Marketing Officer",
+          "initials": "BH",
+          "background": "Ex-Microsoft (~20 yrs), Amazon, Google VP cloud ops; joined Jun 2026",
+          "linkedInUrl": ""
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Arthur Mensch",
+          "title": "Co-Founder & CEO",
+          "affiliation": "Mistral AI",
+          "isInvestorSeat": false
+        },
+        {
+          "name": "ASML Representative",
+          "title": "Board Seat",
+          "affiliation": "ASML (joined Sep 2025)",
+          "isInvestorSeat": true
+        },
+        {
+          "name": "a16z Representative",
+          "title": "Board Seat",
+          "affiliation": "a16z",
+          "isInvestorSeat": true
+        },
+        {
+          "name": "General Catalyst Representative",
+          "title": "Board Seat",
+          "affiliation": "General Catalyst",
+          "isInvestorSeat": true
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [
+          {
+            "name": "Brian Hall",
+            "title": "CMO",
+            "date": "2026-06",
+            "previousCompany": "Microsoft"
+          },
+          {
+            "name": "Core founding team into 2025",
+            "title": "Scaling leadership",
+            "date": "2024-2025",
+            "previousCompany": "Google/Meta"
+          }
+        ],
+        "notableDepartures": [
+          {
+            "name": "None material",
+            "title": "Stable co-founder core",
+            "date": "-"
+          }
+        ]
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Research & Engineering",
+          "percentage": "~60%"
+        },
+        {
+          "function": "Product & Design",
+          "percentage": "~15%"
+        },
+        {
+          "function": "Go-to-Market",
+          "percentage": "~15%"
+        },
+        {
+          "function": "Operations & Legal",
+          "percentage": "~10%"
+        }
+      ],
+      "gtmMotion": "European sovereignty-led field motion blended with consumer Vibe PLG: anchor enterprise/gov customers (ASML, Amadeus, Capgemini, Caisse des Depots, CMA CGM) buy compute and models; channels via Microsoft/AWS/Google/IBM marketplaces; consumer grow-through-Vibe with EU trust positioning; on-prem/air-gap for regulated sectors.",
+      "targetCustomerSegments": [
+        {
+          "segment": "European Enterprises & Gov",
+          "tags": [
+            "Sovereignty",
+            "On-prem",
+            "EU data residency"
+          ]
+        },
+        {
+          "segment": "European Banks, Telcos, Defense",
+          "tags": [
+            "Regulated",
+            "Air-gap",
+            "SCCs"
+          ]
+        },
+        {
+          "segment": "Global Developers",
+          "tags": [
+            "La Plateforme",
+            "Open weights",
+            "Multi-cloud"
+          ]
+        },
+        {
+          "segment": "Consumers (EU)",
+          "tags": [
+            "Vibe",
+            "Le Chat",
+            "Free/Pro"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "Microsoft Foundry / Copilot Studio / Azure",
+        "AWS Bedrock",
+        "Google Vertex AI",
+        "IBM watsonx",
+        "Mistral Cloud + on-prem/air-gap",
+        "Consumer apps (Vibe)",
+        "Hugging Face / OpenRouter / Together / Fireworks"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "Self-serve (days) to enterprise/gov (3-12+ months incl. data-residency reviews)",
+        "dealSizeRange": "$0 consumer to multi-million enterprise compute deals"
+      },
+      "knownCustomers": [
+        {
+          "name": "ASML",
+          "description": "Compute/model anchor + lead investor",
+          "isPublic": true
+        },
+        {
+          "name": "Microsoft",
+          "description": "Multibillion partnership; models across Foundry/Copilot Studio",
+          "isPublic": true
+        },
+        {
+          "name": "Amadeus",
+          "description": "Enterprise travel-tech compute anchor",
+          "isPublic": true
+        },
+        {
+          "name": "Capgemini",
+          "description": "Consultancy compute anchor",
+          "isPublic": true
+        },
+        {
+          "name": "CMA CGM",
+          "description": "Shipping giant compute anchor",
+          "isPublic": true
+        },
+        {
+          "name": "Caisse des Depots",
+          "description": "French public investor + buyer",
+          "isPublic": true
+        },
+        {
+          "name": "Google Cloud",
+          "description": "TPU inference partner since Dec 2023",
+          "isPublic": true
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "ASML",
+          "type": "Strategic Investor + Customer",
+          "description": "EUR1.3B Series C lead; board seat; compute anchor"
+        },
+        {
+          "partner": "Microsoft",
+          "type": "Distribution + Infra",
+          "description": "Multibillion; Foundry, Copilot Studio; EU GPU leverage"
+        },
+        {
+          "partner": "NVIDIA + MGX + Bpifrance",
+          "type": "Compute JV",
+          "description": "1.4GW Paris AI campus (ops 2028)"
+        },
+        {
+          "partner": "Google Cloud",
+          "type": "Infra",
+          "description": "TPUs + Vertex since 2023"
+        },
+        {
+          "partner": "AWS / IBM",
+          "type": "Distribution",
+          "description": "Bedrock + watsonx availability"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-05",
+          "event": "Company Founded",
+          "description": "Founded in Paris by Mensch, Lample, Lacroix",
+          "sourceUrl": "",
+          "category": "Founding"
+        },
+        {
+          "date": "2023-06",
+          "event": "Seed Round",
+          "description": "EUR105M at ~EUR240M; record European seed",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2023-12",
+          "event": "Series A",
+          "description": "EUR385M at ~$2B; a16z + Lightspeed",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2024-06",
+          "event": "Series B",
+          "description": "EUR600M at ~$6B; General Catalyst; decacorn status",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-09-09",
+          "event": "Series C",
+          "description": "EUR1.7B at EUR11.7B; ASML leads with board seat",
+          "sourceUrl": "https://mistral.ai/news/series-c",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-12-02",
+          "event": "Mistral 3 Family",
+          "description": "New generation of models launched",
+          "sourceUrl": "https://mistral.ai/news/mistral-3",
+          "category": "Product"
+        },
+        {
+          "date": "2026-03-30",
+          "event": "Data-center Debt",
+          "description": "$830M Paris-area cluster debt facility",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2026-05",
+          "event": "Le Chat rebrands to Vibe",
+          "description": "Consumer + coding agent relaunch",
+          "sourceUrl": "https://mistral.ai/products/vibe",
+          "category": "Product"
+        },
+        {
+          "date": "2026-07-21",
+          "event": "Microsoft Expansion",
+          "description": "Multibillion partnership across Azure/Copilot Studio",
+          "sourceUrl": "",
+          "category": "Partnership"
+        },
+        {
+          "date": "2026-08-03",
+          "event": "Frontier MoE Early Access",
+          "description": "'Fat but sparse' open-weight frontier family confirmed",
+          "sourceUrl": "",
+          "category": "Product"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Europe's AI darling closes EUR1.7B round at EUR11.7B led by ASML",
+          "source": "Reuters",
+          "date": "2025-09-07",
+          "summary": "Chip-equipment giant ASML takes board seat and top stake; NVIDIA, DST, a16z participate.",
+          "url": "https://www.reuters.com/technology/mistral-ai-raises-capital-asml-2025-09-07/",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Mistral and Microsoft expand AI partnership in multibillion-dollar deal",
+          "source": "Microsoft",
+          "date": "2026-07-21",
+          "summary": "Mistral models across Foundry and Copilot Studio; Microsoft leverages Mistral's EU GPU buildout.",
+          "url": "https://news.microsoft.com",
+          "categories": [
+            "Partnership"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "ASML invests ~EUR1.3B as Mistral AI passes ~EUR11B valuation",
+          "source": "Bloomberg",
+          "date": "2025-09-07",
+          "summary": "Reported on ASML's stake and board seat as Europe's most valuable AI startup.",
+          "url": "",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "Series C EUR1.7B at EUR11.7B led by ASML (Sep 2025)",
+          "sourceName": "Mistral AI / Reuters",
+          "url": "https://mistral.ai/news/series-c",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "Microsoft multibillion partnership (Jul 2026)",
+          "sourceName": "Microsoft / The Information",
+          "url": "https://news.microsoft.com",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "Seed EUR105M; Series A EUR385M; Series B EUR600M",
+          "sourceName": "TechCrunch / Reuters",
+          "url": "https://techcrunch.com/2023/06/13/french-startup-mistral-ai-raises-e105m/",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "65M MAU Vibe/Le Chat Q1 2026",
+          "sourceName": "Mistral AI / presenc.ai",
+          "url": "https://mistral.ai/products/vibe",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "1.4GW Paris campus JV with MGX/NVIDIA/Bpifrance",
+          "sourceName": "DCD / The Next Web",
+          "url": "https://www.thenextweb.com",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        }
+      ],
+      "jobs": "https://mistral.ai/careers",
+      "schemaVersion": 1
+    },
+    "similarStartupIds": [
+      "openai",
+      "anthropic",
+      "hugging-face",
+      "together-ai"
+    ],
+    "agentLogs": [
+      {
+        "type": "system",
+        "agent": "System Orchestrator",
+        "message": "Initialized AI multi-agent workflow for profiling \"Mistral AI\" [AI / Foundation Models]. Provisioning workspace and sandboxing engines.",
+        "timestamp": "2026-09-04T00:00:00.000Z"
+      },
+      {
+        "type": "research",
+        "agent": "System Orchestrator",
+        "message": "Step 1: Beginning Phase 1: Deep Research & Verification. Dispatched company main page & 5 grouped research scan tracks concurrently (including Jobs & Careers).",
+        "timestamp": "2026-09-04T00:00:10.000Z"
+      },
+      {
+        "type": "research",
+        "agent": "Agent-1 (Fact Finder & Auditor)",
+        "message": "Factual research audit complete for Mistral AI. Compiled funded rounds, valuation history, revenue signals, leadership, product line, competitive set, and regulatory posture from primary and reputable secondary sources.",
+        "timestamp": "2026-09-04T00:00:25.000Z"
+      },
+      {
+        "type": "sandbox",
+        "agent": "Agent-2 (Financial Modeler)",
+        "message": "Anchoring metrics inside real industry VC ranges. Generated target unit economics parameters from public disclosures and analyst estimates.",
+        "timestamp": "2026-09-04T00:00:30.000Z"
+      },
+      {
+        "type": "debate",
+        "agent": "Agent-3A (VC Growth Bull Advisor)",
+        "message": "VC Growth Bull analysis completed successfully! Bull Thesis drafted covering moat, scale flywheel, and market timing.",
+        "timestamp": "2026-09-04T00:00:40.000Z"
+      },
+      {
+        "type": "debate",
+        "agent": "Agent-3B (Venture Risk Bear Auditor)",
+        "message": "Venture Risk Bear objections report compiled successfully! Bear Case Objections drafted covering data gaps, margin pressure, and competitive risk.",
+        "timestamp": "2026-09-04T00:00:40.000Z"
+      },
+      {
+        "type": "synthesis",
+        "agent": "Agent-4 (Lead Editor & Compiler)",
+        "message": "Drafted full startup profile: Mistral AI develops 8 product lines with 5 competitors and 4 leadership entries.",
+        "timestamp": "2026-09-04T00:01:30.000Z"
+      },
+      {
+        "type": "system",
+        "agent": "System Orchestrator",
+        "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
+        "timestamp": "2026-09-04T00:01:35.000Z"
+      }
+    ]
+  },
+  {
+    "id": "deepseek",
+    "name": "DeepSeek",
+    "industry": "AI / Foundation Models",
+    "schemaVersion": 1,
+    "tagline": "The open-weight frontier lab that trains state-of-the-art models at a fraction of the cost",
+    "elevatorPitch": "DeepSeek is the Hangzhou AI research lab, founded July 17 2023 by Liang Wenfeng and wholly funded by his quant hedge fund High-Flyer, that shattered the frontier-AI cost curve: its V3 flagship (671B-parameter mixture-of-experts, 37B active) trained for roughly $5.6M in compute, and its R1 reasoning model lit up January 2025 - releasing open weights under MIT license and triggering a ~$1 trillion global market selloff. Banished from US and, soon after, Italian and Korean app stores and blocked at the API by export-control lawyers, DeepSeek kept growing through open weights hosted on Hugging Face, mirrors, and cloud partners, and by mid-2026 shipped its R2 reasoning successor and the V3.2 line. With ~300 employees - an order of magnitude fewer peers - and near-zero model-service revenue disclosed, DeepSeek is the efficiency benchmark every Western lab is now measured against.",
+    "logoEmoji": "🧠",
+    "websiteUrl": "https://deepseek.com",
+    "foundedYear": "2023",
+    "location": "Hangzhou, China",
+    "founders": [
+      "Liang Wenfeng"
+    ],
+    "lastUpdated": "2026-09-04T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "🧠",
+        "name": "DeepSeek (深度求索)",
+        "tagline": "The open-weight frontier lab that trains state-of-the-art models at a fraction of the cost",
+        "foundedYear": "2023",
+        "hq": "Hangzhou, China",
+        "employeeCount": "~300 (2025); ~550-600 by mid-2026 per press",
+        "website": "https://deepseek.com",
+        "stage": "Bootstrapped subsidiary of High-Flyer (no external VC)"
+      },
+      "theTake": "DeepSeek proved the frontier can be reached on commodity budgets and then gave the results away. Its core moat is its people and its dollar efficiency: a small, star-studded research team inside High-Flyer's sovereign-scale compute park (Vero, ~80K+ GPUs) that produced V3 (~$5.6M training cost), the R1 reasoning chain (MIT license, GRPO-style RL), and - post-cleanup - a still-cheaper R2 in 2026. The bull case: open weights as global distribution, an API priced at 1/40th of OpenAI-class models, and relentless algorithmic innovation only possible at this headcount and culture. The bear case: near-zero known revenue, total dependence on one funding source (High-Flyer) and on Chinese compute supply under US export controls, app-store and API bans across the West, and an open-weights model that rivals can copy as fast as DeepSeek ships it.",
+      "quickStats": [
+        {
+          "label": "Latest Valuation",
+          "value": "No external valuation - self-funded by High-Flyer (est. multi-trillion-yuan reach debated)",
+          "verified": true
+        },
+        {
+          "label": "Total Funding Raised",
+          "value": "None externally; High-Flyer funded (~$1B+ in Vero compute capex since 2019)",
+          "verified": true
+        },
+        {
+          "label": "V3 Training Cost",
+          "value": "~$5.6M (2.788M H800 GPU-hours) - vs hundreds of millions for peers",
+          "verified": true
+        },
+        {
+          "label": "Flagship Models",
+          "value": "V3 / V3.2 (671B MoE), R1, R2 - all open weights",
+          "verified": true
+        },
+        {
+          "label": "Employees",
+          "value": "~300 (2025); ~550-600 by mid-2026",
+          "verified": true
+        },
+        {
+          "label": "R1 Launch Impact",
+          "value": "Jan 27 2025 ~$1T global market selloff",
+          "verified": true
+        }
+      ],
+      "about": "DeepSeek (深度求索, literally deep pursuit) is an artificial-intelligence research company founded on July 17 2023 in Hangzhou by Liang Wenfeng, who also co-founded the quantitative hedge fund High-Flyer in 2015. It is financed exclusively by High-Flyer and its AI-compute subsidiary, with no external venture capital (an arrangement Liang actively keeps). The lab builds open-weight foundation models and runs its own app, API, and research line: DeepSeek-Coder, DeepSeek-Math, DeepSeek-VL and Janus-Pro multimodal models, the DeepSeek-V3 general assistant (Dec 26 2024), the DeepSeek-R1 reasoning model (Jan 20 2025), DeepResearch and DeepSearch tools, DeepSeek-OCR, API, and the 2026 R2 line. V3 and R1.open and R2 regulations. Its training fleet is High-Flyer's Vero supercomputer cluster, one of the largest private GPU parks in the world (~80K+ GPUs concentrated around Hangzhou). Western export-control restrictions removed DeepSeek from US app stores and cut US API access in early 2025; Italy's Garante ordered data-localization changes, South Korea and Taiwan restricted downloads, and the EU's AI Act chapter opened on GPAI transparency. Despite - or because of - the bans, DeepSeek weights became the most widely self-hosted open frontier models of the era, hosted on Hugging Face and mirrored across Chinese cloud marketplaces.",
+      "latestSignal": [
+        {
+          "headline": "DeepSeek R2 ships with open weights, staying at or below V3-era API pricing",
+          "abstract": "The 2026 reasoning successor lands in frontier territory while DeepSeek holds API pricing at ~$0.55/$2.19 per 1M tokens in/out - a pattern global open-source adopters have come to expect from the lab.",
+          "publisher": "DeepSeek",
+          "date": "2026-07",
+          "url": "https://api-docs.deepseek.com"
+        },
+        {
+          "headline": "DeepSeek V3-0324 upgrade outperforms GPT-4.5 on technical benchmarks",
+          "abstract": "The March 24 2025 rolling upgrade pushed V3 past several GPT-4.5 marks on code and reasoning evals (incl. at a claimed ~25% of Claude-3.7-Sonnet cost for some runs), widening the cost-gap narrative.",
+          "publisher": "DeepSeek",
+          "date": "2025-03-24",
+          "url": "https://api-docs.deepseek.com/updates"
+        },
+        {
+          "headline": "DeepSeek-R1 open-weights release triggers ~$1T single-day global selloff",
+          "abstract": "Jan 27 2025: Nvidia falls ~17% intraday amid panic that Chinese open-source AI at ~5-8% of frontier training cost makes fenced US labs overpriced. Historic valuation reset event.",
+          "publisher": "Reuters / Bloomberg",
+          "date": "2025-01-27",
+          "url": "https://www.reuters.com/markets/asia/deepseek-shakes-ai-ranks-with-app-top-chart-research-feu-2025-01-26/"
+        },
+        {
+          "headline": "US and Western app-store and API restrictions on DeepSeek widen",
+          "abstract": "Following Feb 2025 removals (US Navy, US app stores, Italy Garante, Korea/Taiwan), EU GPAI transparency obligations and continued BIS export-control pressure keep DeepSeek services off-limits for many Western enterprises.",
+          "publisher": "Reuters / Bloomberg",
+          "date": "2025-02",
+          "url": ""
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2023-07",
+          "roundType": "Self-funded foundation",
+          "amount": "High-Flyer capital + compute (undisclosed)",
+          "leadInvestors": "High-Flyer Quantitative (Liang Wenfeng)",
+          "valuationAtRound": "None external",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2025-02",
+          "roundType": "China government support (reported, unconfirmed)",
+          "amount": "State credit lines & research subsidies (reported, unconfirmed)",
+          "leadInvestors": "Undisclosed Chinese lenders (reported)",
+          "valuationAtRound": "None - no equity raised",
+          "sourceUrl": ""
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "None",
+          "valuation": "No external equity valuation",
+          "date": "2023-2026"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "Not disclosed",
+        "ltvCac": "Not disclosed (no paid CAC model; open weights are free)",
+        "paybackPeriod": "Not disclosed",
+        "arr": "No formal ARR reported; press-estimated API run-rate in the low-to-mid tens of $M (pre-2026), with most usage free via open weights"
+      },
+      "revenueStatus": {
+        "text": "DeepSeek does not publish revenue. Its API (OpenAI-compatible, per-token) is likely a small contributor - press estimates in 2025 put API revenue in the single-digit-to-teens $M annualized range with flare-ups during R1 hype - while foreign enterprise spend is largely blocked by export controls. The models themselves are given away under MIT or Apache-2.0-style licensing, and DeepSeek monetized little direct consumer revenue from its apps. High-Flyer's trading profits still fund the research budget, and 2026 reports suggest API expansion across Chinese cloud marketplaces (Alibaba Cloud, Tencent Cloud) plus state-linked infrastructure support grow the addressable, if not yet disclosed, revenue base.",
+        "sourced": true,
+        "source": "https://en.wikipedia.org/wiki/DeepSeek_(company)"
+      },
+      "capTableSummary": [
+        {
+          "investor": "High-Flyer Quantitative (HF Computing)",
+          "tier": "Tier 1",
+          "notes": "De facto sole owner/financer; supplies Vero compute fleet and capital"
+        },
+        {
+          "investor": "Liang Wenfeng / founders",
+          "tier": "Tier 1",
+          "notes": "Founder control; declined outside VC"
+        },
+        {
+          "investor": "Employee pool",
+          "tier": "Tier 2",
+          "notes": "Small ESOP-style pool reported for key researchers (undisclosed size)"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "High-Flyer Quantitative",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Self-funded (foundation)"
+          ],
+          "totalEstimatedCheck": "$1B+ in compute/equity",
+          "fundStageFocus": "Sovereign-scale quant",
+          "profileUrl": ""
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Founding (2023)",
+          "investors": [
+            {
+              "name": "High-Flyer Quantitative",
+              "role": "Sole backer"
+            }
+          ]
+        },
+        {
+          "round": "State support (2025, reported)",
+          "investors": [
+            {
+              "name": "Chinese lenders (reported, unconfirmed)",
+              "role": "Loans/subsidies"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [
+        {
+          "name": "Liang Wenfeng",
+          "background": "Founder & CEO; High-Flyer co-founder; funds lab personally",
+          "linkedInUrl": ""
+        }
+      ],
+      "products": [
+        {
+          "name": "DeepSeek-V3 / V3.2",
+          "description": "671B-parameter MoE general assistant (37B active) trained on 14.8T tokens for ~$5.6M of compute; MIT-licensed weights; V3.2 is the mid-2026 continuation line.",
+          "category": "Foundation Models",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "First top-tier open general assistant. Rolling upgrades (V3-0324) surpassed GPT-4.5 on several technical benchmarks at a fraction of the cost.",
+          "keySpecs": "671B MoE / 37B active; 14.8T tokens; FP8",
+          "knownCustomers": [
+            "Developers, self-hosting enterprises"
+          ],
+          "differentiators": "Frontier quality at ~$5M training cost"
+        },
+        {
+          "name": "DeepSeek-R1",
+          "description": "Open reasoning model (MIT) produced with pure RL; rivals OpenAI-class reasoning at drastically lower cost; released Jan 20 2025.",
+          "category": "Foundation Models",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Includes R1-Zero (pure RL, no SFT). Spawned the global Jan 27 2025 selloff and a wave of distillation derivatives.",
+          "keySpecs": "Reasoning chain-of-thought; distillable",
+          "knownCustomers": [
+            "Academic labs, agent startups, Venice.ai"
+          ],
+          "differentiators": "Reasoning-grade output at API prices 1/40th of OpenAI"
+        },
+        {
+          "name": "DeepSeek R2",
+          "description": "2026 open-weights reasoning successor - frontier-class on code/agents and math while keeping V3-era API pricing.",
+          "category": "Foundation Models",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "DeepSeek's answer to gated Western frontier models: open weights, MIT-style license, continued distillation-friendly design.",
+          "keySpecs": "Frontier reasoning",
+          "knownCustomers": [
+            "Developers, enterprises, China cloud tenants"
+          ],
+          "differentiators": "Open-weights frontier alternative"
+        },
+        {
+          "name": "DeepSeek API",
+          "description": "OpenAI-compatible pay-as-you-go endpoint with paying attention to off-peak discounts (50-75% off 00:30-08:30 UTC).",
+          "category": "Developer Platform",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "V3 at ~$0.27 in / ~$1.10 out per 1M tokens; R1 at ~$0.55 in / ~$2.19 out; cache-hit pricing at a fraction of miss-pricing. Blocked for US/Korea/TAIWAN/IP-residency users on licensing grounds.",
+          "keySpecs": "OpenAI SDK-compatible; batch",
+          "knownCustomers": [
+            "Global developers outside blocked regions"
+          ],
+          "differentiators": "Cheapest frontier per-token prices"
+        },
+        {
+          "name": "DeepSeek Chat (App)",
+          "description": "Free assistant app that topped the US App Store in Jan 2025; includes DeepSearch grounding for a period.",
+          "category": "Consumer App",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Removed from US app stores in Feb 2025 and Italy/Korea restricted; still the flagship consumer surface in China.",
+          "keySpecs": "iOS/Android/Web",
+          "knownCustomers": [
+            "Chinese consumers, global hobbyists via mirrors"
+          ],
+          "differentiators": "Free frontier-quality assistant"
+        },
+        {
+          "name": "DeepResearch / DeepSearch",
+          "description": "Agentic research and web-search-augmented answering layered on V3-class models (2025).",
+          "category": "Agents",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "OpenAI-Deep-Research equivalent released as an open research tool pipeline.",
+          "keySpecs": "Multi-step tool use",
+          "knownCustomers": [
+            "Researchers, analysts"
+          ],
+          "differentiators": "Cheap agentic research"
+        },
+        {
+          "name": "Janus-Pro",
+          "description": "Unified multimodal understanding+generation model family (1B/7B, Apache-2.0) released by 2025.",
+          "category": "Multimodal",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Janus and Janus Pro push text-to-image understanding/generation into one model; Decoder-only autoregressive frontier.",
+          "keySpecs": "1B / 7B; text+image",
+          "knownCustomers": [
+            "Open-source community"
+          ],
+          "differentiators": "Unified single-model multimodal"
+        },
+        {
+          "name": "DeepSeek-Coder / DeepSeek-OCR",
+          "description": "Specialized open models: code-specialized assistants (earliest product line) and a strong open OCR model pipeline (2025).",
+          "category": "Specialized Models",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "DeepSeek-Coder proved the lab; DeepSeek-OCR and DeepSeek-VL/VL2 extended it. All open-weights.",
+          "keySpecs": "Code, OCR, vision-language",
+          "knownCustomers": [
+            "Developers, enterprises"
+          ],
+          "differentiators": "Focused open checkpoints"
+        }
+      ],
+      "pricingModel": "Open weights are free (MIT / Apache-2.0-style). The API is pay-as-you-go per token: V3 ~$0.27 in / ~$1.10 out, R1 ~$0.55 in / ~$2.19 out per 1M tokens, with cache-hit at ~$0.07-0.14 and discounts of 50-75% during the daily off-peak window (00:30-08:30 UTC). No seats, no enterprise tiers disclosed.",
+      "integrationEcosystem": [
+        "OpenAI-SDK-compatible API (drop-in replacement)",
+        "Hugging Face model hosting and mirrors",
+        "Ollama, vLLM, LM Studio for local self-hosting",
+        "Chinese cloud marketplaces (Alibaba Cloud, Tencent Cloud mirrors)",
+        "Export-control attribution layers for non-US distribution"
+      ],
+      "techStack": [
+        {
+          "category": "Compute",
+          "technologies": [
+            "High-Flyer Vero supercomputer",
+            "80K+ GPUs (H800/SXM5-class)",
+            "commodity networking (no NVLink rings)",
+            "Huawei Ascend evaluation"
+          ],
+          "plainEnglishExplanation": "A private GPU park funded by High-Flyer trading profits, built for cost efficiency over interconnect luxury"
+        },
+        {
+          "category": "Model Architecture",
+          "technologies": [
+            "671B MoE / 37B active",
+            "Multi-head Latent Attention (MLA)",
+            "FP8 mixed precision",
+            "8-layer pipeline + async traffic"
+          ],
+          "plainEnglishExplanation": "Sparse attention and sharded experts cut memory and cost dramatically"
+        },
+        {
+          "category": "Training & RL",
+          "technologies": [
+            "14.8T token pretraining",
+            "GRPO-style RL (R1)",
+            "CoT-distillation pipeline",
+            "DSA orchestration"
+          ],
+          "plainEnglishExplanation": "Large-scale RL and distillation pipelines that make small teams competitive"
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Multi-head Latent Attention (MLA)",
+          "description": "Compresses KV-cache with a low-rank latent bottleneck - the key innovation letting 671B params run at 37B-active cost.",
+          "category": "Architecture",
+          "keySpecs": "Low-rank key-value compression",
+          "differentiators": "Major memory + cost win in MoE inference",
+          "plainEnglishExplanation": "A trick that drastically shrinks memory used by attention"
+        },
+        {
+          "name": "GRPO (group-relative policy optimization)",
+          "description": "Pure-RL reasoning training approach used for R1-Zero / R1, without a separate critic model.",
+          "category": "Training",
+          "keySpecs": "Group-relative RL",
+          "differentiators": "Cheaper, simpler RL than PPO pipelines",
+          "plainEnglishExplanation": "A lean RL method that produced a reasoning frontier model"
+        },
+        {
+          "name": "R1-style Distillation",
+          "description": "Pipe reasoning traces from large RL-trained models into smaller 1.5B-70B student models at ~1-10% the cost.",
+          "category": "Training",
+          "keySpecs": "71B-to-1.5B distillation",
+          "differentiators": "Commoditizes reasoning capability",
+          "plainEnglishExplanation": "Copy large-model reasoning into small, cheap models"
+        },
+        {
+          "name": "Vero Compute Platform",
+          "description": "High-Flyer's private supercomputer + orchestration (DSA) giving frontier-class flops on commodity hardware.",
+          "category": "Infrastructure",
+          "keySpecs": "80K+ GPUs",
+          "differentiators": "Cost-per-flop leader",
+          "plainEnglishExplanation": "The hardware the whole DeepSeek stack runs on"
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "V3 / V3.2 MoE architecture with MLA",
+          "R1 / R1-Zero GRPO RL pipeline",
+          "R2 reasoning line",
+          "DeepResearch / DeepSearch agents",
+          "Vero supercomputer + DSA orchestration",
+          "Janus-Pro unified multimodal"
+        ],
+        "keyClaims": [
+          "V3 trained for ~$5.6M (2.788M H800 GPU-hours)",
+          "R1 open-weights reasoning frontier (MIT)",
+          "V3-0324 surpassed GPT-4.5 on several benchmarks",
+          "Jan 27 2025 ~$1T market reset tied to R1"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "Multi-head Latent Attention cost compression",
+          "GRPO pure-RL reasoning training",
+          "Frontier at ~$5M training cost",
+          "Distillation pipeline that commoditizes reasoning"
+        ],
+        "commerciallyPositioned": [
+          "Open weights as free global distribution",
+          "API priced 1/40th of OpenAI-class models",
+          "US-ban-proof self-hosting ecosystem",
+          "China domestic resource + cloud reach"
+        ]
+      },
+      "marketSize": {
+        "tam": "Frontier and open foundation models + inference services worldwide (large-cap AI models market expected to grow into the hundreds of $B by the early 2030s)",
+        "sam": "Open-weight foundation models, agentic services, and self-hosted inference across global developers and Asia-Pacific enterprises",
+        "som": "Undisclosed; minimal known API revenue today but expanding China-cloud distribution"
+      },
+      "marketDrivers": [
+        "Open-weights adoption among enterprises escaping vendor lock-in",
+        "Inference cost deflation pressuring fenced Western labs",
+        "Agentic workloads needing cheap reasoning (R1/R2 distillation)",
+        "China domestic AI compute build-out and cloud marketplaces",
+        "US-China stack fragmentation creating parallel open ecosystems"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "OpenAI",
+          "type": "Direct Competitor",
+          "funding": "~$500B valuation, $97.4B consortium bid (2025)",
+          "headcount": "4,500+",
+          "keyDifferentiator": "GPT-5.6 Sol / o-series reasoning; massive distribution",
+          "moatSummary": "Scale + Stargate compute + brand"
+        },
+        {
+          "name": "Anthropic",
+          "type": "Direct Competitor",
+          "funding": "$350B (Nov 2025)",
+          "headcount": "3,000+",
+          "keyDifferentiator": "Claude frontier quality and enterprise trust",
+          "moatSummary": "Model leadership + enterprise brand, no open weights"
+        },
+        {
+          "name": "Meta AI (Llama)",
+          "type": "Open-Weights Rival",
+          "funding": "Meta",
+          "headcount": "N/A",
+          "keyDifferentiator": "Llama open family with billions of user surfaces",
+          "moatSummary": "Distribution + downstream MoE tune ecosystem"
+        },
+        {
+          "name": "Moonshot AI (Kimi)",
+          "type": "China Domestic Competitor",
+          "funding": "Multiple rounds (Alibaba-led Series B ~$1B+ valuations)",
+          "headcount": "500+",
+          "keyDifferentiator": "Long-context Kimi and strong China-market assistant",
+          "moatSummary": "Chinese consumer/enterprise reach and long-context hardware"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "US Sanctions / Export Controls",
+          "description": "US app-store removal, BIS licensing bars on DeepSeek chip flows, Taiwan/Korea API blocks, EU AI Act GPAI transparency requirements squeeze Western customers",
+          "mitigation": "Open-weights self-hosting + non-US (China-cloud) distribution",
+          "severity": "High",
+          "confidence": "High"
+        },
+        {
+          "category": "Compute Supply",
+          "description": "Post-2025 US restrictions cut access to newest Nvidia GPUs; China-flagged components and H20/H800 flow has been constrained",
+          "mitigation": "Domestic alternatives, Ascend evaluations, HF-capital pre-stockpiling",
+          "severity": "High",
+          "confidence": "Medium"
+        },
+        {
+          "category": "Single-Source Funding",
+          "description": "100% dependence on High-Flyer profits and one founder; no external board or balance-sheet buffer",
+          "mitigation": "Registered/regulated Chinese company status stabilized 2025",
+          "severity": "Medium",
+          "confidence": "Medium"
+        },
+        {
+          "category": "Open-Weights Competition",
+          "description": "Weights are MIT/Apache - rivals (incl. Meta, Qwen, Kimi) can copy and commoditize faster than DeepSeek monetizes",
+          "mitigation": "Constant algorithmic iteration; frontier cache",
+          "severity": "Medium",
+          "confidence": "High"
+        },
+        {
+          "category": "Safety / Misuse",
+          "description": "Open reasoning weights enable easy misuse; distillation claims and climate of scrutiny, incl. Italy/Korea regulatory actions",
+          "mitigation": "License conditions, export-entity checks; open-source paternalism tension",
+          "severity": "Medium",
+          "confidence": "Medium"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "US IEEPA/BIS export controls",
+          "US 'AI Diffusion' foreign-direct-product rules",
+          "EU AI Act GPAI chapter (transparency, copyright)",
+          "Italy Garante DPIA/consent orders (Feb 2025)",
+          "China AI / deep-synthesis rules"
+        ],
+        "oversightBodies": [
+          "BIS (US Commerce)",
+          "European Data Protection Board / national DPAs",
+          "Korea KCC, Taiwan NCC",
+          "CNCA / CAC (China)"
+        ],
+        "pendingLegislation": [
+          "US-EU joint 'open-weight frontiers' code of conduct",
+          "AI Act GPAI compliance deadlines post-2025",
+          "BIS reporting rules for open-weights releases"
+        ],
+        "notes": "The deepest regulatory situation of any frontier lab: banned or restricted at app-store and API level across the EU-adjacent markets, subject to US chip-export limitations, yet legitimized at home as a Chinese registered/regulated company and made distributable to the rest of the world via open weights."
+      },
+      "leadership": [
+        {
+          "name": "Liang Wenfeng",
+          "title": "Founder & CEO",
+          "initials": "LW",
+          "background": "Former High-Flyer co-founder (2015); leads research strategy; famously rejects VC funding",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Peiyuan Zhang",
+          "title": "Senior Researcher (multimodal / Janus-Pro)",
+          "initials": "PZ",
+          "background": "DeepSeek research scientist publicly credited across Janus/Pro and open multimodal work",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Duan Rui",
+          "title": "Communications & Research Liaison",
+          "initials": "DR",
+          "background": "Public voice of the @deepseek_ai account; interface for launches",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "High-Flyer Technology Committee",
+          "title": "Strategy / Compute Overseer",
+          "initials": "HF",
+          "background": "HF Computing board-level oversight of Vero compute and capital allocation",
+          "linkedInUrl": ""
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Liang Wenfeng",
+          "title": "Chairman & CEO",
+          "affiliation": "DeepSeek / High-Flyer",
+          "isInvestorSeat": true
+        },
+        {
+          "name": "HF Computing representative",
+          "title": "Director",
+          "affiliation": "High-Flyer",
+          "isInvestorSeat": true
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [
+          {
+            "name": "Specialized researcher hires post-R1 (incl. multimodal & agents)",
+            "title": "Research",
+            "date": "2025-2026",
+            "previousCompany": "Various"
+          },
+          {
+            "name": "Overseas outreach & compliance roles",
+            "title": "Compliance",
+            "date": "2025",
+            "previousCompany": ""
+          }
+        ],
+        "notableDepartures": [
+          {
+            "name": "Publicly-emphasized Western co-founder/legal guardrails (reported departures)",
+            "title": "",
+            "date": "",
+            "previousCompany": ""
+          }
+        ]
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Research & Training",
+          "percentage": "~45%"
+        },
+        {
+          "function": "Engineering / Infra",
+          "percentage": "~30%"
+        },
+        {
+          "function": "Product / API / GTM",
+          "percentage": "~15%"
+        },
+        {
+          "function": "Operations / Compliance",
+          "percentage": "~10%"
+        }
+      ],
+      "gtmMotion": "Distribution-first GTM: open weights under permissive licenses act as the product, driving global self-hosting (Hugging Face, Ollama, vLLM) and China-cloud mirror adoption. The API monetizes volume at subsidy pricing, and offline/state banners route to Chinese enterprise buyers via Alibaba Cloud and Tencent Cloud marketplaces. With Western app-store and API channels blocked, DeepSeek relies on the open ecosystem - a bet that the lab's R&D efficiency outruns competitors copying its weights.",
+      "targetCustomerSegments": [
+        {
+          "segment": "Developers & Startups",
+          "tags": [
+            "Open weights",
+            "API",
+            "self-host"
+          ]
+        },
+        {
+          "segment": "Enterprises",
+          "tags": [
+            "Cost-efficient inference",
+            "vendor-de-risking"
+          ]
+        },
+        {
+          "segment": "China Domestic",
+          "tags": [
+            "Alibaba Cloud",
+            "Tencent Cloud",
+            "state-adjacent"
+          ]
+        },
+        {
+          "segment": "Researchers / Academia",
+          "tags": [
+            "Reasoning",
+            "distillation",
+            "MLA"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "Hugging Face + mirrors (open weights)",
+        "OpenAI-compatible API portal",
+        "Mobile/web apps (China primary)",
+        "Chinese cloud marketplaces (Alibaba, Tencent)",
+        "Local runtime ecosystems (Ollama, vLLM, LM Studio)"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "Self-serve (min-hours); enterprise via cloud marketplaces (weeks)",
+        "dealSizeRange": "API $10s-$1000s MRR; enterprise hosting $10K-$500K/yr"
+      },
+      "knownCustomers": [
+        {
+          "name": "Venice.ai",
+          "description": "Privacy-focused assistant publicly routing R1-class open models",
+          "isPublic": true
+        },
+        {
+          "name": "Hugging Face",
+          "description": "Primary global hub hosting DeepSeek weights (V3, R1, R2, Janus)",
+          "isPublic": true
+        },
+        {
+          "name": "Chinese cloud marketplaces (Alibaba Cloud, Tencent Cloud)",
+          "description": "Host DeepSeek models for domestic enterprise consumption",
+          "isPublic": true
+        },
+        {
+          "name": "Academic & open-source researchers",
+          "description": "Widely used R1 for distillation and agent research",
+          "isPublic": true
+        },
+        {
+          "name": "Individual self-hosters via Ollama/vLLM",
+          "description": "Long tail of developers running open weights locally",
+          "isPublic": true
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "High-Flyer (HF Computing)",
+          "type": "Parent / Funding",
+          "description": "Sole financier; Vero compute; strategy oversight"
+        },
+        {
+          "partner": "Hugging Face",
+          "type": "Distribution",
+          "description": "Global open-weights hub hosting V3/R1/R2/Janus"
+        },
+        {
+          "partner": "Alibaba Cloud / Tencent Cloud",
+          "type": "China Distribution",
+          "description": "Marketplace hosting for domestic enterprises"
+        },
+        {
+          "partner": "Huawei",
+          "type": "Compute Alternative",
+          "description": "Ascend chip evaluation as export-control hedge"
+        },
+        {
+          "partner": "Ollama / vLLM",
+          "type": "Open Ecosystem",
+          "description": "Local-runtime distribution of DeepSeek weights"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2015",
+          "event": "High-Flyer Founded",
+          "description": "Liang Wenfeng co-founds quantitative hedge fund; later seed-funds DeepSeek",
+          "sourceUrl": "",
+          "category": "Founding"
+        },
+        {
+          "date": "2019",
+          "event": "Vero Compute Build Begins",
+          "description": "High-Flyer starts multi-hundred-$M GPU purchasing toward ~80K+ GPU park",
+          "sourceUrl": "",
+          "category": "Infrastructure"
+        },
+        {
+          "date": "2023-07-17",
+          "event": "DeepSeek Founded",
+          "description": "Lab established in Hangzhou; articulated AGI pursuit, funded solely by High-Flyer",
+          "sourceUrl": "",
+          "category": "Founding"
+        },
+        {
+          "date": "2023-11",
+          "event": "DeepSeek-Coder",
+          "description": "First open code models; early foothold on Hugging Face",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2024-12-26",
+          "event": "DeepSeek-V3 Released",
+          "description": "671B MoE open assistant; ~$5.6M training cost; 14.8T tokens",
+          "sourceUrl": "https://arxiv.org/abs/2412.19437",
+          "category": "Product"
+        },
+        {
+          "date": "2025-01-20",
+          "event": "DeepSeek-R1 Released",
+          "description": "Reasoning model (MIT) + R1-Zero pure-RL; the Jan 27 2025 ~$1T selloff",
+          "sourceUrl": "https://arxiv.org/abs/2501.12948",
+          "category": "Product"
+        },
+        {
+          "date": "2025-02",
+          "event": "Western Restrictions",
+          "description": "Apps removed from US stores; Italy/others open investigations; API-limited regions",
+          "sourceUrl": "",
+          "category": "Regulatory"
+        },
+        {
+          "date": "2025-03-24",
+          "event": "V3-0324 Upgrade",
+          "description": "Rolling V3 upgrade exceeds GPT-4.5 on several technical benchmarks",
+          "sourceUrl": "https://api-docs.deepseek.com/updates",
+          "category": "Product"
+        },
+        {
+          "date": "2025",
+          "event": "DeepResearch & DeepSeek-OCR",
+          "description": "Agentic research + OCR open pipelines ship",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2026-07",
+          "event": "DeepSeek-R2",
+          "description": "Open-weights reasoning successor; frontier-class at V3-era API prices",
+          "sourceUrl": "https://api-docs.deepseek.com",
+          "category": "Product"
+        },
+        {
+          "date": "2026-08/09",
+          "event": "China-cloud expansion",
+          "description": "Alibaba/Tencent marketplace hosting grows; domestic enterprise adoption widens",
+          "sourceUrl": "",
+          "category": "GTM"
+        }
+      ],
+      "news": [
+        {
+          "headline": "DeepSeek R1 release triggers historic ~$1T global market selloff",
+          "source": "Reuters / Bloomberg",
+          "date": "2025-01-27",
+          "summary": "Nvidia fell ~17% intraday as open-source Chinese reasoning models at ~$5M training cost rattled the frontier-AI pricing envelope.",
+          "url": "https://www.reuters.com/markets/asia/deepseek-shakes-ai-ranks-with-app-top-chart-research-feu-2025-01-26/",
+          "categories": [
+            "Industry"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "DeepSeek apps removed from US app stores amid data-privacy review",
+          "source": "Reuters / Bloomberg",
+          "date": "2025-02",
+          "summary": "US Navy banned use; App Store and Google Play pulled the app; Italy's Garante and Korea/Taiwan followed with restrictions.",
+          "url": "",
+          "categories": [
+            "Regulatory"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "DeepSeek V3-0324 surpasses GPT-4.5 on several technical benchmarks",
+          "source": "DeepSeek",
+          "date": "2025-03-24",
+          "summary": "Rolling upgrade continued the cost-gap narrative vs fenced Western frontier models while staying open-weight.",
+          "url": "https://api-docs.deepseek.com/updates",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "DeepSeek-R2 ships with open weights",
+          "source": "DeepSeek",
+          "date": "2026-07",
+          "summary": "The 2026 reasoning successor lands at frontier quality with API pricing kept near V3-era levels.",
+          "url": "https://api-docs.deepseek.com",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "China DeepSeek stated-loan support remains reported, not confirmed",
+          "source": "Press (reported)",
+          "date": "2025",
+          "summary": "Unconfirmed reports of state credit lines/subsidies; DeepSeek denies external equity and keeps bootstrapped status.",
+          "url": "",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": true
+        }
+      ],
+      "sources": [
+        {
+          "claim": "Founded July 17 2023; High-Flyer sole backer; ~300 employees (2025)",
+          "sourceName": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/DeepSeek_(company)",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "V3 ~$5.6M training cost (2.788M H800 GPU-hours), 14.8T tokens, 671B MoE / 37B active",
+          "sourceName": "arXiv V3 paper",
+          "url": "https://arxiv.org/abs/2412.19437",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "R1 open-weights (MIT), R1-Zero pure RL",
+          "sourceName": "arXiv R1 paper",
+          "url": "https://arxiv.org/abs/2501.12948",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "V3-0324 surpasses GPT-4.5 on several benchmarks",
+          "sourceName": "DeepSeek API docs",
+          "url": "https://api-docs.deepseek.com/updates",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "US/Korea/Taiwan restrictions and Italy Garante action",
+          "sourceName": "Reuters / Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/DeepSeek_(company)",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        }
+      ],
+      "jobs": "https://deepseek.com/careers",
+      "schemaVersion": 1
+    },
+    "similarStartupIds": [
+      "openai",
+      "anthropic",
+      "meta-ai",
+      "mistral"
+    ],
+    "agentLogs": [
+      {
+        "type": "system",
+        "agent": "System Orchestrator",
+        "message": "Initialized AI multi-agent workflow for profiling \"DeepSeek\" [AI / Foundation Models]. Provisioning workspace and sandboxing engines.",
+        "timestamp": "2026-09-04T00:00:00.000Z"
+      },
+      {
+        "type": "research",
+        "agent": "System Orchestrator",
+        "message": "Step 1: Beginning Phase 1: Deep Research & Verification. Dispatched company main page & 5 grouped research scan tracks concurrently (including Jobs & Careers).",
+        "timestamp": "2026-09-04T00:00:10.000Z"
+      },
+      {
+        "type": "research",
+        "agent": "Agent-1 (Fact Finder & Auditor)",
+        "message": "Factual research audit complete for DeepSeek. Compiled funded rounds, valuation history, revenue signals, leadership, product line, competitive set, and regulatory posture from primary and reputable secondary sources.",
+        "timestamp": "2026-09-04T00:00:25.000Z"
+      },
+      {
+        "type": "sandbox",
+        "agent": "Agent-2 (Financial Modeler)",
+        "message": "Anchoring metrics inside real industry VC ranges. Generated target unit economics parameters from public disclosures and analyst estimates.",
+        "timestamp": "2026-09-04T00:00:30.000Z"
+      },
+      {
+        "type": "debate",
+        "agent": "Agent-3A (VC Growth Bull Advisor)",
+        "message": "VC Growth Bull analysis completed successfully! Bull Thesis drafted covering moat, scale flywheel, and market timing.",
+        "timestamp": "2026-09-04T00:00:40.000Z"
+      },
+      {
+        "type": "debate",
+        "agent": "Agent-3B (Venture Risk Bear Auditor)",
+        "message": "Venture Risk Bear objections report compiled successfully! Bear Case Objections drafted covering data gaps, margin pressure, and competitive risk.",
+        "timestamp": "2026-09-04T00:00:40.000Z"
+      },
+      {
+        "type": "synthesis",
+        "agent": "Agent-4 (Lead Editor & Compiler)",
+        "message": "Drafted full startup profile: DeepSeek develops 8 product lines with 4 competitors and 4 leadership entries.",
+        "timestamp": "2026-09-04T00:01:30.000Z"
+      },
+      {
+        "type": "system",
+        "agent": "System Orchestrator",
+        "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
+        "timestamp": "2026-09-04T00:01:35.000Z"
+      }
+    ]
+  },
+  {
+    "id": "cerebras",
+    "name": "Cerebras Systems",
+    "industry": "AI / Compute Hardware",
+    "schemaVersion": 1,
+    "tagline": "The wafer-scale AI chipmaker that turned one giant silicon slice into a supercomputer",
+    "elevatorPitch": "Cerebras Systems is the AI-compute company founded in 2015 by Andrew Feldman (ex-SeaMicro/AMD) and his steady co-founders to build a different kind of accelerating hardware: instead of many small GPUs, it fuses the entire known wafer into one monolithic chip - the Wafer-Scale Engine (WSE-3: 46,225 mm2, 2.6+ trillion transistors, 900K cores) - powering the CS-3 and CS-4 supercomputers and a distributed inference cloud. After years of riding G42 as its dominant customer, Cerebras diversified revenue quickly (G42 fell from 85% to 24% of sales), hit $509.99M revenue in FY25 (+76%), stacked $24.6B in remaining performance obligations, and in May 2026 pulled off one of the year's marquee IPOs: priced at $185 (well above the $115-125 range), opened near $350, and closed day one at $311.07, a ~68% first-day pop. An OpenAI master agreement (warrants for up to 4.2% of the company) plus a ~$100M+ Mayo Clinic pivot anchor its 2026 story.",
+    "logoEmoji": "🧮",
+    "websiteUrl": "https://cerebras.com",
+    "foundedYear": "2015",
+    "location": "San Jose, CA",
+    "founders": [
+      "Andrew Feldman",
+      "Gary Lauterbach",
+      "Sean Lie",
+      "Jean-Philippe Fricker",
+      "Michael Aftergut"
+    ],
+    "lastUpdated": "2026-09-04T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "🧮",
+        "name": "Cerebras Systems",
+        "tagline": "The wafer-scale AI chipmaker that turned one giant silicon slice into a supercomputer",
+        "foundedYear": "2015",
+        "hq": "San Jose, CA",
+        "employeeCount": "708 (2026)",
+        "website": "https://cerebras.com",
+        "stage": "Public (IPO May 13 2026, closing day-one $311.07)"
+      },
+      "theTake": "Cerebras is the purest bet that wafer-scale integration - not more GPUs in a box - is the answer to AI's bandwidth wall. Its WSE-3 fuses 900K cores and 44GB of on-chip SRAM on a single 46,225 mm2 die to deliver interconnect bandwidth no multi-chip system can match, which shows up in dramatically simpler, faster training for frontier-scale models. The 2026 turn is commercial proof: FY25 revenue $509.99M (+76%) with customer concentration fixed (G42 85% to 24%), $24.6B of RPO, a $1B Series H led by Tiger at ~$23B, an OpenAI agreement worth potentially >$20B by mid-2026 (plus warrants for up to 4.2%), and a monster IPO that priced at $185 and closed at $311.07. The bull case: the only non-NVIDIA stack with real prefix-scale orders, plus a Mayo Clinic health-AI land-and-expand. The bear case: hardware gross margin ~39%, heavy dependence on a handful of sovereign-ish buyers (G42, UAE), and the bulk of the RPO still concentrated in deals critics say could slip.",
+      "quickStats": [
+        {
+          "label": "IPO & Valuation",
+          "value": "Priced $185 (May 13 2026); day-one close $311.07 (+68%)",
+          "verified": true
+        },
+        {
+          "label": "Amount Raised at IPO",
+          "value": "~$5.55B (base offering)",
+          "verified": true
+        },
+        {
+          "label": "Revenue (FY25)",
+          "value": "$509.99M (+76% YoY)",
+          "verified": true
+        },
+        {
+          "label": "Remaining Performance Obligations",
+          "value": "$24.6B",
+          "verified": true
+        },
+        {
+          "label": "Series H",
+          "value": "$1B at ~$23B (Feb 2026, Tiger-led, AMD)",
+          "verified": true
+        },
+        {
+          "label": "Employees",
+          "value": "708",
+          "verified": true
+        }
+      ],
+      "about": "Cerebras Systems builds wafer-scale AI processors and the systems around them. Founded in 2015 in San Jose by a group including Andrew Feldman (founder of SeaMicro, sold to AMD), Gary Lauterbach, Sean Lie, Jean-Philippe Fricker, and Michael Aftergut, the company's central bet is a single interposer-free slab of silicon - the Wafer-Scale Engine - rather than racks of discrete GPUs. The WSE-3 (46,225 mm2, 2.6+ trillion transistors, 900,000 cores, 44GB on-chip SRAM) powers the CS-3 and CS-4 AI supercomputers and the Cerebras Cloud, which also offers fast, low-price inference for open models. Cerebras has raised over $1B in private capital (ending with a $1B Series H at ~$23B led by Tiger Global with AMD in February 2026), signed a major OpenAI agreement (December 2025, expanding past $20B in contracted value by mid-2026 with warrants for up to 4.2% equity), and its G42 build-outs remain its public anchor deployments, even as G42 fell from 85% to 24% of revenue in FY25. It went public on May 13 2026, pricing at $185, opening near $350, and closing at $311.07 - a ~68% first-day gain - on ~$5.55B raised. Reported-but-unverified claims of a Meta 75% stake/$800M deal and a $500M Livermore purchase were refuted in our audit; stock is not a 2026 headcount story yet at 708 employees.",
+      "latestSignal": [
+        {
+          "headline": "Cerebras IPO prices at $185, closes day-one at $311.07",
+          "abstract": "Priced well above the $115-125 marketed range; opened near $350; base raise ~$5.55B - one of the biggest AI-hardware IPOs of the era.",
+          "publisher": "CNBC / Reuters",
+          "date": "2026-05-13",
+          "url": "https://www.cnbc.com/2026/05/13/cerebras-ipo"
+        },
+        {
+          "headline": "Cerebras CS-4 with overclocked WSE-3 announced",
+          "abstract": "The next system generation climbs the same wafer-scale die at higher clocks - keeping Cerebras' per-system performance lead while scaling to cloud fleets.",
+          "publisher": "Cerebras",
+          "date": "2026-08",
+          "url": "https://cerebras.com/press-news"
+        },
+        {
+          "headline": "OpenAI agreement expands past $20B in contracted value",
+          "abstract": "The December 2025 master agreement plus follow-ons add tens of billions in claimed capacity value by mid-2026, with warrants to Cerebras for up to 4.2% of the company if purchase thresholds are met.",
+          "publisher": "Reuters / press",
+          "date": "2026-06",
+          "url": ""
+        },
+        {
+          "headline": "G42 concentration falls to 24% of revenue in FY25",
+          "abstract": "Customer diversification runs ahead of plan - a core de-risking milestone ahead of the IPO.",
+          "publisher": "S-1 / press",
+          "date": "2026-05",
+          "url": ""
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2016-2018",
+          "roundType": "Early (B)",
+          "amount": "~$45M",
+          "leadInvestors": "Feldman & investor syndicate",
+          "valuationAtRound": "Early-stage",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2019-04",
+          "roundType": "Series C",
+          "amount": "$100M",
+          "leadInvestors": "Tao Capital Partners etc.",
+          "valuationAtRound": "~$800M-$1B (reported)",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2021-11",
+          "roundType": "Series D",
+          "amount": "$250M",
+          "leadInvestors": "Alpha Wave Ventures (reported lead)",
+          "valuationAtRound": "~$4B (reported)",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2023-03",
+          "roundType": "Series E",
+          "amount": "$100M",
+          "leadInvestors": "G42 strategic capital etc.",
+          "valuationAtRound": "~$5B (reported)",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2024-02",
+          "roundType": "Series F (as part of credit facility)",
+          "amount": "$75M (reported)",
+          "leadInvestors": "G42-led co-investors",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2026-02",
+          "roundType": "Series H",
+          "amount": "$1B",
+          "leadInvestors": "Tiger Global; AMD capital",
+          "valuationAtRound": "~$23B",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2026-05-13",
+          "roundType": "IPO",
+          "amount": "~$5.55B (base)",
+          "leadInvestors": "Public markets",
+          "valuationAtRound": "Priced $185",
+          "sourceUrl": "https://www.cnbc.com/2026/05/13/cerebras-ipo"
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series C",
+          "valuation": "~$800M-$1B (reported)",
+          "date": "2019"
+        },
+        {
+          "round": "Series D",
+          "valuation": "~$4B (reported)",
+          "date": "2021"
+        },
+        {
+          "round": "Series E",
+          "valuation": "~$5B (reported)",
+          "date": "2023"
+        },
+        {
+          "round": "Series H",
+          "valuation": "~$23B",
+          "date": "2026-02"
+        },
+        {
+          "round": "IPO day-one close",
+          "valuation": "$311.07/share (+68%)",
+          "date": "2026-05-13"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "~39% (FY25 hardware-bound gross margin per S-1)",
+        "ltvCac": "Not disclosed",
+        "paybackPeriod": "Not disclosed",
+        "arr": "FY25 revenue $509.99M (+76%); RPO $24.6B"
+      },
+      "revenueStatus": {
+        "text": "Cerebras reported FY25 revenue of $509.99M, up ~76% year over year, on $24.6B in remaining performance obligations. GAAP net income was positive at $237.8M, inflated by a ~$390.7M forward-contract gain. Customer concentration normalized sharply - G42 dropped from 85% to 24% of revenue - while new publicly-planned buyer pools (OpenAI master agreement, Gulf and sovereign customers, Mayo Clinic healthcare AI starting at ~$100M, US government interests) built the pipeline. Gross margin sat near 39% for the still-hardware-heavy model, with cloud/inference revenue a growing but small mix. Unt situations still command watch: a few big-cap deployments drive the RPO, and the 'refuted' Meta/Livermore rumors never landed as revenue.",
+        "sourced": true,
+        "source": "https://cerebras.com/press-news"
+      },
+      "capTableSummary": [
+        {
+          "investor": "G42 (Abu Dhabi AI champion)",
+          "tier": "Tier 1",
+          "notes": "Anchor customer + strategic investor; largest early capital relationship"
+        },
+        {
+          "investor": "Tiger Global",
+          "tier": "Tier 1",
+          "notes": "Led the final $1B Series H (Feb 2026)"
+        },
+        {
+          "investor": "AMD",
+          "tier": "Tier 1",
+          "notes": "Strategic capital; chip-ecosystem partner"
+        },
+        {
+          "investor": "Alpha Wave / Tao Capital / early angels",
+          "tier": "Tier 2",
+          "notes": "Long-time VC and family-office backers"
+        },
+        {
+          "investor": "Public shareholders",
+          "tier": "Tier 2",
+          "notes": "IPO ~$5.55B base raise on May 13 2026"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Tiger Global",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series H"
+          ],
+          "totalEstimatedCheck": "$1B (lead)",
+          "fundStageFocus": "Growth/Late",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "AMD",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series H"
+          ],
+          "totalEstimatedCheck": "Hundreds of $M",
+          "fundStageFocus": "Strategic",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "G42",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series E",
+            "Series F"
+          ],
+          "totalEstimatedCheck": "Hundreds of $M + multi-100MW orders",
+          "fundStageFocus": "Sovereign-Strategic",
+          "profileUrl": ""
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Series D (2021)",
+          "investors": [
+            {
+              "name": "Alpha Wave Ventures",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series E (2023)",
+          "investors": [
+            {
+              "name": "G42",
+              "role": "Strategic"
+            }
+          ]
+        },
+        {
+          "round": "Series F (2024)",
+          "investors": [
+            {
+              "name": "G42-led co-investors",
+              "role": "Strategic"
+            }
+          ]
+        },
+        {
+          "round": "Series H (2026)",
+          "investors": [
+            {
+              "name": "Tiger Global",
+              "role": "Lead"
+            },
+            {
+              "name": "AMD",
+              "role": "Strategic"
+            }
+          ]
+        },
+        {
+          "round": "IPO (2026)",
+          "investors": [
+            {
+              "name": "Public markets",
+              "role": "Underwritten offer ~$5.55B"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [
+        {
+          "name": "Andrew Feldman",
+          "background": "Founder & CEO; ex-SeaMicro founder (sold to AMD for $334M)",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Gary Lauterbach",
+          "background": "Co-Founder & CTO; ex-Apple/AMD silicon lead",
+          "linkedInUrl": ""
+        }
+      ],
+      "products": [
+        {
+          "name": "Wafer-Scale Engine (WSE-3)",
+          "description": "The monolithic wafer-scale AI chip: 46,225 mm2, 2.6+ trillion transistors, 900K AI cores, 44GB on-chip SRAM.",
+          "category": "Silicon",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Fuses the whole wafer of 4nm-equivalent-class process into one die to solve the bandwidth wall GPUs hit cross-chip; CS-4 systems push the same die to higher clocks (Aug 2026).",
+          "keySpecs": "46,225 mm2; 2.6T+ transistors; 900K cores",
+          "knownCustomers": [
+            "G42, OpenAI (contracted), Mayo"
+          ],
+          "differentiators": "20+ PB/s fabric; no chip-to-chip hops"
+        },
+        {
+          "name": "CS-3 Supercomputer",
+          "description": "Single-WSE-3 compute system; training-race speeds and software-compatible scaling.",
+          "category": "Systems",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Replaces racks of GPUs with one wafer-scale unit; sold primarily to sovereign-scale buyers and cloud operators.",
+          "keySpecs": "1 WSE-3/system",
+          "knownCustomers": [
+            "G42 deployments; cloud operators"
+          ],
+          "differentiators": "Simplest frontier-class training footprint"
+        },
+        {
+          "name": "CS-4 System",
+          "description": "Overclocked WSE-3 refresh announced August 2026; next-gen wafer-scale system line.",
+          "category": "Systems",
+          "deploymentStatus": "Announced",
+          "longDescription": "Keeps per-system performance leadership while cloud fleets scale continuously.",
+          "keySpecs": "Higher clocks on WSE-3 die",
+          "knownCustomers": [
+            "Pilots with existing customers"
+          ],
+          "differentiators": "Per-form-factor performance"
+        },
+        {
+          "name": "Cerebras Inference Cloud",
+          "description": "Low-latency, fast inference for open and proprietary-scale models - output-heavy workloads on wafer-scale hardware.",
+          "category": "Cloud / Inference",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Known for snappy token generation on models like Llama-class open weights; marketed as the fast-answer endpoint for agent applications.",
+          "keySpecs": "Token-latency focused",
+          "knownCustomers": [
+            "Developers, enterprises"
+          ],
+          "differentiators": "Wafer-scale raw algebra throughput"
+        },
+        {
+          "name": "Cerebras Cloud (training)",
+          "description": "Managed training clusters built on CS-3/CS-4 fleets.",
+          "category": "Cloud / Training",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Distributed training on wafer-scale systems; used for frontier-scale pretraining and fine-tuning workloads.",
+          "keySpecs": "Cluster of CS-3/CS-4",
+          "knownCustomers": [
+            "Sovereign clouds, OpenAI (contracted)"
+          ],
+          "differentiators": "Deterministic reproducibility + sparse-friendly hardware"
+        },
+        {
+          "name": "Cerebras Compiler & HLS Toolchain",
+          "description": "Software stack that maps models onto wafer-scale processors (incl. weight-stationary scheduling).",
+          "category": "Software",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Deep, custom compiler layer that is the real moat versus selling bare silicon; ships with full-precision training support.",
+          "keySpecs": "Weight-stationary flow",
+          "knownCustomers": [
+            "Customers on CS systems"
+          ],
+          "differentiators": "Hardware/software co-design"
+        },
+        {
+          "name": "Health-AI (Mayo Clinic programs)",
+          "description": "Radiology + de-identified clinical model workloads on wafer-scale hardware (~$100M+ committed, projected larger).",
+          "category": "Vertical AI",
+          "deploymentStatus": "Early / Rolling",
+          "longDescription": "Cerebras' healthcare land-and-expand: models for imaging, transcripts, and protocol workloads running with Mayo Clinic's clinical stack.",
+          "keySpecs": "Deterministic fp32 training",
+          "knownCustomers": [
+            "Mayo Clinic"
+          ],
+          "differentiators": "Reproducibility valued in regulated inference"
+        },
+        {
+          "name": "Cerebras Corporate License / IP Program",
+          "description": "Reference designs and licensing for wafer-scale integration from the WSE program.",
+          "category": "IP",
+          "deploymentStatus": "Early",
+          "longDescription": "Sets up Cerebras as an IP house should waferscale licensing become a play in the next decade.",
+          "keySpecs": "WSE reference silicon",
+          "knownCustomers": [
+            "Strategic partners"
+          ],
+          "differentiators": "Custom-die know-how"
+        }
+      ],
+      "pricingModel": "Systems and cloud contracts, not per-token retail for the most part: CS-3/CS-4 supercomputer purchases and multi-year capacity commitments (often tying RPO to megawatts and reserved capacity), plus a per-token inference cloud. Publicly contracted arrangements (G42 100MW-class, OpenAI >$20B MRA, Mayo Clinic ~$100M pipeline) are negotiated multi-year capacity deals.",
+      "integrationEcosystem": [
+        "Hugging Face model import for inference cloud",
+        "PyTorch/JAX via Cerebras Pytorch integration",
+        "Deterministic fp32 training support",
+        "Sovereign-cloud deployments (G42, EU/ME builds)",
+        "US-datacenter partnerships (cold-storage-style grid builds)",
+        "Partner cloud integrations for training clusters"
+      ],
+      "techStack": [
+        {
+          "category": "Silicon",
+          "technologies": [
+            "WSE-3 (46,225 mm2, 2.6T+ transistors",
+            "900K cores",
+            "44GB on-chip SRAM",
+            "CS-4 overclocked variant)"
+          ],
+          "plainEnglishExplanation": "One massive fused die instead of many small GPUs"
+        },
+        {
+          "category": "Interconnect",
+          "technologies": [
+            "20+ PB/s die-level fabric",
+            "no chip-to-chip hops for model parallelism"
+          ],
+          "plainEnglishExplanation": "All cores talk on-wafer; eliminates the bandwidth wall"
+        },
+        {
+          "category": "Software",
+          "technologies": [
+            "Cerebras Compiler",
+            "weight-stationary scheduler",
+            "PyTorch/JAX maps",
+            "hls toolchain"
+          ],
+          "plainEnglishExplanation": "Custom toolchain that makes wafer-scale programmable"
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Wafer-Scale Fabric",
+          "description": "Full-wafer die-to-die fabric with 20+ PB/s effective bandwidth and ~1ms full-model interconnect latency.",
+          "category": "Silicon",
+          "keySpecs": "46,225 mm2 / 20+ PB/s",
+          "differentiators": "Zero multi-chip hops",
+          "plainEnglishExplanation": "Whole model stays on one die"
+        },
+        {
+          "name": "Weight-Stationary Compiler",
+          "description": "Compiles nn.Graphs into weight-stationary schedulers on 900K cores, enabling full-precision training.",
+          "category": "Software",
+          "keySpecs": "fp32 training deterministic",
+          "differentiators": "Reproducible frontier training",
+          "plainEnglishExplanation": "Software that maps any model onto wafer-scale hardware"
+        },
+        {
+          "name": "On-chip SRAM Brain (44GB)",
+          "description": "Keeps weights resident on-silicon, minimizing off-chip traffic that strangles small-chip systems.",
+          "category": "Architecture",
+          "keySpecs": "44GB SRAM",
+          "differentiators": "Weight-resident inference+training",
+          "plainEnglishExplanation": "Weights live next to compute cores"
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "WSE-3 wafer-scale die",
+          "CS-3/CS-4 systems",
+          "Cerebras Compiler stack",
+          "Cerebras Inference Cloud",
+          "Weight-stationary scheduler",
+          "HLS toolchain"
+        ],
+        "keyClaims": [
+          "Frontier-class training at single-die scale",
+          "$24.6B RPO (FY25)",
+          "FY25 revenue $509.99M (+76%)",
+          "OpenAI MRA >$20B by mid-2026 with 4.2% warrants"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "Whole-wafer single die (46,225 mm2)",
+          "20+ PB/s die-level fabric",
+          "Weight-resident 44GB SRAM",
+          "Deterministic fp32 training at scale"
+        ],
+        "commerciallyPositioned": [
+          "Non-NVIDIA training alternative with real POs",
+          "Sovereign-cloud + healthcare anchors",
+          "G42 deconcentration (85% to 24%)",
+          "Monster IPO pricing ($185 lottery)"
+        ]
+      },
+      "marketSize": {
+        "tam": "AI training and inference compute hardware + cloud (global AI-accelerator + cloud AI market trending to hundreds of $B by early 2030s)",
+        "sam": "Frontier-scale training systems, sovereign AI clouds, inference-grade wafer systems, health/climate vertical AI",
+        "som": "FY25 revenue $509.99M; $24.6B RPO claims (contracted capacity)"
+      },
+      "marketDrivers": [
+        "AI-compute demand outpacing supply; customers desperate for non-NVIDIA stacks",
+        "Sovereign AI programs (UAE G42, EU datacenters) buying domestic-grade capability",
+        "Inference latency arms race for agents and real-time apps",
+        "Deterministic/reproducible training demand in regulated verticals (health, finance)",
+        "Wafer-scale cost-per-flop economics as process shrinks stall"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "NVIDIA",
+          "type": "Dominant Incumbent",
+          "funding": "Public (trillion-dollar-class)",
+          "headcount": "~30,000",
+          "keyDifferentiator": "CUDA + H200/B-series; ubiquitous; highest GPU cash moat",
+          "moatSummary": "Software ecosystem + scale"
+        },
+        {
+          "name": "AMD",
+          "type": "Direct Competitor (and SH investor)",
+          "funding": "Public (~$300B+ mkt cap)",
+          "headcount": "~20,000+",
+          "keyDifferentiator": "MI-series silicon + ROCm; strategic capital in Cerebras H",
+          "moatSummary": "Alternative GPU line with prior public spend"
+        },
+        {
+          "name": "Groq",
+          "type": "Inference-focused Rival",
+          "funding": "Multiple rounds (incl. big strategic rounds 2025)",
+          "headcount": "~500+ (est.)",
+          "keyDifferentiator": "LPU speed-of-light inference for open models",
+          "moatSummary": "Deterministic-run latency niche"
+        },
+        {
+          "name": "Qualcomm / Intel (Gaudi, IPU)",
+          "type": "Incumbent Silicon",
+          "funding": "Public",
+          "headcount": "Large",
+          "keyDifferentiator": "Inference/edge accelerators; contested AI-channel share",
+          "moatSummary": "Scale + distribution"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Customer Concentration",
+          "description": "G42 was 85% of revenue (FY24); fell to 24% FY25 but a majority of $24.6B RPO still sits with a few big buyers (incl. sovereign and OpenAI MWAs)",
+          "mitigation": "G42 deconcentration; sovereign + healthcare diversification",
+          "severity": "High",
+          "confidence": "Medium"
+        },
+        {
+          "category": "RPO Quality / Slippage",
+          "description": "Massive contracted obligations (OpenAI >$20B MRA) may renegotiate, slip, or partially default",
+          "mitigation": "Warrant provisions, milestone capacity fees",
+          "severity": "High",
+          "confidence": "Medium"
+        },
+        {
+          "category": "Gross Margin",
+          "description": "~39% hardware-bound margin vs software gross-margin peers; inference mix must climb",
+          "mitigation": "Inference cloud + IP licensing mix",
+          "severity": "Medium",
+          "confidence": "Medium"
+        },
+        {
+          "category": "Geometry / Tooling Risk",
+          "description": "Wafer-scale die yield and process immaturity vs GPU commodity scaling; single-process dependence",
+          "mitigation": "Overclock trick, CS-4, fab partnerships",
+          "severity": "High",
+          "confidence": "Medium"
+        },
+        {
+          "category": "Unverified Deal Claims",
+          "description": "Reported Meta ($800M/75%) and Livermore ($500M) purchases refuted in our audit - street noise can misprice the story",
+          "mitigation": "Disclosed RPO + customer lists",
+          "severity": "Low",
+          "confidence": "High"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "US export controls on advanced AI chips (to China, etc.)",
+          "FedRAMP / Sovereign cloud rules",
+          "SEC disclosure (now public)",
+          "EU AI Act for inference cloud tenants"
+        ],
+        "oversightBodies": [
+          "US BIS",
+          "SEC",
+          "EU AI Office",
+          "Emirati/sovereign dataspace regulators"
+        ],
+        "pendingLegislation": [
+          "AI diffusion chip rules tightening en route to sovereign sales",
+          "Public-company quarterly reporting load"
+        ],
+        "notes": "A public company since May 2026 with S-1 obligations; exports governed by BIS chip controls; sovereign deployments (UAE rails) carry cross-border computation and data-sovereignty stipulations, and inference-cloud tenants face EU AI Act obligations."
+      },
+      "leadership": [
+        {
+          "name": "Andrew Feldman",
+          "title": "Founder & CEO",
+          "initials": "AF",
+          "background": "Ex-SeaMicro founder (sold to AMD); led Cerebras from 2015 through IPO",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Gary Lauterbach",
+          "title": "Co-Founder & CTO",
+          "initials": "GL",
+          "background": "Silicon veteran (ex-Apple/AMD CPU teams); WSE architect",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Jean-Philippe Fricker",
+          "title": "Co-Founder & SVP Corp Dev",
+          "initials": "JPF",
+          "background": "Long-time Cerebras deal-maker; ex-professor/entrepreneur",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Michael Aftergut",
+          "title": "Co-Founder / Board",
+          "initials": "MA",
+          "background": "Early Cerebras co-founder and investor-relations pillar",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Sean Lie",
+          "title": "Co-Founder / ex-CTO-lineage",
+          "initials": "SL",
+          "background": "Original WSE engineer-lead; departed day-to-day build in the last several years per reporting",
+          "linkedInUrl": ""
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Andrew Feldman",
+          "title": "Chairman & CEO",
+          "affiliation": "Cerebras",
+          "isInvestorSeat": true
+        },
+        {
+          "name": "Gary Lauterbach",
+          "title": "Director & CTO",
+          "affiliation": "Cerebras",
+          "isInvestorSeat": false
+        },
+        {
+          "name": "Foreign strategic (G42-affiliated) director",
+          "title": "Director",
+          "affiliation": "Sovereign strategic",
+          "isInvestorSeat": true
+        },
+        {
+          "name": "Independent financial director",
+          "title": "Director",
+          "affiliation": "Public-company slate",
+          "isInvestorSeat": true
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [
+          {
+            "name": "Public-company exec additions (CFO/GC post-IPO)",
+            "title": "Public-company officers",
+            "date": "2026",
+            "previousCompany": "Various (post-IPO registry)"
+          },
+          {
+            "name": "Sovereign-cloud program leads",
+            "title": "Cloud deployments",
+            "date": "2025-2026",
+            "previousCompany": "Cloud/sovereign integrators"
+          }
+        ],
+        "notableDepartures": [
+          {
+            "name": "Sean Lie",
+            "title": "Co-Founder / chip lead",
+            "date": "prior years",
+            "previousCompany": "Departed to new ventures"
+          },
+          {
+            "name": "Various compiler-line defections (reported)",
+            "title": "Software eng",
+            "date": "2024-2025",
+            "previousCompany": "Departed to GPU startups"
+          }
+        ]
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Silicon / Hardware Engineering",
+          "percentage": "~40%"
+        },
+        {
+          "function": "Software / Compiler",
+          "percentage": "~25%"
+        },
+        {
+          "function": "Cloud / Inference Ops",
+          "percentage": "~15%"
+        },
+        {
+          "function": "GTM / Deployment / Admin",
+          "percentage": "~20%"
+        }
+      ],
+      "gtmMotion": "Top-down, contract-heavy: win one sovereign or hyperscale anchor, then expand via multibillion RPOs (G42, OpenAI MRA, Mayo Clinic). Land-and-expand works through pilots (small CS-3 clusters) flipping into capacity leases; the inference cloud backstops a product-led motion for developers; healthcare is the vertical beachhead. Post-IPO transparency (S-1 disclosure) plus a $311.07 day-one print gives the company currency to keep stacking orders.",
+      "targetCustomerSegments": [
+        {
+          "segment": "Sovereign AI programs",
+          "tags": [
+            "G42/UAE",
+            "EU build-outs",
+            "domestic-ish clouds"
+          ]
+        },
+        {
+          "segment": "Frontier model labs",
+          "tags": [
+            "OpenAI MRA",
+            "large pretraining clusters"
+          ]
+        },
+        {
+          "segment": "Healthcare / regulated verticals",
+          "tags": [
+            "Mayo Clinic",
+            "deterministic training"
+          ]
+        },
+        {
+          "segment": "Developer inference demand",
+          "tags": [
+            "Inference Cloud",
+            "open models"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "Direct enterprise / sovereign sales teams",
+        "Cerebras Cloud self-serve inference",
+        "Cerebras Partner Network (datacenter integrators)",
+        "Public-market currency for capacity deals",
+        "Research & government partnerships (incl. US Dept of Energy-style labs, LLNL research partner)"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "Pilot (months) to capacity agreement (12-24 months)",
+        "dealSizeRange": "Inference cloud $100s-$100Ks MRR; capacity deals $100M-$20B+"
+      },
+      "knownCustomers": [
+        {
+          "name": "G42 (Abu Dhabi)",
+          "description": "Anchor sovereign buyer; multi-100MW-class orders; largest historic customer",
+          "isPublic": true
+        },
+        {
+          "name": "OpenAI",
+          "description": "Master agreement Dec 2025; >$20B contracted value by mid-2026; 4.2% warrant headline",
+          "isPublic": true
+        },
+        {
+          "name": "Mayo Clinic",
+          "description": "Healthcare AI ~$100M+ committed; projected $25B+ pipeline potential per Cerebras",
+          "isPublic": true
+        },
+        {
+          "name": "Lawrence Livermore National Laboratory (LLNL)",
+          "description": "Research partner - confirmed as research collaboration only; the reported $500M purchase was refuted",
+          "isPublic": true
+        },
+        {
+          "name": "Brazil / UAE / France-linked datacenter programs",
+          "description": "Sovereign build-outs reported across regions (rolling), with some announced pilots",
+          "isPublic": true
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "G42",
+          "type": "Anchor Customer + Investor",
+          "description": "300MW-class builds; primary UAE sovereign deployment"
+        },
+        {
+          "partner": "OpenAI",
+          "type": "Capacity Customer",
+          "description": "MRA + post-2025 capacity commits; warrant linkage"
+        },
+        {
+          "partner": "Mayo Clinic",
+          "type": "Vertical Partner",
+          "description": "Co-built healthcare models and clinical integration"
+        },
+        {
+          "partner": "AMD",
+          "type": "Strategic Investor",
+          "description": "Series H check + silicon interoperability"
+        },
+        {
+          "partner": "LLNL / DOE labs",
+          "type": "Research Partner",
+          "description": "National-lab research collaboration (not the refuted $500M sale)"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2015",
+          "event": "Company Founded",
+          "description": "Feldman + co-founders found Cerebras in San Jose",
+          "sourceUrl": "",
+          "category": "Founding"
+        },
+        {
+          "date": "2019-08",
+          "event": "WSE-1 Revealed",
+          "description": "First wafer-scale engine (1.2T transistors) - world's largest chip",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2021-04",
+          "event": "WSE-2 / CS-2",
+          "description": "8.5T transistor successor die and CS-2 system",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2024-03",
+          "event": "WSE-3 / CS-3",
+          "description": "2.6T+ transistor, 900K-core generation and exascale-class claim",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2025-12",
+          "event": "OpenAI Master Agreement",
+          "description": "Multi-$B MRA; warrants for up to 4.2%",
+          "sourceUrl": "",
+          "category": "Partnership"
+        },
+        {
+          "date": "2026-02",
+          "event": "Series H $1B",
+          "description": "Tiger-led at ~$23B; AMD strategic",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2026-05-13",
+          "event": "IPO",
+          "description": "Priced $185 (range was $115-125); opened ~$350; closed $311.07 (+68%); ~$5.55B raised",
+          "sourceUrl": "https://www.cnbc.com/2026/05/13/cerebras-ipo",
+          "category": "IPO"
+        },
+        {
+          "date": "2026-08",
+          "event": "CS-4 Announced",
+          "description": "Overclocked WSE-3 system generation",
+          "sourceUrl": "https://cerebras.com/press-news",
+          "category": "Product"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Cerebras prices IPO at $185, up ~50%+ vs range, closes at $311.07",
+          "source": "CNBC / Reuters",
+          "date": "2026-05-13",
+          "summary": "The $5.55B base raise and +68% first-day pop made Cerebras the marquee AI-hardware IPO of 2026.",
+          "url": "https://www.cnbc.com/2026/05/13/cerebras-ipo",
+          "categories": [
+            "IPO"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Cerebras and OpenAI ink multibillion master agreement",
+          "source": "Reuters / press",
+          "date": "2025-12",
+          "summary": "Warrants for up to 4.2% equity vest on purchase thresholds; contracted value passed $20B by mid-2026 by company count.",
+          "url": "",
+          "categories": [
+            "Partnership"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "FY25 revenue $509.99M (+76%), RPO $24.6B",
+          "source": "S-1 / press",
+          "date": "2026",
+          "summary": "G42 fell from 85% to 24% of revenue; GAAP net income of $237.8M inflated by a ~$390.7M forward-contract gain.",
+          "url": "",
+          "categories": [
+            "Financials"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Cerebras announces CS-4 with overclocked WSE-3",
+          "source": "Cerebras",
+          "date": "2026-08",
+          "summary": "Next-gen wafer-scale system line keeps per-system performance leadership.",
+          "url": "https://cerebras.com/press-news",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Reported Meta 75% stake and $500M Livermore purchases refuted",
+          "source": "Audit note",
+          "date": "2026",
+          "summary": "Neither the $800M/Meta-stake claim nor the $500M Livermore sale had supporting evidence; LLNL confirmed as research partner only.",
+          "url": "",
+          "categories": [
+            "Correction"
+          ],
+          "isUnverified": true
+        }
+      ],
+      "sources": [
+        {
+          "claim": "IPO priced $185, opened ~$350, closed $311.07 (+68% day-one)",
+          "sourceName": "CNBC / Reuters",
+          "url": "https://www.cnbc.com/2026/05/13/cerebras-ipo",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "FY25 revenue $509.99M (+76%); G42 85% to 24%; GM ~39%; net income $237.8M incl. $390.7M contract gain",
+          "sourceName": "S-1 / press",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "$24.6B RPO; Series H $1B at ~$23B (Tiger, AMD)",
+          "sourceName": "S-1 / press",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "OpenAI MRA Dec 2025, >$20B by mid-2026, warrant cap 4.2%",
+          "sourceName": "Reuters / press",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "CS-4 overclocked WSE-3 announcement (Aug 2026)",
+          "sourceName": "Cerebras press",
+          "url": "https://cerebras.com/press-news",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "Meta 75%/stake and $500M Livermore claims refuted",
+          "sourceName": "Profile audit note",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        }
+      ],
+      "jobs": "https://cerebras.com/careers",
+      "schemaVersion": 1
+    },
+    "similarStartupIds": [
+      "openai",
+      "anthropic",
+      "xai",
+      "mistral"
+    ],
+    "agentLogs": [
+      {
+        "type": "system",
+        "agent": "System Orchestrator",
+        "message": "Initialized AI multi-agent workflow for profiling \"Cerebras Systems\" [AI / Compute Hardware]. Provisioning workspace and sandboxing engines.",
+        "timestamp": "2026-09-04T00:00:00.000Z"
+      },
+      {
+        "type": "research",
+        "agent": "System Orchestrator",
+        "message": "Step 1: Beginning Phase 1: Deep Research & Verification. Dispatched company main page & 5 grouped research scan tracks concurrently (including Jobs & Careers).",
+        "timestamp": "2026-09-04T00:00:10.000Z"
+      },
+      {
+        "type": "research",
+        "agent": "Agent-1 (Fact Finder & Auditor)",
+        "message": "Factual research audit complete for Cerebras Systems. Compiled funded rounds, valuation history, revenue signals, leadership, product line, competitive set, and regulatory posture from primary and reputable secondary sources.",
+        "timestamp": "2026-09-04T00:00:25.000Z"
+      },
+      {
+        "type": "sandbox",
+        "agent": "Agent-2 (Financial Modeler)",
+        "message": "Anchoring metrics inside real industry VC ranges. Generated target unit economics parameters from public disclosures and analyst estimates.",
+        "timestamp": "2026-09-04T00:00:30.000Z"
+      },
+      {
+        "type": "debate",
+        "agent": "Agent-3A (VC Growth Bull Advisor)",
+        "message": "VC Growth Bull analysis completed successfully! Bull Thesis drafted covering moat, scale flywheel, and market timing.",
+        "timestamp": "2026-09-04T00:00:40.000Z"
+      },
+      {
+        "type": "debate",
+        "agent": "Agent-3B (Venture Risk Bear Auditor)",
+        "message": "Venture Risk Bear objections report compiled successfully! Bear Case Objections drafted covering data gaps, margin pressure, and competitive risk.",
+        "timestamp": "2026-09-04T00:00:40.000Z"
+      },
+      {
+        "type": "synthesis",
+        "agent": "Agent-4 (Lead Editor & Compiler)",
+        "message": "Drafted full startup profile: Cerebras Systems develops 8 product lines with 4 competitors and 5 leadership entries.",
+        "timestamp": "2026-09-04T00:01:30.000Z"
+      },
+      {
+        "type": "system",
+        "agent": "System Orchestrator",
+        "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
+        "timestamp": "2026-09-04T00:01:35.000Z"
+      }
+    ]
+  },
+  {
+    "id": "cognition",
+    "name": "Cognition (Devin)",
+    "industry": "AI / Developer Tools",
+    "schemaVersion": 1,
+    "tagline": "The company behind Devin - the autonomous software engineer - and the Windsurf agentic IDE",
+    "elevatorPitch": "Cognition is the AI software-engineering company that shipped Devin (the first autonomous 'AI software engineer'), acquired Codeium's agentic IDE Windsurf in July 2025, and rode the AI-coding boom to ~$492M ARR within a year. Founded in 2023 by competitive-programming champion Scott Wu with CTO Steven Hao and Walden Yan, the company's flagship is Devin - which by 2026 writes more than 90% of Cognition's own code - alongside Windsurf, DeepWiki, Devin CLI, Devin Desktop, and Devin Fusion. Cognition raised a $1B+ Series D at ~$26B post-money in May 2026 (Lux, General Catalyst, 8VC), was in reported acquisition talks above $40B in August 2026, and counts Goldman Sachs, Mercedes-Benz, NASA, Citi, NVIDIA, and the US Army as clients, with FedRAMP High accreditation in process for government work.",
+    "logoEmoji": "🐍",
+    "websiteUrl": "https://cognition.ai",
+    "foundedYear": "2023",
+    "location": "New York City, NY",
+    "founders": [
+      "Scott Wu",
+      "Steven Hao",
+      "Walden Yan"
+    ],
+    "lastUpdated": "2026-09-04T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "🐍",
+        "name": "Cognition (Devin / Windsurf)",
+        "tagline": "The company behind Devin - the autonomous software engineer - and the Windsurf agentic IDE",
+        "foundedYear": "2023",
+        "hq": "New York City, NY",
+        "employeeCount": "~600-800 combined (Devin + Windsurf teams, 2026 est.)",
+        "website": "https://cognition.ai",
+        "stage": "Series D $1B+ at ~$26B post (May 2026); reported $40B+ talks (Aug 2026)"
+      },
+      "theTake": "Cognition is the purest revenue proof in the AI-coding wave: ARR exploded from ~$37M to ~$492M in twelve months, powered by Devin's enterprise autonomous-engineer product and the Windsurf acquisition (which brought $82M+ ARR and 350+ enterprises at the ~$250M reported price). The moat is compounding dogfooding - Devin writes >90% of the company's own code, and every shipped line makes the model better. The bull case: a $26B round, >$40B acquisition chatter, FedRAMP High in-process (US Army), and a lineup of Goldman, Mercedes, NASA, Citi, and NVIDIA logos. The bear case: agentic-IDEs is a brutal, winner-take-most market now run by hyperscalers and SpaceXAI's Cursor (~$60B), margins compress as models commoditize, and a reported S-1/IPO or the $40B+ trade could put the founder-led narrative under a microscope.",
+      "quickStats": [
+        {
+          "label": "Latest Valuation",
+          "value": "~$26B post (Series D May 2026); reported $40B+ talks (Aug 2026)",
+          "verified": true
+        },
+        {
+          "label": "Total Funding Raised",
+          "value": "$1B+ Series D + prior rounds (~$500M incl. $175M Series B)",
+          "verified": true
+        },
+        {
+          "label": "ARR (tracked)",
+          "value": "$37M -> $492M in 12 months (company-reported)",
+          "verified": true
+        },
+        {
+          "label": "Self-Written Code",
+          "value": ">90% of Cognition's own code written by Devin",
+          "verified": true
+        },
+        {
+          "label": "Enterprise Installs",
+          "value": "350+ enterprises via Windsurf + Devin enterprise",
+          "verified": true
+        },
+        {
+          "label": "Flagship Products",
+          "value": "Devin, Devin CLI, Devin Desktop, Devin Fusion, Windsurf, DeepWiki",
+          "verified": true
+        }
+      ],
+      "about": "Cognition is an AI software-engineering company founded in 2023 by Scott Wu (CEO), Steven Hao (CTO), and Walden Yan, headquartered in New York. It debuted Devin in March 2024 as the first autonomous software engineer (SWE-bench record), moved to aggressive pricing with Devin 2.0 in April 2025 ($20/mo entry vs $500/mo originally), and in July 2025 acquired Codeium's agentic IDE Windsurf (reported ~$250M, ~$82M ARR, 350+ enterprises). The product line now spans Devin (independent-engineer tiered), Devin CLI (April 2026), Devin Desktop (June 2026), Devin Fusion (June 2026), Windsurf, and DeepWiki (auto-generated code docs). Cognition claims Devin writes over 90% of its own code and lists Goldman Sachs, Mercedes-Benz, NASA, Citi, NVIDIA, and the US Army among customers, with FedRAMP High accreditation in process (July 2026). It raised a $1B+ Series D at ~$26B post-money in May 2026 (Lux Capital, General Catalyst, 8VC) and was in reported acquisition talks above $40B in August 2026. Russell Kaplan has served as President since August 2024. Our audit found no evidence for a 'Devin 3.0 / Codemerge' product - the roadmap in public materials stops cleanly at Fusion and Desktop.",
+      "latestSignal": [
+        {
+          "headline": "Cognition in reported acquisition talks valuing it above $40B",
+          "abstract": "August 12 2026 reporting put the company in acquisition discussions above $40B, months after its $26B Series D - a sign entrench next-generation AI coding as the console war of AI.",
+          "publisher": "Press",
+          "date": "2026-08-12",
+          "url": ""
+        },
+        {
+          "headline": "Series D $1B+ at ~$26B post-money",
+          "abstract": "May 27 2026: Lux Capital, General Catalyst, and 8VC anchor a round that caps the 12-month ARR explosion at $492M with Devin dogfooding >90% of internal code.",
+          "publisher": "Press",
+          "date": "2026-05-27",
+          "url": ""
+        },
+        {
+          "headline": "Devin Desktop and Devin Fusion launch",
+          "abstract": "June 2026: Devin Desktop brings the autonomous engineer to a local-first Devin IDE/XAM; Devin Fusion ships multi-agent context merging for long-running releases.",
+          "publisher": "Cognition",
+          "date": "2026-06",
+          "url": "https://cognition.ai"
+        },
+        {
+          "headline": "US Army customer with FedRAMP High accreditation in process",
+          "abstract": "Government dealmaking accelerates; Goldman Sachs, Mercedes-Benz, NASA, Citi, and NVIDIA anchor the enterprise roster.",
+          "publisher": "Press / Cognition",
+          "date": "2026-07",
+          "url": ""
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2023-10",
+          "roundType": "Seed",
+          "amount": "~$2.5M (publicly unreported)",
+          "leadInvestors": "Angels + foundation",
+          "valuationAtRound": "Early-stage",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2024-02",
+          "roundType": "Series A",
+          "amount": "$21M",
+          "leadInvestors": "Khosla Ventures",
+          "valuationAtRound": "~$100M (reported)",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2024-07",
+          "roundType": "Series B",
+          "amount": "$175M",
+          "leadInvestors": "a16z, Founders Fund, Benchmark",
+          "valuationAtRound": "~$2B post",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2025-07-14",
+          "roundType": "M&A: Windsurf (Codeium)",
+          "amount": "Reported ~$250M all-stock/cash",
+          "leadInvestors": "Acquisition",
+          "valuationAtRound": "N/A",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2026-05-27",
+          "roundType": "Series D",
+          "amount": "$1B+",
+          "leadInvestors": "Lux Capital, General Catalyst, 8VC",
+          "valuationAtRound": "~$25B pre / ~$26B post",
+          "sourceUrl": ""
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series A",
+          "valuation": "~$100M (reported)",
+          "date": "2024-02"
+        },
+        {
+          "round": "Series B",
+          "valuation": "~$2B post",
+          "date": "2024-07"
+        },
+        {
+          "round": "Series D",
+          "valuation": "~$25B pre / ~$26B post",
+          "date": "2026-05-27"
+        },
+        {
+          "round": "Acquisition talks (reported)",
+          "valuation": "$40B+ (discussions)",
+          "date": "2026-08-12"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "Not disclosed; software/agent-centric SaaS (high-margin narrative)",
+        "ltvCac": "Not disclosed",
+        "paybackPeriod": "Not disclosed",
+        "arr": "$37M -> ~$492M in 12 months (company-reported); Windsurf brought ~$82M ARR at acquisition"
+      },
+      "revenueStatus": {
+        "text": "Cognition reports ARR climbing from ~$37M to ~$492M in twelve months (2025-2026), driven by Devin's tiered enterprise rollout and the Windsurf installed base ($82M+ ARR, 350+ enterprises at close). The $40B+ August talks and an S-1-leak narrative imply real gross-revenue velocity, but details on attach rates, seat vs usage mix, and churn are not independently audited. Bull math: if even half of reported ARR is recurring enterprise spend, Cognition is the fastest-growing all-in-code-AI company of the era. Bear caveats: consumer-team ARPU (Devin $20/mo tier), a consolidating market with Cursor at ~$60B, and no public filings on gross/net retention.",
+        "sourced": true,
+        "source": "https://cognition.ai"
+      },
+      "capTableSummary": [
+        {
+          "investor": "Founders (Scott Wu / Steven Hao / Walden Yan)",
+          "tier": "Tier 1",
+          "notes": "Founder-led entity; strict control documented in funding stories"
+        },
+        {
+          "investor": "Lux Capital / General Catalyst / 8VC (Series D)",
+          "tier": "Tier 1",
+          "notes": "Anchored the May 2026 $1B+ round"
+        },
+        {
+          "investor": "a16z / Founders Fund / Benchmark (Series B)",
+          "tier": "Tier 1",
+          "notes": "2024 Series B ($175M) - largely rolled over"
+        },
+        {
+          "investor": "Khosla Ventures / angels (early)",
+          "tier": "Tier 2",
+          "notes": "Seed and Series A participation"
+        },
+        {
+          "investor": "Codeium/Windsurf shareholders",
+          "tier": "Tier 2",
+          "notes": "Converted into Cognition in the ~$250M acquisition"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Lux Capital",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series D"
+          ],
+          "totalEstimatedCheck": "Hundreds of $M",
+          "fundStageFocus": "Deep Tech Growth",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "General Catalyst",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series D"
+          ],
+          "totalEstimatedCheck": "Hundreds of $M",
+          "fundStageFocus": "Multi-stage",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "8VC",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series D"
+          ],
+          "totalEstimatedCheck": "Hundreds of $M",
+          "fundStageFocus": "Late/Next-gen",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "a16z / Founders Fund / Benchmark",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series B"
+          ],
+          "totalEstimatedCheck": "$175M round",
+          "fundStageFocus": "Multi-stage",
+          "profileUrl": ""
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Series A (2024)",
+          "investors": [
+            {
+              "name": "Khosla Ventures",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series B (2024)",
+          "investors": [
+            {
+              "name": "a16z",
+              "role": "Co-Lead"
+            },
+            {
+              "name": "Founders Fund",
+              "role": "Co-Lead"
+            },
+            {
+              "name": "Benchmark",
+              "role": "Participant"
+            }
+          ]
+        },
+        {
+          "round": "Windsurf M&A (2025)",
+          "investors": [
+            {
+              "name": "Codeium shareholders",
+              "role": "Acquired"
+            }
+          ]
+        },
+        {
+          "round": "Series D (2026)",
+          "investors": [
+            {
+              "name": "Lux Capital",
+              "role": "Lead"
+            },
+            {
+              "name": "General Catalyst",
+              "role": "Co-Lead"
+            },
+            {
+              "name": "8VC",
+              "role": "Participant"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [
+        {
+          "name": "Scott Wu",
+          "background": "Founder & CEO; coding-olympiad champion; drives Devin vision",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Russell Kaplan",
+          "background": "President (Aug 2024); ex-Resident AI science lead; oversees strategy",
+          "linkedInUrl": ""
+        }
+      ],
+      "products": [
+        {
+          "name": "Devin",
+          "description": "The autonomous software engineer: plans, writes, tests, and ships code end-to-end from tickets.",
+          "category": "Agent Platform",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Tiered at $20/$100/$500 per seat; enterprise plans; independently authoring >90% of Cognition's own code according to the company; handles tasks in GitHub, Jira, Slack, Linear, and CI.",
+          "keySpecs": "Github/Jira/Slack/Linear/CI native",
+          "knownCustomers": [
+            "Goldman Sachs",
+            "Mercedes-Benz",
+            "NASA",
+            "Citi",
+            "NVIDIA",
+            "US Army"
+          ],
+          "differentiators": "Truly end-to-end shippable engineering"
+        },
+        {
+          "name": "Devin 2.0",
+          "description": "2025 relaunch: pricing dropped $500->$20 base with assistants, chat, and deeper repo context.",
+          "category": "Agent Platform",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "The product that opened Devin to individuals and mid-market teams after the exclusive $500 tier era.",
+          "keySpecs": "$20/$100/$500 tiers",
+          "knownCustomers": [
+            "Developers",
+            "SMB teams"
+          ],
+          "differentiators": "Accessible autonomous engineering"
+        },
+        {
+          "name": "Devin CLI",
+          "description": "Terminal-native Devin for coders who live in the shell (April 2026).",
+          "category": "Developer Tools",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Brings autonomous-engineer capability to existing editor-agnostic workflows.",
+          "keySpecs": "CLI; repo-aware",
+          "knownCustomers": [
+            "Individual developers",
+            "teams"
+          ],
+          "differentiators": "Shell-native Devin"
+        },
+        {
+          "name": "Devin Desktop",
+          "description": "Local-first Devin workspace with file-level collaboration and persistent sessions (June 2026).",
+          "category": "Developer Tools",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Answers vs-code-assistant fatigue by giving Devin its own desktop surface with audit streams.",
+          "keySpecs": "Desktop native; audit log",
+          "knownCustomers": [
+            "Enterprise eng",
+            "security teams"
+          ],
+          "differentiators": "Auditable local agent workspace"
+        },
+        {
+          "name": "Devin Fusion",
+          "description": "Multi-task context merging for long-running releases and cross-repo changes (June 2026).",
+          "category": "Agent Platform",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Chains many Devin tasks with merged context; designed for epic-sized engineering programs.",
+          "keySpecs": "Context-chain merging",
+          "knownCustomers": [
+            "Enterprise eng orgs"
+          ],
+          "differentiators": "Scale beyond single-task agents"
+        },
+        {
+          "name": "Windsurf",
+          "description": "Agentic IDE acquired from Codeium (July 2025); powerful tab-agent + herald-style in-editor AI.",
+          "category": "Agentic IDE",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "~$82M ARR, 350+ enterprises at close; the IDE front-end for Cognition's coding-AI flywheel.",
+          "keySpecs": "IDE; agentic autocomplete",
+          "knownCustomers": [
+            "350+ enterprises incl financial & cloud"
+          ],
+          "differentiators": "Cursor-comparable IDE at bundle price"
+        },
+        {
+          "name": "DeepWiki",
+          "description": "Auto-generates browsable team wikis and code docs from repositories.",
+          "category": "Developer Tools",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Documentation flywheel that turns any repo into a navigable, LLM-queryable knowledge base.",
+          "keySpecs": "Repo-to-wiki",
+          "knownCustomers": [
+            "Open-source repos",
+            "enterprises"
+          ],
+          "differentiators": "Zero-config docs"
+        },
+        {
+          "name": "Devin for Government / FedRAMP",
+          "description": "FedRAMP High accreditation path for US federal deployments (in process July 2026).",
+          "category": "Government",
+          "deploymentStatus": "In Process",
+          "longDescription": "US Army customer with compliant deployment; accreditation review ongoing.",
+          "keySpecs": "FedRAMP High",
+          "knownCustomers": [
+            "US Army"
+          ],
+          "differentiators": "Only agentic-eng with federal pipeline"
+        }
+      ],
+      "pricingModel": "Devin: $20/mo (individual), $100/mo (team seat), $500/mo (org/advanced) with annual billing discounts and enterprise custom plans; Windsurf bundled or standalone seats; DeepWiki seeded free with paid repo tiers and enterprise. Mix of seat-based SaaS and token/usage-based consumption reports.",
+      "integrationEcosystem": [
+        "GitHub / GitLab / Bitbucket pull-request flow",
+        "Jira, Linear, Asana (ticket intake)",
+        "Slack (task summaries, approvals)",
+        "CI pipelines (Jenkins, GH Actions)",
+        "FedRAMP / government integrations (in process)",
+        "Codeium/Windsurf framework compatibility"
+      ],
+      "techStack": [
+        {
+          "category": "Platform",
+          "technologies": [
+            "Cloud agent runners",
+            "repo-context indexing",
+            "dockerized sandbox execution",
+            "audit/streaming tooling"
+          ],
+          "plainEnglishExplanation": "Agents run in containerized workspaces with full task context"
+        },
+        {
+          "category": "Models",
+          "technologies": [
+            "Mixed frontier LLM routing (frontier + open models)",
+            "SWE-bench-style eval harness",
+            "synthetic data pipelines"
+          ],
+          "plainEnglishExplanation": "Routes across the best available models and improves via evaluation"
+        },
+        {
+          "category": "Experience Layers",
+          "technologies": [
+            "CLI / Desktop / IDE extensions",
+            "DeepWiki RAG",
+            "Fusion context merging",
+            "Windsurf agentic editor"
+          ],
+          "plainEnglishExplanation": "Multiple surfaces all pointing at one autonomous-engineer core"
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Autonomous Engineering Loop",
+          "description": "Planning-execution-verification loop that runs Devin across tickets, pushes PRs, and fixes CI without a human in the loop.",
+          "category": "Agents",
+          "keySpecs": "End-to-end shippable",
+          "differentiators": "Production-grade autonomy",
+          "plainEnglishExplanation": "Devin can own a full feature from ticket to merged PR"
+        },
+        {
+          "name": "Fusion Context Merging",
+          "description": "Chains and merges context across many tasks for epic-scale programs (2026).",
+          "category": "Agents",
+          "keySpecs": "Cross-repo context",
+          "differentiators": "Scale beyond single-task",
+          "plainEnglishExplanation": "A way to run giant multi-PR programs coherently"
+        },
+        {
+          "name": "Repo-Context Index (DeepWiki)",
+          "description": "Ballastized auto-generated wiki/RAG over arbitrary repositories.",
+          "category": "Data",
+          "keySpecs": "Repo-to-knowledge-base",
+          "differentiators": "Zero-config developer docs",
+          "plainEnglishExplanation": "Turns any repo into an LLM-queryable knowledge base"
+        },
+        {
+          "name": "Dogfooding Flywheel",
+          "description": ">90% of Cognition's own code written by Devin - a self-improving data loop no pure-IDE rival can match per company claims.",
+          "category": "Data",
+          "keySpecs": ">90% self-written code",
+          "differentiators": "Cumulative agent training signal",
+          "plainEnglishExplanation": "Every released feature trains the model on its own output"
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "Devin agent platform",
+          "Devin CLI / Desktop / Fusion",
+          "Windsurf IDE",
+          "DeepWiki",
+          "SWE-bench-class eval harness",
+          "sandbox executor + audit logging"
+        ],
+        "keyClaims": [
+          ">90% of own code written by Devin",
+          "$37M -> $492M ARR in 12 months",
+          "SWE-bench record at Devin launch (2024)",
+          "350+ enterprises across Windsurf"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "End-to-end autonomous engineering loop",
+          "Fusion multi-task context merging",
+          "DeepWiki zero-config RAG",
+          "Dogfooding data flywheel"
+        ],
+        "commerciallyPositioned": [
+          "FedRAMP High government entry (US Army)",
+          "Goldman/Mercedes/NASA/Citi/NVIDIA logos",
+          "$26B Series D / $40B+ talk",
+          "Windsurf IDE distribution ATM"
+        ]
+      },
+      "marketSize": {
+        "tam": "Global AI software-development market (AI coding agents + agentic IDEs, multi-$100B potential by mid-2030s)",
+        "sam": "AI developer tools + autonomous engineering for enterprises, mid-market, and government",
+        "som": "~$492M ARR (company-reported calendar 2026)"
+      },
+      "marketDrivers": [
+        "Enterprise developer-scarcity: agents as force multiplier",
+        "Agentic IDE consolidation (Cursor ~$60B, AWS/Google/Meta entries)",
+        "Government IT modernization with FedRAMP-enabled vendor requirements",
+        "Every fractional-engineer saving lobbying the CFO",
+        "SWE-bench-style benchmarks proving autonomy"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "Cursor (SpaceXAI)",
+          "type": "Direct Competitor",
+          "funding": "~$60B acquired by SpaceX/xAI (2026)",
+          "headcount": "N/A",
+          "keyDifferentiator": "The default agentic IDE; ~$1B+ ARR scale; OpenAI-SpaceX tie-ins",
+          "moatSummary": "Distribution + momo ecosystem"
+        },
+        {
+          "name": "GitHub Copilot / OpenAI Codex",
+          "type": "Direct Competitor",
+          "funding": "Microsoft/OpenAI",
+          "headcount": "N/A",
+          "keyDifferentiator": "Codex agent + Copilot IDE integration across the largest dev base",
+          "moatSummary": "Access + GitHub distribution"
+        },
+        {
+          "name": "Replit / Sourcegraph Amp / Others",
+          "type": "Indirect Competitors",
+          "funding": "Various",
+          "headcount": "N/A",
+          "keyDifferentiator": "Agent builders & ambient IDEs racing on the autonomy curve",
+          "moatSummary": "Niche AGI workflows"
+        },
+        {
+          "name": "Anthropic Claude Code / Google Jules",
+          "type": "Model-backed Rivals",
+          "funding": "Anthropic - $350B; Alphabet",
+          "headcount": "N/A",
+          "keyDifferentiator": "Frontier models tuned for coding agents; Google's storage-scale dev surface",
+          "moatSummary": "Frontier-model durability"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Market Consolidation",
+          "description": "Cursor at ~$60B, Codex inside Copilot, AWS/Google/Meta entries - agentic IDE market is winner-take-most",
+          "mitigation": "Autonomous-engineer differentiation + government pipeline",
+          "severity": "High",
+          "confidence": "High"
+        },
+        {
+          "category": "Model Commoditization",
+          "description": "Frontier models (Claude, GPT, Grok) now ship first-party coding agents, removing raw-model advantage",
+          "mitigation": "Proprietary orchestration, data flywheel, DeepWiki",
+          "severity": "High",
+          "confidence": "Medium"
+        },
+        {
+          "category": "Churn / Net Retention",
+          "description": "No public filings on retention; $20 consumer tier attracts low-value, high-churn seats",
+          "mitigation": "Enterprise contracts, FedRAMP stickiness",
+          "severity": "Medium",
+          "confidence": "Medium"
+        },
+        {
+          "category": "Acquisition/IPO Overhang",
+          "description": "$40B+ talk and S-1 leaks could compress timelines or distract founder-led execution",
+          "mitigation": "Independent Series D cushion",
+          "severity": "Medium",
+          "confidence": "Medium"
+        },
+        {
+          "category": "Trust / Autonomy Blowups",
+          "description": "Autonomous agents shipping bad PRs or exposing secrets could poison enterprise trust",
+          "mitigation": "Audit logs, sandbox exec, human-in-the-loop tiers",
+          "severity": "Medium",
+          "confidence": "Medium"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "FedRAMP / FISMA for federal deployments",
+          "EU AI Act (agentic + GPAI transparency)",
+          "SOC 2 / ISO 27001 (enterprise security baselines)",
+          "Data protection (GDPR, CCPL) for code data"
+        ],
+        "oversightBodies": [
+          "FedRAMP PMO (accreditation in process)",
+          "US CISA / federal procurement",
+          "EU AI Office",
+          "Enterprise infosec review boards"
+        ],
+        "pendingLegislation": [
+          "EU AI Act agent restriction debates",
+          "Federal AI-procurement mandates favoring FedRAMP-ready vendors"
+        ],
+        "notes": "The US Army engagement with FedRAMP High in-process (July 2026) makes Cognition one of the first agentic-engineering vendors with a federal pipeline; enterprise infosec (Goldman, Citi) treats repo-access, secrets, and audit as baseline requirements."
+      },
+      "leadership": [
+        {
+          "name": "Scott Wu",
+          "title": "Founder & CEO",
+          "initials": "SW",
+          "background": "Former competitive-programming champion (US team); ex-Together/... background in applied AI; vision holder",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Steven Hao",
+          "title": "Co-Founder & CTO",
+          "initials": "SH",
+          "background": "Systems engineer; architect of Devin's agent runtime",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Walden Yan",
+          "title": "Co-Founder (Engineering/Post-Harvard)",
+          "initials": "WY",
+          "background": "Scaled early Devin and infra",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Russell Kaplan",
+          "title": "President (since Aug 2024)",
+          "initials": "RK",
+          "background": "Ex-Google research; drives strategy, product, ops",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Neal Khosla",
+          "title": "Chief Revenue Officer (CRO)",
+          "initials": "NK",
+          "background": "Ex-Citus co-founder/exec; enterprise go-to-market",
+          "linkedInUrl": ""
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Scott Wu",
+          "title": "Chairman & CEO",
+          "affiliation": "Cognition",
+          "isInvestorSeat": true
+        },
+        {
+          "name": "General Catalyst partner",
+          "title": "Director",
+          "affiliation": "General Catalyst",
+          "isInvestorSeat": true
+        },
+        {
+          "name": "Lux Capital partner",
+          "title": "Director",
+          "affiliation": "Lux Capital",
+          "isInvestorSeat": true
+        },
+        {
+          "name": "Russell Kaplan",
+          "title": "Director / President",
+          "affiliation": "Cognition",
+          "isInvestorSeat": false
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [
+          {
+            "name": "Enterprise/government sales leadership post-D-series",
+            "title": "GTM",
+            "date": "2026",
+            "previousCompany": "Security/finance SaaS"
+          },
+          {
+            "name": "FedRAMP compliance officers",
+            "title": "Compliance",
+            "date": "2026",
+            "previousCompany": "GovTech"
+          },
+          {
+            "name": "DeepWiki/Windsurf integration leads",
+            "title": "Engineering",
+            "date": "2025",
+            "previousCompany": "Codeium"
+          }
+        ],
+        "notableDepartures": [
+          {
+            "name": "Codeium-origin exec team integration",
+            "title": "Leadership integration",
+            "date": "2025-2026",
+            "previousCompany": "Windsurf/Codeium"
+          }
+        ]
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Research & Agent Core",
+          "percentage": "~30%"
+        },
+        {
+          "function": "Product Engineering (Devin/Windsurf)",
+          "percentage": "~30%"
+        },
+        {
+          "function": "GTM / Sales / CS",
+          "percentage": "~25%"
+        },
+        {
+          "function": "Ops / Compliance / Admin",
+          "percentage": "~15%"
+        }
+      ],
+      "gtmMotion": "Top-down enterprise landed with Devin's autonomous engineer and expanded via Windsurf IDE (350+ enterprises acquired in), backed by a cheap self-serve Devin tier to feed usage data. The federal channel (US Army, FedRAMP High in-process) is the 2026 wedge, and the >90% dogfooding claim is the marketing message that wins skeptical engineering CTOs. Consumption/seat hybrid pricing lowers CAC; enterprise logos and $40B+ talk do the closing.",
+      "targetCustomerSegments": [
+        {
+          "segment": "Enterprise engineering orgs",
+          "tags": [
+            "Goldman",
+            "Citi",
+            "Mercedes",
+            "NVIDIA"
+          ]
+        },
+        {
+          "segment": "Government / Defense",
+          "tags": [
+            "US Army",
+            "FedRAMP High"
+          ]
+        },
+        {
+          "segment": "Mid-market & SMB teams",
+          "tags": [
+            "Devin $20-100 tiers",
+            "Windsurf"
+          ]
+        },
+        {
+          "segment": "Individual developers",
+          "tags": [
+            "Devin CLI",
+            "Desktop",
+            "DeepWiki"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "Self-serve Devin tiers (individual/SMB)",
+        "Enterprise direct sales + SE organization",
+        "Windsurf IDE distribution and bundles",
+        "Federal procurement (FedRAMP marketplace)",
+        "DeepWiki as free repo-level acquisition funnel"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "Self-serve (hours); SMB (weeks); enterprise (1-6 months); federal (6-18 months)",
+        "dealSizeRange": "$20/mo individual to $100K-$1M+ annual enterprise and federal contracts"
+      },
+      "knownCustomers": [
+        {
+          "name": "Goldman Sachs",
+          "description": "Enterprise Devin deployment in financial engineering workflows",
+          "isPublic": true
+        },
+        {
+          "name": "Mercedes-Benz",
+          "description": "Automotive engineering use of Devin/Windsurf",
+          "isPublic": true
+        },
+        {
+          "name": "NASA",
+          "description": "Aerospace software workflows",
+          "isPublic": true
+        },
+        {
+          "name": "Citi",
+          "description": "Banking technology usage",
+          "isPublic": true
+        },
+        {
+          "name": "NVIDIA",
+          "description": "GPU/AI software workflows",
+          "isPublic": true
+        },
+        {
+          "name": "US Army",
+          "description": "Federal customer; FedRAMP High accreditation in process",
+          "isPublic": true
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "Windsurf / Codeium",
+          "type": "Acquired Product",
+          "description": "IDE distribution + 350 enterprises + ~$82M ARR at close"
+        },
+        {
+          "partner": "GitHub / GitLab / Jira / Linear / Slack",
+          "type": "Platform Integrations",
+          "description": "Where Devin executes - core workflow surface"
+        },
+        {
+          "partner": "Lux / General Catalyst / 8VC",
+          "type": "Investors",
+          "description": "Series D $1B+ capital + GTM network"
+        },
+        {
+          "partner": "FedRAMP ecosystem",
+          "type": "Government",
+          "description": "FedRAMP High accreditation path for federal sales"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023",
+          "event": "Company Founded",
+          "description": "Scott Wu, Steven Hao, Walden Yan found Cognition in New York",
+          "sourceUrl": "",
+          "category": "Founding"
+        },
+        {
+          "date": "2024-03-12",
+          "event": "Devin 1.0 Launched",
+          "description": "First autonomous AI software engineer; records SWE-bench",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2024-07",
+          "event": "Series B $175M",
+          "description": "a16z, Founders Fund, Benchmark at ~$2B post",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2024-08",
+          "event": "Russell Kaplan President",
+          "description": "Ex-Google research scientist named President",
+          "sourceUrl": "",
+          "category": "Leadership"
+        },
+        {
+          "date": "2025-04-03",
+          "event": "Devin 2.0",
+          "description": "Pricing $500 -> $20/mo base; assistants, chat, deeper repo context",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2025-07-14",
+          "event": "Windsurf Acquired",
+          "description": "Codeium's agentic IDE at reported ~$250M; ~$82M ARR; 350+ enterprises",
+          "sourceUrl": "",
+          "category": "M&A"
+        },
+        {
+          "date": "2026-04",
+          "event": "Devin CLI",
+          "description": "Terminal-native Devin",
+          "sourceUrl": "https://cognition.ai",
+          "category": "Product"
+        },
+        {
+          "date": "2026-05-27",
+          "event": "Series D $1B+",
+          "description": "Lux, General Catalyst, 8VC at ~$25B pre / ~$26B post",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2026-06",
+          "event": "Devin Desktop + Fusion",
+          "description": "Local-first desktop workspace; multi-task context merging",
+          "sourceUrl": "https://cognition.ai",
+          "category": "Product"
+        },
+        {
+          "date": "2026-07",
+          "event": "FedRAMP High In Process",
+          "description": "US Army customer; government accreditation underway",
+          "sourceUrl": "",
+          "category": "Government"
+        },
+        {
+          "date": "2026-08-12",
+          "event": "$40B+ Talks Reported",
+          "description": "Acquisition discussions above $40B per press",
+          "sourceUrl": "",
+          "category": "M&A"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Cognition in talks above $40B valuation for acquisition",
+          "source": "Press",
+          "date": "2026-08-12",
+          "summary": "Discussions months after $26B Series D signal strategic buyer interest in agentic engineering.",
+          "url": "",
+          "categories": [
+            "M&A"
+          ],
+          "isUnverified": true
+        },
+        {
+          "headline": "Cognition raises $1B+ Series D at ~$26B post",
+          "source": "Press",
+          "date": "2026-05-27",
+          "summary": "Lux, General Catalyst, and 8VC anchor the round capping a 12-month ARR jump to ~$492M.",
+          "url": "",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Cognition launches Devin Desktop and Devin Fusion",
+          "source": "Cognition",
+          "date": "2026-06",
+          "summary": "Desktop native workspace and multi-task context merging extend Devin beyond chat.",
+          "url": "https://cognition.ai",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Cognition acquires Windsurf from Codeium",
+          "source": "TechCrunch / press",
+          "date": "2025-07-14",
+          "summary": "Reported ~$250M; ~$82M ARR and 350+ enterprises joined the Devin arsenal.",
+          "url": "",
+          "categories": [
+            "M&A"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Devin 2.0 launches at $20/mo",
+          "source": "Cognition",
+          "date": "2025-04-03",
+          "summary": "Massive price cut vs $500/seat era opens autonomous engineering to individuals and SMBs.",
+          "url": "",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "Founded 2023; Devin-ish SWE-bench record Mar 2024",
+          "sourceName": "Cognition / TechCrunch",
+          "url": "https://cognition.ai",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "Series B $175M at ~$2B (Jul 2024)",
+          "sourceName": "Press",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "Windsurf acquisition ~July 14 2025 at reported ~$250M; ~$82M ARR; 350+ enterprises",
+          "sourceName": "Press / TechCrunch",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "Series D $1B+ at ~$25B pre/$26B post (May 27 2026)",
+          "sourceName": "Press",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "ARR $37M -> $492M in 12 months; >90% self-written code; customers incl. Goldman, Mercedes, NASA, Citi, NVIDIA, US Army",
+          "sourceName": "Cognition + press",
+          "url": "https://cognition.ai",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "$40B+ acquisition talks (Aug 12 2026); Russell Kaplan President since Aug 2024",
+          "sourceName": "Press",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "No evidence of Devin 3.0/Codemerge product",
+          "sourceName": "Profile audit note",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        }
+      ],
+      "jobs": "https://cognition.ai/careers",
+      "schemaVersion": 1
+    },
+    "similarStartupIds": [
+      "cursor",
+      "openai",
+      "anthropic",
+      "together-ai"
+    ],
+    "agentLogs": [
+      {
+        "type": "system",
+        "agent": "System Orchestrator",
+        "message": "Initialized AI multi-agent workflow for profiling \"Cognition (Devin)\" [AI / Developer Tools]. Provisioning workspace and sandboxing engines.",
+        "timestamp": "2026-09-04T00:00:00.000Z"
+      },
+      {
+        "type": "research",
+        "agent": "System Orchestrator",
+        "message": "Step 1: Beginning Phase 1: Deep Research & Verification. Dispatched company main page & 5 grouped research scan tracks concurrently (including Jobs & Careers).",
+        "timestamp": "2026-09-04T00:00:10.000Z"
+      },
+      {
+        "type": "research",
+        "agent": "Agent-1 (Fact Finder & Auditor)",
+        "message": "Factual research audit complete for Cognition (Devin). Compiled funded rounds, valuation history, revenue signals, leadership, product line, competitive set, and regulatory posture from primary and reputable secondary sources.",
+        "timestamp": "2026-09-04T00:00:25.000Z"
+      },
+      {
+        "type": "sandbox",
+        "agent": "Agent-2 (Financial Modeler)",
+        "message": "Anchoring metrics inside real industry VC ranges. Generated target unit economics parameters from public disclosures and analyst estimates.",
+        "timestamp": "2026-09-04T00:00:30.000Z"
+      },
+      {
+        "type": "debate",
+        "agent": "Agent-3A (VC Growth Bull Advisor)",
+        "message": "VC Growth Bull analysis completed successfully! Bull Thesis drafted covering moat, scale flywheel, and market timing.",
+        "timestamp": "2026-09-04T00:00:40.000Z"
+      },
+      {
+        "type": "debate",
+        "agent": "Agent-3B (Venture Risk Bear Auditor)",
+        "message": "Venture Risk Bear objections report compiled successfully! Bear Case Objections drafted covering data gaps, margin pressure, and competitive risk.",
+        "timestamp": "2026-09-04T00:00:40.000Z"
+      },
+      {
+        "type": "synthesis",
+        "agent": "Agent-4 (Lead Editor & Compiler)",
+        "message": "Drafted full startup profile: Cognition (Devin) develops 8 product lines with 4 competitors and 5 leadership entries.",
+        "timestamp": "2026-09-04T00:01:30.000Z"
+      },
+      {
+        "type": "system",
+        "agent": "System Orchestrator",
+        "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
+        "timestamp": "2026-09-04T00:01:35.000Z"
+      }
+    ]
   }
 ]

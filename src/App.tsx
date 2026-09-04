@@ -1505,8 +1505,6 @@ export default function App() {
           ) : isLaunchRoute ? (
             <LaunchPage
               launches={launches}
-              microCompanies={microCompanies}
-              startups={startups}
               currentUser={currentUser}
               onSignIn={() => navigate('/login')}
               onSubmitted={(launch) => setLaunches((prev) => [launch, ...prev])}
@@ -2921,11 +2919,7 @@ export default function App() {
                 </div>
               {/* Product Hunt-style launch spotlight — sits below the homepage rails */}
               {!isFilterActive && !showCategory && (
-                <LaunchSpotlight
-                  launches={launches}
-                  microCompanies={microCompanies}
-                  startups={startups}
-                />
+                <LaunchSpotlight launches={launches} />
               )}
 
               </>))}

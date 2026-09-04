@@ -2320,12 +2320,49 @@ function findLaunchSafetyIssue(values: unknown[]): string | null {
   return null;
 }
 
-function hasLaunchBadge(page: { html: string; text: string }): boolean {
+function launchHostnameWithoutWww(value: string): string {
+  return value.toLowerCase().replace(/^www\./, "");
+}
+
+function isLaunchBoardLink(href: string | undefined, baseUrl: string): boolean {
+  if (!href) return false;
+  try {
+    const url = new URL(href, baseUrl);
+    if (launchHostnameWithoutWww(url.hostname) !== "startupwiki.tech") return false;
+    const pathname = url.pathname.toLowerCase();
+    return pathname === "/launch" || pathname.startsWith("/launch/");
+  } catch {
+    return false;
+  }
+}
+
+function isStartupWikiBadgeImage(src: string | undefined, baseUrl: string): boolean {
+  if (!src) return false;
+  try {
+    const url = new URL(src, baseUrl);
+    if (launchHostnameWithoutWww(url.hostname) !== "startupwiki.tech") return false;
+    return url.pathname.toLowerCase().endsWith("/featured-on-startupwiki.svg");
+  } catch {
+    return false;
+  }
+}
+
+// The embed gate: the site must show the Featured on StartupWiki badge image,
+// and that image must itself be a do-follow link to the /launch board — i.e. an
+// <a href="https://startupwiki.tech/launch"> wrapping an <img> of the badge asset.
+function hasLaunchBadge(page: { html: string; finalUrl: string }): boolean {
   const $ = cheerio.load(page.html);
-  const body = `${page.html} ${page.text}`.toLowerCase();
-  return body.includes("featured on startupwiki") ||
-    body.includes("startupwiki.tech/badges/featured-on-startupwiki.svg") ||
-    $("a[href*='startupwiki.tech/launch']").length > 0;
+  const baseUrl = page.finalUrl;
+  for (const anchor of $("a[href]").toArray()) {
+    const $anchor = $(anchor);
+    const rel = ($anchor.attr("rel") || "").toLowerCase().split(/\s+/);
+    if (rel.includes("nofollow") || rel.includes("ugc")) continue;
+    if (!isLaunchBoardLink($anchor.attr("href"), baseUrl)) continue;
+    const hasBadgeImage = $anchor.find("img").toArray()
+      .some((img) => isStartupWikiBadgeImage($(img).attr("src") || undefined, baseUrl));
+    if (hasBadgeImage) return true;
+  }
+  return false;
 }
 
 function launchRootDomain(websiteUrl: string): string {
@@ -2488,7 +2525,7 @@ app.post("/api/launches/verify", async (req, res) => {
     const page = await fetchLaunchPage(websiteUrl);
     const $ = cheerio.load(page.html);
     const verified = hasLaunchBadge(page);
-    if (!verified) return res.status(422).json({ verified: false, message: "We could not find the Featured on StartupWiki button. Add it to your live website and try again." });
+    if (!verified) return res.status(422).json({ verified: false, message: "We could not find the Featured on StartupWiki badge on your live website. Embed the badge image as a do-follow link to https://startupwiki.tech/launch, then try again." });
     const domainRating = await getAhrefsDomainRating(websiteUrl);
     if (domainRating === null) return res.status(502).json({ verified: false, message: "We could not verify your domain authority right now. Please try again in a few minutes." });
     if (domainRating === 0) return res.status(422).json({ verified: false, message: "Your website has a Domain Rating (DR) of 0. A Domain Rating above 0 is required before you can launch." });
@@ -2516,7 +2553,7 @@ app.post("/api/launches", requireAuthenticatedUser, async (req: any, res) => {
 
   try {
       const page = await fetchLaunchPage(websiteUrl);
-      if (!hasLaunchBadge(page)) return res.status(422).json({ error: "We could not find the Featured on StartupWiki button on the live website. Verify it again before launching." });
+      if (!hasLaunchBadge(page)) return res.status(422).json({ error: "We could not find the Featured on StartupWiki badge on the live website. Embed the badge image as a do-follow link to https://startupwiki.tech/launch, then re-verify." });
       const domainRating = await getAhrefsDomainRating(websiteUrl);
       if (domainRating === null) return res.status(502).json({ error: "We could not verify your domain authority right now. Please try again in a few minutes." });
       if (domainRating === 0) return res.status(422).json({ error: "Your website has a Domain Rating (DR) of 0. A Domain Rating above 0 is required before you can launch." });
