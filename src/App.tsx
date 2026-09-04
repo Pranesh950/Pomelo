@@ -1516,7 +1516,7 @@ export default function App() {
           {location.pathname === '/login' ? (
             <LoginPage onSignIn={handleSignIn} />
           ) : location.pathname === '/signup' && location.search === `?key=${SIGNUP_KEY}` ? (
-            <SignupPage onSignIn={handleSignIn} />
+            <SignupPage onSignIn={handleSignIn} currentUser={currentUser} />
           ) : isLaunchSubmitRoute ? (
             <LaunchSubmissionForm
               currentUser={currentUser}
