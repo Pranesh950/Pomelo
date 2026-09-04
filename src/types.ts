@@ -262,6 +262,28 @@ export interface MicroSuggestion {
   createdAt: string;
 }
 
+export interface LaunchRecord {
+  id: string;
+  websiteUrl: string;
+  name: string;
+  category: string;
+  tagline: string;
+  about: string;
+  longDescription: string;
+  problem?: string;
+  marketingToolCategory?: string;
+  logoUrl?: string;
+  gallery: string[];
+  mainImageIndex: number;
+  maker: string;
+  launchDate: string;
+  launchUntil: string;
+  verifiedAt: string;
+  createdBy?: string;
+  submitterEmail?: string;
+  votes?: number;
+}
+
 export interface StartupSubmission {
   name: string;
   industry: string;
