@@ -9,6 +9,7 @@ import BlogIndex from "./components/BlogIndex";
 import BlogPost from "./components/BlogPost";
 import GiveawayBanner from "./components/GiveawayBanner";
 import GiveawayPage from "./components/GiveawayPage";
+import LaunchPage, { LaunchSpotlight } from "./components/LaunchPage";
 import SubmissionForm from "./components/SubmissionForm";
 import LiveStreamView from "./components/LiveStreamView";
 import MicroCompanyForm from "./components/MicroCompanyForm";
@@ -254,6 +255,7 @@ export default function App() {
   const location = useLocation();
   const { id: urlStartupId, slug: categorySlug } = useParams();
   const isMicroRoute = location.pathname.startsWith('/micro/');
+  const isLaunchRoute = location.pathname === '/launch';
   const isCategoryRoute = location.pathname.startsWith('/category/');
   const urlMicroId = isMicroRoute ? urlStartupId : null;
   const navigate = useNavigate();
@@ -556,8 +558,15 @@ export default function App() {
       setShowBlog(false);
       setShowGiveaway(false);
       setSelectedStartupId(null);
+    } else if (location.pathname === '/launch') {
+      setShowAbout(false);
+      setShowApiDocs(false);
+      setShowBlog(false);
+      setShowGiveaway(false);
+      setShowCategory(false);
+      setSelectedStartupId(null);
+      setSelectedMicroId(null);
     } else if (location.pathname === '/giveaway') {
-      setShowGiveaway(true);
       setShowAbout(false);
       setShowApiDocs(false);
       setShowBlog(false);
@@ -1135,8 +1144,17 @@ export default function App() {
       document.title = 'Blog - StartupWiki | Insights & Updates';
       setMeta('name', 'description', 'Insights, deep dives, and updates from the StartupWiki team.');
       setMeta('property', 'og:title', 'Blog - StartupWiki');
+    } else if (location.pathname === '/launch') {
+      document.title = 'Launch Board - StartupWiki | Discover New Products';
+      setMeta('name', 'description', 'Discover and upvote new products from independent makers and ambitious startups on the StartupWiki launch board.');
+      setMeta('property', 'og:title', 'Launch Board - StartupWiki');
+      setMeta('property', 'og:description', 'Discover and upvote new products from independent makers and ambitious startups on the StartupWiki launch board.');
+      setMeta('property', 'og:type', 'website');
+      setMeta('property', 'og:url', window.location.href);
+      setMeta('name', 'twitter:card', 'summary_large_image');
+      setMeta('name', 'twitter:title', 'Launch Board - StartupWiki');
+      setMeta('name', 'twitter:description', 'Discover and upvote new products from independent makers and ambitious startups on the StartupWiki launch board.');
     } else if (location.pathname === '/giveaway') {
-      document.title = 'Lifetime Pro Giveaway - StartupWiki';
       setMeta('name', 'description', 'Get the magic sign-up link for a limited-time giveaway of lifetime StartupWiki Pro subscriptions by subscribing to the StartupWiki Substack.');
       setMeta('property', 'og:title', 'Lifetime Pro Giveaway - StartupWiki');
       setMeta('property', 'og:description', 'A limited-time giveaway of lifetime StartupWiki Pro subscriptions for Substack subscribers.');
@@ -1233,6 +1251,14 @@ export default function App() {
         "@type": "WebPage",
         "name": "Blog - StartupWiki",
         "description": "Insights, deep dives, and updates from the StartupWiki team.",
+      });
+    } else if (location.pathname === '/launch') {
+      ldScript.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": ["CollectionPage", "ItemList"],
+        "name": "StartupWiki Launch Board",
+        "description": "Discover and upvote new products from independent makers and ambitious startups.",
+        "url": window.location.href,
       });
     } else if (location.pathname === '/giveaway') {
       ldScript.textContent = JSON.stringify({
@@ -1366,6 +1392,26 @@ export default function App() {
             >
               Blog
             </button>
+            <button
+              onClick={() => {
+                navigate('/launch');
+                setShowAbout(false);
+                setShowApiDocs(false);
+                setShowBlog(false);
+                setShowGiveaway(false);
+                setShowApprovals(false);
+                setShowFlags(false);
+                setShowMicroApprovals(false);
+                setShowMicroForm(false);
+                setSelectedStartupId(null);
+                setSelectedMicroId(null);
+              }}
+              className={`text-xs font-mono cursor-pointer transition-colors ${
+                isLaunchRoute ? 'text-black font-bold' : 'text-gray-500 hover:text-black hover:underline'
+              }`}
+            >
+              Launch
+            </button>
             <Link
               to="/category/ai-machine-learning"
               className="hidden sm:inline text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer"
@@ -1446,6 +1492,12 @@ export default function App() {
             <LoginPage onSignIn={handleSignIn} />
           ) : location.pathname === '/signup' && location.search === `?key=${SIGNUP_KEY}` ? (
             <SignupPage onSignIn={handleSignIn} />
+          ) : isLaunchRoute ? (
+            <LaunchPage
+              microCompanies={microCompanies}
+              startups={startups}
+              onSubmit={() => setShowMicroSubmissionForm(true)}
+            />
           ) : showGiveaway ? (
             <GiveawayPage />
           ) : showApiDocs ? (
@@ -2854,6 +2906,14 @@ export default function App() {
                     </div>
                   )}
                 </div>
+              {/* Product Hunt-style launch spotlight — sits below the homepage rails */}
+              {!isFilterActive && !showCategory && (
+                <LaunchSpotlight
+                  microCompanies={microCompanies}
+                  startups={startups}
+                />
+              )}
+
               </>))}
 
               {/* AI & Machine Learning — scrolling bar */}
@@ -3101,7 +3161,7 @@ export default function App() {
       )}
 
       {/* Blog posts teaser — homepage only */}
-      {!showAbout && !showApiDocs && !showBlog && !showGiveaway && !isCategoryRoute && !selectedStartupId && !selectedMicro && !isSubmitOpen && !showMicroSubmissionForm && recentBlogPosts.length > 0 && (
+      {!showAbout && !showApiDocs && !showBlog && !isLaunchRoute &&  recentBlogPosts.length > 0 && (
         <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
           <div className="mx-auto max-w-4xl px-4">
             <div className="flex items-center justify-between mb-6">
@@ -3136,7 +3196,7 @@ export default function App() {
       )}
 
       {/* Site Footer */}
-      {!showAbout && !showApiDocs && !showBlog && !showGiveaway && !isCategoryRoute && !selectedStartupId && !selectedMicro && !isSubmitOpen && !showMicroSubmissionForm && (
+      {!showAbout && !showApiDocs && !showBlog && !isLaunchRoute &&  (
         <footer className="w-full mt-16 pt-12 pb-8 border-t border-[#e0e0d8]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col items-center gap-6">

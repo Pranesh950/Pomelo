@@ -19,6 +19,7 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/blog/:slug" element={<App />} />
         <Route path="/category/:slug" element={<App />} />
         <Route path="/giveaway" element={<App />} />
+        <Route path="/launch" element={<App />} />
         <Route path="/login" element={<App />} />
         <Route path="/signup" element={<App />} />
         <Route path="/admin" element={<AdminDashboard />} />
