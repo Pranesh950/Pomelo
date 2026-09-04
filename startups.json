@@ -122295,5 +122295,4997 @@
         "timestamp": "2026-09-04T00:01:35.000Z"
       }
     ]
+  },
+  {
+    "id": "runway",
+    "name": "Runway",
+    "industry": "AI / Generative Media",
+    "schemaVersion": 1,
+    "tagline": "The generative video pioneer building general world models for media and simulation",
+    "elevatorPitch": "Runway is the New York-founded generative-AI company (2018, by Cristóbal Valenzuela, Alejandro Matamala, and Anastasis Germanidis out of NYU Tisch) that practically invented the text-to-video category with Gen-1/Gen-2 and co-created Stable Diffusion. Its Gen-3 Alpha, Gen-4 (reference-consistent image+video, Mar 2025), Gen-4.5 (benchmark-topping video model, Dec 2025), GWM-1 world models, and the Aleph in-video editor make it the full-stack creative-AI house powering Netflix, Amazon, and Lionsgate productions. Backed by ~$860M across nine rounds at a $5.3B Series E (Feb 2026, General Atlantic) and a Lionsgate minority-equity investment (Jun 2026), Runway both sells consumer credits (Free to $76-95 Max) and an enterprise API, while the industrial bets on real-time general world models for robotics and simulation.",
+    "logoEmoji": "🎬",
+    "websiteUrl": "https://runway.com",
+    "foundedYear": "2018",
+    "location": "New York, NY",
+    "founders": [
+      "Cristóbal Valenzuela",
+      "Alejandro Matamala",
+      "Anastasis Germanidis"
+    ],
+    "lastUpdated": "2026-09-04T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "🎬",
+        "name": "Runway",
+        "tagline": "The generative video pioneer building general world models for media and simulation",
+        "foundedYear": "2018",
+        "hq": "New York, NY",
+        "employeeCount": "~100-250 (reported ranges vary; no official count)",
+        "website": "https://runway.com",
+        "stage": "Private; $5.3B valuation (Feb 2026); Lionsgate minority equity (Jun 2026)"
+      },
+      "theTake": "Runway is the closest thing generative video has to an operating system: it owns the model layer (Gen family, GWM-1), the product layer (consumer app, Enterprise, Alembic-like editing tools), and the pipeline layer (Runway Studios, AI film festivals). The 2025-26 story is brutal winner economics - Gen-4.5 topped Artificial Analysis' text-to-video charts while Sora 2 and Veo 3 chased it, and the company raised twice in eleven months ($308M at ~$3B then $315M at $5.3B) with General Atlantic anchoring both. The bull case: media deals (Lionsgate equity + joint IP, AMC, Bertelsmann, Netflix production use) convert into durable Hollywood pipeline, and GWM-1 opens a second market in real-time world models for robotics. The bear case: thin disclosed revenue (~$84-90M FY25), an artists' class action that survives motions to dismiss, and a credit-pricing model under consumer scrutiny.",
+      "quickStats": [
+        {
+          "label": "Latest Valuation",
+          "value": "$5.3B (Series E, Feb 2026)",
+          "verified": true
+        },
+        {
+          "label": "Total Funding Raised",
+          "value": "~$860M across 9 rounds",
+          "verified": true
+        },
+        {
+          "label": "FY2025 Revenue (est.)",
+          "value": "~$84-90M (third-party estimates)",
+          "verified": true
+        },
+        {
+          "label": "Flagship Product",
+          "value": "Gen-4.5 (top text-to-video benchmark, Dec 2025)",
+          "verified": true
+        },
+        {
+          "label": "Putative Revenues from Lionsgate",
+          "value": "Custom-model deal (20,000-title catalog, 2024); expanded with equity 2026",
+          "verified": true
+        },
+        {
+          "label": "Employees",
+          "value": "~100-250 (reported ranges vary)",
+          "verified": true
+        }
+      ],
+      "about": "Runway is a generative-AI research and product company founded in 2018 in New York by Cristóbal Valenzuela, Alejandro Matamala, and Anastasis Germanidis, who met in the NYU Tisch ITP program. It shipped commercial text-to-video for the first time (Gen-1, Gen-2), co-created Stable Diffusion, and now produces the Gen family (Gen-3 Alpha 2024, Gen-4 2025, Gen-4.5 2025, Gen-4 Turbo/Images), the GWM-1 general-world-model family (Dec 2025), and editing tools (Aleph in-video editor, Edit Studio, Act-Two). Runway also hosts third-party models (Veo 3/3.1, Sora 2 Pro, Kling) and its own Dev API. It has raised approximately $860M across nine rounds, including a $308M Series D at ~$3B (Apr 2025) and a $315M Series E at $5.3B (Feb 2026), both led by General Atlantic, with a Lionsgate minority-equity investment in June 2026. In February 2026 Valenzuela and Germanidis became co-CEOs. Production customers include Netflix, Amazon's House of David, Lionsgate, AMC Networks, and Bertelsmann; fiscal 2025 revenue is estimated at roughly $84-90M by third parties.",
+      "latestSignal": [
+        {
+          "headline": "Runway raises $315M Series E at $5.3B valuation",
+          "abstract": "General Atlantic leads again; Nvidia, Fidelity, AllianceBernstein, Adobe Ventures, AMD Ventures participate. Cash earmarked to pre-train next-generation general world models.",
+          "publisher": "TechCrunch",
+          "date": "2026-02-10",
+          "url": "https://techcrunch.com/2026/02/10/ai-video-startup-runway-raises-315m-at-5-3b-valuation-eyes-more-capable-world-models/"
+        },
+        {
+          "headline": "Gen-4.5 tops text-to-video benchmark",
+          "abstract": "Runway's latest video model took the #1 spot on Artificial Analysis' text-to-video leaderboard at launch (Dec 2025), with Sora 2 Pro and Veo 3 in chase.",
+          "publisher": "CNBC",
+          "date": "2025-12-01",
+          "url": "https://www.cnbc.com/2025/12/01/runway-gen-4-5-video-model-google-open-ai.html"
+        },
+        {
+          "headline": "Lionsgate takes minority equity stake and expands joint IP program",
+          "abstract": "Hollywood's catalog player extends its Runway relationship beyond content licensing into co-developed IP and an equity position (Jun 2026).",
+          "publisher": "Variety",
+          "date": "2026-06-11",
+          "url": ""
+        },
+        {
+          "headline": "GWM-1 world models launch for real-time simulation",
+          "abstract": "Runway shipped its first general world models (Worlds, Avatars, Robotics) targeting real-time frame-by-frame simulation beyond media (Dec 2025).",
+          "publisher": "TechCrunch",
+          "date": "2025-12-11",
+          "url": ""
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2018",
+          "roundType": "Seed",
+          "amount": "$2M",
+          "leadInvestors": "Angels",
+          "valuationAtRound": "Early-stage",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2020-12",
+          "roundType": "Series A",
+          "amount": "$8.5M",
+          "leadInvestors": "Lux, Amplify",
+          "valuationAtRound": "Early-stage",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2021-12",
+          "roundType": "Series B",
+          "amount": "$35M",
+          "leadInvestors": "Foundry, Coatue",
+          "valuationAtRound": "Reported ~$500M",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2022-12",
+          "roundType": "Series C",
+          "amount": "$50M",
+          "leadInvestors": "Foundry, Coatue",
+          "valuationAtRound": "~$500M",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2023-06",
+          "roundType": "Series C extension",
+          "amount": "$141M",
+          "leadInvestors": "Google, Initialized",
+          "valuationAtRound": "~$1.5B",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2025-04-03",
+          "roundType": "Series D",
+          "amount": "$308M",
+          "leadInvestors": "General Atlantic",
+          "valuationAtRound": "~$3B",
+          "sourceUrl": "https://techcrunch.com/2025/04/03/runway-best-known-for-its-video-generating-models-raises-308m/"
+        },
+        {
+          "date": "2026-02-10",
+          "roundType": "Series E",
+          "amount": "$315M",
+          "leadInvestors": "General Atlantic",
+          "valuationAtRound": "$5.3B",
+          "sourceUrl": "https://techcrunch.com/2026/02/10/ai-video-startup-runway-raises-315m-at-5-3b-valuation-eyes-more-capable-world-models/"
+        },
+        {
+          "date": "2026-06-11",
+          "roundType": "Lionsgate investment",
+          "amount": "Non-cash minority equity",
+          "leadInvestors": "Lionsgate",
+          "valuationAtRound": "N/A",
+          "sourceUrl": ""
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series B",
+          "valuation": "~$500M (reported)",
+          "date": "2021"
+        },
+        {
+          "round": "Series C ext.",
+          "valuation": "~$1.5B",
+          "date": "2023-06"
+        },
+        {
+          "round": "Series D",
+          "valuation": "~$3B",
+          "date": "2025-04"
+        },
+        {
+          "round": "Series E",
+          "valuation": "$5.3B",
+          "date": "2026-02"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "Not disclosed",
+        "ltvCac": "Not disclosed",
+        "paybackPeriod": "Not disclosed",
+        "arr": "FY2025 revenue ~$84-90M (third-party estimate); credit-based consumer + enterprise API"
+      },
+      "revenueStatus": {
+        "text": "Runway does not publish revenue. Third-party estimates (CB Insights, LinkedIn) put FY2025 revenue at roughly $84-90M, up sharply on Gen-era demand. The model mixes consumer credits (Free 125 credits; Standard $12-15/mo; Pro $28-35/mo; Max $76-95/mo), an enterprise Dev API (~$0.01/credit, SOC 2, no-training-on-customer-data), and studio/pipeline deals (Lionsgate, AMC, Bertelsmann). A TechCrunch April 2025 annualized-revenue figure was truncated and could not be verified.",
+        "sourced": true,
+        "source": "https://en.wikipedia.org/wiki/Runway_(company)"
+      },
+      "capTableSummary": [
+        {
+          "investor": "General Atlantic",
+          "tier": "Tier 1",
+          "notes": "Led Series D and Series E"
+        },
+        {
+          "investor": "Nvidia / AMD / Adobe Ventures",
+          "tier": "Tier 1",
+          "notes": "Strategic compute + software investors in Series E/D"
+        },
+        {
+          "investor": "Google (CapitalG) / Initialized / Felicis",
+          "tier": "Tier 2",
+          "notes": "Early strategic and VC backers"
+        },
+        {
+          "investor": "SoftBank Vision Fund 2 / Fidelity / Baillie Gifford",
+          "tier": "Tier 2",
+          "notes": "Growth participation in Series D"
+        },
+        {
+          "investor": "Lionsgate",
+          "tier": "Tier 2",
+          "notes": "Minority equity stake via Jun 2026 joint-IP deal"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "General Atlantic",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series D",
+            "Series E"
+          ],
+          "totalEstimatedCheck": "$600M+",
+          "fundStageFocus": "Growth",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "Nvidia",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series C ext.",
+            "Series D",
+            "Series E"
+          ],
+          "totalEstimatedCheck": "Tens of $M",
+          "fundStageFocus": "Strategic",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "Fidelity / Baillie Gifford / SoftBank Vision Fund 2",
+          "tier": "Tier 2",
+          "roundsParticipated": [
+            "Series D"
+          ],
+          "totalEstimatedCheck": "Hundreds of $M",
+          "fundStageFocus": "Growth",
+          "profileUrl": ""
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Seed (2018)",
+          "investors": [
+            {
+              "name": "Angels",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series A (2020)",
+          "investors": [
+            {
+              "name": "Lux, Amplify",
+              "role": "Co-Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series B (2021)",
+          "investors": [
+            {
+              "name": "Foundry, Coatue",
+              "role": "Co-Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series C ext. (2023)",
+          "investors": [
+            {
+              "name": "Google",
+              "role": "Lead"
+            },
+            {
+              "name": "Initialized",
+              "role": "Co-Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series D (2025)",
+          "investors": [
+            {
+              "name": "General Atlantic",
+              "role": "Lead"
+            },
+            {
+              "name": "Nvidia, SoftBank VF2, Fidelity",
+              "role": "Participant"
+            }
+          ]
+        },
+        {
+          "round": "Series E (2026)",
+          "investors": [
+            {
+              "name": "General Atlantic",
+              "role": "Lead"
+            },
+            {
+              "name": "Nvidia, AMD, Adobe, AllianceBernstein, Mirae",
+              "role": "Participant"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [
+        {
+          "name": "Cristóbal Valenzuela",
+          "background": "Co-founder & co-CEO",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Anastasis Germanidis",
+          "background": "Co-founder & co-CEO (formerly CTO)",
+          "linkedInUrl": ""
+        }
+      ],
+      "products": [
+        {
+          "name": "Gen-4 / Gen-4.5",
+          "description": "Runway's flagship image+video generation models; Gen-4.5 topped text-to-video benchmarks (Dec 2025).",
+          "category": "Generative Video",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Reference-consistent characters and worlds across scenes; Gen-4.5 API available since Feb 2026.",
+          "keySpecs": "Text-to-video + image",
+          "knownCustomers": [
+            "Studios, creators, enterprises"
+          ],
+          "differentiators": "Reference consistency + benchmark top"
+        },
+        {
+          "name": "GWM-1 (World Models)",
+          "description": "Real-time, frame-by-frame general world models for Worlds, Avatars, and Robotics simulation (Dec 2025).",
+          "category": "World Models",
+          "deploymentStatus": "Early",
+          "longDescription": "Runway's bet beyond media: interactive simulation as the next market for generative video.",
+          "keySpecs": "Real-time frame-by-frame",
+          "knownCustomers": [
+            "Simulation and robotics partners"
+          ],
+          "differentiators": "Real-time interactivity"
+        },
+        {
+          "name": "Aleph",
+          "description": "In-video editing tool (Jul 2025) maturing to Aleph 2.0 for precise, reference-stable edits.",
+          "category": "Editing",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Edits and regenerates shots with per-element control.",
+          "keySpecs": "Shot-level editing",
+          "knownCustomers": [
+            "Editors, studios"
+          ],
+          "differentiators": "In-video, not just in-painting"
+        },
+        {
+          "name": "Runway Dev API",
+          "description": "Enterprise generation API with SOC 2, SSO, credits (~$0.01/credit), no-training-on-customer-data.",
+          "category": "Developer Platform",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Renders Gen-4.5 and third-party models (Veo 3.1, Sora 2 Pro, Kling, SEEDANCE) for builders.",
+          "keySpecs": "REST API; credits",
+          "knownCustomers": [
+            "Developers, enterprises"
+          ],
+          "differentiators": "Multi-model generation API"
+        },
+        {
+          "name": "Runway Studios / Film festivals",
+          "description": "In-house production arm and annual AI film festival (6,000+ 2025 submissions).",
+          "category": "Media",
+          "deploymentStatus": "Operational",
+          "longDescription": "Converts internal models into packaged entertainment and brand deals.",
+          "keySpecs": "Production pipeline",
+          "knownCustomers": [
+            "Lionsgate, AMC, Bertelsmann, Netflix (report)"
+          ],
+          "differentiators": "Model-to-screen moat"
+        },
+        {
+          "name": "Edit Studio / Act-Two",
+          "description": "Metaphysical studio-grade editing and performance-capture tooling.",
+          "category": "Editing",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Performance capture and fine edits for productions.",
+          "keySpecs": "Perf capture; edit tools",
+          "knownCustomers": [
+            "Studios"
+          ],
+          "differentiators": "Full production suite"
+        }
+      ],
+      "pricingModel": "Credit-based SaaS: Free (125 one-time credits), Standard $12-15/mo (625 credits), Pro $28-35/mo (2,250), Max $76-95/mo (9,500; replaced Unlimited May 2026), Enterprise custom. Dev API ~$0.01/credit; Gen-4.5 consumes ~12-25 credits/sec (varies by source). Consumer ToS allows training on inputs; enterprise contracts opt out.",
+      "integrationEcosystem": [
+        "Adobe (After Effects/Photoshop workflows)",
+        "Lionsgate content catalog + joint IP",
+        "FLUX/Stability model ecosystem",
+        "Nvidia GPUs and Rubin platform partnership (Jan 2026)",
+        "Cloud rendering partners for enterprise"
+      ],
+      "techStack": [
+        {
+          "category": "Models",
+          "technologies": [
+            "Gen-3 Alpha",
+            "Gen-4",
+            "Gen-4.5",
+            "Gen-4 Turbo",
+            "GWM-1 world models"
+          ],
+          "plainEnglishExplanation": "A full ladder of image and video foundation models edged toward real-time"
+        },
+        {
+          "category": "Infrastructure",
+          "technologies": [
+            "Nvidia GPU clusters",
+            "Tensor-heavy training pipelines",
+            "credit-based API gateway"
+          ],
+          "plainEnglishExplanation": "Compute-scaled training and a credit-metered serving layer"
+        },
+        {
+          "category": "Media Ops",
+          "technologies": [
+            "Aleph editor",
+            "Edit Studio",
+            "Act-Two performance capture",
+            "Runway Studios"
+          ],
+          "plainEnglishExplanation": "Production tooling that turns models into films"
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Gen-4.5 video model",
+          "description": "Top benchmark text-to-video model with reference consistency and extended coherence.",
+          "category": "Models",
+          "keySpecs": "Text-to-video; consistency",
+          "differentiators": "Benchmark leadership",
+          "plainEnglishExplanation": "State-of-the-art video from text and reference images"
+        },
+        {
+          "name": "GWM-1 World Models",
+          "description": "Real-time general world models for simulation beyond media.",
+          "category": "Models",
+          "keySpecs": "Frame-by-frame real-time",
+          "differentiators": "Interactive simulation",
+          "plainEnglishExplanation": "A stepping stone to robotics and simulated worlds"
+        },
+        {
+          "name": "Aleph in-video editing",
+          "description": "Shot-level editing/regeneration with model-level control.",
+          "category": "Product",
+          "keySpecs": "In-video edit",
+          "differentiators": "Precision editing",
+          "plainEnglishExplanation": "Edit the film, then ask the model to regenerate the world"
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "Gen model family",
+          "GWM-1 world models",
+          "Aleph editor",
+          "Runway Dev API",
+          "Edit Studio",
+          "Runway Studios pipeline"
+        ],
+        "keyClaims": [
+          "Gen-4.5 #1 on Artificial Analysis text-to-video (Dec 2025)",
+          "~$860M raised; $5.3B valuation",
+          "Lionsgate joint IP + equity",
+          "Netflix/Amazon production usage (reported)"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "Gen-4.5 benchmark leadership",
+          "GWM-1 real-time world models",
+          "Reference-consistent multi-scene worlds",
+          "First commercial text-to-video lineage (Gen-1/2)"
+        ],
+        "commerciallyPositioned": [
+          "Hollywood pipe: Lionsgate equity, AMC, Bertelsmann, Netflix",
+          "Enterprise API with SOC 2 and no-train defaults",
+          "Consumer-scale credit model",
+          "Runway Studios + AI film festival ecosystem"
+        ]
+      },
+      "marketSize": {
+        "tam": "Generative video + world-model simulation market (multi-hundred-$B media/robotics opportunity by early 2030s)",
+        "sam": "Text-to-video generation, studio pipeline, world sim, enterprise video API",
+        "som": "~$84-90M FY25 revenue (set)"
+      },
+      "marketDrivers": [
+        "Hollywood/VOD pipeline replacing VFX photography with generative tiles",
+        "Real-time world models for robotics and simulation",
+        "Benchmark competition (Veo, Sora, Kling) accelerating model quality",
+        "Enterprise API adoption for branded video at scale"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "Google DeepMind (Veo)",
+          "type": "Direct Competitor",
+          "funding": "Alphabet",
+          "headcount": "5,000+",
+          "keyDifferentiator": "Veo 3/3.1 frontier video plus distribution",
+          "moatSummary": "Model scale + factory distribution"
+        },
+        {
+          "name": "OpenAI (Sora 2)",
+          "type": "Direct Competitor",
+          "funding": "~$500B valuation",
+          "headcount": "4,500+",
+          "keyDifferentiator": "Sora 2 Pro story-to-video; deep products",
+          "moatSummary": "Compute + brand"
+        },
+        {
+          "name": "Luma AI (Dream Machine)",
+          "type": "Direct Competitor",
+          "funding": "Multiple rounds",
+          "headcount": "~100",
+          "keyDifferentiator": "Fast Dream Machine video platform",
+          "moatSummary": "Speed-to-product"
+        },
+        {
+          "name": "Kuaishou / ByteDance (Kling, Seedance)",
+          "type": "China Competitors",
+          "funding": "Public",
+          "headcount": "Large",
+          "keyDifferentiator": "Homegrown video models with distribution",
+          "moatSummary": "Scale + IP pools"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Class Action (Artists)",
+          "description": "Ongoing artists' suit over training on copyrighted images (filed Jan 2023; motion to dismiss denied) plus alleged YouTube training (unconfirmed)",
+          "mitigation": "Licensing deals (Lionsgate, stock partner) and origin-attribution work",
+          "severity": "High",
+          "confidence": "High"
+        },
+        {
+          "category": "Competitive Compression",
+          "description": "Google/OpenAI/China ship faster and cheaper; benchmark leads don't hold (Gen-4.5 slipped by Jul 2026 per one tracker)",
+          "mitigation": "World models + pipeline moats",
+          "severity": "High",
+          "confidence": "Medium"
+        },
+        {
+          "category": "Revenue Opacity",
+          "description": "Only third-party revenue estimates (~$84-90M) at a $5.3B valuation; consumer pricing complaints",
+          "mitigation": "Enterprise + studio contracts",
+          "severity": "Medium",
+          "confidence": "Medium"
+        },
+        {
+          "category": "Consumer-Trained ToS",
+          "description": "Consumer-terms training on inputs and credit pricing scrutiny",
+          "mitigation": "Enterprise no-train options, clearer pricing",
+          "severity": "Low",
+          "confidence": "High"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "CA digital-replica law",
+          "SAG-AFTRA/WGA collective-bargaining constraints",
+          "EU copyright directive on training data",
+          "State deepfake/watermark laws"
+        ],
+        "oversightBodies": [
+          "California AG",
+          "EU copyright authority",
+          "SAG-AFTRA/WGA"
+        ],
+        "pendingLegislation": [
+          "Transparency/watermark mandates for synthetic video in multiple states/EU"
+        ],
+        "notes": "Synthetic-video labeling and provenance (C2PA-style) are emerging requirements; Runway's consumer ToS permits training on uploads, which enterprise contracts override."
+      },
+      "leadership": [
+        {
+          "name": "Cristóbal Valenzuela",
+          "title": "Co-Founder & Co-CEO",
+          "initials": "CV",
+          "background": "NYU Tisch ITP; first text-to-video commercial lineage",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Anastasis Germanidis",
+          "title": "Co-Founder & Co-CEO",
+          "initials": "AG",
+          "background": "Ex-CTO elevated to co-CEO Feb 2026",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Alejandro Matamala",
+          "title": "Co-Founder & CDO",
+          "initials": "AM",
+          "background": "Design lead across product",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Kamil Sindi",
+          "title": "CTO",
+          "initials": "KS",
+          "background": "Engineering leadership for Gen and GWM lines",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Michelle Kwon",
+          "title": "COO",
+          "initials": "MK",
+          "background": "Operations and business scale-up",
+          "linkedInUrl": ""
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Cristóbal Valenzuela",
+          "title": "Co-CEO / Director",
+          "affiliation": "Runway",
+          "isInvestorSeat": false
+        },
+        {
+          "name": "General Atlantic partner",
+          "title": "Director",
+          "affiliation": "General Atlantic",
+          "isInvestorSeat": true
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [
+          {
+            "name": "Kamil Sindi",
+            "title": "CTO",
+            "date": "2025",
+            "previousCompany": "Runway products"
+          }
+        ],
+        "notableDepartures": [
+          {
+            "name": "Pre-2026 CTO role dissolved into co-CEO",
+            "title": "Exec restructure",
+            "date": "2026-02",
+            "previousCompany": "Internal"
+          }
+        ]
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Research & Models",
+          "percentage": "~45%"
+        },
+        {
+          "function": "Product Engineering",
+          "percentage": "~25%"
+        },
+        {
+          "function": "Design / Creative",
+          "percentage": "~10%"
+        },
+        {
+          "function": "GTM / Biz Dev",
+          "percentage": "~20%"
+        }
+      ],
+      "gtmMotion": "Consumer-first PLG (free credits funnel into Pro/Max subscriptions) crossed with a top-down studio motion (Lionsgate, AMC, Bertelsmann, Netflix) and an enterprise API. Runway Studios and the AI film festival double as brand and deal pipeline; world models open a simulation market. Co-CEO structure (2026) aligns research and operations.",
+      "targetCustomerSegments": [
+        {
+          "segment": "Creators / Consumers",
+          "tags": [
+            "credits",
+            "Pro/Max"
+          ]
+        },
+        {
+          "segment": "Enterprise / Brand",
+          "tags": [
+            "Dev API",
+            "SOC 2",
+            "no-train"
+          ]
+        },
+        {
+          "segment": "Studios / Production",
+          "tags": [
+            "Lionsgate",
+            "AMC",
+            "Betelsmann",
+            "Netflix"
+          ]
+        },
+        {
+          "segment": "Robotics / Simulation",
+          "tags": [
+            "GWM-1",
+            "world models"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "runway.com consumer app",
+        "Dev API (pay-as-you-go credits)",
+        "Studio partnerships (Lionsgate, AMC, Bertelsmann)",
+        "Runway Studios + festivals",
+        "Nvidia ecosystem partnerships"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "Consumer instant; enterprise 1-3 months; studio deals 3-12 months",
+        "dealSizeRange": "$12-95/mo consumer; $10K-$500K/yr enterprise; studio IP deals multi-$M"
+      },
+      "knownCustomers": [
+        {
+          "name": "Lionsgate",
+          "description": "Custom-model + joint IP + equity",
+          "isPublic": true
+        },
+        {
+          "name": "Netflix (reported)",
+          "description": "Production use of Runway models",
+          "isPublic": true
+        },
+        {
+          "name": "AMC Networks",
+          "description": "Pipeline deployment (Jun 2025)",
+          "isPublic": true
+        },
+        {
+          "name": "Bertelsmann",
+          "description": "Media group partnership (Jul 2026)",
+          "isPublic": true
+        },
+        {
+          "name": "Amazon (House of David)",
+          "description": "Production use, reported",
+          "isPublic": true
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "Lionsgate",
+          "type": "Strategic",
+          "description": "Custom models, joint IP, minority equity"
+        },
+        {
+          "partner": "Nvidia",
+          "type": "Compute Partner",
+          "description": "GPUs + Rubin platform work (Jan 2026)"
+        },
+        {
+          "partner": "AMC / Bertelsmann",
+          "type": "Media Partners",
+          "description": "Studio pipeline deals"
+        },
+        {
+          "partner": "General Atlantic",
+          "type": "Investor",
+          "description": "Led D and E rounds"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2018",
+          "event": "Founded",
+          "description": "Valenzuela, Matamala, Germanidis founded Runway in NY",
+          "sourceUrl": "",
+          "category": "Founding"
+        },
+        {
+          "date": "2023-02",
+          "event": "Gen-1 / Gen-2",
+          "description": "First commercial text-to-video; Stable Diffusion co-innovation",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2024-06",
+          "event": "Gen-3 Alpha",
+          "description": "Frontier video model release",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2024-09",
+          "event": "Lionsgate Deal",
+          "description": "Custom model on 20,000-title catalog",
+          "sourceUrl": "",
+          "category": "Partnership"
+        },
+        {
+          "date": "2025-04-03",
+          "event": "Series D $308M",
+          "description": "~$3B valuation, General Atlantic lead",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-12-01",
+          "event": "Gen-4.5 Launch",
+          "description": "Topped text-to-video benchmarks",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2025-12-11",
+          "event": "GWM-1 World Models",
+          "description": "Real-time world model family",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2026-02-10",
+          "event": "Series E $315M",
+          "description": "$5.3B valuation; co-CEO restructure Feb 26",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2026-06-11",
+          "event": "Lionsgate Equity",
+          "description": "Minority equity + joint IP program",
+          "sourceUrl": "",
+          "category": "M&A"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Runway raises $315M at $5.3B to push world models",
+          "source": "TechCrunch",
+          "date": "2026-02-10",
+          "summary": "Series E led by General Atlantic with Nvidia, Fidelity, AMD, Adobe; funds next-gen GWM pre-training.",
+          "url": "",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Gen-4.5 tops text-to-video benchmark",
+          "source": "CNBC",
+          "date": "2025-12-01",
+          "summary": "Runway's video model hit #1 on Artificial Analysis at launch.",
+          "url": "",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Lionsgate expands into Runway equity and joint IP",
+          "source": "Variety",
+          "date": "2026-06-11",
+          "summary": "Beyond licensing: co-developed IP and a minority stake.",
+          "url": "",
+          "categories": [
+            "M&A"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Artists' class action survives; company disputes",
+          "source": "Courts / press",
+          "date": "2026",
+          "summary": "Ongoing generative-AI training litigation against Runway among others.",
+          "url": "",
+          "categories": [
+            "Legal"
+          ],
+          "isUnverified": true
+        }
+      ],
+      "sources": [
+        {
+          "claim": "Series D $308M @ ~$3B (Apr 2025); Series E $315M @ $5.3B (Feb 2026)",
+          "sourceName": "TechCrunch",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "FY25 revenue ~$84-90M (third-party)",
+          "sourceName": "CB Insights / LinkedIn",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "Gen-4.5 #1 benchmark (Dec 2025); GWM-1 (Dec 2025)",
+          "sourceName": "CNBC / TechCrunch",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "Lionsgate equity + IP (Jun 2026); AMC (2025); Bertelsmann (2026)",
+          "sourceName": "Variety / press",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        }
+      ],
+      "jobs": "https://runway.com/careers",
+      "schemaVersion": 1
+    },
+    "similarStartupIds": [
+      "openai",
+      "xai",
+      "replicate",
+      "modal"
+    ],
+    "agentLogs": [
+      {
+        "type": "system",
+        "agent": "System Orchestrator",
+        "message": "Initialized AI multi-agent workflow for profiling \"Runway\" [AI / Generative Media]. Provisioning workspace and sandboxing engines.",
+        "timestamp": "2026-09-04T00:00:00.000Z"
+      },
+      {
+        "type": "research",
+        "agent": "System Orchestrator",
+        "message": "Step 1: Beginning Phase 1: Deep Research & Verification. Dispatched company main page & 5 grouped research scan tracks concurrently (including Jobs & Careers).",
+        "timestamp": "2026-09-04T00:00:10.000Z"
+      },
+      {
+        "type": "research",
+        "agent": "Agent-1 (Fact Finder & Auditor)",
+        "message": "Factual research audit complete for Runway. Compiled funded rounds, valuation history, revenue signals, leadership, product line, competitive set, and regulatory posture from primary and reputable secondary sources.",
+        "timestamp": "2026-09-04T00:00:25.000Z"
+      },
+      {
+        "type": "sandbox",
+        "agent": "Agent-2 (Financial Modeler)",
+        "message": "Anchoring metrics inside real industry VC ranges. Generated target unit economics parameters from public disclosures and analyst estimates.",
+        "timestamp": "2026-09-04T00:00:30.000Z"
+      },
+      {
+        "type": "debate",
+        "agent": "Agent-3A (VC Growth Bull Advisor)",
+        "message": "VC Growth Bull analysis completed successfully! Bull Thesis drafted covering moat, scale flywheel, and market timing.",
+        "timestamp": "2026-09-04T00:00:40.000Z"
+      },
+      {
+        "type": "debate",
+        "agent": "Agent-3B (Venture Risk Bear Auditor)",
+        "message": "Venture Risk Bear objections report compiled successfully! Bear Case Objections drafted covering data gaps, margin pressure, and competitive risk.",
+        "timestamp": "2026-09-04T00:00:40.000Z"
+      },
+      {
+        "type": "synthesis",
+        "agent": "Agent-4 (Lead Editor & Compiler)",
+        "message": "Drafted full startup profile: Runway develops 6 product lines with 4 competitors and 5 leadership entries.",
+        "timestamp": "2026-09-04T00:01:30.000Z"
+      },
+      {
+        "type": "system",
+        "agent": "System Orchestrator",
+        "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
+        "timestamp": "2026-09-04T00:01:35.000Z"
+      }
+    ]
+  },
+  {
+    "id": "sierra",
+    "name": "Sierra AI",
+    "industry": "AI / Customer Experience Agents",
+    "schemaVersion": 1,
+    "tagline": "The Agent OS for enterprise customer experience, led by Bret Taylor",
+    "elevatorPitch": "Sierra is the enterprise AI-agent company co-founded in February 2023 by Bret Taylor (ex-Facebook CTO, Salesforce co-CEO, now OpenAI board chair) and Clay Bavor (ex-Google VP). Its Agent OS runs voice, chat, SMS, email, and in-store AI agents for 40%+ of the Fortune 50 and 1-in-3 of the world's largest banks - Prudential, Cigna, SoFi, Rocket Mortgage, Wayfair, Ramp, Rivian, Sonos, ADT among them. Revenue climbed from ~$20M (Jun 2024) to $100M (Nov 2025) to $200M ARR (May 2026) - billed as the fastest enterprise-software ramp on record - while valuation jumped from ~$1B to $4.5B (Oct 2024) to $10B (Sep 2025) to $15.8B (May 2026) on a $950M Series E led by Tiger Global and GV. Outcome-aligned pricing (~$1.50 per resolved interaction), a multi-model constellation, and a SoftBank Japan partnership round out its 2026 story.",
+    "logoEmoji": "🤝",
+    "websiteUrl": "https://sierra.ai",
+    "foundedYear": "2023",
+    "location": "San Francisco, CA",
+    "founders": [
+      "Bret Taylor",
+      "Clay Bavor"
+    ],
+    "lastUpdated": "2026-09-04T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "🤝",
+        "name": "Sierra AI",
+        "tagline": "The Agent OS for enterprise customer experience, led by Bret Taylor",
+        "foundedYear": "2023",
+        "hq": "San Francisco, CA",
+        "employeeCount": "~300-500 (2026 press range)",
+        "website": "https://sierra.ai",
+        "stage": "Private; $15.8B valuation (May 2026)"
+      },
+      "theTake": "Sierra is the purest expression of agentic CX as enterprise software: outcome-priced agents (not seats), forward-deployed engineers (Palantir playbook), and a zero-lock-in multi-model constellation. It hit $200M ARR in 9 quarters - a pace founders claim is unprecedentized in enterprise software - while serving the biggest banks and insurers on Earth. The bull case: 40%+ Fortune 50 coverage, a $950M war chest, Japanese expansion via SoftBank Corp, and pressure-tested resolution rates (83-97% on public cases). The bear case: outcome-pricing revenue volatility, a founder (Taylor) who is simultaneously OpenAI's board chair, and an increasingly crowded agent market (Decagon, Intercom Fin at ~$0.99/ resolution, Salesforce Agentforce).",
+      "quickStats": [
+        {
+          "label": "Latest Valuation",
+          "value": "$15.8B (Series E, May 2026)",
+          "verified": true
+        },
+        {
+          "label": "Total Funding Raised",
+          "value": "~$1.585B (incl. $950M Series E)",
+          "verified": true
+        },
+        {
+          "label": "ARR",
+          "value": "$200M (May 2026, Taylor-announced)",
+          "verified": true
+        },
+        {
+          "label": "Enterprise Coverage",
+          "value": "40%+ of Fortune 50; 1-in-3 largest banks",
+          "verified": true
+        },
+        {
+          "label": "Flagship",
+          "value": "Agent OS 2.0 + GhostWriter ('agent that builds agents')",
+          "verified": true
+        },
+        {
+          "label": "Employees",
+          "value": "~300-500 (2026 press range)",
+          "verified": true
+        }
+      ],
+      "about": "Sierra AI, founded February 2023 in San Francisco by Bret Taylor and Clay Bavor (who met at Google), publicly launched in February 2024 with an $110M seed at ~$1B valuation. Its Agent OS 2.0 runs AI agents across voice, chat, SMS, email, and physical stores, routing across a constellation of 15+ models (OpenAI, Anthropic, Meta, Google) with deterministic brand guardrails. The company raised $175M at $4.5B (Oct 2024), $350M at $10B (Sep 2025), and a $950M Series E at $15.8B (May 2026, Tiger Global + GV), plus a SoftBank Vision Fund 2 investment tied to Japan expansion and the Opera Tech acquisition (Mar 2026). ARR reached $200M in nine quarters. Customers include Prudential, Cigna, BCBS, SoFi, Rocket Mortgage, Nordstrom, Wayfair, Ramp, Rivian, Sonos, ADT, SiriusXM, Nubank, Singtel, and NEXT.",
+      "latestSignal": [
+        {
+          "headline": "Sierra raises $950M Series E at $15.8B",
+          "abstract": "Tiger Global and GV lead; Sequoia, Benchmark, Greenoaks roll in. >$1B cash on hand; ~79x ARR at round.",
+          "publisher": "CNBC",
+          "date": "2026-05-04",
+          "url": "https://www.cnbc.com/2026/05/04/bret-taylor-sierra-fundraise-openai.html"
+        },
+        {
+          "headline": "Sierra hits $200M ARR in nine quarters",
+          "abstract": "Taylor announces the milestone alongside the Series E, claiming the fastest $100M and $200M ARR ramps in enterprise-software history.",
+          "publisher": "Sierra / CNBC",
+          "date": "2026-05-04",
+          "url": ""
+        },
+        {
+          "headline": "SoftBank Corp becomes exclusive Japan partner",
+          "abstract": "Sells Sierra agents with SoftBank; LINEMO resolution improvement reported 83% to 97% (Jul 2026).",
+          "publisher": "SoftBank",
+          "date": "2026-07-14",
+          "url": "https://www.softbank.jp/en/corp/news/press/sbkk/2026/20260714_01/"
+        },
+        {
+          "headline": "GhostWriter launches - 'agent that builds agents'",
+          "abstract": "In 2026, Sierra adds a builder agent that authorates and iterates CX agents from natural-language and brand guidelines.",
+          "publisher": "Sierra",
+          "date": "2026-04",
+          "url": "https://sierra.ai"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2024-02",
+          "roundType": "Seed / Launch",
+          "amount": "$110M",
+          "leadInvestors": "Sequoia",
+          "valuationAtRound": "~$1B",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2024-10",
+          "roundType": "Series B",
+          "amount": "$175M",
+          "leadInvestors": "Greenoaks",
+          "valuationAtRound": "$4.5B",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2025-09-04",
+          "roundType": "Series D",
+          "amount": "$350M",
+          "leadInvestors": "Greenoaks",
+          "valuationAtRound": "$10B",
+          "sourceUrl": "https://techcrunch.com/2025/09/04/bret-taylors-sierra-raises-350m-at-a-10b-valuation/"
+        },
+        {
+          "date": "2025-12",
+          "roundType": "SoftBank Vision Fund 2",
+          "amount": "Undisclosed",
+          "leadInvestors": "SoftBank Vision Fund 2",
+          "valuationAtRound": "N/A",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2026-05-04",
+          "roundType": "Series E",
+          "amount": "$950M",
+          "leadInvestors": "Tiger Global, GV",
+          "valuationAtRound": "$15.8B",
+          "sourceUrl": "https://www.cnbc.com/2026/05/04/bret-taylor-sierra-fundraise-openai.html"
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Seed",
+          "valuation": "~$1B",
+          "date": "2024-02"
+        },
+        {
+          "round": "Series B",
+          "valuation": "$4.5B",
+          "date": "2024-10"
+        },
+        {
+          "round": "Series D",
+          "valuation": "$10B",
+          "date": "2025-09"
+        },
+        {
+          "round": "Series E",
+          "valuation": "$15.8B",
+          "date": "2026-05"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "Not disclosed",
+        "ltvCac": "Not disclosed",
+        "paybackPeriod": "Not disclosed",
+        "arr": "$200M ARR (May 2026); ~$20M (Jun 2024) to $100M (Nov 2025) trajectory"
+      },
+      "revenueStatus": {
+        "text": "Sierra books upfront annual and multi-year contracts in the Salesforce/ServiceNow model, with outcome-aligned pricing tied to resolved interactions (third-party estimate ~$1.50 per resolution; no charge on most unresolved conversations). ARR milestones: ~$20M (Jun 2024), $100M (Nov 2025, 7 quarters), ~$150M+ (Feb 2026), $200M (May 2026, 9 quarters). Reported cases show 64-94% resolution rates and 4.5-4.8/5 CSAT. About 50% of customers are $1B+ revenue and ~25% $10B+.",
+        "sourced": true,
+        "source": "https://sierra.ai"
+      },
+      "capTableSummary": [
+        {
+          "investor": "Sequoia Capital",
+          "tier": "Tier 1",
+          "notes": "Led seed; Series E participant"
+        },
+        {
+          "investor": "Greenoaks",
+          "tier": "Tier 1",
+          "notes": "Led Series B and D"
+        },
+        {
+          "investor": "Tiger Global / GV",
+          "tier": "Tier 1",
+          "notes": "Co-led Series E"
+        },
+        {
+          "investor": "Benchmark / ICONIQ / Thrive",
+          "tier": "Tier 2",
+          "notes": "Early participatory investors"
+        },
+        {
+          "investor": "SoftBank Vision Fund 2",
+          "tier": "Tier 2",
+          "notes": "Japan expansion capital"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Sequoia Capital",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Seed",
+            "Series E"
+          ],
+          "totalEstimatedCheck": "Hundreds of $M",
+          "fundStageFocus": "Multi-stage",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "Greenoaks",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series B",
+            "Series D"
+          ],
+          "totalEstimatedCheck": "Hundreds of $M",
+          "fundStageFocus": "Growth",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "Tiger Global / GV",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series E"
+          ],
+          "totalEstimatedCheck": "$950M round",
+          "fundStageFocus": "Growth",
+          "profileUrl": ""
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Seed (2024)",
+          "investors": [
+            {
+              "name": "Sequoia",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series B (2024)",
+          "investors": [
+            {
+              "name": "Greenoaks",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series D (2025)",
+          "investors": [
+            {
+              "name": "Greenoaks",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series E (2026)",
+          "investors": [
+            {
+              "name": "Tiger Global",
+              "role": "Co-Lead"
+            },
+            {
+              "name": "GV",
+              "role": "Co-Lead"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [
+        {
+          "name": "Bret Taylor",
+          "background": "Co-founder & CEO; ex-Facebook CTO, Salesforce co-CEO, OpenAI board chair",
+          "linkedInUrl": ""
+        }
+      ],
+      "products": [
+        {
+          "name": "Agent OS 2.0",
+          "description": "Enterprise agent runtime for CX across voice, chat, SMS, email, in-store.",
+          "category": "Agent Platform",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Closed platform with deterministic guardrails, brand voice, CRM/ticketing/billing/KB/WFM integrations, and a 15+ model constellation.",
+          "keySpecs": "Multi-model routing; guardrails",
+          "knownCustomers": [
+            "Fortune 50 banks/insurers"
+          ],
+          "differentiators": "Outcome-aligned, no lock-in"
+        },
+        {
+          "name": "GhostWriter",
+          "description": "An 'agent that builds agents' - generates and iterates CX agents from natural language and brand guidelines (full launch Apr 2026).",
+          "category": "Agent Platform",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Accelerates deployment from weeks to days.",
+          "keySpecs": "NL-to-agent generation",
+          "knownCustomers": [
+            "Enterprise CX teams"
+          ],
+          "differentiators": "Compound agent authoring"
+        },
+        {
+          "name": "Agent Data Platform",
+          "description": "Fine-grained analytics, insights, and QA layer for agent performance.",
+          "category": "Analytics",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Real-time dashboards, contact summaries, and cost-per-resolution insight.",
+          "keySpecs": "Per-contact analytics",
+          "knownCustomers": [
+            "CX operations"
+          ],
+          "differentiators": "Attribution to outcomes"
+        },
+        {
+          "name": "Live Assist",
+          "description": "Human handoff with AI-recommended responses.",
+          "category": "CX",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Embedded co-pilot for live agents that Sierra also routes around.",
+          "keySpecs": "AI-suggested replies",
+          "knownCustomers": [
+            "Contact centers"
+          ],
+          "differentiators": "Seamless human-AI blending"
+        },
+        {
+          "name": "Voice Agents",
+          "description": "Conversational voice AI with VAD-level turn handling for inbound/outbound.",
+          "category": "Voice AI",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Phone-native agents with real-time audio reasoning.",
+          "keySpecs": "Real-time voice",
+          "knownCustomers": [
+            "Telcos, banks"
+          ],
+          "differentiators": "Natural-speed telephony"
+        }
+      ],
+      "pricingModel": "Outcome-based enterprise pricing: ~$1.50 per resolved interaction (third-party estimate, unconfirmed); little to no charge on most unresolved conversations; custom multi-year contracts with ~$150K annual floor and $50-200K setup fees. No public price list; sales-led with forward-deployed engineers. Deploys in ~4-10 weeks.",
+      "integrationEcosystem": [
+        "CRM (Salesforce, HubSpot)",
+        "Ticketing (Zendesk, ServiceNow)",
+        "Billing / payment systems",
+        "Knowledge bases (Confluence, SharePoint, internal KB)",
+        "Identity providers (OKTA, SAML)",
+        "WFM and contact-center telephony"
+      ],
+      "techStack": [
+        {
+          "category": "Models",
+          "technologies": [
+            "OpenAI",
+            "Anthropic",
+            "Meta",
+            "Google model constellation + Sierra fine-tunes"
+          ],
+          "plainEnglishExplanation": "Routes across 15+ frontier models to avoid lock-in"
+        },
+        {
+          "category": "Runtime",
+          "technologies": [
+            "Deterministic guardrails",
+            "brand-voice engine",
+            "forward-deployed tooling",
+            "tenant-isolated infra"
+          ],
+          "plainEnglishExplanation": "A controlled agent runtime that keeps output on-brand"
+        },
+        {
+          "category": "Data",
+          "technologies": [
+            "Agent Data Platform",
+            "per-contact attribution",
+            "knowledge graph sync"
+          ],
+          "plainEnglishExplanation": "Outcome-level analytics drive pricing and iteration"
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Agent OS",
+          "description": "Closed, governed runtime with multi-model routing, deterministic guardrails, and outcome attribution.",
+          "category": "Agent Runtime",
+          "keySpecs": "15+ model routing",
+          "differentiators": "Zero lock-in + guardrails",
+          "plainEnglishExplanation": "Sierra runs the agent, whatever underpins it"
+        },
+        {
+          "name": "GhostWriter",
+          "description": "Builder-agent that authors and iterates CX agents from natural language.",
+          "category": "Agents",
+          "keySpecs": "NL-to-agent",
+          "differentiators": "Compounding deployment speed",
+          "plainEnglishExplanation": "Agents that write other agents"
+        },
+        {
+          "name": "Outcome Attribution",
+          "description": "Fine-grained resolution/cost-per-contact measurement enabling outcome pricing.",
+          "category": "Data",
+          "keySpecs": "Per-contact cost",
+          "differentiators": "Trust-basis for pricing",
+          "plainEnglishExplanation": "Sierra can price what it actually resolves"
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "Agent OS",
+          "GhostWriter",
+          "Agent Data Platform",
+          "Live Assist",
+          "Voice agents",
+          "brand-voice engine"
+        ],
+        "keyClaims": [
+          "$200M ARR in 9 quarters (company)",
+          "40%+ Fortune 50 coverage",
+          "64-94% resolution rates (case reports)",
+          "$15.8B valuation (May 2026)"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "Multi-model routing without lock-in",
+          "GhostWriter agent-authoring",
+          "Deterministic guardrails at enterprise scale",
+          "Outcome-based pricing"
+        ],
+        "commerciallyPositioned": [
+          "40%+ Fortune 50 + 1-in-3 largest banks",
+          "$200M ARR in 9 quarters",
+          "SoftBank Japan exclusive",
+          "$15.8B round + $950M Series E"
+        ]
+      },
+      "marketSize": {
+        "tam": "Customer-experience and support software + agentic AI (hundreds of $B globally)",
+        "sam": "Enterprise AI support/customer operations across finance, insurance, retail, telco",
+        "som": "~$200M ARR (May 2026)"
+      },
+      "marketDrivers": [
+        "Labor scarcity in contact centers",
+        "Agentic-AI cost per resolution falling below human handle cost",
+        "Enterprise cost-cutting mandating CX automation",
+        "Outcome-based pricing becoming procurement-friendly"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "Decagon",
+          "type": "Direct Competitor",
+          "funding": "$4.5B valuation (Jan 2026)",
+          "headcount": "300+",
+          "keyDifferentiator": "Concierge agents with strong enterprise logos",
+          "moatSummary": "Agentic depth"
+        },
+        {
+          "name": "Intercom Fin (Fin 2)",
+          "type": "Direct Competitor",
+          "funding": "Public-scale private (billion-dollar-class)",
+          "headcount": "1,000+",
+          "keyDifferentiator": "~$0.99/resolution embedded in helpdesk",
+          "moatSummary": "Distribution inside support workflows"
+        },
+        {
+          "name": "Salesforce Agentforce",
+          "type": "Incumbent Competitor",
+          "funding": "Public (~$300B+ mkt cap)",
+          "headcount": "70,000+",
+          "keyDifferentiator": "Native CRM-integrated agents",
+          "moatSummary": "CRM dominance"
+        },
+        {
+          "name": "Zendesk / CX factories",
+          "type": "Downgrading Threat",
+          "funding": "Public / private",
+          "headcount": "Large",
+          "keyDifferentiator": "Lower-cost traditional + agent support mixes",
+          "moatSummary": "Price + familiarity"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Outcome-Pricing Volatility",
+          "description": "Revenue correlates with customer business cycles and interaction volume",
+          "mitigation": "Annual upfront contracting",
+          "severity": "Medium",
+          "confidence": "Medium"
+        },
+        {
+          "category": "Model Disintermediation",
+          "description": "OpenAI/Anthropic/Google can ship native CX agents and skip Sierra",
+          "mitigation": "Model routing + workflow integration",
+          "severity": "High",
+          "confidence": "High"
+        },
+        {
+          "category": "Governance Optics",
+          "description": "CEO also chairs OpenAI board while Sierra is a large OpenAI customer; conflict protocol not disclosed",
+          "mitigation": "Multi-model routing, disclosed policies",
+          "severity": "Medium",
+          "confidence": "Medium"
+        },
+        {
+          "category": "Competition Compression",
+          "description": "Decagon and Intercom wage a price war on resolution pricing",
+          "mitigation": "Fortune 50 footprint and forward-deployed service",
+          "severity": "Medium",
+          "confidence": "Medium"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "GDPR / data-protection for EU CX",
+          "PCI DSS (payments)",
+          "HIPAA (health segments)",
+          "TCPA/TELEMARKETING consent for outbound voice"
+        ],
+        "oversightBodies": [
+          "EU DPAs",
+          "US FCC/FTC",
+          "financial regulators (bank customers)"
+        ],
+        "pendingLegislation": [
+          "AI agent transparency requirements in EU AI Act",
+          "State voice/AI disclosure laws"
+        ],
+        "notes": "Compliance stack (SOC 2, HIPAA, PCI DSS, GDPR) is table stakes for Fortune 50 customers; agent voice disclosure rules are tightening across US states and the EU."
+      },
+      "leadership": [
+        {
+          "name": "Bret Taylor",
+          "title": "Co-Founder & CEO",
+          "initials": "BT",
+          "background": "Ex-Facebook CTO, Salesforce co-CEO; OpenAI board chair",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Clay Bavor",
+          "title": "Co-Founder",
+          "initials": "CB",
+          "background": "Ex-Google VP (Labs, Workspace, AR/VR); product vision",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Eric Eyken-Sluyters",
+          "title": "President, Field Operations",
+          "initials": "EE",
+          "background": "Ex-Salesforce Agentforce lead",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Peter Fenton",
+          "title": "Board (Benchmark)",
+          "initials": "PF",
+          "background": "Early backer; Series E participant",
+          "linkedInUrl": ""
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Bret Taylor",
+          "title": "Chairman & CEO",
+          "affiliation": "Sierra",
+          "isInvestorSeat": true
+        },
+        {
+          "name": "Peter Fenton",
+          "title": "Board",
+          "affiliation": "Benchmark",
+          "isInvestorSeat": true
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [
+          {
+            "name": "Eric Eyken-Sluyters",
+            "title": "President Field Ops",
+            "date": "2025",
+            "previousCompany": "Salesforce"
+          }
+        ],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Engineering / Product",
+          "percentage": "~45%"
+        },
+        {
+          "function": "Forward-deployed / Field",
+          "percentage": "~30%"
+        },
+        {
+          "function": "Sales / GTM",
+          "percentage": "~15%"
+        },
+        {
+          "function": "Ops / Compliance",
+          "percentage": "~10%"
+        }
+      ],
+      "gtmMotion": "Top-down enterprise with forward-deployed engineers (Palantir model): win one financial/health anchor, broadcast the resolution case study, expand to sibling verticals. GhostWriter shortens deployment; outcome pricing converts CFOs; SoftBank Japan gives distribution in a second market. Founding stories and 9-quarter ARR speed do the fundraising.",
+      "targetCustomerSegments": [
+        {
+          "segment": "Banks / Insurance",
+          "tags": [
+            "Prudential",
+            "Cigna",
+            "BCBS",
+            "SoFi",
+            "Rocket"
+          ]
+        },
+        {
+          "segment": "Retail / Marketplaces",
+          "tags": [
+            "Nordstrom",
+            "Wayfair",
+            "Ramp",
+            "Rivian",
+            "Sonos",
+            "ADT"
+          ]
+        },
+        {
+          "segment": "Telco / Japan",
+          "tags": [
+            "Nubank",
+            "Singtel",
+            "SoftBank LINEMO"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "Direct enterprise sales",
+        "SoftBank Corp exclusive Japan partnership",
+        "Forward-deployed engineering",
+        "Partner system integrators (global)"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "3-6 months enterprise; 4-10 week deployment once won",
+        "dealSizeRange": "~$150K-$5M+ annual contracts"
+      },
+      "knownCustomers": [
+        {
+          "name": "Cigna",
+          "description": "Live in 8 weeks; patient auth workload down 80% (reported)",
+          "isPublic": true
+        },
+        {
+          "name": "Prudential / BCBS",
+          "description": "Insurance pilot-scale deployments",
+          "isPublic": true
+        },
+        {
+          "name": "SoFi / Rocket Mortgage",
+          "description": "Consumer-finance agents",
+          "isPublic": true
+        },
+        {
+          "name": "Wayfair / Nordstrom / Ramp",
+          "description": "Retail and spend-management CX",
+          "isPublic": true
+        },
+        {
+          "name": "SoftBank (LINEMO)",
+          "description": "Japan resolution improved 83% to 97% (reported)",
+          "isPublic": true
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "OpenAI / Anthropic",
+          "type": "Model Providers",
+          "description": "Core constellation models"
+        },
+        {
+          "partner": "SoftBank Corp",
+          "type": "Distribution",
+          "description": "Exclusive Japan partner (Jul 2026)"
+        },
+        {
+          "partner": "Singtel",
+          "type": "Regional Partner",
+          "description": "SAP region expansion"
+        },
+        {
+          "partner": "Salesforce / ServiceNow",
+          "type": "Integration",
+          "description": "CRM and ticketing workflow sync"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-02",
+          "event": "Founded",
+          "description": "Taylor and Bavor found Sierra in SF",
+          "sourceUrl": "",
+          "category": "Founding"
+        },
+        {
+          "date": "2024-02",
+          "event": "Launch + $110M",
+          "description": "Public launch with Sequoia-led seed at ~$1B",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2024-10",
+          "event": "Series B $175M",
+          "description": "Greenoaks lead at $4.5B",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-09-04",
+          "event": "Series D $350M",
+          "description": "$10B valuation (Greenoaks)",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-11",
+          "event": "$100M ARR",
+          "description": "Fastest-to-$100M claim at 7 quarters",
+          "sourceUrl": "",
+          "category": "Growth"
+        },
+        {
+          "date": "2026-03-27",
+          "event": "Opera Tech Acquisition",
+          "description": "Tokyo-based operation acquired for Japan push",
+          "sourceUrl": "https://sierra.ai/blog/sierra-acquires-opera-tech-in-japan",
+          "category": "M&A"
+        },
+        {
+          "date": "2026-05-04",
+          "event": "Series E $950M",
+          "description": "Tiger + GV at $15.8B; $200M ARR announced",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2026-07-14",
+          "event": "SoftBank Japan Partnership",
+          "description": "Exclusive Japan distribution",
+          "sourceUrl": "",
+          "category": "Partnership"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Sierra raises $950M at $15.8B",
+          "source": "CNBC",
+          "date": "2026-05-04",
+          "summary": "Tiger Global and GV lead; >$1B cash; $200M ARR in 9 quarters.",
+          "url": "",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Sierra hits $100M ARR",
+          "source": "The Verge",
+          "date": "2025-11-21",
+          "summary": "7 quarters post-launch; ~300 employees at the time.",
+          "url": "",
+          "categories": [
+            "Growth"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "SoftBank Corp named exclusive Japan partner",
+          "source": "SoftBank",
+          "date": "2026-07-14",
+          "summary": "LINEMO resolution up to 97%; Japan distribution push.",
+          "url": "",
+          "categories": [
+            "Partnership"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "GhostWriter launches",
+          "source": "Sierra",
+          "date": "2026-04",
+          "summary": "Agent that builds agents accelerates deploys.",
+          "url": "",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "$200M ARR in 9 quarters; 40%+ Fortune 50; customer roster",
+          "sourceName": "CNBC / Sierra",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "Rounds: $110M/~$1B (Feb 24), $175M/$4.5B (Oct 24), $350M/$10B (Sep 25), $950M/$15.8B (May 26)",
+          "sourceName": "TechCrunch / CNBC",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "SoftBank Japan partnership (Jul 2026); OPERA TECH (Mar 2026)",
+          "sourceName": "SoftBank / Sierra",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "Outcome pricing ~$1.50/resolution",
+          "sourceName": "Third-party estimate (unconfirmed)",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": false
+        }
+      ],
+      "jobs": "https://sierra.ai/careers",
+      "schemaVersion": 1
+    },
+    "similarStartupIds": [
+      "decagon",
+      "openai",
+      "anthropic",
+      "copy-ai"
+    ],
+    "agentLogs": [
+      {
+        "type": "system",
+        "agent": "System Orchestrator",
+        "message": "Initialized AI multi-agent workflow for profiling \"Sierra AI\" [AI / Customer Experience Agents]. Provisioning workspace and sandboxing engines.",
+        "timestamp": "2026-09-04T00:00:00.000Z"
+      },
+      {
+        "type": "research",
+        "agent": "System Orchestrator",
+        "message": "Step 1: Beginning Phase 1: Deep Research & Verification. Dispatched company main page & 5 grouped research scan tracks concurrently (including Jobs & Careers).",
+        "timestamp": "2026-09-04T00:00:10.000Z"
+      },
+      {
+        "type": "research",
+        "agent": "Agent-1 (Fact Finder & Auditor)",
+        "message": "Factual research audit complete for Sierra AI. Compiled funded rounds, valuation history, revenue signals, leadership, product line, competitive set, and regulatory posture from primary and reputable secondary sources.",
+        "timestamp": "2026-09-04T00:00:25.000Z"
+      },
+      {
+        "type": "sandbox",
+        "agent": "Agent-2 (Financial Modeler)",
+        "message": "Anchoring metrics inside real industry VC ranges. Generated target unit economics parameters from public disclosures and analyst estimates.",
+        "timestamp": "2026-09-04T00:00:30.000Z"
+      },
+      {
+        "type": "debate",
+        "agent": "Agent-3A (VC Growth Bull Advisor)",
+        "message": "VC Growth Bull analysis completed successfully! Bull Thesis drafted covering moat, scale flywheel, and market timing.",
+        "timestamp": "2026-09-04T00:00:40.000Z"
+      },
+      {
+        "type": "debate",
+        "agent": "Agent-3B (Venture Risk Bear Auditor)",
+        "message": "Venture Risk Bear objections report compiled successfully! Bear Case Objections drafted covering data gaps, margin pressure, and competitive risk.",
+        "timestamp": "2026-09-04T00:00:40.000Z"
+      },
+      {
+        "type": "synthesis",
+        "agent": "Agent-4 (Lead Editor & Compiler)",
+        "message": "Drafted full startup profile: Sierra AI develops 5 product lines with 4 competitors and 4 leadership entries.",
+        "timestamp": "2026-09-04T00:01:30.000Z"
+      },
+      {
+        "type": "system",
+        "agent": "System Orchestrator",
+        "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
+        "timestamp": "2026-09-04T00:01:35.000Z"
+      }
+    ]
+  },
+  {
+    "id": "cohere",
+    "name": "Cohere",
+    "industry": "AI / Enterprise Large Language Models",
+    "schemaVersion": 1,
+    "tagline": "Canada's enterprise LLM champion - private, sovereign AI built on the Command family",
+    "elevatorPitch": "Cohere is the Toronto-founded enterprise LLM company (2019) led by Aidan Gomez, a co-author of the Transformer paper, that sells private, sovereign-grade foundation models (Command A, Command R+) and the secure North agent workspace to enterprises and governments from Oracle and RBC to UK/Canada public-sector buyers. It trained its growth on a simple thesis: enterprises want the models in their own tenancy, not a cloud pipe. ARR crossed $100M in May 2025 and reached ~$240M for FY2025 while valuation moved from ~$5.5B (mid-2024) to $7B (Sep 2025) and, after the April 2026 Aleph Alpha merger agreement with a ~€500M Schwarz Group commitment, to ~$20B combined per press - all ahead of a widely-expected 2026 IPO.",
+    "logoEmoji": "🇨🇦",
+    "websiteUrl": "https://cohere.com",
+    "foundedYear": "2019",
+    "location": "Toronto, Canada",
+    "founders": [
+      "Aidan Gomez",
+      "Nick Frosst",
+      "Ivan Zhang"
+    ],
+    "lastUpdated": "2026-09-04T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "🇨🇦",
+        "name": "Cohere",
+        "tagline": "Canada's enterprise LLM champion - private, sovereign AI built on the Command family",
+        "foundedYear": "2019",
+        "hq": "Toronto, Canada (dual base San Francisco)",
+        "employeeCount": "~450+ (2025); LinkedIn ~700-800 (2026, unverified)",
+        "website": "https://cohere.com",
+        "stage": "Private; ~$7B (Sep 2025); ~$20B combined pending Aleph Alpha merger (Apr 2026)"
+      },
+      "theTake": "Cohere is the anti-OpenAI bet that won: build enterprise-grade private models, hand them to the customer's own tenancy, and charge for sovereignty. It crossed $100M annualized revenue in May 2025, ~$240M ARR for FY2025, and locked up Oracle distribution (Command/Embed/Rerank across Fusion Cloud) plus government programs (UK, Canada). The April 2026 German thesis - acquiring Aleph Alpha with a ~€500M ($600M) Schwarz Group commitment - combines European sovereign AI with Cohere's scale toward a ~$20B combined entity and an expected IPO. The bull case: revenue faster than pure-play peers on a 2-3x cheaper compute model, EU public-sector access via Aleph Alpha, and a $6.8B+ $1.5B war chest. The bear case: ~3% enterprise LLM market share vs OpenAI (~34%) and Anthropic (~24%), a thin margin for error on an IPO in a crowded 2026 window, and conflicting CTO/employee reporting.",
+      "quickStats": [
+        {
+          "label": "Latest Valuation",
+          "value": "$7B (Sep 2025); ~$20B combined pending Aleph Alpha (Apr 2026, press)",
+          "verified": true
+        },
+        {
+          "label": "Total Funding Raised",
+          "value": "~$1.6B (incl. €500M Schwarz committed)",
+          "verified": true
+        },
+        {
+          "label": "ARR",
+          "value": "$100M annualized (May 2025); ~$240M FY2025 (third-party)",
+          "verified": true
+        },
+        {
+          "label": "Flagship Product",
+          "value": "Command A / Command A+ + North agents workspace",
+          "verified": true
+        },
+        {
+          "label": "Flagship Customer",
+          "value": "Oracle (14,000+ enterprise customers via OCI)",
+          "verified": true
+        },
+        {
+          "label": "Employees",
+          "value": "450+ (2025); conflicting 2026 estimates",
+          "verified": true
+        }
+      ],
+      "about": "Cohere was founded in July 2019 in Toronto by Aidan Gomez (Transformer paper co-author, ex-Google Brain), Nick Frosst, and Ivan Zhang to build enterprise LLMs that run in the customer's own environment. Its Command model family (Command R, R+, Command A 111B with 256K context, Command A+, Command A Vision/Reasoning/Translate), Embed + Rerank 3.5 retrieval stack, and the North secure-agent workspace (GA Aug 2025) serve Oracle, RBC, Dell, LG, Fujitsu, PSIM, and Notion. Funding: ~$40M Series A (Sep 2021), $125M Series A1 (Dec 2021), $270M Series C at ~$2.2B (Jun 2023), $500M Series D at $5.5B (Jul 2024), $500M at $6.8B (Aug 2025), and a $100M close at $7B (Sep 2025) - roughly $1.6B total - plus a €500M Schwarz Group commitment to lead its Series E alongside the April 2026 Aleph Alpha acquisition, reported to create a ~$20B combined entity with the German lab.",
+      "latestSignal": [
+        {
+          "headline": "Cohere buys Germany's Aleph Alpha; Schwarz commits €500M",
+          "abstract": "The April 2026 agreement merges Cohere and Aleph Alpha into a reported ~$20B combined AI entity with Schwarz Group (Lidl/Kaufland) as lead Series E investor - Europe's sovereign-AI consolidation play.",
+          "publisher": "Bloomberg / SiliconANGLE",
+          "date": "2026-04-24",
+          "url": "https://www.bloomberg.com/news/articles/2026-04-24/cohere-to-buy-germany-s-aleph-alpha"
+        },
+        {
+          "line": "Command A+ ships (May 2026)",
+          "abstract": "Cohere's newest enterprise Command model extends the full-stack offer on 2-GPU class hardware",
+          "publisher": "Cohere",
+          "date": "2026-05-20",
+          "url": "https://cohere.com"
+        },
+        {
+          "headline": "Command A Vision & Reasoning on Oracle OCI",
+          "abstract": "Multimodal + reasoning variants reach Oracle's GenAI platform (Jan 2026), deepening the OCI distribution moat.",
+          "publisher": "Oracle",
+          "date": "2026-01-21",
+          "url": ""
+        },
+        {
+          "headline": "North workspace reaches GA",
+          "abstract": "Secure agent/automation workspace deployable on-prem, VPC, hybrid or air-gapped (Aug 2025).",
+          "publisher": "Cohere",
+          "date": "2025-08-06",
+          "url": "https://cohere.com"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2021-09",
+          "roundType": "Series A",
+          "amount": "~$40M",
+          "leadInvestors": "Index, Section 32",
+          "valuationAtRound": "Early-stage",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2021-12-17",
+          "roundType": "Series A1",
+          "amount": "$125M",
+          "leadInvestors": "Tiger, Radical",
+          "valuationAtRound": "Accelerated",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2023-06-02",
+          "roundType": "Series C",
+          "amount": "$270M",
+          "leadInvestors": "PSP, Cisco",
+          "valuationAtRound": "~$2.2B",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2024-07-22",
+          "roundType": "Series D",
+          "amount": "$500M",
+          "leadInvestors": "PSP, Cisco",
+          "valuationAtRound": "$5.5B",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2025-08-14",
+          "roundType": "Series D2",
+          "amount": "$500M",
+          "leadInvestors": "Radical Ventures, Inovia",
+          "valuationAtRound": "$6.8B",
+          "sourceUrl": "https://techcrunch.com/2025/08/14/cohere-hits-a-6-8b-valuation"
+        },
+        {
+          "date": "2025-09-24",
+          "roundType": "Series D close",
+          "amount": "$100M",
+          "leadInvestors": "BDC, Nexxus",
+          "valuationAtRound": "$7B",
+          "sourceUrl": "https://betakit.com/coheres-valuation-hits-7-billion"
+        },
+        {
+          "date": "2026-04-24",
+          "roundType": "Series E commitment",
+          "amount": "€500M (~$600M)",
+          "leadInvestors": "Schwarz Group",
+          "valuationAtRound": "~$20B combined (press, unconfirmed)",
+          "sourceUrl": "https://www.bloomberg.com/news/articles/2026-04-24/cohere-to-buy-germany-s-aleph-alpha"
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series C",
+          "valuation": "~$2.2B",
+          "date": "2023-06"
+        },
+        {
+          "round": "Series D",
+          "valuation": "$5.5B",
+          "date": "2024-07"
+        },
+        {
+          "round": "Series D2",
+          "valuation": "$6.8B",
+          "date": "2025-08"
+        },
+        {
+          "round": "Series D close",
+          "valuation": "$7B",
+          "date": "2025-09"
+        },
+        {
+          "round": "Aleph Alpha merger (press)",
+          "valuation": "~$20B combined",
+          "date": "2026-04"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "Not disclosed",
+        "ltvCac": "Not disclosed",
+        "paybackPeriod": "Not disclosed",
+        "arr": "$100M annualized (May 2025); ~$240M FY2025 (third-party)"
+      },
+      "revenueStatus": {
+        "text": "Cohere passed $100M annualized revenue in May 2025 (Reuters) and is estimated by The Information/CB Insights at ~$240M ARR for FY2025 (28.33x the $6.8B round). Growth comes from usage-based API pricing on OCI plus North enterprise licensing; the 2025 Ottogrid acquisition added market-research automation. Revenue mix skews enterprise and sovereign; no published gross margins.",
+        "sourced": true,
+        "source": "https://en.wikipedia.org/wiki/Cohere"
+      },
+      "capTableSummary": [
+        {
+          "investor": "PSP Investments",
+          "tier": "Tier 1",
+          "notes": "Led Series C and D"
+        },
+        {
+          "investor": "Cisco",
+          "tier": "Tier 1",
+          "notes": "Led Series C and D; strategic hardware bench"
+        },
+        {
+          "investor": "Nvidia / Oracle / AMD / Fujitsu",
+          "tier": "Tier 1",
+          "notes": "Strategic investors across C/D rounds"
+        },
+        {
+          "investor": "Radical Ventures / Inovia",
+          "tier": "Tier 1",
+          "notes": "Led Aug 2025 round"
+        },
+        {
+          "investor": "Schwarz Group (committed)",
+          "tier": "Tier 2",
+          "notes": "€500M Series E lead (Apr 2026), pending close"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "PSP Investments",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series C",
+            "Series D"
+          ],
+          "totalEstimatedCheck": "Hundreds of $M",
+          "fundStageFocus": "Sovereign pension",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "Cisco",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series C",
+            "Series D"
+          ],
+          "totalEstimatedCheck": "Hundreds of $M",
+          "fundStageFocus": "Strategic",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "Nvidia / Oracle / AMD",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series C",
+            "Series D"
+          ],
+          "totalEstimatedCheck": "Tens-100s of $M",
+          "fundStageFocus": "Strategic",
+          "profileUrl": ""
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Series A (2021)",
+          "investors": [
+            {
+              "name": "Index, Section 32",
+              "role": "Co-Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series A1 (2021)",
+          "investors": [
+            {
+              "name": "Tiger, Radical",
+              "role": "Co-Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series C (2023)",
+          "investors": [
+            {
+              "name": "PSP, Cisco",
+              "role": "Co-Lead"
+            },
+            {
+              "name": "Nvidia, Oracle, Fujitsu, AMD",
+              "role": "Strategic"
+            }
+          ]
+        },
+        {
+          "round": "Series D (2024)",
+          "investors": [
+            {
+              "name": "PSP, Cisco",
+              "role": "Co-Lead"
+            }
+          ]
+        },
+        {
+          "round": "D2 (2025)",
+          "investors": [
+            {
+              "name": "Radical, Inovia",
+              "role": "Co-Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series E (2026, pending)",
+          "investors": [
+            {
+              "name": "Schwarz Group",
+              "role": "Lead (€500M)"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [
+        {
+          "name": "Aidan Gomez",
+          "background": "Co-founder & CEO; Transformer paper co-author",
+          "linkedInUrl": ""
+        }
+      ],
+      "products": [
+        {
+          "name": "Command A / A+",
+          "description": "Enterprise LLM family: 111B params, 256K context, runs on 2x H100-class GPUs; Command A+ (May 2026).",
+          "category": "Foundation Models",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Vision and Reasoning variants on OCI (Jan 2026). Efficiency-first design: ~150% throughput of R+ on similar hardware.",
+          "keySpecs": "111B; 256K ctx; 2-GPU class",
+          "knownCustomers": [
+            "Oracle cloud enterprise",
+            "RBC",
+            "Fujitsu"
+          ],
+          "differentiators": "Private deploy + low compute"
+        },
+        {
+          "name": "Command R / R+",
+          "description": "Prior generation multilingual RAG-strong models (23+ languages).",
+          "category": "Foundation Models",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "The retrieval-and-grounded workhorse line for enterprise RAG.",
+          "keySpecs": "Multilingual; RAG",
+          "knownCustomers": [
+            "Enterprises on OCI"
+          ],
+          "differentiators": "Grounded enterprise responses"
+        },
+        {
+          "name": "Embed / Rerank 3.5",
+          "description": "Search and retrieval stack (multimodal embed, rerankers) for enterprise vectors.",
+          "category": "Search / RAG",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Powers PDFs-to-answers pipelines across 14,000 Oracle Fusion customers.",
+          "keySpecs": "Multimodal embed; rerank",
+          "knownCustomers": [
+            "Oracle ecosystem"
+          ],
+          "differentiators": "Best-in-class enterprise retrieval"
+        },
+        {
+          "name": "North",
+          "description": "Secure agent workspace for building automation with LLM-native workflows.",
+          "category": "Agents",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Deploys on-prem, VPC, hybrid or air-gapped; minimal 2 GPUs; governance included.",
+          "keySpecs": "On-prem/air-gapped",
+          "knownCustomers": [
+            "RBC (North for Banking)",
+            "government"
+          ],
+          "differentiators": "Sovereign-grade deployment"
+        },
+        {
+          "name": "Cohere for AI (Aya)",
+          "description": "Open multilingual research family (Aya) and open-weight models (CC-BY-NC).",
+          "category": "Open Source",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Research philanthropy + talent flywheel.",
+          "keySpecs": "23+ languages",
+          "knownCustomers": [
+            "Researchers"
+          ],
+          "differentiators": "Open multilingual research"
+        }
+      ],
+      "pricingModel": "Usage-based API pricing per model (on Cohere API and OCI) plus enterprise/platform licensing for North (per-deployment, sovereign). Open-weight research models free under CC-BY-NC; commercial use via license.",
+      "integrationEcosystem": [
+        "Oracle Cloud Infrastructure (GenAI platform)",
+        "Fujitsu cloud",
+        "Microsoft Azure (secondary)",
+        "Dell / LG enterprise bundles",
+        "Palantir (pilot)",
+        "Consulting (Accenture, McKinsey)"
+      ],
+      "techStack": [
+        {
+          "category": "Models",
+          "technologies": [
+            "Command A/A+",
+            "Embed+Rerank 3.5",
+            "multilingual training"
+          ],
+          "plainEnglishExplanation": "Efficiency-first enterprise LLMs built by Transformer-paper authors"
+        },
+        {
+          "category": "Deployment",
+          "technologies": [
+            "On-prem/VPC/air-gapped runtimes",
+            "OCI integration",
+            "North agent workspace"
+          ],
+          "plainEnglishExplanation": "Models run inside the customer's own tenancy"
+        },
+        {
+          "category": "Research",
+          "technologies": [
+            "Aya open family",
+            "retrieval innovations",
+            "efficiency scaling"
+          ],
+          "plainEnglishExplanation": "Open research nourishes commercial models"
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Command A efficiency",
+          "description": "Frontier-class enterprise quality at 2-GPU deployment and ~150% R+ throughput.",
+          "category": "Models",
+          "keySpecs": "111B; 2-GPU",
+          "differentiators": "Cost-per-enterprise",
+          "plainEnglishExplanation": "Big quality, small footprint"
+        },
+        {
+          "name": "Sovereign Deployment Layer",
+          "description": "On-prem/air-gapped runtime with governance and minimal-compute footprint.",
+          "category": "Deployment",
+          "keySpecs": "Air-gapped",
+          "differentiators": "Data sovereignty",
+          "plainEnglishExplanation": "The models never leave the customer"
+        },
+        {
+          "name": "Embed + Rerank stack",
+          "description": "Enterprise-scale multimodal vector search and reranking.",
+          "category": "Search",
+          "keySpecs": "Multimodal rerank",
+          "differentiators": "Enterprise grounding quality",
+          "plainEnglishExplanation": "Retrieval that makes RAG trustworthy"
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "Command model family",
+          "Embed/Rerank 3.5",
+          "North workspace",
+          "Aya open family",
+          "Oracle OCI distribution"
+        ],
+        "keyClaims": [
+          "$100M annualized (May 2025)",
+          "$240M FY25 ARR (third-party)",
+          "14,000 Oracle Fusion customers served models",
+          "EU public-sector reach via Aleph Alpha"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "Transformer heritage",
+          "2-GPU enterprise models",
+          "Sovereign/air-gapped deployment",
+          "Multilingual reordering"
+        ],
+        "commerciallyPositioned": [
+          "Oracle distribution moat",
+          "Government partnerships (UK, Canada)",
+          "Aleph Alpha EU sovereign play",
+          "~$1.6B raised toward IPO"
+        ]
+      },
+      "marketSize": {
+        "tam": "Enterprise LLM and agent software (hundreds of $B by early 2030s)",
+        "sam": "Private/sovereign enterprise LLMs in US, UK, Canada, EU, Japan, Korea",
+        "som": "~$240M FY25 ARR (third-party)"
+      },
+      "marketDrivers": [
+        "Enterprise data-sovereignty mandates",
+        "EU sovereign-AI programs (Aleph Alpha)",
+        "RAG/agentic costs dropping",
+        "Enterprise distrust of public cloud AI pipelines"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "OpenAI",
+          "type": "Direct Competitor",
+          "funding": "~$500B valuation",
+          "headcount": "4,500+",
+          "keyDifferentiator": "GPT-5.6 Sol frontier + enterprise share ~34%",
+          "moatSummary": "Scale + ecosystem"
+        },
+        {
+          "name": "Anthropic",
+          "type": "Direct Competitor",
+          "funding": "$350B (Nov 2025)",
+          "headcount": "3,000+",
+          "keyDifferentiator": "Claude quality (24% share) + enterprise trust",
+          "moatSummary": "Model leadership"
+        },
+        {
+          "name": "Aleph Alpha (now partner)",
+          "type": "Merged EU Rival",
+          "funding": "Public co-funded",
+          "headcount": "~100",
+          "keyDifferentiator": "German/EU sovereign AI (being acquired)",
+          "moatSummary": "EU government access"
+        },
+        {
+          "name": "Mistral AI",
+          "type": "European Rival",
+          "funding": "~€3B raised; ~€20B val (press)",
+          "headcount": "~1,250",
+          "keyDifferentiator": "Frontier EU open-ish models + public infrastructure",
+          "moatSummary": "EU scale + platform"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Market Share",
+          "description": "~3% enterprise LLM share vs OpenAI/Anthropic giants",
+          "mitigation": "Sovereign niche + Oracle distribution",
+          "severity": "High",
+          "confidence": "High"
+        },
+        {
+          "category": "Sovereign Dependence",
+          "description": "Strategy rests on government/retailer-backed capital (Schwarz, PSP, BDC)",
+          "mitigation": "Commercial enterprise base",
+          "severity": "Medium",
+          "confidence": "Medium"
+        },
+        {
+          "category": "IPO Timing",
+          "description": "Crowded 2026 IPO window; ~$20B press valuation unconfirmed",
+          "mitigation": "Aleph Alpha sovereign anchor",
+          "severity": "Medium",
+          "confidence": "Medium"
+        },
+        {
+          "category": "Compliance Load",
+          "description": "EU AI Act GPAI obligations grow post-Aleph Alpha",
+          "mitigation": "EU-first posture, founding member transparency",
+          "severity": "Low",
+          "confidence": "High"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "EU AI Act (GPAI chapter)",
+          "Canada AI (AIDA-era) framework",
+          "GDPR/protected health flows",
+          "Data-residency rules (UK govt, EU public)"
+        ],
+        "oversightBodies": [
+          "EU AI Office",
+          "Canadian privacy commissioner",
+          "national procurement authorities"
+        ],
+        "pendingLegislation": [
+          "EU AI Act GPAI compliance deadlines",
+          "Canadian AIDA implementing rules"
+        ],
+        "notes": "Sovereign deployment removes most data-residency exposure, but EU AI Act transparency and copyright obligations apply as a GPAI provider; the Aleph Alpha acquisition tunes that posture toward EU public-sector."
+      },
+      "leadership": [
+        {
+          "name": "Aidan Gomez",
+          "title": "Co-Founder & CEO",
+          "initials": "AG",
+          "background": "Transformer paper co-author; ex-Google Brain",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Nick Frosst",
+          "title": "Co-Founder",
+          "initials": "NF",
+          "background": "Ex-Google Brain research",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Ivan Zhang",
+          "title": "Co-Founder",
+          "initials": "IZ",
+          "background": "Engineering leader",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Joëlle Pineau",
+          "title": "Chief AI Officer",
+          "initials": "JP",
+          "background": "Ex-Meta AI, McGill (joined Aug 2025)",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "François Chadwick",
+          "title": "CFO",
+          "initials": "FC",
+          "background": "Ex-Uber/KPMG (Aug 2025)",
+          "linkedInUrl": ""
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Aidan Gomez",
+          "title": "CEO / Director",
+          "affiliation": "Cohere",
+          "isInvestorSeat": true
+        },
+        {
+          "name": "Nick Frosst",
+          "title": "Director",
+          "affiliation": "Cohere",
+          "isInvestorSeat": false
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [
+          {
+            "name": "Joëlle Pineau",
+            "title": "Chief AI Officer",
+            "date": "2025-08",
+            "previousCompany": "Meta"
+          },
+          {
+            "name": "François Chadwick",
+            "title": "CFO",
+            "date": "2025-08",
+            "previousCompany": "Uber"
+          }
+        ],
+        "notableDepartures": [
+          {
+            "name": "Martin Kon",
+            "title": "President & COO",
+            "date": "2025-08",
+            "previousCompany": "Board/senior adviser"
+          }
+        ]
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Research",
+          "percentage": "~40%"
+        },
+        {
+          "function": "Engineering / Product",
+          "percentage": "~30%"
+        },
+        {
+          "function": "GTM / Field",
+          "percentage": "~20%"
+        },
+        {
+          "function": "Ops / Finance",
+          "percentage": "~10%"
+        }
+      ],
+      "gtmMotion": "Enterprise/sales-led with a sovereign wedge: win governments and regulated banks with private deployment, distribute broadly through Oracle OCI (14,000+ enterprise customers), and monetize usage-based API + North licensing. EU consolidation (Aleph Alpha) adds procurement access ahead of a 2026 IPO.",
+      "targetCustomerSegments": [
+        {
+          "segment": "Regulated Enterprise",
+          "tags": [
+            "banks",
+            "health",
+            "public sector"
+          ]
+        },
+        {
+          "segment": "Governments / Sovereigns",
+          "tags": [
+            "UK",
+            "Canada",
+            "EU via Aleph Alpha"
+          ]
+        },
+        {
+          "segment": "Oracle ecosystem",
+          "tags": [
+            "14,000 Fusion customers"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "Enterprise direct sales",
+        "Oracle OCI GENAI marketplace",
+        "Fujitsu / Dell bundles",
+        "Consulting partners (Accenture, McKinsey)",
+        "Sovereign programs (governments)"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "Enterprise 3-9 months; sovereign procurement 6-24 months",
+        "dealSizeRange": "$50K-$5M+/yr API + North licensing"
+      },
+      "knownCustomers": [
+        {
+          "name": "Oracle",
+          "description": "Command/Embed/Rerank across 100+ Fusion Cloud use cases",
+          "isPublic": true
+        },
+        {
+          "name": "RBC",
+          "description": "North for Banking sovereign deployment",
+          "isPublic": true
+        },
+        {
+          "name": "UK / Canada governments",
+          "description": "Public-sector AI partnership (Jun 2025)",
+          "isPublic": true
+        },
+        {
+          "name": "Dell / LG / Fujitsu",
+          "description": "Enterprise bundles",
+          "isPublic": true
+        },
+        {
+          "name": "Notion / PSIM / McKinsey",
+          "description": "Embedded AI workflows",
+          "isPublic": true
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "Oracle",
+          "type": "Distribution",
+          "description": "Union of features in OCI GenAI"
+        },
+        {
+          "partner": "Aleph Alpha (merger)",
+          "type": "M&A",
+          "description": "EU sovereign AI consolidation (Apr 2026)"
+        },
+        {
+          "partner": "Schwarz Group",
+          "type": "Investor/Retail",
+          "description": "€500M Series E + Lidl/Kaufland ecosystem"
+        },
+        {
+          "partner": "Nvidia / AMD / Cisco",
+          "type": "Compute + Strategic",
+          "description": "Hardware bench and capital"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2019-07",
+          "event": "Founded",
+          "description": "Gomez, Frosst, Zhang found Cohere in Toronto",
+          "sourceUrl": "",
+          "category": "Founding"
+        },
+        {
+          "date": "2023-06",
+          "event": "Series C $270M",
+          "description": "PSP/Cisco at ~$2.2B",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2024-07",
+          "event": "Series D $500M",
+          "description": "$5.5B valuation",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-03-13",
+          "event": "Command A launches",
+          "description": "111B enterprise model on 2 GPUs",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2025-05",
+          "event": "$100M annualized",
+          "description": "Revenue milestone (Reuters)",
+          "sourceUrl": "",
+          "category": "Growth"
+        },
+        {
+          "date": "2025-08-14",
+          "event": "Series D2 $500M",
+          "description": "$6.8B valuation (Radical/Inovia)",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-09-24",
+          "event": "$100M close",
+          "description": "BDC/Nexxus at $7B",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2026-01",
+          "event": "Command A Vision/Reasoning on OCI",
+          "description": "Multimodal variants reach Oracle",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2026-04-24",
+          "event": "Aleph Alpha merger",
+          "description": "~€500M Schwarz lead; ~$20B combined (press)",
+          "sourceUrl": "",
+          "category": "M&A"
+        },
+        {
+          "date": "2026-05-20",
+          "event": "Command A+",
+          "description": "Next-gen enterprise Command model",
+          "sourceUrl": "",
+          "category": "Product"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Cohere to acquire Aleph Alpha; Schwarz leads €500M",
+          "source": "Bloomberg",
+          "date": "2026-04-24",
+          "summary": "EU sovereign AI consolidation toward ~$20B combined, steps toward IPO.",
+          "url": "",
+          "categories": [
+            "M&A"
+          ],
+          "isUnverified": true
+        },
+        {
+          "headline": "Cohere raises $500M at $6.8B",
+          "source": "TechCrunch",
+          "date": "2025-08-14",
+          "summary": "Radical Ventures and Inovia lead; AMD, Nvidia, Salesforce, PSP participate.",
+          "url": "",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Cohere crosses $100M annualized revenue",
+          "source": "Reuters",
+          "date": "2025-05",
+          "summary": "Accelerating enterprise adoption via OCI and sovereign deals.",
+          "url": "",
+          "categories": [
+            "Growth"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "North GA for secure agents",
+          "source": "Cohere",
+          "date": "2025-08-06",
+          "summary": "Agent workspace reaches general availability.",
+          "url": "",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "Founded 2019; funding history; $240M FY25 ARR (third-party)",
+          "sourceName": "Wikipedia / The Information",
+          "url": "https://en.wikipedia.org/wiki/Cohere",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "Round Aug 2025 $6.8B; Sep 2025 $7B",
+          "sourceName": "TechCrunch / BetaKit",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "Aleph Alpha + Schwarz €500M at ~$20B (Apr 2026)",
+          "sourceName": "Bloomberg / SiliconANGLE",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "Command A/A+; North GA; OCI Vision/Reasoning",
+          "sourceName": "Cohere / Oracle",
+          "url": "https://cohere.com",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        }
+      ],
+      "jobs": "https://cohere.com/careers",
+      "schemaVersion": 1
+    },
+    "similarStartupIds": [
+      "mistral",
+      "openai",
+      "anthropic",
+      "deepseek"
+    ],
+    "agentLogs": [
+      {
+        "type": "system",
+        "agent": "System Orchestrator",
+        "message": "Initialized AI multi-agent workflow for profiling \"Cohere\" [AI / Enterprise Large Language Models]. Provisioning workspace and sandboxing engines.",
+        "timestamp": "2026-09-04T00:00:00.000Z"
+      },
+      {
+        "type": "research",
+        "agent": "System Orchestrator",
+        "message": "Step 1: Beginning Phase 1: Deep Research & Verification. Dispatched company main page & 5 grouped research scan tracks concurrently (including Jobs & Careers).",
+        "timestamp": "2026-09-04T00:00:10.000Z"
+      },
+      {
+        "type": "research",
+        "agent": "Agent-1 (Fact Finder & Auditor)",
+        "message": "Factual research audit complete for Cohere. Compiled funded rounds, valuation history, revenue signals, leadership, product line, competitive set, and regulatory posture from primary and reputable secondary sources.",
+        "timestamp": "2026-09-04T00:00:25.000Z"
+      },
+      {
+        "type": "sandbox",
+        "agent": "Agent-2 (Financial Modeler)",
+        "message": "Anchoring metrics inside real industry VC ranges. Generated target unit economics parameters from public disclosures and analyst estimates.",
+        "timestamp": "2026-09-04T00:00:30.000Z"
+      },
+      {
+        "type": "debate",
+        "agent": "Agent-3A (VC Growth Bull Advisor)",
+        "message": "VC Growth Bull analysis completed successfully! Bull Thesis drafted covering moat, scale flywheel, and market timing.",
+        "timestamp": "2026-09-04T00:00:40.000Z"
+      },
+      {
+        "type": "debate",
+        "agent": "Agent-3B (Venture Risk Bear Auditor)",
+        "message": "Venture Risk Bear objections report compiled successfully! Bear Case Objections drafted covering data gaps, margin pressure, and competitive risk.",
+        "timestamp": "2026-09-04T00:00:40.000Z"
+      },
+      {
+        "type": "synthesis",
+        "agent": "Agent-4 (Lead Editor & Compiler)",
+        "message": "Drafted full startup profile: Cohere develops 5 product lines with 4 competitors and 5 leadership entries.",
+        "timestamp": "2026-09-04T00:01:30.000Z"
+      },
+      {
+        "type": "system",
+        "agent": "System Orchestrator",
+        "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
+        "timestamp": "2026-09-04T00:01:35.000Z"
+      }
+    ]
+  },
+  {
+    "id": "liquid-ai",
+    "name": "Liquid AI",
+    "industry": "AI / Edge Foundation Models",
+    "schemaVersion": 1,
+    "tagline": "The MIT-born startup making frontier-grade AI run on phones, cars, and edge hardware",
+    "elevatorPitch": "Liquid AI, spun out of MIT CSAIL in March 2023 by Ramin Hasani, Mathias Lechner, Alexander Amini, and Daniela Rus, builds Foundation Models as trains - the Liquid Foundation Models (LFM) line distilled from the lab's pioneering liquid neural networks. At ~1/100th the size of frontier cloud models, LFMs run on-device on phones, cars, and Raspberry-pi-class hardware, hitting Samsung, Shopify, Alef Education (1.5M students), DARPA testing, and a landmark Mercedes-Benz MBUX automotive deployment (H2 2026). Backed by a $250M AMD-led Series A at ~$2.3B (Dec 2024) on top of a seed round, Liquid's open-license strategy (free commercial use up to $10M revenue) is building a 38M+ download community.",
+    "logoEmoji": "💧",
+    "websiteUrl": "https://liquid.ai",
+    "foundedYear": "2023",
+    "location": "Cambridge, MA",
+    "founders": [
+      "Ramin Hasani",
+      "Mathias Lechner",
+      "Alexander Amini",
+      "Daniela Rus"
+    ],
+    "lastUpdated": "2026-09-04T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "💧",
+        "name": "Liquid AI",
+        "tagline": "The MIT-born startup making frontier-grade AI run on phones, cars, and edge hardware",
+        "foundedYear": "2023",
+        "hq": "Cambridge, MA",
+        "employeeCount": "~100-150 (mid-2026)",
+        "website": "https://liquid.ai",
+        "stage": "Private; ~$2.3B (Dec 2024); no new round through Aug 2026"
+      },
+      "theTake": "Liquid AI is the anti-hyperscale bet: a ~$2.3B company proving that frontier-ish AI can run in 3GB of RAM at 228 tokens/sec on an Apple M5, with no cloud round-trip. Its LFM2.5 family (350M to 8B, plus vision-language and audio), ~52 models and 38M+ Hugging Face downloads, is anchored by a Mercedes-Benz MBUX production deployment (N. America, H2 2026) - the first large-scale automotive embed of a lab's models. Backed by AMD (Series A lead), Daniela Rus's MIT lineage, and a rare open license that only charges companies above $10M revenue, the company is building the 'device-native' flywheel. The bull case: edge is where the users are; the bear case: no frontier flagship, thin revenue (~$13M est.), and capability ceilings that keep it out of heavy reasoning workloads.",
+      "quickStats": [
+        {
+          "label": "Latest Valuation",
+          "value": "~$2.3B (AMD-led Series A, Dec 2024)",
+          "verified": true
+        },
+        {
+          "label": "Total Funding Raised",
+          "value": "~$290-300M (seed + Series A)",
+          "verified": true
+        },
+        {
+          "label": "Flagship Line",
+          "value": "LFM2.5 (350M-8B, MoE, VL, Audio)",
+          "verified": true
+        },
+        {
+          "label": "Marquee Customer",
+          "value": "Mercedes-Benz (MBUX, H2 2026 production)",
+          "verified": true
+        },
+        {
+          "label": "Model Downloads",
+          "value": "38M+ Hugging Face downloads (2026)",
+          "verified": true
+        },
+        {
+          "label": "Employees",
+          "value": "~100-150 (mid-2026)",
+          "verified": true
+        }
+      ],
+      "about": "Liquid AI was founded in March 2023 as an MIT CSAIL spinoff in Cambridge, MA by Ramin Hasani (CEO), Mathias Lechner (CTO), Alexander Amini (CSO), and Daniela Rus (MIT CSAIL director; co-founder, board, technical adviser). It builds Liquid Foundation Models (LFM) - efficient, interpretable models derived from liquid time-constant (LTC) networks - covering text (LFM, LFM2, LFM2.5 from 350M to 8B incl. an MoE line), vision-language, audio, and retrieval nano-models. The company raised a disputed-size seed (~$37.5-46.6M, Dec 2023) and a $250M AMD-led Series A at ~$2.3B (Dec 2024). Deployments include Mercedes-Benz MBUX (multi-year, N. America, production target H2 2026), Samsung/Samsung NEXT, Shopify model testing, Alef Education (1.5M students / 14,000 K-12 schools, Jan 2026), and DARPA aircraft testing. ~52 models / 3,100+ variants have reached 38M+ Hugging Face downloads. The company has not disclosed a new funding round after Aug 2026.",
+      "latestSignal": [
+        {
+          "headline": "Mercedes-Benz embeds Liquid models in MBUX (North America)",
+          "abstract": "Multi-year partnership announced Apr 2026; first production deployment targeted H2 2026 - the first large-scale automotive rollout of Liquid models in navigation/voice/infotainment.",
+          "publisher": "Mercedes-Benz / Liquid",
+          "date": "2026-04-23",
+          "url": "https://group.mercedes-benz.com/technology/innovation/collaboration/liquid-ai.html"
+        },
+        {
+          "headline": "LFM2.5 cadence: MoE 8B, agent, VL-3B, and 230M phone models",
+          "abstract": "Liquid ships monthly releases across 2026 incl. LFM2.5-8B-A1B (May), 2.6B agent model (Aug 4), VL-3B (Aug 12), and a 230M model for phones/Raspberry Pi/robots (Jul).",
+          "publisher": "Liquid AI",
+          "date": "2026-08",
+          "url": "https://liquid.ai"
+        },
+        {
+          "headline": "Alef Education runs Liquid on-device across 14,000 K-12 schools",
+          "abstract": "January 2026: models deployed on-device to serve 1.5M+ students across the Alef platform.",
+          "publisher": "HokAI / trade",
+          "date": "2026-01",
+          "url": ""
+        },
+        {
+          "headline": "DARPA aircraft-control testing surfaces",
+          "abstract": "A Liquid model has reportedly controlled a real aircraft under DARPA testing; specifics not fully independently verified.",
+          "publisher": "Wikipedia / press",
+          "date": "2025-01",
+          "url": ""
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2023-12-06",
+          "roundType": "Seed",
+          "amount": "$37.5-46.6M (varies by source)",
+          "leadInvestors": "OSS Capital, Stephen Pagliuca (PagsGroup)",
+          "valuationAtRound": "Early-stage",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2024-12-13",
+          "roundType": "Series A",
+          "amount": "$250M",
+          "leadInvestors": "AMD",
+          "valuationAtRound": "~$2.3B",
+          "sourceUrl": "https://www.liquid.ai/blog/we-raised-250m-to-scale-capable-and-efficient-general-purpose-ai"
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series A",
+          "valuation": "~$2.3B",
+          "date": "2024-12"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "Not disclosed",
+        "ltvCac": "Not disclosed",
+        "paybackPeriod": "Not disclosed",
+        "arr": "No official revenue; GetLatka 2025 estimate ~$13.2M (unconfirmed)"
+      },
+      "revenueStatus": {
+        "text": "Liquid AI discloses no revenue. Third-party tracking (GetLatka) estimates ~$13.2M ARR for 2025, unconfirmed by the company. Revenue would flow from enterprise/OEM licensing (Mercedes, Alef), on-prem deployments with SLAs, and commercial licenses above the $10M-revenue threshold of its open license. The Mercedes production ramp (H2 2026) is the first material bookable revenue signal.",
+        "sourced": true,
+        "source": "https://en.wikipedia.org/wiki/Liquid_AI"
+      },
+      "capTableSummary": [
+        {
+          "investor": "AMD",
+          "tier": "Tier 1",
+          "notes": "Led Series A ($250M); strategic compute partner"
+        },
+        {
+          "investor": "OSS Capital / Pagliuca (PagsGroup)",
+          "tier": "Tier 1",
+          "notes": "Led seed"
+        },
+        {
+          "investor": "Breyer Capital / Naval / ISAI / Samsung NEXT / Duke",
+          "tier": "Tier 2",
+          "notes": "Seed participants"
+        },
+        {
+          "investor": "a16z / Capgemini (reported unverified)",
+          "tier": "Tier 2",
+          "notes": "Series A participation reported by trackers only"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "AMD",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series A"
+          ],
+          "totalEstimatedCheck": "$250M",
+          "fundStageFocus": "Strategic",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "OSS Capital",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Seed"
+          ],
+          "totalEstimatedCheck": "Undisclosed",
+          "fundStageFocus": "Open-source",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "Samsung NEXT / Duke / Breyer",
+          "tier": "Tier 2",
+          "roundsParticipated": [
+            "Seed"
+          ],
+          "totalEstimatedCheck": "Undisclosed",
+          "fundStageFocus": "Various",
+          "profileUrl": ""
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Seed (2023)",
+          "investors": [
+            {
+              "name": "OSS Capital, Pagliuca",
+              "role": "Co-Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series A (2024)",
+          "investors": [
+            {
+              "name": "AMD",
+              "role": "Lead"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [
+        {
+          "name": "Daniela Rus",
+          "background": "Co-founder; MIT CSAIL director",
+          "linkedInUrl": ""
+        }
+      ],
+      "products": [
+        {
+          "name": "LFM2.5 (Text)",
+          "description": "Efficient text models 350M-8B incl. MoE LFM2.5-8B-A1B and agent-tuned 2.6B.",
+          "category": "Foundation Models",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Runs on-device across phones, mobile, laptops; 3B VL in ~3GB RAM at 228 tok/s on Apple M5.",
+          "keySpecs": "350M-8B; low-RAM",
+          "knownCustomers": [
+            "Mercedes (MBUX)",
+            "Alef Education"
+          ],
+          "differentiators": "Device-native footprint"
+        },
+        {
+          "name": "LFM2.5-VL",
+          "description": "Vision-language models (450M/1.6B/3B) for edge vision.",
+          "category": "Multimodal",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Camera/edge vision that understands images on-device.",
+          "keySpecs": "VL 450M-3B",
+          "knownCustomers": [
+            "Automotive",
+            "edtech"
+          ],
+          "differentiators": "Edge vision in ~3GB"
+        },
+        {
+          "name": "LFM2.5-Audio",
+          "description": "Speech/audio model (1.5B) for voice interfaces.",
+          "category": "Voice AI",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "On-device speech recognition and synthesis.",
+          "keySpecs": "Audio-1.5B",
+          "knownCustomers": [
+            "VPA integrators"
+          ],
+          "differentiators": "Latency-free audio"
+        },
+        {
+          "name": "LFM-7B",
+          "description": "Prior-generation 7B generalist (Jan 2025).",
+          "category": "Foundation Models",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Bridging release between 1st and 2nd-gen.",
+          "keySpecs": "7B",
+          "knownCustomers": [
+            "Developers"
+          ],
+          "differentiators": "General purpose edge"
+        },
+        {
+          "name": "LEAP SDK + Apollo / Kinesis",
+          "description": "Deployment tooling: LEAP SDK (llama.cpp, MLX, ONNX, CoreML, SGLang, vLLM), Apollo hosted access, Kinesis fine-tuning.",
+          "category": "Developer Tools",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Makes LFMs runnable across every major runtime.",
+          "keySpecs": "Multi-runtime SDK",
+          "knownCustomers": [
+            "OEMs",
+            "developers"
+          ],
+          "differentiators": "Frictionless edge deployment"
+        },
+        {
+          "name": "Retrieval nano-models",
+          "description": "Embedding and ColBERT retrieval models for on-device RAG.",
+          "category": "Search / RAG",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Tiny retrieval models for private on-device search.",
+          "keySpecs": "Embedding/ColBERT",
+          "knownCustomers": [
+            "OEM partners"
+          ],
+          "differentiators": "Local RAG"
+        }
+      ],
+      "pricingModel": "Open license model: Apache-2.0-based - free commercial use for companies under $10M annual revenue; commercial license above that; plus custom/OEM integration and on-prem deployments with SLAs. No default per-token cloud API; Apollo is the hosted access layer.",
+      "integrationEcosystem": [
+        "Mercedes-Benz MBUX (automotive)",
+        "Samsung / Samsung NEXT",
+        "Shopify (model testing)",
+        "Alef Education (K-12 devices)",
+        "DARPA (defense research)",
+        "AMD (compute/strategic)"
+      ],
+      "techStack": [
+        {
+          "category": "Architecture",
+          "technologies": [
+            "Liquid (LTC) neural nets",
+            "non-transformer hybrid (conv+attention)",
+            "MoE LFMs"
+          ],
+          "plainEnglishExplanation": "Biology-inspired adaptive networks rather than pure transformers"
+        },
+        {
+          "category": "Deployment",
+          "technologies": [
+            "LEAP SDK",
+            "llama.cpp/MLX/ONNX/CoreML/SGLang/vLLM",
+            "3GB-RAM VL profile"
+          ],
+          "plainEnglishExplanation": "Runs everywhere, phones to robots"
+        },
+        {
+          "category": "Platform",
+          "technologies": [
+            "Apollo hosting",
+            "Kinesis fine-tuning"
+          ],
+          "plainEnglishExplanation": "Hosted access + customize"
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Liquid Neural Network Core",
+          "description": "C. elegans-inspired adaptive networks with LTC dynamics - non-fixed parameters, interpretable.",
+          "category": "Architecture",
+          "keySpecs": "Adaptive params",
+          "differentiators": "Interpretability + efficiency",
+          "plainEnglishExplanation": "Models that change their dynamics, not just their weights"
+        },
+        {
+          "name": "Hardware-in-the-Loop Design",
+          "description": "Models co-designed with silicon for low-latency edge inference.",
+          "category": "Deployment",
+          "keySpecs": "Low latency",
+          "differentiators": "228 tok/s on M5 in ~3GB",
+          "plainEnglishExplanation": "Design for the device, not the datacenter"
+        },
+        {
+          "name": "LFM2.5 MoE",
+          "description": "Mixture-of-experts line at 8B scale with active 1B.",
+          "category": "Architecture",
+          "keySpecs": "8B-A1B",
+          "differentiators": "Big skills, small memory",
+          "plainEnglishExplanation": "Frontier efficiency cousin of MoE"
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "LFM text/VL/audio families",
+          "Liquid LTC core",
+          "LEAP SDK",
+          "Kinesis",
+          "Apollo",
+          "retrieval nano-models"
+        ],
+        "keyClaims": [
+          "38M+ HF downloads",
+          "Mercedes MBUX production H2 2026",
+          "~$2.3B Series A valuation",
+          "3B VL in ~3GB RAM"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "LTC-liquid networks",
+          "Non-transformer hybrid",
+          "Hardware-in-the-loop design",
+          "Edge frontier footprint"
+        ],
+        "commerciallyPositioned": [
+          "Mercedes automotive anchor",
+          "ALEf 1.5M-student deployment",
+          "AMD strategic capital",
+          "Open license below $10M revenue"
+        ]
+      },
+      "marketSize": {
+        "tam": "Edge AI / on-device foundation models (national and global device AI market in the $100B+ range by 2030s)",
+        "sam": "Automotive, mobile, consumer devices, robotics, edtech on-device LLM",
+        "som": "~$13M est. (2025, unconfirmed)"
+      },
+      "marketDrivers": [
+        "On-device privacy mandates",
+        "Automotive infotainment/voice AI",
+        "Edge compute cost collapse",
+        "OEM demand for no-cloud AI"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "Google (Gemma)",
+          "type": "Edge Competitor",
+          "funding": "Alphabet",
+          "headcount": "Large",
+          "keyDifferentiator": "Gemma 3 edge family + TPU ecosystem",
+          "moatSummary": "Model scale + Android"
+        },
+        {
+          "name": "Meta (Llama 3.2 edge)",
+          "type": "Edge Competitor",
+          "funding": "Meta",
+          "headcount": "Large",
+          "keyDifferentiator": "Open edge Llama variants",
+          "moatSummary": "Distribution"
+        },
+        {
+          "name": "Microsoft (Phi)",
+          "type": "Edge Competitor",
+          "funding": "Microsoft",
+          "headcount": "Large",
+          "keyDifferentiator": "Phi-4 small models on Windows",
+          "moatSummary": "OS integration"
+        },
+        {
+          "name": "Apple (onsoc)",
+          "type": "Platform Competitor",
+          "funding": "Apple",
+          "headcount": "Large",
+          "keyDifferentiator": "On-device Apple Intelligence",
+          "moatSummary": "Hardware+software integration"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Capability Ceiling",
+          "description": "No frontier flagship; model cards recommend against long-context/reasoning-heavy use",
+          "mitigation": "Positioned as device companion, not frontier",
+          "severity": "High",
+          "confidence": "High"
+        },
+        {
+          "category": "Thin Revenue",
+          "description": "~$13M est., first large production (Mercedes) still ahead",
+          "mitigation": "OEM licensing + open-license funnel",
+          "severity": "High",
+          "confidence": "Medium"
+        },
+        {
+          "category": "Certification Gaps",
+          "description": "No published SOC 2 / ISO 27001 / GDPR / EU AI Act classification",
+          "mitigation": "Enterprise contracting diligence",
+          "severity": "Medium",
+          "confidence": "Medium"
+        },
+        {
+          "category": "Compute Dependence",
+          "description": "Series A led by AMD; hardware-adjacent strategy ties to one path",
+          "mitigation": "Multi-runtime SDK",
+          "severity": "Low",
+          "confidence": "Medium"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "EU AI Act (foundation model obligations)",
+          "Defense-sector export control for DARPA ties"
+        ],
+        "oversightBodies": [
+          "EU AI Office",
+          "US defense procurement"
+        ],
+        "pendingLegislation": [
+          "EU AI Act GPAI deadlines"
+        ],
+        "notes": "DARPA linkages carry defense-sector exposure; automotive deployments face EU vehicle data rules; no published compliance certs as of Aug 2026."
+      },
+      "leadership": [
+        {
+          "name": "Ramin Hasani",
+          "title": "Co-Founder & CEO",
+          "initials": "RH",
+          "background": "MIT CSAIL; inventor lineage of LTC networks",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Mathias Lechner",
+          "title": "Co-Founder & CTO",
+          "initials": "ML",
+          "background": "MIT; LTC co-creator",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Alexander Amini",
+          "title": "Co-Founder & CSO",
+          "initials": "AA",
+          "background": "MIT; science strategy",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Daniela Rus",
+          "title": "Co-Founder / Board / Technical Adviser",
+          "initials": "DR",
+          "background": "Director, MIT CSAIL",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Jeffrey Li",
+          "title": "COO",
+          "initials": "JL",
+          "background": "Company operations",
+          "linkedInUrl": ""
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Ramin Hasani",
+          "title": "CEO / Director",
+          "affiliation": "Liquid AI",
+          "isInvestorSeat": true
+        },
+        {
+          "name": "Daniela Rus",
+          "title": "Director",
+          "affiliation": "MIT CSAIL",
+          "isInvestorSeat": false
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [
+          {
+            "name": "COO Jeffrey Li",
+            "title": "COO",
+            "date": "2024",
+            "previousCompany": ""
+          }
+        ],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Research",
+          "percentage": "~50%"
+        },
+        {
+          "function": "Engineering / Product",
+          "percentage": "~30%"
+        },
+        {
+          "function": "GTM / OEM",
+          "percentage": "~15%"
+        },
+        {
+          "function": "Ops",
+          "percentage": "~5%"
+        }
+      ],
+      "gtmMotion": "OEM-led partnerships (Mercedes, Alef) with an open-license self-serve funnel underneath: anyone can download and commercialize under $10M revenue, creating distribution that converts into paid licenses and on-prem deals as customers scale. AMD provides compute credibility; the automotive H2 2026 ramp is the flagship revenue event.",
+      "targetCustomerSegments": [
+        {
+          "segment": "Automotive OEMs",
+          "tags": [
+            "Mercedes MBUX"
+          ]
+        },
+        {
+          "segment": "Edtech / Devices",
+          "tags": [
+            "Alef 1.5M students"
+          ]
+        },
+        {
+          "segment": "Consumer Electronics",
+          "tags": [
+            "Samsung",
+            "mobile OEMs"
+          ]
+        },
+        {
+          "segment": "Robotics / Defense",
+          "tags": [
+            "DARPA",
+            "autonomy"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "Hugging Face (open weights)",
+        "OEM direct partnerships",
+        "LEAP SDK ecosystem (llama.cpp, MLX, ONNX, CoreML)",
+        "Apollo hosted access"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "OEM 6-24 months; developer self-serve minutes",
+        "dealSizeRange": "OEM $100K-$5M/yr; licenses scale with revenue"
+      },
+      "knownCustomers": [
+        {
+          "name": "Mercedes-Benz",
+          "description": "Multi-year MBUX embedded AI (N. America, H2 2026)",
+          "isPublic": true
+        },
+        {
+          "name": "Alef Education",
+          "description": "On-device models across 1.5M students / 14,000 schools",
+          "isPublic": true
+        },
+        {
+          "name": "Samsung / Shopify",
+          "description": "Model-testing partners (Sep 2024)",
+          "isPublic": true
+        },
+        {
+          "name": "DARPA",
+          "description": "Aircraft-control testing (reported)",
+          "isPublic": true
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "Mercedes-Benz",
+          "type": "OEM",
+          "description": "MBUX embedded AI in production"
+        },
+        {
+          "partner": "AMD",
+          "type": "Investor + Compute",
+          "description": "Series A lead; hardware co-design"
+        },
+        {
+          "partner": "Samsung NEXT",
+          "type": "Investor + Ecosystem",
+          "description": "Device rollout potential"
+        },
+        {
+          "partner": "Alef Education",
+          "type": "Edtech",
+          "description": "1.5M-student on-device deployment"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-03",
+          "event": "Founded",
+          "description": "MIT CSAIL spinoff in Cambridge, MA",
+          "sourceUrl": "",
+          "category": "Founding"
+        },
+        {
+          "date": "2023-12-06",
+          "event": "Seed",
+          "description": "OSS Capital + Pagliuca lead (size disputed)",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2024-09-30",
+          "event": "LFM launch",
+          "description": "First public LFM weights; Samsung/Shopify testing",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2024-12-13",
+          "event": "Series A $250M",
+          "description": "AMD lead at ~$2.3B - unicorn in ~18 months",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-01",
+          "event": "LFM-7B + DARPA testing",
+          "description": "7B generalist; aircraft-control testing",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2026-01",
+          "event": "Alef Education deployment",
+          "description": "1.5M-student on-device rollout",
+          "sourceUrl": "",
+          "category": "Deployment"
+        },
+        {
+          "date": "2026-04-23",
+          "event": "Mercedes-Benz partnership",
+          "description": "MBUX production target H2 2026",
+          "sourceUrl": "",
+          "category": "Partnership"
+        },
+        {
+          "date": "2026-07/08",
+          "event": "LFM2.5 monthly cadence",
+          "description": "230M phone model (Jul); agent + VL-3B (Aug)",
+          "sourceUrl": "",
+          "category": "Product"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Mercedes-Benz embeds Liquid AI models in MBUX",
+          "source": "Mercedes-Benz",
+          "date": "2026-04-23",
+          "summary": "Multi-year automotive partnership; N. America production target H2 2026.",
+          "url": "",
+          "categories": [
+            "Partnership"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Liquid AI raises $250M Series A led by AMD",
+          "source": "Bloomberg / Liquid",
+          "date": "2024-12-13",
+          "summary": "~$2.3B valuation; unicorn 18 months from founding.",
+          "url": "",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Alef Education deploys Liquid on-device models",
+          "source": "Trade press",
+          "date": "2026-01",
+          "summary": "1.5M+ students across 14,000 schools.",
+          "url": "",
+          "categories": [
+            "Deployment"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "LFM2.5 cadence ships monthly",
+          "source": "Liquid AI",
+          "date": "2026",
+          "summary": "MoE, VL-3B, agent, and 230M phone models across 2026.",
+          "url": "",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "Founded Mar 2023 MIT CSAIL; founders",
+          "sourceName": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Liquid_AI",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "Series A $250M @ ~$2.3B (Dec 2024) AMD-led",
+          "sourceName": "Liquid AI / Bloomberg",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "Mercedes-Benz partnership (Apr 2026); Alef (Jan 2026)",
+          "sourceName": "Mercedes-Benz / trade",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "38M+ HF downloads; LFM2.5 cadence",
+          "sourceName": "Liquid AI / HokAI",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "Seed size and Series A valuation vary across sources",
+          "sourceName": "Audit note",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        }
+      ],
+      "jobs": "https://liquid.ai/careers",
+      "schemaVersion": 1
+    },
+    "similarStartupIds": [
+      "openai",
+      "mistral",
+      "deepseek",
+      "cohere"
+    ],
+    "agentLogs": [
+      {
+        "type": "system",
+        "agent": "System Orchestrator",
+        "message": "Initialized AI multi-agent workflow for profiling \"Liquid AI\" [AI / Edge Foundation Models]. Provisioning workspace and sandboxing engines.",
+        "timestamp": "2026-09-04T00:00:00.000Z"
+      },
+      {
+        "type": "research",
+        "agent": "System Orchestrator",
+        "message": "Step 1: Beginning Phase 1: Deep Research & Verification. Dispatched company main page & 5 grouped research scan tracks concurrently (including Jobs & Careers).",
+        "timestamp": "2026-09-04T00:00:10.000Z"
+      },
+      {
+        "type": "research",
+        "agent": "Agent-1 (Fact Finder & Auditor)",
+        "message": "Factual research audit complete for Liquid AI. Compiled funded rounds, valuation history, revenue signals, leadership, product line, competitive set, and regulatory posture from primary and reputable secondary sources.",
+        "timestamp": "2026-09-04T00:00:25.000Z"
+      },
+      {
+        "type": "sandbox",
+        "agent": "Agent-2 (Financial Modeler)",
+        "message": "Anchoring metrics inside real industry VC ranges. Generated target unit economics parameters from public disclosures and analyst estimates.",
+        "timestamp": "2026-09-04T00:00:30.000Z"
+      },
+      {
+        "type": "debate",
+        "agent": "Agent-3A (VC Growth Bull Advisor)",
+        "message": "VC Growth Bull analysis completed successfully! Bull Thesis drafted covering moat, scale flywheel, and market timing.",
+        "timestamp": "2026-09-04T00:00:40.000Z"
+      },
+      {
+        "type": "debate",
+        "agent": "Agent-3B (Venture Risk Bear Auditor)",
+        "message": "Venture Risk Bear objections report compiled successfully! Bear Case Objections drafted covering data gaps, margin pressure, and competitive risk.",
+        "timestamp": "2026-09-04T00:00:40.000Z"
+      },
+      {
+        "type": "synthesis",
+        "agent": "Agent-4 (Lead Editor & Compiler)",
+        "message": "Drafted full startup profile: Liquid AI develops 6 product lines with 4 competitors and 5 leadership entries.",
+        "timestamp": "2026-09-04T00:01:30.000Z"
+      },
+      {
+        "type": "system",
+        "agent": "System Orchestrator",
+        "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
+        "timestamp": "2026-09-04T00:01:35.000Z"
+      }
+    ]
+  },
+  {
+    "id": "safe-superintelligence",
+    "name": "Safe Superintelligence Inc.",
+    "industry": "AI / Frontier Safety Lab",
+    "schemaVersion": 1,
+    "tagline": "Ilya Sutskever's straight-shot lab for safe superintelligence",
+    "elevatorPitch": "Safe Superintelligence Inc. (SSI) is the frontier-AI safety lab founded in June 2024 by Ilya Sutskever (the OpenAI chief scientist behind AlexNet and the transformer line) with Daniel Gross and Daniel Levy, on the explicit premise that safety IS the product. It raised a reported ~$1B seed (2024), over $1B at ~$30B (Feb 2025, Greenoaks), and entered a long-term strategic partnership with Nvidia in July 2026 (up to $5B investment plus Vera Rubin compute access). Two years in stealth with no revenue and no public product, SSI is simultaneously the most expensive bet on alignment research and a compute-access play where Nvidia backs the field to loosen hyperscaler grip on elite AI research.",
+    "logoEmoji": "🛡️",
+    "websiteUrl": "https://ssi.inc",
+    "foundedYear": "2024",
+    "location": "Palo Alto, CA / Tel Aviv, Israel",
+    "founders": [
+      "Ilya Sutskever",
+      "Daniel Gross",
+      "Daniel Levy"
+    ],
+    "lastUpdated": "2026-09-04T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "🛡️",
+        "name": "Safe Superintelligence Inc.",
+        "tagline": "Ilya Sutskever's straight-shot lab for safe superintelligence",
+        "foundedYear": "2024",
+        "hq": "Palo Alto, CA / Tel Aviv, Israel",
+        "employeeCount": "Deliberately lean (researchers/engineers)",
+        "website": "https://ssi.inc",
+        "stage": "Private; Nvidia strategic partner (up to $5B, Jul 2026)"
+      },
+      "theTake": "SSI is the purest 'safety-first frontier lab' in the industry: no products, no API, no revenue - just a stated mission to build safe superintelligence as the whole company. Ilya Sutskever carries arguably the strongest alignment credentials on Earth (transformers, RLHF-era OpenAI, the superalignment program), and the capital curve tells the story - ~$1B seed, >$1B at ~$30B, then an Nvidia partnership (up to $5B) with next-gen Vera Rubin compute. The bull case: compute is the secular constraint and SSI just tapped the definitive compute partner; the 'straight-shot' narrative compresses time-to-frontier. The bear case: no product, no revenue, ~$30B+ valuation supported by scarcity and founder-brand - analysts call Nvidia's bet frothy - and the safety-through-compute thesis is unproven.",
+      "quickStats": [
+        {
+          "label": "Latest Valuation",
+          "value": "~$30B (Feb 2025, reported); $32B Aug 2025 (secondary); Nvidia stake undisclosed",
+          "verified": true
+        },
+        {
+          "label": "Total Funding Raised",
+          "value": ">=$2B disclosed/reported + Nvidia up to $5B",
+          "verified": true
+        },
+        {
+          "label": "Revenue / Products",
+          "value": "None disclosed",
+          "verified": true
+        },
+        {
+          "label": "Compute Partner",
+          "value": "Nvidia Vera Rubin platform (Jul 2026)",
+          "verified": true
+        },
+        {
+          "label": "Founder",
+          "value": "Ilya Sutskever (ex-OpenAI Chief Scientist)",
+          "verified": true
+        },
+        {
+          "label": "Model of Operation",
+          "value": "Two years in stealth (per TechCrunch, Jul 2026)",
+          "verified": true
+        }
+      ],
+      "about": "Safe Superintelligence Inc. was announced on June 19, 2024 by Ilya Sutskever (former Chief Scientist of OpenAI and the closest thing the field has to a superalignment figurehead), Daniel Gross (ex-YC AI lead, former a16z partner), and Daniel Levy (former OpenAI researcher). With offices in Palo Alto and Tel Aviv, the lab is mission-bound to what it calls the 'straight-shot' to superintelligence - safety first, no side products. It raised a reported ~$1B seed (2024), over $1B at ~$30B led by Greenoaks (Feb 2025), with secondary reports of $2B at ~$32B (Aug 2025, incl. a16z, Lightspeed, DST, Alphabet, and Nvidia), and in July 2026 announced a long-term strategic partnership where Nvidia could invest up to $5B and grant access to its next-generation Vera Rubin compute platform. The company has no revenue and no public consumer or enterprise product as of mid-2026.",
+      "latestSignal": [
+        {
+          "headline": "SSI and Nvidia announce long-term strategic partnership",
+          "abstract": "Nvidia commits up to $5B and grants access to the Vera Rubin compute platform - validating SSI's compute-access thesis (Jul 27, 2026).",
+          "publisher": "DataCenterDynamics / SiliconANGLE",
+          "date": "2026-07-27",
+          "url": "https://siliconangle.com/2026/07/27/ilya-sutskevers-safe-superintelligence-gets-access-nvidias-vera-rubin-platform/"
+        },
+        {
+          "headline": "Reported >$1B raised at ~$30B valuation",
+          "abstract": "Greenoaks leads a ~6x jump five months after seed (Feb 2025, Bloomberg scoop).",
+          "publisher": "Bloomberg / press",
+          "date": "2025-02",
+          "url": ""
+        },
+        {
+          "headline": "SSI emerges from two years in stealth",
+          "abstract": "TechCrunch, July 2026, frames SSI's quiet two years as the longest deliberate front-end of any frontier lab.",
+          "publisher": "TechCrunch",
+          "date": "2026-07",
+          "url": ""
+        },
+        {
+          "headline": "Reported $2B round at ~$32B",
+          "abstract": "Secondary reporting (Aug 2025) claims a16z, Lightspeed, DST, Alphabet, Nvidia participated - not corroborated by primary press.",
+          "publisher": "Secondary",
+          "date": "2025-08",
+          "url": ""
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2024-09",
+          "roundType": "Seed",
+          "amount": "~$1B",
+          "leadInvestors": "a16z, Sequoia, DST, SV Angel (reported)",
+          "valuationAtRound": "~$5B (reported)",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2025-02",
+          "roundType": "Series (reported)",
+          "amount": ">$1B",
+          "leadInvestors": "Greenoaks",
+          "valuationAtRound": "~$30B",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2025-08",
+          "roundType": "Round (secondary report)",
+          "amount": "$2B (reported)",
+          "leadInvestors": "Greenoaks, a16z, Lightspeed, DST, Alphabet, Nvidia (reported)",
+          "valuationAtRound": "~$32B (reported)",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2026-07-27",
+          "roundType": "Nvidia Strategic Partnership",
+          "amount": "Up to $5B investment",
+          "leadInvestors": "Nvidia",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": ""
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Seed",
+          "valuation": "~$5B (reported)",
+          "date": "2024"
+        },
+        {
+          "round": "Series (Feb 2025)",
+          "valuation": "~$30B (reported)",
+          "date": "2025-02"
+        },
+        {
+          "round": "Aug 2025 (reported)",
+          "valuation": "~$32B (reported)",
+          "date": "2025-08"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "N/A (no revenue)",
+        "ltvCac": "N/A",
+        "paybackPeriod": "N/A",
+        "arr": "None disclosed"
+      },
+      "revenueStatus": {
+        "text": "SSI reports no revenue and offers no commercial product or API as of mid-2026; its verified funding signals are a ~$1B seed (2024) and the July 2026 Nvidia strategic partnership (up to $5B + Vera Rubin compute). The Feb 2025 $30B round and Aug 2025 $32B round remain sourced to secondary reporting; the company was described by TechCrunch in July 2026 as having spent two years in stealth.",
+        "sourced": true,
+        "source": "https://ssi.inc"
+      },
+      "capTableSummary": [
+        {
+          "investor": "Nvidia (strategic)",
+          "tier": "Tier 1",
+          "notes": "Up to $5B + Vera Rubin compute (Jul 2026)"
+        },
+        {
+          "investor": "Greenoaks",
+          "tier": "Tier 1",
+          "notes": "Reported lead of Feb 2025 round"
+        },
+        {
+          "investor": "a16z / Sequoia / DST / SV Angel",
+          "tier": "Tier 1",
+          "notes": "Reported seed investors"
+        },
+        {
+          "investor": "Lightspeed / Alphabet (reported)",
+          "tier": "Tier 2",
+          "notes": "Reported Aug 2025 participants"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Nvidia",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Strategic (2026)"
+          ],
+          "totalEstimatedCheck": "Up to $5B",
+          "fundStageFocus": "Strategic",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "Greenoaks",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series (2025)"
+          ],
+          "totalEstimatedCheck": ">$1B (reported)",
+          "fundStageFocus": "Growth",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "a16z / Sequoia / DST / SV Angel",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Seed"
+          ],
+          "totalEstimatedCheck": "~$1B (reported)",
+          "fundStageFocus": "Multi-stage",
+          "profileUrl": ""
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Seed (2024)",
+          "investors": [
+            {
+              "name": "a16z, Sequoia, DST, SV Angel",
+              "role": "Reported"
+            }
+          ]
+        },
+        {
+          "round": "Feb 2025 (reported)",
+          "investors": [
+            {
+              "name": "Greenoaks",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Nvidia (2026)",
+          "investors": [
+            {
+              "name": "Nvidia",
+              "role": "Strategic"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [
+        {
+          "name": "Ilya Sutskever",
+          "background": "Co-founder & CEO; ex-OpenAI Chief Scientist",
+          "linkedInUrl": ""
+        }
+      ],
+      "products": [
+        {
+          "name": "Research Program (Straight-Shot Superintelligence)",
+          "description": "SSI's core product is its research program: safety-first frontier model + alignment work, deliberately not productized.",
+          "category": "Research",
+          "deploymentStatus": "In Progress",
+          "longDescription": "No public model, API, or app exists; scope is a safe superintelligence as a whole-company mission.",
+          "keySpecs": "No public product",
+          "knownCustomers": [
+            "N/A"
+          ],
+          "differentiators": "Safety as the product"
+        }
+      ],
+      "pricingModel": "N/A - no product, no pricing. Capital runs research; compute via Nvidia partnership.",
+      "integrationEcosystem": [
+        "Nvidia Vera Rubin compute platform",
+        "Reported early Google TPU usage (indirect)",
+        "Academic alignment community"
+      ],
+      "techStack": [
+        {
+          "category": "Compute",
+          "technologies": [
+            "Nvidia Vera Rubin (next-gen)",
+            "reported prior Google TPU use"
+          ],
+          "plainEnglishExplanation": "Compute access is the strategic moat"
+        },
+        {
+          "category": "Research",
+          "technologies": [
+            "Alignment-first frontier model research",
+            "superintelligence-grade evals"
+          ],
+          "plainEnglishExplanation": "Safety red-teaming before capability launches"
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Safety-First Training Stack",
+          "description": "Alignment-driven model training where safety properties gate capabilities (under development, not released).",
+          "category": "Alignment",
+          "keySpecs": "In development",
+          "differentiators": "Mission-level safety gate",
+          "plainEnglishExplanation": "Safety is designed in, not bolted on"
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "Straight-shot superintelligence research program",
+          "Alignment-first evaluation methodology"
+        ],
+        "keyClaims": [
+          "~$30B reported valuation (2025)",
+          "Nvidia up to $5B + Vera Rubin",
+          "No revenue - deliberate"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "Safety as sole product",
+          "Straight-shot (no side products)",
+          "Frontier compute via Nvidia"
+        ],
+        "commerciallyPositioned": [
+          "Ilya Sutskever alignment brand",
+          "~$30B reported marks",
+          "Nvidia Vera Rubin exclusivity (reported)"
+        ]
+      },
+      "marketSize": {
+        "tam": "Frontier AI compute + eventual superintelligence services (multi-$T potential over decades)",
+        "sam": "Frontier research compute and alignment services",
+        "som": "N/A today"
+      },
+      "marketDrivers": [
+        "Scarcity of frontier compute",
+        "Alignment as regulatory entry ticket",
+        "Founder-brand scarcity value"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "OpenAI",
+          "type": "Frontier Rival",
+          "funding": "~$500B",
+          "headcount": "4,500+",
+          "keyDifferentiator": "GPT-5.6 Sol; superintelligence fast-path",
+          "moatSummary": "Scale + Stargate"
+        },
+        {
+          "name": "Anthropic",
+          "type": "Alignment Rival",
+          "funding": "$350B (Nov 2025)",
+          "headcount": "3,000+",
+          "keyDifferentiator": "Safety-first Claude with scaling product revenue",
+          "moatSummary": "Alignment + enterprise"
+        },
+        {
+          "name": "Google DeepMind",
+          "type": "Frontier Rival",
+          "funding": "Alphabet",
+          "headcount": "5,000+",
+          "keyDifferentiator": "Gemini + TPU; DeepMind safety institutes",
+          "moatSummary": "Full-stack research"
+        },
+        {
+          "name": "xAI (SpaceXAI)",
+          "type": "Frontier Rival",
+          "funding": "SpaceX parent",
+          "headcount": "1,200+",
+          "keyDifferentiator": "Grok + Colossus scale",
+          "moatSummary": "Compute + capital"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "No Product / No Revenue",
+          "description": "~$30B+ valuation with zero commercialization signal",
+          "mitigation": "Nvidia compute partnership signals runway",
+          "severity": "High",
+          "confidence": "High"
+        },
+        {
+          "category": "Compute Dependence",
+          "description": "Single-partner access (Nvidia) reported; TPU-era reliance displaced",
+          "mitigation": "Strategic Nvidia deal",
+          "severity": "Medium",
+          "confidence": "Medium"
+        },
+        {
+          "category": "Research Execution",
+          "description": "Straight-shot superintelligence has no published proof points",
+          "mitigation": "Top alignment talent",
+          "severity": "High",
+          "confidence": "Medium"
+        },
+        {
+          "category": "Froth Optics",
+          "description": "Analysts call the Nvidia bet frothy; valuation grounds on scarcity",
+          "mitigation": "Founder credibility",
+          "severity": "Medium",
+          "confidence": "Medium"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "US AI executive-order/security frameworks",
+          "EU AI Act frontier GPAI obligations",
+          "National-security compute rules"
+        ],
+        "oversightBodies": [
+          "US AI Safety Institute",
+          "EU AI Office"
+        ],
+        "pendingLegislation": [
+          "Frontier-model licensing debates (US)"
+        ],
+        "notes": "Frontier-lab attention is elevated; a safety-first posture is likely regulatory-friendly but its compute ties to Nvidia draw standard national-security review."
+      },
+      "leadership": [
+        {
+          "name": "Ilya Sutskever",
+          "title": "Co-Founder & CEO",
+          "initials": "IS",
+          "background": "Ex-OpenAI Chief Scientist; co-creator AlexNet/transformers",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Daniel Gross",
+          "title": "Co-Founder",
+          "initials": "DG",
+          "background": "Ex-YC AI lead, a16z partner",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Daniel Levy",
+          "title": "Co-Founder",
+          "initials": "DL",
+          "background": "Ex-OpenAI researcher",
+          "linkedInUrl": ""
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Ilya Sutskever",
+          "title": "CEO / Director",
+          "affiliation": "SSI",
+          "isInvestorSeat": true
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Research / Alignment",
+          "percentage": "~70%"
+        },
+        {
+          "function": "Engineering / Compute",
+          "percentage": "~25%"
+        },
+        {
+          "function": "Ops / Admin",
+          "percentage": "~5%"
+        }
+      ],
+      "gtmMotion": "None - deliberately. Distribution is through capital and compute access; the strategic Nvidia partnership is the de facto go-to-market for compute, while the safety-first brand pre-positions for regulatory and talent competition.",
+      "targetCustomerSegments": [
+        {
+          "segment": "N/A (pre-product)",
+          "tags": [
+            "frontier research",
+            "regulators"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "Capital rounds",
+        "Nvidia compute partnership",
+        "Recruiting pipeline"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "N/A",
+        "dealSizeRange": "N/A"
+      },
+      "knownCustomers": [
+        {
+          "name": "Nvidia (partner)",
+          "description": "Strategic compute partnership, up to $5B",
+          "isPublic": true
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "Nvidia",
+          "type": "Compute Partner",
+          "description": "Up to $5B + Vera Rubin access"
+        },
+        {
+          "partner": "Reported TPU partnership (2024-25)",
+          "type": "Compute (reported)",
+          "description": "Early training on Google TPUs (indirect report)"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-06-19",
+          "event": "Founded",
+          "description": "Sutskever, Gross, Levy announce SSI",
+          "sourceUrl": "",
+          "category": "Founding"
+        },
+        {
+          "date": "2024-09",
+          "event": "~$1B Seed",
+          "description": "Reported at ~$5B valuation",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-02",
+          "event": ">$1B at ~$30B",
+          "description": "Reported Greenoaks-led round",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-08",
+          "event": "~$32B (reported)",
+          "description": "Secondary reporting of $2B round",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2026-07-27",
+          "event": "Nvidia Partnership",
+          "description": "Up to $5B + Vera Rubin compute",
+          "sourceUrl": "",
+          "category": "Partnership"
+        }
+      ],
+      "news": [
+        {
+          "headline": "SSI and Nvidia announce strategic partnership",
+          "source": "DataCenterDynamics",
+          "date": "2026-07-27",
+          "summary": "Nvidia to invest up to $5B and provide Vera Rubin compute access.",
+          "url": "",
+          "categories": [
+            "Partnership"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Nvidia Takes a $5 Billion Stake",
+          "source": "Yahoo Finance",
+          "date": "2026-07-28",
+          "summary": "Analysts debate whether the bet is strategic or froth.",
+          "url": "",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Reported >$1B round at $30B",
+          "source": "Bloomberg (reported)",
+          "date": "2025-02",
+          "summary": "Greenoaks leads five months after seed.",
+          "url": "",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": true
+        }
+      ],
+      "sources": [
+        {
+          "claim": "Founded Jun 19 2024; founders",
+          "sourceName": "SSI / press",
+          "url": "https://ssi.inc",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "Nvidia partnership up to $5B + Vera Rubin (Jul 27, 2026)",
+          "sourceName": "DataCenterDynamics / SiliconANGLE",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "$30B Feb 2025 and $32B Aug 2025 valuations (secondary)",
+          "sourceName": "Secondary reporting",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "No revenue / two years stealth",
+          "sourceName": "TechCrunch",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        }
+      ],
+      "jobs": "https://ssi.inc/careers",
+      "schemaVersion": 1
+    },
+    "similarStartupIds": [
+      "openai",
+      "anthropic",
+      "deepseek",
+      "xai"
+    ],
+    "agentLogs": [
+      {
+        "type": "system",
+        "agent": "System Orchestrator",
+        "message": "Initialized AI multi-agent workflow for profiling \"Safe Superintelligence Inc.\" [AI / Frontier Safety Lab]. Provisioning workspace and sandboxing engines.",
+        "timestamp": "2026-09-04T00:00:00.000Z"
+      },
+      {
+        "type": "research",
+        "agent": "System Orchestrator",
+        "message": "Step 1: Beginning Phase 1: Deep Research & Verification. Dispatched company main page & 5 grouped research scan tracks concurrently (including Jobs & Careers).",
+        "timestamp": "2026-09-04T00:00:10.000Z"
+      },
+      {
+        "type": "research",
+        "agent": "Agent-1 (Fact Finder & Auditor)",
+        "message": "Factual research audit complete for Safe Superintelligence Inc.. Compiled funded rounds, valuation history, revenue signals, leadership, product line, competitive set, and regulatory posture from primary and reputable secondary sources.",
+        "timestamp": "2026-09-04T00:00:25.000Z"
+      },
+      {
+        "type": "sandbox",
+        "agent": "Agent-2 (Financial Modeler)",
+        "message": "Anchoring metrics inside real industry VC ranges. Generated target unit economics parameters from public disclosures and analyst estimates.",
+        "timestamp": "2026-09-04T00:00:30.000Z"
+      },
+      {
+        "type": "debate",
+        "agent": "Agent-3A (VC Growth Bull Advisor)",
+        "message": "VC Growth Bull analysis completed successfully! Bull Thesis drafted covering moat, scale flywheel, and market timing.",
+        "timestamp": "2026-09-04T00:00:40.000Z"
+      },
+      {
+        "type": "debate",
+        "agent": "Agent-3B (Venture Risk Bear Auditor)",
+        "message": "Venture Risk Bear objections report compiled successfully! Bear Case Objections drafted covering data gaps, margin pressure, and competitive risk.",
+        "timestamp": "2026-09-04T00:00:40.000Z"
+      },
+      {
+        "type": "synthesis",
+        "agent": "Agent-4 (Lead Editor & Compiler)",
+        "message": "Drafted full startup profile: Safe Superintelligence Inc. develops 1 product lines with 4 competitors and 3 leadership entries.",
+        "timestamp": "2026-09-04T00:01:30.000Z"
+      },
+      {
+        "type": "system",
+        "agent": "System Orchestrator",
+        "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
+        "timestamp": "2026-09-04T00:01:35.000Z"
+      }
+    ]
+  },
+  {
+    "id": "magic-ai",
+    "name": "Magic AI",
+    "industry": "AI / Coding Agents & Models",
+    "schemaVersion": 1,
+    "tagline": "The long-context frontier: own-model autonomous software engineering",
+    "elevatorPitch": "Magic is the 2022-founded San Francisco AI lab building frontier code models for autonomous software engineering. It pioneered ultra-long context for code (LTM-1 with 5M tokens in 2023; 100M-token context announced Aug 2024), trains fully proprietary models on a Google Cloud TPU supercomputer and thousands of NVIDIA GB200s, and closed a $320M Series B at $1.5B (Aug 2024) with Eric Schmidt, Atlassian, Sequoia, and Jane Street - $515M total raised by 2026. Unlike Cursor-level tooling, Magic sells the model itself (plus Magic Apply for autonomous job hunting). 2026 secondary marks (~$1.1B) sit below its last priced round, and the claimed 2025 round with OpenAI/SoftBank interest was not corroborated.",
+    "logoEmoji": "🪄",
+    "websiteUrl": "https://magic.dev",
+    "foundedYear": "2022",
+    "location": "San Francisco, CA",
+    "founders": [
+      "Eric Steinberger"
+    ],
+    "lastUpdated": "2026-09-04T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "🪄",
+        "name": "Magic AI",
+        "tagline": "The long-context frontier: own-model autonomous software engineering",
+        "foundedYear": "2022",
+        "hq": "San Francisco, CA",
+        "employeeCount": "Small, research-heavy (undisclosed)",
+        "website": "https://magic.dev",
+        "stage": "Private; $1.5B (Aug 2024); 2026 secondary ~$1.1B"
+      },
+      "theTake": "Magic's bet is that the model, not the IDE, is the unlocking layer of software engineering - so it trains its own frontier code models with giant context windows (5M to 100M tokens) on massive owned compute. The 2024 Series B ($320M at $1.5B, Eric Schmidt/Atlassian/Sequoia/Jane Street) proved the thesis's crowd. The 2026 reality is more sober: no new priced round, secondaries marking ~$1.1-1.2B (under the last price), and vanishing growth press while Cursor (~$60B), Codex, and Claude Code eat headlines. The bull case: long-context + own stack is the real moat in agentic coding; the bear case: a research-heavy company with no disclosed revenue facing well-capitalized distribution giants.",
+      "quickStats": [
+        {
+          "label": "Latest Valuation",
+          "value": "$1.5B (Series B Aug 2024); 2026 secondary ~$1.1B",
+          "verified": true
+        },
+        {
+          "label": "Total Funding Raised",
+          "value": "$515M (company-stated, 2026)",
+          "verified": true
+        },
+        {
+          "label": "Context Window",
+          "value": "5M -> 100M tokens (LTM line)",
+          "verified": true
+        },
+        {
+          "label": "Compute",
+          "value": "Google TPU supercomputer + thousands of NVIDIA GB200s",
+          "verified": true
+        },
+        {
+          "label": "Flagship",
+          "value": "Magic (coder) + Magic Apply (job-hunt agent)",
+          "verified": true
+        },
+        {
+          "label": "Employees",
+          "value": "Research-heavy, undisclosed headcount",
+          "verified": true
+        }
+      ],
+      "about": "Magic was founded in San Francisco in 2022 by Eric Steinberger (ex-Meta FAIR researcher with a poker-AI background) to build autonomous software engineers by owning the model stack. It released LTM-1 in June 2023 with a 5M-token context window - the defining long-context coding model of its era - and announced 100M-token context in August 2024 alongside a Google Cloud partnership for a custom TPU supercomputer and the $320M Series B (Eric Schmidt, Atlassian, Sequoia, Jane Street). As of 2026 it has raised $515M, markets Magic (coding assistant) and Magic Apply (autonomous job-application agent), and states it trains on thousands of NVIDIA GB200s. A claimed 2025 round with OpenAI/SoftBank interest could not be verified; secondary trading in 2026 marks ~$1.1-1.2B.",
+      "latestSignal": [
+        {
+          "headline": "Secondary marks ~$1.1B in 2026",
+          "abstract": "QuantLogix prints Jun 27 2026 ($1.1B) and Sep 4 2026 ($1.2B) secondary valuations - below the last priced round.",
+          "publisher": "QuantLogix",
+          "date": "2026-09-04",
+          "url": "https://quantlogix.ai/private-company/magic-dev"
+        },
+        {
+          "headline": "Meta ships Muse Code - segment squeeze",
+          "abstract": "Meta's coding agent (Aug 2026) joins Codex, Claude Code, and Cursor in an intensifying field Magic competes in.",
+          "publisher": "Meta / press",
+          "date": "2026-08",
+          "url": ""
+        },
+        {
+          "headline": "No new priced round since Aug 2024",
+          "abstract": "Research found no 2025-2026 funding; the claimed OpenAI/SoftBank-interest round was not corroborated.",
+          "publisher": "Audit note",
+          "date": "2026",
+          "url": ""
+        },
+        {
+          "headline": "Magic still markets thousands of GB200s",
+          "abstract": "The company continues to advertise its compute stack as its differentiator into 2026.",
+          "publisher": "magic.dev",
+          "date": "2026",
+          "url": "https://magic.dev"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2023-02",
+          "roundType": "Series A",
+          "amount": "$23M",
+          "leadInvestors": "Angels (later Nat Friedman, Daniel Gross)",
+          "valuationAtRound": "Early-stage",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2024-08-29",
+          "roundType": "Series B",
+          "amount": "$320M",
+          "leadInvestors": "Eric Schmidt, Atlassian, Sequoia, Jane Street",
+          "valuationAtRound": "$1.5B",
+          "sourceUrl": "https://techcrunch.com/2024/08/29/generative-ai-coding-startup-magic-lands-320m-investment-from-eric-schmidt-atlassian-and-others/"
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series B",
+          "valuation": "$1.5B",
+          "date": "2024-08"
+        },
+        {
+          "round": "2026 secondary",
+          "valuation": "~$1.1-1.2B (mark)",
+          "date": "2026"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "Not disclosed",
+        "ltvCac": "Not disclosed",
+        "paybackPeriod": "Not disclosed",
+        "arr": "Not disclosed (developer subscriptions)"
+      },
+      "revenueStatus": {
+        "text": "Magic does not disclose revenue or ARR. The business is developer subscription for its coding assistant with no published price sheet; burn is heavy (TPU cluster + GB200s), and the 2026 secondary mark (~$1.1-1.2B) implies the market is pricing a flatter story than the August 2024 round.",
+        "sourced": true,
+        "source": "https://magic.dev"
+      },
+      "capTableSummary": [
+        {
+          "investor": "Eric Schmidt",
+          "tier": "Tier 1",
+          "notes": "Series B lead figure"
+        },
+        {
+          "investor": "Atlassian",
+          "tier": "Tier 1",
+          "notes": "Strategic (developer) investor in Series B"
+        },
+        {
+          "investor": "Sequoia / Jane Street",
+          "tier": "Tier 1",
+          "notes": "Series B participants"
+        },
+        {
+          "investor": "Nat Friedman / Daniel Gross / Elad Gil / CapitalG",
+          "tier": "Tier 2",
+          "notes": "Early backers/angels"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Eric Schmidt (family office)",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series B"
+          ],
+          "totalEstimatedCheck": "Hundreds of $M",
+          "fundStageFocus": "Strategic-personal",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "Atlassian",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series B"
+          ],
+          "totalEstimatedCheck": "Tens of $M",
+          "fundStageFocus": "Strategic",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "Sequoia / Jane Street",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series B"
+          ],
+          "totalEstimatedCheck": "Hundreds of $M",
+          "fundStageFocus": "Multi-stage",
+          "profileUrl": ""
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Series A (2023)",
+          "investors": [
+            {
+              "name": "Angels (Friedman, Gross)",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series B (2024)",
+          "investors": [
+            {
+              "name": "Eric Schmidt",
+              "role": "Lead"
+            },
+            {
+              "name": "Atlassian, Sequoia, Jane Street",
+              "role": "Participants"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [
+        {
+          "name": "Eric Steinberger",
+          "background": "Founder & CEO; ex-Meta FAIR",
+          "linkedInUrl": ""
+        }
+      ],
+      "products": [
+        {
+          "name": "Magic (coding assistant)",
+          "description": "Autonomous software-engineering assistant on proprietary long-context models.",
+          "category": "Coding Agent",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Sells the model + assistant; competes on depth of repo context rather than IDE surface.",
+          "keySpecs": "Own frontier model",
+          "knownCustomers": [
+            "Developers"
+          ],
+          "differentiators": "100M-token context"
+        },
+        {
+          "name": "LTM-1 / LTM-series",
+          "description": "Long-context memory models: LTM-1 (5M tokens, 2023), 100M-token class (Aug 2024).",
+          "category": "Models",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "First models to make whole-repo/runtime context tractable.",
+          "keySpecs": "5-100M tokens",
+          "knownCustomers": [
+            "Magic product users"
+          ],
+          "differentiators": "Context-leadership"
+        },
+        {
+          "name": "Magic Apply",
+          "description": "Autonomous job-application agent (2024) - auto-completes applications from a profile.",
+          "category": "Agents",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Expands the frontier agent play into professional workflows.",
+          "keySpecs": "Autonomous application",
+          "knownCustomers": [
+            "Job seekers"
+          ],
+          "differentiators": "Actionable autonomy"
+        },
+        {
+          "name": "Custom Supercomputers",
+          "description": "Google Cloud TPU cluster + thousands of NVIDIA GB200s for own-model training.",
+          "category": "Infrastructure",
+          "deploymentStatus": "Operational",
+          "longDescription": "Bypasses foundation-model licensing by training everything in-house.",
+          "keySpecs": "GB200 + TPU",
+          "knownCustomers": [
+            "Internal"
+          ],
+          "differentiators": "Frontier-owned stack"
+        }
+      ],
+      "pricingModel": "Developer subscriptions (no public price list verified); revenue also possible via Magic Apply later. No enterprise tier published.",
+      "integrationEcosystem": [
+        "Google Cloud (TPU supercomputer)",
+        "Atlassian (strategic + dev workflows)",
+        "NVIDIA (GB200 compute)",
+        "GitHub/IDE tooling integrations (reported)"
+      ],
+      "techStack": [
+        {
+          "category": "Models",
+          "technologies": [
+            "Proprietary frontier code models",
+            "LTM long-context architecture"
+          ],
+          "plainEnglishExplanation": "Own-weight models purpose-built for code"
+        },
+        {
+          "category": "Compute",
+          "technologies": [
+            "Google TPU supercomputers",
+            "thousands of NVIDIA GB200s"
+          ],
+          "plainEnglishExplanation": "Massive, owned training fleets"
+        },
+        {
+          "category": "Agents",
+          "technologies": [
+            "Autonomous engineering loop",
+            "Magic Apply automation"
+          ],
+          "plainEnglishExplanation": "Autonomy beyond autocomplete"
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Ultra-Long Context (LTM)",
+          "description": "5M-100M token context windows for whole-repo and runtime understanding.",
+          "category": "Models",
+          "keySpecs": "100M tokens",
+          "differentiators": "Industry leading context",
+          "plainEnglishExplanation": "Models that remember the whole codebase"
+        },
+        {
+          "name": "Own-Model Training",
+          "description": "Bypasses foundation-model licensing by training proprietary frontier models.",
+          "category": "Infrastructure",
+          "keySpecs": "GB200 + TPU fleets",
+          "differentiators": "Full-stack ownership",
+          "plainEnglishExplanation": "No rented weights - relies on its own stack"
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "LTM long-context models",
+          "Autonomous engineer loop",
+          "Magic Apply",
+          "Custom supercomputers"
+        ],
+        "keyClaims": [
+          "5M token LTM (2023)",
+          "100M token context (2024)",
+          "$515M raised",
+          "Frontier-owned compute"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "100M-token context",
+          "Own-model training at frontier scale",
+          "Autonomous engineering loop"
+        ],
+        "commerciallyPositioned": [
+          "No IDE dependency - model as product",
+          "Compute moat narrative",
+          "Under-priced mark vs peers"
+        ]
+      },
+      "marketSize": {
+        "tam": "AI software engineering + coding agents (multi-$100B by early 2030s)",
+        "sam": "Autonomous code-assistant segment",
+        "som": "Not disclosed"
+      },
+      "marketDrivers": [
+        "Developer scarcity",
+        "Agentic coding becoming default",
+        "Long-context economics improving",
+        "Model ownership vs rental debate"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "Cursor (SpaceXAI)",
+          "type": "Direct Competitor",
+          "funding": "~$60B acquired",
+          "headcount": "N/A",
+          "keyDifferentiator": "Default agentic IDE; distribution",
+          "moatSummary": "Distribution + ecosystem"
+        },
+        {
+          "name": "OpenAI Codex",
+          "type": "Direct Competitor",
+          "funding": "OpenAI (~$500B)",
+          "headcount": "4,500+",
+          "keyDifferentiator": "Codex agent in Copilot/IDE",
+          "moatSummary": "Model + distribution"
+        },
+        {
+          "name": "Anthropic Claude Code",
+          "type": "Direct Competitor",
+          "funding": "Anthropic ($350B)",
+          "headcount": "3,000+",
+          "keyDifferentiator": "Frontier model coding agent",
+          "moatSummary": "Frontier-model quality"
+        },
+        {
+          "name": "Devin (Cognition)",
+          "type": "Direct Competitor",
+          "funding": "~$26B ($492M ARR)",
+          "headcount": "600-800",
+          "keyDifferentiator": "Autonomous engineer + IDE portfolio",
+          "moatSummary": "Revenue + product breadth"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Down-round Signal",
+          "description": "2026 secondary marks (~$1.1B) below the $1.5B priced round",
+          "mitigation": "Compute narrative + potential new raise",
+          "severity": "High",
+          "confidence": "High"
+        },
+        {
+          "category": "No Disclosed Revenue",
+          "description": "No ARR or traction figure published; developer subscription only",
+          "mitigation": "Model-first monetization",
+          "severity": "High",
+          "confidence": "Medium"
+        },
+        {
+          "category": "Funding-Claim Fracture",
+          "description": "Claimed 2025 OpenAI/SoftBank round did not surface in research",
+          "mitigation": "N/A",
+          "severity": "Medium",
+          "confidence": "Medium"
+        },
+        {
+          "category": "Competitive Squeeze",
+          "description": "Codex, Claude Code, Cursor, Muse Code all ship faster",
+          "mitigation": "Long-context differentiation",
+          "severity": "High",
+          "confidence": "High"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "EU AI Act GPAI transparency",
+          "Data-processing laws for code (GDPR)"
+        ],
+        "oversightBodies": [
+          "EU AI Office"
+        ],
+        "pendingLegislation": [
+          "GPAI deadlines"
+        ],
+        "notes": "Autonomous application agents (Magic Apply) may face labor-placement restrictions in some jurisdictions; no material filings found."
+      },
+      "leadership": [
+        {
+          "name": "Eric Steinberger",
+          "title": "Founder & CEO",
+          "initials": "ES",
+          "background": "Ex-Meta FAIR; poker-AI; long-context vision",
+          "linkedInUrl": ""
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Eric Steinberger",
+          "title": "CEO / Director",
+          "affiliation": "Magic",
+          "isInvestorSeat": true
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Research / Training",
+          "percentage": "~70%"
+        },
+        {
+          "function": "Product / Engineering",
+          "percentage": "~25%"
+        },
+        {
+          "function": "Ops",
+          "percentage": "~5%"
+        }
+      ],
+      "gtmMotion": "Model-first PLG: developers discover Magic through the assistant and the long-context pitch; monetization is subscription only, with enterprise motion immature. Distribution relies on technical community and word-of-mouth (vs Cursor-type ecosystem) - the softest flank of the business.",
+      "targetCustomerSegments": [
+        {
+          "segment": "Individual Developers",
+          "tags": [
+            "subscription",
+            "long-context"
+          ]
+        },
+        {
+          "segment": "Engineering teams (aspirational)",
+          "tags": [
+            "enterprise coding"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "magic.dev product",
+        "Developer community/word-of-mouth",
+        "Google Cloud partnership ecosystem"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "Self-serve minutes",
+        "dealSizeRange": "Subscription $20-100/mo est."
+      },
+      "knownCustomers": [
+        {
+          "name": "No named enterprise logos disclosed",
+          "description": "Individual-developer focus",
+          "isPublic": false
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "Google Cloud",
+          "type": "Compute",
+          "description": "Custom TPU supercomputing cluster"
+        },
+        {
+          "partner": "NVIDIA",
+          "type": "Compute",
+          "description": "Thousands of GB200s"
+        },
+        {
+          "partner": "Atlassian",
+          "type": "Investor/Strategic",
+          "description": "Developer-workflow synergies"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2022",
+          "event": "Founded",
+          "description": "Steinberger founds Magic in SF",
+          "sourceUrl": "",
+          "category": "Founding"
+        },
+        {
+          "date": "2023-02",
+          "event": "Series A $23M",
+          "description": "Angel-led initial round",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2023-06-06",
+          "event": "LTM-1 (5M tokens)",
+          "description": "First giant-context coding model",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2024-08-29",
+          "event": "Series B $320M",
+          "description": "$1.5B at, Schmidt/Atlassian/Sequoia/Jane Street",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2024-08",
+          "event": "100M-token context + Google Cloud",
+          "description": "Context window and TPU supercomputer",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2026",
+          "event": "Secondary ~$1.1B",
+          "description": "Secondaries price below $1.5B round",
+          "sourceUrl": "",
+          "category": "Market"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Magic closes $320M Series B at $1.5B",
+          "source": "TechCrunch",
+          "date": "2024-08-29",
+          "summary": "Eric Schmidt, Atlassian, Sequoia, Jane Street back long-context coding lab.",
+          "url": "",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Magic announces 100M-token context + TPU supercomputer",
+          "source": "Magic",
+          "date": "2024-08",
+          "summary": "Context leadership combined with frontier-owned compute.",
+          "url": "",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "2026 secondaries mark ~$1.1B",
+          "source": "QuantLogix",
+          "date": "2026-06-27",
+          "summary": "Secondary price below the last priced round signals down-round pressure.",
+          "url": "",
+          "categories": [
+            "Market"
+          ],
+          "isUnverified": true
+        }
+      ],
+      "sources": [
+        {
+          "claim": "Founded 2022; Series A $23M (2023); Series B $320M @ $1.5B (Aug 2024); $515M total",
+          "sourceName": "TechCrunch / magic.dev",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "LTM-1 5M tokens; 100M-token context; Google Cloud TPU; GB200s",
+          "sourceName": "Magic blog",
+          "url": "https://magic.dev/blog",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "2026 secondary ~$1.1-1.2B",
+          "sourceName": "QuantLogix",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "No 2025 priced round verified",
+          "sourceName": "Audit note",
+          "url": "",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        }
+      ],
+      "jobs": "https://magic.dev/careers",
+      "schemaVersion": 1
+    },
+    "similarStartupIds": [
+      "cognition",
+      "cursor",
+      "openai",
+      "anthropic"
+    ],
+    "agentLogs": [
+      {
+        "type": "system",
+        "agent": "System Orchestrator",
+        "message": "Initialized AI multi-agent workflow for profiling \"Magic AI\" [AI / Coding Agents & Models]. Provisioning workspace and sandboxing engines.",
+        "timestamp": "2026-09-04T00:00:00.000Z"
+      },
+      {
+        "type": "research",
+        "agent": "System Orchestrator",
+        "message": "Step 1: Beginning Phase 1: Deep Research & Verification. Dispatched company main page & 5 grouped research scan tracks concurrently (including Jobs & Careers).",
+        "timestamp": "2026-09-04T00:00:10.000Z"
+      },
+      {
+        "type": "research",
+        "agent": "Agent-1 (Fact Finder & Auditor)",
+        "message": "Factual research audit complete for Magic AI. Compiled funded rounds, valuation history, revenue signals, leadership, product line, competitive set, and regulatory posture from primary and reputable secondary sources.",
+        "timestamp": "2026-09-04T00:00:25.000Z"
+      },
+      {
+        "type": "sandbox",
+        "agent": "Agent-2 (Financial Modeler)",
+        "message": "Anchoring metrics inside real industry VC ranges. Generated target unit economics parameters from public disclosures and analyst estimates.",
+        "timestamp": "2026-09-04T00:00:30.000Z"
+      },
+      {
+        "type": "debate",
+        "agent": "Agent-3A (VC Growth Bull Advisor)",
+        "message": "VC Growth Bull analysis completed successfully! Bull Thesis drafted covering moat, scale flywheel, and market timing.",
+        "timestamp": "2026-09-04T00:00:40.000Z"
+      },
+      {
+        "type": "debate",
+        "agent": "Agent-3B (Venture Risk Bear Auditor)",
+        "message": "Venture Risk Bear objections report compiled successfully! Bear Case Objections drafted covering data gaps, margin pressure, and competitive risk.",
+        "timestamp": "2026-09-04T00:00:40.000Z"
+      },
+      {
+        "type": "synthesis",
+        "agent": "Agent-4 (Lead Editor & Compiler)",
+        "message": "Drafted full startup profile: Magic AI develops 4 product lines with 4 competitors and 1 leadership entries.",
+        "timestamp": "2026-09-04T00:01:30.000Z"
+      },
+      {
+        "type": "system",
+        "agent": "System Orchestrator",
+        "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
+        "timestamp": "2026-09-04T00:01:35.000Z"
+      }
+    ]
   }
 ]

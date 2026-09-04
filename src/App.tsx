@@ -10,6 +10,7 @@ import BlogPost from "./components/BlogPost";
 import GiveawayBanner from "./components/GiveawayBanner";
 import GiveawayPage from "./components/GiveawayPage";
 import LaunchPage, { LaunchSpotlight } from "./components/LaunchPage";
+import LaunchSubmissionForm from "./components/LaunchSubmissionForm";
 import SubmissionForm from "./components/SubmissionForm";
 import LiveStreamView from "./components/LiveStreamView";
 import MicroCompanyForm from "./components/MicroCompanyForm";
@@ -257,6 +258,7 @@ export default function App() {
   const { id: urlStartupId, slug: categorySlug } = useParams();
   const isMicroRoute = location.pathname.startsWith('/micro/');
   const isLaunchRoute = location.pathname === '/launch';
+  const isLaunchSubmitRoute = location.pathname === '/launch/submit';
   const isCategoryRoute = location.pathname.startsWith('/category/');
   const urlMicroId = isMicroRoute ? urlStartupId : null;
   const navigate = useNavigate();
@@ -568,6 +570,14 @@ export default function App() {
       setShowBlog(false);
       setShowGiveaway(false);
       setSelectedStartupId(null);
+    } else if (location.pathname === '/launch/submit') {
+      setShowAbout(false);
+      setShowApiDocs(false);
+      setShowBlog(false);
+      setShowGiveaway(false);
+      setShowCategory(false);
+      setSelectedStartupId(null);
+      setSelectedMicroId(null);
     } else if (location.pathname === '/launch') {
       setShowAbout(false);
       setShowApiDocs(false);
@@ -1154,6 +1164,11 @@ export default function App() {
       document.title = 'Blog - StartupWiki | Insights & Updates';
       setMeta('name', 'description', 'Insights, deep dives, and updates from the StartupWiki team.');
       setMeta('property', 'og:title', 'Blog - StartupWiki');
+    } else if (location.pathname === '/launch/submit') {
+      document.title = 'Submit a Launch - StartupWiki';
+      setMeta('name', 'description', 'Submit your product to the StartupWiki launch board — verify the Featured on StartupWiki badge on your website and get discovered by the community.');
+      setMeta('property', 'og:title', 'Submit a Launch - StartupWiki');
+      setMeta('name', 'robots', 'noindex');
     } else if (location.pathname === '/launch') {
       document.title = 'Launch Board - StartupWiki | Discover New Products';
       setMeta('name', 'description', 'Discover and upvote new products from independent makers and ambitious startups on the StartupWiki launch board.');
@@ -1417,7 +1432,7 @@ export default function App() {
                 setSelectedMicroId(null);
               }}
               className={`text-xs font-mono cursor-pointer transition-colors ${
-                isLaunchRoute ? 'text-black font-bold' : 'text-gray-500 hover:text-black hover:underline'
+                (isLaunchRoute || isLaunchSubmitRoute) ? 'text-black font-bold' : 'text-gray-500 hover:text-black hover:underline'
               }`}
             >
               Launch
@@ -1502,13 +1517,18 @@ export default function App() {
             <LoginPage onSignIn={handleSignIn} />
           ) : location.pathname === '/signup' && location.search === `?key=${SIGNUP_KEY}` ? (
             <SignupPage onSignIn={handleSignIn} />
-          ) : isLaunchRoute ? (
-            <LaunchPage
-              launches={launches}
+          ) : isLaunchSubmitRoute ? (
+            <LaunchSubmissionForm
               currentUser={currentUser}
+              onClose={() => navigate('/launch')}
               onSignIn={() => navigate('/login')}
-              onSubmitted={(launch) => setLaunches((prev) => [launch, ...prev])}
+              onSubmitted={(launch) => {
+                setLaunches((prev) => [launch, ...prev]);
+                navigate('/launch');
+              }}
             />
+          ) : isLaunchRoute ? (
+            <LaunchPage launches={launches} />
           ) : showGiveaway ? (
             <GiveawayPage />
           ) : showApiDocs ? (
@@ -3169,7 +3189,7 @@ export default function App() {
       )}
 
       {/* Blog posts teaser — homepage only */}
-      {!showAbout && !showApiDocs && !showBlog && !isLaunchRoute &&  recentBlogPosts.length > 0 && (
+      {!showAbout && !showApiDocs && !showBlog && !isLaunchRoute && !isLaunchSubmitRoute &&  recentBlogPosts.length > 0 && (
         <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
           <div className="mx-auto max-w-4xl px-4">
             <div className="flex items-center justify-between mb-6">
@@ -3204,7 +3224,7 @@ export default function App() {
       )}
 
       {/* Site Footer */}
-      {!showAbout && !showApiDocs && !showBlog && !isLaunchRoute &&  (
+      {!showAbout && !showApiDocs && !showBlog && !isLaunchRoute && !isLaunchSubmitRoute &&  (
         <footer className="w-full mt-16 pt-12 pb-8 border-t border-[#e0e0d8]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col items-center gap-6">
