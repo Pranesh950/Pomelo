@@ -505,7 +505,8 @@ export default function App() {
       .catch(() => setLaunches([]));
   }, []);
 
-
+  // Trending — single fetch on mount (no polling, endpoint not yet implemented)
+  useEffect(() => {
     setTrendingLoading(false);
   }, []);
 
@@ -1503,9 +1504,12 @@ export default function App() {
             <SignupPage onSignIn={handleSignIn} />
           ) : isLaunchRoute ? (
             <LaunchPage
+              launches={launches}
               microCompanies={microCompanies}
               startups={startups}
-              onSubmit={() => setShowMicroSubmissionForm(true)}
+              currentUser={currentUser}
+              onSignIn={() => navigate('/login')}
+              onSubmitted={(launch) => setLaunches((prev) => [launch, ...prev])}
             />
           ) : showGiveaway ? (
             <GiveawayPage />
@@ -2918,6 +2922,7 @@ export default function App() {
               {/* Product Hunt-style launch spotlight — sits below the homepage rails */}
               {!isFilterActive && !showCategory && (
                 <LaunchSpotlight
+                  launches={launches}
                   microCompanies={microCompanies}
                   startups={startups}
                 />

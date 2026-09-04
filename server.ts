@@ -12,14 +12,6 @@ import matter from "gray-matter";
 import { marked } from "marked";
 import multer from "multer";
 import readline from "readline";
-import {
-  generateStartupProfile,
-  improveStartupProfile,
-  updateStartupProfile,
-  applyImprovements,
-  sanitizeProfile,
-  computeQualityScore,
-} from "./src/pipelines/new-pipeline.js";
 import { runWritePipeline } from "./src/pipelines/write-pipeline";
 import { startInteractiveCli } from "./src/cli/index.js";
 
@@ -2272,6 +2264,248 @@ function requireDev(req: any, res: any, next: any) {
   }
   next();
 }
+
+// --- LAUNCH BOARD ---
+const LAUNCH_COLLECTION = "launches";
+const LAUNCH_BADGE_URL = "https://startupwiki.tech/badges/featured-on-startupwiki.svg";
+const MAX_LAUNCH_TEXT = 300;
+const MAX_LAUNCH_GALLERY = 5;
+
+function normalizeLaunchUrl(value: unknown): string | null {
+  if (typeof value !== "string" || value.trim().length > 512) return null;
+  try {
+    const url = new URL(value.trim());
+    const hostname = url.hostname.toLowerCase();
+    if (!["http:", "https:"].includes(url.protocol)) return null;
+    if (hostname === "localhost" || hostname === "metadata.google.internal" ||
+        hostname === "127.0.0.1" || hostname === "0.0.0.0" || hostname === "::1" ||
+        /^10\./.test(hostname) || /^192\.168\./.test(hostname) ||
+        /^172\.(1[6-9]|2[0-9]|3[0-1])\./.test(hostname)) return null;
+    return url.toString().replace(/\/$/, "");
+  } catch {
+    return null;
+  }
+}
+
+async function fetchLaunchPage(websiteUrl: string): Promise<{ html: string; text: string; finalUrl: string }> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+  try {
+    const response = await fetch(websiteUrl, {
+      signal: controller.signal,
+      headers: { "User-Agent": "StartupWiki Launch Verification/1.0" },
+      redirect: "follow",
+    });
+    if (!response.ok) throw new Error(`Website returned ${response.status}`);
+    const html = (await response.text()).slice(0, 2_000_000);
+    const $ = cheerio.load(html);
+    return { html, text: $("body").text().replace(/\s+/g, " ").trim(), finalUrl: response.url || websiteUrl };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+const LAUNCH_BLOCK_PATTERNS = [
+  /\b(child sexual abuse|sexual exploitation|pornograph|xxx|hardcore porn|sex cam|escort service)\b/i,
+  /\b(online casino|casino game|sportsbook|sports betting|betting site|slot machine|poker room|roulette|blackjack|wagering)\b/i,
+  /\b(bet now|place your bet|real money gambling|crypto casino|gambling platform)\b/i,
+];
+
+function findLaunchSafetyIssue(values: unknown[]): string | null {
+  const content = values.filter((value): value is string => typeof value === "string").join(" ");
+  if (LAUNCH_BLOCK_PATTERNS.some((pattern) => pattern.test(content))) {
+    return "Launches involving adult sexual content or gambling are not eligible for the public board.";
+  }
+  return null;
+}
+
+function hasLaunchBadge(page: { html: string; text: string }): boolean {
+  const $ = cheerio.load(page.html);
+  const body = `${page.html} ${page.text}`.toLowerCase();
+  return body.includes("featured on startupwiki") ||
+    body.includes("startupwiki.tech/badges/featured-on-startupwiki.svg") ||
+    $("a[href*='startupwiki.tech/launch']").length > 0;
+}
+
+function parseLaunchJson(value: string): any {
+  const cleaned = value.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "").trim();
+  return JSON.parse(cleaned);
+}
+
+function launchImageReference(value: unknown): string | null {
+  if (typeof value !== "string" || value.length > 5_000_000) return null;
+  if (value.startsWith("data:image/")) return saveDataUrlAsFile(value);
+  if (/^https?:\/\//i.test(value)) return value;
+  return null;
+}
+
+async function readLaunches(): Promise<any[]> {
+  if (firestoreDb) {
+    try {
+      const snapshot = await firestoreDb.collection(LAUNCH_COLLECTION).get();
+      return snapshot.docs.map((doc: any) => ({ id: doc.id, ...doc.data() }));
+    } catch (error: any) {
+      console.warn("[Launches] Firestore read failed, using local fallback:", error.message);
+    }
+  }
+  const file = path.join(process.cwd(), "launches.json");
+  try {
+    return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf-8")) : [];
+  } catch {
+    return [];
+  }
+}
+
+async function writeLaunch(record: any): Promise<void> {
+  if (firestoreDb) {
+    await firestoreDb.collection(LAUNCH_COLLECTION).doc(record.id).set(record);
+    return;
+  }
+  const file = path.join(process.cwd(), "launches.json");
+  const records = await readLaunches();
+  const next = records.filter((item: any) => item.id !== record.id);
+  next.unshift(record);
+  fs.writeFileSync(file, JSON.stringify(next, null, 2), "utf-8");
+}
+
+app.get("/api/launches", async (_req, res) => {
+  try {
+    const now = Date.now();
+    const launches = (await readLaunches())
+      .filter((launch: any) => launch.verifiedAt && new Date(launch.launchUntil).getTime() > now)
+      .sort((a: any, b: any) => (Number(b.votes) || 0) - (Number(a.votes) || 0) || new Date(b.launchDate).getTime() - new Date(a.launchDate).getTime());
+    res.set("Cache-Control", "public, max-age=30, stale-while-revalidate=60");
+    res.json(launches);
+  } catch (error) {
+    console.error("[Launches] Failed to list launches:", error);
+    res.status(500).json({ error: "Failed to load launches" });
+  }
+});
+
+app.post("/api/launches/autofill", async (req, res) => {
+  const websiteUrl = normalizeLaunchUrl(req.body?.websiteUrl);
+  if (!websiteUrl) return res.status(400).json({ error: "Enter a valid public website URL." });
+  try {
+    const page = await fetchLaunchPage(websiteUrl);
+    const $ = cheerio.load(page.html);
+    const metadata: any = {
+      websiteUrl,
+      productName: $("meta[property='og:site_name']").attr("content") || $("title").text().trim(),
+      tagline: $("meta[name='description']").attr("content") || $("meta[property='og:description']").attr("content") || "",
+      about: $("meta[property='og:description']").attr("content") || $("meta[name='description']").attr("content") || "",
+      longDescription: $("meta[name='description']").attr("content") || "",
+      logoUrl: $("link[rel*='icon']").first().attr("href") || $("meta[property='og:image']").attr("content") || "",
+      gallery: [$("meta[property='og:image']").attr("content")].filter(Boolean),
+    };
+    if (metadata.logoUrl && !metadata.logoUrl.startsWith("http")) metadata.logoUrl = new URL(metadata.logoUrl, page.finalUrl).toString();
+    metadata.gallery = metadata.gallery.map((image: string) => image.startsWith("http") ? image : new URL(image, page.finalUrl).toString());
+
+    if (process.env.OPENROUTER_API_KEY || process.env.GEMINI_API_KEY) {
+      try {
+        const aiText = await callOpenRouter({
+          responseJson: true,
+          temperature: 0.2,
+          maxTokens: 1200,
+          systemPrompt: "You extract accurate product listing fields from website content. Never invent facts. Return JSON only.",
+          userPrompt: `Extract a product listing from this website metadata and text. Keep tagline <= 60 chars, longDescription <= 300 chars, problem <= 160 chars. Choose one category from: AI & Machine Learning, Developer Tools, Design & Creative, Marketing, Productivity, FinTech, Health & Wellness, Other. Return productName, category, tagline, about, longDescription, problem, marketingToolCategory.\nMetadata: ${JSON.stringify(metadata)}\nPage text: ${page.text.slice(0, 12000)}`,
+        });
+        const aiData = parseLaunchJson(aiText);
+        for (const key of ["productName", "category", "tagline", "about", "longDescription", "problem", "marketingToolCategory"]) {
+          if (typeof aiData[key] === "string" && aiData[key].trim()) metadata[key] = aiData[key].trim();
+        }
+      } catch (error: any) {
+        console.warn("[Launches] Autofill AI unavailable, returning metadata:", error.message);
+      }
+    }
+    res.json(metadata);
+  } catch (error: any) {
+    res.status(422).json({ error: error.message || "The website could not be read." });
+  }
+});
+
+app.post("/api/launches/capture", async (req, res) => {
+  const websiteUrl = normalizeLaunchUrl(req.body?.websiteUrl);
+  if (!websiteUrl) return res.status(400).json({ error: "Enter a valid public website URL." });
+  try {
+    const page = await fetchLaunchPage(websiteUrl);
+    const $ = cheerio.load(page.html);
+    const ogImage = $("meta[property='og:image']").attr("content") || $("link[rel*='icon']").first().attr("href");
+    if (ogImage) return res.json({ imageUrl: ogImage.startsWith("http") ? ogImage : new URL(ogImage, page.finalUrl).toString(), source: "website metadata" });
+
+    try {
+      const { chromium } = await import("playwright");
+      const browser = await chromium.launch({ headless: true });
+      const screenshotPage = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+      await screenshotPage.goto(websiteUrl, { waitUntil: "domcontentloaded", timeout: 10000 });
+      const filename = `launch_${Date.now()}_${Math.random().toString(36).slice(2, 8)}.png`;
+      await screenshotPage.screenshot({ path: path.join(UPLOADS_DIR, filename), fullPage: false });
+      await browser.close();
+      return res.json({ imageUrl: `/uploads/${filename}`, source: "website capture" });
+    } catch (captureError: any) {
+      console.warn("[Launches] Browser capture unavailable:", captureError.message);
+    }
+    return res.status(422).json({ error: "No preview image was found. Add a screenshot manually." });
+  } catch (error: any) {
+    res.status(422).json({ error: error.message || "Website capture failed." });
+  }
+});
+
+app.post("/api/launches/verify", async (req, res) => {
+  const websiteUrl = normalizeLaunchUrl(req.body?.websiteUrl);
+  if (!websiteUrl) return res.status(400).json({ verified: false, message: "Enter a valid public website URL." });
+  try {
+    const page = await fetchLaunchPage(websiteUrl);
+    const $ = cheerio.load(page.html);
+    const verified = hasLaunchBadge(page);
+    if (!verified) return res.status(422).json({ verified: false, message: "We could not find the Featured on StartupWiki button. Add it to your live website and try again." });
+    res.json({ verified: true, verifiedUrl: page.finalUrl, badgeUrl: LAUNCH_BADGE_URL });
+  } catch (error: any) {
+    res.status(422).json({ verified: false, message: error.message || "We could not reach that website." });
+  }
+});
+
+app.post("/api/launches", requireAuthenticatedUser, async (req: any, res) => {
+  const body = req.body || {};
+  if (req.user?.email_verified === false) return res.status(403).json({ error: "Verify your email before submitting a launch." });
+  const websiteUrl = normalizeLaunchUrl(body.websiteUrl);
+  const name = typeof body.productName === "string" ? body.productName.trim() : "";
+  const category = typeof body.category === "string" ? body.category.trim() : "";
+  const tagline = typeof body.tagline === "string" ? body.tagline.trim() : "";
+  const about = typeof body.about === "string" ? body.about.trim() : "";
+  const longDescription = typeof body.longDescription === "string" ? body.longDescription.trim() : "";
+  const problem = typeof body.problem === "string" ? body.problem.trim() : "";
+  const marketingToolCategory = typeof body.marketingToolCategory === "string" ? body.marketingToolCategory.trim() : "";
+  const allowedCategories = new Set(["AI & Machine Learning", "Developer Tools", "Design & Creative", "Marketing", "Productivity", "FinTech", "Health & Wellness", "Other"]);
+  if (!websiteUrl || !name || !category || !allowedCategories.has(category) || !tagline || !about || !longDescription) return res.status(400).json({ error: "Complete all required launch fields with a valid public website URL." });
+  if (name.length > 120 || tagline.length > 60 || about.length > 1000 || longDescription.length > MAX_LAUNCH_TEXT || problem.length > 160) return res.status(400).json({ error: "One or more launch fields are too long." });
+  if (body.verified !== true && !body.verifiedAt) return res.status(400).json({ error: "Verify the Featured on StartupWiki button before launching." });
+
+  try {
+      const page = await fetchLaunchPage(websiteUrl);
+      if (!hasLaunchBadge(page)) return res.status(422).json({ error: "We could not find the Featured on StartupWiki button on the live website. Verify it again before launching." });
+      const safetyIssue = findLaunchSafetyIssue([name, category, tagline, about, longDescription, problem, marketingToolCategory, page.text]);
+    if (safetyIssue) return res.status(422).json({ error: safetyIssue });
+
+    const logoUrl = launchImageReference(body.logoUrl);
+    const galleryInput = Array.isArray(body.gallery) ? body.gallery.slice(0, MAX_LAUNCH_GALLERY) : [];
+    const gallery = galleryInput.map(launchImageReference).filter((value: string | null): value is string => !!value);
+    if (!logoUrl || gallery.length === 0) return res.status(400).json({ error: "A product logo and at least one listing image are required." });
+    const mainImageIndex = Math.max(0, Math.min(Number(body.mainImageIndex) || 0, gallery.length - 1));
+    const launchDate = new Date().toISOString();
+    const launch: any = {
+      id: crypto.randomUUID(), websiteUrl, name, category, tagline, about, longDescription,
+      problem: problem || undefined, marketingToolCategory: marketingToolCategory || undefined,
+      logoUrl, gallery, mainImageIndex, maker: req.user.name || req.user.email || "Independent maker",
+      launchDate, launchUntil: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+      verifiedAt: new Date().toISOString(), createdBy: req.user.uid, submitterEmail: req.user.email || undefined, votes: 0,
+    };
+    await writeLaunch(launch);
+    res.status(201).json(launch);
+  } catch (error: any) {
+    console.error("[Launches] Failed to publish launch:", error);
+    res.status(500).json({ error: "Launch could not be published right now. Please try again." });
+  }
+});
 
 // 1. List all startups from Firestore
 app.get("/api/startups", async (req, res) => {
