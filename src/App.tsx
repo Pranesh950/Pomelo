@@ -1438,10 +1438,6 @@ export default function App() {
 
       {!currentUser && <GiveawayBanner />}
 
-      <div className="mt-6">
-        <ProductHuntEmbed />
-      </div>
-
       {/* Outer Layout Grid Container */}
       <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${streamingTempIds.length > 0 ? "flex flex-col lg:flex-row gap-6" : ""}`}>
         
@@ -3145,6 +3141,7 @@ export default function App() {
         <footer className="w-full mt-16 pt-12 pb-8 border-t border-[#e0e0d8]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col items-center gap-6">
+              <ProductHuntEmbed />
               <div className="flex gap-6 text-[10px] font-mono text-gray-400">
                 <Link to="/about" className="hover:text-black hover:underline">About</Link>
                 <Link to="/blog" className="hover:text-black hover:underline">Blog</Link>
