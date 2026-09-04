@@ -128,7 +128,7 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
       const data = await response.json();
       if (!response.ok || !data.verified) throw new Error(data.message || "We could not find the StartupWiki button yet.");
       setVerified(true);
-      setVerificationMessage("Button found. Your launch is ready to publish.");
+      setVerificationMessage(`Button found — Domain Rating ${data.domainRating}. Your launch is ready to publish.`);
     } catch (err: any) {
       setVerified(false);
       setVerificationMessage(err.message || "We could not find the StartupWiki button yet.");

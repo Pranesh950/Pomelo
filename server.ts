@@ -2270,6 +2270,7 @@ const LAUNCH_COLLECTION = "launches";
 const LAUNCH_BADGE_URL = "https://startupwiki.tech/badges/featured-on-startupwiki.svg";
 const MAX_LAUNCH_TEXT = 300;
 const MAX_LAUNCH_GALLERY = 5;
+const AHREFS_API_KEY = process.env.AHREFS_API_KEY || "bn5xBy3GY1LaaNpOJFEQPNDotyBh-w_zyGBTBUIO";
 
 function normalizeLaunchUrl(value: unknown): string | null {
   if (typeof value !== "string" || value.trim().length > 512) return null;
@@ -2325,6 +2326,36 @@ function hasLaunchBadge(page: { html: string; text: string }): boolean {
   return body.includes("featured on startupwiki") ||
     body.includes("startupwiki.tech/badges/featured-on-startupwiki.svg") ||
     $("a[href*='startupwiki.tech/launch']").length > 0;
+}
+
+function launchRootDomain(websiteUrl: string): string {
+  try {
+    return new URL(websiteUrl).hostname.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+}
+
+async function getAhrefsDomainRating(websiteUrl: string): Promise<number | null> {
+  const target = launchRootDomain(websiteUrl);
+  if (!target) return null;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+  try {
+    const url = `https://api.ahrefs.com/v3/public/domain-rating-free?target=${encodeURIComponent(target)}&output=json`;
+    const response = await fetch(url, {
+      signal: controller.signal,
+      headers: { Authorization: `Bearer ${AHREFS_API_KEY}`, Accept: "application/json" },
+    });
+    if (!response.ok) return null;
+    const data = await response.json();
+    const domainRating = data?.domain_rating?.domain_rating;
+    return typeof domainRating === "number" ? domainRating : null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 function parseLaunchJson(value: string): any {
@@ -2458,7 +2489,10 @@ app.post("/api/launches/verify", async (req, res) => {
     const $ = cheerio.load(page.html);
     const verified = hasLaunchBadge(page);
     if (!verified) return res.status(422).json({ verified: false, message: "We could not find the Featured on StartupWiki button. Add it to your live website and try again." });
-    res.json({ verified: true, verifiedUrl: page.finalUrl, badgeUrl: LAUNCH_BADGE_URL });
+    const domainRating = await getAhrefsDomainRating(websiteUrl);
+    if (domainRating === null) return res.status(502).json({ verified: false, message: "We could not verify your domain authority right now. Please try again in a few minutes." });
+    if (domainRating === 0) return res.status(422).json({ verified: false, message: "Your website has a Domain Rating (DR) of 0. A Domain Rating above 0 is required before you can launch." });
+    res.json({ verified: true, verifiedUrl: page.finalUrl, badgeUrl: LAUNCH_BADGE_URL, domainRating });
   } catch (error: any) {
     res.status(422).json({ verified: false, message: error.message || "We could not reach that website." });
   }
@@ -2483,6 +2517,9 @@ app.post("/api/launches", requireAuthenticatedUser, async (req: any, res) => {
   try {
       const page = await fetchLaunchPage(websiteUrl);
       if (!hasLaunchBadge(page)) return res.status(422).json({ error: "We could not find the Featured on StartupWiki button on the live website. Verify it again before launching." });
+      const domainRating = await getAhrefsDomainRating(websiteUrl);
+      if (domainRating === null) return res.status(502).json({ error: "We could not verify your domain authority right now. Please try again in a few minutes." });
+      if (domainRating === 0) return res.status(422).json({ error: "Your website has a Domain Rating (DR) of 0. A Domain Rating above 0 is required before you can launch." });
       const safetyIssue = findLaunchSafetyIssue([name, category, tagline, about, longDescription, problem, marketingToolCategory, page.text]);
     if (safetyIssue) return res.status(422).json({ error: safetyIssue });
 
