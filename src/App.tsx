@@ -20,6 +20,7 @@ import fallbackStartups from "../startups.json";
 import { auth, db, googleProvider, adminFetch } from "./firebase";
 import { deleteUser, getAdditionalUserInfo, onAuthStateChanged, signInWithPopup, signOut, User } from "firebase/auth";
 import { doc, deleteDoc, setDoc, collection, getDocs, onSnapshot, query } from "firebase/firestore";
+import { LaunchRecord } from "./types";
 
 // Helper to filter Cognition, Strip, duplicate Solugen, and visibility-restricted entries
 function processStartupsList(rawList: Startup[], currentUserEmail?: string): Startup[] {
@@ -379,6 +380,7 @@ export default function App() {
   const lastLuckyRef = useRef<string | null>(null);
 
   // Micro business submission state
+  const [launches, setLaunches] = useState<LaunchRecord[]>([]);
   const [showMicroSubmissionForm, setShowMicroSubmissionForm] = useState(false);
   const [microSuggestions, setMicroSuggestions] = useState<any[]>([]);
   const [showMicroApprovals, setShowMicroApprovals] = useState(false);
@@ -495,8 +497,15 @@ export default function App() {
     }
   };
 
-  // Trending — single fetch on mount (no polling, endpoint not yet implemented)
+  // Load active, verified product launches for the launch board.
   useEffect(() => {
+    fetch("/api/launches")
+      .then((res) => res.ok ? res.json() : Promise.reject())
+      .then((data) => { if (Array.isArray(data)) setLaunches(data); })
+      .catch(() => setLaunches([]));
+  }, []);
+
+
     setTrendingLoading(false);
   }, []);
 
