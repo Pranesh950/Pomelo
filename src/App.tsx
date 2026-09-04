@@ -9,6 +9,7 @@ import BlogIndex from "./components/BlogIndex";
 import BlogPost from "./components/BlogPost";
 import GiveawayBanner from "./components/GiveawayBanner";
 import GiveawayPage from "./components/GiveawayPage";
+import ProductHuntEmbed from "./components/ProductHuntEmbed";
 import SubmissionForm from "./components/SubmissionForm";
 import LiveStreamView from "./components/LiveStreamView";
 import MicroCompanyForm from "./components/MicroCompanyForm";
@@ -1436,6 +1437,10 @@ export default function App() {
       </div>
 
       {!currentUser && <GiveawayBanner />}
+
+      <div className="mt-6">
+        <ProductHuntEmbed />
+      </div>
 
       {/* Outer Layout Grid Container */}
       <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${streamingTempIds.length > 0 ? "flex flex-col lg:flex-row gap-6" : ""}`}>
