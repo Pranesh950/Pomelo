@@ -173,7 +173,7 @@ function LaunchCard({ product, rank, count, hasVoted, onVote }: { product: Launc
 }
 
 function RankedProducts({ products, votes, voted, vote }: { products: LaunchProduct[]; votes: Record<string, number>; voted: Record<string, boolean>; vote: (id: string) => void }) {
-  return <div className="space-y-3">{products.map((product, index) => <LaunchCard key={product.id} product={product} rank={index + 1} count={product.votes + (votes[product.id] || 0)} hasVoted={!!voted[product.id]} onVote={() => vote(product.id)} />)}</div>;
+  return <div className="space-y-3">{products.map((product, index) => <div key={product.id}><LaunchCard product={product} rank={index + 1} count={product.votes + (votes[product.id] || 0)} hasVoted={!!voted[product.id]} onVote={() => vote(product.id)} /></div>)}</div>;
 }
 
 export function LaunchSpotlight({ launches, microCompanies, startups }: { launches: LaunchRecord[]; microCompanies: MicroCompany[]; startups: Startup[] }) {
