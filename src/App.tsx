@@ -9,7 +9,6 @@ import BlogIndex from "./components/BlogIndex";
 import BlogPost from "./components/BlogPost";
 import GiveawayBanner from "./components/GiveawayBanner";
 import GiveawayPage from "./components/GiveawayPage";
-import ProductHuntEmbed from "./components/ProductHuntEmbed";
 import SubmissionForm from "./components/SubmissionForm";
 import LiveStreamView from "./components/LiveStreamView";
 import MicroCompanyForm from "./components/MicroCompanyForm";
@@ -3141,7 +3140,6 @@ export default function App() {
         <footer className="w-full mt-16 pt-12 pb-8 border-t border-[#e0e0d8]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col items-center gap-6">
-              <ProductHuntEmbed />
               <div className="flex gap-6 text-[10px] font-mono text-gray-400">
                 <Link to="/about" className="hover:text-black hover:underline">About</Link>
                 <Link to="/blog" className="hover:text-black hover:underline">Blog</Link>
