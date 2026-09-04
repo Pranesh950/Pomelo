@@ -82,8 +82,11 @@ export function SignupPage({ onSignIn, currentUser }: SignupPageProps) {
             Your account is ready. Head into the directory to explore AI-researched
             startup profiles, funding data, and industry breakdowns.
           </p>
-          <Link to="/" className={`${PRIMARY_BUTTON} mt-8`}>
-            Start exploring
+          <Link to="/launch/submit" className={`${PRIMARY_BUTTON} mt-8`}>
+            Back to your submission
+          </Link>
+          <Link to="/" className="mt-4 inline-block text-[10px] font-mono uppercase tracking-wider text-gray-400 hover:text-black hover:underline">
+            Go to the homepage
           </Link>
         </div>
       );
@@ -134,12 +137,15 @@ export function SignupPage({ onSignIn, currentUser }: SignupPageProps) {
             <button
               onClick={() => {
                 setLocalStorageFlag(NEWSLETTER_ASK_KEY);
-                navigate("/");
+                navigate("/launch/submit");
               }}
               className={GHOST_BUTTON}
             >
               No thanks, skip for now
             </button>
+            <p className="mt-4 text-[10px] font-mono uppercase tracking-wider text-gray-400">
+              Or <Link to="/" className="text-gray-600 hover:text-black hover:underline">go to the homepage</Link>
+            </p>
           </div>
         </div>
       );
@@ -187,12 +193,15 @@ export function SignupPage({ onSignIn, currentUser }: SignupPageProps) {
         </a>
 
         <Link
-          to="/"
+          to="/launch/submit"
           onClick={() => setLocalStorageFlag(NEWSLETTER_ASK_KEY)}
           className={`${GHOST_BUTTON} mt-6`}
         >
-          I&apos;ll subscribe later — start exploring
+          I&apos;ll subscribe later — back to my submission
         </Link>
+        <p className="mt-4 text-center text-[10px] font-mono uppercase tracking-wider text-gray-400">
+          Or <Link to="/" className="text-gray-600 hover:text-black hover:underline">go to the homepage</Link>
+        </p>
       </div>
     );
   }
