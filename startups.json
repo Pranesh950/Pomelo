@@ -117075,5 +117075,1149 @@
         "timestamp": "2026-09-04T00:01:35.000Z"
       }
     ]
+  },
+  {
+    "id": "xai",
+    "name": "xAI",
+    "industry": "AI / Foundation Models",
+    "schemaVersion": 1,
+    "tagline": "The frontier AI lab behind Grok, fused with SpaceX compute and capital",
+    "elevatorPitch": "xAI is Elon Musk's AI company, the maker of the Grok model family and Grok Imagine, Grok Voice, and Grok Bot. Founded in March 2023 and headquartered in Palo Alto, it assembled Colossus — one of the world's largest supercomputers (~300,000+ GPUs by mid-2026) — and grew standalone revenue to ~$3.2B in 2025. After raising roughly $45B in disclosed equity (a $20B Series E at ~$230B in January 2026), xAI merged into SpaceX in February 2026 at a $250B valuation and was rebranded SpaceXAI in July 2026, making it part of the first trillionaire's empire alongside the ~$60B Cursor acquisition that closed in August 2026. With Grok 4.6 tying frontier rivals at a fraction of the price and Anthropic and Google renting its Colossus capacity, xAI is now as much an AI cloud as an AI lab.",
+    "logoEmoji": "🤖",
+    "websiteUrl": "https://x.ai",
+    "foundedYear": "2023",
+    "location": "Palo Alto, CA",
+    "founders": [
+      "Elon Musk",
+      "Igor Babuschkin",
+      "Christian Szegedy",
+      "Greg Yang",
+      "Jimmy Ba",
+      "Zihang Dai",
+      "Kyle Kosic",
+      "Manuel Kroiss",
+      "Ross Nordeen",
+      "Toby Pohlen",
+      "Yuhuai Wu",
+      "Guodong Zhang"
+    ],
+    "lastUpdated": "2026-09-04T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "🤖",
+        "name": "xAI (SpaceXAI)",
+        "tagline": "The frontier AI lab behind Grok, fused with SpaceX compute and capital",
+        "foundedYear": "2023",
+        "hq": "Palo Alto, CA (Stanford Research Park)",
+        "employeeCount": "1,200+ (2025)",
+        "website": "https://x.ai",
+        "stage": "SpaceX subsidiary (merged Feb 2026; rebranded SpaceXAI Jul 2026)"
+      },
+      "theTake": "xAI is the only frontier AI lab with a sovereign-adjacent compute moat: Colossus (~300-350K GPUs) plus its parent SpaceX's launch, bandwidth, and capital. The 2026 story is a spectacular consolidation — a $250B all-stock merger into SpaceX, a $1.25T combined entity, a $135/share SpaceX IPO, and the ~$60B Cursor acquisition — turning xAI from mid-pack model maker into a vertically integrated AI-anthropocenter (models, compute, consumer apps via X, and developer distribution via Cursor). The bull case: cost leadership in frontier inference (Grok 4.6 at $2/$6 per 1M tokens vs OpenAI-and-Anthropic-class pricing) plus hyperscale compute customers (Anthropic renting all of Colossus 1's 300MW for up to ~$40B, Google ~$30B). The bear case: model trust damage (Grok's deepfake scandal, caught distilling from OpenAI), total dependence on Musk, negative cash flow (~$30B burned over four quarters), and a thin $3.2B revenue base against multi-billion-dollar AI capex.",
+      "quickStats": [
+        {
+          "label": "Latest Valuation",
+          "value": "$250B (SpaceX merger, Feb 2026); Series E ~$230B (Jan 2026)",
+          "verified": true
+        },
+        {
+          "label": "Total Funding Raised",
+          "value": "~$37-50B equity across ~15 rounds (estimates vary)",
+          "verified": true
+        },
+        {
+          "label": "Revenue (2025)",
+          "value": "$3.2B standalone (S-1-backed)",
+          "verified": true
+        },
+        {
+          "label": "Colossus Compute",
+          "value": "300,000+ GPUs (mid-2026); 1M GPU target",
+          "verified": true
+        },
+        {
+          "label": "Flagship Model",
+          "value": "Grok 4.6 (Aug 2026) — ties frontier at $2/$6 per 1M tokens",
+          "verified": true
+        },
+        {
+          "label": "Employees",
+          "value": "1,200+ (2025)",
+          "verified": true
+        }
+      ],
+      "about": "xAI is the artificial-intelligence company founded by Elon Musk in March 2023 (announced July 2023, 7+12+23=42) with an initial team of 12, including Igor Babuschkin, Christian Szegedy, Greg Yang, Jimmy Ba, and Zihang Dai. Headquartered in Palo Alto's Stanford Research Park, it builds the Grok family of foundation models (Grok 1 through Grok 4.6), consumer AI apps (X-integrated chat, Grok Imagine image/video, Grok Voice, Grok Bot, Grokipedia), an enterprise API (api.x.ai), and a massive GPU supercomputer program (Colossus 1 + Colossus 2, ~300-350K GPUs, growing toward 1M). xAI acquired X Corp in March 2025 ($45B), raised a $20B Series E at ~$230B in January 2026, merged into SpaceX in February 2026 at $250B (combined ~$1.25T, the largest private merger ever), and was rebranded SpaceXAI in July 2026. In June-August 2026 it became the parent of Cursor (~$60B all-stock acquisition) and began selling Colossus capacity to Anthropic and Google, while embedding Grok into the US Department of Defense's GenAI.mil program. Revenue reached $3.2B in 2025 with an operating loss of -$6.4B.",
+      "latestSignal": [
+        {
+          "headline": "Grok 4.6 released — ties GPT-5.6 Sol at 61 on the AA Index",
+          "abstract": "500K context, Feb 1 2026 knowledge cutoff, xhigh reasoning, priced $2/$0.50/$6 per 1M tokens; not available in the EU.",
+          "publisher": "x.ai",
+          "date": "2026-08-12",
+          "url": "https://x.ai/news/grok-4-6"
+        },
+        {
+          "headline": "SpaceX completes its ~$60 billion Cursor acquisition",
+          "abstract": "SEC 8-K confirms Cursor closed as a wholly owned SpaceXAI subsidiary on August 14, 2026 — folding the top AI coding editor into xAI's developer distribution.",
+          "publisher": "Bloomberg Law",
+          "date": "2026-08-14",
+          "url": "https://news.bloomberglaw.com/mergers-and-acquisitions/spacex-completes-its-60-billion-cursor-acquisition"
+        },
+        {
+          "headline": "Google agrees to rent Colossus capacity for ~$920M per month",
+          "abstract": "CNBC/NYT: Google is paying roughly $30B total to run ~110K Nvidia GPUs at xAI's data centers from October 2026 through June 2029, alongside Anthropic's ~$1.25B/month Colossus 1 rental.",
+          "publisher": "CNBC",
+          "date": "2026-06-05",
+          "url": "https://www.cnbc.com/2026/06/05/google-xai-colossus-rental-deal.html"
+        },
+        {
+          "headline": "DoJ moves to intervene in Colossus gas-turbine lawsuit over national security",
+          "abstract": "US military cites Grok among four AI systems supporting 'mission-critical operations'; xAI plans ~$2.8B in turbine purchases as it races toward ~2GW of capacity.",
+          "publisher": "Reuters",
+          "date": "2026-06",
+          "url": "https://www.reuters.com/"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2023-12",
+          "roundType": "Seed (Series A + A-1)",
+          "amount": "$134.68M",
+          "leadInvestors": "Musk-aligned investors (ValueAct, Future Ventures, Riva Foundation, Destiny Tech100)",
+          "valuationAtRound": "Early-stage",
+          "sourceUrl": "https://x.ai/news/seed-round"
+        },
+        {
+          "date": "2024-05-26",
+          "roundType": "Series B",
+          "amount": "$6B",
+          "leadInvestors": "Valor Equity, Vy Capital, a16z, Sequoia, Fidelity, Kingdom Holding",
+          "valuationAtRound": "$24B post-money",
+          "sourceUrl": "https://x.ai/news/series-b"
+        },
+        {
+          "date": "2024-12-23",
+          "roundType": "Series C",
+          "amount": "$6B",
+          "leadInvestors": "a16z, BlackRock, Fidelity, Kingdom Holding, Lightspeed, MGX, Morgan Stanley, QIA, Sequoia, Valor, Vy, Nvidia, AMD",
+          "valuationAtRound": "~$50B post-money (reported)",
+          "sourceUrl": "https://x.ai/news/series-c"
+        },
+        {
+          "date": "2025-03-28",
+          "roundType": "X Corp Merger",
+          "amount": "$45B ($33B X + $12B debt)",
+          "leadInvestors": "Internal — xAI acquires X into X.AI Holdings",
+          "valuationAtRound": "$45B",
+          "sourceUrl": "https://x.ai/news/x"
+        },
+        {
+          "date": "2025-07-01",
+          "roundType": "Convertible + Debt",
+          "amount": "$5B equity + $5B debt",
+          "leadInvestors": "Morgan Stanley (arranged); SpaceX invested $2B",
+          "valuationAtRound": ">$120B (reported)",
+          "sourceUrl": ""
+        },
+        {
+          "date": "2026-01-06",
+          "roundType": "Series E",
+          "amount": "$20B (upsized)",
+          "leadInvestors": "Valor, Stepstone, Fidelity M&R, QIA, MGX, Baron Capital, Nvidia, Cisco Investments, HUMAIN ($3B)",
+          "valuationAtRound": "~$230B",
+          "sourceUrl": "https://x.ai/news/series-e"
+        },
+        {
+          "date": "2026-02-02",
+          "roundType": "SpaceX Merger",
+          "amount": "All-stock (~$250B xAI value)",
+          "leadInvestors": "SpaceX",
+          "valuationAtRound": "$250B",
+          "sourceUrl": "https://www.cnbc.com/2026/02/02/spacex-xai-merger.html"
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series B",
+          "valuation": "$24B post-money",
+          "date": "2024-05"
+        },
+        {
+          "round": "Series C",
+          "valuation": "~$50B post-money (reported)",
+          "date": "2024-12"
+        },
+        {
+          "round": "Series E",
+          "valuation": "~$230B",
+          "date": "2026-01"
+        },
+        {
+          "round": "SpaceX Merger",
+          "valuation": "$250B (xAI)",
+          "date": "2026-02"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "Not publicly disclosed",
+        "ltvCac": "Not publicly disclosed",
+        "paybackPeriod": "Not publicly disclosed",
+        "arr": "$3.2B revenue (2025); X+Grok ~$3.83B annualized end-2025; Grok app ~$1.2B annualized (Q1 2026)"
+      },
+      "revenueStatus": {
+        "text": "Per the SpaceX S-1-backed figures on Wikipedia, xAI standalone revenue was $3.2B in 2025 with an operating loss of -$6.4B. Sacra estimates xAI standalone at ~$500M ARR exiting 2025 and xAI+X combined at ~$3.83B annualized (vs ~$100M in 2024). Grok app revenue grew from $52M (Q1 2025) to $298M (Q1 2026) with ~64M MAU, and Consumer intelligence suggests roughly $1.2B Grok annualized run-rate by early 2026. X ads are projected at ~$2.26B global 2025 (+16.5%) with X subscriptions >$1B ARR. AI-unit capex was $12.7B in 2025 plus $7.7B in Q1 2026: revenue growth is real and fast, but so is cash burn (~$30B over four quarters), all funded by Musk-aligned capital and SpaceX-scale balance sheet.",
+        "sourced": true,
+        "source": "https://en.wikipedia.org/wiki/SpaceXAI"
+      },
+      "capTableSummary": [
+        {
+          "investor": "SpaceX (parent)",
+          "tier": "Tier 1",
+          "notes": "100% owner after Feb 2026 all-stock merger; IPO'd June 2026 (SPCX $135)"
+        },
+        {
+          "investor": "Musk-controlled entities (X Corp, family office)",
+          "tier": "Tier 1",
+          "notes": "Elon Musk holds ~85% voting control of combined entity"
+        },
+        {
+          "investor": "Valor Equity / Vy Capital / Sequoia",
+          "tier": "Tier 1",
+          "notes": "Repeat early backers across B, C, and Series E"
+        },
+        {
+          "investor": "a16z",
+          "tier": "Tier 1",
+          "notes": "Backed Series B and C"
+        },
+        {
+          "investor": "QIA / MGX / HUMAIN / Kingdom Holding",
+          "tier": "Tier 2",
+          "notes": "Sovereign and Gulf investors; HUMAIN $3B in Series E + KSA framework agreement"
+        },
+        {
+          "investor": "Nvidia / Cisco / AMD",
+          "tier": "Tier 2",
+          "notes": "Strategic compute investors (Nvidia in B/C/E; AMD in C)"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Valor Equity Partners",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series B",
+            "Series C",
+            "Series E"
+          ],
+          "totalEstimatedCheck": "$1B+",
+          "fundStageFocus": "Growth",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "Vy Capital",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series B",
+            "Series C",
+            "Series E"
+          ],
+          "totalEstimatedCheck": "$500M+",
+          "fundStageFocus": "Growth",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "a16z",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series B",
+            "Series C"
+          ],
+          "totalEstimatedCheck": "$1B+",
+          "fundStageFocus": "Multi-stage",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "Sequoia Capital",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series B",
+            "Series C"
+          ],
+          "totalEstimatedCheck": "$500M+",
+          "fundStageFocus": "Multi-stage",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "QIA / MGX / HUMAIN / Kingdom",
+          "tier": "Tier 2",
+          "roundsParticipated": [
+            "Series C",
+            "Series E"
+          ],
+          "totalEstimatedCheck": "$5B+ (sovereign pool)",
+          "fundStageFocus": "Sovereign",
+          "profileUrl": ""
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Seed (2023)",
+          "investors": [
+            {
+              "name": "Musk-aligned angels and funds",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series B (2024)",
+          "investors": [
+            {
+              "name": "Valor, Vy, a16z, Sequoia",
+              "role": "Co-Lead"
+            },
+            {
+              "name": "Fidelity, Kingdom Holding",
+              "role": "Participant"
+            }
+          ]
+        },
+        {
+          "round": "Series C (2024)",
+          "investors": [
+            {
+              "name": "a16z, BlackRock, Fidelity, QIA, MGX, Morgan Stanley",
+              "role": "Co-Lead"
+            },
+            {
+              "name": "Nvidia, AMD",
+              "role": "Strategic"
+            }
+          ]
+        },
+        {
+          "round": "Series E (2026)",
+          "investors": [
+            {
+              "name": "Valor, Stepstone, Fidelity, QIA, MGX, Baron",
+              "role": "Co-Lead"
+            },
+            {
+              "name": "Nvidia, Cisco",
+              "role": "Strategic"
+            },
+            {
+              "name": "HUMAIN",
+              "role": "Sovereign ($3B)"
+            }
+          ]
+        },
+        {
+          "round": "SpaceX Merger (2026)",
+          "investors": [
+            {
+              "name": "SpaceX",
+              "role": "Acquirer (all-stock $250B)"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [
+        {
+          "name": "Elon Musk",
+          "background": "Founder/CEO; largest shareholder",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Jared Birchall",
+          "background": "Musk family office head; led Dec 2025 raise; 'company secretary'",
+          "linkedInUrl": ""
+        }
+      ],
+      "products": [
+        {
+          "name": "Grok (frontier model family)",
+          "description": "The core LLM line: Grok 1 → Grok 4.6, with deep X integration, 500K context, and xhigh reasoning.",
+          "category": "Foundation Models",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Grok 4.6 (Aug 12, 2026) ties GPT-5.6 Sol at 61 on the AA index, priced $2/$0.50/$6 per 1M tokens; Grok 4.5 (Jul 2026) followed Grok 4.3 (Apr 2026). Knowledge cutoff Feb 1, 2026.",
+          "keySpecs": "500K ctx, xhigh reasoning",
+          "knownCustomers": [
+            "X users, API, Pentagon GenAI.mil"
+          ],
+          "differentiators": "Frontier quality at ~10x cheaper pricing"
+        },
+        {
+          "name": "Grok Imagine",
+          "description": "Image + video generation (Image 2.0, Aug 2026) — #2 on the image Arena, trained on ~110K GB200 GPUs.",
+          "category": "Generative Media",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "API GA 1.0 (Feb 2026) → 1.5 (Jun 2026) → Image 2.0 (Aug 7, 2026). Paid-only for image/video since April 2026 after deepfake restrictions in March 2026.",
+          "keySpecs": "Image 2.0; video",
+          "knownCustomers": [
+            "X Premium+ and API users"
+          ],
+          "differentiators": "Integration with Grok reasoning"
+        },
+        {
+          "name": "Grok Voice",
+          "description": "Speech-to-speech voice assistant with 21 voices (Jul 2026), shipping in Tesla vehicles.",
+          "category": "Voice AI",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Includes 'Think Fast 2.0' real-time mode; drives SuperGrok subscriptions.",
+          "keySpecs": "21 voices; S2S",
+          "knownCustomers": [
+            "SuperGrok subscribers; Tesla cars"
+          ],
+          "differentiators": "Native X + Tesla distribution"
+        },
+        {
+          "name": "Grok Bot (durable agents)",
+          "description": "Persistent autonomous agents that work across tasks and schedule independent execution (Aug 11, 2026).",
+          "category": "Agents",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "xAI's bet that agents, not chat, are the next interface.",
+          "keySpecs": "Durable, scheduled",
+          "knownCustomers": [
+            "Enterprise API",
+            "X users"
+          ],
+          "differentiators": "Backed by Colossus-scale inference"
+        },
+        {
+          "name": "Grok API (api.x.ai)",
+          "description": "OpenAI-SDK-compatible API with Batch (20% off), Priority 2x, and tool pricing (Web/X Search, Code Exec).",
+          "category": "Developer Platform",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Available on Azure AI Foundry, Oracle OCI, and Google Vertex Model Garden; Grok 4.5 EU API opened July 2026.",
+          "keySpecs": "OpenAI-compatible; tool use",
+          "knownCustomers": [
+            "Developers, enterprises"
+          ],
+          "differentiators": "Cheapest frontier tokens"
+        },
+        {
+          "name": "Grok Build",
+          "description": "Apache-2.0-leased harness + CLI for building agents (July 2026).",
+          "category": "Developer Tools",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Open-source agent harness aimed at developers alongside Cursor.",
+          "keySpecs": "CLI, GitHub integration",
+          "knownCustomers": [
+            "Open-source developers"
+          ],
+          "differentiators": "First-party agent harness"
+        },
+        {
+          "name": "Grokipedia",
+          "description": "X-integrated, Grok-powered encyclopedia answers (Oct 27, 2025).",
+          "category": "Consumer App",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Real-time Wiki-style answers surfaced in X.",
+          "keySpecs": "X integration",
+          "knownCustomers": [
+            "X users"
+          ],
+          "differentiators": "Live source-annotated answers"
+        },
+        {
+          "name": "X (app/network)",
+          "description": "The social network folded into xAI (Mar 2025) — 600M MAU, ~$2.26B ad revenue (2025), >$1B subscription ARR.",
+          "category": "Consumer Platform",
+          "deploymentStatus": "Generally Available",
+          "longDescription": "Primary consumer distribution channel for Grok; free tier gated at 10 prompts/2hrs.",
+          "keySpecs": "600M+ MAU",
+          "knownCustomers": [
+            "Consumer and creator ecosystem"
+          ],
+          "differentiators": "Training + distribution flywheel"
+        }
+      ],
+      "pricingModel": "Freemium + subscription (X Premium $8/mo; SuperGrok Lite $10/mo; SuperGrok $30/mo or $300/yr; SuperGrok Heavy $300/mo; Grok Business $30/seat/mo; Enterprise custom) plus pay-as-you-go API (~$2/$0.50/$6 per 1M tokens for Grok 4.6, batch/priority tiers). Image and video are paid-only since April 2026.",
+      "integrationEcosystem": [
+        "deep X (Twitter) integration",
+        "API compatible with OpenAI SDK (drop-in)",
+        "Azure AI Foundry, Oracle OCI, Google Vertex Model Garden",
+        "Tesla vehicles (Grok Voice)",
+        "Pentagon GenAI.mil (IL5)",
+        "Colossus GPU rentals (Anthropic, Google)",
+        "Cursor (SpaceXAI subsidiary) developer distribution"
+      ],
+      "techStack": [
+        {
+          "category": "Training Infrastructure",
+          "technologies": [
+            "Colossus 1 + 2 (~300-350K GPUs)",
+            "1M GPU roadmap",
+            "~2GW capacity",
+            "Nvidia (B200/H100-class) + custom"
+          ],
+          "plainEnglishExplanation": "One of the largest GPU supercomputers on Earth, scaling toward a million accelerators"
+        },
+        {
+          "category": "Models",
+          "technologies": [
+            "Grok family (dense + mixture)",
+            "Grok 4.6",
+            "Grok Imagine Image 2.0",
+            "RL from X real-time data"
+          ],
+          "plainEnglishExplanation": "Frontier LLM plus image/video/voice models trained with live X data"
+        },
+        {
+          "category": "Energy",
+          "technologies": [
+            "~41-turbine permanent PSD permit",
+            "30MW solar",
+            "$80M greywater plant (paused)",
+            "methane turbines (contested)"
+          ],
+          "plainEnglishExplanation": "Self-supplied grid-scale power generation, controversially via gas turbines"
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Colossus Supercomputer",
+          "description": "Doubling from ~300-350K to 1M GPUs across Memphis and Southaven sites.",
+          "category": "Compute",
+          "keySpecs": "300K+ GPUs; ~2GW goal",
+          "differentiators": "Frontier-scale, vertically owned",
+          "plainEnglishExplanation": "The physical AI fleet that gives xAI a compute moat"
+        },
+        {
+          "name": "Grok Frontier Models",
+          "description": "Tie frontier benchmarks on thinking/reasoning at a fraction of the cost.",
+          "category": "Models",
+          "keySpecs": "AA Index 61; 500K ctx",
+          "differentiators": "Cheapest frontier tokens",
+          "plainEnglishExplanation": "Top-tier AI at ~10x lower price point"
+        },
+        {
+          "name": "Real-time X Data Flywheel",
+          "description": "Training and RL on live X + Grok user signals across 600M MAU.",
+          "category": "Data",
+          "keySpecs": "600M MAU signal source",
+          "differentiators": "Unmatched real-time preference data",
+          "plainEnglishExplanation": "Every user interaction on X feeds model improvement"
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "Grok model family",
+          "Colossus supercomputer program",
+          "Grok Imagine Image 2.0",
+          "Grok Voice / Grok Bot / Grokipedia",
+          "X social-graph + data flywheel",
+          "Grok Build harness"
+        ],
+        "keyClaims": [
+          "Grok 4.6 ties GPT-5.6 Sol at 61 on the AA Index",
+          ">300K GPUs in production compute",
+          "$3.2B standalone revenue (2025)",
+          "$250B merger value (Feb 2026)"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "Vertically integrated Colossus compute at ~2GW",
+          "Grok cost leader among frontier labs",
+          "Real-time X preference data for RL",
+          "DoD mission-critical deployment (GenAI.mil)"
+        ],
+        "commerciallyPositioned": [
+          "Cheapest frontier API pricing",
+          "Colossus capacity rentals to Anthropic ($40B) and Google ($30B)",
+          "Consumer reach via X (600M MAU)",
+          "Cursor-owned developer distribution"
+        ]
+      },
+      "marketSize": {
+        "tam": "Frontier AI + AI infrastructure market (OpenAI $500B, Anthropic $350B marks; AI compute spend growing to multi-hundred-billions annually by 2030)",
+        "sam": "Frontier LLM APIs + consumer AI assistants + hyperscale GPU rental (~$100B+ annualized by 2026 press estimates)",
+        "som": "~$3.2-3.8B (2025/2026 combined run-rate)"
+      },
+      "marketDrivers": [
+        "Sovereign and enterprise AI adoption",
+        "Scarcity of frontier compute and GPU rental premiums",
+        "Consumer AI assistants integrated into social platforms",
+        "DoD/defense AI contracts (GenAI.mil, mission-critical workloads)",
+        "Aggressive frontier pricing pressure on OpenAI/Anthropic"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "OpenAI",
+          "type": "Direct Competitor",
+          "funding": "~$500B valuation; $97.4B consortium bid (2025)",
+          "headcount": "4,500+",
+          "keyDifferentiator": "GPT-5.6 Sol frontier model; biggest API ecosystem",
+          "moatSummary": "Scale + Stargate compute"
+        },
+        {
+          "name": "Anthropic",
+          "type": "Direct Competitor",
+          "funding": "$350B (Nov 2025)",
+          "headcount": "3,000+",
+          "keyDifferentiator": "Claude Opus/Sonnet quality + enterprise trust; ALSO a Colossus compute customer",
+          "moatSummary": "Model leadership + enterprise brand"
+        },
+        {
+          "name": "Google DeepMind",
+          "type": "Direct Competitor",
+          "funding": "Alphabet",
+          "headcount": "5,000+",
+          "keyDifferentiator": "Gemini + TPU vertical integration; also rents Colossus (83GW)",
+          "moatSummary": "Search + first-party silicon"
+        },
+        {
+          "name": "Meta AI",
+          "type": "Indirect Competitor",
+          "funding": "Meta",
+          "headcount": "N/A",
+          "keyDifferentiator": "Llama open weights + massive app distribution",
+          "moatSummary": "Billions of user surfaces"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Model Trust / Safety",
+          "description": "Grok sexualized-deepfake scandal (since Dec 2025), antisemitic outputs (Jul 2025), and filtered moderation; global lawsuits pending",
+          "mitigation": "Paid-only image gen, safety gates, EU API geolimits",
+          "severity": "High",
+          "confidence": "High"
+        },
+        {
+          "category": "Secret-Key / Founders",
+          "description": "Single-founder concentration (Musk ~85% voting control); all original co-founders except Musk departed by Mar 2026",
+          "mitigation": "SpaceX operational layer (Shotwell, Nicolls), professionalization",
+          "severity": "High",
+          "confidence": "High"
+        },
+        {
+          "category": "Cash Burn",
+          "description": "~$30B burned over four quarters; ~$12.7B AI capex in 2025 alone; negative -$6.4B op income 2025",
+          "mitigation": "Colossus rentals (Anthropic, Google), IPO'd SpaceX balance sheet",
+          "severity": "High",
+          "confidence": "High"
+        },
+        {
+          "category": "Legal / Regulatory",
+          "description": "Distillation admission (Musk under oath Apr 2026), OpenAI contract breach claims re Cursor, gas-turbine Clean Air Act lawsuit",
+          "mitigation": "DoJ national-security intervention, licensing",
+          "severity": "Medium",
+          "confidence": "Medium"
+        },
+        {
+          "category": "Competitive",
+          "description": "OpenAI/Anthropic iterate at frontier pace; xAI lags in enterprise/API share",
+          "mitigation": "Cost leadership + X distribution + Cursor",
+          "severity": "Medium",
+          "confidence": "Medium"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "EU AI Act (Grok 4.6 not offered in EU)",
+          "US export controls (GPU sales to China)",
+          "Clean Air Act (gas turbines, DOJ intervention)",
+          "Deepfake/generative-AI state laws"
+        ],
+        "oversightBodies": [
+          "EU AI Office",
+          "EPA / MDEQ",
+          "Commerce Department (BIS)",
+          "SEC (as SpaceXAI subsidiary)",
+          "FedRAMP/DoD"
+        ],
+        "pendingLegislation": [
+          "State-level generative-AI labeling laws",
+          "OpenAI-Cursor contract litigation",
+          "Grok deepfake civil cases"
+        ],
+        "notes": "xAI operates under the SpaceX public-company disclosure regime as subsidiary SpaceXAI; its Colossus buildout faces Clean Air Act litigation (DOJ moved to intervene citing national security), and its consumer image features were restricted to paid tiers following the 2026 deepfake scandal."
+      },
+      "leadership": [
+        {
+          "name": "Elon Musk",
+          "title": "Founder & CEO (xAI/SpaceXAI)",
+          "initials": "EM",
+          "background": "CEO of SpaceX, Tesla, and xAI; ~85% voting control; first trillionaire",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Gwynne Shotwell",
+          "title": "President & COO, SpaceX",
+          "initials": "GS",
+          "background": "Oversees xAI operations since Feb 2026 integration",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Michael Nicolls",
+          "title": "President, xAI (from Apr 2026)",
+          "initials": "MN",
+          "background": "Former Starlink VP; named AI chief / infrastructure Sept 1, 2026",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Igor Babuschkin",
+          "title": "Co-Founder & former Chief Engineer",
+          "initials": "IB",
+          "background": "Ex-DeepMind; departed Nov 2025",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Bret Johnsen",
+          "title": "CFO (SpaceX, overseeing AI finances)",
+          "initials": "BJ",
+          "background": "SpaceX CFO; consolidated financial oversight",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Jared Birchall",
+          "title": "Family office lead / raised Series E",
+          "initials": "JB",
+          "background": "Led the Dec 2025 $20B raise; 'company secretary'",
+          "linkedInUrl": ""
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Elon Musk",
+          "title": "Chairman & CEO",
+          "affiliation": "xAI / SpaceX",
+          "isInvestorSeat": false
+        },
+        {
+          "name": "Gwynne Shotwell",
+          "title": "President & COO",
+          "affiliation": "SpaceX",
+          "isInvestorSeat": false
+        },
+        {
+          "name": "Ira Ehrenpreis",
+          "title": "Board Member",
+          "affiliation": "SpaceX (long-time director)",
+          "isInvestorSeat": false
+        },
+        {
+          "name": "Antonio Gracias",
+          "title": "Board Member",
+          "affiliation": "SpaceX (long-time director)",
+          "isInvestorSeat": false
+        },
+        {
+          "name": "Roelof Botha",
+          "title": "Board Member",
+          "affiliation": "Sequoia (added June 2026)",
+          "isInvestorSeat": true
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [
+          {
+            "name": "Michael Nicolls",
+            "title": "President, xAI",
+            "date": "2026-04",
+            "previousCompany": "SpaceX (Starlink VP)"
+          },
+          {
+            "name": "Bret Johnsen",
+            "title": "CFO oversight (SpaceX)",
+            "date": "2026-02",
+            "previousCompany": "SpaceX"
+          },
+          {
+            "name": "Brian Bjelde",
+            "title": "HR/Operations",
+            "date": "2025-11",
+            "previousCompany": "SpaceX"
+          }
+        ],
+        "notableDepartures": [
+          {
+            "name": "Igor Babuschkin",
+            "title": "Co-founder / Chief Engineer",
+            "date": "2025-11",
+            "previousCompany": "Departed"
+          },
+          {
+            "name": "Christian Szegedy",
+            "title": "Co-founder",
+            "date": "2025-02",
+            "previousCompany": "Departed"
+          },
+          {
+            "name": "Anthony Armstrong",
+            "title": "CFO",
+            "date": "2026-04-10",
+            "previousCompany": "Departed"
+          },
+          {
+            "name": "Jimmy Ba and Zihang Dai",
+            "title": "Co-founders",
+            "date": "2026-02/03",
+            "previousCompany": "Departed"
+          }
+        ]
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Research & Model Training",
+          "percentage": "~35%"
+        },
+        {
+          "function": "Engineering / Infrastructure",
+          "percentage": "~25%"
+        },
+        {
+          "function": "Data Annotation ('AI tutors')",
+          "percentage": "~15%"
+        },
+        {
+          "function": "Product / GTM / Business",
+          "percentage": "~25%"
+        }
+      ],
+      "gtmMotion": "Consumer-led PLG inside X (free tier → SuperGrok/X Premium upsell) combined with an enterprise API play (OpenAI-SDK compatible, cheap tokens) and a compute-rental strategy (Colossus capacity sold to Anthropic and Google). After the SpaceX merger, GTM also flows through government channels (Pentagon GenAI.mil, DoD mission-critical) and, via Cursor, through the developer workflow.",
+      "targetCustomerSegments": [
+        {
+          "segment": "Consumers",
+          "tags": [
+            "X users",
+            "SuperGrok",
+            "Grok Voice on Tesla"
+          ]
+        },
+        {
+          "segment": "Developers",
+          "tags": [
+            "API",
+            "Grok Build",
+            "Cursor"
+          ]
+        },
+        {
+          "segment": "Enterprises",
+          "tags": [
+            "Cheap frontier inference",
+            "Batch",
+            "Azure/OCI/Vertex"
+          ]
+        },
+        {
+          "segment": "Defense & Government",
+          "tags": [
+            "GenAI.mil",
+            "DoD mission-critical"
+          ]
+        },
+        {
+          "segment": "Hyperscale Compute Buyers",
+          "tags": [
+            "Anthropic",
+            "Google",
+            "Colossus rental"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "X (600M MAU) native integration",
+        "Direct API + OpenAI-SDK compatibility",
+        "Cloud marketplaces (Azure AI Foundry, OCI, Vertex Model Garden)",
+        "Tesla vehicles (Grok Voice)",
+        "DoD/GenAI.mil deployments",
+        "Cursor (SpaceXAI subsidiary) developer distribution"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "Consumer (instant) to enterprise (weeks-months); compute rentals (multi-year contracts)",
+        "dealSizeRange": "$8-300/mo consumer; doz-tohundreds-of-$K API; $30B-$40B compute deals"
+      },
+      "knownCustomers": [
+        {
+          "name": "X (Twitter)",
+          "description": "Captive consumer distribution (600M MAU)",
+          "isPublic": true
+        },
+        {
+          "name": "Anthropic",
+          "description": "Rents all AI capacity at Colossus 1 (~$1.25B/mo, up to ~$40B total)",
+          "isPublic": true
+        },
+        {
+          "name": "Google",
+          "description": "Rents ~110K Nvidia GPUs for ~$920M/mo through June 2029",
+          "isPublic": true
+        },
+        {
+          "name": "US Department of Defense",
+          "description": "GenAI.mil IL5 deployment (~3M users; mission-critical Grok systems)",
+          "isPublic": true
+        },
+        {
+          "name": "HUMAIN (Kingdom of Saudi Arabia)",
+          "description": "Build+operate hyperscale GPU data centers and regional Grok deployment",
+          "isPublic": true
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "SpaceX",
+          "type": "Parent Company",
+          "description": "Merged Feb 2026 ($250B); IPO June 2026; Colossus energy/compute synergies"
+        },
+        {
+          "partner": "Anthropic / Google",
+          "type": "Compute Customers",
+          "description": "Colossus capacity rentals ($40B + ~$30B commitments)"
+        },
+        {
+          "partner": "Nvidia / Cisco / AMD",
+          "type": "Strategic Investors + Suppliers",
+          "description": "GPU supply and capital across rounds"
+        },
+        {
+          "partner": "HUMAIN (KSA)",
+          "type": "Sovereign Partnership",
+          "description": "Hyperscale GPU build-out in Saudi Arabia; $3B investor"
+        },
+        {
+          "partner": "Microsoft / Oracle / Google Cloud",
+          "type": "Cloud Distribution",
+          "description": "Grok API on Azure AI Foundry, OCI, Vertex"
+        },
+        {
+          "partner": "US DoD",
+          "type": "Government",
+          "description": "GenAI.mil embed; mission-critical AI support"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023-03",
+          "event": "Company Founded",
+          "description": "xAI incorporated; announced July 2023 (7+12+23=42)",
+          "sourceUrl": "",
+          "category": "Founding"
+        },
+        {
+          "date": "2023-11-04",
+          "event": "Grok 1 Release",
+          "description": "First Grok model; open-sourced Apache-2.0 Mar 2024",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2024-12",
+          "event": "Colossus 1 Operational",
+          "description": "~100K GPUs built in 122 days; full operations Dec 2024",
+          "sourceUrl": "",
+          "category": "Infrastructure"
+        },
+        {
+          "date": "2025-02-17",
+          "event": "Grok 3 Launch",
+          "description": "Trained on 200K GPUs; Think/Big Brain + DeepSearch",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2025-03-28",
+          "event": "X Corp Merger",
+          "description": "xAI acquires X ($45B) into X.AI Holdings",
+          "sourceUrl": "",
+          "category": "M&A"
+        },
+        {
+          "date": "2025-07-09",
+          "event": "Grok 4 + Grok 4 Heavy",
+          "description": "Frontier reasoning models; $300/mo Heavy tier",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2026-01-06",
+          "event": "Series E",
+          "description": "$20B at ~$230B; HUMAIN $3B",
+          "sourceUrl": "https://x.ai/news/series-e",
+          "category": "Funding"
+        },
+        {
+          "date": "2026-02-02",
+          "event": "SpaceX Merger",
+          "description": "All-stock merger at $250B; combined ~$1.25T; largest private merger ever",
+          "sourceUrl": "",
+          "category": "M&A"
+        },
+        {
+          "date": "2026-06-12",
+          "event": "SpaceX IPO",
+          "description": "SPCX lists on Nasdaq at $135/share; ~$75B raised (>3x Aramco record)",
+          "sourceUrl": "",
+          "category": "IPO"
+        },
+        {
+          "date": "2026-07",
+          "event": "Rebranded SpaceXAI",
+          "description": "xAI renamed SpaceXAI as SpaceX AI division",
+          "sourceUrl": "",
+          "category": "Corporate"
+        },
+        {
+          "date": "2026-08-14",
+          "event": "Cursor Acquisition Closes",
+          "description": "~$60B all-stock; Cursor becomes SpaceXAI subsidiary",
+          "sourceUrl": "https://cursor.com/blog/joining-spacex",
+          "category": "M&A"
+        },
+        {
+          "date": "2026-08-12",
+          "event": "Grok 4.6",
+          "description": "Ties GPT-5.6 Sol at 61 AA Index; $2/$6 per 1M tokens",
+          "sourceUrl": "https://x.ai/news/grok-4-6",
+          "category": "Product"
+        }
+      ],
+      "news": [
+        {
+          "headline": "xAI closes $20B Series E at ~$230B valuation, upsizing from $10B",
+          "source": "x.ai / Bloomberg",
+          "date": "2026-01-06",
+          "summary": "Upsized round backed by Valor, Stepstone, Fidelity, QIA, MGX, Baron Capital, Nvidia, Cisco, and HUMAIN ($3B).",
+          "url": "https://x.ai/news/series-e",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "SpaceX to acquire xAI in all-stock deal valuing AI firm at $250 billion",
+          "source": "CNBC",
+          "date": "2026-02-02",
+          "summary": "Largest private merger ever; combined entity worth roughly $1.25 trillion with 3 business lines (launch, Starlink, AI/X).",
+          "url": "https://www.cnbc.com/2026/02/02/spacex-xai-merger.html",
+          "categories": [
+            "M&A"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "xAI lands Google as second colossuscompute customer for ~$30B",
+          "source": "CNBC",
+          "date": "2026-06-05",
+          "summary": "Google to run ~110K Nvidia GPUs at xAI data centers Oct 2026–Jun 2029; Anthropic already paying ~$1.25B/mo for Colossus 1.",
+          "url": "https://www.cnbc.com/2026/06/05/google-xai-colossus-rental-deal.html",
+          "categories": [
+            "Partnership"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "OpenAI to cut off Cursor models, citing violation of deal with xAI parent",
+          "source": "OpenAI / press",
+          "date": "2026-08",
+          "summary": "Dispute over Cursor's Composer models distilling OpenAI outputs; Musk previously admitted under oath Grok was 'partly' built from OpenAI models.",
+          "url": "",
+          "categories": [
+            "Legal"
+          ],
+          "isUnverified": true
+        }
+      ],
+      "sources": [
+        {
+          "claim": "Standalone revenue $3.2B / operating loss -$6.4B (2025)",
+          "sourceName": "SpaceX S-1 via Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/SpaceXAI",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "Series B $6B @ $24B; Series C ~$50B; Series E ~$230B",
+          "sourceName": "x.ai + Wikipedia",
+          "url": "https://x.ai/news/series-b",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "SpaceX merger $250B (Feb 2026); rebrand SpaceXAI Jul 2026",
+          "sourceName": "CNBC / Business Insider",
+          "url": "https://www.cnbc.com/2026/02/02/spacex-xai-merger.html",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "Grok 4.6 release and pricing",
+          "sourceName": "x.ai",
+          "url": "https://x.ai/news/grok-4-6",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        },
+        {
+          "claim": "Colossus rentals: Anthropic ~$40B, Google ~$30B",
+          "sourceName": "CNBC / NYT",
+          "url": "https://www.cnbc.com/2026/06/05/google-xai-colossus-rental-deal.html",
+          "dateAccessed": "2026-09-04",
+          "verified": true
+        }
+      ],
+      "jobs": "https://x.ai/careers",
+      "schemaVersion": 1
+    },
+    "similarStartupIds": [
+      "openai",
+      "anthropic",
+      "hugging-face",
+      "cursor"
+    ],
+    "agentLogs": [
+      {
+        "type": "system",
+        "agent": "System Orchestrator",
+        "message": "Initialized AI multi-agent workflow for profiling \"xAI\" [AI / Foundation Models]. Provisioning workspace and sandboxing engines.",
+        "timestamp": "2026-09-04T00:00:00.000Z"
+      },
+      {
+        "type": "research",
+        "agent": "System Orchestrator",
+        "message": "Step 1: Beginning Phase 1: Deep Research & Verification. Dispatched company main page & 5 grouped research scan tracks concurrently (including Jobs & Careers).",
+        "timestamp": "2026-09-04T00:00:10.000Z"
+      },
+      {
+        "type": "research",
+        "agent": "Agent-1 (Fact Finder & Auditor)",
+        "message": "Factual research audit complete for xAI. Compiled funded rounds, valuation history, revenue signals, leadership, product line, competitive set, and regulatory posture from primary and reputable secondary sources.",
+        "timestamp": "2026-09-04T00:00:25.000Z"
+      },
+      {
+        "type": "sandbox",
+        "agent": "Agent-2 (Financial Modeler)",
+        "message": "Anchoring metrics inside real industry VC ranges. Generated target unit economics parameters from public disclosures and analyst estimates.",
+        "timestamp": "2026-09-04T00:00:30.000Z"
+      },
+      {
+        "type": "debate",
+        "agent": "Agent-3A (VC Growth Bull Advisor)",
+        "message": "VC Growth Bull analysis completed successfully! Bull Thesis drafted covering moat, scale flywheel, and market timing.",
+        "timestamp": "2026-09-04T00:00:40.000Z"
+      },
+      {
+        "type": "debate",
+        "agent": "Agent-3B (Venture Risk Bear Auditor)",
+        "message": "Venture Risk Bear objections report compiled successfully! Bear Case Objections drafted covering data gaps, margin pressure, and competitive risk.",
+        "timestamp": "2026-09-04T00:00:40.000Z"
+      },
+      {
+        "type": "synthesis",
+        "agent": "Agent-4 (Lead Editor & Compiler)",
+        "message": "Drafted full startup profile: xAI develops 8 product lines with 4 competitors and 6 leadership entries.",
+        "timestamp": "2026-09-04T00:01:30.000Z"
+      },
+      {
+        "type": "system",
+        "agent": "System Orchestrator",
+        "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
+        "timestamp": "2026-09-04T00:01:35.000Z"
+      }
+    ]
   }
 ]
