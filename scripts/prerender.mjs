@@ -231,6 +231,27 @@ let apiDocsHtml = rebuildHead(template, apiDocsMeta);
 fs.writeFileSync(path.join(apiDocsDir, 'index.html'), apiDocsHtml);
 console.log('✓ Prerendered: /api-docs');
 
+// Prerender the public launch board. Launch listings are loaded client-side,
+// but this gives direct visitors and crawlers a stable page shell and metadata.
+const launchDir = path.join(DIST, 'launch');
+fs.mkdirSync(launchDir, { recursive: true });
+const launchMeta = `
+    <title>Launch Board - StartupWiki | Discover New Products</title>
+    <meta name="description" content="Discover and upvote new products from independent makers and ambitious startups on the StartupWiki launch board." />
+    <link rel="canonical" href="${SITE_URL}/launch" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="${SITE_URL}/launch" />
+    <meta property="og:title" content="Launch Board - StartupWiki" />
+    <meta property="og:description" content="Discover and upvote new products from independent makers and ambitious startups." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Launch Board - StartupWiki" />
+    <meta name="twitter:description" content="Discover and upvote new products from independent makers and ambitious startups." />
+    <meta name="robots" content="index, follow" />
+`.trim();
+const launchHtml = rebuildHead(template, launchMeta);
+fs.writeFileSync(path.join(launchDir, 'index.html'), launchHtml);
+console.log('✓ Prerendered: /launch');
+
 // Prerender the public signup page for hosts that serve clean URLs from
 // generated directories without applying the SPA fallback.
 const signupDir = path.join(DIST, 'signup');

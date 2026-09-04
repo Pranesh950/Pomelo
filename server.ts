@@ -2221,7 +2221,7 @@ async function requireAdmin(req: any, res: any, next: any) {
   const idToken = authHeader.slice(7);
   try {
     const admin = await import("firebase-admin");
-    const decoded = await admin.auth().verifyIdToken(idToken);
+    const decoded = await (admin as any).auth().verifyIdToken(idToken);
     if (decoded.email !== ADMIN_EMAIL) {
       return res.status(403).json({ error: "Unauthorized: admin access required" });
     }
@@ -2236,7 +2236,7 @@ async function requireAdmin(req: any, res: any, next: any) {
 app.post("/api/auth/remove-new-user", requireAuthenticatedUser, async (req: any, res: any) => {
   try {
     const admin = await import("firebase-admin");
-    await admin.auth().deleteUser(req.user.uid);
+    await (admin as any).auth().deleteUser(req.user.uid);
     res.status(204).end();
   } catch (err: any) {
     console.error("Failed to remove unauthorized new Firebase user:", err);
@@ -2250,7 +2250,7 @@ function requireAuthenticatedUser(req: any, res: any, next: any) {
     return res.status(401).json({ error: "Missing or invalid authorization token" });
   }
   const idToken = authHeader.slice(7);
-  import("firebase-admin").then(admin => admin.auth().verifyIdToken(idToken)).then(decoded => {
+  import("firebase-admin").then(admin => (admin as any).auth().verifyIdToken(idToken)).then(decoded => {
     req.user = decoded;
     next();
   }).catch(() => {
@@ -2374,7 +2374,7 @@ app.get("/api/launches", async (_req, res) => {
     const launches = (await readLaunches())
       .filter((launch: any) => launch.verifiedAt && new Date(launch.launchUntil).getTime() > now)
       .sort((a: any, b: any) => (Number(b.votes) || 0) - (Number(a.votes) || 0) || new Date(b.launchDate).getTime() - new Date(a.launchDate).getTime());
-    res.set("Cache-Control", "public, max-age=30, stale-while-revalidate=60");
+    res.set("Cache-Control", "public, max-age=600, s-maxage=600");
     res.json(launches);
   } catch (error) {
     console.error("[Launches] Failed to list launches:", error);
