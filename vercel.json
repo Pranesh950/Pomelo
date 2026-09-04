@@ -3,7 +3,7 @@
   "installCommand": "npm install --legacy-peer-deps",
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "/api/sitemap" },
-    { "source": "/signup", "destination": "/signup/index.html" },,
+    { "source": "/signup", "destination": "/signup/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
