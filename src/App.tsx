@@ -3150,20 +3150,6 @@ export default function App() {
                 <Link to="/blog" className="hover:text-black hover:underline">Blog</Link>
                 <Link to="/api-docs" className="hover:text-black hover:underline">API</Link>
               </div>
-              <a
-                href="https://smollaunch.com"
-                target="_blank"
-                rel="noopener"
-                className="opacity-60 transition-opacity hover:opacity-100"
-              >
-                <img
-                  src="https://smollaunch.com/badges/featured.svg"
-                  alt="StartupWiki — Featured on Smol Launch"
-                  loading="lazy"
-                  width="250"
-                  height="60"
-                />
-              </a>
             </div>
           </div>
         </footer>
