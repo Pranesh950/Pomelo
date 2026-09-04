@@ -2341,7 +2341,8 @@ function isStartupWikiBadgeImage(src: string | undefined, baseUrl: string): bool
   try {
     const url = new URL(src, baseUrl);
     if (launchHostnameWithoutWww(url.hostname) !== "startupwiki.tech") return false;
-    return url.pathname.toLowerCase().endsWith("/featured-on-startupwiki.svg");
+    // Accept every badge variant (dark, light, etc.) served from /badges/.
+    return /\/featured-on-startupwiki[^/]*\.svg$/.test(url.pathname.toLowerCase());
   } catch {
     return false;
   }
