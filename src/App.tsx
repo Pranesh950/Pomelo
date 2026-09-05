@@ -1130,12 +1130,19 @@ export default function App() {
   const selectedStartup = startups.find((s) => s.id === selectedStartupId);
   const selectedMicro = microCompanies.find((m) => m.id === selectedMicroId);
 
-  // Resolve similar startups from similarStartupIds for the selected startup
+  // Resolve similar startups for the selected startup: explicit similarStartupIds
+  // first, falling back to same-industry companies (best profileQuality first).
   const similarStartups: Startup[] = useMemo(() => {
-    if (!selectedStartup?.similarStartupIds || selectedStartup.similarStartupIds.length === 0) return [];
-    return selectedStartup.similarStartupIds
+    if (!selectedStartup) return [];
+    const byId = (selectedStartup.similarStartupIds || [])
       .map(id => startups.find(s => s.id === id))
       .filter((s): s is Startup => s !== undefined);
+    if (byId.length >= 3) return byId;
+    const fallback = startups
+      .filter(s => s.id !== selectedStartup.id && s.industry && s.industry === selectedStartup.industry)
+      .sort((a, b) => (b.profileQuality || 0) - (a.profileQuality || 0))
+      .slice(0, 5 - byId.length);
+    return [...byId, ...fallback];
   }, [selectedStartup, startups]);
 
   // Update meta tags for SEO based on selected startup

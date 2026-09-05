@@ -3,7 +3,7 @@ import {
   Building, Calendar, Users, Globe, ChevronRight, ChevronDown,
   Sparkles, ShieldCheck, TrendingUp, AlertTriangle, AlertCircle,
   Trash2, ArrowUpRight, Linkedin, Award,
-  ShieldAlert, Newspaper, Compass, Target, DollarSign, Layers,
+  ShieldAlert, Newspaper, Target, DollarSign, Layers,
   PieChart, Activity, HelpCircle, BarChart3,
   TrendingDown, Percent, Zap, Cpu, ShoppingBag, Banknote,
   Lightbulb
@@ -1111,41 +1111,6 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
                 </>
               )}
 
-               {similarStartups && similarStartups.length > 0 && (
-                <div className="mt-10 pt-6 border-t border-[#e0e0d8]">
-                  <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-3 flex items-center gap-1.5">
-                    <Compass className="h-3.5 w-3.5 text-gray-450" />
-                    Similar Startups
-                  </h3>
-                  <p className="text-[10px] text-gray-400 font-mono mb-4">
-                    Explore other {startup.industry} startups in our directory.
-                  </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                    {similarStartups.slice(0, 3).map((s) => (
-                      <a
-                        key={s.id}
-                        href={`/startup/${s.id}`}
-                        className="block bg-white border border-[#e0e0d8] rounded-sm p-4 hover:border-black hover:shadow-sm transition-all duration-150 group"
-                      >
-                        <div className="flex items-center gap-2 mb-1.5">
-                          <span className="text-lg shrink-0">{s.logoEmoji || "🚀"}</span>
-                          <h4 className="text-sm font-semibold text-gray-900 group-hover:underline truncate">
-                            {s.name}
-                          </h4>
-                        </div>
-                        <p className="text-[11px] leading-[1.4] text-gray-500 line-clamp-2">
-                          {s.tagline || s.elevatorPitch || ""}
-                        </p>
-                        {s.industry && (
-                          <span className="mt-2 inline-block text-[9px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded-sm bg-[#f6f6ef] border border-[#e0e0d8] text-gray-500">
-                            {s.industry}
-                          </span>
-                        )}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
              </div>
           )}
           {activeTab === "financials" && (
@@ -2126,6 +2091,35 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
 
         </motion.div>
       </AnimatePresence>
+
+      {/* Similar companies bar — small always-visible bar at the bottom of every company page */}
+      {similarStartups && similarStartups.length > 0 && (
+        <div className="mt-12 pt-4 border-t border-[#e0e0d8]">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-400 shrink-0">Similar companies:</span>
+            {similarStartups.slice(0, 5).map((s) => (
+              <a
+                key={s.id}
+                href={`/startup/${s.id}`}
+                title={s.tagline || s.elevatorPitch || s.name}
+                className="inline-flex items-center gap-1.5 px-2 py-1 bg-[#f6f6ef] border border-[#e0e0d8] rounded-sm text-[11px] font-mono font-semibold text-gray-700 hover:text-black hover:border-black transition-colors duration-150"
+              >
+                <span className="text-[13px] leading-none">{s.logoEmoji || "🚀"}</span>
+                <span>{s.name}</span>
+              </a>
+            ))}
+            {(() => {
+              const catSlug = getCategorySlug(startup.industry);
+              if (!catSlug) return null;
+              return (
+                <a href={`/category/${catSlug}`} className="text-[11px] font-mono text-gray-400 hover:text-black hover:underline">
+                  All {startup.industry} startups {"\u2192"}
+                </a>
+              );
+            })()}
+          </div>
+        </div>
+      )}
 
       {isAuthorisedEditor && (
         <>
