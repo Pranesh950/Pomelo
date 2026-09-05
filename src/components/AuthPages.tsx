@@ -53,6 +53,19 @@ export function LoginPage({ onSignIn }: LoginPageProps) {
       >
         LOG IN WITH GOOGLE
       </button>
+
+      <div className="mt-6 flex items-center gap-3">
+        <span className="h-px flex-1 bg-[#e0e0d8]" />
+        <span className="text-[10px] font-mono uppercase tracking-wider text-gray-400">or</span>
+        <span className="h-px flex-1 bg-[#e0e0d8]" />
+      </div>
+
+      <Link
+        to={SIGNUP_URL}
+        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-sm border border-[#cfcfc5] bg-white px-5 py-3 text-xs font-mono font-bold uppercase tracking-wider text-gray-600 shadow-[2px_2px_0_#e5e5dc] transition-all hover:-translate-y-0.5 hover:border-black hover:text-black active:translate-y-px active:shadow-none cursor-pointer"
+      >
+        Sign up
+      </Link>
     </div>
   );
 }
