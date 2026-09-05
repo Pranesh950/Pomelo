@@ -2992,8 +2992,8 @@ export default function App() {
                     <div className="relative overflow-hidden -mx-4 px-4">
                       <style>{`
                         @keyframes ai-scroll {
-                          0% { transform: translateX(0); }
-                          100% { transform: translateX(-50%); }
+                          0% { transform: translateX(-50%); }
+                          100% { transform: translateX(0); }
                         }
                         .ai-carousel-track {
                           animation: ai-scroll 40s linear infinite;
@@ -3078,8 +3078,8 @@ export default function App() {
                   <div className="relative overflow-hidden -mx-4 px-4">
                     <style>{`
                       @keyframes micro-scroll {
-                        0% { transform: translateX(-50%); }
-                        100% { transform: translateX(0); }
+                        0% { transform: translateX(0); }
+                        100% { transform: translateX(-50%); }
                       }
                       .micro-carousel-track {
                         animation: micro-scroll 40s linear infinite;
