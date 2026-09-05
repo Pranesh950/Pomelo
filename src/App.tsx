@@ -629,24 +629,50 @@ export default function App() {
   }, [urlStartupId, urlMicroId, categorySlug, isCategoryRoute, location.pathname]);
 
 
+  // Where the user was heading before auth. goToLogin records it so returning
+  // users can be sent back there after a successful sign-in.
+  const authReturnPath = () => {
+    const from = (location.state as { from?: string } | null)?.from;
+    return from && from !== "/login" ? from : "/";
+  };
+
+  // Navigate to the login page while remembering the page the user came from
+  // (e.g. /launch/submit), so auth doesn't strand them on /login.
+  const goToLogin = () => {
+    navigate("/login", { state: { from: location.pathname + location.search } });
+  };
+
   const handleSignIn = async () => {
     try {
       const cred = await signInWithPopup(auth, googleProvider);
       if (getAdditionalUserInfo(cred)?.isNewUser) {
-        try {
-          await deleteUser(cred.user);
-        } catch (deleteErr) {
-          console.error("Browser could not remove unauthorized new account; trying server cleanup:", deleteErr);
+        // A fresh Google account is only legitimate when created through the
+        // keyed signup page. Signing in as a new user anywhere else (e.g. the
+        // login page) is unauthorized: delete the account and route the
+        // visitor to the signup page instead.
+        const onSignupPage = location.pathname === "/signup" && location.search === `?key=${SIGNUP_KEY}`;
+        if (!onSignupPage) {
           try {
-            await adminFetch("/api/auth/remove-new-user", { method: "POST" });
-          } catch (serverErr) {
-            console.error("Server could not remove unauthorized new account:", serverErr);
+            await deleteUser(cred.user);
+          } catch (deleteErr) {
+            console.error("Browser could not remove unauthorized new account; trying server cleanup:", deleteErr);
+            try {
+              await adminFetch("/api/auth/remove-new-user", { method: "POST" });
+            } catch (serverErr) {
+              console.error("Server could not remove unauthorized new account:", serverErr);
+            }
           }
+          await signOut(auth).catch(() => {});
+          navigate(SIGNUP_URL, { replace: true });
+          return;
         }
-        await signOut(auth).catch(() => {});
-        navigate(SIGNUP_URL, { replace: true });
+        // Legitimate signup: the popup just created the account, so keep the
+        // user signed in. SignupPage sees the new session and walks them
+        // through the newsletter step, then on to /launch/submit.
         return;
       }
+      // Returning user: leave the login page and head back where they started.
+      navigate(authReturnPath(), { replace: true });
     } catch (err: any) {
       if (err.code === 'auth/popup-blocked') {
         setError("Sign in popup was blocked. Please allow popups for this site and try again.");

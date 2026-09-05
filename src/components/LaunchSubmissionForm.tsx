@@ -84,6 +84,26 @@ function fileToDataUrl(file: File): Promise<string> {
   });
 }
 
+// POST to a launch API and parse the response defensively. If the server (or the
+// hosting platform) ever answers with a plain-text/HTML page instead of JSON — a
+// platform 404, a timeout page, a proxy error — we return that as a non-ok result
+// rather than letting response.json() throw "Unexpected token 'T' ... is not valid JSON".
+async function postJson(url: string, body: unknown): Promise<{ ok: boolean; data: any }> {
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const text = await response.text();
+  let data: any = null;
+  try {
+    data = text ? JSON.parse(text) : null;
+  } catch {
+    data = null; // Non-JSON body (HTML/plain text) — treated as a service failure below.
+  }
+  return { ok: response.ok, data };
+}
+
 function FieldLabel({ children, required, count }: { children: ReactNode; required?: boolean; count?: string }) {
   return <div className="mb-1.5 flex items-center justify-between text-[10px] font-mono font-bold uppercase tracking-wider text-gray-700"><span>{children} {required && <span className="text-black">required</span>}</span>{count && <span className="font-normal text-gray-400">{count}</span>}</div>;
 }
@@ -143,9 +163,8 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
     setAutofillLoading(true);
     setError("");
     try {
-      const response = await fetch("/api/launches/autofill", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ websiteUrl: form.websiteUrl.trim() }) });
-      if (!response.ok) throw new Error("The site could not be autofilled right now.");
-      const data = await response.json();
+      const { ok, data } = await postJson("/api/launches/autofill", { websiteUrl: form.websiteUrl.trim() });
+      if (!ok || !data || typeof data !== "object") throw new Error("The autofill service is unavailable right now. You can still complete the form manually.");
       setForm((prev) => ({ ...prev, ...Object.fromEntries(Object.entries(data).filter(([key, value]) => key in prev && typeof value === "string" && value)) }));
       if (data.logoUrl && !logoFileChosen) setField("logoUrl", data.logoUrl);
       if (Array.isArray(data.gallery)) setGallery(data.gallery.slice(0, MAX_GALLERY));
@@ -164,10 +183,9 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
     setCaptureLoading(true);
     setError("");
     try {
-      const response = await fetch("/api/launches/capture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ websiteUrl: form.websiteUrl.trim() }) });
-      if (!response.ok) throw new Error("Website capture failed. Add your own image instead.");
-      const data = await response.json();
-      if (data.imageUrl) setGallery((prev) => [data.imageUrl, ...prev.filter((item) => item !== data.imageUrl)].slice(0, MAX_GALLERY));
+      const { ok, data } = await postJson("/api/launches/capture", { websiteUrl: form.websiteUrl.trim() });
+      if (!ok || !data?.imageUrl) throw new Error("Website capture failed. Add your own image instead.");
+      setGallery((prev) => [data.imageUrl, ...prev.filter((item) => item !== data.imageUrl)].slice(0, MAX_GALLERY));
     } catch (err: any) {
       setError(err.message || "Website capture failed.");
     } finally {
@@ -184,9 +202,11 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
     setVerificationMessage("");
     setError("");
     try {
-      const response = await fetch("/api/launches/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ websiteUrl: form.websiteUrl.trim() }) });
-      const data = await response.json();
-      if (!response.ok || !data.verified) throw new Error(data.message || "We could not find the StartupWiki button yet.");
+      const { ok, data } = await postJson("/api/launches/verify", { websiteUrl: form.websiteUrl.trim() });
+      if (!ok || !data?.verified) {
+        const message = data?.message || (!ok ? "The verification service is unavailable right now. Please try again in a minute." : "We could not find the StartupWiki button on your site yet.");
+        throw new Error(message);
+      }
       setVerified(true);
       setVerificationMessage(`Button found — Domain Rating ${data.domainRating}. Your launch is ready to publish.`);
     } catch (err: any) {
