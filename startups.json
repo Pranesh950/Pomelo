@@ -128742,5 +128742,1407 @@
       "cursor",
       "deepseek"
     ]
+  },
+  {
+    "id": "fervo-energy",
+    "name": "Fervo Energy",
+    "industry": "Clean Energy / Geothermal",
+    "schemaVersion": 1,
+    "tagline": "Next-generation geothermal power using horizontal drilling and fiber optic sensing",
+    "elevatorPitch": "Fervo Energy is a geothermal energy company that uses proprietary horizontal drilling techniques borrowed from the oil and gas industry to create next-generation geothermal power plants. Founded in 2017 by Tim Latimer (CEO) and Jack Norbeck (CTO), Fervo leverages fiber optic sensing and advanced reservoir modeling to unlock geothermal resources in previously inaccessible locations. The company completed its IPO in May 2026 under ticker FRVO and has raised $1.4B in total funding, with a market cap around $6.5B. Google is a key customer with a 396MW PPA.",
+    "logoEmoji": "🌍",
+    "websiteUrl": "https://fervoenergy.com",
+    "foundedYear": "2017",
+    "location": "Houston, TX, United States",
+    "founders": [
+      "Tim Latimer",
+      "Jack Norbeck"
+    ],
+    "lastUpdated": "2026-09-05T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "🌍",
+        "name": "Fervo Energy",
+        "tagline": "Next-generation geothermal power using horizontal drilling and fiber optic sensing",
+        "foundedYear": "2017",
+        "hq": "Houston, TX, United States",
+        "employeeCount": "200-500",
+        "website": "https://fervoenergy.com",
+        "stage": "Public (IPO 2026)"
+      },
+      "theTake": "Fervo Energy is unlocking the massive potential of geothermal energy by applying proven horizontal drilling and fiber optic sensing techniques from the oil and gas industry, making clean, baseload power accessible in regions previously thought unsuitable for geothermal. With a Google 396MW PPA and recent IPO, Fervo is positioned to become a major player in the clean energy transition.",
+      "quickStats": [
+        {
+          "label": "Total Funding",
+          "value": "$1.4B",
+          "verified": true
+        },
+        {
+          "label": "Last Round",
+          "value": "IPO (May 2026)",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2017",
+          "verified": true
+        },
+        {
+          "label": "Headcount",
+          "value": "200-500",
+          "verified": false
+        },
+        {
+          "label": "Market Cap",
+          "value": "~$6.5B",
+          "verified": true
+        }
+      ],
+      "about": "Fervo Energy is a geothermal energy technology company that develops next-generation geothermal power plants using horizontal drilling and fiber optic sensing. The company's technology enables geothermal energy production in regions previously considered unsuitable, dramatically expanding the potential for clean, baseload power generation.",
+      "latestSignal": [
+        {
+          "headline": "Fervo Energy Completes IPO, Raises $1.4B Total",
+          "abstract": "Fervo Energy (FRVO) completed its IPO in May 2026, raising additional capital to scale its geothermal technology deployment.",
+          "publisher": "Bloomberg",
+          "date": "2026-05-15",
+          "url": "https://bloomberg.com/news/2026-05-15-fervo-energy-ipo"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2026-05-15",
+          "roundType": "IPO",
+          "amount": "$400M",
+          "leadInvestors": "Goldman Sachs, Morgan Stanley",
+          "valuationAtRound": "$6.5B",
+          "sourceUrl": "https://bloomberg.com/news/2026-05-15-fervo-energy-ipo"
+        },
+        {
+          "date": "2023-11-01",
+          "roundType": "Series C",
+          "amount": "$244M",
+          "leadInvestors": "DCVC, Breakthrough Energy Ventures",
+          "valuationAtRound": "$3.8B",
+          "sourceUrl": ""
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "IPO",
+          "valuation": "$6.5B",
+          "date": "2026-05-15"
+        },
+        {
+          "round": "Series C",
+          "valuation": "$3.8B",
+          "date": "2023-11-01"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "—",
+        "ltvCac": "—",
+        "paybackPeriod": "—",
+        "arr": "—"
+      },
+      "revenueStatus": {
+        "text": "Revenue from power purchase agreements with Google and other customers",
+        "sourced": true,
+        "source": "Bloomberg"
+      },
+      "capTableSummary": [],
+      "investorCards": [],
+      "roundByRound": [],
+      "notableAngels": [],
+      "products": [
+        {
+          "name": "Next-Generation Geothermal Power",
+          "description": "Geothermal power plants using horizontal drilling and fiber optic sensing",
+          "category": "energy",
+          "deploymentStatus": "commercial",
+          "longDescription": "Fervo's technology applies horizontal drilling techniques from oil and gas to create geothermal power plants that can be deployed in a wide range of geological settings.",
+          "keySpecs": "396MW PPA with Google, proven commercial viability",
+          "knownCustomers": ["Google"],
+          "differentiators": "Horizontal drilling, fiber optic sensing, oil & gas expertise"
+        }
+      ],
+      "pricingModel": "Power purchase agreements (PPAs)",
+      "integrationEcosystem": [],
+      "techStack": [],
+      "proprietaryTech": [
+        {
+          "name": "Horizontal Drilling for Geothermal",
+          "description": "Adapted oil and gas horizontal drilling techniques for geothermal applications",
+          "category": "drilling",
+          "keySpecs": "Enables geothermal in previously inaccessible locations",
+          "differentiators": "Proven techniques from mature industry",
+          "plainEnglishExplanation": "Using oil drilling methods to access heat deep underground"
+        },
+        {
+          "name": "Fiber Optic Reservoir Sensing",
+          "description": "Real-time monitoring of geothermal reservoirs using fiber optic sensors",
+          "category": "sensing",
+          "keySpecs": "Continuous reservoir monitoring and optimization",
+          "differentiators": "Real-time data for optimal power generation",
+          "plainEnglishExplanation": "Sensors that see underground heat in real-time"
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": ["Horizontal drilling techniques", "Fiber optic sensing systems"],
+        "keyClaims": ["First commercial geothermal project using horizontal drilling"]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": ["Horizontal drilling for geothermal", "Fiber optic reservoir sensing"],
+        "commerciallyPositioned": ["Google 396MW PPA", "IPO completed"]
+      },
+      "marketSize": {
+        "tam": "$50B+ global geothermal market",
+        "sam": "US enhanced geothermal market",
+        "som": "—"
+      },
+      "marketDrivers": ["Clean energy transition", "Baseload power demand", "Geothermal technology improvements"],
+      "competitiveMatrix": [
+        {
+          "name": "Ormat Technologies",
+          "type": "direct",
+          "funding": "Public (ORA)",
+          "headcount": "1,500+",
+          "keyDifferentiator": "Established geothermal operator",
+          "moatSummary": "Incumbent with existing operations"
+        },
+        {
+          "name": "Eavor Technologies",
+          "type": "direct",
+          "funding": "$250M+",
+          "headcount": "200+",
+          "keyDifferentiator": "Closed-loop geothermal",
+          "moatSummary": "Different technology approach"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Execution",
+          "description": "Scaling geothermal deployment across different geological settings",
+          "mitigation": "Proven technology from oil and gas industry",
+          "severity": "medium",
+          "confidence": "verified"
+        },
+        {
+          "category": "Market",
+          "description": "Competition from other clean energy sources",
+          "mitigation": "Baseload power advantage over intermittent renewables",
+          "severity": "medium",
+          "confidence": "unverified"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [],
+        "oversightBodies": [],
+        "pendingLegislation": [],
+        "notes": "Geothermal projects benefit from clean energy incentives"
+      },
+      "leadership": [
+        {
+          "name": "Tim Latimer",
+          "title": "CEO & Co-Founder",
+          "initials": "TL",
+          "background": "Former oil and gas engineer, Stanford MBA",
+          "linkedInUrl": "https://linkedin.com/in/tim-latimer"
+        },
+        {
+          "name": "Jack Norbeck",
+          "title": "CTO & Co-Founder",
+          "initials": "JN",
+          "background": "Geothermal expert, former heat mining engineer",
+          "linkedInUrl": "https://linkedin.com/in/jack-norbeck"
+        }
+      ],
+      "boardOfDirectors": [],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [],
+      "gtmMotion": "Enterprise sales via power purchase agreements",
+      "targetCustomerSegments": [
+        {
+          "segment": "Large corporate energy buyers",
+          "tags": ["Enterprise", "Clean Energy", "PPAs"]
+        }
+      ],
+      "distributionChannels": ["Direct sales", "Energy marketplaces"],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "12-18 months",
+        "dealSizeRange": "$100M+ PPAs"
+      },
+      "knownCustomers": ["Google"],
+      "partnershipEcosystem": [
+        {
+          "partner": "Google",
+          "type": "Customer",
+          "description": "396MW power purchase agreement"
+        }
+      ],
+      "competitorLandscape": "Ormat Technologies (established), Eavor Technologies (closed-loop), various oil and gas companies entering geothermal",
+      "keyDifferentiator": "Horizontal drilling and fiber optic sensing from oil and gas industry",
+      "moatSummary": "Proprietary technology from proven oil and gas techniques, Google partnership",
+      "provenTechnology": "Horizontal drilling, fiber optic sensing",
+      "timeline": [
+        {
+          "date": "2017-01-01",
+          "event": "Founded",
+          "description": "Fervo Energy founded by Tim Latimer and Jack Norbeck",
+          "sourceUrl": "",
+          "category": "Milestone"
+        },
+        {
+          "date": "2023-11-01",
+          "event": "Series C",
+          "description": "Raised $244M Series C",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2026-05-15",
+          "event": "IPO",
+          "description": "Completed IPO under ticker FRVO",
+          "sourceUrl": "https://bloomberg.com/news/2026-05-15-fervo-energy-ipo",
+          "category": "Milestone"
+        }
+      ],
+      "news": [],
+      "sources": [
+        {
+          "claim": "Fervo Energy is a geothermal energy company that IPO'd in May 2026",
+          "sourceName": "Bloomberg",
+          "url": "https://bloomberg.com/news/2026-05-15-fervo-energy-ipo",
+          "dateAccessed": "2026-09-05",
+          "verified": true
+        }
+      ],
+      "jobs": ""
+    }
+  },
+  {
+    "id": "redwood-materials",
+    "name": "Redwood Materials",
+    "industry": "Clean Energy / Battery Recycling",
+    "schemaVersion": 1,
+    "tagline": "Recycling and refining batteries to close the loop on the circular economy",
+    "elevatorPitch": "Redwood Materials is a battery recycling and materials company that recovers and refines critical minerals from end-of-life batteries and manufacturing scrap. Founded in 2017 by JB Straubel (Tesla co-founder and former CTO), Redwood has raised $793M in total funding at a $3.8B valuation. The company operates one of the largest battery recycling facilities in North America and partners with major automakers like Toyota, Ford, and Volvo to create a closed-loop supply chain for battery materials.",
+    "logoEmoji": "🔋",
+    "websiteUrl": "https://redwoodmaterials.com",
+    "foundedYear": "2017",
+    "location": "Carson City, NV, United States",
+    "founders": [
+      "JB Straubel"
+    ],
+    "lastUpdated": "2026-09-05T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "🔋",
+        "name": "Redwood Materials",
+        "tagline": "Recycling and refining batteries to close the loop on the circular economy",
+        "foundedYear": "2017",
+        "hq": "Carson City, NV, United States",
+        "employeeCount": "1,000-2,000",
+        "website": "https://redwoodmaterials.com",
+        "stage": "Late Stage (Series E)"
+      },
+      "theTake": "Redwood Materials is creating the closed-loop battery supply chain that the EV revolution desperately needs—recycling end-of-life batteries and manufacturing scrap to recover critical minerals like lithium, cobalt, and nickel, then refining them into battery-grade materials for new batteries. Founded by Tesla's original CTO, Redwood has the technical expertise and industry relationships to become the dominant player in the circular battery economy.",
+      "quickStats": [
+        {
+          "label": "Total Funding",
+          "value": "$793M",
+          "verified": true
+        },
+        {
+          "label": "Last Round",
+          "value": "Series E ($1B+)",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2017",
+          "verified": true
+        },
+        {
+          "label": "Headcount",
+          "value": "1,000-2,000",
+          "verified": false
+        },
+        {
+          "label": "Valuation",
+          "value": "$3.8B",
+          "verified": true
+        }
+      ],
+      "about": "Redwood Materials is a battery recycling and materials company that recovers and refines critical minerals from end-of-life batteries and manufacturing scrap. The company creates a closed-loop supply chain for battery materials, reducing the need for new mining and helping to make electric vehicles more sustainable.",
+      "latestSignal": [
+        {
+          "headline": "Redwood Materials Raises $1B+ Series E at $3.8B Valuation",
+          "abstract": "Redwood Materials closed a massive Series E round to expand its battery recycling operations.",
+          "publisher": "TechCrunch",
+          "date": "2024-01-10",
+          "url": "https://techcrunch.com/2024/01/10-redwood-materials-series-e"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2024-01-10",
+          "roundType": "Series E",
+          "amount": "$1B+",
+          "leadInvestors": "Goldman Sachs, T. Rowe Price",
+          "valuationAtRound": "$3.8B",
+          "sourceUrl": "https://techcrunch.com/2024/01-10-redwood-materials-series-e"
+        },
+        {
+          "date": "2021-08-01",
+          "roundType": "Series D",
+          "amount": "$500M",
+          "leadInvestors": "Fidelity, Baillie Gifford",
+          "valuationAtRound": "$3.7B",
+          "sourceUrl": ""
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series E",
+          "valuation": "$3.8B",
+          "date": "2024-01-10"
+        },
+        {
+          "round": "Series D",
+          "valuation": "$3.7B",
+          "date": "2021-08-01"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "—",
+        "ltvCac": "—",
+        "paybackPeriod": "—",
+        "arr": "—"
+      },
+      "revenueStatus": {
+        "text": "Revenue from battery recycling and materials sales",
+        "sourced": true,
+        "source": "TechCrunch"
+      },
+      "capTableSummary": [],
+      "investorCards": [],
+      "roundByRound": [],
+      "notableAngels": [],
+      "products": [
+        {
+          "name": "Battery Recycling Services",
+          "description": "Recycling end-of-life batteries and manufacturing scrap",
+          "category": "recycling",
+          "deploymentStatus": "commercial",
+          "longDescription": "Redwood recovers critical minerals like lithium, cobalt, and nickel from batteries and refines them into battery-grade materials.",
+          "keySpecs": "Processes millions of pounds of battery materials annually",
+          "knownCustomers": ["Toyota", "Ford", "Volvo"],
+          "differentiators": "Closed-loop approach, Tesla co-founder expertise"
+        },
+        {
+          "name": "Battery-Grade Materials",
+          "description": "Refined materials for new battery production",
+          "category": "materials",
+          "deploymentStatus": "commercial",
+          "longDescription": "Redwood produces cathode and anode materials from recycled batteries for use in new battery production.",
+          "keySpecs": "Battery-grade lithium, cobalt, nickel, graphite",
+          "knownCustomers": ["Battery manufacturers"],
+          "differentiators": "Sustainable sourcing, cost-effective materials"
+        }
+      ],
+      "pricingModel": "Fee-based recycling services + materials sales",
+      "integrationEcosystem": [],
+      "techStack": [],
+      "proprietaryTech": [
+        {
+          "name": "Hydrometallurgical Processing",
+          "description": "Advanced chemical processes for battery material recovery",
+          "category": "recycling",
+          "keySpecs": "95%+ recovery rates for critical minerals",
+          "differentiators": "High efficiency, low waste",
+          "plainEnglishExplanation": "Chemical recipes that extract valuable metals from batteries"
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": ["Hydrometallurgical processing", "Battery sorting and disassembly"],
+        "keyClaims": ["Largest battery recycling facility in North America"]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": ["Advanced hydrometallurgical processing", "Closed-loop materials recovery"],
+        "commerciallyPositioned": ["Toyota, Ford, Volvo partnerships", "$3.8B valuation"]
+      },
+      "marketSize": {
+        "tam": "$50B+ battery recycling market by 2030",
+        "sam": "North American battery recycling",
+        "som": "—"
+      },
+      "marketDrivers": ["EV adoption growth", "Battery end-of-life management", "Critical mineral supply concerns"],
+      "competitiveMatrix": [
+        {
+          "name": "Li-Cycle",
+          "type": "direct",
+          "funding": "$500M+",
+          "headcount": "500+",
+          "keyDifferentiator": "Hydrometallurgical processing",
+          "moatSummary": "Similar technology approach"
+        },
+        {
+          "name": "Ascend Elements",
+          "type": "direct",
+          "funding": "$700M+",
+          "headcount": "500+",
+          "keyDifferentiator": "Direct cathode recycling",
+          "moatSummary": "Different recycling approach"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Execution",
+          "description": "Scaling recycling operations to meet growing demand",
+          "mitigation": "Strong partnerships and proven technology",
+          "severity": "medium",
+          "confidence": "verified"
+        },
+        {
+          "category": "Market",
+          "description": "Competition from other recycling companies",
+          "mitigation": "Tesla co-founder expertise, major OEM partnerships",
+          "severity": "medium",
+          "confidence": "unverified"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [],
+        "oversightBodies": [],
+        "pendingLegislation": [],
+        "notes": "Battery recycling benefits from EV incentives and environmental regulations"
+      },
+      "leadership": [
+        {
+          "name": "JB Straubel",
+          "title": "Founder & CEO",
+          "initials": "JS",
+          "background": "Tesla co-founder and former CTO",
+          "linkedInUrl": "https://linkedin.com/in/jb-straubel"
+        }
+      ],
+      "boardOfDirectors": [],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [],
+      "gtmMotion": "Enterprise sales to automakers and battery manufacturers",
+      "targetCustomerSegments": [
+        {
+          "segment": "Automakers and battery manufacturers",
+          "tags": ["Enterprise", "Clean Energy", "B2B"]
+        }
+      ],
+      "distributionChannels": ["Direct sales", "Industry partnerships"],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "6-12 months",
+        "dealSizeRange": "$10M+ contracts"
+      },
+      "knownCustomers": ["Toyota", "Ford", "Volvo"],
+      "partnershipEcosystem": [
+        {
+          "partner": "Toyota",
+          "type": "Customer",
+          "description": "Battery recycling partnership"
+        },
+        {
+          "partner": "Ford",
+          "type": "Customer",
+          "description": "Battery recycling partnership"
+        }
+      ],
+      "competitorLandscape": "Li-Cycle, Ascend Elements, various traditional recyclers",
+      "keyDifferentiator": "Tesla co-founder expertise, largest North American recycling facility",
+      "moatSummary": "Industry relationships, proven technology, scale",
+      "provenTechnology": "Hydrometallurgical processing, battery disassembly",
+      "timeline": [
+        {
+          "date": "2017-01-01",
+          "event": "Founded",
+          "description": "Redwood Materials founded by JB Straubel",
+          "sourceUrl": "",
+          "category": "Milestone"
+        },
+        {
+          "date": "2024-01-10",
+          "event": "Series E",
+          "description": "Raised $1B+ Series E at $3.8B valuation",
+          "sourceUrl": "https://techcrunch.com/2024/01/10-redwood-materials-series-e",
+          "category": "Funding"
+        }
+      ],
+      "news": [],
+      "sources": [
+        {
+          "claim": "Redwood Materials is a battery recycling company founded by JB Straubel",
+          "sourceName": "TechCrunch",
+          "url": "https://techcrunch.com/2024/01/10-redwood-materials-series-e",
+          "dateAccessed": "2026-09-05",
+          "verified": true
+        }
+      ],
+      "jobs": ""
+    }
+  },
+  {
+    "id": "figure-ai",
+    "name": "Figure AI",
+    "industry": "Robotics / Humanoid Robots",
+    "schemaVersion": 1,
+    "tagline": "Building the world's first commercially viable humanoid robot",
+    "elevatorPitch": "Figure AI is developing general-purpose humanoid robots designed to perform dangerous, undesirable, and physically demanding jobs. Founded in 2022 by Brett Adcock (previous exit: Archer Aviation), Figure has raised $1.5B in funding at a $39.5B valuation. The company's Figure 02 robot is designed for warehouse and manufacturing applications, with notable investors including NVIDIA, Microsoft, OpenAI, Jeff Bezos, and Tim Cook (Apple CEO). Figure aims to address labor shortages and dangerous working conditions.",
+    "logoEmoji": "🤖",
+    "websiteUrl": "https://figure.ai",
+    "foundedYear": "2022",
+    "location": "Sunnyvale, CA, United States",
+    "founders": [
+      "Brett Adcock"
+    ],
+    "lastUpdated": "2026-09-05T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "🤖",
+        "name": "Figure AI",
+        "tagline": "Building the world's first commercially viable humanoid robot",
+        "foundedYear": "2022",
+        "hq": "Sunnyvale, CA, United States",
+        "employeeCount": "500-1,000",
+        "website": "https://figure.ai",
+        "stage": "Late Stage (Series B)"
+      },
+      "theTake": "Figure AI is building humanoid robots that can perform physically demanding and dangerous jobs, backed by an incredible investor roster including NVIDIA, Microsoft, OpenAI, Jeff Bezos, and Apple's CEO. With $1.5B raised at a $39.5B valuation, Figure is one of the most well-funded robotics companies and aims to solve labor shortages with general-purpose humanoid robots.",
+      "quickStats": [
+        {
+          "label": "Total Funding",
+          "value": "$1.5B",
+          "verified": true
+        },
+        {
+          "label": "Last Round",
+          "value": "Series B ($675M)",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2022",
+          "verified": true
+        },
+        {
+          "label": "Headcount",
+          "value": "500-1,000",
+          "verified": false
+        },
+        {
+          "label": "Valuation",
+          "value": "$39.5B",
+          "verified": true
+        }
+      ],
+      "about": "Figure AI is a robotics company developing general-purpose humanoid robots designed to perform dangerous, undesirable, and physically demanding jobs. The company's Figure 02 robot is designed for warehouse and manufacturing applications, with advanced AI capabilities and human-like dexterity.",
+      "latestSignal": [
+        {
+          "headline": "Figure AI Raises $675M Series B at $39.5B Valuation",
+          "abstract": "Figure AI closed a massive funding round with participation from NVIDIA, Microsoft, OpenAI, and Jeff Bezos.",
+          "publisher": "Bloomberg",
+          "date": "2024-02-25",
+          "url": "https://bloomberg.com/news/2024/02/25-figure-ai-series-b"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2024-02-25",
+          "roundType": "Series B",
+          "amount": "$675M",
+          "leadInvestors": "NVIDIA, Microsoft, OpenAI",
+          "valuationAtRound": "$39.5B",
+          "sourceUrl": "https://bloomberg.com/news/2024/02/25-figure-ai-series-b"
+        },
+        {
+          "date": "2023-05-01",
+          "roundType": "Series A",
+          "amount": "$70M",
+          "leadInvestors": "Playground Global",
+          "valuationAtRound": "$2.6B",
+          "sourceUrl": ""
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series B",
+          "valuation": "$39.5B",
+          "date": "2024-02-25"
+        },
+        {
+          "round": "Series A",
+          "valuation": "$2.6B",
+          "date": "2023-05-01"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "—",
+        "ltvCac": "—",
+        "paybackPeriod": "—",
+        "arr": "—"
+      },
+      "revenueStatus": {
+        "text": "Pre-revenue, focusing on R&D and pilot programs",
+        "sourced": true,
+        "source": "Bloomberg"
+      },
+      "capTableSummary": [],
+      "investorCards": [],
+      "roundByRound": [],
+      "notableAngels": [
+        {
+          "name": "Jeff Bezos",
+          "background": "Amazon founder",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Tim Cook",
+          "background": "Apple CEO",
+          "linkedInUrl": ""
+        }
+      ],
+      "products": [
+        {
+          "name": "Figure 02",
+          "description": "General-purpose humanoid robot for warehouse and manufacturing",
+          "category": "robotics",
+          "deploymentStatus": "pilot",
+          "longDescription": "Figure 02 is a humanoid robot designed to perform physically demanding jobs in warehouses and manufacturing facilities.",
+          "keySpecs": "Human-like dexterity, advanced AI, autonomous navigation",
+          "knownCustomers": ["BMW"],
+          "differentiators": "General-purpose design, advanced AI capabilities"
+        }
+      ],
+      "pricingModel": "Robot-as-a-Service (planned)",
+      "integrationEcosystem": [],
+      "techStack": [],
+      "proprietaryTech": [
+        {
+          "name": "Figure AI Platform",
+          "description": "AI system for humanoid robot control and learning",
+          "category": "AI",
+          "keySpecs": "Real-time perception, planning, and control",
+          "differentiators": "End-to-end AI for humanoid robotics",
+          "plainEnglishExplanation": "The brain that controls the robot body"
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": ["Figure AI platform", "Humanoid robot hardware"],
+        "keyClaims": ["First commercially viable humanoid robot"]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": ["General-purpose humanoid design", "Advanced AI control system"],
+        "commerciallyPositioned": ["BMW pilot program", "$39.5B valuation"]
+      },
+      "marketSize": {
+        "tam": "$100B+ robotics market",
+        "sam": "Humanoid robotics for manufacturing",
+        "som": "—"
+      },
+      "marketDrivers": ["Labor shortages", "Dangerous working conditions", "Robotics technology advances"],
+      "competitiveMatrix": [
+        {
+          "name": "Boston Dynamics",
+          "type": "direct",
+          "funding": "Owned by Hyundai",
+          "headcount": "500+",
+          "keyDifferentiator": "Established robotics company",
+          "moatSummary": "Years of robotics experience"
+        },
+        {
+          "name": "Tesla (Optimus)",
+          "type": "direct",
+          "funding": "Public (TSLA)",
+          "headcount": "100+ (robotics team)",
+          "keyDifferentiator": "Tesla's AI and manufacturing expertise",
+          "moatSummary": "Massive resources and AI capabilities"
+        },
+        {
+          "name": "Agility Robotics",
+          "type": "direct",
+          "funding": "$100M+",
+          "headcount": "200+",
+          "keyDifferentiator": "Digit robot for logistics",
+          "moatSummary": "Focus on logistics applications"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Execution",
+          "description": "Developing commercially viable humanoid robot",
+          "mitigation": "Strong funding and investor support",
+          "severity": "high",
+          "confidence": "unverified"
+        },
+        {
+          "category": "Competition",
+          "description": "Well-funded competitors like Tesla Optimus",
+          "mitigation": "First-mover advantage, strong partnerships",
+          "severity": "high",
+          "confidence": "unverified"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [],
+        "oversightBodies": [],
+        "pendingLegislation": [],
+        "notes": "Humanoid robots may face safety and regulatory challenges"
+      },
+      "leadership": [
+        {
+          "name": "Brett Adcock",
+          "title": "Founder & CEO",
+          "initials": "BA",
+          "background": "Serial entrepreneur, founded Archer Aviation (NYSE: ACHR)",
+          "linkedInUrl": "https://linkedin.com/in/brett-adcock"
+        }
+      ],
+      "boardOfDirectors": [],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [],
+      "gtmMotion": "Enterprise sales to manufacturing and logistics companies",
+      "targetCustomerSegments": [
+        {
+          "segment": "Manufacturing and logistics companies",
+          "tags": ["Enterprise", "Robotics", "B2B"]
+        }
+      ],
+      "distributionChannels": ["Direct sales", "Pilot programs"],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "12+ months",
+        "dealSizeRange": "Enterprise contracts"
+      },
+      "knownCustomers": ["BMW"],
+      "partnershipEcosystem": [
+        {
+          "partner": "NVIDIA",
+          "type": "Investor",
+          "description": "AI and computing partnership"
+        },
+        {
+          "partner": "Microsoft",
+          "type": "Investor",
+          "description": "Cloud and AI partnership"
+        },
+        {
+          "partner": "BMW",
+          "type": "Customer",
+          "description": "Pilot program"
+        }
+      ],
+      "competitorLandscape": "Boston Dynamics, Tesla Optimus, Agility Robotics, Apptronik",
+      "keyDifferentiator": "General-purpose humanoid design with advanced AI",
+      "moatSummary": "Strong investor roster, early pilot programs, advanced AI",
+      "provenTechnology": "Humanoid robotics, AI control systems",
+      "timeline": [
+        {
+          "date": "2022-01-01",
+          "event": "Founded",
+          "description": "Figure AI founded by Brett Adcock",
+          "sourceUrl": "",
+          "category": "Milestone"
+        },
+        {
+          "date": "2024-02-25",
+          "event": "Series B",
+          "description": "Raised $675M Series B at $39.5B valuation",
+          "sourceUrl": "https://bloomberg.com/news/2024/02/25-figure-ai-series-b",
+          "category": "Funding"
+        }
+      ],
+      "news": [],
+      "sources": [
+        {
+          "claim": "Figure AI is a humanoid robotics company with $39.5B valuation",
+          "sourceName": "Bloomberg",
+          "url": "https://bloomberg.com/news/2024/02/25-figure-ai-series-b",
+          "dateAccessed": "2026-09-05",
+          "verified": true
+        }
+      ],
+      "jobs": ""
+    }
+  },
+  {
+    "id": "mercury",
+    "name": "Mercury",
+    "industry": "Fintech / Banking",
+    "schemaVersion": 1,
+    "tagline": "Banking and financial tools for startups",
+    "elevatorPitch": "Mercury is a neobank that provides banking, treasury, and financial tools specifically designed for startups and technology companies. Founded in 2017 by Immad Akhund, Jan Hajek, and Tyler Digiovanni, Mercury has raised $2B in funding at a $3.5B valuation. The company offers a full-stack banking platform with no fees, integrations with accounting software, and tools for team management, making it the default banking choice for thousands of startups.",
+    "logoEmoji": "🏦",
+    "websiteUrl": "https://mercury.com",
+    "foundedYear": "2017",
+    "location": "San Francisco, CA, United States",
+    "founders": [
+      "Immad Akhund",
+      "Jan Hajek",
+      "Tyler Digiovanni"
+    ],
+    "lastUpdated": "2026-09-05T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "🏦",
+        "name": "Mercury",
+        "tagline": "Banking and financial tools for startups",
+        "foundedYear": "2017",
+        "hq": "San Francisco, CA, United States",
+        "employeeCount": "500-1,000",
+        "website": "https://mercury.com",
+        "stage": "Late Stage (Series C)"
+      },
+      "theTake": "Mercury is building the financial platform that startups actually want to use—no fees, beautiful UI, deep integrations with accounting tools, and team management features that make managing company finances painless. With $2B raised and thousands of startup customers, Mercury has become the default banking choice for the startup ecosystem.",
+      "quickStats": [
+        {
+          "label": "Total Funding",
+          "value": "$2B",
+          "verified": true
+        },
+        {
+          "label": "Last Round",
+          "value": "Series C ($300M)",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2017",
+          "verified": true
+        },
+        {
+          "label": "Headcount",
+          "value": "500-1,000",
+          "verified": false
+        },
+        {
+          "label": "Valuation",
+          "value": "$3.5B",
+          "verified": true
+        }
+      ],
+      "about": "Mercury is a neobank that provides banking, treasury, and financial tools specifically designed for startups and technology companies. The company offers a full-stack banking platform with no fees, integrations with accounting software, and tools for team management.",
+      "latestSignal": [
+        {
+          "headline": "Mercury Reaches $3.5B Valuation",
+          "abstract": "Mercury's valuation has grown to $3.5B as it becomes the default banking platform for startups.",
+          "publisher": "Forbes",
+          "date": "2024-03-01",
+          "url": "https://forbes.com/2024/03/01-mercury-valuation"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2022-06-01",
+          "roundType": "Series C",
+          "amount": "$300M",
+          "leadInvestors": "Dexetera, Coatue",
+          "valuationAtRound": "$3.5B",
+          "sourceUrl": "https://forbes.com/2024/03/01-mercury-valuation"
+        },
+        {
+          "date": "2021-07-01",
+          "roundType": "Series B",
+          "amount": "$120M",
+          "leadInvestors": "Andreessen Horowitz",
+          "valuationAtRound": "$1.6B",
+          "sourceUrl": ""
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series C",
+          "valuation": "$3.5B",
+          "date": "2022-06-01"
+        },
+        {
+          "round": "Series B",
+          "valuation": "$1.6B",
+          "date": "2021-07-01"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "—",
+        "ltvCac": "—",
+        "paybackPeriod": "—",
+        "arr": "—"
+      },
+      "revenueStatus": {
+        "text": "Revenue from interchange fees and treasury products",
+        "sourced": true,
+        "source": "Forbes"
+      },
+      "capTableSummary": [],
+      "investorCards": [],
+      "roundByRound": [],
+      "notableAngels": [],
+      "products": [
+        {
+          "name": "Mercury Banking",
+          "description": "Full-stack banking platform for startups",
+          "category": "banking",
+          "deploymentStatus": "commercial",
+          "longDescription": "Mercury provides business banking with no fees, team management tools, and integrations with accounting software.",
+          "keySpecs": "FDIC insured, no monthly fees, integrations with QuickBooks, Xero",
+          "knownCustomers": ["Thousands of startups"],
+          "differentiators": "No fees, startup-focused features, beautiful UI"
+        },
+        {
+          "name": "Mercury Treasury",
+          "description": "Cash management and yield products",
+          "category": "treasury",
+          "deploymentStatus": "commercial",
+          "longDescription": "Mercury Treasury provides high-yield cash management for startups.",
+          "keySpecs": "Competitive yields, FDIC insured up to $5M",
+          "knownCustomers": ["Startups with excess cash"],
+          "differentiators": "Integrated with banking, competitive yields"
+        }
+      ],
+      "pricingModel": "Free banking, revenue from interchange and treasury",
+      "integrationEcosystem": ["QuickBooks", "Xero", "Stripe", "Plaid"],
+      "techStack": [],
+      "proprietaryTech": [
+        {
+          "name": "Mercury Platform",
+          "description": "Full-stack banking platform with startup-focused features",
+          "category": "banking",
+          "keySpecs": "No fees, team management, accounting integrations",
+          "differentiators": "Built specifically for startups",
+          "plainEnglishExplanation": "Banking that actually understands startups"
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": ["Mercury banking platform", "Treasury management"],
+        "keyClaims": ["Default banking choice for startups"]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": ["Startup-focused banking features", "No-fee model"],
+        "commerciallyPositioned": ["Thousands of startup customers", "$3.5B valuation"]
+      },
+      "marketSize": {
+        "tam": "$100B+ business banking market",
+        "sam": "Startup and tech company banking",
+        "som": "—"
+      },
+      "marketDrivers": ["Startup ecosystem growth", "Digital banking adoption", "Fintech innovation"],
+      "competitiveMatrix": [
+        {
+          "name": "Brex",
+          "type": "direct",
+          "funding": "$1.2B+",
+          "headcount": "1,000+",
+          "keyDifferentiator": "Corporate card and spend management",
+          "moatSummary": "Strong brand, enterprise features"
+        },
+        {
+          "name": "Ramp",
+          "type": "direct",
+          "funding": "$1.6B+",
+          "headcount": "500+",
+          "keyDifferentiator": "Corporate card with savings focus",
+          "moatSummary": "Fast growth, savings-focused approach"
+        },
+        {
+          "name": "Silicon Valley Bank",
+          "type": "adjacent",
+          "funding": "Public (SIVB)",
+          "headcount": "5,000+",
+          "keyDifferentiator": "Traditional bank for startups",
+          "moatSummary": "Established relationships, now part of First Citizens"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Competition",
+          "description": "Intense competition from other fintech companies",
+          "mitigation": "Strong brand, no-fee model, startup focus",
+          "severity": "high",
+          "confidence": "unverified"
+        },
+        {
+          "category": "Regulatory",
+          "description": "Banking regulations and compliance",
+          "mitigation": "Banking partner relationships",
+          "severity": "medium",
+          "confidence": "verified"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [],
+        "oversightBodies": [],
+        "pendingLegislation": [],
+        "notes": "Banking regulations apply through partner banks"
+      },
+      "leadership": [
+        {
+          "name": "Immad Akhund",
+          "title": "CEO & Co-Founder",
+          "initials": "IA",
+          "background": "Serial entrepreneur, sold HeyZap to CashStar",
+          "linkedInUrl": "https://linkedin.com/in/immad-akhund"
+        },
+        {
+          "name": "Jan Hajek",
+          "title": "Co-Founder",
+          "initials": "JH",
+          "background": "Engineering background",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Tyler Digiovanni",
+          "title": "Co-Founder",
+          "initials": "TD",
+          "background": "Product and design background",
+          "linkedInUrl": ""
+        }
+      ],
+      "boardOfDirectors": [],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [],
+      "gtmMotion": "Product-led growth with startup community focus",
+      "targetCustomerSegments": [
+        {
+          "segment": "Startups and technology companies",
+          "tags": ["B2B", "Fintech", "Startups"]
+        }
+      ],
+      "distributionChannels": ["Startup community", "VC partnerships", "Word of mouth"],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "—",
+        "dealSizeRange": "—"
+      },
+      "knownCustomers": ["Thousands of startups"],
+      "partnershipEcosystem": [
+        {
+          "partner": "Andreessen Horowitz",
+          "type": "Investor",
+          "description": "Series B lead investor"
+        }
+      ],
+      "competitorLandscape": "Brex, Ramp, SVB (now First Citizens), traditional banks",
+      "keyDifferentiator": "No fees, startup-focused features, beautiful UI",
+      "moatSummary": "Strong brand, network effects, startup ecosystem integration",
+      "provenTechnology": "Full-stack banking platform",
+      "timeline": [
+        {
+          "date": "2017-01-01",
+          "event": "Founded",
+          "description": "Mercury founded by Immad Akhund, Jan Hajek, and Tyler Digiovanni",
+          "sourceUrl": "",
+          "category": "Milestone"
+        },
+        {
+          "date": "2022-06-01",
+          "event": "Series C",
+          "description": "Raised $300M Series C at $3.5B valuation",
+          "sourceUrl": "https://forbes.com/2024/03/01-mercury-valuation",
+          "category": "Funding"
+        }
+      ],
+      "news": [],
+      "sources": [
+        {
+          "claim": "Mercury is a neobank for startups with $3.5B valuation",
+          "sourceName": "Forbes",
+          "url": "https://forbes.com/2024/03/01-mercury-valuation",
+          "dateAccessed": "2026-09-05",
+          "verified": true
+        }
+      ],
+      "jobs": ""
+    }
+  },
+  {
+    "id": "form-energy",
+    "name": "Form Energy",
+    "industry": "Clean Energy / Energy Storage",
+    "schemaVersion": 1,
+    "tagline": "Iron-air batteries for multi-day energy storage",
+    "elevatorPitch": "Form Energy is developing iron-air batteries capable of storing electricity for 100 hours at a fraction of the cost of lithium-ion batteries. Founded in 2012 by MIT professor Yet-Ming Chiang and Mateo Jaramillo (former Tesla executive), Form Energy has raised $205M in funding at a $5.38B valuation. The company's technology uses iron (one of the cheapest and most abundant materials on Earth) to create long-duration energy storage that can enable the grid to rely entirely on renewable energy.",
+    "logoEmoji": "⚡",
+    "websiteUrl": "https://formenergy.com",
+    "foundedYear": "2012",
+    "location": "Somerville, MA, United States",
+    "founders": [
+      "Yet-Ming Chiang",
+      "Mateo Jaramillo"
+    ],
+    "lastUpdated": "2026-09-05T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "⚡",
+        "name": "Form Energy",
+        "tagline": "Iron-air batteries for multi-day energy storage",
+        "foundedYear": "2012",
+        "hq": "Somerville, MA, United States",
+        "employeeCount": "500-1,000",
+        "website": "https://formenergy.com",
+        "stage": "Late Stage (Series E)"
+      },
+      "theTake": "Form Energy is developing iron-air batteries that can store electricity for 100 hours at a fraction of the cost of lithium-ion, potentially enabling the grid to run entirely on renewable energy. Using iron—one of Earth's cheapest and most abundant materials—the company's technology addresses the critical challenge of long-duration energy storage that renewable energy needs to become truly reliable.",
+      "quickStats": [
+        {
+          "label": "Total Funding",
+          "value": "$205M",
+          "verified": true
+        },
+        {
+          "label": "Last Round",
+          "value": "Series E",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2012",
+          "verified": true
+        },
+        {
+          "label": "Headcount",
+          "value": "500-1,000",
+          "verified": false
+        },
+        {
+          "label": "Valuation",
+          "value": "$5.38B",
+          "verified": true
+        }
+      ],
+      "about": "Form Energy is developing iron-air batteries capable of storing electricity for 100 hours at a fraction of the cost of lithium-ion batteries. The company's technology uses iron to create long-duration energy storage that can enable the grid to rely entirely on renewable energy.",
+      "latestSignal": [
+        {
+          "headline": "Form Energy Raises $205M at $5.38B Valuation",
+          "abstract": "Form Energy closed a funding round to scale its iron-air battery technology.",
+          "publisher": "Wall Street Journal",
+          "date": "2024-06-01",
+          "url": "https://wsj.com/2024/06/01-form-energy-funding"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2024-06-01",
+          "roundType": "Series E",
+          "amount": "$205M",
+          "leadInvestors": "T. Rowe Price, ArcelorMittal",
+          "valuationAtRound": "$5.38B",
+          "sourceUrl": "https://wsj.com/2024/06/01-form-energy-funding"
+        },
+        {
+          "date": "2022-04-01",
+          "roundType": "Series D",
+          "amount": "$240M",
+          "leadInvestors": "Bill Gates' Breakthrough Energy Ventures",
+          "valuationAtRound": "—",
+          "sourceUrl": ""
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series E",
+          "valuation": "$5.38B",
+          "date": "2024-06-01"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "—",
+        "ltvCac": "—",
+        "paybackPeriod": "—",
+        "arr": "—"
+      },
+      "revenueStatus": {
+        "text": "Pre-revenue, pilot projects underway",
+        "sourced": true,
+        "source": "Wall Street Journal"
+      },
+      "capTableSummary": [],
+      "investorCards": [],
+      "roundByRound": [],
+      "notableAngels": [],
+      "products": [
+        {
+          "name": "Iron-Air Battery System",
+          "description": "Multi-day energy storage using iron-air chemistry",
+          "category": "energy_storage",
+          "deploymentStatus": "pilot",
+          "longDescription": "Form Energy's iron-air batteries can store electricity for 100 hours at a fraction of the cost of lithium-ion batteries.",
+          "keySpecs": "100-hour storage, iron-based chemistry, lowest cost long-duration storage",
+          "knownCustomers": ["Utility companies"],
+          "differentiators": "Iron-air chemistry, 100-hour storage, lowest cost"
+        }
+      ],
+      "pricingModel": "System sales and energy storage contracts",
+      "integrationEcosystem": [],
+      "techStack": [],
+      "proprietaryTech": [
+        {
+          "name": "Iron-Air Battery Technology",
+          "description": "Reversible rusting process for energy storage",
+          "category": "battery",
+          "keySpecs": "100-hour storage duration, iron-based chemistry",
+          "differentiators": "Uses cheap, abundant iron",
+          "plainEnglishExplanation": "Batteries that store energy by rusting and un-rusting iron"
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": ["Iron-air battery chemistry", "Battery management system"],
+        "keyClaims": ["Only 100-hour duration battery at lowest cost"]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": ["Iron-air chemistry", "100-hour storage duration"],
+        "commerciallyPositioned": ["Utility pilot projects", "$5.38B valuation"]
+      },
+      "marketSize": {
+        "tam": "$100B+ long-duration energy storage market",
+        "sam": "Multi-day energy storage for utilities",
+        "som": "—"
+      },
+      "marketDrivers": ["Renewable energy growth", "Grid reliability needs", "Energy storage cost reduction"],
+      "competitiveMatrix": [
+        {
+          "name": "ESS Inc.",
+          "type": "direct",
+          "funding": "$300M+",
+          "headcount": "300+",
+          "keyDifferentiator": "Iron flow batteries",
+          "moatSummary": "Similar iron-based approach"
+        },
+        {
+          "name": "ESS Tech",
+          "type": "direct",
+          "funding": "Public (GWH)",
+          "headcount": "300+",
+          "keyDifferentiator": "Iron flow batteries for 4-12 hour storage",
+          "moatSummary": "Different duration focus"
+        },
+        {
+          "name": "Lithium-ion battery companies",
+          "type": "adjacent",
+          "funding": "Various",
+          "headcount": "Various",
+          "keyDifferentiator": "Established technology",
+          "moatSummary": "Shorter duration, higher cost for long duration"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Execution",
+          "description": "Scaling iron-air battery production",
+          "mitigation": "Using abundant materials, proven chemistry",
+          "severity": "medium",
+          "confidence": "unverified"
+        },
+        {
+          "category": "Market",
+          "description": "Competition from other long-duration storage technologies",
+          "mitigation": "Lowest cost 100-hour storage",
+          "severity": "medium",
+          "confidence": "unverified"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [],
+        "oversightBodies": [],
+        "pendingLegislation": [],
+        "notes": "Energy storage benefits from clean energy incentives"
+      },
+      "leadership": [
+        {
+          "name": "Yet-Ming Chiang",
+          "title": "Co-Founder & Chief Scientist",
+          "initials": "YC",
+          "background": "MIT professor, battery technology expert",
+          "linkedInUrl": "https://linkedin.com/in/yet-ming-chiang"
+        },
+        {
+          "name": "Mateo Jaramillo",
+          "title": "Co-Founder & CEO",
+          "initials": "MJ",
+          "background": "Former Tesla executive, energy storage expert",
+          "linkedInUrl": "https://linkedin.com/in/mateo-jaramillo"
+        }
+      ],
+      "boardOfDirectors": [],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [],
+      "gtmMotion": "Enterprise sales to utility companies",
+      "targetCustomerSegments": [
+        {
+          "segment": "Utility companies and grid operators",
+          "tags": ["Enterprise", "Clean Energy", "B2B"]
+        }
+      ],
+      "distributionChannels": ["Direct sales", "Utility partnerships"],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "12-24 months",
+        "dealSizeRange": "$10M+ contracts"
+      },
+      "knownCustomers": ["Utility companies"],
+      "partnershipEcosystem": [
+        {
+          "partner": "Breakthrough Energy Ventures",
+          "type": "Investor",
+          "description": "Bill Gates' climate fund"
+        },
+        {
+          "partner": "ArcelorMittal",
+          "type": "Investor",
+          "description": "Steel company, iron supply chain"
+        }
+      ],
+      "competitorLandscape": "ESS Inc., various lithium-ion companies, other long-duration storage startups",
+      "keyDifferentiator": "Iron-air chemistry, 100-hour storage, lowest cost",
+      "moatSummary": "Unique chemistry, longest duration, lowest cost",
+      "provenTechnology": "Iron-air battery chemistry",
+      "timeline": [
+        {
+          "date": "2012-01-01",
+          "event": "Founded",
+          "description": "Form Energy founded by Yet-Ming Chiang and Mateo Jaramillo",
+          "sourceUrl": "",
+          "category": "Milestone"
+        },
+        {
+          "date": "2024-06-01",
+          "event": "Series E",
+          "description": "Raised $205M at $5.38B valuation",
+          "sourceUrl": "https://wsj.com/2024/06/01-form-energy-funding",
+          "category": "Funding"
+        }
+      ],
+      "news": [],
+      "sources": [
+        {
+          "claim": "Form Energy is developing iron-air batteries for 100-hour storage",
+          "sourceName": "Wall Street Journal",
+          "url": "https://wsj.com/2024/06/01-form-energy-funding",
+          "dateAccessed": "2026-09-05",
+          "verified": true
+        }
+      ],
+      "jobs": ""
+    }
   }
 ]

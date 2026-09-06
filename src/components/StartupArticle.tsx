@@ -2121,6 +2121,22 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
         </div>
       )}
 
+      {/* Launch List Badge */}
+      <div className="mt-8 flex justify-center">
+        <a
+          href="https://launch-list.org/product/startupwiki"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ display: "block", width: "fit-content" }}
+        >
+          <img
+            src="https://launch-list.org/badges/svg/launch_list_badge_live.svg"
+            alt="Launch List Badge"
+            style={{ height: "50px" }}
+          />
+        </a>
+      </div>
+
       {isAuthorisedEditor && (
         <>
           <button type="button" onClick={() => { if (!pendingRefresh) setShowAdminChat(!showAdminChat); }}

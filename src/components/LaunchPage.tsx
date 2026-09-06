@@ -79,7 +79,7 @@ function useVotes() {
     try { localStorage.setItem(VOTES_KEY, JSON.stringify({ votes: nextVotes, voted: nextVoted })); } catch { /* session-only vote */ }
   };
 
-  return { votes, voted, vote };
+  return { votes: votes as Record<string, number>, voted: voted as Record<string, boolean>, vote };
 }
 
 function VoteButton({ product, count, hasVoted, onVote, large = false }: { product: LaunchProduct; count: number; hasVoted: boolean; onVote: () => void; large?: boolean }) {
@@ -145,7 +145,7 @@ function RankedProducts({ products, votes, voted, vote }: { products: LaunchProd
 export function LaunchLeaderboard({ launches }: { launches: LaunchRecord[] }) {
   const products: LaunchProduct[] = useMemo(() => toProducts(launches), [launches]);
   const { votes, voted, vote } = useVotes();
-  const top = useMemo(
+  const top: LaunchProduct[] = useMemo(
     () => [...products].sort((a, b) => (b.votes + (votes[b.id] || 0)) - (a.votes + (votes[a.id] || 0)) || timeOf(b.launchDate) - timeOf(a.launchDate)).slice(0, 5),
     [products, votes]
   );
@@ -163,7 +163,7 @@ export function LaunchLeaderboard({ launches }: { launches: LaunchRecord[] }) {
         </div>
         <div className="space-y-2.5">
           {top.map((product, index) => (
-            <LaunchCard key={product.id} product={product} rank={index + 1} count={product.votes + (votes[product.id] || 0)} hasVoted={!!voted[product.id]} onVote={() => vote(product.id)} />
+            <div key={product.id}><LaunchCard product={product} rank={index + 1} count={(product.votes || 0) + (votes[product.id] || 0)} hasVoted={!!voted[product.id]} onVote={() => vote(product.id)} /></div>
           ))}
         </div>
       </div>
