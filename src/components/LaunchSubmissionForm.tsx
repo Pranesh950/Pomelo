@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
-import { Check, ChevronDown, ChevronLeft, ChevronRight, ImagePlus, Info, Link2, Loader2, RefreshCw, Rocket, ShieldCheck, Sparkles, Upload, X } from "lucide-react";
+import { Check, ChevronDown, ChevronLeft, ChevronRight, ImagePlus, Link2, Loader2, RefreshCw, Rocket, ShieldCheck, Sparkles, Upload, X } from "lucide-react";
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 import { SIGNUP_URL } from "./AuthPages";
@@ -73,6 +73,15 @@ const emptyForm = {
   marketingToolCategory: MARKETING_CATEGORIES[0],
   logoUrl: "",
 };
+
+// Users often paste bare domains ("yourproduct.com"). Autofill, capture,
+// verification and submission all fetch this URL server-side, which needs an
+// absolute URL — so prepend https:// whenever the scheme is missing.
+function withHttps(value: string): string {
+  const trimmed = value.trim();
+  if (!trimmed || /^https?:\/\//i.test(trimmed)) return trimmed;
+  return `https://${trimmed}`;
+}
 
 function fileToDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -204,7 +213,7 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
     setAutofillLoading(true);
     setError("");
     try {
-      const { ok, data } = await postJson("/api/launches/autofill", { websiteUrl: form.websiteUrl.trim() });
+      const { ok, data } = await postJson("/api/launches/autofill", { websiteUrl: withHttps(form.websiteUrl) });
       if (!ok || !data || typeof data !== "object") throw new Error("The autofill service is unavailable right now. You can still complete the form manually.");
       setForm((prev) => ({ ...prev, ...Object.fromEntries(Object.entries(data).filter(([key, value]) => key in prev && typeof value === "string" && value)) }));
       if (data.logoUrl && !logoFileChosen) setField("logoUrl", data.logoUrl);
@@ -224,7 +233,7 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
     setCaptureLoading(true);
     setError("");
     try {
-      const { ok, data } = await postJson("/api/launches/capture", { websiteUrl: form.websiteUrl.trim() });
+      const { ok, data } = await postJson("/api/launches/capture", { websiteUrl: withHttps(form.websiteUrl) });
       if (!ok || !data?.imageUrl) throw new Error("Website capture failed. Add your own image instead.");
       setGallery((prev) => [data.imageUrl, ...prev.filter((item) => item !== data.imageUrl)].slice(0, MAX_GALLERY));
     } catch (err: any) {
@@ -244,7 +253,7 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
     setVerificationCode("");
     setError("");
     try {
-      const { ok, data } = await postJson("/api/launches/verify", { websiteUrl: form.websiteUrl.trim() });
+      const { ok, data } = await postJson("/api/launches/verify", { websiteUrl: withHttps(form.websiteUrl) });
       if (!ok || !data?.verified) {
         // Keep the server's structured reason (when present) so the failure
         // panel below can tailor its guidance. Unknown/empty codes — a proxy
@@ -293,7 +302,7 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
     setError("");
     try {
       const token = await currentUser.getIdToken();
-      const response = await fetch("/api/launches", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify({ ...form, gallery, mainImageIndex, verifiedAt: new Date().toISOString() }) });
+      const response = await fetch("/api/launches", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify({ ...form, websiteUrl: withHttps(form.websiteUrl), gallery, mainImageIndex, verifiedAt: new Date().toISOString() }) });
       if (!response.ok) throw new Error((await response.json().catch(() => ({}))).error || "Launch submission failed.");
       onSubmitted(await response.json());
     } catch (err: any) {
@@ -373,10 +382,6 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
                     <button type="button" onClick={autofill} disabled={autofillLoading} className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-sm border border-[#e0e0d8] bg-white px-3 py-2 text-[9px] font-mono font-bold uppercase tracking-wider text-gray-600 shadow-[2px_2px_0_#e5e5dc] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#dcdcd3] hover:border-black hover:text-black active:translate-y-[2px] active:shadow-none disabled:opacity-50 disabled:shadow-none"><Sparkles className="h-3 w-3" /> {autofillLoading ? "Running..." : "Autofill with AI"}</button>
                   </div>
                   <p className="mt-1 text-[10px] text-gray-400">AI only runs when you click. Review every field it fills in.</p>
-                  <div className="mt-2 flex items-start gap-2 rounded-sm border border-amber-300 bg-amber-50 p-2.5">
-                    <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700" />
-                    <p className="text-[10px] leading-relaxed text-amber-900"><span className="font-bold uppercase">Paste the full URL — including https://</span> — copy it straight from your browser's address bar (e.g. <span className="font-mono">https://yourproduct.com</span>). Autofill with AI and badge verification fail without it.</p>
-                  </div>
                 </div>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div><FieldLabel required>Product name</FieldLabel><input value={form.productName} onChange={(e) => setField("productName", e.target.value)} className="launch-input" /></div>
