@@ -215,11 +215,26 @@ function launchImageReference(value: unknown): string | null {
   return null;
 }
 
+function launchErrMsg(error: unknown): string {
+  if (error instanceof Error) return error.message;
+  try {
+    return JSON.stringify(error);
+  } catch {
+    return String(error);
+  }
+}
+
 async function getFirestoreDb(): Promise<any | null> {
   try {
+    // On serverless (Vercel) the service-account file is gitignored and never
+    // deployed, so attempting Firestore there hangs ~10s on credential
+    // discovery before failing. Skip it entirely and fall back to the local
+    // JSON file so endpoints respond instantly.
+    const saPath = path.join(process.cwd(), "firebase-service-account.json");
+    const hasCredentials = fs.existsSync(saPath) || !!process.env.GOOGLE_APPLICATION_CREDENTIALS;
+    if (!hasCredentials) return null;
     const admin = await import("firebase-admin");
     if (admin.getApps().length === 0) {
-      const saPath = path.join(process.cwd(), "firebase-service-account.json");
       if (fs.existsSync(saPath)) {
         const sa = JSON.parse(fs.readFileSync(saPath, "utf-8"));
         admin.initializeApp({ credential: admin.cert(sa) });
@@ -231,8 +246,8 @@ async function getFirestoreDb(): Promise<any | null> {
     const db = getFirestore();
     db.settings({ ignoreUndefinedProperties: true });
     return db;
-  } catch (error: any) {
-    console.warn("[Launches] Firestore unavailable:", error.message);
+  } catch (error) {
+    console.warn("[Launches] Firestore unavailable:", launchErrMsg(error));
     return null;
   }
 }
@@ -243,8 +258,8 @@ async function readLaunches(): Promise<any[]> {
     try {
       const snapshot = await firestoreDb.collection(LAUNCH_COLLECTION).get();
       return snapshot.docs.map((doc: any) => ({ id: doc.id, ...doc.data() }));
-    } catch (error: any) {
-      console.warn("[Launches] Firestore read failed, using local fallback:", error.message);
+    } catch (error) {
+      console.warn("[Launches] Firestore read failed, using local fallback:", launchErrMsg(error));
     }
   }
   try {
@@ -260,8 +275,8 @@ async function writeLaunch(record: any): Promise<void> {
     try {
       await firestoreDb.collection(LAUNCH_COLLECTION).doc(record.id).set(record);
       return;
-    } catch (error: any) {
-      console.warn("[Launches] Firestore write failed, using local fallback:", error.message);
+    } catch (error) {
+      console.warn("[Launches] Firestore write failed, using local fallback:", launchErrMsg(error));
     }
   }
   try {
@@ -269,8 +284,8 @@ async function writeLaunch(record: any): Promise<void> {
     const next = records.filter((item: any) => item.id !== record.id);
     next.unshift(record);
     fs.writeFileSync(LAUNCHES_FILE, JSON.stringify(next, null, 2), "utf-8");
-  } catch (error: any) {
-    console.warn("[Launches] Local write failed:", error.message);
+  } catch (error) {
+    console.warn("[Launches] Local write failed:", launchErrMsg(error));
   }
 }
 
