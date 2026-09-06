@@ -1,0 +1,433 @@
+// Shared launch-board logic for standalone Vercel functions.
+// Mirrors the launch routes in server.ts but keeps dependencies light
+// (cheerio + firebase-admin only) so each function builds and deploys
+// the same way api/sitemap.ts does — no dependency on the Express bundle.
+import path from "path";
+import fs from "fs";
+import crypto from "crypto";
+import * as cheerio from "cheerio";
+
+const LAUNCH_COLLECTION = "launches";
+const LAUNCH_BADGE_URL = "https://startupwiki.tech/badges/featured-on-startupwiki.svg";
+const MAX_LAUNCH_TEXT = 300;
+const MAX_LAUNCH_GALLERY = 5;
+const AHREFS_API_KEY = process.env.AHREFS_API_KEY || "bn5xBy3GY1LaaNpOJFEQPNDotyBh-w_zyGBTBUIO";
+const UPLOADS_DIR = path.join(process.cwd(), "uploads");
+if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+
+export function normalizeLaunchUrl(value: unknown): string | null {
+  if (typeof value !== "string" || value.trim().length > 512) return null;
+  try {
+    const url = new URL(value.trim());
+    const hostname = url.hostname.toLowerCase();
+    if (!["http:", "https:"].includes(url.protocol)) return null;
+    if (hostname === "localhost" || hostname === "metadata.google.internal" ||
+        hostname === "127.0.0.1" || hostname === "0.0.0.0" || hostname === "::1" ||
+        /^10\./.test(hostname) || /^192\.168\./.test(hostname) ||
+        /^172\.(1[6-9]|2[0-9]|3[0-1])\./.test(hostname)) return null;
+    return url.toString().replace(/\/$/, "");
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchLaunchPage(websiteUrl: string): Promise<{ html: string; text: string; finalUrl: string }> {
+  // Raw fetch + cheerio. A browser (Playwright) is not available inside Vercel
+  // functions, so client-side-rendered SPAs need the badge in static HTML.
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+  try {
+    const response = await fetch(websiteUrl, {
+      signal: controller.signal,
+      headers: { "User-Agent": "StartupWiki Launch Verification/1.0" },
+      redirect: "follow",
+    });
+    if (!response.ok) throw new Error(`Website returned ${response.status}`);
+    const html = (await response.text()).slice(0, 2_000_000);
+    const $ = cheerio.load(html);
+    return { html, text: $("body").text().replace(/\s+/g, " ").trim(), finalUrl: response.url || websiteUrl };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+function launchHostnameWithoutWww(value: string): string {
+  return value.toLowerCase().replace(/^www\./, "");
+}
+
+function isLaunchBoardLink(href: string | undefined, baseUrl: string): boolean {
+  if (!href) return false;
+  try {
+    const url = new URL(href, baseUrl);
+    if (launchHostnameWithoutWww(url.hostname) !== "startupwiki.tech") return false;
+    const pathname = url.pathname.toLowerCase();
+    return pathname === "/launch" || pathname.startsWith("/launch/");
+  } catch {
+    return false;
+  }
+}
+
+function isStartupWikiBadgeImage(src: string | undefined, baseUrl: string): boolean {
+  if (!src) return false;
+  try {
+    const url = new URL(src, baseUrl);
+    if (launchHostnameWithoutWww(url.hostname) !== "startupwiki.tech") return false;
+    return /\/featured-on-startupwiki[^/]*\.svg$/.test(url.pathname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
+export function hasLaunchBadge(page: { html: string; finalUrl: string }): boolean {
+  const $ = cheerio.load(page.html);
+  const baseUrl = page.finalUrl;
+  for (const anchor of $("a[href]").toArray()) {
+    const $anchor = $(anchor);
+    const rel = ($anchor.attr("rel") || "").toLowerCase().split(/\s+/);
+    if (rel.includes("nofollow") || rel.includes("ugc")) continue;
+    if (!isLaunchBoardLink($anchor.attr("href"), baseUrl)) continue;
+    const hasBadgeImage = $anchor.find("img").toArray()
+      .some((img) => isStartupWikiBadgeImage($(img).attr("src") || undefined, baseUrl));
+    if (hasBadgeImage) return true;
+  }
+  return false;
+}
+
+function launchRootDomain(websiteUrl: string): string {
+  try {
+    return new URL(websiteUrl).hostname.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+}
+
+export async function getAhrefsDomainRating(websiteUrl: string): Promise<number | null> {
+  const target = launchRootDomain(websiteUrl);
+  if (!target) return null;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+  try {
+    const url = `https://api.ahrefs.com/v3/public/domain-rating-free?target=${encodeURIComponent(target)}&output=json`;
+    const response = await fetch(url, {
+      signal: controller.signal,
+      headers: { Authorization: `Bearer ${AHREFS_API_KEY}`, Accept: "application/json" },
+    });
+    if (!response.ok) return null;
+    const data = await response.json();
+    const domainRating = data?.domain_rating?.domain_rating;
+    return typeof domainRating === "number" ? domainRating : null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+const LAUNCH_BLOCK_PATTERNS = [
+  /\b(child sexual abuse|sexual exploitation|pornograph|xxx|hardcore porn|sex cam|escort service)\b/i,
+  /\b(online casino|casino game|sportsbook|sports betting|betting site|slot machine|poker room|roulette|blackjack|wagering)\b/i,
+  /\b(bet now|place your bet|real money gambling|crypto casino|gambling platform)\b/i,
+];
+
+export function findLaunchSafetyIssue(values: unknown[]): string | null {
+  const content = values.filter((value): value is string => typeof value === "string").join(" ");
+  if (LAUNCH_BLOCK_PATTERNS.some((pattern) => pattern.test(content))) {
+    return "Launches involving adult sexual content or gambling are not eligible for the public board.";
+  }
+  return null;
+}
+
+function saveDataUrlAsFile(dataUrl: string): string | null {
+  if (!dataUrl || !dataUrl.startsWith("data:image")) return null;
+  const match = dataUrl.match(/^data:image\/(png|jpeg|jpg|gif|webp);base64,(.+)$/);
+  if (!match) return null;
+  const ext = match[1] === "jpeg" ? "jpg" : match[1];
+  const base64Data = match[2];
+  const filename = `img_${Date.now()}_${Math.random().toString(36).substring(2, 8)}.${ext}`;
+  const filePath = path.join(UPLOADS_DIR, filename);
+  fs.writeFileSync(filePath, Buffer.from(base64Data, "base64"));
+  return `/uploads/${filename}`;
+}
+
+function launchImageReference(value: unknown): string | null {
+  if (typeof value !== "string" || value.length > 5_000_000) return null;
+  if (value.startsWith("data:image/")) return saveDataUrlAsFile(value);
+  if (/^https?:\/\//i.test(value)) return value;
+  return null;
+}
+
+async function getFirestoreDb(): Promise<any | null> {
+  try {
+    const admin = await import("firebase-admin");
+    if (admin.getApps().length === 0) {
+      const saPath = path.join(process.cwd(), "firebase-service-account.json");
+      if (fs.existsSync(saPath)) {
+        const sa = JSON.parse(fs.readFileSync(saPath, "utf-8"));
+        admin.initializeApp({ credential: admin.cert(sa) });
+      } else {
+        admin.initializeApp({ projectId: "startupwiki-bf552" });
+      }
+    }
+    const { getFirestore } = await import("firebase-admin/firestore");
+    const db = getFirestore();
+    db.settings({ ignoreUndefinedProperties: true });
+    return db;
+  } catch (error: any) {
+    console.warn("[Launches] Firestore unavailable:", error.message);
+    return null;
+  }
+}
+
+async function readLaunches(): Promise<any[]> {
+  const firestoreDb = await getFirestoreDb();
+  if (firestoreDb) {
+    try {
+      const snapshot = await firestoreDb.collection(LAUNCH_COLLECTION).get();
+      return snapshot.docs.map((doc: any) => ({ id: doc.id, ...doc.data() }));
+    } catch (error: any) {
+      console.warn("[Launches] Firestore read failed, using local fallback:", error.message);
+    }
+  }
+  const file = path.join(process.cwd(), "launches.json");
+  try {
+    return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf-8")) : [];
+  } catch {
+    return [];
+  }
+}
+
+async function writeLaunch(record: any): Promise<void> {
+  const firestoreDb = await getFirestoreDb();
+  if (firestoreDb) {
+    try {
+      await firestoreDb.collection(LAUNCH_COLLECTION).doc(record.id).set(record);
+      return;
+    } catch (error: any) {
+      console.warn("[Launches] Firestore write failed, using local fallback:", error.message);
+    }
+  }
+  const file = path.join(process.cwd(), "launches.json");
+  const records = await readLaunches();
+  const next = records.filter((item: any) => item.id !== record.id);
+  next.unshift(record);
+  fs.writeFileSync(file, JSON.stringify(next, null, 2), "utf-8");
+}
+
+// Vercel pre-parses JSON bodies into req.body; this also reads the stream for
+// local testing where the handler is wrapped in a plain http server.
+export async function readJsonBody(req: any): Promise<any> {
+  if (req.body && typeof req.body === "object") return req.body;
+  return new Promise((resolve) => {
+    let data = "";
+    req.on("data", (chunk: Buffer) => { data += chunk; });
+    req.on("end", () => {
+      try {
+        resolve(data ? JSON.parse(data) : {});
+      } catch {
+        resolve({});
+      }
+    });
+    req.on("error", () => resolve({}));
+  });
+}
+
+export async function verifyUser(req: any, res: any): Promise<any | null> {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    res.status(401).json({ error: "Missing or invalid authorization token" });
+    return null;
+  }
+  const idToken = authHeader.slice(7);
+  try {
+    const admin = await import("firebase-admin");
+    if (admin.getApps().length === 0) {
+      const saPath = path.join(process.cwd(), "firebase-service-account.json");
+      if (fs.existsSync(saPath)) {
+        const sa = JSON.parse(fs.readFileSync(saPath, "utf-8"));
+        admin.initializeApp({ credential: admin.cert(sa) });
+      } else {
+        admin.initializeApp({ projectId: "startupwiki-bf552" });
+      }
+    }
+    const decoded = await (admin as any).auth().verifyIdToken(idToken);
+    req.user = decoded;
+    return decoded;
+  } catch {
+    res.status(401).json({ error: "Invalid or expired authorization token" });
+    return null;
+  }
+}
+
+export async function handleListLaunches(_req: any, res: any): Promise<void> {
+  try {
+    const now = Date.now();
+    const launches = (await readLaunches())
+      .filter((launch: any) => launch.verifiedAt && new Date(launch.launchUntil).getTime() > now)
+      .sort((a: any, b: any) => (Number(b.votes) || 0) - (Number(a.votes) || 0) || new Date(b.launchDate).getTime() - new Date(a.launchDate).getTime());
+    res.set("Cache-Control", "public, max-age=600, s-maxage=600");
+    res.json(launches);
+  } catch (error: any) {
+    console.error("[Launches] Failed to list launches:", error);
+    res.status(500).json({ error: "Failed to load launches" });
+  }
+}
+
+export async function handleVerifyLaunch(req: any, res: any): Promise<void> {
+  const body = await readJsonBody(req);
+  const websiteUrl = normalizeLaunchUrl(body?.websiteUrl);
+  if (!websiteUrl) {
+    res.status(400).json({ verified: false, message: "Enter a valid public website URL." });
+    return;
+  }
+  try {
+    let page;
+    try {
+      page = await fetchLaunchPage(websiteUrl);
+    } catch (fetchErr: any) {
+      const msg = fetchErr?.message || "";
+      if (msg.includes("abort") || msg.includes("timeout") || msg.includes("fetch")) {
+        res.status(422).json({ verified: false, message: `Could not reach ${websiteUrl}. Make sure the URL is correct and the site is live, then try again.` });
+        return;
+      }
+      res.status(422).json({ verified: false, message: `Could not access ${websiteUrl}: ${msg || "unknown error"}. Check the URL and try again.` });
+      return;
+    }
+    const verified = hasLaunchBadge(page);
+    if (!verified) {
+      res.status(422).json({ verified: false, message: "We could not find the Featured on StartupWiki badge on your live website. Embed the badge image as a do-follow link to https://startupwiki.tech/launch, then try again." });
+      return;
+    }
+    const domainRating = await getAhrefsDomainRating(websiteUrl);
+    if (domainRating === null) {
+      res.status(502).json({ verified: false, message: "We could not look up your domain rating right now. Please try again in a few minutes." });
+      return;
+    }
+    if (domainRating === 0) {
+      res.status(422).json({ verified: false, message: "Your website has a Domain Rating (DR) of 0. A Domain Rating above 0 is required before you can launch." });
+      return;
+    }
+    res.json({ verified: true, verifiedUrl: page.finalUrl, badgeUrl: LAUNCH_BADGE_URL, domainRating });
+  } catch (error: any) {
+    res.status(422).json({ verified: false, message: error.message || "Verification failed. Please try again." });
+  }
+}
+
+export async function handleSubmitLaunch(req: any, res: any): Promise<void> {
+  const user = await verifyUser(req, res);
+  if (!user) return;
+  if (user.email_verified === false) {
+    res.status(403).json({ error: "Verify your email before submitting a launch." });
+    return;
+  }
+  const body = await readJsonBody(req);
+  const websiteUrl = normalizeLaunchUrl(body.websiteUrl);
+  const name = typeof body.productName === "string" ? body.productName.trim() : "";
+  const category = typeof body.category === "string" ? body.category.trim() : "";
+  const tagline = typeof body.tagline === "string" ? body.tagline.trim() : "";
+  const about = typeof body.about === "string" ? body.about.trim() : "";
+  const longDescription = typeof body.longDescription === "string" ? body.longDescription.trim() : "";
+  const problem = typeof body.problem === "string" ? body.problem.trim() : "";
+  const marketingToolCategory = typeof body.marketingToolCategory === "string" ? body.marketingToolCategory.trim() : "";
+  const allowedCategories = new Set(["AI & Machine Learning", "Developer Tools", "Design & Creative", "Marketing", "Productivity", "FinTech", "Health & Wellness", "Other"]);
+  const effectiveLongDescription = longDescription || about;
+  if (!websiteUrl || !name || !category || !allowedCategories.has(category) || !tagline || !about) {
+    res.status(400).json({ error: "Complete all required launch fields with a valid public website URL." });
+    return;
+  }
+  if (name.length > 120 || tagline.length > 60 || about.length > 1000 || effectiveLongDescription.length > MAX_LAUNCH_TEXT || problem.length > 160) {
+    res.status(400).json({ error: "One or more launch fields are too long." });
+    return;
+  }
+  if (body.verified !== true && !body.verifiedAt) {
+    res.status(400).json({ error: "Verify the Featured on StartupWiki button before launching." });
+    return;
+  }
+
+  try {
+    const page = await fetchLaunchPage(websiteUrl);
+    if (!hasLaunchBadge(page)) {
+      res.status(422).json({ error: "We could not find the Featured on StartupWiki badge on the live website. Embed the badge image as a do-follow link to https://startupwiki.tech/launch, then re-verify." });
+      return;
+    }
+    const domainRating = await getAhrefsDomainRating(websiteUrl);
+    if (domainRating === null) {
+      res.status(502).json({ error: "We could not verify your domain authority right now. Please try again in a few minutes." });
+      return;
+    }
+    if (domainRating === 0) {
+      res.status(422).json({ error: "Your website has a Domain Rating (DR) of 0. A Domain Rating above 0 is required before you can launch." });
+      return;
+    }
+    const safetyIssue = findLaunchSafetyIssue([name, category, tagline, about, effectiveLongDescription, problem, marketingToolCategory, page.text]);
+    if (safetyIssue) {
+      res.status(422).json({ error: safetyIssue });
+      return;
+    }
+
+    const logoUrl = launchImageReference(body.logoUrl);
+    const galleryInput = Array.isArray(body.gallery) ? body.gallery.slice(0, MAX_LAUNCH_GALLERY) : [];
+    const gallery = galleryInput.map(launchImageReference).filter((value: string | null): value is string => !!value);
+    const mainImageIndex = Math.max(0, Math.min(Number(body.mainImageIndex) || 0, gallery.length - 1));
+    const launchDate = new Date().toISOString();
+    const launch: any = {
+      id: crypto.randomUUID(), websiteUrl, name, category, tagline, about, longDescription: effectiveLongDescription,
+      problem: problem || undefined, marketingToolCategory: marketingToolCategory || undefined,
+      logoUrl, gallery, mainImageIndex, maker: user.name || user.email || "Independent maker",
+      launchDate, launchUntil: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+      verifiedAt: new Date().toISOString(), createdBy: user.uid, submitterEmail: user.email || undefined, votes: 0,
+    };
+    await writeLaunch(launch);
+    res.status(201).json(launch);
+  } catch (error: any) {
+    console.error("[Launches] Failed to publish launch:", error);
+    res.status(500).json({ error: "Launch could not be published right now. Please try again." });
+  }
+}
+
+export async function handleAutofillLaunch(req: any, res: any): Promise<void> {
+  const body = await readJsonBody(req);
+  const websiteUrl = normalizeLaunchUrl(body?.websiteUrl);
+  if (!websiteUrl) {
+    res.status(400).json({ error: "Enter a valid public website URL." });
+    return;
+  }
+  try {
+    const page = await fetchLaunchPage(websiteUrl);
+    const $ = cheerio.load(page.html);
+    const metadata: any = {
+      websiteUrl,
+      productName: $("meta[property='og:site_name']").attr("content") || $("title").text().trim(),
+      tagline: $("meta[name='description']").attr("content") || $("meta[property='og:description']").attr("content") || "",
+      about: $("meta[property='og:description']").attr("content") || $("meta[name='description']").attr("content") || "",
+      longDescription: $("meta[name='description']").attr("content") || "",
+      logoUrl: $("link[rel*='icon']").first().attr("href") || $("meta[property='og:image']").attr("content") || "",
+      gallery: [$("meta[property='og:image']").attr("content")].filter(Boolean),
+    };
+    if (metadata.logoUrl && !metadata.logoUrl.startsWith("http")) metadata.logoUrl = new URL(metadata.logoUrl, page.finalUrl).toString();
+    metadata.gallery = metadata.gallery.map((image: string) => image.startsWith("http") ? image : new URL(image, page.finalUrl).toString());
+    res.json(metadata);
+  } catch (error: any) {
+    res.status(422).json({ error: error.message || "The website could not be read." });
+  }
+}
+
+export async function handleCaptureLaunch(req: any, res: any): Promise<void> {
+  const body = await readJsonBody(req);
+  const websiteUrl = normalizeLaunchUrl(body?.websiteUrl);
+  if (!websiteUrl) {
+    res.status(400).json({ error: "Enter a valid public website URL." });
+    return;
+  }
+  try {
+    const page = await fetchLaunchPage(websiteUrl);
+    const $ = cheerio.load(page.html);
+    const ogImage = $("meta[property='og:image']").attr("content") || $("link[rel*='icon']").first().attr("href");
+    if (ogImage) {
+      res.json({ imageUrl: ogImage.startsWith("http") ? ogImage : new URL(ogImage, page.finalUrl).toString(), source: "website metadata" });
+      return;
+    }
+    res.status(422).json({ error: "No preview image was found. Add a screenshot manually." });
+  } catch (error: any) {
+    res.status(422).json({ error: error.message || "Website capture failed." });
+  }
+}
