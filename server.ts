@@ -2289,6 +2289,30 @@ function normalizeLaunchUrl(value: unknown): string | null {
 }
 
 async function fetchLaunchPage(websiteUrl: string): Promise<{ html: string; text: string; finalUrl: string }> {
+  // Render the page like a real browser first. Many modern sites are JavaScript
+  // SPAs whose DOM (and therefore our badge) only exists after client-side
+  // rendering — a plain fetch() would see an empty shell and miss the badge.
+  try {
+    const { chromium } = await import("playwright");
+    const browser = await chromium.launch({ headless: true });
+    try {
+      const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+      await page.goto(websiteUrl, { waitUntil: "domcontentloaded", timeout: 15000 });
+      const html = await page.content();
+      const $ = cheerio.load(html);
+      return {
+        html,
+        text: $("body").text().replace(/\s+/g, " ").trim(),
+        finalUrl: page.url() || websiteUrl,
+      };
+    } finally {
+      await browser.close();
+    }
+  } catch (browserErr: any) {
+    console.warn("[Launches] Browser render unavailable, falling back to raw fetch:", browserErr?.message);
+  }
+
+  // Fallback: raw fetch for simple/static sites when the browser is unavailable.
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 10000);
   try {
