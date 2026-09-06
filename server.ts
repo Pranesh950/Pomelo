@@ -2548,8 +2548,12 @@ app.post("/api/launches", requireAuthenticatedUser, async (req: any, res) => {
   const problem = typeof body.problem === "string" ? body.problem.trim() : "";
   const marketingToolCategory = typeof body.marketingToolCategory === "string" ? body.marketingToolCategory.trim() : "";
   const allowedCategories = new Set(["AI & Machine Learning", "Developer Tools", "Design & Creative", "Marketing", "Productivity", "FinTech", "Health & Wellness", "Other"]);
-  if (!websiteUrl || !name || !category || !allowedCategories.has(category) || !tagline || !about || !longDescription) return res.status(400).json({ error: "Complete all required launch fields with a valid public website URL." });
-  if (name.length > 120 || tagline.length > 60 || about.length > 1000 || longDescription.length > MAX_LAUNCH_TEXT || problem.length > 160) return res.status(400).json({ error: "One or more launch fields are too long." });
+  // The form now collects a single description (`about`). `longDescription` is
+  // derived from it for compatibility with stored LaunchRecords; `problem` stays
+  // optional.
+  const effectiveLongDescription = longDescription || about;
+  if (!websiteUrl || !name || !category || !allowedCategories.has(category) || !tagline || !about) return res.status(400).json({ error: "Complete all required launch fields with a valid public website URL." });
+  if (name.length > 120 || tagline.length > 60 || about.length > 1000 || effectiveLongDescription.length > MAX_LAUNCH_TEXT || problem.length > 160) return res.status(400).json({ error: "One or more launch fields are too long." });
   if (body.verified !== true && !body.verifiedAt) return res.status(400).json({ error: "Verify the Featured on StartupWiki button before launching." });
 
   try {
@@ -2558,7 +2562,7 @@ app.post("/api/launches", requireAuthenticatedUser, async (req: any, res) => {
       const domainRating = await getAhrefsDomainRating(websiteUrl);
       if (domainRating === null) return res.status(502).json({ error: "We could not verify your domain authority right now. Please try again in a few minutes." });
       if (domainRating === 0) return res.status(422).json({ error: "Your website has a Domain Rating (DR) of 0. A Domain Rating above 0 is required before you can launch." });
-      const safetyIssue = findLaunchSafetyIssue([name, category, tagline, about, longDescription, problem, marketingToolCategory, page.text]);
+      const safetyIssue = findLaunchSafetyIssue([name, category, tagline, about, effectiveLongDescription, problem, marketingToolCategory, page.text]);
     if (safetyIssue) return res.status(422).json({ error: safetyIssue });
 
     const logoUrl = launchImageReference(body.logoUrl);
@@ -2568,7 +2572,7 @@ app.post("/api/launches", requireAuthenticatedUser, async (req: any, res) => {
     const mainImageIndex = Math.max(0, Math.min(Number(body.mainImageIndex) || 0, gallery.length - 1));
     const launchDate = new Date().toISOString();
     const launch: any = {
-      id: crypto.randomUUID(), websiteUrl, name, category, tagline, about, longDescription,
+      id: crypto.randomUUID(), websiteUrl, name, category, tagline, about, longDescription: effectiveLongDescription,
       problem: problem || undefined, marketingToolCategory: marketingToolCategory || undefined,
       logoUrl, gallery, mainImageIndex, maker: req.user.name || req.user.email || "Independent maker",
       launchDate, launchUntil: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),

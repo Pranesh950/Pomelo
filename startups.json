@@ -785,7 +785,13 @@
     "creatorEmail": "pranesh.shivaraj.k@gmail.com",
     "about": "Anduril builds autonomous defense systems.",
     "fundingTotal": "$2.8B",
-    "similarStartupIds": []
+    "similarStartupIds": [
+      "algolia",
+      "stagewise",
+      "floot",
+      "interfere",
+      "optimizely"
+    ]
   },
   {
     "id": "solugen",
@@ -1481,7 +1487,9 @@
     "similarStartupIds": [
       "benchling-1",
       "altos-labs",
-      "vilya"
+      "vilya",
+      "colossal-biosciences",
+      "egenesis"
     ]
   },
   {
@@ -2419,7 +2427,9 @@
     "similarStartupIds": [
       "solugen",
       "altos-labs",
-      "vilya"
+      "vilya",
+      "colossal-biosciences",
+      "egenesis"
     ]
   },
   {
@@ -3341,7 +3351,9 @@
     "similarStartupIds": [
       "scale-ai",
       "pinecone",
-      "replicate"
+      "replicate",
+      "caddy",
+      "arcade-ai"
     ]
   },
   {
@@ -4169,7 +4181,11 @@
       }
     ],
     "similarStartupIds": [
-      "deel"
+      "deel",
+      "algolia",
+      "stagewise",
+      "floot",
+      "interfere"
     ]
   },
   {
@@ -5057,7 +5073,11 @@
       }
     ],
     "similarStartupIds": [
-      "rippling"
+      "rippling",
+      "algolia",
+      "stagewise",
+      "floot",
+      "interfere"
     ]
   },
   {
@@ -5936,7 +5956,13 @@
         "timestamp": "2026-06-21T22:03:09.113Z"
       }
     ],
-    "similarStartupIds": []
+    "similarStartupIds": [
+      "arcten",
+      "zeplin",
+      "ashr",
+      "canary",
+      "daridev"
+    ]
   },
   {
     "id": "canva",
@@ -6536,7 +6562,13 @@
         "timestamp": "2026-06-16T16:47:59.942Z"
       }
     ],
-    "similarStartupIds": []
+    "similarStartupIds": [
+      "algolia",
+      "stagewise",
+      "floot",
+      "interfere",
+      "optimizely"
+    ]
   },
   {
     "id": "pinecone",
@@ -7395,7 +7427,9 @@
     "similarStartupIds": [
       "anthropic",
       "mercor",
-      "thinking-machines-lab"
+      "thinking-machines-lab",
+      "caddy",
+      "scale-ai"
     ]
   },
   {
@@ -8037,7 +8071,9 @@
     "similarStartupIds": [
       "anthropic",
       "mercor",
-      "thinking-machines-lab"
+      "thinking-machines-lab",
+      "caddy",
+      "scale-ai"
     ]
   },
   {
@@ -8857,7 +8893,13 @@
         "timestamp": "2026-06-21T21:59:47.965Z"
       }
     ],
-    "similarStartupIds": []
+    "similarStartupIds": [
+      "algolia",
+      "stagewise",
+      "floot",
+      "interfere",
+      "optimizely"
+    ]
   },
   {
     "id": "supabase",
@@ -9592,7 +9634,13 @@
         "timestamp": "2026-06-16T17:51:56.664Z"
       }
     ],
-    "similarStartupIds": []
+    "similarStartupIds": [
+      "algolia",
+      "stagewise",
+      "floot",
+      "interfere",
+      "optimizely"
+    ]
   },
   {
     "id": "vercel",
@@ -10223,7 +10271,13 @@
         "timestamp": "2026-06-16T17:57:43.452Z"
       }
     ],
-    "similarStartupIds": []
+    "similarStartupIds": [
+      "algolia",
+      "stagewise",
+      "floot",
+      "interfere",
+      "optimizely"
+    ]
   },
   {
     "id": "clerk",
@@ -10921,7 +10975,13 @@
         "timestamp": "2026-06-21T21:50:52.542Z"
       }
     ],
-    "similarStartupIds": []
+    "similarStartupIds": [
+      "algolia",
+      "stagewise",
+      "floot",
+      "interfere",
+      "optimizely"
+    ]
   },
   {
     "id": "arcade-ai",
@@ -11934,7 +11994,9 @@
     "similarStartupIds": [
       "anthropic",
       "mercor",
-      "thinking-machines-lab"
+      "thinking-machines-lab",
+      "cerebras",
+      "cohere"
     ]
   },
   {
@@ -12658,7 +12720,9 @@
     "similarStartupIds": [
       "scale-ai",
       "anthropic",
-      "pinecone"
+      "pinecone",
+      "caddy",
+      "arcade-ai"
     ]
   },
   {
@@ -13405,7 +13469,9 @@
     "similarStartupIds": [
       "scale-ai",
       "anthropic",
-      "pinecone"
+      "pinecone",
+      "caddy",
+      "arcade-ai"
     ]
   },
   {
@@ -13979,7 +14045,9 @@
     "similarStartupIds": [
       "solugen",
       "benchling-1",
-      "vilya"
+      "vilya",
+      "colossal-biosciences",
+      "egenesis"
     ]
   },
   {
@@ -14751,7 +14819,9 @@
     "similarStartupIds": [
       "solugen",
       "benchling-1",
-      "altos-labs"
+      "altos-labs",
+      "colossal-biosciences",
+      "egenesis"
     ]
   },
   {
@@ -15574,7 +15644,9 @@
     "similarStartupIds": [
       "solugen",
       "benchling-1",
-      "altos-labs"
+      "altos-labs",
+      "colossal-biosciences",
+      "egenesis"
     ]
   },
   {
@@ -16338,7 +16410,9 @@
     "similarStartupIds": [
       "solugen",
       "benchling-1",
-      "altos-labs"
+      "altos-labs",
+      "egenesis",
+      "insitro"
     ]
   },
   {
@@ -16879,7 +16953,9 @@
     "similarStartupIds": [
       "solugen",
       "benchling-1",
-      "altos-labs"
+      "altos-labs",
+      "colossal-biosciences",
+      "insitro"
     ]
   },
   {
@@ -17524,7 +17600,9 @@
     "similarStartupIds": [
       "solugen",
       "benchling-1",
-      "altos-labs"
+      "altos-labs",
+      "colossal-biosciences",
+      "egenesis"
     ]
   },
   {
@@ -18262,7 +18340,9 @@
     "similarStartupIds": [
       "solugen",
       "benchling-1",
-      "altos-labs"
+      "altos-labs",
+      "colossal-biosciences",
+      "egenesis"
     ]
   },
   {
@@ -18950,7 +19030,9 @@
     "similarStartupIds": [
       "scale-ai",
       "anthropic",
-      "pinecone"
+      "pinecone",
+      "caddy",
+      "arcade-ai"
     ]
   },
   {
@@ -19574,7 +19656,9 @@
     "similarStartupIds": [
       "mixpanel",
       "heap",
-      "datost"
+      "datost",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -20203,7 +20287,9 @@
     "similarStartupIds": [
       "segment",
       "heap",
-      "datost"
+      "datost",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -21141,7 +21227,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "datost"
+      "datost",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -21905,7 +21993,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -22725,7 +22815,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -23195,7 +23287,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -23841,7 +23935,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -24179,7 +24275,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -25170,7 +25268,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -26089,7 +26189,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -26891,7 +26993,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -27782,7 +27886,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -28357,7 +28463,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -28864,7 +28972,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -29647,7 +29757,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -29976,7 +30088,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -30398,7 +30512,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -31282,7 +31398,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -32097,7 +32215,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -32504,7 +32624,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -33234,7 +33356,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -33688,7 +33812,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "betterbasket",
+      "bitboard"
     ]
   },
   {
@@ -34471,7 +34597,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -34696,7 +34824,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -35044,7 +35174,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -35785,7 +35917,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -36594,7 +36728,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -37466,7 +37602,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -38276,7 +38414,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -38766,7 +38906,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "bitboard"
     ]
   },
   {
@@ -39258,7 +39400,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -39800,7 +39944,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -40291,7 +40437,9 @@
     "similarStartupIds": [
       "segment",
       "mixpanel",
-      "heap"
+      "heap",
+      "artificial-societies",
+      "betterbasket"
     ]
   },
   {
@@ -42034,7 +42182,9 @@
     "similarStartupIds": [
       "anthropic",
       "mercor",
-      "thinking-machines-lab"
+      "thinking-machines-lab",
+      "cerebras",
+      "cohere"
     ]
   },
   {
@@ -43696,7 +43846,10 @@
     "creatorEmail": "pipeline@system",
     "similarStartupIds": [
       "algolia",
-      "cognito"
+      "cognito",
+      "stagewise",
+      "floot",
+      "interfere"
     ],
     "websiteUrl": "https://www.optimizely.com"
   },
@@ -43826,7 +43979,10 @@
     "creatorEmail": "pipeline@system",
     "similarStartupIds": [
       "algolia",
-      "optimizely"
+      "optimizely",
+      "rev1",
+      "stagewise",
+      "floot"
     ]
   },
   {
@@ -44681,7 +44837,10 @@
     "creatorEmail": "pipeline@system",
     "similarStartupIds": [
       "optimizely",
-      "cognito"
+      "cognito",
+      "rev1",
+      "stagewise",
+      "floot"
     ]
   },
   {
@@ -44823,7 +44982,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -45580,7 +45741,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "martini",
+      "21st"
     ]
   },
   {
@@ -45722,7 +45885,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -45864,7 +46029,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -46303,7 +46470,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "arcten",
+      "ashr"
     ],
     "_audited": true,
     "_auditedBy": "Buffy",
@@ -46436,7 +46605,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -46578,7 +46749,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -47097,7 +47270,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -47239,7 +47414,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -47369,7 +47546,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -47916,7 +48095,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -48046,7 +48227,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -48544,7 +48727,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -48939,7 +49124,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "arcten",
+      "zeplin"
     ],
     "_audited": true,
     "_auditedBy": "Buffy",
@@ -49457,7 +49644,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -49587,7 +49776,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -49717,7 +49908,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -49847,7 +50040,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -50328,7 +50523,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "arcten",
+      "zeplin"
     ]
   },
   {
@@ -50795,7 +50992,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "arcten",
+      "zeplin"
     ]
   },
   {
@@ -51297,7 +51496,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -51789,7 +51990,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -52278,7 +52481,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -52754,7 +52959,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "arcten",
+      "zeplin"
     ]
   },
   {
@@ -53259,7 +53466,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -53742,7 +53951,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -54208,7 +54419,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "arcten",
+      "zeplin"
     ]
   },
   {
@@ -54671,7 +54884,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "arcten",
+      "zeplin"
     ]
   },
   {
@@ -55129,7 +55344,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "arcten",
+      "zeplin"
     ]
   },
   {
@@ -55578,7 +55795,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -56007,7 +56226,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "21st"
     ],
     "_audited": true,
     "_auditedBy": "Buffy",
@@ -56508,7 +56729,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -56995,7 +57218,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "arcten",
+      "zeplin"
     ]
   },
   {
@@ -57483,7 +57708,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -57955,7 +58182,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "arcten",
+      "zeplin"
     ]
   },
   {
@@ -58426,7 +58655,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "arcten",
+      "zeplin"
     ]
   },
   {
@@ -58897,7 +59128,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "algolia",
+      "optimizely"
     ]
   },
   {
@@ -59384,7 +59617,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -59873,7 +60108,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "algolia",
+      "optimizely"
     ]
   },
   {
@@ -60362,7 +60599,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -60784,7 +61023,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ],
     "_audited": true,
     "_auditedBy": "Buffy",
@@ -61273,7 +61514,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "arcten",
+      "zeplin"
     ]
   },
   {
@@ -61777,7 +62020,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "arcten",
+      "zeplin"
     ]
   },
   {
@@ -62194,7 +62439,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ],
     "_audited": true,
     "_auditedBy": "Buffy",
@@ -62670,7 +62917,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "arcten",
+      "zeplin"
     ]
   },
   {
@@ -63145,7 +63394,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "algolia",
+      "cognito"
     ]
   },
   {
@@ -63618,7 +63869,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "arcten",
+      "zeplin"
     ]
   },
   {
@@ -64104,7 +64357,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "arcten",
+      "zeplin"
     ]
   },
   {
@@ -64612,7 +64867,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -65099,7 +65356,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -65573,7 +65832,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "arcten",
+      "zeplin"
     ]
   },
   {
@@ -66034,7 +66295,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "algolia",
+      "optimizely"
     ]
   },
   {
@@ -66509,7 +66772,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "arcten",
+      "zeplin"
     ]
   },
   {
@@ -66966,7 +67231,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "algolia",
+      "optimizely"
     ]
   },
   {
@@ -67458,7 +67725,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -67971,7 +68240,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -68345,7 +68616,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "zeplin",
+      "ashr"
     ],
     "_audited": true,
     "_auditedBy": "Buffy",
@@ -68861,7 +69134,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -69356,7 +69631,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -69903,7 +70180,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -70416,7 +70695,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -70546,7 +70827,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -71068,7 +71351,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -71535,7 +71820,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "arcten",
+      "zeplin"
     ]
   },
   {
@@ -72039,7 +72326,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -72517,7 +72806,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "anthropic",
+      "cerebras"
     ]
   },
   {
@@ -73030,7 +73321,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -73533,7 +73826,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -73663,7 +73958,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -74386,7 +74683,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -75459,7 +75758,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -75616,7 +75917,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -76302,7 +76605,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "mio"
+      "mio",
+      "martini",
+      "21st"
     ]
   },
   {
@@ -76433,7 +76738,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -77251,7 +77558,9 @@
     "similarStartupIds": [
       "floot",
       "interfere",
-      "mio"
+      "mio",
+      "martini",
+      "21st"
     ]
   },
   {
@@ -77381,7 +77690,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -77511,7 +77822,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -78232,7 +78545,9 @@
     "similarStartupIds": [
       "stagewise",
       "interfere",
-      "mio"
+      "mio",
+      "martini",
+      "21st"
     ]
   },
   {
@@ -78362,7 +78677,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -78516,7 +78833,9 @@
     "similarStartupIds": [
       "stagewise",
       "floot",
-      "interfere"
+      "interfere",
+      "mio",
+      "martini"
     ]
   },
   {
@@ -78752,7 +79071,11 @@
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system",
     "similarStartupIds": [
-      "rex"
+      "rex",
+      "numeral",
+      "campfire",
+      "blue-onion",
+      "chipax"
     ]
   },
   {
@@ -79404,7 +79727,11 @@
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system",
     "similarStartupIds": [
-      "giveffect"
+      "giveffect",
+      "numeral",
+      "campfire",
+      "blue-onion",
+      "chipax"
     ]
   },
   {
@@ -80231,7 +80558,13 @@
     "profileQuality": 0.35,
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system",
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
+    ],
     "about": "Cohesion builds AI agents that automate public equity investment research for hedge funds.",
     "fundingTotal": "$500K"
   },
@@ -80468,7 +80801,10 @@
     "profileQuality": 0.18,
     "similarStartupIds": [
       "rex",
-      "giveffect"
+      "giveffect",
+      "aleph",
+      "algolia",
+      "stagewise"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system"
@@ -81899,7 +82235,10 @@
     "profileQuality": 0.2,
     "similarStartupIds": [
       "rex",
-      "giveffect"
+      "giveffect",
+      "haddock",
+      "mogara",
+      "procoto"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system",
@@ -82912,7 +83251,10 @@
     "profileQuality": 0.14,
     "similarStartupIds": [
       "rex",
-      "giveffect"
+      "giveffect",
+      "numeral",
+      "campfire",
+      "blue-onion"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system",
@@ -83097,7 +83439,9 @@
     "similarStartupIds": [
       "rex",
       "giveffect",
-      "pulley"
+      "pulley",
+      "numeral",
+      "campfire"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system"
@@ -83982,7 +84326,9 @@
     "similarStartupIds": [
       "rex",
       "giveffect",
-      "captivateiq"
+      "captivateiq",
+      "algolia",
+      "stagewise"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system",
@@ -84998,7 +85344,9 @@
     "similarStartupIds": [
       "rex",
       "giveffect",
-      "captivateiq"
+      "captivateiq",
+      "algolia",
+      "stagewise"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system",
@@ -86221,7 +86569,9 @@
     "similarStartupIds": [
       "rex",
       "giveffect",
-      "captivateiq"
+      "captivateiq",
+      "algolia",
+      "stagewise"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system",
@@ -86468,7 +86818,9 @@
     "similarStartupIds": [
       "rex",
       "giveffect",
-      "captivateiq"
+      "captivateiq",
+      "numeral",
+      "campfire"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system",
@@ -86706,7 +87058,9 @@
     "similarStartupIds": [
       "rex",
       "giveffect",
-      "captivateiq"
+      "captivateiq",
+      "numeral",
+      "campfire"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system",
@@ -86997,7 +87351,9 @@
     "similarStartupIds": [
       "rex",
       "giveffect",
-      "captivateiq"
+      "captivateiq",
+      "numeral",
+      "campfire"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system"
@@ -88288,7 +88644,9 @@
     "similarStartupIds": [
       "rex",
       "giveffect",
-      "routable"
+      "routable",
+      "numeral",
+      "campfire"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system"
@@ -88571,7 +88929,9 @@
     "similarStartupIds": [
       "rex",
       "giveffect",
-      "liveflow"
+      "liveflow",
+      "numeral",
+      "campfire"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system"
@@ -88832,7 +89192,9 @@
     "similarStartupIds": [
       "rex",
       "giveffect",
-      "liveflow"
+      "liveflow",
+      "numeral",
+      "campfire"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system"
@@ -90157,7 +90519,10 @@
     "profileQuality": 0.14,
     "similarStartupIds": [
       "rex",
-      "giveffect"
+      "giveffect",
+      "numeral",
+      "campfire",
+      "blue-onion"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system",
@@ -90435,7 +90800,9 @@
     "similarStartupIds": [
       "rex",
       "giveffect",
-      "liveflow"
+      "liveflow",
+      "numeral",
+      "blue-onion"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system"
@@ -90685,7 +91052,9 @@
     "similarStartupIds": [
       "rex",
       "giveffect",
-      "liveflow"
+      "liveflow",
+      "numeral",
+      "campfire"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system"
@@ -90959,7 +91328,9 @@
     "similarStartupIds": [
       "rex",
       "giveffect",
-      "campfire"
+      "campfire",
+      "numeral",
+      "blue-onion"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system"
@@ -92190,7 +92561,9 @@
     "similarStartupIds": [
       "rex",
       "giveffect",
-      "liveflow"
+      "liveflow",
+      "numeral",
+      "campfire"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system"
@@ -92437,7 +92810,9 @@
     "similarStartupIds": [
       "rex",
       "giveffect",
-      "campfire"
+      "campfire",
+      "numeral",
+      "blue-onion"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system"
@@ -93525,7 +93900,9 @@
     "similarStartupIds": [
       "rex",
       "giveffect",
-      "fondo"
+      "fondo",
+      "numeral",
+      "campfire"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system"
@@ -93752,7 +94129,9 @@
     "similarStartupIds": [
       "rex",
       "giveffect",
-      "campfire"
+      "campfire",
+      "numeral",
+      "blue-onion"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system"
@@ -94967,7 +95346,9 @@
     "similarStartupIds": [
       "rex",
       "giveffect",
-      "campfire"
+      "campfire",
+      "blue-onion",
+      "chipax"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system"
@@ -95238,7 +95619,9 @@
     "similarStartupIds": [
       "rex",
       "giveffect",
-      "campfire"
+      "campfire",
+      "numeral",
+      "blue-onion"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system"
@@ -95505,7 +95888,9 @@
     "similarStartupIds": [
       "rex",
       "giveffect",
-      "campfire"
+      "campfire",
+      "numeral",
+      "blue-onion"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system"
@@ -95771,7 +96156,9 @@
     "similarStartupIds": [
       "rex",
       "giveffect",
-      "campfire"
+      "campfire",
+      "numeral",
+      "chipax"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system"
@@ -96011,7 +96398,9 @@
     "similarStartupIds": [
       "rex",
       "giveffect",
-      "campfire"
+      "campfire",
+      "numeral",
+      "blue-onion"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system"
@@ -96332,7 +96721,9 @@
     "similarStartupIds": [
       "rex",
       "giveffect",
-      "campfire"
+      "campfire",
+      "pulley",
+      "algolia"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system",
@@ -96539,9 +96930,11 @@
     },
     "profileQuality": 0.85,
     "similarStartupIds": [
-      "pilot",
-      "kruze",
-      "indinero"
+      "indinero",
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -96740,9 +97133,10 @@
     "profileQuality": 0.85,
     "similarStartupIds": [
       "lago",
-      "metronome",
-      "orb",
-      "stripe"
+      "concourse",
+      "fazeshift",
+      "finto",
+      "fullseam"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -96915,8 +97309,11 @@
     },
     "profileQuality": 0.85,
     "similarStartupIds": [
-      "auditboard",
-      "workiva"
+      "concourse",
+      "fazeshift",
+      "finto",
+      "fullseam",
+      "invopop"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -97078,8 +97475,11 @@
     },
     "profileQuality": 0.85,
     "similarStartupIds": [
-      "q4",
-      "mz-group"
+      "concourse",
+      "fazeshift",
+      "finto",
+      "fullseam",
+      "invopop"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -97322,9 +97722,11 @@
     },
     "profileQuality": 0.85,
     "similarStartupIds": [
-      "billcom",
-      "veem",
-      "melio"
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -97496,9 +97898,11 @@
     },
     "profileQuality": 0.85,
     "similarStartupIds": [
-      "cortex",
-      "canoe",
-      "icapital"
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -97658,9 +98062,11 @@
     },
     "profileQuality": 0.85,
     "similarStartupIds": [
-      "freshbooks",
-      "quickbooks",
-      "wave"
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -97873,8 +98279,10 @@
     "profileQuality": 0.85,
     "similarStartupIds": [
       "truewind",
-      "vic-ai",
-      "taxgpt"
+      "taxgpt",
+      "concourse",
+      "fazeshift",
+      "finto"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -98123,7 +98531,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "algolia",
+      "stagewise",
+      "floot",
+      "interfere",
+      "optimizely"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -98335,7 +98749,9 @@
     "similarStartupIds": [
       "contalink",
       "chipax",
-      "truewind"
+      "truewind",
+      "fuell",
+      "interprime"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -98590,8 +99006,11 @@
     },
     "profileQuality": 0.85,
     "similarStartupIds": [
-      "fleek",
-      "brass"
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -98783,7 +99202,13 @@
       }
     },
     "profileQuality": 0.8,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "algolia",
+      "stagewise",
+      "floot",
+      "interfere",
+      "optimizely"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -99027,7 +99452,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -99206,7 +99637,13 @@
       }
     },
     "profileQuality": 0.8,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "concourse",
+      "fazeshift",
+      "finto",
+      "fullseam",
+      "invopop"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -99407,8 +99844,11 @@
     },
     "profileQuality": 0.8,
     "similarStartupIds": [
-      "khatabook",
-      "okcredit"
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -99616,7 +100056,11 @@
     },
     "profileQuality": 0.85,
     "similarStartupIds": [
-      "abacum"
+      "abacum",
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -99800,7 +100244,13 @@
       }
     },
     "profileQuality": 0.8,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -99979,7 +100429,9 @@
     "similarStartupIds": [
       "truewind",
       "taxgpt",
-      "bluebook"
+      "bluebook",
+      "concourse",
+      "fazeshift"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -100236,7 +100688,10 @@
     "profileQuality": 0.9,
     "similarStartupIds": [
       "abacum",
-      "cashboard"
+      "cashboard",
+      "fazeshift",
+      "finto",
+      "fullseam"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -100421,8 +100876,11 @@
     },
     "profileQuality": 0.8,
     "similarStartupIds": [
-      "karbon",
-      "keeper"
+      "concourse",
+      "fazeshift",
+      "finto",
+      "fullseam",
+      "invopop"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -100645,7 +101103,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -100853,8 +101317,11 @@
     },
     "profileQuality": 0.85,
     "similarStartupIds": [
-      "contazul",
-      "nubox"
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -101037,8 +101504,11 @@
     },
     "profileQuality": 0.8,
     "similarStartupIds": [
-      "zip",
-      "procurify"
+      "concourse",
+      "fazeshift",
+      "finto",
+      "fullseam",
+      "invopop"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -101221,7 +101691,9 @@
     "similarStartupIds": [
       "truewind",
       "combinely",
-      "bluebook"
+      "bluebook",
+      "concourse",
+      "fazeshift"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -101409,7 +101881,11 @@
     },
     "profileQuality": 0.85,
     "similarStartupIds": [
-      "carousel-technologies"
+      "carousel-technologies",
+      "concourse",
+      "fazeshift",
+      "finto",
+      "fullseam"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -101567,8 +102043,11 @@
     },
     "profileQuality": 0.8,
     "similarStartupIds": [
-      "bukuwarung",
-      "khatabook"
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -101777,7 +102256,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "concourse",
+      "fazeshift",
+      "finto",
+      "fullseam",
+      "invopop"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -101949,8 +102434,11 @@
     },
     "profileQuality": 0.8,
     "similarStartupIds": [
-      "ramp",
-      "airbase"
+      "concourse",
+      "fazeshift",
+      "finto",
+      "fullseam",
+      "invopop"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -102143,7 +102631,11 @@
     },
     "profileQuality": 0.85,
     "similarStartupIds": [
-      "silo"
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -102335,7 +102827,11 @@
     },
     "profileQuality": 0.85,
     "similarStartupIds": [
-      "zuora"
+      "concourse",
+      "fazeshift",
+      "finto",
+      "fullseam",
+      "invopop"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -102503,7 +102999,11 @@
     },
     "profileQuality": 0.85,
     "similarStartupIds": [
-      "modern-treasury"
+      "modern-treasury",
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -102720,7 +103220,11 @@
     },
     "profileQuality": 0.9,
     "similarStartupIds": [
-      "bill-com"
+      "concourse",
+      "finto",
+      "fullseam",
+      "invopop",
+      "kinter"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -102917,7 +103421,10 @@
     "profileQuality": 0.85,
     "similarStartupIds": [
       "truewind",
-      "ince"
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -103125,7 +103632,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -103304,7 +103817,10 @@
     "profileQuality": 0.85,
     "similarStartupIds": [
       "truewind",
-      "pilot"
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -103521,8 +104037,11 @@
     },
     "profileQuality": 0.9,
     "similarStartupIds": [
-      "vic-ai",
-      "bill-com"
+      "concourse",
+      "fazeshift",
+      "fullseam",
+      "invopop",
+      "kinter"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -103690,8 +104209,11 @@
     },
     "profileQuality": 0.85,
     "similarStartupIds": [
-      "vector-shift",
-      "fintool"
+      "fintool",
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -103928,8 +104450,11 @@
     },
     "profileQuality": 0.9,
     "similarStartupIds": [
-      "pleo",
-      "spendesk"
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban",
+      "swipe"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -104128,8 +104653,11 @@
     },
     "profileQuality": 0.9,
     "similarStartupIds": [
-      "vic-ai",
-      "bill-com"
+      "concourse",
+      "fazeshift",
+      "finto",
+      "invopop",
+      "kinter"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -104354,7 +104882,11 @@
     },
     "profileQuality": 0.85,
     "similarStartupIds": [
-      "clear"
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -104562,9 +105094,11 @@
     },
     "profileQuality": 0.85,
     "similarStartupIds": [
-      "vector-shift",
       "fira",
-      "fintool"
+      "fintool",
+      "fuell",
+      "interprime",
+      "onshore"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -104733,7 +105267,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "concourse",
+      "fazeshift",
+      "finto",
+      "fullseam",
+      "invopop"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -104939,8 +105479,11 @@
     },
     "profileQuality": 0.9,
     "similarStartupIds": [
-      "brex",
-      "mercury"
+      "fuell",
+      "onshore",
+      "payflow",
+      "soraban",
+      "swipe"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -105133,7 +105676,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "concourse",
+      "fazeshift",
+      "finto",
+      "fullseam",
+      "invopop"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -105322,8 +105871,11 @@
     },
     "profileQuality": 0.9,
     "similarStartupIds": [
-      "avalara",
-      "anrok"
+      "concourse",
+      "fazeshift",
+      "finto",
+      "fullseam",
+      "kinter"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -105499,7 +106051,11 @@
     },
     "profileQuality": 0.85,
     "similarStartupIds": [
-      "trovata"
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -105662,7 +106218,11 @@
     },
     "profileQuality": 0.8,
     "similarStartupIds": [
-      "metronome"
+      "concourse",
+      "fazeshift",
+      "finto",
+      "fullseam",
+      "invopop"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -105866,8 +106426,11 @@
     },
     "profileQuality": 0.9,
     "similarStartupIds": [
-      "vic-ai",
-      "blackline"
+      "concourse",
+      "fazeshift",
+      "finto",
+      "fullseam",
+      "invopop"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -106056,8 +106619,11 @@
     },
     "profileQuality": 0.85,
     "similarStartupIds": [
-      "chargebee",
-      "stripe"
+      "concourse",
+      "fazeshift",
+      "finto",
+      "fullseam",
+      "invopop"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -106227,7 +106793,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -106410,8 +106982,11 @@
     },
     "profileQuality": 0.85,
     "similarStartupIds": [
-      "pigment",
-      "anaplan"
+      "concourse",
+      "fazeshift",
+      "finto",
+      "fullseam",
+      "invopop"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -106598,7 +107173,10 @@
     "profileQuality": 0.85,
     "similarStartupIds": [
       "lago",
-      "stripe"
+      "concourse",
+      "fazeshift",
+      "finto",
+      "fullseam"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -106745,7 +107323,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "concourse",
+      "fazeshift",
+      "finto",
+      "fullseam",
+      "invopop"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -106900,7 +107484,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -107067,7 +107657,13 @@
       }
     },
     "profileQuality": 0.9,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "concourse",
+      "fazeshift",
+      "finto",
+      "fullseam",
+      "invopop"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -107231,8 +107827,11 @@
     },
     "profileQuality": 0.85,
     "similarStartupIds": [
-      "pilot",
-      "truewind"
+      "truewind",
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow"
     ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
@@ -107375,7 +107974,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "concourse",
+      "fazeshift",
+      "finto",
+      "fullseam",
+      "invopop"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -107509,7 +108114,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere",
+      "mio",
+      "martini"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -107673,7 +108284,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -107847,7 +108464,13 @@
       }
     },
     "profileQuality": 0.9,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "payflow",
+      "soraban",
+      "swipe"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -108034,7 +108657,13 @@
       }
     },
     "profileQuality": 0.9,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "soraban",
+      "swipe"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -108177,7 +108806,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -108320,7 +108955,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere",
+      "mio",
+      "martini"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -108455,7 +109096,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -108601,7 +109248,13 @@
       }
     },
     "profileQuality": 0.9,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "concourse",
+      "fazeshift",
+      "finto",
+      "fullseam",
+      "invopop"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -108727,7 +109380,13 @@
       }
     },
     "profileQuality": 0.8,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -108872,7 +109531,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -109022,7 +109687,13 @@
       }
     },
     "profileQuality": 0.9,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "swipe"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -109149,7 +109820,13 @@
       }
     },
     "profileQuality": 0.8,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere",
+      "mio",
+      "martini"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -109304,7 +109981,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -109470,7 +110153,13 @@
       }
     },
     "profileQuality": 0.9,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -109620,7 +110309,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -109768,7 +110463,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -109926,7 +110627,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -110070,7 +110777,13 @@
       }
     },
     "profileQuality": 0.8,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -110223,7 +110936,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -110351,7 +111070,13 @@
       }
     },
     "profileQuality": 0.8,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -110492,7 +111217,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -110633,7 +111364,13 @@
       }
     },
     "profileQuality": 0.8,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -110791,7 +111528,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -110929,7 +111672,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "stagewise",
+      "floot",
+      "interfere",
+      "mio",
+      "martini"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -111060,7 +111809,13 @@
       }
     },
     "profileQuality": 0.8,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -111195,7 +111950,13 @@
       }
     },
     "profileQuality": 0.85,
-    "similarStartupIds": [],
+    "similarStartupIds": [
+      "fuell",
+      "interprime",
+      "onshore",
+      "payflow",
+      "soraban"
+    ],
     "createdBy": "manual-audit",
     "creatorEmail": "audit@system",
     "agentLogs": []
@@ -112305,7 +113066,9 @@
     "similarStartupIds": [
       "anthropic",
       "thinking-machines-lab",
-      "xai"
+      "xai",
+      "caddy",
+      "scale-ai"
     ],
     "agentLogs": [
       {
@@ -113437,8 +114200,10 @@
     },
     "similarStartupIds": [
       "replicate",
-      "together-ai",
-      "fireworks-ai"
+      "caddy",
+      "scale-ai",
+      "anthropic",
+      "arcade-ai"
     ],
     "agentLogs": [
       {
@@ -114654,7 +115419,8 @@
       "openai",
       "anthropic",
       "xai",
-      "scale-ai"
+      "scale-ai",
+      "caddy"
     ],
     "agentLogs": [
       {
@@ -115810,7 +116576,9 @@
     "similarStartupIds": [
       "openai",
       "replicate",
-      "modal"
+      "modal",
+      "caddy",
+      "scale-ai"
     ],
     "agentLogs": [
       {
@@ -117023,7 +117791,8 @@
       "anthropic",
       "openai",
       "replit",
-      "vercel"
+      "vercel",
+      "arcten"
     ],
     "agentLogs": [
       {
@@ -118167,7 +118936,8 @@
       "openai",
       "anthropic",
       "hugging-face",
-      "cursor"
+      "cursor",
+      "caddy"
     ],
     "agentLogs": [
       {
@@ -119227,7 +119997,8 @@
       "openai",
       "anthropic",
       "hugging-face",
-      "together-ai"
+      "caddy",
+      "scale-ai"
     ],
     "agentLogs": [
       {
@@ -120133,8 +120904,9 @@
     "similarStartupIds": [
       "openai",
       "anthropic",
-      "meta-ai",
-      "mistral"
+      "mistral",
+      "caddy",
+      "scale-ai"
     ],
     "agentLogs": [
       {
@@ -121170,7 +121942,8 @@
       "openai",
       "anthropic",
       "xai",
-      "mistral"
+      "mistral",
+      "caddy"
     ],
     "agentLogs": [
       {
@@ -121213,1079 +121986,6 @@
         "type": "synthesis",
         "agent": "Agent-4 (Lead Editor & Compiler)",
         "message": "Drafted full startup profile: Cerebras Systems develops 8 product lines with 4 competitors and 5 leadership entries.",
-        "timestamp": "2026-09-04T00:01:30.000Z"
-      },
-      {
-        "type": "system",
-        "agent": "System Orchestrator",
-        "message": "Startup wiki compiler completed successfully. Saved to database ledger.",
-        "timestamp": "2026-09-04T00:01:35.000Z"
-      }
-    ]
-  },
-  {
-    "id": "cognition",
-    "name": "Cognition (Devin)",
-    "industry": "AI / Developer Tools",
-    "schemaVersion": 1,
-    "tagline": "The company behind Devin - the autonomous software engineer - and the Windsurf agentic IDE",
-    "elevatorPitch": "Cognition is the AI software-engineering company that shipped Devin (the first autonomous 'AI software engineer'), acquired Codeium's agentic IDE Windsurf in July 2025, and rode the AI-coding boom to ~$492M ARR within a year. Founded in 2023 by competitive-programming champion Scott Wu with CTO Steven Hao and Walden Yan, the company's flagship is Devin - which by 2026 writes more than 90% of Cognition's own code - alongside Windsurf, DeepWiki, Devin CLI, Devin Desktop, and Devin Fusion. Cognition raised a $1B+ Series D at ~$26B post-money in May 2026 (Lux, General Catalyst, 8VC), was in reported acquisition talks above $40B in August 2026, and counts Goldman Sachs, Mercedes-Benz, NASA, Citi, NVIDIA, and the US Army as clients, with FedRAMP High accreditation in process for government work.",
-    "logoEmoji": "🐍",
-    "websiteUrl": "https://cognition.ai",
-    "foundedYear": "2023",
-    "location": "New York City, NY",
-    "founders": [
-      "Scott Wu",
-      "Steven Hao",
-      "Walden Yan"
-    ],
-    "lastUpdated": "2026-09-04T00:00:00.000Z",
-    "profile": {
-      "header": {
-        "logo": "🐍",
-        "name": "Cognition (Devin / Windsurf)",
-        "tagline": "The company behind Devin - the autonomous software engineer - and the Windsurf agentic IDE",
-        "foundedYear": "2023",
-        "hq": "New York City, NY",
-        "employeeCount": "~600-800 combined (Devin + Windsurf teams, 2026 est.)",
-        "website": "https://cognition.ai",
-        "stage": "Series D $1B+ at ~$26B post (May 2026); reported $40B+ talks (Aug 2026)"
-      },
-      "theTake": "Cognition is the purest revenue proof in the AI-coding wave: ARR exploded from ~$37M to ~$492M in twelve months, powered by Devin's enterprise autonomous-engineer product and the Windsurf acquisition (which brought $82M+ ARR and 350+ enterprises at the ~$250M reported price). The moat is compounding dogfooding - Devin writes >90% of the company's own code, and every shipped line makes the model better. The bull case: a $26B round, >$40B acquisition chatter, FedRAMP High in-process (US Army), and a lineup of Goldman, Mercedes, NASA, Citi, and NVIDIA logos. The bear case: agentic-IDEs is a brutal, winner-take-most market now run by hyperscalers and SpaceXAI's Cursor (~$60B), margins compress as models commoditize, and a reported S-1/IPO or the $40B+ trade could put the founder-led narrative under a microscope.",
-      "quickStats": [
-        {
-          "label": "Latest Valuation",
-          "value": "~$26B post (Series D May 2026); reported $40B+ talks (Aug 2026)",
-          "verified": true
-        },
-        {
-          "label": "Total Funding Raised",
-          "value": "$1B+ Series D + prior rounds (~$500M incl. $175M Series B)",
-          "verified": true
-        },
-        {
-          "label": "ARR (tracked)",
-          "value": "$37M -> $492M in 12 months (company-reported)",
-          "verified": true
-        },
-        {
-          "label": "Self-Written Code",
-          "value": ">90% of Cognition's own code written by Devin",
-          "verified": true
-        },
-        {
-          "label": "Enterprise Installs",
-          "value": "350+ enterprises via Windsurf + Devin enterprise",
-          "verified": true
-        },
-        {
-          "label": "Flagship Products",
-          "value": "Devin, Devin CLI, Devin Desktop, Devin Fusion, Windsurf, DeepWiki",
-          "verified": true
-        }
-      ],
-      "about": "Cognition is an AI software-engineering company founded in 2023 by Scott Wu (CEO), Steven Hao (CTO), and Walden Yan, headquartered in New York. It debuted Devin in March 2024 as the first autonomous software engineer (SWE-bench record), moved to aggressive pricing with Devin 2.0 in April 2025 ($20/mo entry vs $500/mo originally), and in July 2025 acquired Codeium's agentic IDE Windsurf (reported ~$250M, ~$82M ARR, 350+ enterprises). The product line now spans Devin (independent-engineer tiered), Devin CLI (April 2026), Devin Desktop (June 2026), Devin Fusion (June 2026), Windsurf, and DeepWiki (auto-generated code docs). Cognition claims Devin writes over 90% of its own code and lists Goldman Sachs, Mercedes-Benz, NASA, Citi, NVIDIA, and the US Army among customers, with FedRAMP High accreditation in process (July 2026). It raised a $1B+ Series D at ~$26B post-money in May 2026 (Lux Capital, General Catalyst, 8VC) and was in reported acquisition talks above $40B in August 2026. Russell Kaplan has served as President since August 2024. Our audit found no evidence for a 'Devin 3.0 / Codemerge' product - the roadmap in public materials stops cleanly at Fusion and Desktop.",
-      "latestSignal": [
-        {
-          "headline": "Cognition in reported acquisition talks valuing it above $40B",
-          "abstract": "August 12 2026 reporting put the company in acquisition discussions above $40B, months after its $26B Series D - a sign entrench next-generation AI coding as the console war of AI.",
-          "publisher": "Press",
-          "date": "2026-08-12",
-          "url": ""
-        },
-        {
-          "headline": "Series D $1B+ at ~$26B post-money",
-          "abstract": "May 27 2026: Lux Capital, General Catalyst, and 8VC anchor a round that caps the 12-month ARR explosion at $492M with Devin dogfooding >90% of internal code.",
-          "publisher": "Press",
-          "date": "2026-05-27",
-          "url": ""
-        },
-        {
-          "headline": "Devin Desktop and Devin Fusion launch",
-          "abstract": "June 2026: Devin Desktop brings the autonomous engineer to a local-first Devin IDE/XAM; Devin Fusion ships multi-agent context merging for long-running releases.",
-          "publisher": "Cognition",
-          "date": "2026-06",
-          "url": "https://cognition.ai"
-        },
-        {
-          "headline": "US Army customer with FedRAMP High accreditation in process",
-          "abstract": "Government dealmaking accelerates; Goldman Sachs, Mercedes-Benz, NASA, Citi, and NVIDIA anchor the enterprise roster.",
-          "publisher": "Press / Cognition",
-          "date": "2026-07",
-          "url": ""
-        }
-      ],
-      "fundingRounds": [
-        {
-          "date": "2023-10",
-          "roundType": "Seed",
-          "amount": "~$2.5M (publicly unreported)",
-          "leadInvestors": "Angels + foundation",
-          "valuationAtRound": "Early-stage",
-          "sourceUrl": ""
-        },
-        {
-          "date": "2024-02",
-          "roundType": "Series A",
-          "amount": "$21M",
-          "leadInvestors": "Khosla Ventures",
-          "valuationAtRound": "~$100M (reported)",
-          "sourceUrl": ""
-        },
-        {
-          "date": "2024-07",
-          "roundType": "Series B",
-          "amount": "$175M",
-          "leadInvestors": "a16z, Founders Fund, Benchmark",
-          "valuationAtRound": "~$2B post",
-          "sourceUrl": ""
-        },
-        {
-          "date": "2025-07-14",
-          "roundType": "M&A: Windsurf (Codeium)",
-          "amount": "Reported ~$250M all-stock/cash",
-          "leadInvestors": "Acquisition",
-          "valuationAtRound": "N/A",
-          "sourceUrl": ""
-        },
-        {
-          "date": "2026-05-27",
-          "roundType": "Series D",
-          "amount": "$1B+",
-          "leadInvestors": "Lux Capital, General Catalyst, 8VC",
-          "valuationAtRound": "~$25B pre / ~$26B post",
-          "sourceUrl": ""
-        }
-      ],
-      "valuationHistory": [
-        {
-          "round": "Series A",
-          "valuation": "~$100M (reported)",
-          "date": "2024-02"
-        },
-        {
-          "round": "Series B",
-          "valuation": "~$2B post",
-          "date": "2024-07"
-        },
-        {
-          "round": "Series D",
-          "valuation": "~$25B pre / ~$26B post",
-          "date": "2026-05-27"
-        },
-        {
-          "round": "Acquisition talks (reported)",
-          "valuation": "$40B+ (discussions)",
-          "date": "2026-08-12"
-        }
-      ],
-      "keyFinancialMetrics": {
-        "grossMargin": "Not disclosed; software/agent-centric SaaS (high-margin narrative)",
-        "ltvCac": "Not disclosed",
-        "paybackPeriod": "Not disclosed",
-        "arr": "$37M -> ~$492M in 12 months (company-reported); Windsurf brought ~$82M ARR at acquisition"
-      },
-      "revenueStatus": {
-        "text": "Cognition reports ARR climbing from ~$37M to ~$492M in twelve months (2025-2026), driven by Devin's tiered enterprise rollout and the Windsurf installed base ($82M+ ARR, 350+ enterprises at close). The $40B+ August talks and an S-1-leak narrative imply real gross-revenue velocity, but details on attach rates, seat vs usage mix, and churn are not independently audited. Bull math: if even half of reported ARR is recurring enterprise spend, Cognition is the fastest-growing all-in-code-AI company of the era. Bear caveats: consumer-team ARPU (Devin $20/mo tier), a consolidating market with Cursor at ~$60B, and no public filings on gross/net retention.",
-        "sourced": true,
-        "source": "https://cognition.ai"
-      },
-      "capTableSummary": [
-        {
-          "investor": "Founders (Scott Wu / Steven Hao / Walden Yan)",
-          "tier": "Tier 1",
-          "notes": "Founder-led entity; strict control documented in funding stories"
-        },
-        {
-          "investor": "Lux Capital / General Catalyst / 8VC (Series D)",
-          "tier": "Tier 1",
-          "notes": "Anchored the May 2026 $1B+ round"
-        },
-        {
-          "investor": "a16z / Founders Fund / Benchmark (Series B)",
-          "tier": "Tier 1",
-          "notes": "2024 Series B ($175M) - largely rolled over"
-        },
-        {
-          "investor": "Khosla Ventures / angels (early)",
-          "tier": "Tier 2",
-          "notes": "Seed and Series A participation"
-        },
-        {
-          "investor": "Codeium/Windsurf shareholders",
-          "tier": "Tier 2",
-          "notes": "Converted into Cognition in the ~$250M acquisition"
-        }
-      ],
-      "investorCards": [
-        {
-          "firmName": "Lux Capital",
-          "tier": "Tier 1",
-          "roundsParticipated": [
-            "Series D"
-          ],
-          "totalEstimatedCheck": "Hundreds of $M",
-          "fundStageFocus": "Deep Tech Growth",
-          "profileUrl": ""
-        },
-        {
-          "firmName": "General Catalyst",
-          "tier": "Tier 1",
-          "roundsParticipated": [
-            "Series D"
-          ],
-          "totalEstimatedCheck": "Hundreds of $M",
-          "fundStageFocus": "Multi-stage",
-          "profileUrl": ""
-        },
-        {
-          "firmName": "8VC",
-          "tier": "Tier 1",
-          "roundsParticipated": [
-            "Series D"
-          ],
-          "totalEstimatedCheck": "Hundreds of $M",
-          "fundStageFocus": "Late/Next-gen",
-          "profileUrl": ""
-        },
-        {
-          "firmName": "a16z / Founders Fund / Benchmark",
-          "tier": "Tier 1",
-          "roundsParticipated": [
-            "Series B"
-          ],
-          "totalEstimatedCheck": "$175M round",
-          "fundStageFocus": "Multi-stage",
-          "profileUrl": ""
-        }
-      ],
-      "roundByRound": [
-        {
-          "round": "Series A (2024)",
-          "investors": [
-            {
-              "name": "Khosla Ventures",
-              "role": "Lead"
-            }
-          ]
-        },
-        {
-          "round": "Series B (2024)",
-          "investors": [
-            {
-              "name": "a16z",
-              "role": "Co-Lead"
-            },
-            {
-              "name": "Founders Fund",
-              "role": "Co-Lead"
-            },
-            {
-              "name": "Benchmark",
-              "role": "Participant"
-            }
-          ]
-        },
-        {
-          "round": "Windsurf M&A (2025)",
-          "investors": [
-            {
-              "name": "Codeium shareholders",
-              "role": "Acquired"
-            }
-          ]
-        },
-        {
-          "round": "Series D (2026)",
-          "investors": [
-            {
-              "name": "Lux Capital",
-              "role": "Lead"
-            },
-            {
-              "name": "General Catalyst",
-              "role": "Co-Lead"
-            },
-            {
-              "name": "8VC",
-              "role": "Participant"
-            }
-          ]
-        }
-      ],
-      "notableAngels": [
-        {
-          "name": "Scott Wu",
-          "background": "Founder & CEO; coding-olympiad champion; drives Devin vision",
-          "linkedInUrl": ""
-        },
-        {
-          "name": "Russell Kaplan",
-          "background": "President (Aug 2024); ex-Resident AI science lead; oversees strategy",
-          "linkedInUrl": ""
-        }
-      ],
-      "products": [
-        {
-          "name": "Devin",
-          "description": "The autonomous software engineer: plans, writes, tests, and ships code end-to-end from tickets.",
-          "category": "Agent Platform",
-          "deploymentStatus": "Generally Available",
-          "longDescription": "Tiered at $20/$100/$500 per seat; enterprise plans; independently authoring >90% of Cognition's own code according to the company; handles tasks in GitHub, Jira, Slack, Linear, and CI.",
-          "keySpecs": "Github/Jira/Slack/Linear/CI native",
-          "knownCustomers": [
-            "Goldman Sachs",
-            "Mercedes-Benz",
-            "NASA",
-            "Citi",
-            "NVIDIA",
-            "US Army"
-          ],
-          "differentiators": "Truly end-to-end shippable engineering"
-        },
-        {
-          "name": "Devin 2.0",
-          "description": "2025 relaunch: pricing dropped $500->$20 base with assistants, chat, and deeper repo context.",
-          "category": "Agent Platform",
-          "deploymentStatus": "Generally Available",
-          "longDescription": "The product that opened Devin to individuals and mid-market teams after the exclusive $500 tier era.",
-          "keySpecs": "$20/$100/$500 tiers",
-          "knownCustomers": [
-            "Developers",
-            "SMB teams"
-          ],
-          "differentiators": "Accessible autonomous engineering"
-        },
-        {
-          "name": "Devin CLI",
-          "description": "Terminal-native Devin for coders who live in the shell (April 2026).",
-          "category": "Developer Tools",
-          "deploymentStatus": "Generally Available",
-          "longDescription": "Brings autonomous-engineer capability to existing editor-agnostic workflows.",
-          "keySpecs": "CLI; repo-aware",
-          "knownCustomers": [
-            "Individual developers",
-            "teams"
-          ],
-          "differentiators": "Shell-native Devin"
-        },
-        {
-          "name": "Devin Desktop",
-          "description": "Local-first Devin workspace with file-level collaboration and persistent sessions (June 2026).",
-          "category": "Developer Tools",
-          "deploymentStatus": "Generally Available",
-          "longDescription": "Answers vs-code-assistant fatigue by giving Devin its own desktop surface with audit streams.",
-          "keySpecs": "Desktop native; audit log",
-          "knownCustomers": [
-            "Enterprise eng",
-            "security teams"
-          ],
-          "differentiators": "Auditable local agent workspace"
-        },
-        {
-          "name": "Devin Fusion",
-          "description": "Multi-task context merging for long-running releases and cross-repo changes (June 2026).",
-          "category": "Agent Platform",
-          "deploymentStatus": "Generally Available",
-          "longDescription": "Chains many Devin tasks with merged context; designed for epic-sized engineering programs.",
-          "keySpecs": "Context-chain merging",
-          "knownCustomers": [
-            "Enterprise eng orgs"
-          ],
-          "differentiators": "Scale beyond single-task agents"
-        },
-        {
-          "name": "Windsurf",
-          "description": "Agentic IDE acquired from Codeium (July 2025); powerful tab-agent + herald-style in-editor AI.",
-          "category": "Agentic IDE",
-          "deploymentStatus": "Generally Available",
-          "longDescription": "~$82M ARR, 350+ enterprises at close; the IDE front-end for Cognition's coding-AI flywheel.",
-          "keySpecs": "IDE; agentic autocomplete",
-          "knownCustomers": [
-            "350+ enterprises incl financial & cloud"
-          ],
-          "differentiators": "Cursor-comparable IDE at bundle price"
-        },
-        {
-          "name": "DeepWiki",
-          "description": "Auto-generates browsable team wikis and code docs from repositories.",
-          "category": "Developer Tools",
-          "deploymentStatus": "Generally Available",
-          "longDescription": "Documentation flywheel that turns any repo into a navigable, LLM-queryable knowledge base.",
-          "keySpecs": "Repo-to-wiki",
-          "knownCustomers": [
-            "Open-source repos",
-            "enterprises"
-          ],
-          "differentiators": "Zero-config docs"
-        },
-        {
-          "name": "Devin for Government / FedRAMP",
-          "description": "FedRAMP High accreditation path for US federal deployments (in process July 2026).",
-          "category": "Government",
-          "deploymentStatus": "In Process",
-          "longDescription": "US Army customer with compliant deployment; accreditation review ongoing.",
-          "keySpecs": "FedRAMP High",
-          "knownCustomers": [
-            "US Army"
-          ],
-          "differentiators": "Only agentic-eng with federal pipeline"
-        }
-      ],
-      "pricingModel": "Devin: $20/mo (individual), $100/mo (team seat), $500/mo (org/advanced) with annual billing discounts and enterprise custom plans; Windsurf bundled or standalone seats; DeepWiki seeded free with paid repo tiers and enterprise. Mix of seat-based SaaS and token/usage-based consumption reports.",
-      "integrationEcosystem": [
-        "GitHub / GitLab / Bitbucket pull-request flow",
-        "Jira, Linear, Asana (ticket intake)",
-        "Slack (task summaries, approvals)",
-        "CI pipelines (Jenkins, GH Actions)",
-        "FedRAMP / government integrations (in process)",
-        "Codeium/Windsurf framework compatibility"
-      ],
-      "techStack": [
-        {
-          "category": "Platform",
-          "technologies": [
-            "Cloud agent runners",
-            "repo-context indexing",
-            "dockerized sandbox execution",
-            "audit/streaming tooling"
-          ],
-          "plainEnglishExplanation": "Agents run in containerized workspaces with full task context"
-        },
-        {
-          "category": "Models",
-          "technologies": [
-            "Mixed frontier LLM routing (frontier + open models)",
-            "SWE-bench-style eval harness",
-            "synthetic data pipelines"
-          ],
-          "plainEnglishExplanation": "Routes across the best available models and improves via evaluation"
-        },
-        {
-          "category": "Experience Layers",
-          "technologies": [
-            "CLI / Desktop / IDE extensions",
-            "DeepWiki RAG",
-            "Fusion context merging",
-            "Windsurf agentic editor"
-          ],
-          "plainEnglishExplanation": "Multiple surfaces all pointing at one autonomous-engineer core"
-        }
-      ],
-      "proprietaryTech": [
-        {
-          "name": "Autonomous Engineering Loop",
-          "description": "Planning-execution-verification loop that runs Devin across tickets, pushes PRs, and fixes CI without a human in the loop.",
-          "category": "Agents",
-          "keySpecs": "End-to-end shippable",
-          "differentiators": "Production-grade autonomy",
-          "plainEnglishExplanation": "Devin can own a full feature from ticket to merged PR"
-        },
-        {
-          "name": "Fusion Context Merging",
-          "description": "Chains and merges context across many tasks for epic-scale programs (2026).",
-          "category": "Agents",
-          "keySpecs": "Cross-repo context",
-          "differentiators": "Scale beyond single-task",
-          "plainEnglishExplanation": "A way to run giant multi-PR programs coherently"
-        },
-        {
-          "name": "Repo-Context Index (DeepWiki)",
-          "description": "Ballastized auto-generated wiki/RAG over arbitrary repositories.",
-          "category": "Data",
-          "keySpecs": "Repo-to-knowledge-base",
-          "differentiators": "Zero-config developer docs",
-          "plainEnglishExplanation": "Turns any repo into an LLM-queryable knowledge base"
-        },
-        {
-          "name": "Dogfooding Flywheel",
-          "description": ">90% of Cognition's own code written by Devin - a self-improving data loop no pure-IDE rival can match per company claims.",
-          "category": "Data",
-          "keySpecs": ">90% self-written code",
-          "differentiators": "Cumulative agent training signal",
-          "plainEnglishExplanation": "Every released feature trains the model on its own output"
-        }
-      ],
-      "coreIP": {
-        "patents": [],
-        "proprietarySystems": [
-          "Devin agent platform",
-          "Devin CLI / Desktop / Fusion",
-          "Windsurf IDE",
-          "DeepWiki",
-          "SWE-bench-class eval harness",
-          "sandbox executor + audit logging"
-        ],
-        "keyClaims": [
-          ">90% of own code written by Devin",
-          "$37M -> $492M ARR in 12 months",
-          "SWE-bench record at Devin launch (2024)",
-          "350+ enterprises across Windsurf"
-        ]
-      },
-      "differentiationFlags": {
-        "technicallyNovel": [
-          "End-to-end autonomous engineering loop",
-          "Fusion multi-task context merging",
-          "DeepWiki zero-config RAG",
-          "Dogfooding data flywheel"
-        ],
-        "commerciallyPositioned": [
-          "FedRAMP High government entry (US Army)",
-          "Goldman/Mercedes/NASA/Citi/NVIDIA logos",
-          "$26B Series D / $40B+ talk",
-          "Windsurf IDE distribution ATM"
-        ]
-      },
-      "marketSize": {
-        "tam": "Global AI software-development market (AI coding agents + agentic IDEs, multi-$100B potential by mid-2030s)",
-        "sam": "AI developer tools + autonomous engineering for enterprises, mid-market, and government",
-        "som": "~$492M ARR (company-reported calendar 2026)"
-      },
-      "marketDrivers": [
-        "Enterprise developer-scarcity: agents as force multiplier",
-        "Agentic IDE consolidation (Cursor ~$60B, AWS/Google/Meta entries)",
-        "Government IT modernization with FedRAMP-enabled vendor requirements",
-        "Every fractional-engineer saving lobbying the CFO",
-        "SWE-bench-style benchmarks proving autonomy"
-      ],
-      "competitiveMatrix": [
-        {
-          "name": "Cursor (SpaceXAI)",
-          "type": "Direct Competitor",
-          "funding": "~$60B acquired by SpaceX/xAI (2026)",
-          "headcount": "N/A",
-          "keyDifferentiator": "The default agentic IDE; ~$1B+ ARR scale; OpenAI-SpaceX tie-ins",
-          "moatSummary": "Distribution + momo ecosystem"
-        },
-        {
-          "name": "GitHub Copilot / OpenAI Codex",
-          "type": "Direct Competitor",
-          "funding": "Microsoft/OpenAI",
-          "headcount": "N/A",
-          "keyDifferentiator": "Codex agent + Copilot IDE integration across the largest dev base",
-          "moatSummary": "Access + GitHub distribution"
-        },
-        {
-          "name": "Replit / Sourcegraph Amp / Others",
-          "type": "Indirect Competitors",
-          "funding": "Various",
-          "headcount": "N/A",
-          "keyDifferentiator": "Agent builders & ambient IDEs racing on the autonomy curve",
-          "moatSummary": "Niche AGI workflows"
-        },
-        {
-          "name": "Anthropic Claude Code / Google Jules",
-          "type": "Model-backed Rivals",
-          "funding": "Anthropic - $350B; Alphabet",
-          "headcount": "N/A",
-          "keyDifferentiator": "Frontier models tuned for coding agents; Google's storage-scale dev surface",
-          "moatSummary": "Frontier-model durability"
-        }
-      ],
-      "riskRegister": [
-        {
-          "category": "Market Consolidation",
-          "description": "Cursor at ~$60B, Codex inside Copilot, AWS/Google/Meta entries - agentic IDE market is winner-take-most",
-          "mitigation": "Autonomous-engineer differentiation + government pipeline",
-          "severity": "High",
-          "confidence": "High"
-        },
-        {
-          "category": "Model Commoditization",
-          "description": "Frontier models (Claude, GPT, Grok) now ship first-party coding agents, removing raw-model advantage",
-          "mitigation": "Proprietary orchestration, data flywheel, DeepWiki",
-          "severity": "High",
-          "confidence": "Medium"
-        },
-        {
-          "category": "Churn / Net Retention",
-          "description": "No public filings on retention; $20 consumer tier attracts low-value, high-churn seats",
-          "mitigation": "Enterprise contracts, FedRAMP stickiness",
-          "severity": "Medium",
-          "confidence": "Medium"
-        },
-        {
-          "category": "Acquisition/IPO Overhang",
-          "description": "$40B+ talk and S-1 leaks could compress timelines or distract founder-led execution",
-          "mitigation": "Independent Series D cushion",
-          "severity": "Medium",
-          "confidence": "Medium"
-        },
-        {
-          "category": "Trust / Autonomy Blowups",
-          "description": "Autonomous agents shipping bad PRs or exposing secrets could poison enterprise trust",
-          "mitigation": "Audit logs, sandbox exec, human-in-the-loop tiers",
-          "severity": "Medium",
-          "confidence": "Medium"
-        }
-      ],
-      "regulatoryEnvironment": {
-        "relevantLaws": [
-          "FedRAMP / FISMA for federal deployments",
-          "EU AI Act (agentic + GPAI transparency)",
-          "SOC 2 / ISO 27001 (enterprise security baselines)",
-          "Data protection (GDPR, CCPL) for code data"
-        ],
-        "oversightBodies": [
-          "FedRAMP PMO (accreditation in process)",
-          "US CISA / federal procurement",
-          "EU AI Office",
-          "Enterprise infosec review boards"
-        ],
-        "pendingLegislation": [
-          "EU AI Act agent restriction debates",
-          "Federal AI-procurement mandates favoring FedRAMP-ready vendors"
-        ],
-        "notes": "The US Army engagement with FedRAMP High in-process (July 2026) makes Cognition one of the first agentic-engineering vendors with a federal pipeline; enterprise infosec (Goldman, Citi) treats repo-access, secrets, and audit as baseline requirements."
-      },
-      "leadership": [
-        {
-          "name": "Scott Wu",
-          "title": "Founder & CEO",
-          "initials": "SW",
-          "background": "Former competitive-programming champion (US team); ex-Together/... background in applied AI; vision holder",
-          "linkedInUrl": ""
-        },
-        {
-          "name": "Steven Hao",
-          "title": "Co-Founder & CTO",
-          "initials": "SH",
-          "background": "Systems engineer; architect of Devin's agent runtime",
-          "linkedInUrl": ""
-        },
-        {
-          "name": "Walden Yan",
-          "title": "Co-Founder (Engineering/Post-Harvard)",
-          "initials": "WY",
-          "background": "Scaled early Devin and infra",
-          "linkedInUrl": ""
-        },
-        {
-          "name": "Russell Kaplan",
-          "title": "President (since Aug 2024)",
-          "initials": "RK",
-          "background": "Ex-Google research; drives strategy, product, ops",
-          "linkedInUrl": ""
-        },
-        {
-          "name": "Neal Khosla",
-          "title": "Chief Revenue Officer (CRO)",
-          "initials": "NK",
-          "background": "Ex-Citus co-founder/exec; enterprise go-to-market",
-          "linkedInUrl": ""
-        }
-      ],
-      "boardOfDirectors": [
-        {
-          "name": "Scott Wu",
-          "title": "Chairman & CEO",
-          "affiliation": "Cognition",
-          "isInvestorSeat": true
-        },
-        {
-          "name": "General Catalyst partner",
-          "title": "Director",
-          "affiliation": "General Catalyst",
-          "isInvestorSeat": true
-        },
-        {
-          "name": "Lux Capital partner",
-          "title": "Director",
-          "affiliation": "Lux Capital",
-          "isInvestorSeat": true
-        },
-        {
-          "name": "Russell Kaplan",
-          "title": "Director / President",
-          "affiliation": "Cognition",
-          "isInvestorSeat": false
-        }
-      ],
-      "keyHiresDepartures": {
-        "notableHires": [
-          {
-            "name": "Enterprise/government sales leadership post-D-series",
-            "title": "GTM",
-            "date": "2026",
-            "previousCompany": "Security/finance SaaS"
-          },
-          {
-            "name": "FedRAMP compliance officers",
-            "title": "Compliance",
-            "date": "2026",
-            "previousCompany": "GovTech"
-          },
-          {
-            "name": "DeepWiki/Windsurf integration leads",
-            "title": "Engineering",
-            "date": "2025",
-            "previousCompany": "Codeium"
-          }
-        ],
-        "notableDepartures": [
-          {
-            "name": "Codeium-origin exec team integration",
-            "title": "Leadership integration",
-            "date": "2025-2026",
-            "previousCompany": "Windsurf/Codeium"
-          }
-        ]
-      },
-      "orgSizeByFunction": [
-        {
-          "function": "Research & Agent Core",
-          "percentage": "~30%"
-        },
-        {
-          "function": "Product Engineering (Devin/Windsurf)",
-          "percentage": "~30%"
-        },
-        {
-          "function": "GTM / Sales / CS",
-          "percentage": "~25%"
-        },
-        {
-          "function": "Ops / Compliance / Admin",
-          "percentage": "~15%"
-        }
-      ],
-      "gtmMotion": "Top-down enterprise landed with Devin's autonomous engineer and expanded via Windsurf IDE (350+ enterprises acquired in), backed by a cheap self-serve Devin tier to feed usage data. The federal channel (US Army, FedRAMP High in-process) is the 2026 wedge, and the >90% dogfooding claim is the marketing message that wins skeptical engineering CTOs. Consumption/seat hybrid pricing lowers CAC; enterprise logos and $40B+ talk do the closing.",
-      "targetCustomerSegments": [
-        {
-          "segment": "Enterprise engineering orgs",
-          "tags": [
-            "Goldman",
-            "Citi",
-            "Mercedes",
-            "NVIDIA"
-          ]
-        },
-        {
-          "segment": "Government / Defense",
-          "tags": [
-            "US Army",
-            "FedRAMP High"
-          ]
-        },
-        {
-          "segment": "Mid-market & SMB teams",
-          "tags": [
-            "Devin $20-100 tiers",
-            "Windsurf"
-          ]
-        },
-        {
-          "segment": "Individual developers",
-          "tags": [
-            "Devin CLI",
-            "Desktop",
-            "DeepWiki"
-          ]
-        }
-      ],
-      "distributionChannels": [
-        "Self-serve Devin tiers (individual/SMB)",
-        "Enterprise direct sales + SE organization",
-        "Windsurf IDE distribution and bundles",
-        "Federal procurement (FedRAMP marketplace)",
-        "DeepWiki as free repo-level acquisition funnel"
-      ],
-      "salesCycleSignal": {
-        "estimatedCycleLength": "Self-serve (hours); SMB (weeks); enterprise (1-6 months); federal (6-18 months)",
-        "dealSizeRange": "$20/mo individual to $100K-$1M+ annual enterprise and federal contracts"
-      },
-      "knownCustomers": [
-        {
-          "name": "Goldman Sachs",
-          "description": "Enterprise Devin deployment in financial engineering workflows",
-          "isPublic": true
-        },
-        {
-          "name": "Mercedes-Benz",
-          "description": "Automotive engineering use of Devin/Windsurf",
-          "isPublic": true
-        },
-        {
-          "name": "NASA",
-          "description": "Aerospace software workflows",
-          "isPublic": true
-        },
-        {
-          "name": "Citi",
-          "description": "Banking technology usage",
-          "isPublic": true
-        },
-        {
-          "name": "NVIDIA",
-          "description": "GPU/AI software workflows",
-          "isPublic": true
-        },
-        {
-          "name": "US Army",
-          "description": "Federal customer; FedRAMP High accreditation in process",
-          "isPublic": true
-        }
-      ],
-      "partnershipEcosystem": [
-        {
-          "partner": "Windsurf / Codeium",
-          "type": "Acquired Product",
-          "description": "IDE distribution + 350 enterprises + ~$82M ARR at close"
-        },
-        {
-          "partner": "GitHub / GitLab / Jira / Linear / Slack",
-          "type": "Platform Integrations",
-          "description": "Where Devin executes - core workflow surface"
-        },
-        {
-          "partner": "Lux / General Catalyst / 8VC",
-          "type": "Investors",
-          "description": "Series D $1B+ capital + GTM network"
-        },
-        {
-          "partner": "FedRAMP ecosystem",
-          "type": "Government",
-          "description": "FedRAMP High accreditation path for federal sales"
-        }
-      ],
-      "timeline": [
-        {
-          "date": "2023",
-          "event": "Company Founded",
-          "description": "Scott Wu, Steven Hao, Walden Yan found Cognition in New York",
-          "sourceUrl": "",
-          "category": "Founding"
-        },
-        {
-          "date": "2024-03-12",
-          "event": "Devin 1.0 Launched",
-          "description": "First autonomous AI software engineer; records SWE-bench",
-          "sourceUrl": "",
-          "category": "Product"
-        },
-        {
-          "date": "2024-07",
-          "event": "Series B $175M",
-          "description": "a16z, Founders Fund, Benchmark at ~$2B post",
-          "sourceUrl": "",
-          "category": "Funding"
-        },
-        {
-          "date": "2024-08",
-          "event": "Russell Kaplan President",
-          "description": "Ex-Google research scientist named President",
-          "sourceUrl": "",
-          "category": "Leadership"
-        },
-        {
-          "date": "2025-04-03",
-          "event": "Devin 2.0",
-          "description": "Pricing $500 -> $20/mo base; assistants, chat, deeper repo context",
-          "sourceUrl": "",
-          "category": "Product"
-        },
-        {
-          "date": "2025-07-14",
-          "event": "Windsurf Acquired",
-          "description": "Codeium's agentic IDE at reported ~$250M; ~$82M ARR; 350+ enterprises",
-          "sourceUrl": "",
-          "category": "M&A"
-        },
-        {
-          "date": "2026-04",
-          "event": "Devin CLI",
-          "description": "Terminal-native Devin",
-          "sourceUrl": "https://cognition.ai",
-          "category": "Product"
-        },
-        {
-          "date": "2026-05-27",
-          "event": "Series D $1B+",
-          "description": "Lux, General Catalyst, 8VC at ~$25B pre / ~$26B post",
-          "sourceUrl": "",
-          "category": "Funding"
-        },
-        {
-          "date": "2026-06",
-          "event": "Devin Desktop + Fusion",
-          "description": "Local-first desktop workspace; multi-task context merging",
-          "sourceUrl": "https://cognition.ai",
-          "category": "Product"
-        },
-        {
-          "date": "2026-07",
-          "event": "FedRAMP High In Process",
-          "description": "US Army customer; government accreditation underway",
-          "sourceUrl": "",
-          "category": "Government"
-        },
-        {
-          "date": "2026-08-12",
-          "event": "$40B+ Talks Reported",
-          "description": "Acquisition discussions above $40B per press",
-          "sourceUrl": "",
-          "category": "M&A"
-        }
-      ],
-      "news": [
-        {
-          "headline": "Cognition in talks above $40B valuation for acquisition",
-          "source": "Press",
-          "date": "2026-08-12",
-          "summary": "Discussions months after $26B Series D signal strategic buyer interest in agentic engineering.",
-          "url": "",
-          "categories": [
-            "M&A"
-          ],
-          "isUnverified": true
-        },
-        {
-          "headline": "Cognition raises $1B+ Series D at ~$26B post",
-          "source": "Press",
-          "date": "2026-05-27",
-          "summary": "Lux, General Catalyst, and 8VC anchor the round capping a 12-month ARR jump to ~$492M.",
-          "url": "",
-          "categories": [
-            "Funding"
-          ],
-          "isUnverified": false
-        },
-        {
-          "headline": "Cognition launches Devin Desktop and Devin Fusion",
-          "source": "Cognition",
-          "date": "2026-06",
-          "summary": "Desktop native workspace and multi-task context merging extend Devin beyond chat.",
-          "url": "https://cognition.ai",
-          "categories": [
-            "Product"
-          ],
-          "isUnverified": false
-        },
-        {
-          "headline": "Cognition acquires Windsurf from Codeium",
-          "source": "TechCrunch / press",
-          "date": "2025-07-14",
-          "summary": "Reported ~$250M; ~$82M ARR and 350+ enterprises joined the Devin arsenal.",
-          "url": "",
-          "categories": [
-            "M&A"
-          ],
-          "isUnverified": false
-        },
-        {
-          "headline": "Devin 2.0 launches at $20/mo",
-          "source": "Cognition",
-          "date": "2025-04-03",
-          "summary": "Massive price cut vs $500/seat era opens autonomous engineering to individuals and SMBs.",
-          "url": "",
-          "categories": [
-            "Product"
-          ],
-          "isUnverified": false
-        }
-      ],
-      "sources": [
-        {
-          "claim": "Founded 2023; Devin-ish SWE-bench record Mar 2024",
-          "sourceName": "Cognition / TechCrunch",
-          "url": "https://cognition.ai",
-          "dateAccessed": "2026-09-04",
-          "verified": true
-        },
-        {
-          "claim": "Series B $175M at ~$2B (Jul 2024)",
-          "sourceName": "Press",
-          "url": "",
-          "dateAccessed": "2026-09-04",
-          "verified": true
-        },
-        {
-          "claim": "Windsurf acquisition ~July 14 2025 at reported ~$250M; ~$82M ARR; 350+ enterprises",
-          "sourceName": "Press / TechCrunch",
-          "url": "",
-          "dateAccessed": "2026-09-04",
-          "verified": true
-        },
-        {
-          "claim": "Series D $1B+ at ~$25B pre/$26B post (May 27 2026)",
-          "sourceName": "Press",
-          "url": "",
-          "dateAccessed": "2026-09-04",
-          "verified": true
-        },
-        {
-          "claim": "ARR $37M -> $492M in 12 months; >90% self-written code; customers incl. Goldman, Mercedes, NASA, Citi, NVIDIA, US Army",
-          "sourceName": "Cognition + press",
-          "url": "https://cognition.ai",
-          "dateAccessed": "2026-09-04",
-          "verified": true
-        },
-        {
-          "claim": "$40B+ acquisition talks (Aug 12 2026); Russell Kaplan President since Aug 2024",
-          "sourceName": "Press",
-          "url": "",
-          "dateAccessed": "2026-09-04",
-          "verified": true
-        },
-        {
-          "claim": "No evidence of Devin 3.0/Codemerge product",
-          "sourceName": "Profile audit note",
-          "url": "",
-          "dateAccessed": "2026-09-04",
-          "verified": true
-        }
-      ],
-      "jobs": "https://cognition.ai/careers",
-      "schemaVersion": 1
-    },
-    "similarStartupIds": [
-      "cursor",
-      "openai",
-      "anthropic",
-      "together-ai"
-    ],
-    "agentLogs": [
-      {
-        "type": "system",
-        "agent": "System Orchestrator",
-        "message": "Initialized AI multi-agent workflow for profiling \"Cognition (Devin)\" [AI / Developer Tools]. Provisioning workspace and sandboxing engines.",
-        "timestamp": "2026-09-04T00:00:00.000Z"
-      },
-      {
-        "type": "research",
-        "agent": "System Orchestrator",
-        "message": "Step 1: Beginning Phase 1: Deep Research & Verification. Dispatched company main page & 5 grouped research scan tracks concurrently (including Jobs & Careers).",
-        "timestamp": "2026-09-04T00:00:10.000Z"
-      },
-      {
-        "type": "research",
-        "agent": "Agent-1 (Fact Finder & Auditor)",
-        "message": "Factual research audit complete for Cognition (Devin). Compiled funded rounds, valuation history, revenue signals, leadership, product line, competitive set, and regulatory posture from primary and reputable secondary sources.",
-        "timestamp": "2026-09-04T00:00:25.000Z"
-      },
-      {
-        "type": "sandbox",
-        "agent": "Agent-2 (Financial Modeler)",
-        "message": "Anchoring metrics inside real industry VC ranges. Generated target unit economics parameters from public disclosures and analyst estimates.",
-        "timestamp": "2026-09-04T00:00:30.000Z"
-      },
-      {
-        "type": "debate",
-        "agent": "Agent-3A (VC Growth Bull Advisor)",
-        "message": "VC Growth Bull analysis completed successfully! Bull Thesis drafted covering moat, scale flywheel, and market timing.",
-        "timestamp": "2026-09-04T00:00:40.000Z"
-      },
-      {
-        "type": "debate",
-        "agent": "Agent-3B (Venture Risk Bear Auditor)",
-        "message": "Venture Risk Bear objections report compiled successfully! Bear Case Objections drafted covering data gaps, margin pressure, and competitive risk.",
-        "timestamp": "2026-09-04T00:00:40.000Z"
-      },
-      {
-        "type": "synthesis",
-        "agent": "Agent-4 (Lead Editor & Compiler)",
-        "message": "Drafted full startup profile: Cognition (Devin) develops 8 product lines with 4 competitors and 5 leadership entries.",
         "timestamp": "2026-09-04T00:01:30.000Z"
       },
       {
@@ -123221,7 +122921,8 @@
       "openai",
       "xai",
       "replicate",
-      "modal"
+      "modal",
+      "caddy"
     ],
     "agentLogs": [
       {
@@ -124104,10 +123805,11 @@
       "schemaVersion": 1
     },
     "similarStartupIds": [
-      "decagon",
       "openai",
       "anthropic",
-      "copy-ai"
+      "caddy",
+      "scale-ai",
+      "arcade-ai"
     ],
     "agentLogs": [
       {
@@ -125062,7 +124764,8 @@
       "mistral",
       "openai",
       "anthropic",
-      "deepseek"
+      "deepseek",
+      "caddy"
     ],
     "agentLogs": [
       {
@@ -125896,7 +125599,8 @@
       "openai",
       "mistral",
       "deepseek",
-      "cohere"
+      "cohere",
+      "caddy"
     ],
     "agentLogs": [
       {
@@ -126550,7 +126254,8 @@
       "openai",
       "anthropic",
       "deepseek",
-      "xai"
+      "xai",
+      "caddy"
     ],
     "agentLogs": [
       {
@@ -127232,10 +126937,11 @@
       "schemaVersion": 1
     },
     "similarStartupIds": [
-      "cognition",
       "cursor",
       "openai",
-      "anthropic"
+      "anthropic",
+      "caddy",
+      "scale-ai"
     ],
     "agentLogs": [
       {
@@ -127295,6 +127001,13 @@
     "schemaVersion": 1,
     "tagline": "Software for the 99%: conversational full-stack app building",
     "elevatorPitch": "Stockholm-based Lovable (founded Dec 2023 by Anton Osika and Fabian Hedin, launched publicly Nov 2024) lets non-programmers build, iterate, and deploy full-stack web apps in natural language. It reached $100M ARR within 8 months of launch, ~$600M run-rate by Aug 2026, and closed a $400M Series C at $13.3B (Aug 2026) led by Menlo Ventures and EQT's Scaleup Europe Fund - roughly $950M raised to date. Lovable Agent, Supabase integration, and an enterprise governance tier drive a viral, 100%-customer-conversion model that count roughly 8M users and 60M+ projects, with about 50-65% of the Fortune 500 reported as users.",
-    "logoEmoji": ""
+    "logoEmoji": "",
+    "similarStartupIds": [
+      "anthropic",
+      "cerebras",
+      "cohere",
+      "cursor",
+      "deepseek"
+    ]
   }
 ]

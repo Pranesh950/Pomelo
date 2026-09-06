@@ -1197,6 +1197,10 @@ export default function App() {
       document.title = 'Blog - StartupWiki | Insights & Updates';
       setMeta('name', 'description', 'Insights, deep dives, and updates from the StartupWiki team.');
       setMeta('property', 'og:title', 'Blog - StartupWiki');
+    } else if (location.pathname === '/startups') {
+      document.title = 'All Startups A-Z - StartupWiki Directory';
+      setMeta('name', 'description', `Complete A-Z directory of all ${startups.length} startups on StartupWiki with AI-researched profiles, funding data and competitive analysis.`);
+      setMeta('property', 'og:title', 'All Startups A-Z - StartupWiki');
     } else if (location.pathname === '/launch/submit') {
       document.title = 'Submit a Launch - StartupWiki';
       setMeta('name', 'description', 'Submit your product to the StartupWiki launch board — verify the Featured on StartupWiki badge on your website and get discovered by the community.');

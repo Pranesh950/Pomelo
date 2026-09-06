@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
-import { Check, ChevronDown, ChevronLeft, ImagePlus, Link2, Loader2, RefreshCw, Rocket, ShieldCheck, Sparkles, Upload, X } from "lucide-react";
+import { Check, ChevronDown, ChevronLeft, ChevronRight, ImagePlus, Link2, Loader2, RefreshCw, Rocket, ShieldCheck, Sparkles, Upload, X } from "lucide-react";
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 import { SIGNUP_URL } from "./AuthPages";
@@ -69,8 +69,6 @@ const emptyForm = {
   category: "",
   tagline: "",
   about: "",
-  longDescription: "",
-  problem: "",
   marketingToolCategory: MARKETING_CATEGORIES[0],
   logoUrl: "",
 };
@@ -108,8 +106,21 @@ function FieldLabel({ children, required, count }: { children: ReactNode; requir
   return <div className="mb-1.5 flex items-center justify-between text-[10px] font-mono font-bold uppercase tracking-wider text-gray-700"><span>{children} {required && <span className="text-black">required</span>}</span>{count && <span className="font-normal text-gray-400">{count}</span>}</div>;
 }
 
+// One description field only: the board displays `about`, and the server derives
+// `longDescription` from it, so submitter-facing copy lives in a single place.
+const DESCRIPTION_MAX = 300;
+
+// Wizard steps: each has a Next gate so incomplete steps cannot be skipped.
+const STEPS = [
+  { title: "The basics", hint: "Where your product lives and what it is." },
+  { title: "Tell us about it", hint: "The copy people read on your launch page." },
+  { title: "Logo and gallery", hint: "The visuals that make your listing recognizable." },
+  { title: "Add the badge and launch", hint: "Verify the Featured on StartupWiki button, then go live." },
+];
+
 export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, onSubmitted }: LaunchSubmissionFormProps) {
   const [form, setForm] = useState(emptyForm);
+  const [step, setStep] = useState(0);
   const [gallery, setGallery] = useState<string[]>([]);
   const [mainImageIndex, setMainImageIndex] = useState(0);
   const [logoFileChosen, setLogoFileChosen] = useState(false);
@@ -136,9 +147,37 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
     window.setTimeout(() => setCopied(null), 2000);
   };
   const taglineCount = `${form.tagline.length}/60`;
-  const descriptionCount = `${form.longDescription.length}/300`;
-  const problemCount = `${form.problem.length}/160`;
-  const canSubmit = !!currentUser && !!form.websiteUrl.trim() && !!form.productName.trim() && !!form.category && !!form.tagline.trim() && !!form.longDescription.trim() && !!form.logoUrl && gallery.length > 0 && verified && !submitting;
+  const descriptionCount = `${form.about.length}/${DESCRIPTION_MAX}`;
+
+  // Per-step completion gates for the Next buttons. Everything the final
+  // submit needs is checked across these, so the last step only has to
+  // re-check verification.
+  const stepReady = [
+    !!form.websiteUrl.trim() && !!form.productName.trim() && !!form.category,
+    !!form.tagline.trim() && !!form.about.trim(),
+    !!form.logoUrl && gallery.length > 0,
+    verified,
+  ];
+
+  const canSubmit = !!currentUser && stepReady.every(Boolean) && !submitting;
+
+  const goToStep = (next: number) => {
+    setStep(Math.max(0, Math.min(STEPS.length - 1, next)));
+    setError("");
+  };
+
+  const nextStep = () => {
+    if (!stepReady[step]) {
+      setError(
+        step === 0 ? "Add your website URL, product name and category to continue."
+        : step === 1 ? "Add a tagline and a description to continue."
+        : step === 2 ? "Add a logo and at least one listing image to continue."
+        : "Verify the Featured on StartupWiki button on your website to continue."
+      );
+      return;
+    }
+    goToStep(step + 1);
+  };
 
   const logoUpload = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -217,9 +256,15 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
     }
   };
 
+  // Form-level submit: on steps 0-2 Enter advances the wizard (same gate as the
+  // Next button); only on the last step does it actually POST the launch.
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (!currentUser) return;
+    if (step < STEPS.length - 1) {
+      nextStep();
+      return;
+    }
     if (!canSubmit) {
       setError("Complete the required fields, add a logo and image, then verify the featured button.");
       return;
@@ -238,19 +283,129 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
     }
   };
 
+  const stepHeader = (
+    <div className="mb-6">
+      <div className="flex items-center gap-1.5">
+        {STEPS.map((s, i) => (
+          <button
+            key={s.title}
+            type="button"
+            onClick={() => i < step && goToStep(i)}
+            className={`h-1.5 flex-1 rounded-full transition-all duration-150 hover:h-2.5 ${i < step ? "cursor-pointer bg-black" : i === step ? "bg-gray-800" : i === step + 1 ? "bg-gray-300" : "bg-gray-200"}`}
+            aria-label={`Step ${i + 1} of ${STEPS.length}: ${s.title}`}
+            title={i < step ? `Back to ${s.title}` : undefined}
+          />
+        ))}
+      </div>
+      <div className="mt-3 flex items-baseline justify-between gap-3">
+        <div>
+          <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-gray-400">Step {step + 1} of {STEPS.length}</p>
+          <h3 className="mt-0.5 font-sans text-lg font-bold text-black">{STEPS[step].title}</h3>
+          <p className="mt-0.5 text-xs text-gray-500">{STEPS[step].hint}</p>
+        </div>
+        <div className="flex shrink-0 items-center gap-1">
+          {STEPS.map((_, i) => (
+            <span key={i} className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[9px] font-mono font-bold shadow-[1px_1px_0_#e5e5dc] ${i < step ? "bg-black text-white" : i === step ? "border border-black bg-white text-black" : "border border-gray-200 bg-white text-gray-300"}`}>
+              {i < step ? <Check className="h-3 w-3" /> : i + 1}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
+  const stepNav = (
+    <div className="flex items-center justify-between gap-4 border-t border-[#e0e0d8] pt-5">
+      {step > 0 ? (
+        <button type="button" onClick={() => goToStep(step - 1)} className="inline-flex items-center gap-1.5 rounded-sm border border-[#cfcfc5] bg-white px-4 py-2.5 text-[10px] font-mono font-bold uppercase tracking-wider text-gray-600 shadow-[2px_2px_0_#e5e5dc] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#dcdcd3] hover:border-black hover:text-black active:translate-y-[2px] active:shadow-none">
+          <ChevronLeft className="h-3.5 w-3.5" /> Back
+        </button>
+      ) : (
+        <span />
+      )}
+      {step < STEPS.length - 1 ? (
+        <button type="button" onClick={nextStep} className="inline-flex items-center gap-1.5 rounded-sm bg-black px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-[3px_3px_0_#cfcfc5] transition-all duration-150 hover:-translate-y-0.5 hover:bg-gray-800 hover:shadow-[5px_5px_0_#cfcfc5] active:translate-y-[2px] active:shadow-none">
+          Next <ChevronRight className="h-3.5 w-3.5" />
+        </button>
+      ) : (
+        <button type="submit" disabled={!canSubmit} className="inline-flex items-center gap-2 rounded-sm bg-black px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-[3px_3px_0_#cfcfc5] transition-all duration-150 enabled:hover:-translate-y-0.5 enabled:hover:bg-gray-800 enabled:hover:shadow-[5px_5px_0_#cfcfc5] active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:bg-gray-300 disabled:shadow-none">
+          {submitting ? "Launching..." : "Launch product"}
+        </button>
+      )}
+    </div>
+  );
+
   return (
     <motion.div className="mx-auto w-full max-w-3xl px-4 py-10 md:py-16" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
       <nav className="mb-7 flex items-center gap-1.5 text-[10px] font-mono text-gray-400" aria-label="Breadcrumb"><Link to="/" className="hover:text-black hover:underline">Home</Link><span>›</span><Link to="/launch" className="hover:text-black hover:underline">Launch</Link><span>›</span><span className="font-semibold text-black">Submit</span></nav>
       <header className="flex flex-col justify-between gap-6 border-b border-[#dcdcd3] pb-8 sm:flex-row sm:items-end"><div className="max-w-2xl"><p className="mb-3 flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-gray-500"><span className="flex h-6 w-6 items-center justify-center rounded-sm border border-[#d0d0c7] bg-white text-black shadow-[2px_2px_0_#e5e5dc]"><Rocket className="h-3.5 w-3.5" /></span> StartupWiki launch board</p><h1 className="font-sans text-3xl font-black tracking-[-0.045em] text-black sm:text-4xl">Submit your launch</h1><p className="mt-3 text-sm leading-relaxed text-gray-500">Add your product to the board. Once the Featured on StartupWiki button is verified on your website, your launch stays live for one week while the community discovers and votes on it.</p></div><button onClick={onClose} className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-sm border border-[#cfcfc5] bg-white px-3 py-2 text-[10px] font-mono font-bold uppercase tracking-wider text-gray-600 shadow-[2px_2px_0_#e5e5dc] transition-all hover:-translate-y-0.5 hover:border-black hover:text-black"><ChevronLeft className="h-3.5 w-3.5" /> Back to board</button></header>
       <div className="pt-8">
-          {!currentUser ? <div className="flex flex-col items-center justify-center gap-2 py-20 sm:flex-row"><Link to={SIGNUP_URL} className="inline-flex w-full items-center justify-center rounded-sm bg-black px-6 py-3 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-[3px_3px_0_#cfcfc5] transition-all hover:-translate-y-0.5 hover:bg-gray-800 active:translate-y-0.5 active:shadow-none sm:w-auto">Sign up</Link><button onClick={onSignIn} className="inline-flex w-full items-center justify-center rounded-sm border border-[#cfcfc5] bg-white px-6 py-3 text-xs font-mono font-bold uppercase tracking-wider text-gray-600 shadow-[3px_3px_0_#e5e5dc] transition-all hover:-translate-y-0.5 hover:border-black hover:text-black active:translate-y-0.5 active:shadow-none sm:w-auto">Log in</button></div> : <form onSubmit={submit} className="space-y-8">
+          {!currentUser ? <div className="flex flex-col items-center justify-center gap-2 py-20 sm:flex-row"><Link to={SIGNUP_URL} className="inline-flex w-full items-center justify-center rounded-sm bg-black px-6 py-3 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-[3px_3px_0_#cfcfc5] transition-all hover:-translate-y-0.5 hover:bg-gray-800 active:translate-y-0.5 active:shadow-none sm:w-auto">Sign up</Link><button onClick={onSignIn} className="inline-flex w-full items-center justify-center rounded-sm border border-[#cfcfc5] bg-white px-6 py-3 text-xs font-mono font-bold uppercase tracking-wider text-gray-600 shadow-[3px_3px_0_#e5e5dc] transition-all hover:-translate-y-0.5 hover:border-black hover:text-black active:translate-y-0.5 active:shadow-none sm:w-auto">Log in</button></div> : <form onSubmit={submit} className="space-y-6">
             {error && <div className="rounded-sm border border-red-200 bg-red-50 p-3 text-xs font-mono text-red-700">{error}</div>}
-            <section><div className="mb-4 flex items-start justify-between gap-4"><div><h3 className="font-sans text-base font-bold text-black">Core information</h3><p className="mt-1 text-xs text-gray-500">The essentials people see first on your launch page.</p></div><button type="button" onClick={autofill} disabled={autofillLoading} className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-[#e0e0d8] bg-white px-3 py-2 text-[9px] font-mono font-bold uppercase tracking-wider text-gray-600 hover:border-black hover:text-black disabled:opacity-50"><Sparkles className="h-3 w-3" /> {autofillLoading ? "Running..." : "Autofill with AI"}</button></div><p className="mb-4 text-[10px] leading-relaxed text-gray-400">AI only runs when you click. Review every field and the captured screenshot.</p>
-              <div className="space-y-4"><div><FieldLabel required>Website URL</FieldLabel><input value={form.websiteUrl} onChange={(e) => setField("websiteUrl", e.target.value)} placeholder="https://yourproduct.com" className="launch-input" /></div><div className="grid grid-cols-1 gap-4 sm:grid-cols-2"><div><FieldLabel required>Product name</FieldLabel><input value={form.productName} onChange={(e) => setField("productName", e.target.value)} className="launch-input" /></div><div><FieldLabel required>Category</FieldLabel><div className="relative"><select value={form.category} onChange={(e) => setField("category", e.target.value)} className="launch-input appearance-none"><option value="">Select a category…</option>{CATEGORIES.map((category) => <option key={category}>{category}</option>)}</select><ChevronDown className="pointer-events-none absolute right-3 top-3 h-3.5 w-3.5 text-gray-400" /></div></div></div><div><FieldLabel count={taglineCount} required>Tagline</FieldLabel><input maxLength={60} value={form.tagline} onChange={(e) => setField("tagline", e.target.value)} placeholder="A clear, memorable one-liner" className="launch-input" /></div><div><FieldLabel required>About the product</FieldLabel><textarea value={form.about} onChange={(e) => setField("about", e.target.value)} rows={3} placeholder="Explain what you built, who it helps, and why it matters." className="launch-textarea" /></div><div><FieldLabel count={descriptionCount} required>Long description</FieldLabel><textarea maxLength={300} value={form.longDescription} onChange={(e) => setField("longDescription", e.target.value)} rows={5} placeholder="Explain what the product does, who it is for, and how it helps." className="launch-textarea" /></div><div><FieldLabel count={problemCount}>What problem does it solve?<span className="ml-1 font-normal text-gray-400">optional</span></FieldLabel><textarea maxLength={160} value={form.problem} onChange={(e) => setField("problem", e.target.value)} rows={3} className="launch-textarea" /></div><div><FieldLabel>Marketing tool category<span className="ml-1 font-normal text-gray-400">optional</span></FieldLabel><div className="relative"><select value={form.marketingToolCategory} onChange={(e) => setField("marketingToolCategory", e.target.value)} className="launch-input appearance-none">{MARKETING_CATEGORIES.map((category) => <option key={category}>{category}</option>)}</select><ChevronDown className="pointer-events-none absolute right-3 top-3 h-3.5 w-3.5 text-gray-400" /></div><p className="mt-1 text-[10px] text-gray-400">Only choose a channel if the product directly helps users do that marketing work.</p></div></div>
-            </section>
-            <section className="border-t border-[#e0e0d8] pt-7"><h3 className="font-sans text-base font-bold text-black">Logo and gallery</h3><p className="mt-1 text-xs text-gray-500">Add the visuals that will make your listing recognizable.</p><div className="mt-5 space-y-6"><div><FieldLabel required>Product logo<span className="ml-1 font-normal text-gray-400">PNG, JPG, or WebP · optimized automatically</span></FieldLabel><div className="flex items-center gap-3 rounded-sm border border-[#e0e0d8] bg-white p-3"><div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-[#e0e0d8] bg-[#f6f6ef]">{form.logoUrl ? <img src={form.logoUrl} alt="Product logo" className="h-full w-full object-cover" /> : <ImagePlus className="h-5 w-5 text-gray-300" />}</div><div className="min-w-0 flex-1"><p className="text-xs font-semibold text-black">{form.logoUrl ? "Logo ready" : "No logo found"}</p><p className="mt-1 text-[10px] text-gray-400">Run Autofill with AI to check the site logo</p><label className="mt-2 inline-flex cursor-pointer items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 hover:text-black"><Upload className="h-3 w-3" /> Upload a file<input type="file" accept="image/png,image/jpeg,image/webp" onChange={logoUpload} className="hidden" /></label></div><button type="button" onClick={autofill} className="hidden text-[9px] font-mono font-bold uppercase tracking-wider text-gray-500 hover:text-black sm:block">Find logo again</button></div><p className="mt-1.5 text-[10px] text-gray-400">Uploading a file replaces the automatically detected icon.</p></div><div><FieldLabel required>Listing images<span className="ml-1 font-normal text-gray-400">JPG, PNG, or WebP · optimized automatically</span></FieldLabel><div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{gallery.map((image, index) => <div key={`${image}-${index}`} className={`group relative overflow-hidden rounded-sm border bg-white ${index === mainImageIndex ? "border-black" : "border-[#e0e0d8]"}`}><img src={image} alt={`Listing image ${index + 1}`} className="aspect-[4/3] w-full object-cover" /><button type="button" onClick={() => { setGallery((prev) => prev.filter((_, imageIndex) => imageIndex !== index)); setMainImageIndex((prev) => Math.max(0, Math.min(prev, gallery.length - 2))); }} className="absolute right-1.5 top-1.5 rounded-sm bg-black/75 p-1 text-white opacity-0 transition-opacity group-hover:opacity-100"><X className="h-3 w-3" /></button><button type="button" onClick={() => setMainImageIndex(index)} className="absolute bottom-1.5 left-1.5 rounded-sm bg-white/90 px-1.5 py-1 text-[8px] font-mono font-bold uppercase tracking-wider text-black">{index === mainImageIndex ? "Main image" : "Make main"}</button></div>)}{gallery.length < MAX_GALLERY && <label className="flex aspect-[4/3] cursor-pointer flex-col items-center justify-center rounded-sm border border-dashed border-[#cfcfc5] bg-white text-gray-400 transition-colors hover:border-black hover:text-black"><ImagePlus className="h-5 w-5" /><span className="mt-2 text-[9px] font-mono font-bold uppercase tracking-wider">Add screenshots</span><input type="file" multiple accept="image/png,image/jpeg,image/webp" onChange={galleryUpload} className="hidden" /></label>}</div><div className="mt-2 flex items-center justify-between text-[10px] text-gray-400"><span>{MAX_GALLERY - gallery.length} slots remaining</span><button type="button" onClick={captureWebsite} disabled={captureLoading} className="inline-flex items-center gap-1 font-mono font-bold uppercase tracking-wider text-gray-500 hover:text-black disabled:opacity-50"><RefreshCw className="h-3 w-3" /> {captureLoading ? "Capturing..." : "Capture the website again"}</button></div><p className="mt-1 text-[10px] text-gray-400">Choose the main image or use the arrows to reorder uploads.</p></div></div></section>
-            <section className="border-t border-[#e0e0d8] pt-7"><div className="rounded-sm border border-[#d8c9a8] bg-[#f1eadb] p-4"><div className="flex gap-3"><Link2 className="mt-0.5 h-4 w-4 shrink-0 text-[#8a641f]" /><div><h3 className="text-sm font-bold text-[#211d16]">One small step before you launch</h3><p className="mt-1.5 text-xs leading-relaxed text-[#665d4d]">In order to launch, embed the button below into your website. It tells your visitors where they can discover and support your product. Pick a style and size — the preview, embed code, and AI prompt update as you choose.</p><div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2"><div className="flex items-center gap-2"><span className="text-[9px] font-mono font-bold uppercase tracking-widest text-[#8a641f]">Style</span><div className="inline-flex items-center gap-1 rounded-sm border border-[#d8c9a8] bg-white p-1">{(Object.keys(BADGE_THEMES) as BadgeTheme[]).map((theme) => <button key={theme} type="button" onClick={() => setBadgeTheme(theme)} className={`rounded-sm px-2.5 py-1 text-[9px] font-mono font-bold uppercase tracking-wider transition-all ${badgeTheme === theme ? "bg-black text-white" : "text-[#705018] hover:text-black"}`}>{BADGE_THEMES[theme].label}</button>)}</div></div><div className="flex items-center gap-2"><span className="text-[9px] font-mono font-bold uppercase tracking-widest text-[#8a641f]">Size</span><div className="inline-flex items-center gap-1 rounded-sm border border-[#d8c9a8] bg-white p-1">{(Object.keys(BADGE_SIZES) as BadgeSize[]).map((size) => <button key={size} type="button" onClick={() => setBadgeSize(size)} className={`rounded-sm px-2.5 py-1 text-[9px] font-mono font-bold uppercase tracking-wider transition-all ${badgeSize === size ? "bg-black text-white" : "text-[#705018] hover:text-black"}`}>{BADGE_SIZES[size].label}</button>)}</div></div></div><div className="mt-3 rounded-sm border border-[#d8c9a8] bg-white p-4"><p className="text-[9px] font-mono font-bold uppercase tracking-widest text-[#8a641f]">Preview</p><p className="mt-0.5 text-[10px] leading-relaxed text-[#665d4d]">This is exactly how the badge will look on your website — it links back to the StartupWiki launch board.</p><div className="mt-3 flex min-h-[96px] items-center justify-center rounded-sm border border-dashed border-[#cbb98f] bg-[#f6f6ef] px-3 py-4"><a href={LAUNCH_BADGE.href} target="_blank" rel="noopener" className="inline-block transition-opacity hover:opacity-80"><img src={BADGE_THEMES[badgeTheme].src} alt={LAUNCH_BADGE.alt} width={BADGE_SIZES[badgeSize].width} height={BADGE_SIZES[badgeSize].height} className="block h-auto w-auto max-w-full" /></a></div></div><div className="mt-3 rounded-sm border border-[#d8c9a8] bg-white p-3"><div className="flex items-center justify-between gap-2"><p className="text-[9px] font-mono font-bold uppercase tracking-widest text-[#8a641f]">Embed code</p><button type="button" onClick={() => copyText(buildEmbedHtml(badgeTheme, badgeSize), "embed")} className="inline-flex items-center gap-1.5 rounded-sm bg-[#8a641f] px-3 py-2 text-[9px] font-mono font-bold uppercase tracking-wider text-white hover:bg-[#705018]"><Link2 className="h-3 w-3" /> {copied === "embed" ? "Copied!" : "Copy embed code"}</button></div><div className="mt-2 overflow-x-auto font-mono text-[10px] leading-relaxed text-gray-600">{buildEmbedHtml(badgeTheme, badgeSize)}</div></div><div className="mt-3 rounded-sm border border-[#d8c9a8] bg-white p-3"><div className="flex items-center justify-between gap-2"><p className="text-[9px] font-mono font-bold uppercase tracking-widest text-[#8a641f]">Add it with AI</p><button type="button" onClick={() => copyText(buildAiPrompt(badgeTheme, badgeSize, form.productName, form.websiteUrl), "prompt")} className="inline-flex items-center gap-1.5 rounded-sm bg-[#8a641f] px-3 py-2 text-[9px] font-mono font-bold uppercase tracking-wider text-white hover:bg-[#705018]"><Sparkles className="h-3 w-3" /> {copied === "prompt" ? "Copied!" : "Copy AI prompt"}</button></div><p className="mt-2 whitespace-pre-wrap font-mono text-[10px] leading-relaxed text-gray-600">{buildAiPrompt(badgeTheme, badgeSize, form.productName, form.websiteUrl)}</p></div><div className="mt-3 flex flex-wrap items-center gap-2"><button type="button" onClick={verifyEmbed} disabled={verificationLoading} className={`inline-flex items-center gap-1.5 rounded-sm border px-3 py-2 text-[9px] font-mono font-bold uppercase tracking-wider transition-colors ${verified ? "border-emerald-300 bg-emerald-50 text-emerald-700" : "border-[#d8c9a8] bg-white text-[#705018] hover:border-black"}`}>{verificationLoading ? <Loader2 className="h-3 w-3 animate-spin" /> : verified ? <Check className="h-3 w-3" /> : <ShieldCheck className="h-3 w-3" />} {verificationLoading ? "Checking..." : verified ? "Verified" : "Verify button"}</button></div>{verificationMessage && <p className={`mt-2 text-[10px] font-mono ${verified ? "text-emerald-700" : "text-red-700"}`}>{verificationMessage}</p>}<p className="mt-3 border-t border-[#d8c9a8] pt-3 text-[10px] font-mono uppercase tracking-wider text-[#665d4d]">Keep the badge on your site — if we detect it was removed, your launch is taken off the board.</p></div></div></div></section>
-            <div className="flex flex-col items-center justify-between gap-4 border-t border-[#e0e0d8] pt-6 sm:flex-row"><p className="text-[10px] leading-relaxed text-gray-500">Your launch stays on the leaderboard for <strong className="text-black">one week</strong> after verification.</p><button type="submit" disabled={!canSubmit} className="inline-flex shrink-0 items-center gap-2 rounded-sm bg-black px-5 py-3 text-xs font-mono font-bold uppercase tracking-wider text-white transition-colors hover:bg-gray-800 disabled:cursor-not-allowed disabled:bg-gray-300">{submitting ? "Launching..." : "Launch product"}</button></div>
+            {stepHeader}
+            <motion.div key={step} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.15 }}>
+            {step === 0 && (
+              <section className="space-y-4">
+                <div>
+                  <FieldLabel required>Website URL</FieldLabel>
+                  <div className="flex flex-col gap-2 sm:flex-row">
+                    <input value={form.websiteUrl} onChange={(e) => setField("websiteUrl", e.target.value)} placeholder="https://yourproduct.com" className="launch-input flex-1" />
+                    <button type="button" onClick={autofill} disabled={autofillLoading} className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-sm border border-[#e0e0d8] bg-white px-3 py-2 text-[9px] font-mono font-bold uppercase tracking-wider text-gray-600 shadow-[2px_2px_0_#e5e5dc] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#dcdcd3] hover:border-black hover:text-black active:translate-y-[2px] active:shadow-none disabled:opacity-50 disabled:shadow-none"><Sparkles className="h-3 w-3" /> {autofillLoading ? "Running..." : "Autofill with AI"}</button>
+                  </div>
+                  <p className="mt-1 text-[10px] text-gray-400">AI only runs when you click. Review every field it fills in.</p>
+                </div>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div><FieldLabel required>Product name</FieldLabel><input value={form.productName} onChange={(e) => setField("productName", e.target.value)} className="launch-input" /></div>
+                  <div><FieldLabel required>Category</FieldLabel><div className="relative"><select value={form.category} onChange={(e) => setField("category", e.target.value)} className="launch-input appearance-none"><option value="">Select a category…</option>{CATEGORIES.map((category) => <option key={category}>{category}</option>)}</select><ChevronDown className="pointer-events-none absolute right-3 top-3 h-3.5 w-3.5 text-gray-400" /></div></div>
+                </div>
+              </section>
+            )}
+            {step === 1 && (
+              <section className="space-y-4">
+                <div><FieldLabel count={taglineCount} required>Tagline</FieldLabel><input maxLength={60} value={form.tagline} onChange={(e) => setField("tagline", e.target.value)} placeholder="A clear, memorable one-liner" className="launch-input" /></div>
+                <div>
+                  <FieldLabel count={descriptionCount} required>Description</FieldLabel>
+                  <textarea maxLength={DESCRIPTION_MAX} value={form.about} onChange={(e) => setField("about", e.target.value)} rows={5} placeholder="Explain what the product does, who it is for, and how it helps." className="launch-textarea" />
+                  <p className="mt-1 text-[10px] text-gray-400">One description is all we need — this is what shows on your launch page.</p>
+                </div>
+                <div>
+                  <FieldLabel>Marketing tool category<span className="ml-1 font-normal text-gray-400">optional</span></FieldLabel>
+                  <div className="relative"><select value={form.marketingToolCategory} onChange={(e) => setField("marketingToolCategory", e.target.value)} className="launch-input appearance-none">{MARKETING_CATEGORIES.map((category) => <option key={category}>{category}</option>)}</select><ChevronDown className="pointer-events-none absolute right-3 top-3 h-3.5 w-3.5 text-gray-400" /></div>
+                  <p className="mt-1 text-[10px] text-gray-400">Only choose a channel if the product directly helps users do that marketing work.</p>
+                </div>
+              </section>
+            )}
+            {step === 2 && (
+              <section className="space-y-6">
+                <div>
+                  <FieldLabel required>Product logo<span className="ml-1 font-normal text-gray-400">PNG, JPG, or WebP · optimized automatically</span></FieldLabel>
+                  <div className="flex items-center gap-3 rounded-sm border border-[#e0e0d8] bg-white p-3">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-[#e0e0d8] bg-[#f6f6ef] shadow-[1px_1px_0_#e5e5dc] transition-transform duration-150 hover:-translate-y-0.5">{form.logoUrl ? <img src={form.logoUrl} alt="Product logo" className="h-full w-full object-cover" /> : <ImagePlus className="h-5 w-5 text-gray-300" />}</div>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-semibold text-black">{form.logoUrl ? "Logo ready" : "No logo found"}</p>
+                      <p className="mt-1 text-[10px] text-gray-400">Run Autofill with AI to check the site logo</p>
+                      <label className="mt-2 inline-flex cursor-pointer items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 hover:text-black"><Upload className="h-3 w-3" /> Upload a file<input type="file" accept="image/png,image/jpeg,image/webp" onChange={logoUpload} className="hidden" /></label>
+                    </div>
+                    <button type="button" onClick={autofill} className="hidden text-[9px] font-mono font-bold uppercase tracking-wider text-gray-500 hover:text-black sm:block">Find logo again</button>
+                  </div>
+                  <p className="mt-1.5 text-[10px] text-gray-400">Uploading a file replaces the automatically detected icon.</p>
+                </div>
+                <div>
+                  <FieldLabel required>Listing images<span className="ml-1 font-normal text-gray-400">JPG, PNG, or WebP · optimized automatically</span></FieldLabel>
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{gallery.map((image, index) => <div key={`${image}-${index}`} className={`group relative overflow-hidden rounded-sm border bg-white ${index === mainImageIndex ? "border-black" : "border-[#e0e0d8]"}`}><img src={image} alt={`Listing image ${index + 1}`} className="aspect-[4/3] w-full object-cover" /><button type="button" onClick={() => { setGallery((prev) => prev.filter((_, imageIndex) => imageIndex !== index)); setMainImageIndex((prev) => Math.max(0, Math.min(prev, gallery.length - 2))); }} className="absolute right-1.5 top-1.5 rounded-sm bg-black/75 p-1 text-white opacity-0 transition-opacity group-hover:opacity-100"><X className="h-3 w-3" /></button><button type="button" onClick={() => setMainImageIndex(index)} className="absolute bottom-1.5 left-1.5 rounded-sm bg-white/90 px-1.5 py-1 text-[8px] font-mono font-bold uppercase tracking-wider text-black">{index === mainImageIndex ? "Main image" : "Make main"}</button></div>)}{gallery.length < MAX_GALLERY && <label className="flex aspect-[4/3] cursor-pointer flex-col items-center justify-center rounded-sm border border-dashed border-[#cfcfc5] bg-white text-gray-400 transition-all duration-150 hover:-translate-y-0.5 hover:border-black hover:bg-[#fafaf5] hover:text-black active:translate-y-0"><ImagePlus className="h-5 w-5" /><span className="mt-2 text-[9px] font-mono font-bold uppercase tracking-wider">Add screenshots</span><input type="file" multiple accept="image/png,image/jpeg,image/webp" onChange={galleryUpload} className="hidden" /></label>}</div>
+                  <div className="mt-2 flex items-center justify-between text-[10px] text-gray-400"><span>{MAX_GALLERY - gallery.length} slots remaining</span><button type="button" onClick={captureWebsite} disabled={captureLoading} className="inline-flex items-center gap-1 font-mono font-bold uppercase tracking-wider text-gray-500 hover:text-black disabled:opacity-50"><RefreshCw className="h-3 w-3" /> {captureLoading ? "Capturing..." : "Capture the website again"}</button></div>
+                  <p className="mt-1 text-[10px] text-gray-400">Choose the main image or use the arrows to reorder uploads.</p>
+                </div>
+              </section>
+            )}
+            {step === 3 && (
+              <section className="space-y-4">
+                <div className="rounded-sm border border-[#d8c9a8] bg-[#f1eadb] p-4"><div className="flex gap-3"><Link2 className="mt-0.5 h-4 w-4 shrink-0 text-[#8a641f]" /><div><h3 className="text-sm font-bold text-[#211d16]">One small step before you launch</h3><p className="mt-1.5 text-xs leading-relaxed text-[#665d4d]">In order to launch, embed the button below into your website. It tells your visitors where they can discover and support your product. Pick a style and size — the preview, embed code, and AI prompt update as you choose.</p><div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2"><div className="flex items-center gap-2"><span className="text-[9px] font-mono font-bold uppercase tracking-widest text-[#8a641f]">Style</span><div className="inline-flex items-center gap-1 rounded-sm border border-[#d8c9a8] bg-white p-1">{(Object.keys(BADGE_THEMES) as BadgeTheme[]).map((theme) => <button key={theme} type="button" onClick={() => setBadgeTheme(theme)} className={`rounded-sm px-2.5 py-1 text-[9px] font-mono font-bold uppercase tracking-wider transition-all ${badgeTheme === theme ? "bg-black text-white" : "text-[#705018] hover:text-black"}`}>{BADGE_THEMES[theme].label}</button>)}</div></div><div className="flex items-center gap-2"><span className="text-[9px] font-mono font-bold uppercase tracking-widest text-[#8a641f]">Size</span><div className="inline-flex items-center gap-1 rounded-sm border border-[#d8c9a8] bg-white p-1">{(Object.keys(BADGE_SIZES) as BadgeSize[]).map((size) => <button key={size} type="button" onClick={() => setBadgeSize(size)} className={`rounded-sm px-2.5 py-1 text-[9px] font-mono font-bold uppercase tracking-wider transition-all ${badgeSize === size ? "bg-black text-white" : "text-[#705018] hover:text-black"}`}>{BADGE_SIZES[size].label}</button>)}</div></div></div><div className="mt-3 rounded-sm border border-[#d8c9a8] bg-white p-4"><p className="text-[9px] font-mono font-bold uppercase tracking-widest text-[#8a641f]">Preview</p><p className="mt-0.5 text-[10px] leading-relaxed text-[#665d4d]">This is exactly how the badge will look on your website — it links back to the StartupWiki launch board.</p><div className="tactile-badge-tile mt-3 flex min-h-[96px] items-center justify-center rounded-sm border border-dashed border-[#cbb98f] bg-[#f6f6ef] px-3 py-4"><a href={LAUNCH_BADGE.href} target="_blank" rel="noopener" className="inline-block transition-opacity hover:opacity-80"><img src={BADGE_THEMES[badgeTheme].src} alt={LAUNCH_BADGE.alt} width={BADGE_SIZES[badgeSize].width} height={BADGE_SIZES[badgeSize].height} className="block h-auto w-auto max-w-full" /></a></div></div><div className="mt-3 rounded-sm border border-[#d8c9a8] bg-white p-3"><div className="flex items-center justify-between gap-2"><p className="text-[9px] font-mono font-bold uppercase tracking-widest text-[#8a641f]">Embed code</p><button type="button" onClick={() => copyText(buildEmbedHtml(badgeTheme, badgeSize), "embed")} className="inline-flex items-center gap-1.5 rounded-sm bg-[#8a641f] px-3 py-2 text-[9px] font-mono font-bold uppercase tracking-wider text-white shadow-[2px_2px_0_#d8c9a8] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#705018] hover:shadow-[3px_3px_0_#d8c9a8] active:translate-y-[2px] active:shadow-none"><Link2 className="h-3 w-3" /> {copied === "embed" ? "Copied!" : "Copy embed code"}</button></div><div className="mt-2 overflow-x-auto font-mono text-[10px] leading-relaxed text-gray-600">{buildEmbedHtml(badgeTheme, badgeSize)}</div></div><div className="mt-3 rounded-sm border border-[#d8c9a8] bg-white p-3"><div className="flex items-center justify-between gap-2"><p className="text-[9px] font-mono font-bold uppercase tracking-widest text-[#8a641f]">Add it with AI</p><button type="button" onClick={() => copyText(buildAiPrompt(badgeTheme, badgeSize, form.productName, form.websiteUrl), "prompt")} className="inline-flex items-center gap-1.5 rounded-sm bg-[#8a641f] px-3 py-2 text-[9px] font-mono font-bold uppercase tracking-wider text-white shadow-[2px_2px_0_#d8c9a8] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#705018] hover:shadow-[3px_3px_0_#d8c9a8] active:translate-y-[2px] active:shadow-none"><Sparkles className="h-3 w-3" /> {copied === "prompt" ? "Copied!" : "Copy AI prompt"}</button></div><p className="mt-2 whitespace-pre-wrap font-mono text-[10px] leading-relaxed text-gray-600">{buildAiPrompt(badgeTheme, badgeSize, form.productName, form.websiteUrl)}</p></div><div className="mt-3 flex flex-wrap items-center gap-2"><button type="button" onClick={verifyEmbed} disabled={verificationLoading} className={`inline-flex items-center gap-1.5 rounded-sm border px-3 py-2 text-[9px] font-mono font-bold uppercase tracking-wider shadow-[2px_2px_0_#e5e5dc] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#dcdcd3] active:translate-y-[2px] active:shadow-none ${verified ? "border-emerald-300 bg-emerald-50 text-emerald-700" : "border-[#d8c9a8] bg-white text-[#705018] hover:border-black"}`}>{verificationLoading ? <Loader2 className="h-3 w-3 animate-spin" /> : verified ? <Check className="h-3 w-3" /> : <ShieldCheck className="h-3 w-3" />} {verificationLoading ? "Checking..." : verified ? "Verified" : "Verify button"}</button></div>{verificationMessage && <p className={`mt-2 text-[10px] font-mono ${verified ? "text-emerald-700" : "text-red-700"}`}>{verificationMessage}</p>}<p className="mt-3 border-t border-[#d8c9a8] pt-3 text-[10px] font-mono uppercase tracking-wider text-[#665d4d]">Keep the badge on your site — if we detect it was removed, your launch is taken off the board.</p></div></div></div>
+                <p className="text-[10px] leading-relaxed text-gray-500">Your launch stays on the leaderboard for <strong className="text-black">one week</strong> after verification.</p>
+              </section>
+            )}
+            </motion.div>
+            {stepNav}
           </form>}
         </div>
       </motion.div>

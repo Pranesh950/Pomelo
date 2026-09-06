@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 import { marked } from 'marked';
+import { buildLinkSets, buildCategoryMap, resolveSimilarIds, SIMILAR_COUNT, CATEGORY_KEYWORDS, isPublicStartup } from './links.mjs';
 
 const DIST = path.join(process.cwd(), 'dist');
 const STARTUPS_JSON = path.join(process.cwd(), 'startups.json');
@@ -111,6 +112,16 @@ const CATEGORY_SLUGS = {
   "CleanTech & Climate": "cleantech-climate",
   "Quantum Computing": "quantum-computing",
 };
+
+// Build the link graph once: validated + backfilled similar links per startup
+// and a startupId -> category slug map. Used to guarantee (a) no similar link
+// points at a missing page and (b) no startup page is an orphan.
+const categoryMap = buildCategoryMap(startups, RECOGNIZED_CATEGORIES, CATEGORY_SLUGS);
+const linkSets = buildLinkSets(startups, null, categoryMap);
+{
+  const noCat = startups.filter(s => s.id && !categoryMap.get(s.id)).length;
+  if (noCat > 0) console.warn(`[Prerender] WARNING: ${noCat} startups map to no category page — see /startups hub fallback.`);
+}
 
 const CATEGORY_CONTENT = {
   "AI & Machine Learning": {
@@ -437,12 +448,17 @@ for (const catName of RECOGNIZED_CATEGORIES) {
   const canonical = `${SITE_URL}/category/${slug}`;
   const title = `${catName} Startups - StartupWiki Directory`;
   const description = content.description || content.intro || `Browse our directory of ${catName} startups.`;
+  // Category membership must mirror matchesCategoryIndustry() in src/App.tsx
+  // (exact + keyword matching) so the prerendered listing matches what the SPA
+  // renders, and so every startup lands on at least one crawlable category page.
   const filteredStartups = startups.filter(s => {
-    const ind = (s.industry || "").toLowerCase();
-    return ind.includes(catName.toLowerCase());
+    const ind = (s.industry || '').toLowerCase();
+    if (!ind) return false;
+    if (ind.includes(catName.toLowerCase()) || catName.toLowerCase().includes(ind)) return true;
+    return (CATEGORY_KEYWORDS[catName] || []).some(kw => ind.includes(kw));
   });
 
-  const listItems = filteredStartups.slice(0, 30).map((s, i) => `      {
+  const listItems = filteredStartups.map((s, i) => `      {
         "@type": "ListItem",
         "position": ${i + 1},
         "item": {
@@ -496,7 +512,7 @@ ${listItems}
   <noscript>
     <h2>${escapeHtml(catName)} Startups Directory</h2>
     <p>${escapeHtml(description)}</p>
-    <p>Featured startups: ${filteredStartups.slice(0, 10).map(s => {
+    <p>All ${filteredStartups.length} ${escapeHtml(catName.toLowerCase())} startups: ${filteredStartups.map(s => {
       const sname = escapeHtml(s.name || '');
       const sslug = encodeURIComponent(s.id);
       return `<a href="${SITE_URL}/startup/${sslug}">${sname}</a>`;
@@ -517,6 +533,53 @@ ${listItems}
 
   console.log(`✓ Prerendered: /category/${slug}`);
 }
+
+// --- ALL-STARTUPS HUB PAGE (/startups) ---
+// Safety net against orphan pages: this static page links EVERY public startup
+// exactly once, alphabetically. Any startup not covered by category pages is
+// still crawlable from here.
+const publicStartupsSorted = startups
+  .filter(s => s.id && s.visibility !== 'admin_only')
+  .sort((a, b) => String(a.name || a.id).localeCompare(String(b.name || b.id)));
+
+const startupsHubDir = path.join(DIST, 'startups');
+fs.mkdirSync(startupsHubDir, { recursive: true });
+const startupsHubCanonical = `${SITE_URL}/startups`;
+const startupsHubTitle = 'All Startups A-Z - StartupWiki Directory';
+const startupsHubDescription = `Complete A-Z directory of all ${publicStartupsSorted.length} startups on StartupWiki with AI-researched profiles, funding data and competitive analysis.`;
+
+const startupsHubListHtml = publicStartupsSorted.map(s => {
+  const sname = escapeHtml(s.name || s.id || '');
+  const sslug = encodeURIComponent(s.id);
+  const tag = s.tagline ? ' — ' + escapeHtml(s.tagline.substring(0, 100)) : '';
+  return `      <li><a href="${SITE_URL}/startup/${sslug}">${sname}</a>${tag}</li>`;
+}).join('\n');
+
+const startupsHubMeta = `
+    <title>${escapeHtml(startupsHubTitle)}</title>
+    <meta name="description" content="${escapeHtml(startupsHubDescription)}" />
+    <link rel="canonical" href="${escapeHtml(startupsHubCanonical)}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="${escapeHtml(startupsHubCanonical)}" />
+    <meta property="og:title" content="${escapeHtml(startupsHubTitle)}" />
+    <meta property="og:description" content="${escapeHtml(startupsHubDescription)}" />
+    <meta name="robots" content="index, follow" />
+  `.trim();
+
+let startupsHubHtml = rebuildHead(template, startupsHubMeta);
+const startupsHubNoscript = `
+  <noscript>
+    <h2>All Startups A-Z</h2>
+    <p>${escapeHtml(startupsHubDescription)}</p>
+    <ul>
+${startupsHubListHtml}
+    </ul>
+    <p><strong>Browse:</strong> <a href="${SITE_URL}/">Home</a> | <a href="${SITE_URL}/blog">Blog</a></p>
+  </noscript>
+`;
+startupsHubHtml = startupsHubHtml.replace('<div id="root"></div>', startupsHubNoscript + '  <div id="root"></div>');
+fs.writeFileSync(path.join(startupsHubDir, 'index.html'), startupsHubHtml);
+console.log(`✓ Prerendered: /startups (${publicStartupsSorted.length} startups)`);
 
 for (const startup of startups) {
   const id = startup.id;
@@ -625,14 +688,14 @@ ${JSON.stringify({
     ? `        <p><strong>Category:</strong> <a href="${SITE_URL}/category/${escapeHtml(categorySlug)}">${escapeHtml(industry)} Startups</a></p>\n`
     : '';
 
-  // Similar startups from prerendered data
+  // Similar startups from prerendered data. Links are validated + backfilled
+  // via the shared link-graph module so they never point at missing pages.
+  const similarIds = linkSets.get(startup.id) || resolveSimilarIds(startup, startups, null);
   const similarStartupLinks = [];
-  if (startup.similarStartupIds && Array.isArray(startup.similarStartupIds)) {
-    for (const sid of startup.similarStartupIds.slice(0, 5)) {
-      const similar = startups.find(s => s.id === sid);
-      if (similar) {
-        similarStartupLinks.push(`<li><a href="${SITE_URL}/startup/${encodeURIComponent(similar.id)}">${escapeHtml(similar.name || similar.id)}</a>${similar.tagline ? ' — ' + escapeHtml(similar.tagline.substring(0, 100)) : ''}</li>`);
-      }
+  for (const sid of similarIds.slice(0, SIMILAR_COUNT)) {
+    const similar = startups.find(s => s.id === sid);
+    if (similar) {
+      similarStartupLinks.push(`<li><a href="${SITE_URL}/startup/${encodeURIComponent(similar.id)}">${escapeHtml(similar.name || similar.id)}</a>${similar.tagline ? ' — ' + escapeHtml(similar.tagline.substring(0, 100)) : ''}</li>`);
     }
   }
   const similarStartupHtml = similarStartupLinks.length > 0
@@ -660,7 +723,7 @@ ${JSON.stringify({
   <noscript>
     <h2>${escapeHtml(name)} — Startup Profile</h2>
     <p><strong>${escapeHtml(startup.tagline || h.tagline || description)}</strong></p>
-${detailsParts.length > 0 ? '    ' + detailsLine + '\n' : ''}${about ? '    <h2>About</h2>\n    <p>' + escapeHtml(about).replace(/\n\n/g, '</p><p>') + '</p>\n' : ''}${theTake && !about ? '    <p>' + escapeHtml(theTake) + '</p>\n' : ''}${quickStatsHtml}${fundingHtml}${leadershipHtml}${competitorsHtml}${timelineHtml}${newsHtml}${similarStartupHtml}${sameIndustryHtml}${categoryLinkHtml}    <p><strong>Browse:</strong> <a href="${SITE_URL}/">Home</a> | <a href="${SITE_URL}/blog">Blog</a>${categorySlug ? ' | <a href="' + escapeHtml(SITE_URL + '/category/' + categorySlug) + '">' + escapeHtml(industry) + ' Startups</a>' : ''} | <a href="${escapeHtml(canonical)}">View full profile on StartupWiki</a></p>
+${detailsParts.length > 0 ? '    ' + detailsLine + '\n' : ''}${about ? '    <h2>About</h2>\n    <p>' + escapeHtml(about).replace(/\n\n/g, '</p><p>') + '</p>\n' : ''}${theTake && !about ? '    <p>' + escapeHtml(theTake) + '</p>\n' : ''}${quickStatsHtml}${fundingHtml}${leadershipHtml}${competitorsHtml}${timelineHtml}${newsHtml}${similarStartupHtml}${sameIndustryHtml}${categoryLinkHtml}    <p><strong>Browse:</strong> <a href="${SITE_URL}/">Home</a> | <a href="${SITE_URL}/blog">Blog</a> | <a href="${SITE_URL}/about">About</a> | <a href="${SITE_URL}/startups">All Startups A-Z</a>${categorySlug ? ' | <a href="' + escapeHtml(SITE_URL + '/category/' + categorySlug) + '">' + escapeHtml(industry) + ' Startups</a>' : ''} | <a href="${escapeHtml(canonical)}">View full profile on StartupWiki</a></p>
   </noscript>
 `;
   html = html.replace('<div id="root"></div>', noscriptContent + '  <div id="root"></div>');
@@ -701,6 +764,11 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
     <loc>${SITE_URL}/blog</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>${SITE_URL}/startups</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>${SITE_URL}/giveaway</loc>

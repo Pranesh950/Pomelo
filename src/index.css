@@ -46,6 +46,97 @@ body {
   color: #a3a3a0;
 }
 
+/* ------------------------------------------------------------------ */
+/* Tactile layer — site-wide                                           */
+/* Extends the existing neubrutalist feel (hard offset shadows, hover  */
+/* lift, press-down clicks) into reusable primitives so every button,  */
+/* card and input responds consistently to touch. Nothing here changes */
+/* the palette, type, or layout — only how surfaces react.             */
+/* ------------------------------------------------------------------ */
+
+/* Every interactive element responds immediately on press. */
+button,
+a,
+select,
+input[type="checkbox"],
+input[type="radio"],
+input[type="file"]::-webkit-file-upload-button,
+summary {
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    border-color 120ms ease,
+    background-color 120ms ease,
+    color 120ms ease,
+    opacity 120ms ease;
+}
+
+/* Press-down: anything inside a button gets nudged toward the shadow. */
+button:active > *,
+button:active .btn-press {
+  transform: translateY(1px);
+}
+
+/* Tactile focus: a visible ring in the existing ink color. */
+:where(button, a, select, summary, input, textarea):focus-visible {
+  outline: 2px solid #1a1a1a;
+  outline-offset: 2px;
+  border-radius: 0.125rem;
+}
+
+/* Global shadow behavior: raise on hover, drop on press. The Launch */
+/* page adds deeper values via its own classes below.                */
+
+/* Cards and tiles lift slightly on hover by default. */
+@media (hover: hover) {
+  .tactile-lift {
+    transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+  }
+  .tactile-lift:hover {
+    transform: translateY(-1px);
+  }
+  .tactile-lift:active {
+    transform: translateY(1px);
+  }
+}
+
+/* Respect users who opt out of motion — transitions collapse to color-only. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .tactile-lift:hover,
+  .tactile-lift:active {
+    transform: none;
+  }
+}
+
+/* Launch-page emphasis: inputs get an ink focus ring with a slight lift. */
+.launch-input:focus-visible,
+.launch-textarea:focus-visible {
+  transform: translateY(-1px);
+}
+
+/* Launch-page emphasis: the badge preview tile reacts to hover/press like */
+/* a physical object — it is the centerpiece of step 4. */
+.tactile-badge-tile {
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+@media (hover: hover) {
+  .tactile-badge-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: 3px 3px 0 0 #cbb98f;
+  }
+  .tactile-badge-tile:active {
+    transform: translateY(1px);
+    box-shadow: 1px 1px 0 0 #cbb98f;
+  }
+}
+
 .launch-input:focus,
 .launch-textarea:focus {
   border-color: #111;
