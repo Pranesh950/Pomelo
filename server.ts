@@ -2559,7 +2559,7 @@ app.post("/api/launches/verify", async (req, res) => {
     }
     const $ = cheerio.load(page.html);
     const verified = hasLaunchBadge(page);
-    if (!verified) return res.status(422).json({ verified: false, message: "We could not find the Featured on StartupWiki badge on your live website. Embed the badge image as a do-follow link to https://startupwiki.tech/launch, then try again." });
+    if (!verified) return res.status(422).json({ verified: false, message: "We could not find the Featured on StartupWiki badge in your website's index.html. Add the badge embed to the index.html your server loads first — not only inside a JavaScript-rendered component — as a do-follow link to https://startupwiki.tech/launch, then try again." });
     const domainRating = await getAhrefsDomainRating(websiteUrl);
     if (domainRating === null) return res.status(502).json({ verified: false, message: "We could not look up your domain rating right now. Please try again in a few minutes." });
     if (domainRating === 0) return res.status(422).json({ verified: false, message: "Your website has a Domain Rating (DR) of 0. A Domain Rating above 0 is required before you can launch." });
@@ -2591,7 +2591,7 @@ app.post("/api/launches", requireAuthenticatedUser, async (req: any, res) => {
 
   try {
       const page = await fetchLaunchPage(websiteUrl);
-      if (!hasLaunchBadge(page)) return res.status(422).json({ error: "We could not find the Featured on StartupWiki badge on the live website. Embed the badge image as a do-follow link to https://startupwiki.tech/launch, then re-verify." });
+      if (!hasLaunchBadge(page)) return res.status(422).json({ error: "We could not find the Featured on StartupWiki badge in your website's index.html. Add the badge embed to the index.html your server loads first — not only inside a JavaScript-rendered component — as a do-follow link to https://startupwiki.tech/launch, then re-verify." });
       const domainRating = await getAhrefsDomainRating(websiteUrl);
       if (domainRating === null) return res.status(502).json({ error: "We could not verify your domain authority right now. Please try again in a few minutes." });
       if (domainRating === 0) return res.status(422).json({ error: "Your website has a Domain Rating (DR) of 0. A Domain Rating above 0 is required before you can launch." });

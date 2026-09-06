@@ -294,7 +294,7 @@ export async function handleVerifyLaunch(req: any, res: any): Promise<void> {
     }
     const verified = hasLaunchBadge(page);
     if (!verified) {
-      res.status(422).json({ verified: false, message: "We could not find the Featured on StartupWiki badge on your live website. Embed the badge image as a do-follow link to https://startupwiki.tech/launch, then try again." });
+      res.status(422).json({ verified: false, message: "We could not find the Featured on StartupWiki badge in your website's index.html. Add the badge embed to the index.html your server loads first — not only inside a JavaScript-rendered component — as a do-follow link to https://startupwiki.tech/launch, then try again." });
       return;
     }
     const domainRating = await getAhrefsDomainRating(websiteUrl);
@@ -346,7 +346,7 @@ export async function handleSubmitLaunch(req: any, res: any): Promise<void> {
   try {
     const page = await fetchLaunchPage(websiteUrl);
     if (!hasLaunchBadge(page)) {
-      res.status(422).json({ error: "We could not find the Featured on StartupWiki badge on the live website. Embed the badge image as a do-follow link to https://startupwiki.tech/launch, then re-verify." });
+      res.status(422).json({ error: "We could not find the Featured on StartupWiki badge in your website's index.html. Add the badge embed to the index.html your server loads first — not only inside a JavaScript-rendered component — as a do-follow link to https://startupwiki.tech/launch, then re-verify." });
       return;
     }
     const domainRating = await getAhrefsDomainRating(websiteUrl);
