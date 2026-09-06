@@ -233,13 +233,13 @@ async function getFirestoreDb(): Promise<any | null> {
     const saPath = path.join(process.cwd(), "firebase-service-account.json");
     const hasCredentials = fs.existsSync(saPath) || !!process.env.GOOGLE_APPLICATION_CREDENTIALS;
     if (!hasCredentials) return null;
-    const admin = await import("firebase-admin");
-    if (admin.getApps().length === 0) {
+    const { getApps, initializeApp, cert } = await import("firebase-admin/app");
+    if (getApps().length === 0) {
       if (fs.existsSync(saPath)) {
         const sa = JSON.parse(fs.readFileSync(saPath, "utf-8"));
-        admin.initializeApp({ credential: admin.cert(sa) });
+        initializeApp({ credential: cert(sa) });
       } else {
-        admin.initializeApp({ projectId: "startupwiki-bf552" });
+        initializeApp({ projectId: "startupwiki-bf552" });
       }
     }
     const { getFirestore } = await import("firebase-admin/firestore");
@@ -319,18 +319,18 @@ export async function verifyUser(req: any, res: any): Promise<any | null> {
   }
   const idToken = authHeader.slice(7);
   try {
-    const admin = await import("firebase-admin");
-    if (admin.getApps().length === 0) {
+    const { getApps, initializeApp, cert, getApp } = await import("firebase-admin/app");
+    if (getApps().length === 0) {
       const saPath = path.join(process.cwd(), "firebase-service-account.json");
       if (fs.existsSync(saPath)) {
         const sa = JSON.parse(fs.readFileSync(saPath, "utf-8"));
-        admin.initializeApp({ credential: admin.cert(sa) });
+        initializeApp({ credential: cert(sa) });
       } else {
-        admin.initializeApp({ projectId: "startupwiki-bf552" });
+        initializeApp({ projectId: "startupwiki-bf552" });
       }
     }
     const { getAuth } = await import("firebase-admin/auth");
-    const decoded = await getAuth(admin.getApp()).verifyIdToken(idToken);
+    const decoded = await getAuth(getApp()).verifyIdToken(idToken);
     req.user = decoded;
     return decoded;
   } catch (error: any) {

@@ -25,15 +25,15 @@ let firebaseProjectId = "startupwiki-bf552";
 
 async function initFirebase() {
   try {
-    const admin = await import("firebase-admin");
-    if (admin.getApps().length === 0) {
+    const { getApps, initializeApp, cert } = await import("firebase-admin/app");
+    if (getApps().length === 0) {
       if (fs.existsSync(SERVICE_ACCOUNT_PATH)) {
         const serviceAccount = JSON.parse(fs.readFileSync(SERVICE_ACCOUNT_PATH, "utf-8"));
         firebaseProjectId = serviceAccount.project_id || firebaseProjectId;
-        admin.initializeApp({ credential: admin.cert(serviceAccount) });
+        initializeApp({ credential: cert(serviceAccount) });
         console.log("[Firebase] Initialized with service account.");
       } else {
-        admin.initializeApp({ projectId: firebaseProjectId });
+        initializeApp({ projectId: firebaseProjectId });
         console.log("[Firebase] Initialized with default credentials.");
       }
     }
@@ -2224,15 +2224,15 @@ const ADMIN_EMAIL = "pranesh.shivaraj.k@gmail.com";
 // needs token verification, so a bare projectId app is enough when no service
 // account file exists (e.g. on Vercel, where the JSON is gitignored).
 async function getFirebaseAdminApp(): Promise<any> {
-  const admin = await import("firebase-admin");
-  if (admin.getApps().length === 0) {
+  const { getApps, initializeApp, cert, getApp } = await import("firebase-admin/app");
+  if (getApps().length === 0) {
     if (fs.existsSync(SERVICE_ACCOUNT_PATH)) {
       const serviceAccount = JSON.parse(fs.readFileSync(SERVICE_ACCOUNT_PATH, "utf-8"));
-      return admin.initializeApp({ credential: admin.cert(serviceAccount) });
+      return initializeApp({ credential: cert(serviceAccount) });
     }
-    return admin.initializeApp({ projectId: firebaseProjectId });
+    return initializeApp({ projectId: firebaseProjectId });
   }
-  return admin.getApp();
+  return getApp();
 }
 
 async function requireAdmin(req: any, res: any, next: any) {
