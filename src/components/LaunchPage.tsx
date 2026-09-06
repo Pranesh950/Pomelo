@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { motion } from "motion/react";
-import { ArrowRight, ArrowUp, Check, Clock, ExternalLink, Plus, Rocket, Sparkles, Trophy } from "lucide-react";
+import { ArrowRight, ArrowUp, Check, Clock, ExternalLink, Mail, Plus, Rocket, Sparkles, Trophy } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { LaunchRecord } from "../types";
 
@@ -141,6 +141,37 @@ function RankedProducts({ products, votes, voted, vote }: { products: LaunchProd
   return <div className="space-y-3">{products.map((product, index) => <div key={product.id}><LaunchCard product={product} rank={index + 1} count={product.votes + (votes[product.id] || 0)} hasVoted={!!voted[product.id]} onVote={() => vote(product.id)} /></div>)}</div>;
 }
 
+const SUBSTACK_URL = "https://startupwiki.substack.com";
+
+// Newsletter promo card shown under the launch board: pitch on the left,
+// live Substack subscribe embed on the right (stacks on mobile).
+function SubstackPromoCard() {
+  return (
+    <section className="mt-12" aria-labelledby="substack-promo-heading">
+      <div className="grid grid-cols-1 overflow-hidden rounded-sm border-2 border-black bg-white shadow-[6px_6px_0_#111] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[9px_9px_0_#111] md:grid-cols-[1.1fr_1fr]">
+        <div className="flex flex-col justify-center border-b-2 border-black bg-[#f1eadb] p-6 sm:p-8 md:border-b-0 md:border-r-2">
+          <p className="flex items-center gap-2 text-[9px] font-mono font-bold uppercase tracking-widest text-[#8a641f]"><Mail className="h-3.5 w-3.5" /> The StartupWiki newsletter</p>
+          <h2 id="substack-promo-heading" className="mt-3 font-sans text-2xl font-black tracking-tight text-black sm:text-3xl">The build scene, twice a week.</h2>
+          <p className="mt-3 max-w-md text-xs leading-relaxed text-[#665d4d] sm:text-sm">Tuesday&apos;s short brief rounds up cool projects, fresh funding, and the tech news worth knowing. Thursday&apos;s deep dive breaks down an industry with practical tips for founders. Free, no spam, unsubscribe anytime.</p>
+          <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-sm border-2 border-black bg-white px-4 py-2.5 text-[10px] font-mono font-bold uppercase tracking-wider text-black shadow-[3px_3px_0_#111] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#111] active:translate-y-[2px] active:shadow-none">Check it out on Substack <ArrowRight className="h-3 w-3" /></a>
+        </div>
+        <div className="flex items-center justify-center bg-white p-5 sm:p-6">
+          <iframe
+            src="https://startupwiki.substack.com/embed"
+            width="480"
+            height="320"
+            style={{ border: "1px solid #EEE", background: "white" }}
+            frameBorder="0"
+            scrolling="no"
+            title="Subscribe to the StartupWiki newsletter"
+            className="block w-full max-w-[480px]"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // Compact top-5 leaderboard embedded on the homepage — shares the launch page's
 // voting state (same localStorage key) so votes stay consistent across pages.
 export function LaunchLeaderboard({ launches }: { launches: LaunchRecord[] }) {
@@ -208,6 +239,7 @@ export default function LaunchPage({ launches }: LaunchPageProps) {
         <div className="mt-8 grid grid-cols-2 divide-x divide-y divide-[#e0e0d8] border border-[#e0e0d8] bg-white sm:grid-cols-4 sm:divide-y-0"><div className="p-3.5"><p className="text-[9px] font-mono uppercase tracking-widest text-gray-400">Monthly visits</p><p className="mt-1 text-lg font-black text-black">10k+</p></div><div className="p-3.5"><p className="text-[9px] font-mono uppercase tracking-widest text-gray-400">Top products</p><p className="mt-1 text-sm font-bold text-black">Featured in blog</p></div><div className="p-3.5"><p className="text-[9px] font-mono uppercase tracking-widest text-gray-400">Leaderboard</p><p className="mt-1 text-sm font-bold text-black">All week long</p></div><div className="p-3.5"><p className="text-[9px] font-mono uppercase tracking-widest text-gray-400">Backlink</p><p className="mt-1 text-sm font-bold text-black">Kept after the week</p></div></div>
       </header>
       <section className="pt-10" aria-labelledby="active-launches-heading"><div className="mb-5 flex flex-col justify-between gap-4 border-b border-[#e0e0d8] pb-4 sm:flex-row sm:items-end"><div><h2 id="active-launches-heading" className="flex items-center gap-2 font-sans text-xl font-bold tracking-tight text-black"><Trophy className="h-4 w-4 text-[#8a641f]" /> Active launches</h2><p className="mt-1.5 text-xs text-gray-500">Upvote a product you want to see win. Each browser gets one signal per product.</p></div><div className="flex items-center gap-1 self-start rounded-sm border border-[#dcdcd3] bg-white p-1 shadow-[2px_2px_0_#e5e5dc] transition-shadow duration-150 hover:shadow-[3px_3px_0_#dcdcd3] sm:self-auto"><button onClick={() => setSort("ranked")} className={`rounded-sm px-3 py-1.5 text-[9px] font-mono font-bold uppercase tracking-wider transition-all active:scale-95 active:translate-y-px ${sort === "ranked" ? "bg-black text-white shadow-[1px_1px_0_#dcdcd3]" : "text-gray-500 hover:text-black"}`}>Top ranked</button><button onClick={() => setSort("newest")} className={`rounded-sm px-3 py-1.5 text-[9px] font-mono font-bold uppercase tracking-wider transition-all active:scale-95 active:translate-y-px ${sort === "newest" ? "bg-black text-white shadow-[1px_1px_0_#dcdcd3]" : "text-gray-500 hover:text-black"}`}>Newest</button></div></div>{displayedProducts.length ? <RankedProducts products={displayedProducts} votes={votes} voted={voted} vote={vote} /> : <div className="rounded-sm border border-[#dcdcd3] bg-white p-10 text-center shadow-[3px_3px_0_#e5e5dc] transition-shadow duration-200 hover:shadow-[5px_5px_0_#dcdcd3]"><Sparkles className="mx-auto h-5 w-5 text-gray-400" /><h2 className="mt-4 font-sans text-lg font-bold text-black">Be the first product on the board</h2><p className="mx-auto mt-2 max-w-sm text-xs leading-relaxed text-gray-500">Launch your product to start today&apos;s conversation.</p><button onClick={() => navigate('/launch/submit')} className="mt-5 inline-flex items-center gap-2 rounded-sm bg-black px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-[3px_3px_0_#cfcfc5] transition-all hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#cfcfc5] active:translate-y-[2px] active:shadow-none"><Plus className="h-3.5 w-3.5" /> Submit a launch</button></div>}</section>
+      <SubstackPromoCard />
       <div className="mt-12 grid grid-cols-1 gap-3 border-t border-[#e0e0d8] pt-8 sm:grid-cols-3"><div className="border border-[#e0e0d8] bg-white p-4 shadow-[2px_2px_0_#e5e5dc] transition-all duration-150 hover:-translate-y-0.5 hover:border-black hover:shadow-[4px_4px_0_#dcdcd3]"><Rocket className="h-4 w-4 text-black" /><h3 className="mt-3 text-sm font-bold text-black">Launch early</h3><p className="mt-1 text-xs leading-relaxed text-gray-500">Share what you are building while the story is still being written.</p></div><div className="border border-[#e0e0d8] bg-white p-4 shadow-[2px_2px_0_#e5e5dc] transition-all duration-150 hover:-translate-y-0.5 hover:border-black hover:shadow-[4px_4px_0_#dcdcd3]"><ArrowUp className="h-4 w-4 text-black" /><h3 className="mt-3 text-sm font-bold text-black">Find signal</h3><p className="mt-1 text-xs leading-relaxed text-gray-500">Surface products the community is curious enough to support.</p></div><div className="border border-[#e0e0d8] bg-white p-4 shadow-[2px_2px_0_#e5e5dc] transition-all duration-150 hover:-translate-y-0.5 hover:border-black hover:shadow-[4px_4px_0_#dcdcd3]"><Clock className="h-4 w-4 text-black" /><h3 className="mt-3 text-sm font-bold text-black">Keep shipping</h3><p className="mt-1 text-xs leading-relaxed text-gray-500">Every verified launch stays live for seven days.</p></div></div>
       <div className="mt-10 border-t border-[#e0e0d8] pt-6 text-center"><Link to="/" className="text-[10px] font-mono font-bold uppercase tracking-wider text-gray-400 hover:text-black hover:underline">← Back to directory</Link></div>
     </motion.div>
