@@ -347,7 +347,12 @@ export async function handleListLaunches(_req: any, res: any): Promise<void> {
     const now = Date.now();
     const launches = (await readLaunches())
       .filter((launch: any) => launch.verifiedAt && new Date(launch.launchUntil).getTime() > now)
-      .sort((a: any, b: any) => (Number(b.votes) || 0) - (Number(a.votes) || 0) || new Date(b.launchDate).getTime() - new Date(a.launchDate).getTime());
+      .sort((a: any, b: any) => (Number(b.votes) || 0) - (Number(a.votes) || 0) || new Date(b.launchDate).getTime() - new Date(a.launchDate).getTime())
+      // Public board: never expose submitter emails or internal user IDs.
+      .map((launch: any) => {
+        const { submitterEmail, createdBy, ...publicLaunch } = launch;
+        return publicLaunch;
+      });
     // Vercel's function response has no Express-style res.set(); use whatever
     // header API the runtime provides so this works both locally and on Vercel.
     if (typeof res.set === "function") {
@@ -462,7 +467,7 @@ export async function handleSubmitLaunch(req: any, res: any): Promise<void> {
     const launch: any = {
       id: crypto.randomUUID(), websiteUrl, name, category, tagline, about, longDescription: effectiveLongDescription,
       problem: problem || undefined, marketingToolCategory: marketingToolCategory || undefined,
-      logoUrl, gallery, mainImageIndex, maker: user.name || user.email || "Independent maker",
+      logoUrl, gallery, mainImageIndex, maker: user.name || "Independent maker",
       launchDate, launchUntil: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
       verifiedAt: new Date().toISOString(), createdBy: user.uid, submitterEmail: user.email || undefined, votes: 0,
     };

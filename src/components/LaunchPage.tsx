@@ -49,7 +49,7 @@ function toProducts(launches: LaunchRecord[]): LaunchProduct[] {
       image: launch.gallery[launch.mainImageIndex] || launch.gallery[0] || launch.logoUrl,
       emoji: "🚀",
       category: launch.category,
-      maker: launch.submitterEmail || "Independent maker",
+      maker: "Independent maker",
       websiteUrl: launch.websiteUrl,
       launchDate: launch.launchDate,
       launchUntil: launch.launchUntil,

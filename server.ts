@@ -2492,7 +2492,12 @@ app.get("/api/launches", async (_req, res) => {
     const now = Date.now();
     const launches = (await readLaunches())
       .filter((launch: any) => launch.verifiedAt && new Date(launch.launchUntil).getTime() > now)
-      .sort((a: any, b: any) => (Number(b.votes) || 0) - (Number(a.votes) || 0) || new Date(b.launchDate).getTime() - new Date(a.launchDate).getTime());
+      .sort((a: any, b: any) => (Number(b.votes) || 0) - (Number(a.votes) || 0) || new Date(b.launchDate).getTime() - new Date(a.launchDate).getTime())
+      // Public board: never expose submitter emails or internal user IDs.
+      .map((launch: any) => {
+        const { submitterEmail, createdBy, ...publicLaunch } = launch;
+        return publicLaunch;
+      });
     res.set("Cache-Control", "public, max-age=600, s-maxage=600");
     res.json(launches);
   } catch (error) {
@@ -2633,7 +2638,7 @@ app.post("/api/launches", requireAuthenticatedUser, async (req: any, res) => {
     const launch: any = {
       id: crypto.randomUUID(), websiteUrl, name, category, tagline, about, longDescription: effectiveLongDescription,
       problem: problem || undefined, marketingToolCategory: marketingToolCategory || undefined,
-      logoUrl, gallery, mainImageIndex, maker: req.user.name || req.user.email || "Independent maker",
+      logoUrl, gallery, mainImageIndex, maker: req.user.name || "Independent maker",
       launchDate, launchUntil: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
       verifiedAt: new Date().toISOString(), createdBy: req.user.uid, submitterEmail: req.user.email || undefined, votes: 0,
     };
