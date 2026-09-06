@@ -4,6 +4,7 @@
 // the same way api/sitemap.ts does — no dependency on the Express bundle.
 import path from "path";
 import fs from "fs";
+import os from "os";
 import crypto from "crypto";
 import * as cheerio from "cheerio";
 
@@ -12,8 +13,17 @@ const LAUNCH_BADGE_URL = "https://startupwiki.tech/badges/featured-on-startupwik
 const MAX_LAUNCH_TEXT = 300;
 const MAX_LAUNCH_GALLERY = 5;
 const AHREFS_API_KEY = process.env.AHREFS_API_KEY || "bn5xBy3GY1LaaNpOJFEQPNDotyBh-w_zyGBTBUIO";
-const UPLOADS_DIR = path.join(process.cwd(), "uploads");
-if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+
+// Vercel functions run on a read-only filesystem (except /tmp), so any file
+// writes must go to the OS temp dir there. Never throw at module scope — a
+// crash here takes down every launch endpoint.
+const IS_SERVERLESS = !!process.env.VERCEL;
+const DATA_DIR = IS_SERVERLESS ? os.tmpdir() : process.cwd();
+const UPLOADS_DIR = path.join(DATA_DIR, "uploads");
+const LAUNCHES_FILE = path.join(DATA_DIR, "launches.json");
+try {
+  if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+} catch { /* read-only FS — uploads fall back to external URLs only */ }
 
 export function normalizeLaunchUrl(value: unknown): string | null {
   if (typeof value !== "string" || value.trim().length > 512) return null;
@@ -188,9 +198,8 @@ async function readLaunches(): Promise<any[]> {
       console.warn("[Launches] Firestore read failed, using local fallback:", error.message);
     }
   }
-  const file = path.join(process.cwd(), "launches.json");
   try {
-    return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf-8")) : [];
+    return fs.existsSync(LAUNCHES_FILE) ? JSON.parse(fs.readFileSync(LAUNCHES_FILE, "utf-8")) : [];
   } catch {
     return [];
   }
@@ -206,11 +215,14 @@ async function writeLaunch(record: any): Promise<void> {
       console.warn("[Launches] Firestore write failed, using local fallback:", error.message);
     }
   }
-  const file = path.join(process.cwd(), "launches.json");
-  const records = await readLaunches();
-  const next = records.filter((item: any) => item.id !== record.id);
-  next.unshift(record);
-  fs.writeFileSync(file, JSON.stringify(next, null, 2), "utf-8");
+  try {
+    const records = await readLaunches();
+    const next = records.filter((item: any) => item.id !== record.id);
+    next.unshift(record);
+    fs.writeFileSync(LAUNCHES_FILE, JSON.stringify(next, null, 2), "utf-8");
+  } catch (error: any) {
+    console.warn("[Launches] Local write failed:", error.message);
+  }
 }
 
 // Vercel pre-parses JSON bodies into req.body; this also reads the stream for
