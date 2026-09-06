@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
-import { Check, ChevronDown, ChevronLeft, ChevronRight, ImagePlus, Link2, Loader2, RefreshCw, Rocket, ShieldCheck, Sparkles, Upload, X } from "lucide-react";
+import { Check, ChevronDown, ChevronLeft, ChevronRight, ImagePlus, Info, Link2, Loader2, RefreshCw, Rocket, ShieldCheck, Sparkles, Upload, X } from "lucide-react";
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 import { SIGNUP_URL } from "./AuthPages";
@@ -373,6 +373,10 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
                     <button type="button" onClick={autofill} disabled={autofillLoading} className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-sm border border-[#e0e0d8] bg-white px-3 py-2 text-[9px] font-mono font-bold uppercase tracking-wider text-gray-600 shadow-[2px_2px_0_#e5e5dc] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#dcdcd3] hover:border-black hover:text-black active:translate-y-[2px] active:shadow-none disabled:opacity-50 disabled:shadow-none"><Sparkles className="h-3 w-3" /> {autofillLoading ? "Running..." : "Autofill with AI"}</button>
                   </div>
                   <p className="mt-1 text-[10px] text-gray-400">AI only runs when you click. Review every field it fills in.</p>
+                  <div className="mt-2 flex items-start gap-2 rounded-sm border border-amber-300 bg-amber-50 p-2.5">
+                    <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700" />
+                    <p className="text-[10px] leading-relaxed text-amber-900"><span className="font-bold uppercase">Paste the full URL — including https://</span> — copy it straight from your browser's address bar (e.g. <span className="font-mono">https://yourproduct.com</span>). Autofill with AI and badge verification fail without it.</p>
+                  </div>
                 </div>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div><FieldLabel required>Product name</FieldLabel><input value={form.productName} onChange={(e) => setField("productName", e.target.value)} className="launch-input" /></div>
