@@ -140,6 +140,37 @@ function RankedProducts({ products, votes, voted, vote }: { products: LaunchProd
   return <div className="space-y-3">{products.map((product, index) => <div key={product.id}><LaunchCard product={product} rank={index + 1} count={product.votes + (votes[product.id] || 0)} hasVoted={!!voted[product.id]} onVote={() => vote(product.id)} /></div>)}</div>;
 }
 
+// Compact top-5 leaderboard embedded on the homepage — shares the launch page's
+// voting state (same localStorage key) so votes stay consistent across pages.
+export function LaunchLeaderboard({ launches }: { launches: LaunchRecord[] }) {
+  const products: LaunchProduct[] = useMemo(() => toProducts(launches), [launches]);
+  const { votes, voted, vote } = useVotes();
+  const top = useMemo(
+    () => [...products].sort((a, b) => (b.votes + (votes[b.id] || 0)) - (a.votes + (votes[a.id] || 0)) || timeOf(b.launchDate) - timeOf(a.launchDate)).slice(0, 5),
+    [products, votes]
+  );
+  if (top.length === 0) return null;
+
+  return (
+    <section className="w-full border-t border-[#e0e0d8] pt-12" aria-labelledby="launch-leaderboard-heading">
+      <div className="mx-auto max-w-4xl px-4">
+        <div className="mb-5 flex items-end justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <Trophy className="h-4 w-4 text-[#8a641f]" />
+            <h2 id="launch-leaderboard-heading" className="font-mono text-[10px] font-bold tracking-widest text-gray-500 uppercase">Launch leaderboard</h2>
+          </div>
+          <Link to="/launch" className="text-[10px] font-mono text-gray-400 hover:text-black hover:underline">Full board →</Link>
+        </div>
+        <div className="space-y-2.5">
+          {top.map((product, index) => (
+            <LaunchCard key={product.id} product={product} rank={index + 1} count={product.votes + (votes[product.id] || 0)} hasVoted={!!voted[product.id]} onVote={() => vote(product.id)} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function LaunchSpotlight({ launches }: { launches: LaunchRecord[] }) {
   const products = useMemo(() => toProducts(launches), [launches]);
   const { votes, voted, vote } = useVotes();

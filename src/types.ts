@@ -217,51 +217,6 @@ export interface PendingSubmission {
   startupId?: string;
 }
 
-export interface MicroCompany {
-  id: string;
-  name: string;
-  logoEmoji: string;
-  launchDate: string;
-  status: string;
-  founderTwitter: string;
-  founderLinkedIn: string;
-  founderGithub: string;
-  oneSentencePitch: string;
-  frontendBackend: string;
-  databaseHosting: string;
-  thirdPartyApis: string;
-  pmfIndicators: string;
-  launchHistory: string;
-  distributionChannels: string;
-  pricingModel: string;
-  fundingType: string;
-  screenshotImage?: string;
-  submitterEmail?: string;
-  lastUpdated: string;
-  createdBy?: string;
-  boostedUntil?: string;
-}
-
-export interface MicroSuggestion {
-  id: string;
-  name: string;
-  logoEmoji: string;
-  oneSentencePitch: string;
-  frontendBackend: string;
-  databaseHosting: string;
-  thirdPartyApis: string;
-  pricingModel: string;
-  fundingType: string;
-  screenshotImage?: string;
-  founderTwitter: string;
-  founderLinkedIn: string;
-  founderGithub: string;
-  status: "pending" | "approved" | "rejected";
-  submittedBy: string;
-  submitterEmail: string;
-  createdAt: string;
-}
-
 export interface LaunchRecord {
   id: string;
   websiteUrl: string;

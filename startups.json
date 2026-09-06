@@ -126995,6 +126995,1739 @@
     ]
   },
   {
+    "id": "mendral",
+    "name": "Mendral",
+    "industry": "AI DevOps / Developer Tools",
+    "schemaVersion": 1,
+    "tagline": "AI DevOps Engineer that autonomously manages CI/CD pipelines",
+    "elevatorPitch": "Mendral is an always-on AI DevOps Engineer that observes, diagnoses, acts, and learns continuously to autonomously fix CI failures, flaky tests, slow builds, broken releases, and code review issues. Founded by Sam Alba and Andrea Luzzardi, ex-Docker founding engineers and co-founders of Dagger (YC W19), Mendral evolves into a self-improving delivery system that manages performance, quality, security, and compliance without manual intervention. The company serves paying customers including PostHog and Metabase, and graduated from Y Combinator's Winter 2026 batch.",
+    "logoEmoji": "🔧",
+    "websiteUrl": "https://mendral.com",
+    "foundedYear": "2025",
+    "location": "San Francisco, CA, United States",
+    "founders": [
+      "Sam Alba",
+      "Andrea Luzzardi"
+    ],
+    "lastUpdated": "2026-09-05T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "🔧",
+        "name": "Mendral",
+        "tagline": "AI DevOps Engineer that autonomously manages CI/CD pipelines",
+        "foundedYear": "2025",
+        "hq": "San Francisco, CA, United States",
+        "employeeCount": "2-10",
+        "website": "https://mendral.com",
+        "stage": "Seed"
+      },
+      "theTake": "Mendral is an AI-powered DevOps platform that autonomously manages the entire software delivery lifecycle—from CI failures and flaky tests to code reviews and security compliance—founded by Docker's first hire and the engineer who wrote Docker's first lines of code, giving them unique insight into the CI/CD pain points they're now solving.",
+      "quickStats": [
+        {
+          "label": "Total Funding",
+          "value": "$500K (YC standard)",
+          "verified": true
+        },
+        {
+          "label": "Last Round",
+          "value": "Seed (YC W26)",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2025",
+          "verified": false
+        },
+        {
+          "label": "Headcount",
+          "value": "2-10",
+          "verified": false
+        },
+        {
+          "label": "Y Combinator Batch",
+          "value": "Winter 2026",
+          "verified": true
+        }
+      ],
+      "about": "Mendral is an AI DevOps Engineer that observes, diagnoses, acts, and learns continuously. It autonomously handles CI failures, flaky tests, slow builds, broken releases, and code reviews, improving with every build and run. Over time, Mendral evolves into a self-improving delivery system that manages performance, quality, security, and compliance, all without manual intervention. The platform is used by engineering teams at PostHog, Metabase, and Luminai among others.",
+      "latestSignal": [
+        {
+          "headline": "Mendral Launches from YC W26 with AI DevOps Agent",
+          "abstract": "Mendral, founded by ex-Docker engineers Sam Alba and Andrea Luzzardi, launched from Y Combinator's Winter 2026 batch with an AI DevOps agent that autonomously manages CI/CD pipelines for engineering teams.",
+          "publisher": "Y Combinator",
+          "date": "2026-01-22",
+          "url": "https://www.ycombinator.com/companies/mendral"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2026-01-01",
+          "roundType": "Seed",
+          "amount": "$500K",
+          "leadInvestors": "Y Combinator",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://www.ycombinator.com/companies/mendral"
+        }
+      ],
+      "valuationHistory": [],
+      "keyFinancialMetrics": {
+        "grossMargin": "—",
+        "ltvCac": "—",
+        "paybackPeriod": "—",
+        "arr": "—"
+      },
+      "revenueStatus": {
+        "text": "Paying customers include PostHog, Metabase, and Luminai. Revenue not publicly disclosed.",
+        "sourced": false,
+        "source": ""
+      },
+      "capTableSummary": [
+        {
+          "investor": "Y Combinator",
+          "tier": "Lead",
+          "notes": "Standard YC W26 investment ($125K/7% + $375K MFN SAFE)"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Y Combinator",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Seed"
+          ],
+          "totalEstimatedCheck": "$500K",
+          "fundStageFocus": "Pre-seed / Seed",
+          "profileUrl": "https://www.ycombinator.com"
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Seed",
+          "investors": [
+            {
+              "name": "Y Combinator",
+              "role": "Lead"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [],
+      "products": [
+        {
+          "name": "Mendral AI DevOps Engineer",
+          "description": "Always-on AI agent that autonomously manages CI/CD pipelines, fixing failures, flaky tests, and broken releases",
+          "category": "software",
+          "deploymentStatus": "live",
+          "longDescription": "Mendral is an AI DevOps Engineer that observes, diagnoses, acts, and learns continuously. It autonomously handles CI failures, flaky tests, slow builds, broken releases, and code reviews, improving with every build and run. Over time, Mendral evolves into a self-improving delivery system that manages performance, quality, security, and compliance, all without manual intervention.",
+          "keySpecs": "Autonomous CI failure remediation, flaky test detection and fixing, build optimization, code review automation, supply-chain security monitoring",
+          "knownCustomers": [
+            "PostHog",
+            "Metabase",
+            "Luminai"
+          ],
+          "differentiators": "Founded by Docker's first hire and the engineer who wrote Docker's first lines of code—deep expertise in the CI/CD infrastructure layer"
+        }
+      ],
+      "pricingModel": "Flat monthly rate based on engineering team size, no per-seat or usage-based fees",
+      "integrationEcosystem": [
+        "GitHub",
+        "GitLab",
+        "CircleCI",
+        "Jenkins"
+      ],
+      "techStack": [
+        {
+          "category": "AI/ML",
+          "technologies": [
+            "LLM-based code analysis",
+            "Autonomous agent framework"
+          ],
+          "plainEnglishExplanation": "Uses large language models to understand code changes and autonomously fix CI/CD issues"
+        },
+        {
+          "category": "Infrastructure",
+          "technologies": [
+            "Kubernetes",
+            "Container orchestration"
+          ],
+          "plainEnglishExplanation": "Built on container infrastructure for scalable, isolated execution of DevOps tasks"
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Mendral Agent",
+          "description": "Autonomous AI agent that continuously monitors, diagnoses, and fixes CI/CD pipeline issues",
+          "category": "AI Agent",
+          "keySpecs": "Self-improving with every build, learns from past failures",
+          "differentiators": "Goes beyond alerting to autonomous remediation",
+          "plainEnglishExplanation": "An AI robot that watches your build pipeline and fixes problems before humans even notice them"
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "Autonomous CI/CD remediation engine",
+          "Self-improving delivery system"
+        ],
+        "keyClaims": [
+          "First AI DevOps Engineer that autonomously manages the full software delivery lifecycle"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "Autonomous CI/CD remediation using AI agents",
+          "Self-improving system that learns from each build"
+        ],
+        "commerciallyPositioned": [
+          "Flat-rate pricing model for predictable costs",
+          "Early traction with notable customers (PostHog, Metabase)"
+        ]
+      },
+      "marketSize": {
+        "tam": "Not disclosed",
+        "sam": "Not disclosed",
+        "som": "Not disclosed"
+      },
+      "marketDrivers": [
+        "AI coding tools generating 5-10x more code, increasing CI/CD complexity",
+        "Engineering teams spending significant time on build maintenance",
+        "Growing need for automated DevOps as code velocity increases"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "GitHub Actions",
+          "type": "direct",
+          "funding": "N/A (Microsoft)",
+          "headcount": "N/A",
+          "keyDifferentiator": "Workflow automation but not autonomous remediation",
+          "moatSummary": "Platform integration but lacks AI-driven self-healing"
+        },
+        {
+          "name": "CircleCI",
+          "type": "direct",
+          "funding": "$384M",
+          "headcount": "~400",
+          "keyDifferentiator": "CI/CD platform with insights but requires human intervention",
+          "moatSummary": "Established platform but no autonomous fix capability"
+        },
+        {
+          "name": "Harness",
+          "type": "direct",
+          "funding": "$425M",
+          "headcount": "~1,000",
+          "keyDifferentiator": "AI-powered DevOps platform with some automation",
+          "moatSummary": "Broader platform but more enterprise-focused"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Execution",
+          "description": "Very early stage with small team and limited funding",
+          "mitigation": "Strong founder pedigree from Docker/Dagger, YC backing",
+          "severity": "high",
+          "confidence": "verified"
+        },
+        {
+          "category": "Competition",
+          "description": "Large incumbents (GitHub, GitLab, CircleCI) could add AI capabilities",
+          "mitigation": "Deep domain expertise from founding team, speed of execution",
+          "severity": "medium",
+          "confidence": "unverified"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [],
+        "oversightBodies": [],
+        "pendingLegislation": [],
+        "notes": "No significant regulatory concerns for DevOps tooling"
+      },
+      "leadership": [
+        {
+          "name": "Sam Alba",
+          "title": "Co-Founder & CEO",
+          "initials": "SA",
+          "background": "First hire at Docker, VP of Engineering, co-founder of Dagger (YC W19)",
+          "linkedInUrl": "https://linkedin.com/in/samalba"
+        },
+        {
+          "name": "Andrea Luzzardi",
+          "title": "Co-Founder",
+          "initials": "AL",
+          "background": "Wrote Docker's first lines of code, co-founder of Dagger (YC W19), ex-Google, ex-Microsoft",
+          "linkedInUrl": "https://linkedin.com/in/aluzzardi"
+        }
+      ],
+      "boardOfDirectors": [],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [],
+      "gtmMotion": "Product-led growth with direct sales to engineering teams",
+      "targetCustomerSegments": [
+        {
+          "segment": "Engineering teams",
+          "tags": ["B2B", "SaaS", "Developer Tools"]
+        }
+      ],
+      "distributionChannels": [
+        "Y Combinator network",
+        "Developer communities",
+        "Direct sales"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "—",
+        "dealSizeRange": "—"
+      },
+      "knownCustomers": [
+        {
+          "name": "PostHog",
+          "description": "Product analytics platform",
+          "isPublic": false
+        },
+        {
+          "name": "Metabase",
+          "description": "Business intelligence and analytics",
+          "isPublic": false
+        },
+        {
+          "name": "Luminai",
+          "description": "AI platform",
+          "isPublic": false
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "Y Combinator",
+          "type": "Accelerator",
+          "description": "Winter 2026 batch participant"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-01-01",
+          "event": "Founded",
+          "description": "Mendral founded by Sam Alba and Andrea Luzzardi",
+          "sourceUrl": "",
+          "category": "Milestone"
+        },
+        {
+          "date": "2026-01-22",
+          "event": "YC W26 Launch",
+          "description": "Launched from Y Combinator's Winter 2026 batch",
+          "sourceUrl": "https://www.ycombinator.com/companies/mendral",
+          "category": "Launch"
+        }
+      ],
+      "news": [],
+      "sources": [
+        {
+          "claim": "Mendral is an AI DevOps Engineer from YC W26",
+          "sourceName": "Y Combinator",
+          "url": "https://www.ycombinator.com/companies/mendral",
+          "dateAccessed": "2026-09-05",
+          "verified": true
+        }
+      ],
+      "jobs": ""
+    }
+  },
+  {
+    "id": "canary-ai",
+    "name": "Canary",
+    "industry": "AI QA / Developer Tools",
+    "schemaVersion": 1,
+    "tagline": "The first AI QA engineer that understands your codebase",
+    "elevatorPitch": "Canary is the first AI QA engineer that reads your source code to understand developer intent and automatically generates and runs end-to-end tests on every pull request. Unlike traditional testing tools that rely on flaky DOM scraping or screenshot analysis, Canary reads the actual code—routes, controllers, validation logic, API schemas—to understand what the app is supposed to do, then tests it like a real user would. Founded by ex-Windsurf, Cognition, and Google engineers, Canary helps engineering teams go from weeks of manual testing to 90%+ coverage in days.",
+    "logoEmoji": "🐤",
+    "websiteUrl": "https://www.runcanary.ai",
+    "foundedYear": "2026",
+    "location": "San Francisco, CA, United States",
+    "founders": [
+      "Aakash Mahalingam",
+      "Viswesh N G"
+    ],
+    "lastUpdated": "2026-09-05T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "🐤",
+        "name": "Canary",
+        "tagline": "The first AI QA engineer that understands your codebase",
+        "foundedYear": "2026",
+        "hq": "San Francisco, CA, United States",
+        "employeeCount": "2-10",
+        "website": "https://www.runcanary.ai",
+        "stage": "Seed"
+      },
+      "theTake": "Canary solves the QA gap created by AI coding tools—while AI has made developers 100x faster at writing code, customer-facing incidents are up 43% YoY because QA hasn't kept up. By reading source code directly instead of scraping DOM elements, Canary understands developer intent and catches broken user flows before they hit production.",
+      "quickStats": [
+        {
+          "label": "Total Funding",
+          "value": "$500K (YC standard)",
+          "verified": true
+        },
+        {
+          "label": "Last Round",
+          "value": "Seed (YC W26)",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2026",
+          "verified": false
+        },
+        {
+          "label": "Headcount",
+          "value": "2-10",
+          "verified": false
+        },
+        {
+          "label": "Y Combinator Batch",
+          "value": "Winter 2026",
+          "verified": true
+        }
+      ],
+      "about": "Canary is an AI QA engineer that understands your codebase. AI coding tools have made developers 100x faster but customer-facing incidents are up 43% YoY, QA hasn't kept up. Instead of relying on flaky DOM scraping or screenshot analysis, Canary reads your source code directly to understand developer intent and catch broken user flows before they hit production. Engineering teams go from weeks of manual testing to 90%+ coverage in days. Built by a team that built coding agents at Windsurf, Cognition and Google.",
+      "latestSignal": [
+        {
+          "headline": "Canary Launches as First AI QA Engineer from YC W26",
+          "abstract": "Canary, built by ex-Windsurf and Google engineers, launched from Y Combinator's Winter 2026 batch with an AI QA engineer that reads source code to automatically generate and run tests.",
+          "publisher": "Y Combinator",
+          "date": "2026-03-12",
+          "url": "https://www.ycombinator.com/companies/canary"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2026-01-01",
+          "roundType": "Seed",
+          "amount": "$500K",
+          "leadInvestors": "Y Combinator",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://www.ycombinator.com/companies/canary"
+        }
+      ],
+      "valuationHistory": [],
+      "keyFinancialMetrics": {
+        "grossMargin": "—",
+        "ltvCac": "—",
+        "paybackPeriod": "—",
+        "arr": "—"
+      },
+      "revenueStatus": {
+        "text": "Revenue not publicly disclosed. Early access phase with founding calls for onboarding.",
+        "sourced": false,
+        "source": ""
+      },
+      "capTableSummary": [
+        {
+          "investor": "Y Combinator",
+          "tier": "Lead",
+          "notes": "Standard YC W26 investment ($125K/7% + $375K MFN SAFE)"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Y Combinator",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Seed"
+          ],
+          "totalEstimatedCheck": "$500K",
+          "fundStageFocus": "Pre-seed / Seed",
+          "profileUrl": "https://www.ycombinator.com"
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Seed",
+          "investors": [
+            {
+              "name": "Y Combinator",
+              "role": "Lead"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [],
+      "products": [
+        {
+          "name": "Canary AI QA Engineer",
+          "description": "AI agent that reads source code and automatically generates and runs end-to-end tests on every pull request",
+          "category": "software",
+          "deploymentStatus": "live",
+          "longDescription": "Canary reads your PR to know what changed, uses your codebase to understand how to test it, and runs feature and regression checks against your preview app. If a user flow breaks, you know before production. Teams achieve 90%+ coverage in days instead of weeks.",
+          "keySpecs": "Source code analysis, PR diff understanding, real browser testing, video recordings of failures, automated test generation",
+          "knownCustomers": [],
+          "differentiators": "Reads source code directly instead of DOM scraping—understands developer intent, not just page structure"
+        }
+      ],
+      "pricingModel": "Not publicly disclosed",
+      "integrationEcosystem": [
+        "GitHub",
+        "GitLab",
+        "Preview/staging environments"
+      ],
+      "techStack": [
+        {
+          "category": "AI/ML",
+          "technologies": [
+            "Source code analysis",
+            "LLM-based test generation",
+            "Real browser automation"
+          ],
+          "plainEnglishExplanation": "Uses AI to read code and understand what it's supposed to do, then tests it automatically"
+        },
+        {
+          "category": "Testing Infrastructure",
+          "technologies": [
+            "Playwright",
+            "Real browser fleets",
+            "Parallel test execution"
+          ],
+          "plainEnglishExplanation": "Runs tests in real browsers to catch issues that simulated environments miss"
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Code-Aware Testing Engine",
+          "description": "Analyzes source code to understand developer intent and generate meaningful tests",
+          "category": "AI Agent",
+          "keySpecs": "Reads routes, controllers, validation logic, API schemas",
+          "differentiators": "Understands what code is supposed to do, not just what it looks like",
+          "plainEnglishExplanation": "An AI that reads your code like a developer would, understanding the logic before testing it"
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "Source code analysis pipeline",
+          "Intent-based test generation"
+        ],
+        "keyClaims": [
+          "First AI QA engineer that reads source code to understand developer intent"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "Source code analysis instead of DOM scraping",
+          "Developer intent understanding for test generation"
+        ],
+        "commerciallyPositioned": [
+          "Solves the QA gap created by AI coding tools",
+          "90%+ coverage in days vs weeks of manual testing"
+        ]
+      },
+      "marketSize": {
+        "tam": "Not disclosed",
+        "sam": "Not disclosed",
+        "som": "Not disclosed"
+      },
+      "marketDrivers": [
+        "AI coding tools making developers 100x faster but QA not keeping up",
+        "Customer-facing incidents up 43% YoY",
+        "Growing need for automated testing as code velocity increases"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "Momentic",
+          "type": "direct",
+          "funding": "$18.7M",
+          "headcount": "~20",
+          "keyDifferentiator": "Plain English test flow descriptions with AI execution",
+          "moatSummary": "More established but uses DOM-based approach"
+        },
+        {
+          "name": "QA Wolf",
+          "type": "direct",
+          "funding": "$56.1M",
+          "headcount": "~100",
+          "keyDifferentiator": "Managed QA service + SaaS hybrid",
+          "moatSummary": "More mature but higher cost, service-heavy model"
+        },
+        {
+          "name": "TestSprite",
+          "type": "direct",
+          "funding": "$9.7M",
+          "headcount": "~10",
+          "keyDifferentiator": "Testing backbone for AI-generated code via MCP",
+          "moatSummary": "Different approach but overlapping market"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Execution",
+          "description": "Very early stage with minimal funding and team",
+          "mitigation": "Strong founder pedigree from Windsurf, Cognition, Google",
+          "severity": "high",
+          "confidence": "verified"
+        },
+        {
+          "category": "Market",
+          "description": "Web-only focus limits addressable market initially",
+          "mitigation": "Mobile and backend testing on roadmap",
+          "severity": "medium",
+          "confidence": "unverified"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [],
+        "oversightBodies": [],
+        "pendingLegislation": [],
+        "notes": "No significant regulatory concerns for QA tooling"
+      },
+      "leadership": [
+        {
+          "name": "Aakash Mahalingam",
+          "title": "Founder/CEO",
+          "initials": "AM",
+          "background": "Previously built Windsurf's enterprise product, worked on Applied AI tooling around foundational models for enterprises. Launched the enterprise self-serve plan to $20M ARR in 6 months. ICPC APAC finalist.",
+          "linkedInUrl": "https://linkedin.com/in/aakashmahalingam"
+        },
+        {
+          "name": "Viswesh N G",
+          "title": "Founder/CTO",
+          "initials": "VN",
+          "background": "Co-founding Canary with a team of ex-Windsurf, Cognition and Google engineers",
+          "linkedInUrl": "https://linkedin.com/in/visweshng"
+        }
+      ],
+      "boardOfDirectors": [],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [],
+      "gtmMotion": "Product-led growth with founder calls for onboarding",
+      "targetCustomerSegments": [
+        {
+          "segment": "Engineering teams using AI coding tools",
+          "tags": ["B2B", "SaaS", "Developer Tools"]
+        }
+      ],
+      "distributionChannels": [
+        "Y Combinator network",
+        "Hacker News",
+        "Developer communities"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "—",
+        "dealSizeRange": "—"
+      },
+      "knownCustomers": [],
+      "partnershipEcosystem": [
+        {
+          "partner": "Y Combinator",
+          "type": "Accelerator",
+          "description": "Winter 2026 batch participant"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-01-01",
+          "event": "Founded",
+          "description": "Canary founded by ex-Windsurf and Google engineers",
+          "sourceUrl": "",
+          "category": "Milestone"
+        },
+        {
+          "date": "2026-03-12",
+          "event": "YC W26 Launch",
+          "description": "Launched from Y Combinator's Winter 2026 batch",
+          "sourceUrl": "https://www.ycombinator.com/companies/canary",
+          "category": "Launch"
+        }
+      ],
+      "news": [],
+      "sources": [
+        {
+          "claim": "Canary is an AI QA engineer from YC W26",
+          "sourceName": "Y Combinator",
+          "url": "https://www.ycombinator.com/companies/canary",
+          "dateAccessed": "2026-09-05",
+          "verified": true
+        }
+      ],
+      "jobs": ""
+    }
+  },
+  {
+    "id": "cardinal",
+    "name": "Cardinal",
+    "industry": "AI Sales / GTM Tools",
+    "schemaVersion": 1,
+    "tagline": "AI Platform for Precision Outbound",
+    "elevatorPitch": "Cardinal is an AI platform for precision outbound that replaces a 10-tool Frankenstein stack for B2B startups. Founded by 2x YC founders Devi Jha and Jianna Liu (who previously sold their energy software company Leafpress to Johnson Controls), Cardinal runs outbound for 40+ YC companies including Mintlify, Greptile, and Luminai. The platform handles the full outbound motion: building ICPs, discovering leads, monitoring signals, generating personalized outreach, and orchestrating sequences across email and LinkedIn.",
+    "logoEmoji": "🎯",
+    "websiteUrl": "https://trycardinal.ai",
+    "foundedYear": "2025",
+    "location": "San Francisco, CA, United States",
+    "founders": [
+      "Devi Jha",
+      "Jianna Liu"
+    ],
+    "lastUpdated": "2026-09-05T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "🎯",
+        "name": "Cardinal",
+        "tagline": "AI Platform for Precision Outbound",
+        "foundedYear": "2025",
+        "hq": "San Francisco, CA, United States",
+        "employeeCount": "2-10",
+        "website": "https://trycardinal.ai",
+        "stage": "Seed"
+      },
+      "theTake": "Cardinal replaces the 10+ tools B2B startups cobble together for outbound sales (Clay, Apollo, Hunter, Lemlist, PhantomBuster, etc.) with a single AI platform that handles ICP building, lead discovery, signal monitoring, personalized outreach, and sequence orchestration—already serving 40+ YC companies before Demo Day.",
+      "quickStats": [
+        {
+          "label": "Total Funding",
+          "value": "$5M+",
+          "verified": true
+        },
+        {
+          "label": "Last Round",
+          "value": "Seed (YC W26 + post-YC round)",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2025",
+          "verified": false
+        },
+        {
+          "label": "Headcount",
+          "value": "2-10",
+          "verified": false
+        },
+        {
+          "label": "Y Combinator Batch",
+          "value": "Winter 2026",
+          "verified": true
+        },
+        {
+          "label": "YC Customers",
+          "value": "40+",
+          "verified": true
+        }
+      ],
+      "about": "Cardinal is the AI platform for precision outbound. We run outbound for 40+ YC companies, including Mintlify, Greptile, and Luminai. 'Spray and pray' outbound is dead. The best sales teams operate with extreme precision—finding things in common with customers, monitoring their content, mapping inbound signals, and tracking website visitors. But doing this well means stringing together 10+ tools and hiring a GTM engineer. Cardinal replaces all of that. Our AI agents find hyper-targeted leads, continuously monitor what prospects are posting and engaging with on social media, generate personalized snippets based on shared context, and orchestrate end-to-end outbound workflows across email and LinkedIn.",
+      "latestSignal": [
+        {
+          "headline": "Cardinal Raises $5M+ to Run Outbound for 40+ YC Companies",
+          "abstract": "Cardinal, founded by 2x YC founders Devi Jha and Jianna Liu, raised $5M+ from Audacious, Burst Capital, and YC to provide AI-powered precision outbound for B2B startups.",
+          "publisher": "Y Combinator",
+          "date": "2026-01-22",
+          "url": "https://www.ycombinator.com/companies/trycardinal-ai"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2026-01-01",
+          "roundType": "Seed",
+          "amount": "$5M+",
+          "leadInvestors": "Audacious, Burst Capital, Y Combinator",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://www.ycombinator.com/companies/trycardinal-ai"
+        }
+      ],
+      "valuationHistory": [],
+      "keyFinancialMetrics": {
+        "grossMargin": "—",
+        "ltvCac": "—",
+        "paybackPeriod": "—",
+        "arr": "—"
+      },
+      "revenueStatus": {
+        "text": "Serving 40+ YC company customers. Revenue not publicly disclosed.",
+        "sourced": false,
+        "source": ""
+      },
+      "capTableSummary": [
+        {
+          "investor": "Audacious",
+          "tier": "Lead",
+          "notes": "Co-led seed round"
+        },
+        {
+          "investor": "Burst Capital",
+          "tier": "Lead",
+          "notes": "Co-led seed round"
+        },
+        {
+          "investor": "Y Combinator",
+          "tier": "Lead",
+          "notes": "Standard YC W26 investment"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Y Combinator",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Seed"
+          ],
+          "totalEstimatedCheck": "Part of $5M+ round",
+          "fundStageFocus": "Pre-seed / Seed",
+          "profileUrl": "https://www.ycombinator.com"
+        },
+        {
+          "firmName": "Audacious",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Seed"
+          ],
+          "totalEstimatedCheck": "Part of $5M+ round",
+          "fundStageFocus": "Seed",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "Burst Capital",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Seed"
+          ],
+          "totalEstimatedCheck": "Part of $5M+ round",
+          "fundStageFocus": "Seed",
+          "profileUrl": ""
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Seed",
+          "investors": [
+            {
+              "name": "Audacious",
+              "role": "Lead"
+            },
+            {
+              "name": "Burst Capital",
+              "role": "Lead"
+            },
+            {
+              "name": "Y Combinator",
+              "role": "Participant"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [],
+      "products": [
+        {
+          "name": "Cardinal AI Platform",
+          "description": "AI platform for precision outbound that replaces 10+ GTM tools",
+          "category": "software",
+          "deploymentStatus": "live",
+          "longDescription": "Cardinal's AI agents find hyper-targeted leads, continuously monitor what prospects are posting and engaging with on social media, generate personalized snippets based on shared context, and orchestrate end-to-end outbound workflows across email and LinkedIn. The platform also captures inbound from website visitors, product signups, ad impressions, and social engagement.",
+          "keySpecs": "ICP building, lead discovery, signal monitoring, personalized outreach, sequence orchestration across email and LinkedIn",
+          "knownCustomers": [
+            "Mintlify",
+            "Greptile",
+            "Luminai"
+          ],
+          "differentiators": "YC network flywheel—40+ YC company customers create trust transfer that's hard to replicate from outside the network"
+        }
+      ],
+      "pricingModel": "Not publicly disclosed",
+      "integrationEcosystem": [
+        "Email providers",
+        "LinkedIn",
+        "CRM systems",
+        "Product analytics"
+      ],
+      "techStack": [
+        {
+          "category": "AI/ML",
+          "technologies": [
+            "LLM-based personalization",
+            "Signal monitoring agents",
+            "Lead scoring"
+          ],
+          "plainEnglishExplanation": "Uses AI to understand prospects and generate hyper-personalized outreach"
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Cardinal Outbound Engine",
+          "description": "AI agents that automate the full outbound motion from ICP to sequence orchestration",
+          "category": "AI Agent",
+          "keySpecs": "Signal monitoring, personalized outreach, multi-channel orchestration",
+          "differentiators": "Replaces 10+ tools with a single platform",
+          "plainEnglishExplanation": "An AI sales assistant that finds the right prospects, watches what they're doing, and sends perfectly timed personalized messages"
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "Signal monitoring infrastructure",
+          "YC network data flywheel"
+        ],
+        "keyClaims": [
+          "Runs outbound for 40+ YC companies",
+          "Replaces 10+ GTM tools with single platform"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "AI agents for full outbound automation",
+          "Real-time signal monitoring across social and web"
+        ],
+        "commerciallyPositioned": [
+          "Strong YC network distribution (40+ customers)",
+          "2x YC founders with acquisition exit"
+        ]
+      },
+      "marketSize": {
+        "tam": "Not disclosed",
+        "sam": "Not disclosed",
+        "som": "Not disclosed"
+      },
+      "marketDrivers": [
+        "Spray-and-pray outbound no longer working",
+        "B2B buyers ignoring generic outreach",
+        "Growing need for personalized, signal-based selling"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "Clay",
+          "type": "direct",
+          "funding": "$60M",
+          "headcount": "~100",
+          "keyDifferentiator": "Data enrichment and workflow automation",
+          "moatSummary": "More established but requires manual configuration"
+        },
+        {
+          "name": "Apollo.io",
+          "type": "direct",
+          "funding": "$254M",
+          "headcount": "~500",
+          "keyDifferentiator": "Sales intelligence and engagement platform",
+          "moatSummary": "Larger platform but less AI-native"
+        },
+        {
+          "name": "Outreach",
+          "type": "direct",
+          "funding": "$489M",
+          "headcount": "~1,000",
+          "keyDifferentiator": "Sales engagement platform",
+          "moatSummary": "Enterprise-focused, less suited for early-stage startups"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Execution",
+          "description": "Early stage with small team",
+          "mitigation": "Strong founder pedigree, 40+ paying customers, $5M+ raised",
+          "severity": "medium",
+          "confidence": "verified"
+        },
+        {
+          "category": "Competition",
+          "description": "Large incumbents could add AI capabilities",
+          "mitigation": "YC network flywheel creates distribution moat",
+          "severity": "medium",
+          "confidence": "unverified"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [],
+        "oversightBodies": [],
+        "pendingLegislation": [],
+        "notes": "Potential email/LinkedIn compliance considerations"
+      },
+      "leadership": [
+        {
+          "name": "Devi Jha",
+          "title": "Co-Founder & CEO",
+          "initials": "DJ",
+          "background": "Dropped out from Harvard with(out) a degree in Computer Science. YC S23 with energy software company Leafpress, sold to Johnson Controls (NYSE: JCI).",
+          "linkedInUrl": "https://linkedin.com/in/devishijha"
+        },
+        {
+          "name": "Jianna Liu",
+          "title": "Co-Founder & CTO",
+          "initials": "JL",
+          "background": "MIT CS degree. Worked at Meta, DoorDash, Nvidia. Previously YC S23 with Leafpress, acquired by Johnson Controls (NYSE: JCI).",
+          "linkedInUrl": "https://linkedin.com/in/jianna-liu-90747413b"
+        }
+      ],
+      "boardOfDirectors": [],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [],
+      "gtmMotion": "Product-led growth within YC network, expanding to broader B2B market",
+      "targetCustomerSegments": [
+        {
+          "segment": "Early-stage B2B startups",
+          "tags": ["B2B", "SaaS", "Sales Tools"]
+        }
+      ],
+      "distributionChannels": [
+        "Y Combinator network",
+        "Direct sales",
+        "Word of mouth from YC founders"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "—",
+        "dealSizeRange": "—"
+      },
+      "knownCustomers": [
+        {
+          "name": "Mintlify",
+          "description": "Documentation platform",
+          "isPublic": false
+        },
+        {
+          "name": "Greptile",
+          "description": "Code search platform",
+          "isPublic": false
+        },
+        {
+          "name": "Luminai",
+          "description": "AI platform",
+          "isPublic": false
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "Y Combinator",
+          "type": "Accelerator",
+          "description": "Winter 2026 batch participant"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-01-01",
+          "event": "Founded",
+          "description": "Cardinal founded by Devi Jha and Jianna Liu",
+          "sourceUrl": "",
+          "category": "Milestone"
+        },
+        {
+          "date": "2026-01-22",
+          "event": "YC W26 Launch",
+          "description": "Launched from Y Combinator's Winter 2026 batch",
+          "sourceUrl": "https://www.ycombinator.com/companies/trycardinal-ai",
+          "category": "Launch"
+        },
+        {
+          "date": "2026-05-01",
+          "event": "Seed Round",
+          "description": "Raised $5M+ from Audacious, Burst Capital, and YC",
+          "sourceUrl": "https://www.ycombinator.com/companies/trycardinal-ai",
+          "category": "Funding"
+        }
+      ],
+      "news": [],
+      "sources": [
+        {
+          "claim": "Cardinal raised $5M+ and serves 40+ YC companies",
+          "sourceName": "Y Combinator",
+          "url": "https://www.ycombinator.com/companies/trycardinal-ai",
+          "dateAccessed": "2026-09-05",
+          "verified": true
+        }
+      ],
+      "jobs": ""
+    }
+  },
+  {
+    "id": "shofo",
+    "name": "Shofo",
+    "industry": "AI Data Infrastructure / Video Training Data",
+    "schemaVersion": 1,
+    "tagline": "Common Crawl for Video",
+    "elevatorPitch": "Shofo is building the world's largest indexed video library—a 'Common Crawl for video'—that continuously crawls billions of short-form videos from TikTok, Instagram Reels, YouTube Shorts and the wider web, then runs them through a pipeline that sanitizes, deduplicates, segments and labels footage with object detection, activity recognition and reasoning annotations. Shofo sells custom, ready-to-train datasets to AI labs, delivering requests like '100K hours of cooking videos where someone is holding a pan' in days rather than months. The 4-person team pivoted from Correkt, a 40K-user AI search engine.",
+    "logoEmoji": "🎬",
+    "websiteUrl": "https://www.shofo.ai",
+    "foundedYear": "2025",
+    "location": "San Francisco, CA, United States",
+    "founders": [
+      "Braiden Dishman",
+      "Alexzendor Misra",
+      "Andre Braga",
+      "Bryan Hong"
+    ],
+    "lastUpdated": "2026-09-05T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "🎬",
+        "name": "Shofo",
+        "tagline": "Common Crawl for Video",
+        "foundedYear": "2025",
+        "hq": "San Francisco, CA, United States",
+        "employeeCount": "4",
+        "website": "https://www.shofo.ai",
+        "stage": "Seed"
+      },
+      "theTake": "Shofo is building the data infrastructure layer for multimodal AI—while text data has been scraped and image data is done, video training data remains a bottleneck of million-dollar contracts and months-long collection timelines. By building Common Crawl for video, Shofo aims to own the most strategically important data infrastructure layer for the next decade of AI.",
+      "quickStats": [
+        {
+          "label": "Total Funding",
+          "value": "$500K (YC standard)",
+          "verified": true
+        },
+        {
+          "label": "Last Round",
+          "value": "Seed (YC W26)",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2025",
+          "verified": false
+        },
+        {
+          "label": "Headcount",
+          "value": "4",
+          "verified": false
+        },
+        {
+          "label": "Y Combinator Batch",
+          "value": "Winter 2026",
+          "verified": true
+        },
+        {
+          "label": "Videos Indexed",
+          "value": "Billions",
+          "verified": true
+        }
+      ],
+      "about": "Shofo is building what it describes as the world's largest indexed video library—a 'Common Crawl for video.' It continuously crawls billions of short-form clips from platforms like TikTok, Instagram Reels and YouTube Shorts, then runs them through a pipeline that sanitizes, deduplicates, segments and labels footage with object detection, activity recognition and reasoning annotations. Shofo sells custom, ready-to-train datasets to AI labs, delivering a request like '100K hours of cooking videos where someone is holding a pan' in days rather than months.",
+      "latestSignal": [
+        {
+          "headline": "Shofo Launches Common Crawl for Video from YC W26",
+          "abstract": "Shofo, a 4-person YC W26 startup, launched with the mission of building the world's largest indexed video library for AI training data.",
+          "publisher": "Y Combinator",
+          "date": "2026-01-22",
+          "url": "https://www.ycombinator.com/companies/shofo"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2026-01-01",
+          "roundType": "Seed",
+          "amount": "$500K",
+          "leadInvestors": "Y Combinator",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://www.ycombinator.com/companies/shofo"
+        }
+      ],
+      "valuationHistory": [],
+      "keyFinancialMetrics": {
+        "grossMargin": "—",
+        "ltvCac": "—",
+        "paybackPeriod": "—",
+        "arr": "—"
+      },
+      "revenueStatus": {
+        "text": "Selling custom datasets to AI labs. Revenue not publicly disclosed.",
+        "sourced": false,
+        "source": ""
+      },
+      "capTableSummary": [
+        {
+          "investor": "Y Combinator",
+          "tier": "Lead",
+          "notes": "Standard YC W26 investment ($125K/7% + $375K MFN SAFE)"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Y Combinator",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Seed"
+          ],
+          "totalEstimatedCheck": "$500K",
+          "fundStageFocus": "Pre-seed / Seed",
+          "profileUrl": "https://www.ycombinator.com"
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Seed",
+          "investors": [
+            {
+              "name": "Y Combinator",
+              "role": "Lead"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [],
+      "products": [
+        {
+          "name": "Shofo Video Index",
+          "description": "Continuously indexed library of billions of short-form videos with labels and annotations",
+          "category": "data",
+          "deploymentStatus": "live",
+          "longDescription": "A searchable index of billions of short-form videos from TikTok, Instagram Reels, YouTube Shorts and the wider web, with object detection, activity recognition and reasoning annotations.",
+          "keySpecs": "Billions of videos indexed, object detection, activity recognition, reasoning annotations, deduplication",
+          "knownCustomers": [],
+          "differentiators": "Years-old crawl infrastructure that has survived anti-bot arms races at billion-video scale"
+        },
+        {
+          "name": "Custom Labeled Datasets",
+          "description": "Custom video datasets delivered to AI labs in days instead of months",
+          "category": "data",
+          "deploymentStatus": "live",
+          "longDescription": "AI labs can request specific video datasets (e.g., '100K hours of cooking videos where someone is holding a pan') and receive clean, annotated, ready-to-train datasets in days.",
+          "keySpecs": "Custom labeling, reasoning annotations, standard ML formats, fast delivery",
+          "knownCustomers": [],
+          "differentiators": "Speed and precision—delivering custom datasets in days vs months"
+        }
+      ],
+      "pricingModel": "Custom pricing based on dataset size and labeling requirements",
+      "integrationEcosystem": [
+        "Hugging Face",
+        "Major AI lab ML pipelines"
+      ],
+      "techStack": [
+        {
+          "category": "Data Infrastructure",
+          "technologies": [
+            "Distributed crawlers",
+            "Perceptual hashing",
+            "Vector databases"
+          ],
+          "plainEnglishExplanation": "Systems for crawling billions of videos, removing duplicates, and making them searchable"
+        },
+        {
+          "category": "AI/ML",
+          "technologies": [
+            "YOLO object detection",
+            "CLIP embeddings",
+            "VLM reasoning annotations"
+          ],
+          "plainEnglishExplanation": "AI models that automatically label videos with objects, activities, and reasoning"
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Shofo Video Pipeline",
+          "description": "End-to-end pipeline for crawling, sanitizing, labeling, and delivering video datasets",
+          "category": "Data Pipeline",
+          "keySpecs": "Crawl → sanitize → label → deliver in days",
+          "differentiators": "Years of anti-bot survival infrastructure that competitors can't replicate quickly",
+          "plainEnglishExplanation": "A factory line that turns raw internet videos into clean, labeled training data for AI"
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "Anti-bot resilient crawl infrastructure",
+          "Video sanitization pipeline",
+          "Multi-modal labeling system"
+        ],
+        "keyClaims": [
+          "World's largest indexed video library",
+          "Common Crawl for video"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "Years-old crawl infrastructure surviving anti-bot defenses",
+          "Multi-modal video labeling pipeline"
+        ],
+        "commerciallyPositioned": [
+          "Selling to frontier AI labs with high willingness to pay",
+          "Days instead of months for custom datasets"
+        ]
+      },
+      "marketSize": {
+        "tam": "Not disclosed",
+        "sam": "Not disclosed",
+        "som": "Not disclosed"
+      },
+      "marketDrivers": [
+        "AI labs racing to train multimodal models need massive video datasets",
+        "Video data remains a bottleneck—text and image data already scraped",
+        "Growing demand for labeled video data for autonomous driving, robotics, and multimodal AI"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "Common Crawl",
+          "type": "adjacent",
+          "funding": "Non-profit",
+          "headcount": "Small",
+          "keyDifferentiator": "Web text data, not video",
+          "moatSummary": "Inspiration for Shofo but doesn't compete in video"
+        },
+        {
+          "name": "Scale AI",
+          "type": "adjacent",
+          "funding": "$1.4B",
+          "headcount": "~1,000",
+          "keyDifferentiator": "Data labeling platform, not video crawling",
+          "moatSummary": "Different part of the data pipeline"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Legal",
+          "description": "Crawling content from platforms with aggressive anti-scraping policies",
+          "mitigation": "Years of infrastructure surviving anti-bot defenses, private data partnerships",
+          "severity": "high",
+          "confidence": "unverified"
+        },
+        {
+          "category": "Execution",
+          "description": "Very early stage with 4-person team",
+          "mitigation": "Strong technical team with relevant experience",
+          "severity": "high",
+          "confidence": "verified"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "Copyright law",
+          "Terms of service compliance",
+          "Data privacy regulations"
+        ],
+        "oversightBodies": [],
+        "pendingLegislation": [],
+        "notes": "Video crawling raises copyright and platform ToS questions that will need robust provenance tracking"
+      },
+      "leadership": [
+        {
+          "name": "Braiden Dishman",
+          "title": "Co-Founder & COO",
+          "initials": "BD",
+          "background": "UCSB Economics, ex-AWS",
+          "linkedInUrl": "https://linkedin.com/in/braiden-dishman"
+        },
+        {
+          "name": "Alexzendor Misra",
+          "title": "Co-Founder & CTO",
+          "initials": "AM",
+          "background": "UCSB dropout, previously founded Correkt (40K-user AI multimodal search engine)",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Andre Braga",
+          "title": "Head of AI",
+          "initials": "AB",
+          "background": "UCSB stats and data science, MIT-affiliated",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Bryan Hong",
+          "title": "CEO",
+          "initials": "BH",
+          "background": "Berkeley dropout",
+          "linkedInUrl": ""
+        }
+      ],
+      "boardOfDirectors": [],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [],
+      "gtmMotion": "Direct sales to AI research teams",
+      "targetCustomerSegments": [
+        {
+          "segment": "AI research labs",
+          "tags": ["B2B", "AI Infrastructure", "Data"]
+        }
+      ],
+      "distributionChannels": [
+        "Y Combinator network",
+        "Hugging Face (free datasets)",
+        "Direct outreach to AI labs"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "—",
+        "dealSizeRange": "—"
+      },
+      "knownCustomers": [],
+      "partnershipEcosystem": [
+        {
+          "partner": "Y Combinator",
+          "type": "Accelerator",
+          "description": "Winter 2026 batch participant"
+        },
+        {
+          "partner": "Hugging Face",
+          "type": "Distribution",
+          "description": "Free sample datasets published on Hugging Face"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-01-01",
+          "event": "Correkt Founded",
+          "description": "Team founded Correkt, an AI multimodal search engine that grew to 40K users",
+          "sourceUrl": "",
+          "category": "Milestone"
+        },
+        {
+          "date": "2025-01-01",
+          "event": "Shofo Founded",
+          "description": "Shofo pivoted from Correkt to build Common Crawl for video",
+          "sourceUrl": "",
+          "category": "Milestone"
+        },
+        {
+          "date": "2026-01-22",
+          "event": "YC W26 Launch",
+          "description": "Launched from Y Combinator's Winter 2026 batch",
+          "sourceUrl": "https://www.ycombinator.com/companies/shofo",
+          "category": "Launch"
+        }
+      ],
+      "news": [],
+      "sources": [
+        {
+          "claim": "Shofo is building Common Crawl for video from YC W26",
+          "sourceName": "Y Combinator",
+          "url": "https://www.ycombinator.com/companies/shofo",
+          "dateAccessed": "2026-09-05",
+          "verified": true
+        }
+      ],
+      "jobs": ""
+    }
+  },
+  {
+    "id": "polymorph",
+    "name": "Polymorph",
+    "industry": "AI Personalization / Growth Infrastructure",
+    "schemaVersion": 1,
+    "tagline": "AI that catches intent & churn live, then acts faster than a human can",
+    "elevatorPitch": "Polymorph is building personalization infrastructure for consumer and self-serve software teams. It turns product behavior into live user profiles and uses AI agents to run thousands of continuous experiments, automatically tailoring the timing, channel, and content of lifecycle messaging—push, in-app, email, SMS—for each user, with clear attribution on what drove conversion. The pitch: give any team the kind of adaptive, per-user experience that companies like Meta, TikTok, and Google spend years and whole orgs building. Founded by Andrew Sy (ex-Scale AI ML infrastructure), David Nie (ex-Meta Ads), and Manas Purohit (ex-Palantir), Polymorph already supports 3.5M+ users across customers with one early customer seeing a 3.6x lift in reactivating dormant users.",
+    "logoEmoji": "🔮",
+    "websiteUrl": "https://usepolymorph.com",
+    "foundedYear": "2025",
+    "location": "San Francisco, CA, United States",
+    "founders": [
+      "Andrew Sy",
+      "David Nie",
+      "Manas Purohit"
+    ],
+    "lastUpdated": "2026-09-05T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "🔮",
+        "name": "Polymorph",
+        "tagline": "AI that catches intent & churn live, then acts faster than a human can",
+        "foundedYear": "2025",
+        "hq": "San Francisco, CA, United States",
+        "employeeCount": "3-4",
+        "website": "https://usepolymorph.com",
+        "stage": "Seed"
+      },
+      "theTake": "Polymorph packages the kind of per-user personalization that only Meta, TikTok, and Google can build internally—using AI agents to automatically run thousands of experiments and tailor lifecycle messaging (push, in-app, email, SMS) for each user in real time, giving early-stage teams Duolingo-grade personalization without a Duolingo-sized growth org.",
+      "quickStats": [
+        {
+          "label": "Total Funding",
+          "value": "$500K (YC standard)",
+          "verified": true
+        },
+        {
+          "label": "Last Round",
+          "value": "Seed (YC W26)",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2025",
+          "verified": false
+        },
+        {
+          "label": "Headcount",
+          "value": "3-4",
+          "verified": false
+        },
+        {
+          "label": "Y Combinator Batch",
+          "value": "Winter 2026",
+          "verified": true
+        },
+        {
+          "label": "Users Across Customers",
+          "value": "3.5M+",
+          "verified": true
+        }
+      ],
+      "about": "Polymorph provides personalization infrastructure that enables developers to use AI for creating adaptive user experiences in their applications. The platform is designed to improve key metrics such as user retention, conversion, lifetime value (LTV), and customer acquisition cost (CAC) for consumer and self-serve applications. It operates by learning from product usage and support signals to identify critical user moments, such as intent, confusion, or churn. AI agents then run thousands of continuous experiments, automatically tailoring the timing, channel, and content of lifecycle messaging for each user.",
+      "latestSignal": [
+        {
+          "headline": "Polymorph Exits Stealth with 3.6x Dormant User Reactivation",
+          "abstract": "Polymorph, a YC W26 startup with founders from Scale AI, Meta, and Palantir, launched with personalization infrastructure that helped one early customer achieve a 3.6x lift in reactivating dormant users.",
+          "publisher": "Y Combinator",
+          "date": "2026-01-22",
+          "url": "https://www.ycombinator.com/companies/polymorph"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2026-01-01",
+          "roundType": "Seed",
+          "amount": "$500K",
+          "leadInvestors": "Y Combinator",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://www.ycombinator.com/companies/polymorph"
+        }
+      ],
+      "valuationHistory": [],
+      "keyFinancialMetrics": {
+        "grossMargin": "—",
+        "ltvCac": "—",
+        "paybackPeriod": "—",
+        "arr": "—"
+      },
+      "revenueStatus": {
+        "text": "Supporting 3.5M+ users across customers. Revenue not publicly disclosed.",
+        "sourced": false,
+        "source": ""
+      },
+      "capTableSummary": [
+        {
+          "investor": "Y Combinator",
+          "tier": "Lead",
+          "notes": "Standard YC W26 investment ($125K/7% + $375K MFN SAFE)"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Y Combinator",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Seed"
+          ],
+          "totalEstimatedCheck": "$500K",
+          "fundStageFocus": "Pre-seed / Seed",
+          "profileUrl": "https://www.ycombinator.com"
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Seed",
+          "investors": [
+            {
+              "name": "Y Combinator",
+              "role": "Lead"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [],
+      "products": [
+        {
+          "name": "Polymorph Personalization Infrastructure",
+          "description": "AI-powered personalization engine that runs thousands of experiments to optimize lifecycle messaging for each user",
+          "category": "software",
+          "deploymentStatus": "live",
+          "longDescription": "Polymorph takes behavioral signals a product already produces and turns them into live user profiles that update in real time. AI agents then decide when to reach someone, on which channel (push, in-app, email, or SMS), and with what content. The system runs thousands of experiments continuously, letting the product adapt per user instead of settling on a single averaged-out 'best' version.",
+          "keySpecs": "Real-time user profiling, multi-channel orchestration (push, in-app, email, SMS), continuous experimentation, attribution tracking",
+          "knownCustomers": [],
+          "differentiators": "AI agents do the configuring—experimentation and per-user targeting run automatically, humans just read attribution"
+        }
+      ],
+      "pricingModel": "Not publicly disclosed",
+      "integrationEcosystem": [
+        "Push notification services",
+        "Email providers",
+        "SMS services",
+        "Product analytics platforms"
+      ],
+      "techStack": [
+        {
+          "category": "AI/ML",
+          "technologies": [
+            "Real-time ML inference",
+            "Experimentation agents",
+            "Behavioral signal processing"
+          ],
+          "plainEnglishExplanation": "AI that watches user behavior and automatically decides the best message, channel, and timing for each person"
+        },
+        {
+          "category": "Infrastructure",
+          "technologies": [
+            "Event streaming",
+            "Real-time profiling",
+            "Multi-channel orchestration"
+          ],
+          "plainEnglishExplanation": "Systems that process millions of user events in real time and deliver personalized messages across all channels"
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Polymorph Experimentation Engine",
+          "description": "AI agents that run thousands of continuous experiments to optimize per-user experiences",
+          "category": "AI Agent",
+          "keySpecs": "Continuous experimentation, multi-armed bandit optimization, real-time adaptation",
+          "differentiators": "Automated experimentation at scale—no human configuration needed",
+          "plainEnglishExplanation": "An AI that constantly tests different messages and timings for each user, learning what works best"
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "Real-time behavioral profiling",
+          "Multi-channel orchestration engine",
+          "Automated experimentation platform"
+        ],
+        "keyClaims": [
+          "First personalization infrastructure that runs experiments automatically",
+          "3.6x lift in dormant user reactivation"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "AI agents for automated experimentation",
+          "Real-time per-user personalization at scale"
+        ],
+        "commerciallyPositioned": [
+          "3.5M+ users already on platform",
+          "Founders from Scale AI, Meta, Palantir with deep ML infrastructure experience"
+        ]
+      },
+      "marketSize": {
+        "tam": "Not disclosed",
+        "sam": "Not disclosed",
+        "som": "Not disclosed"
+      },
+      "marketDrivers": [
+        "Most consumer apps have data about users but send same messages to everyone",
+        "Growing expectation for personalized experiences",
+        "Need for experimentation infrastructure without hiring a growth team"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "Braze",
+          "type": "direct",
+          "funding": "$175M",
+          "headcount": "~1,000",
+          "keyDifferentiator": "Customer engagement platform with multi-channel messaging",
+          "moatSummary": "More established but requires manual configuration"
+        },
+        {
+          "name": "Iterable",
+          "type": "direct",
+          "funding": "$234M",
+          "headcount": "~500",
+          "keyDifferentiator": "Cross-channel marketing platform",
+          "moatSummary": "Enterprise-focused, less AI-native"
+        },
+        {
+          "name": "Statsig",
+          "type": "adjacent",
+          "funding": "$152M",
+          "headcount": "~100",
+          "keyDifferentiator": "Feature experimentation platform",
+          "moatSummary": "Different focus (features vs lifecycle messaging)"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Execution",
+          "description": "Very early stage with 3-4 person team",
+          "mitigation": "Strong founder pedigree from Scale AI, Meta, Palantir",
+          "severity": "high",
+          "confidence": "verified"
+        },
+        {
+          "category": "Competition",
+          "description": "Established players (Braze, Iterable) could add AI capabilities",
+          "mitigation": "AI-native from day one, focused on automated experimentation",
+          "severity": "medium",
+          "confidence": "unverified"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [],
+        "oversightBodies": [],
+        "pendingLegislation": [],
+        "notes": "Potential privacy considerations for user behavioral tracking"
+      },
+      "leadership": [
+        {
+          "name": "Andrew Sy",
+          "title": "Co-Founder & CEO",
+          "initials": "AS",
+          "background": "Built Scale AI's ML inference infrastructure handling 10M+ calls/day, stints at Meta and Opal Security",
+          "linkedInUrl": "https://linkedin.com/in/andrew-sy"
+        },
+        {
+          "name": "David Nie",
+          "title": "Co-Founder",
+          "initials": "DN",
+          "background": "6 years at Meta in SMB Ads, worked on 200+ experiments",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Manas Purohit",
+          "title": "Co-Founder",
+          "initials": "MP",
+          "background": "Meta, Palantir forward-deployed engineer, Gusto",
+          "linkedInUrl": ""
+        }
+      ],
+      "boardOfDirectors": [],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [],
+      "gtmMotion": "Product-led growth with direct sales to consumer/SaaS teams",
+      "targetCustomerSegments": [
+        {
+          "segment": "Consumer and self-serve SaaS teams",
+          "tags": ["B2B", "SaaS", "Growth Tools"]
+        }
+      ],
+      "distributionChannels": [
+        "Y Combinator network",
+        "Developer communities",
+        "Direct sales"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "—",
+        "dealSizeRange": "—"
+      },
+      "knownCustomers": [],
+      "partnershipEcosystem": [
+        {
+          "partner": "Y Combinator",
+          "type": "Accelerator",
+          "description": "Winter 2026 batch participant"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-01-01",
+          "event": "Founded",
+          "description": "Polymorph founded by Andrew Sy, David Nie, and Manas Purohit",
+          "sourceUrl": "",
+          "category": "Milestone"
+        },
+        {
+          "date": "2026-01-22",
+          "event": "YC W26 Launch",
+          "description": "Launched from Y Combinator's Winter 2026 batch",
+          "sourceUrl": "https://www.ycombinator.com/companies/polymorph",
+          "category": "Launch"
+        }
+      ],
+      "news": [],
+      "sources": [
+        {
+          "claim": "Polymorph is a YC W26 personalization infrastructure startup",
+          "sourceName": "Y Combinator",
+          "url": "https://www.ycombinator.com/companies/polymorph",
+          "dateAccessed": "2026-09-05",
+          "verified": true
+        }
+      ],
+      "jobs": ""
+    }
+  },
+  {
     "id": "lovable",
     "name": "Lovable",
     "industry": "AI App Development / Vibe Coding Platforms",
