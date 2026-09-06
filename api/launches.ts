@@ -1,4 +1,4 @@
-import { handleListLaunches, handleSubmitLaunch } from "./_lib/launch";
+import { handleListLaunches, handleSubmitLaunch } from "./lib/launch.js";
 
 export default async function handler(req: any, res: any) {
   if (req.method === "GET") {

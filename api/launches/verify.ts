@@ -1,4 +1,4 @@
-import { handleVerifyLaunch } from "../_lib/launch";
+import { handleVerifyLaunch } from "../lib/launch.js";
 
 export default async function handler(req: any, res: any) {
   if (req.method !== "POST") {

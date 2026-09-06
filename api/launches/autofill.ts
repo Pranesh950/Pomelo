@@ -1,4 +1,4 @@
-import { handleAutofillLaunch } from "../_lib/launch";
+import { handleAutofillLaunch } from "../lib/launch.js";
 
 export default async function handler(req: any, res: any) {
   if (req.method !== "POST") {
