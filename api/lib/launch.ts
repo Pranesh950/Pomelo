@@ -344,11 +344,17 @@ export async function handleListLaunches(_req: any, res: any): Promise<void> {
     const launches = (await readLaunches())
       .filter((launch: any) => launch.verifiedAt && new Date(launch.launchUntil).getTime() > now)
       .sort((a: any, b: any) => (Number(b.votes) || 0) - (Number(a.votes) || 0) || new Date(b.launchDate).getTime() - new Date(a.launchDate).getTime());
-    res.set("Cache-Control", "public, max-age=600, s-maxage=600");
+    // Vercel's function response has no Express-style res.set(); use whatever
+    // header API the runtime provides so this works both locally and on Vercel.
+    if (typeof res.set === "function") {
+      res.set("Cache-Control", "public, max-age=600, s-maxage=600");
+    } else if (typeof res.setHeader === "function") {
+      res.setHeader("Cache-Control", "public, max-age=600, s-maxage=600");
+    }
     res.json(launches);
   } catch (error: any) {
     console.error("[Launches] Failed to list launches:", error);
-    res.status(500).json({ error: "Failed to load launches", detail: launchErrMsg(error) });
+    res.status(500).json({ error: "Failed to load launches" });
   }
 }
 
