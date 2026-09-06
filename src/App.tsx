@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useParams, useNavigate, useLocation, useSearchParams, Link } from "react-router-dom";
 import { Search, ArrowUp, Sparkles, BookOpen, Clock, AlertCircle, RefreshCw, HelpCircle, AlertTriangle, Flame, Star, ImageIcon, Building2, Rocket, ExternalLink, Plus, Edit3, Trash2, Github, Linkedin, Twitter, ChevronDown, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import { Startup, PendingSubmission, MicroCompany } from "./types";
+import { Startup, PendingSubmission } from "./types";
 import StartupArticle from "./components/StartupArticle";
 import ApiDocs from "./components/ApiDocs";
 import BlogIndex from "./components/BlogIndex";
@@ -13,8 +13,6 @@ import LaunchPage, { LaunchSpotlight } from "./components/LaunchPage";
 import LaunchSubmissionForm from "./components/LaunchSubmissionForm";
 import SubmissionForm from "./components/SubmissionForm";
 import LiveStreamView from "./components/LiveStreamView";
-import MicroCompanyForm from "./components/MicroCompanyForm";
-import MicroBusinessSubmissionForm from "./components/MicroBusinessSubmissionForm";
 import { LoginPage, SignupPage, SIGNUP_KEY, SIGNUP_URL } from "./components/AuthPages";
 import fallbackStartups from "../startups.json";
 
@@ -256,11 +254,9 @@ const CATEGORY_CONTENT: Record<string, { intro: string; editorial: string; faq?:
 export default function App() {
   const location = useLocation();
   const { id: urlStartupId, slug: categorySlug } = useParams();
-  const isMicroRoute = location.pathname.startsWith('/micro/');
   const isLaunchRoute = location.pathname === '/launch';
   const isLaunchSubmitRoute = location.pathname === '/launch/submit';
   const isCategoryRoute = location.pathname.startsWith('/category/');
-  const urlMicroId = isMicroRoute ? urlStartupId : null;
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -374,19 +370,7 @@ export default function App() {
   const [flags, setFlags] = useState<any[]>([]);
   const [resolvingFlagId, setResolvingFlagId] = useState<string | null>(null);
 
-  // Micro companies state
-  const [microCompanies, setMicroCompanies] = useState<MicroCompany[]>([]);
-  const [showMicroForm, setShowMicroForm] = useState(false);
-  const [editingMicro, setEditingMicro] = useState<MicroCompany | null>(null);
-  const [selectedMicroId, setSelectedMicroId] = useState<string | null>(null);
-  const lastLuckyRef = useRef<string | null>(null);
-
-  // Micro business submission state
   const [launches, setLaunches] = useState<LaunchRecord[]>([]);
-  const [showMicroSubmissionForm, setShowMicroSubmissionForm] = useState(false);
-  const [microSuggestions, setMicroSuggestions] = useState<any[]>([]);
-  const [showMicroApprovals, setShowMicroApprovals] = useState(false);
-  const [approvingMicroIds, setApprovingMicroIds] = useState<string[]>([]);
 
   // Scroll-to-top visibility
   const [showScrollTop, setShowScrollTop] = useState(false);
