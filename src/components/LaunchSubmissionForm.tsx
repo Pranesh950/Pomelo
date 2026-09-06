@@ -368,11 +368,6 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
                   <textarea maxLength={DESCRIPTION_MAX} value={form.about} onChange={(e) => setField("about", e.target.value)} rows={5} placeholder="Explain what the product does, who it is for, and how it helps." className="launch-textarea" />
                   <p className="mt-1 text-[10px] text-gray-400">One description is all we need — this is what shows on your launch page.</p>
                 </div>
-                <div>
-                  <FieldLabel>Marketing tool category<span className="ml-1 font-normal text-gray-400">optional</span></FieldLabel>
-                  <div className="relative"><select value={form.marketingToolCategory} onChange={(e) => setField("marketingToolCategory", e.target.value)} className="launch-input appearance-none">{MARKETING_CATEGORIES.map((category) => <option key={category}>{category}</option>)}</select><ChevronDown className="pointer-events-none absolute right-3 top-3 h-3.5 w-3.5 text-gray-400" /></div>
-                  <p className="mt-1 text-[10px] text-gray-400">Only choose a channel if the product directly helps users do that marketing work.</p>
-                </div>
               </section>
             )}
             {step === 2 && (
