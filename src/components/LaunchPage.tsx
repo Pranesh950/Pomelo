@@ -97,9 +97,10 @@ function VoteButton({ product, count, hasVoted, onVote, large = false }: { produ
 }
 
 function ProductImage({ product, large = false }: { product: LaunchProduct; large?: boolean }) {
+  const fallbackLetter = (product.name || "?").charAt(0).toUpperCase();
   return (
     <div className={`relative overflow-hidden border border-[#e0e0d8] bg-[#ecece5] ${large ? "h-56 sm:h-72" : "h-24 w-24 sm:h-28 sm:w-32"}`}>
-      {product.image ? <img src={product.image} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" /> : <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_30%_20%,#ffffff_0,#e7e7df_42%,#d5d5cc_100%)]"><span className={large ? "text-7xl" : "text-4xl"}>{product.emoji}</span></div>}
+      {product.image ? <img src={product.image} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" /> : <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_30%_20%,#ffffff_0,#e7e7df_42%,#d5d5cc_100%)]"><span className={large ? "text-5xl font-bold text-gray-400" : "text-3xl font-bold text-gray-400"}>{fallbackLetter}</span></div>}
       <span className="absolute left-2 top-2 max-w-[calc(100%-1rem)] truncate rounded-sm border border-[#e0e0d8] bg-white/95 px-1.5 py-1 text-[8px] font-mono font-bold uppercase tracking-wider text-gray-600 shadow-[1px_1px_0_#dcdcd3] transition-transform duration-150 group-hover:-translate-y-px">{product.category}</span>
     </div>
   );

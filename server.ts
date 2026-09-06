@@ -2523,16 +2523,25 @@ app.post("/api/launches/verify", async (req, res) => {
   const websiteUrl = normalizeLaunchUrl(req.body?.websiteUrl);
   if (!websiteUrl) return res.status(400).json({ verified: false, message: "Enter a valid public website URL." });
   try {
-    const page = await fetchLaunchPage(websiteUrl);
+    let page;
+    try {
+      page = await fetchLaunchPage(websiteUrl);
+    } catch (fetchErr: any) {
+      const msg = fetchErr?.message || "";
+      if (msg.includes("abort") || msg.includes("timeout") || msg.includes("fetch")) {
+        return res.status(422).json({ verified: false, message: `Could not reach ${websiteUrl}. Make sure the URL is correct and the site is live, then try again.` });
+      }
+      return res.status(422).json({ verified: false, message: `Could not access ${websiteUrl}: ${msg || "unknown error"}. Check the URL and try again.` });
+    }
     const $ = cheerio.load(page.html);
     const verified = hasLaunchBadge(page);
     if (!verified) return res.status(422).json({ verified: false, message: "We could not find the Featured on StartupWiki badge on your live website. Embed the badge image as a do-follow link to https://startupwiki.tech/launch, then try again." });
     const domainRating = await getAhrefsDomainRating(websiteUrl);
-    if (domainRating === null) return res.status(502).json({ verified: false, message: "We could not verify your domain authority right now. Please try again in a few minutes." });
+    if (domainRating === null) return res.status(502).json({ verified: false, message: "We could not look up your domain rating right now. Please try again in a few minutes." });
     if (domainRating === 0) return res.status(422).json({ verified: false, message: "Your website has a Domain Rating (DR) of 0. A Domain Rating above 0 is required before you can launch." });
     res.json({ verified: true, verifiedUrl: page.finalUrl, badgeUrl: LAUNCH_BADGE_URL, domainRating });
   } catch (error: any) {
-    res.status(422).json({ verified: false, message: error.message || "We could not reach that website." });
+    res.status(422).json({ verified: false, message: error.message || "Verification failed. Please try again." });
   }
 });
 
@@ -2568,7 +2577,7 @@ app.post("/api/launches", requireAuthenticatedUser, async (req: any, res) => {
     const logoUrl = launchImageReference(body.logoUrl);
     const galleryInput = Array.isArray(body.gallery) ? body.gallery.slice(0, MAX_LAUNCH_GALLERY) : [];
     const gallery = galleryInput.map(launchImageReference).filter((value: string | null): value is string => !!value);
-    if (!logoUrl || gallery.length === 0) return res.status(400).json({ error: "A product logo and at least one listing image are required." });
+    // gallery images are optional
     const mainImageIndex = Math.max(0, Math.min(Number(body.mainImageIndex) || 0, gallery.length - 1));
     const launchDate = new Date().toISOString();
     const launch: any = {

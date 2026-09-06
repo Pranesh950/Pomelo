@@ -1,0 +1,1183 @@
+{
+  "id": "fireworks-ai",
+  "name": "Fireworks AI",
+  "industry": "AI Infrastructure & Inference",
+  "tagline": "The platform for specialized intelligence — build, tune, and scale AI on open models",
+  "elevatorPitch": "Fireworks AI is a managed AI inference platform founded by former Meta PyTorch leaders that enables enterprises to run, fine-tune, and deploy open-source LLMs with industry-leading speed and cost efficiency. The company surpassed $1B in annualized revenue by July 2026 and processes over 40 trillion tokens per day, with 95% of tokens served from customer-specialized models rather than stock open weights.",
+  "logoEmoji": "🔥",
+  "websiteUrl": "https://fireworks.ai",
+  "foundedYear": "2022",
+  "location": "San Mateo, CA, United States",
+  "founders": [
+    "Lin Qiao",
+    "Benny Chen",
+    "Chenyu Zhao",
+    "Dmytro Dzhulgakov",
+    "Dmytro Ivchenko",
+    "James Reed",
+    "Pawel Garbacki"
+  ],
+  "lastUpdated": "2026-09-06T00:00:00.000Z",
+  "schemaVersion": 1,
+  "profile": {
+    "header": {
+      "logo": "🔥",
+      "name": "Fireworks AI",
+      "tagline": "The platform for specialized intelligence — build, tune, and scale AI on open models",
+      "foundedYear": "2022",
+      "hq": "San Mateo, CA, United States",
+      "employeeCount": "~200 (targeting 600 by EOY 2026)",
+      "website": "https://fireworks.ai",
+      "stage": "Late Stage VC (Series D)"
+    },
+    "theTake": "Fireworks AI is the leading managed inference platform for open-weight models, founded by the team that built PyTorch at Meta. The company has achieved explosive growth — surpassing $1B in annualized revenue by July 2026 (up 5x YoY) and reaching a $17.5B valuation — by enabling enterprises to build, fine-tune, and serve specialized AI models at production scale. With 95% of served tokens coming from customer-customized models, Fireworks has proven that the value in open AI is not the weights but the specialization and serving infrastructure wrapped around them.",
+    "quickStats": [
+      {
+        "label": "Latest Valuation",
+        "value": "$17.5B",
+        "verified": true
+      },
+      {
+        "label": "Annualized Revenue (July 2026)",
+        "value": "$1B+",
+        "verified": true
+      },
+      {
+        "label": "Total Funding Raised",
+        "value": "$1.83B",
+        "verified": true
+      },
+      {
+        "label": "Daily Token Volume",
+        "value": "40+ trillion tokens/day",
+        "verified": true
+      },
+      {
+        "label": "Headcount",
+        "value": "~200 (600 target by EOY 2026)",
+        "verified": true
+      },
+      {
+        "label": "Enterprise Customers",
+        "value": "10,000+",
+        "verified": true
+      },
+      {
+        "label": "Models Supported",
+        "value": "250+ open models",
+        "verified": true
+      },
+      {
+        "label": "Revenue Multiple",
+        "value": "~17.5x",
+        "verified": false
+      }
+    ],
+    "about": "Fireworks AI is an AI inference and model-serving platform headquartered in San Mateo, California, founded in October 2022 by seven engineers from Meta's PyTorch team and Google's Vertex AI. The company provides enterprises with a cloud platform to run, fine-tune, and deploy open-source large language models, vision models, and multimodal models with low latency and optimized cost. Its proprietary FireAttention inference engine delivers up to 4x higher throughput and industry-leading latency compared to open-source alternatives like vLLM.\n\nThe platform offers three deployment modes: serverless (pay-per-token, zero setup, no cold starts), on-demand (dedicated GPUs with autoscaling), and reserved capacity (guaranteed capacity with BYOC options). Fireworks serves 250+ models across text, vision, embedding, and multimodal formats, including day-zero support for new model launches. The company's customers span AI-native startups and Fortune 500 enterprises, including Uber, Shopify, Notion, Cursor, DoorDash, Samsung, GitLab, MongoDB, Elastic, and Vercel.\n\nFireworks has achieved remarkable growth, reaching $1B in annualized revenue by July 2026 — up 5x year-over-year — and processing over 40 trillion tokens per day. More than 95% of those tokens come from models specialized on customers' proprietary data rather than stock open models. The company raised a $1.505 billion Series D at a $17.5 billion valuation in July 2026, led by Atreides Management, Index Ventures, and TCV, with participation from NVIDIA and Lightspeed. Fireworks plans to grow headcount to 600 by the end of 2026 and deepen its partnerships with Microsoft Azure and NVIDIA.",
+    "latestSignal": [
+      {
+        "headline": "Fireworks Raises $1.5B Series D at $17.5B Valuation, Surpasses $1B ARR",
+        "abstract": "Fireworks announced a $1.505 billion Series D round at a $17.5 billion valuation, led by Atreides Management, Index Ventures, and TCV. The company surpassed $1 billion in annualized revenue run rate and serves more than 40 trillion tokens per day.",
+        "publisher": "CNBC",
+        "date": "2026-07-16",
+        "url": "https://www.cnbc.com/2026/07/16/fireworks-nvidia-cloud-ai-startup-value.html"
+      },
+      {
+        "headline": "Fireworks Partners with Firmus AI Cloud for Asia-Pacific Infrastructure",
+        "abstract": "Fireworks signed a multi-year agreement with Firmus Technologies to deploy on Firmus' Asia-based AI Cloud Region, powered by NVIDIA Grace Blackwell GB300 and Vera Rubin GPU systems.",
+        "publisher": "Firmus Technologies",
+        "date": "2026-08-11",
+        "url": "https://firmus.co/newsroom/fireworks-partners-with-firmus-ai-cloud-to-scale-specialized-intelligence"
+      },
+      {
+        "headline": "Fireworks Launches on Microsoft Foundry for Enterprise AI",
+        "abstract": "Fireworks AI launched on Microsoft Foundry, bringing its high-performance inference and open models directly into Azure for enterprise customers.",
+        "publisher": "Fireworks AI Blog",
+        "date": "2026-03-08",
+        "url": "https://fireworks.ai/blog/fireworks-on-microsoft-foundry"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2024-03-27",
+        "roundType": "Series A",
+        "amount": "$25M",
+        "leadInvestors": "Benchmark",
+        "valuationAtRound": "Undisclosed",
+        "sourceUrl": "https://fireworks.ai/blog/series-c"
+      },
+      {
+        "date": "2024-07-11",
+        "roundType": "Series B",
+        "amount": "$52M",
+        "leadInvestors": "Sequoia Capital",
+        "valuationAtRound": "$552M",
+        "sourceUrl": "https://fireworks.ai/blog/fireworks-ai-series-b-compound-ai"
+      },
+      {
+        "date": "2025-10-28",
+        "roundType": "Series C",
+        "amount": "$250M",
+        "leadInvestors": "Lightspeed Venture Partners, Index Ventures, Evantic Capital",
+        "valuationAtRound": "$4B",
+        "sourceUrl": "https://fireworks.ai/blog/series-c"
+      },
+      {
+        "date": "2026-07-16",
+        "roundType": "Series D",
+        "amount": "$1.505B",
+        "leadInvestors": "Atreides Management, Index Ventures, TCV",
+        "valuationAtRound": "$17.5B",
+        "sourceUrl": "https://fireworks.ai/blog/series-d-announcement"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series B",
+        "valuation": "$552M",
+        "date": "2024-07-11"
+      },
+      {
+        "round": "Series C",
+        "valuation": "$4B",
+        "date": "2025-10-28"
+      },
+      {
+        "round": "Series D",
+        "valuation": "$17.5B",
+        "date": "2026-07-16"
+      }
+    ],
+    "revenueStatus": {
+      "text": "Surpassed $1 billion in annualized revenue run rate as of July 2026, up 5x year-over-year. Revenue grew from ~$305M at end of 2025 to $800M by May 2026 to $1B+ by July 2026.",
+      "sourced": true,
+      "source": "https://www.cnbc.com/2026/07/16/fireworks-nvidia-cloud-ai-startup-value.html"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Benchmark",
+        "tier": "Tier 1",
+        "notes": "Led Series A ($25M), participated in Series B and Series C"
+      },
+      {
+        "investor": "Sequoia Capital",
+        "tier": "Tier 1",
+        "notes": "Led Series B ($52M), participated in Series A and Series C"
+      },
+      {
+        "investor": "Index Ventures",
+        "tier": "Tier 1",
+        "notes": "Co-led Series C and Series D"
+      },
+      {
+        "investor": "Atreides Management",
+        "tier": "Tier 1",
+        "notes": "Co-led Series D"
+      },
+      {
+        "investor": "TCV",
+        "tier": "Tier 1",
+        "notes": "Co-led Series D"
+      },
+      {
+        "investor": "Lightspeed Venture Partners",
+        "tier": "Tier 1",
+        "notes": "Co-led Series C, participated in Series D"
+      },
+      {
+        "investor": "NVIDIA",
+        "tier": "Strategic",
+        "notes": "Participated in Series B, Series C, and Series D"
+      },
+      {
+        "investor": "Evantic Capital",
+        "tier": "Tier 2",
+        "notes": "Co-led Series C, participated in Series D"
+      },
+      {
+        "investor": "AMD",
+        "tier": "Strategic",
+        "notes": "Participated in Series B and Series C"
+      },
+      {
+        "investor": "Databricks Ventures",
+        "tier": "Strategic",
+        "notes": "Participated in Series A, B, and C"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Benchmark",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series A", "Series B", "Series C"],
+        "totalEstimatedCheck": "$25M+",
+        "fundStageFocus": "Early Stage",
+        "profileUrl": "https://www.benchmark.com"
+      },
+      {
+        "firmName": "Sequoia Capital",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series A", "Series B", "Series C"],
+        "totalEstimatedCheck": "$52M+",
+        "fundStageFocus": "Early to Growth",
+        "profileUrl": "https://www.sequoiacap.com"
+      },
+      {
+        "firmName": "Index Ventures",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series C", "Series D"],
+        "totalEstimatedCheck": "$100M+",
+        "fundStageFocus": "Early to Growth",
+        "profileUrl": "https://www.indexventures.com"
+      },
+      {
+        "firmName": "Atreides Management",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series D"],
+        "totalEstimatedCheck": "$500M+",
+        "fundStageFocus": "Growth / Crossover",
+        "profileUrl": "https://www.atreides.com"
+      },
+      {
+        "firmName": "TCV",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series D"],
+        "totalEstimatedCheck": "$500M+",
+        "fundStageFocus": "Growth",
+        "profileUrl": "https://www.tcv.com"
+      },
+      {
+        "firmName": "Lightspeed Venture Partners",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series C", "Series D"],
+        "totalEstimatedCheck": "$100M+",
+        "fundStageFocus": "Early to Growth",
+        "profileUrl": "https://lsvp.com"
+      },
+      {
+        "firmName": "NVIDIA",
+        "tier": "Strategic",
+        "roundsParticipated": ["Series B", "Series C", "Series D"],
+        "totalEstimatedCheck": "$50M+",
+        "fundStageFocus": "Strategic / Corporate",
+        "profileUrl": "https://www.nvidia.com"
+      },
+      {
+        "firmName": "Evantic Capital",
+        "tier": "Tier 2",
+        "roundsParticipated": ["Series C", "Series D"],
+        "totalEstimatedCheck": "$50M+",
+        "fundStageFocus": "Growth",
+        "profileUrl": "https://www.evantic.com"
+      },
+      {
+        "firmName": "Bessemer Venture Partners",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series D"],
+        "totalEstimatedCheck": "$50M+",
+        "fundStageFocus": "Early to Growth",
+        "profileUrl": "https://www.bvp.com"
+      },
+      {
+        "firmName": "Menlo Ventures",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series D"],
+        "totalEstimatedCheck": "$50M+",
+        "fundStageFocus": "Early to Growth",
+        "profileUrl": "https://www.menlovc.com"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Series A (March 2024)",
+        "investors": [
+          { "name": "Benchmark", "role": "Lead" },
+          { "name": "Sequoia Capital", "role": "Participant" },
+          { "name": "Databricks Ventures", "role": "Strategic" }
+        ]
+      },
+      {
+        "round": "Series B (July 2024)",
+        "investors": [
+          { "name": "Sequoia Capital", "role": "Lead" },
+          { "name": "NVIDIA", "role": "Strategic" },
+          { "name": "AMD", "role": "Strategic" },
+          { "name": "Databricks Ventures", "role": "Strategic" },
+          { "name": "MongoDB Ventures", "role": "Strategic" },
+          { "name": "Benchmark", "role": "Participant" }
+        ]
+      },
+      {
+        "round": "Series C (October 2025)",
+        "investors": [
+          { "name": "Lightspeed Venture Partners", "role": "Co-Lead" },
+          { "name": "Index Ventures", "role": "Co-Lead" },
+          { "name": "Evantic Capital", "role": "Co-Lead" },
+          { "name": "Sequoia Capital", "role": "Participant" },
+          { "name": "NVIDIA", "role": "Strategic" },
+          { "name": "AMD", "role": "Strategic" },
+          { "name": "MongoDB Ventures", "role": "Strategic" },
+          { "name": "Databricks Ventures", "role": "Strategic" }
+        ]
+      },
+      {
+        "round": "Series D (July 2026)",
+        "investors": [
+          { "name": "Atreides Management", "role": "Co-Lead" },
+          { "name": "Index Ventures", "role": "Co-Lead" },
+          { "name": "TCV", "role": "Co-Lead" },
+          { "name": "Evantic Capital", "role": "Participant" },
+          { "name": "Lightspeed Venture Partners", "role": "Participant" },
+          { "name": "NVIDIA", "role": "Strategic" },
+          { "name": "20VC", "role": "Participant" },
+          { "name": "Bessemer Venture Partners", "role": "Participant" },
+          { "name": "Menlo Ventures", "role": "Participant" },
+          { "name": "Insight Partners", "role": "Participant" },
+          { "name": "Lone Pine Capital", "role": "Participant" },
+          { "name": "Ontario Teachers' Pension Plan", "role": "Participant" }
+        ]
+      }
+    ],
+    "notableAngels": [
+      {
+        "name": "Frank Slootman",
+        "background": "Former CEO of Snowflake, Data Domain, and ServiceNow",
+        "linkedInUrl": "https://www.linkedin.com/in/frankslootman"
+      },
+      {
+        "name": "Sheryl Sandberg",
+        "background": "Former COO of Meta, author of Lean In",
+        "linkedInUrl": "https://www.linkedin.com/in/sherylsandberg"
+      },
+      {
+        "name": "Alexandr Wang",
+        "background": "CEO and Founder of Scale AI",
+        "linkedInUrl": "https://www.linkedin.com/in/alexandr-wang"
+      },
+      {
+        "name": "Howie Liu",
+        "background": "CEO and Co-Founder of Airtable",
+        "linkedInUrl": "https://www.linkedin.com/in/howieliu"
+      }
+    ],
+    "products": [
+      {
+        "name": "Fireworks Serverless Inference",
+        "description": "Pay-per-token serverless inference for popular open models with Standard, Priority, and Fast serving paths",
+        "category": "Inference",
+        "deploymentStatus": "Production (GA)",
+        "longDescription": "Multi-tenant inference for popular open models running on Fireworks-managed infrastructure. Supports 250+ models across text, vision, embedding, and multimodal formats with OpenAI and Anthropic API compatibility. Includes prompt caching by default, batch inference at 50% discount, and day-zero support for new model launches.",
+        "keySpecs": ["Per-token pricing", "Zero cold starts", "OpenAI/Anthropic compatible", "Prompt caching", "Batch inference", "SOC 2 Type II, HIPAA-ready, GDPR-compliant"],
+        "knownCustomers": ["Notion", "Cursor", "DoorDash", "Samsung", "GitLab", "MongoDB"],
+        "differentiators": ["Industry-leading latency and throughput via FireAttention engine", "Day-zero support for new open models", "95% of tokens served from customer-specialized models"]
+      },
+      {
+        "name": "Fireworks On-Demand Deployments",
+        "description": "Dedicated GPU deployments with autoscaling, pay-per-GPU-second, no boot time charges",
+        "category": "Inference",
+        "deploymentStatus": "Production (GA)",
+        "longDescription": "Private GPU deployments for production workloads requiring guaranteed speed, custom model configurations, and higher throughput. Supports multi-region deployments, custom performance optimizations, and LoRA model serving. Scales from 0 GPUs automatically.",
+        "keySpecs": ["Dedicated GPUs (H100, H200, B200, B300, GB300)", "Auto-scaling from 0", "No boot time charges", "Multi-region support", "Multi-LoRA serving"],
+        "knownCustomers": ["Uber", "Shopify", "Vercel", "Innovative Solutions"],
+        "differentiators": ["53% cost reduction and 60% latency reduction vs vLLM on competing platforms", "350% capacity improvement per GPU vs vLLM"]
+      },
+      {
+        "name": "Fireworks Managed Training",
+        "description": "Supervised fine-tuning (SFT), preference fine-tuning (DPO), and reinforcement fine-tuning (RFT) on open models",
+        "category": "Training",
+        "deploymentStatus": "Production (GA)",
+        "longDescription": "Full-spectrum model customization including LoRA and full-parameter fine-tuning for supervised learning, DPO, and reinforcement learning. Supports guided paths for beginners, configuration-led training for experienced users, and custom training logic for advanced use cases.",
+        "keySpecs": ["LoRA SFT/DPO", "Full-parameter SFT/DPO", "Reinforcement fine-tuning", "Serverless and dedicated training", "Same pricing as base model serving for fine-tuned models"],
+        "knownCustomers": ["Heidi Health", "Cursor", "Cresta"],
+        "differentiators": ["No additional cost for serving fine-tuned models", "Multi-LoRA deployment up to 100 adapters on single base model"]
+      },
+      {
+        "name": "Fireworks Reserved Capacity",
+        "description": "Guaranteed GPU capacity with higher quotas, early access to new regions and hardware, BYOC support",
+        "category": "Infrastructure",
+        "deploymentStatus": "Production (GA)",
+        "longDescription": "Enterprise-grade reserved capacity for high-volume production workloads requiring guaranteed SLAs, custom performance optimizations, and bring-your-own-cloud (BYOC) deployment options.",
+        "keySpecs": ["Guaranteed capacity", "Higher quotas", "Early access to new hardware", "Multi-region deployments", "BYOC support"],
+        "knownCustomers": ["Enterprise customers with high-volume workloads"],
+        "differentiators": ["Custom performance optimizations", "Enterprise SLAs and support"]
+      },
+      {
+        "name": "FireFunction-v2",
+        "description": "Purpose-built function-calling model benchmarked at GPT-4o parity on multi-tool accuracy",
+        "category": "Model",
+        "deploymentStatus": "Production (GA)",
+        "longDescription": "A proprietary function-calling model that achieves GPT-4o-level accuracy on multi-tool function calling at roughly 2.5x the speed and 10% of the cost. Optimized for agentic workflows and tool-use applications.",
+        "keySpecs": ["GPT-4o parity accuracy", "2.5x faster than GPT-4o", "~10% of GPT-4o cost", "Multi-tool function calling"],
+        "knownCustomers": ["Enterprise customers building agentic AI systems"],
+        "differentiators": ["Purpose-built for function calling", "Dramatic cost advantage over proprietary alternatives"]
+      },
+      {
+        "name": "Fireworks on Microsoft Foundry",
+        "description": "Fireworks inference and models integrated into Microsoft Azure Foundry platform",
+        "category": "Platform Integration",
+        "deploymentStatus": "Public Preview (March 2026)",
+        "longDescription": "Enterprise-grade integration bringing Fireworks' high-performance inference and open models directly into Azure via Microsoft Foundry. Supports unified governance, observability, and agent-ready tooling.",
+        "keySpecs": ["Azure-native integration", "Enterprise governance", "Unified observability", "Agent-ready tooling"],
+        "knownCustomers": ["Azure enterprise customers", "UiPath"],
+        "differentiators": ["Enterprise compliance and governance", "Seamless Azure integration"]
+      }
+    ],
+    "pricingModel": "Usage-based pricing with three tiers: (1) Serverless: per-token pricing with Standard/Priority/Fast paths, batch inference at 50% discount; (2) On-Demand: per-GPU-second ($7-$18/hr depending on GPU type); (3) Reserved: contracted capacity with enterprise SLAs. Fine-tuned models served at base model pricing. $1 free credits for new users.",
+    "integrationEcosystem": [
+      "OpenAI API compatible",
+      "Anthropic API compatible",
+      "Microsoft Azure Foundry",
+      "AWS SageMaker AI",
+      "AWS Bedrock AgentCore",
+      "LangChain",
+      "Hugging Face",
+      "Python SDK",
+      "REST API",
+      "Azure Foundry SDK"
+    ],
+    "techStack": [
+      {
+        "category": "Inference Engine",
+        "technologies": ["FireAttention v2 (custom CUDA kernels)", "Disaggregated inference architecture", "Speculative decoding", "PagedAttention", "Continuous batching", "Multi/query attention optimization"],
+        "plainEnglishExplanation": "A custom-built inference engine from the ground up, optimized at every layer from GPU memory layout to runtime. Disaggregated architecture means each stage scales independently, cutting latency without stranding GPUs."
+      },
+      {
+        "category": "Model Optimization",
+        "technologies": ["Quantization", "Pruning", "Knowledge distillation", "LoRA/QLoRA", "Multi-LoRA serving", "Prompt-aware routing"],
+        "plainEnglishExplanation": "Techniques to make models smaller, faster, and cheaper to run while preserving quality. Multi-LoRA allows serving up to 100 fine-tuned model variants on a single base model deployment."
+      },
+      {
+        "category": "Infrastructure",
+        "technologies": ["Multi-cloud GPU scheduling", "Auto-scaling from 0", "Multi-region deployments", "SOC 2 Type II", "HIPAA-ready", "GDPR-compliant"],
+        "plainEnglishExplanation": "Enterprise-grade infrastructure that automatically scales GPU resources up and down based on demand, with no charges during idle periods. Runs across multiple cloud providers and regions for reliability."
+      },
+      {
+        "category": "Hardware",
+        "technologies": ["NVIDIA H100", "NVIDIA H200", "NVIDIA B200", "NVIDIA B300", "NVIDIA GB300", "AMD GPUs"],
+        "plainEnglishExplanation": "Supports the latest NVIDIA and AMD GPU architectures, with early access to new hardware for reserved capacity customers."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "FireAttention v2",
+        "description": "Custom CUDA kernel inference engine optimized for transformer models with disaggregated architecture",
+        "category": "Inference Engine",
+        "keySpecs": ["Up to 4x higher throughput", "8x speed improvement for long-context inference", "12x speedup vs prior approaches", "4x improvement over vLLM"],
+        "differentiators": "Built from the ground up by the PyTorch team with deep GPU optimization expertise. Unlike open-source alternatives, every layer from kernel to memory management is custom-optimized.",
+        "plainEnglishExplanation": "A custom-built engine that runs AI models much faster than standard tools by optimizing how data flows through GPUs. Think of it as a race car engine vs a standard car engine — same fuel, dramatically different performance."
+      },
+      {
+        "name": "Disaggregated Inference Architecture",
+        "description": "Separates prefill, decode, and KV-cache stages so each scales independently",
+        "category": "System Architecture",
+        "keySpecs": ["Independent scaling per stage", "Disaggregated KV caching", "Prompt-aware routing", "Composable parallelism for trillion-parameter models"],
+        "differentiators": "Most providers run a general-purpose serving stack. Fireworks built from the ground up with every stage disaggregated, so long prompts and multi-turn sessions stay fast without stranding GPUs.",
+        "plainEnglishExplanation": "Instead of running AI inference as one big process, Fireworks breaks it into separate stages that each scale independently. This means fast responses for long conversations without wasting expensive GPU time."
+      },
+      {
+        "name": "Multi-LoRA Serving",
+        "description": "Serve up to 100 fine-tuned model variants on a single base model deployment",
+        "category": "Model Serving",
+        "keySpecs": ["100 LoRA adapters per deployment", "Cross-model request batching", "Live-merge deployment option", "No additional cost for fine-tuned models"],
+        "differentiators": "Enables cost-effective serving of many specialized model variants without deploying each separately. Passes efficiency savings to customers.",
+        "plainEnglishExplanation": "Like having 100 customized versions of the same AI model available instantly, without needing separate computers for each one. This makes it practical to have specialized AI for every use case."
+      }
+    ],
+    "coreIP": {
+      "patents": [
+        {
+          "title": "Multi-tenant inference architecture",
+          "status": "Granted",
+          "url": ""
+        }
+      ],
+      "proprietarySystems": [
+        "FireAttention v2 custom CUDA inference engine",
+        "Disaggregated inference architecture with composable parallelism",
+        "Multi-LoRA serving system with cross-model batching",
+        "Prompt-aware routing and KV-cache management",
+        "FireFunction function-calling model"
+      ],
+      "keyClaims": [
+        "Up to 4x higher throughput than competing inference platforms",
+        "53% cost reduction vs vLLM on equivalent hardware",
+        "350% capacity improvement per GPU vs vLLM",
+        "95% of served tokens come from customer-specialized models",
+        "Day-zero support for new model launches"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Proprietary FireAttention CUDA kernel engine",
+        "Disaggregated inference architecture with composable parallelism",
+        "Multi-LoRA serving with cross-model request batching",
+        "95% specialized model serving (vs stock open weights)",
+        "Day-zero model optimization pipeline"
+      ],
+      "commerciallyPositioned": [
+        "Deep enterprise customer relationships (Uber, Shopify, Notion)",
+        "Strategic partnerships with NVIDIA, Microsoft Azure, AWS",
+        "Strong revenue traction ($1B+ ARR)",
+        "PyTorch founding team credibility",
+        "Enterprise compliance (SOC 2, HIPAA, GDPR)"
+      ]
+    },
+    "marketSize": {
+      "tam": "$105.2B by 2030 (AI inference platform/SaaS market)",
+      "sam": "$20-30B by 2026 (managed inference for open-weight models)",
+      "som": "$1-2B (current addressable market share)"
+    },
+    "marketDrivers": [
+      "Enterprise adoption of open-weight models for cost control and customization",
+      "Growing demand for specialized/customized AI models vs generic foundation models",
+      "Increasing inference compute requirements as AI moves from training to production",
+      "Regulatory pressure for data sovereignty and model transparency",
+      "Cost sensitivity driving migration from closed APIs (OpenAI, Anthropic) to open alternatives",
+      "Growth of agentic AI workloads requiring low-latency inference",
+      "Hardware vendor ecosystem expanding with AMD, Intel alternatives to NVIDIA"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Together AI",
+        "type": "Direct Competitor",
+        "funding": "$1.3B",
+        "headcount": "~300",
+        "keyDifferentiator": "Full-stack model cloud covering training, post-training, inference, and clusters",
+        "moatSummary": "Broader platform coverage, strong bookings growth ($1.15B annual bookings)"
+      },
+      {
+        "name": "Baseten",
+        "type": "Direct Competitor",
+        "funding": "$2.1B",
+        "headcount": "~200",
+        "keyDifferentiator": "Multi-cloud deployment with Truss open-source framework",
+        "moatSummary": "Broader GPU selection and open-source developer ecosystem"
+      },
+      {
+        "name": "Groq",
+        "type": "Indirect Competitor",
+        "funding": "$640M+",
+        "headcount": "~200",
+        "keyDifferentiator": "Custom LPU silicon for extreme token throughput",
+        "moatSummary": "Hardware advantage on supported models, but narrower model support"
+      },
+      {
+        "name": "Lambda",
+        "type": "Indirect Competitor",
+        "funding": "$2.3B+",
+        "headcount": "~300",
+        "keyDifferentiator": "Direct GPU cloud with large-scale cluster provisioning",
+        "moatSummary": "Strongest mature large-cluster product for training workloads"
+      },
+      {
+        "name": "OpenAI API",
+        "type": "Indirect Competitor",
+        "funding": "$201B+",
+        "headcount": "3,000+",
+        "keyDifferentiator": "Proprietary frontier models with simplest setup",
+        "moatSummary": "Brand recognition and model quality, but less customization and higher cost at scale"
+      },
+      {
+        "name": "AWS Bedrock",
+        "type": "Indirect Competitor",
+        "funding": "Public (AMZN)",
+        "headcount": "100,000+",
+        "keyDifferentiator": "Integrated with existing AWS infrastructure and procurement",
+        "moatSummary": "Enterprise convenience and existing vendor relationships"
+      },
+      {
+        "name": "Google Vertex AI",
+        "type": "Indirect Competitor",
+        "funding": "Public (GOOGL)",
+        "headcount": "100,000+",
+        "keyDifferentiator": "Integrated with Google Cloud ecosystem",
+        "moatSummary": "Enterprise convenience and Google Cloud integration"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Market",
+        "description": "Closed-model providers (OpenAI, Anthropic) may aggressively cut API prices and bundle fine-tuning into their platforms",
+        "mitigation": "Focus on enterprise customization, data sovereignty, and cost advantages that closed providers cannot match",
+        "severity": "High",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Competition",
+        "description": "Hyperscalers (AWS, Azure, Google) may improve their native inference products and win via existing enterprise relationships",
+        "mitigation": "Maintain performance and cost advantages; leverage Azure Foundry partnership for distribution",
+        "severity": "High",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Technology",
+        "description": "Open-source serving stacks (vLLM, TGI) may mature, reducing the managed inference premium",
+        "mitigation": "Continuous investment in FireAttention and proprietary optimizations; self-hosting requires specialized engineering teams most companies lack",
+        "severity": "Medium",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Customer Concentration",
+        "description": "Historical revenue concentration in Cursor (over 50% of revenue at one point); SpaceX acquisition of Cursor may reduce dependency",
+        "mitigation": "Revenue has diversified significantly; customer base grew from 1,000 to 10,000+ companies",
+        "severity": "Medium",
+        "confidence": "Low"
+      },
+      {
+        "category": "Hardware",
+        "description": "NVIDIA investor-and-supplier circularity; AMD/Intel competition could compress margins",
+        "mitigation": "Multi-GPU vendor support; software-defined approach enables adaptation across architectures",
+        "severity": "Medium",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Margins",
+        "description": "GPU infrastructure costs limit gross margins to ~50%, below typical SaaS levels",
+        "mitigation": "Targeting 60% gross margins through GPU optimization and utilization improvements",
+        "severity": "Medium",
+        "confidence": "Medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "EU AI Act (transparency and compliance requirements)",
+        "US privacy regulations (state-level data protection laws)",
+        "HIPAA (healthcare data requirements)",
+        "GDPR (European data protection)",
+        "SOC 2 Type II compliance"
+      ],
+      "oversightBodies": [
+        "FTC (Federal Trade Commission)",
+        "EU AI Office"
+      ],
+      "pendingLegislation": [
+        "US federal AI regulation proposals",
+        "EU AI Act implementation phases"
+      ],
+      "notes": "Fireworks positions itself as favoring open-source models for regulated industries (finance, healthcare) due to data sovereignty and model transparency advantages over closed providers."
+    },
+    "leadership": [
+      {
+        "name": "Lin Qiao",
+        "title": "Co-Founder & CEO",
+        "initials": "LQ",
+        "background": "Former Senior Director of Engineering at Meta, led PyTorch team (300+ engineers). PhD in Computer Science from UC Santa Barbara. Studied at Fudan University.",
+        "linkedInUrl": "https://www.linkedin.com/in/lin-qiao-22248b4"
+      },
+      {
+        "name": "Dmytro Dzhulgakov",
+        "title": "Co-Founder & CTO",
+        "initials": "DD",
+        "background": "PyTorch core maintainer at Meta, technical executive for AI Frameworks team (200+ engineers). Led AI Platform organization (400+ engineers).",
+        "linkedInUrl": "https://www.linkedin.com/in/dzhulgakov"
+      },
+      {
+        "name": "Benny Chen",
+        "title": "Co-Founder",
+        "initials": "BC",
+        "background": "Former Meta ads infrastructure lead. Early product architect for Fireworks' scalable systems.",
+        "linkedInUrl": "https://www.linkedin.com/in/bennychen"
+      },
+      {
+        "name": "Chenyu Zhao",
+        "title": "Co-Founder",
+        "initials": "CZ",
+        "background": "Former Google Vertex AI Lead. Founding CTO who led ML architecture and model training workflows.",
+        "linkedInUrl": "https://www.linkedin.com/in/chenyuzhao"
+      },
+      {
+        "name": "Dmytro Ivchenko",
+        "title": "Co-Founder",
+        "initials": "DI",
+        "background": "Former PyTorch for ranking lead at Meta. Built PyTorch-based ranking systems.",
+        "linkedInUrl": "https://www.linkedin.com/in/dmytroivchenko"
+      },
+      {
+        "name": "James Reed",
+        "title": "Co-Founder",
+        "initials": "JR",
+        "background": "Former PyTorch compiler engineer at Meta. Expert in model optimization and deployment.",
+        "linkedInUrl": "https://www.linkedin.com/in/jamesr66a"
+      },
+      {
+        "name": "Pawel Garbacki",
+        "title": "Co-Founder",
+        "initials": "PG",
+        "background": "Former Meta Newsfeed core ML lead. Expert in large-scale ML systems.",
+        "linkedInUrl": "https://www.linkedin.com/in/pawelgarbacki"
+      },
+      {
+        "name": "George Hu",
+        "title": "President",
+        "initials": "GH",
+        "background": "Former Salesforce executive, hired April 2026 to build enterprise sales organization.",
+        "linkedInUrl": ""
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Lin Qiao",
+        "title": "Co-Founder & CEO",
+        "affiliation": "Fireworks AI",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "Eric Vishria",
+        "title": "General Partner",
+        "affiliation": "Benchmark",
+        "isInvestorSeat": true
+      },
+      {
+        "name": "Sonya Huang",
+        "title": "Partner",
+        "affiliation": "Sequoia Capital",
+        "isInvestorSeat": true
+      },
+      {
+        "name": "Sahir Azam",
+        "title": "Partner",
+        "affiliation": "Index Ventures",
+        "isInvestorSeat": true
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [
+        {
+          "name": "George Hu",
+          "title": "President",
+          "date": "2026-04",
+          "previousCompany": "Salesforce"
+        },
+        {
+          "name": "Dwarak Rajagopal",
+          "title": "Head of Engineering",
+          "date": "2026-07",
+          "previousCompany": "Google"
+        },
+        {
+          "name": "Jesse Krasnostein",
+          "title": "Head of Product-Led Growth",
+          "date": "2026-08",
+          "previousCompany": ""
+        },
+        {
+          "name": "Steven Wu",
+          "title": "SVP Finance and Business Operations",
+          "date": "2025",
+          "previousCompany": ""
+        }
+      ],
+      "notableDepartures": []
+    },
+    "gtmMotion": "Product-led growth with self-serve onboarding for developers, combined with enterprise sales motion. Offers $1 free credits for experimentation, then scales through usage-based pricing. Enterprise customers get dedicated support, custom configurations, and reserved capacity. Recent hire of Salesforce executive George Hu signals pivot toward larger enterprise deals.",
+    "targetCustomerSegments": [
+      {
+        "segment": "AI-Native Startups",
+        "tags": ["Developer Tools", "Code Assistants", "Agentic AI", "Conversational AI"]
+      },
+      {
+        "segment": "Enterprise AI Teams",
+        "tags": ["Fortune 500", "Financial Services", "Healthcare", "Retail"]
+      },
+      {
+        "segment": "SaaS Companies",
+        "tags": ["Platform AI Integration", "Model Customization", "Cost Optimization"]
+      },
+      {
+        "segment": "Developer Platforms",
+        "tags": ["AI-Native Products", "High-Volume Inference", "Multi-Model Orchestration"]
+      }
+    ],
+    "distributionChannels": [
+      "Self-serve API (fireworks.ai)",
+      "Microsoft Azure Foundry",
+      "AWS SageMaker AI / Bedrock AgentCore",
+      "Enterprise direct sales",
+      "Partner channels (NVIDIA, cloud providers)",
+      "Developer community and documentation"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "1-4 weeks (self-serve); 1-3 months (enterprise)",
+      "dealSizeRange": "$100-$1M+ per year (usage-based, scales with token volume)"
+    },
+    "knownCustomers": [
+      {
+        "name": "Cursor",
+        "description": "AI coding assistant (acquired by SpaceX in $60B deal); ran over 50% of Fireworks' revenue at one point",
+        "isPublic": false
+      },
+      {
+        "name": "Uber",
+        "description": "Ride-hailing and delivery platform using Fireworks for AI model serving",
+        "isPublic": true
+      },
+      {
+        "name": "Shopify",
+        "description": "E-commerce platform using Fireworks for custom model training and serving",
+        "isPublic": true
+      },
+      {
+        "name": "Notion",
+        "description": "All-in-one workspace platform; reduced latency from 2s to 350ms with Fireworks",
+        "isPublic": false
+      },
+      {
+        "name": "Samsung",
+        "description": "Electronics company using Fireworks for AI model serving",
+        "isPublic": true
+      },
+      {
+        "name": "DoorDash",
+        "description": "Food delivery platform using Fireworks for production AI",
+        "isPublic": true
+      },
+      {
+        "name": "GitLab",
+        "description": "DevOps platform using Fireworks for AI features",
+        "isPublic": true
+      },
+      {
+        "name": "MongoDB",
+        "description": "Database platform and strategic investor using Fireworks",
+        "isPublic": true
+      },
+      {
+        "name": "Elastic",
+        "description": "Search and analytics company using Fireworks",
+        "isPublic": true
+      },
+      {
+        "name": "Vercel",
+        "description": "Web development platform; 40x faster performance on code-fixing model with Fireworks",
+        "isPublic": false
+      },
+      {
+        "name": "Sourcegraph",
+        "description": "Code intelligence platform using Fireworks for Cody AI assistant",
+        "isPublic": false
+      },
+      {
+        "name": "UiPath",
+        "description": "Automation platform running Fireworks on Azure Foundry",
+        "isPublic": true
+      },
+      {
+        "name": "Harvey",
+        "description": "Legal AI company using specialized models on Fireworks",
+        "isPublic": false
+      },
+      {
+        "name": "Perplexity",
+        "description": "AI search company using Fireworks",
+        "isPublic": false
+      },
+      {
+        "name": "Upwork",
+        "description": "Freelance marketplace using Fireworks",
+        "isPublic": true
+      },
+      {
+        "name": "Doximity",
+        "description": "Medical professionals network using Fireworks",
+        "isPublic": true
+      },
+      {
+        "name": "Revolut",
+        "description": "Fintech company using Fireworks",
+        "isPublic": false
+      },
+      {
+        "name": "Heidi Health",
+        "description": "Ambient AI scribe technology for clinicians; achieved frontier model quality with Fireworks",
+        "isPublic": false
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "NVIDIA",
+        "type": "Strategic / Hardware",
+        "description": "Strategic investor and hardware partner; Fireworks is an official NVIDIA launch partner for new GPU architectures"
+      },
+      {
+        "partner": "Microsoft Azure",
+        "type": "Cloud Platform",
+        "description": "Fireworks available on Microsoft Foundry; deep integration for enterprise Azure customers"
+      },
+      {
+        "partner": "AWS",
+        "type": "Cloud Platform",
+        "description": "Strategic Collaboration Agreement; native integrations with SageMaker AI and Bedrock AgentCore; AWS GenAI Competency Partner"
+      },
+      {
+        "partner": "Firmus Technologies",
+        "type": "Infrastructure",
+        "description": "Multi-year agreement for Asia-Pacific AI cloud infrastructure powered by NVIDIA Grace Blackwell"
+      },
+      {
+        "partner": "GMI Cloud",
+        "type": "Infrastructure",
+        "description": "NVIDIA Reference Platform Cloud Partner supporting scalable production inference"
+      },
+      {
+        "partner": "LangChain",
+        "type": "Developer Tools",
+        "description": "Integration for LangChain-powered applications"
+      },
+      {
+        "partner": "Hugging Face",
+        "type": "Model Ecosystem",
+        "description": "Model hosting and integration"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2022-10",
+        "event": "Fireworks AI founded",
+        "description": "Lin Qiao and six co-founders from Meta's PyTorch team and Google's Vertex AI found Fireworks AI in Redwood City, California.",
+        "sourceUrl": "https://research.contrary.com/company/fireworks-ai",
+        "category": "Founding"
+      },
+      {
+        "date": "2023-03",
+        "event": "Seed funding secured",
+        "description": "Early seed funding (undisclosed amount) to build first high-performance inference engine.",
+        "sourceUrl": "",
+        "category": "Funding"
+      },
+      {
+        "date": "2023-07",
+        "event": "Public launch of Fireworks AI API",
+        "description": "Commercial launch of the serverless inference API platform.",
+        "sourceUrl": "",
+        "category": "Product"
+      },
+      {
+        "date": "2024-01",
+        "event": "FireAttention V1 launched",
+        "description": "Public debut of custom CUDA kernel for transformer inference optimization.",
+        "sourceUrl": "",
+        "category": "Product"
+      },
+      {
+        "date": "2024-03-27",
+        "event": "Series A: $25M led by Benchmark",
+        "description": "First institutional funding round to expand infrastructure and engineering team.",
+        "sourceUrl": "https://fireworks.ai/blog/series-c",
+        "category": "Funding"
+      },
+      {
+        "date": "2024-06",
+        "event": "FireAttention V2 released",
+        "description": "Major performance update delivering 12x speedup for long-context inference and 4x improvement over vLLM.",
+        "sourceUrl": "",
+        "category": "Product"
+      },
+      {
+        "date": "2024-07-11",
+        "event": "Series B: $52M led by Sequoia at $552M valuation",
+        "description": "Funding round with strategic participation from NVIDIA, AMD, MongoDB Ventures, and Databricks Ventures.",
+        "sourceUrl": "https://fireworks.ai/blog/fireworks-ai-series-b-compound-ai",
+        "category": "Funding"
+      },
+      {
+        "date": "2024-07",
+        "event": "FireFunction-v2 launched",
+        "description": "Purpose-built function-calling model achieving GPT-4o parity at 2.5x speed and 10% cost.",
+        "sourceUrl": "",
+        "category": "Product"
+      },
+      {
+        "date": "2024-07",
+        "event": "On-demand GPU deployments launched",
+        "description": "Private GPU instances with autoscaling, completing three deployment modes (serverless, on-demand, reserved).",
+        "sourceUrl": "",
+        "category": "Product"
+      },
+      {
+        "date": "2024-11",
+        "event": "f1 compound reasoning model launched",
+        "description": "Proprietary compound reasoning model beating GPT-4o and Claude 3.5 Sonnet on select benchmarks.",
+        "sourceUrl": "",
+        "category": "Product"
+      },
+      {
+        "date": "2025-10-28",
+        "event": "Series C: $250M at $4B valuation",
+        "description": "Co-led by Lightspeed, Index Ventures, and Evantic. Platform now serves 10,000+ companies and 10T+ tokens/day.",
+        "sourceUrl": "https://fireworks.ai/blog/series-c",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-11-24",
+        "event": "AWS Strategic Collaboration Agreement",
+        "description": "Signed SCA with AWS and achieved GenAI Competency Partner status.",
+        "sourceUrl": "https://fireworks.ai/blog/fireworks-expands-aws-alliance",
+        "category": "Partnership"
+      },
+      {
+        "date": "2026-03-08",
+        "event": "Fireworks on Microsoft Foundry",
+        "description": "Public Preview of Fireworks AI on Microsoft Foundry, bringing inference directly into Azure.",
+        "sourceUrl": "https://fireworks.ai/blog/fireworks-on-microsoft-foundry",
+        "category": "Product"
+      },
+      {
+        "date": "2026-04",
+        "event": "George Hu joins as President",
+        "description": "Former Salesforce executive hired to build enterprise sales organization.",
+        "sourceUrl": "",
+        "category": "Leadership"
+      },
+      {
+        "date": "2026-05-27",
+        "event": "Crossed $800M ARR",
+        "description": "Annualized revenue run rate surpassed $800 million.",
+        "sourceUrl": "",
+        "category": "Milestone"
+      },
+      {
+        "date": "2026-07-16",
+        "event": "Series D: $1.505B at $17.5B valuation",
+        "description": "Largest round in AI inference history. Led by Atreides Management, Index Ventures, and TCV. ARR crossed $1B; 40T+ tokens/day.",
+        "sourceUrl": "https://fireworks.ai/blog/series-d-announcement",
+        "category": "Funding"
+      },
+      {
+        "date": "2026-08-11",
+        "event": "Firmus AI Cloud partnership",
+        "description": "Multi-year agreement for Asia-Pacific infrastructure deployment.",
+        "sourceUrl": "https://firmus.co/newsroom/fireworks-partners-with-firmus-ai-cloud-to-scale-specialized-intelligence",
+        "category": "Partnership"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Fireworks Raises $1.5B Series D at $17.5B Valuation, Surpasses $1B ARR",
+        "source": "CNBC",
+        "date": "2026-07-16",
+        "summary": "Fireworks raised $1.505 billion in Series D funding at a $17.5 billion valuation, led by Atreides Management, Index Ventures, and TCV. The company surpassed $1 billion in annualized revenue (up 5x YoY) and serves 40+ trillion tokens per day.",
+        "url": "https://www.cnbc.com/2026/07/16/fireworks-nvidia-cloud-ai-startup-value.html",
+        "categories": ["Funding", "Revenue Milestone"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Nvidia-backed Fireworks hits $17.5 billion valuation as companies pursue cheaper AI models",
+        "source": "CNBC",
+        "date": "2026-07-16",
+        "summary": "Companies aren't completely satisfied with models from top labs like OpenAI and Anthropic, driving demand for Fireworks' open-model inference platform. Revenue diversified away from Cursor dependency.",
+        "url": "https://www.cnbc.com/2026/07/16/fireworks-nvidia-cloud-ai-startup-value.html",
+        "categories": ["Market Analysis", "Revenue"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Fireworks on Microsoft Foundry for Enterprise AI",
+        "source": "Fireworks AI Blog",
+        "date": "2026-03-08",
+        "summary": "Fireworks launched on Microsoft Foundry, bringing high-performance inference and SOTA open models directly into Azure for enterprise customers.",
+        "url": "https://fireworks.ai/blog/fireworks-on-microsoft-foundry",
+        "categories": ["Partnership", "Product"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Fireworks AI in Talks for Funding at $15 Billion Valuation",
+        "source": "Bloomberg",
+        "date": "2026-05-27",
+        "summary": "Fireworks was in talks to raise funding that would value the company at $15 billion, with Index Ventures set to co-lead.",
+        "url": "https://www.bloomberg.com/news/articles/2026-05-27/fireworks-ai-in-talks-for-funding-at-15-billion-valuation",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Fireworks partners with Firmus AI Cloud for Asia-Pacific expansion",
+        "source": "Firmus Technologies",
+        "date": "2026-08-11",
+        "summary": "Multi-year agreement for Fireworks to deploy on Firmus' Asia-based AI Cloud Region powered by NVIDIA Grace Blackwell GB300.",
+        "url": "https://firmus.co/newsroom/fireworks-partners-with-firmus-ai-cloud-to-scale-specialized-intelligence",
+        "categories": ["Partnership", "Infrastructure"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Heidi Health achieves frontier model quality with Fireworks",
+        "source": "Fireworks AI Blog",
+        "date": "2026-07-20",
+        "summary": "Heidi Health's AI scribe surpassed Gemini Pro tier models using Fireworks' fine-tuning, reducing latency from 25s to 7s.",
+        "url": "https://fireworks.ai/blog/Heidi-Health",
+        "categories": ["Customer Story", "Healthcare"],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "Series D: $1.505B at $17.5B valuation",
+        "sourceName": "Fireworks AI Blog",
+        "url": "https://fireworks.ai/blog/series-d-announcement",
+        "dateAccessed": "2026-09-06",
+        "verified": true
+      },
+      {
+        "claim": "ARR surpassed $1B (July 2026)",
+        "sourceName": "CNBC",
+        "url": "https://www.cnbc.com/2026/07/16/fireworks-nvidia-cloud-ai-startup-value.html",
+        "dateAccessed": "2026-09-06",
+        "verified": true
+      },
+      {
+        "claim": "40+ trillion tokens served per day",
+        "sourceName": "Fireworks AI Blog",
+        "url": "https://fireworks.ai/blog/series-d-announcement",
+        "dateAccessed": "2026-09-06",
+        "verified": true
+      },
+      {
+        "claim": "Founded October 2022, 7 co-founders from Meta PyTorch",
+        "sourceName": "Contrary Research",
+        "url": "https://research.contrary.com/company/fireworks-ai",
+        "dateAccessed": "2026-09-06",
+        "verified": true
+      },
+      {
+        "claim": "10,000+ enterprise customers",
+        "sourceName": "Fireworks AI Blog (Series C)",
+        "url": "https://fireworks.ai/blog/series-c",
+        "dateAccessed": "2026-09-06",
+        "verified": true
+      },
+      {
+        "claim": "Total funding $1.83B across 4 rounds",
+        "sourceName": "Toflow.ai",
+        "url": "https://toflow.ai/spotlight/fireworks",
+        "dateAccessed": "2026-09-06",
+        "verified": true
+      },
+      {
+        "claim": "~200 employees, targeting 600 by EOY 2026",
+        "sourceName": "CNBC",
+        "url": "https://www.cnbc.com/2026/07/16/fireworks-nvidia-cloud-ai-startup-value.html",
+        "dateAccessed": "2026-09-06",
+        "verified": true
+      },
+      {
+        "claim": "95% of tokens from customer-specialized models",
+        "sourceName": "TECHi",
+        "url": "https://www.techi.com/specialized-inference-economy-fireworks-1-5b/",
+        "dateAccessed": "2026-09-06",
+        "verified": true
+      },
+      {
+        "claim": "Competitive ranking: #1 private AI cloud company",
+        "sourceName": "New Market Pitch",
+        "url": "https://newmarketpitch.com/blogs/news/ai-infrastructure-ai-cloud-startup",
+        "dateAccessed": "2026-09-06",
+        "verified": false
+      },
+      {
+        "claim": "Notable angels: Slootman, Sandberg, Wang, Liu",
+        "sourceName": "Silicon Valley Investclub",
+        "url": "https://siliconvalleyinvestclub.com/companies/fireworks-ai/",
+        "dateAccessed": "2026-09-06",
+        "verified": true
+      }
+    ],
+    "jobs": "Fireworks AI is actively hiring across engineering, product, sales, and operations roles. The company plans to grow from ~200 to 600 employees by end of 2026. Key roles include: AI/ML engineers, CUDA kernel engineers, systems engineers, product managers, enterprise sales, and go-to-market leaders. The company emphasizes its PyTorch/Meta heritage and offers the opportunity to work on production inference at massive scale (40T+ tokens/day). Visit https://fireworks.ai/careers for open positions."
+  }
+}

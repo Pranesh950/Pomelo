@@ -1,0 +1,1221 @@
+{
+  "id": "figure-ai",
+  "name": "Figure AI",
+  "industry": "Humanoid Robotics & Embodied AI",
+  "tagline": "Building general-purpose humanoid robots for the real world",
+  "elevatorPitch": "Figure AI builds general-purpose humanoid robots powered by its proprietary Helix Vision-Language-Action AI model. With $1.9B raised at a $39B valuation, the company has deployed robots at BMW's Spartanburg plant and is ramping mass production at its BotQ factory, achieving one robot per hour output by mid-2026.",
+  "logoEmoji": "🤖",
+  "websiteUrl": "https://www.figure.ai",
+  "foundedYear": "2022",
+  "location": "Sunnyvale, California, USA",
+  "founders": [
+    {
+      "name": "Brett Adcock",
+      "background": "Serial entrepreneur who previously founded Vettery (acquired for $100M) and Archer Aviation (NYSE: ACHR, IPO at $2.7B valuation). Born April 6, 1986. University of Florida Warrington College of Business alum. Forbes net worth estimate $19B as of Feb 2026.",
+      "linkedinUrl": "https://www.linkedin.com/in/brettadcock/"
+    }
+  ],
+  "lastUpdated": "2026-09-06T00:00:00.000Z",
+  "schemaVersion": 1,
+  "profile": {
+    "header": {
+      "logo": "https://www.figure.ai/favicon.ico",
+      "name": "Figure AI",
+      "tagline": "Building general-purpose humanoid robots for the real world",
+      "foundedYear": "2022",
+      "hq": "Sunnyvale, California, USA",
+      "employeeCount": "632 (as of March 2026, per Revelio Labs)",
+      "website": "https://www.figure.ai",
+      "stage": "Late-Stage Private / Pre-IPO"
+    },
+    "theTake": "Figure AI is the most-capitalized pure-play humanoid robotics company in the world, with $1.9B raised at a $39B valuation. Founded by serial entrepreneur Brett Adcock in 2022, the company has moved faster than any competitor from founding to commercial deployment—its Figure 02 robot built 30,000+ cars at BMW's Spartanburg plant with 99% accuracy. With the production-grade Figure 03 now rolling off the BotQ factory line at one robot per hour, Figure is the leading U.S. contender in the race to put general-purpose humanoid robots to work in factories, warehouses, and eventually homes.",
+    "quickStats": [
+      {
+        "label": "Total Funding Raised",
+        "value": "$1.9B+",
+        "verified": false
+      },
+      {
+        "label": "Valuation",
+        "value": "$39B (Series C, Sep 2025)",
+        "verified": false
+      },
+      {
+        "label": "Employees",
+        "value": "~632 (March 2026)",
+        "verified": false
+      },
+      {
+        "label": "Production Rate",
+        "value": "1 robot/hour (May 2026)",
+        "verified": false
+      },
+      {
+        "label": "BMW Deployment",
+        "value": "30,000+ cars built, 90,000+ parts moved",
+        "verified": false
+      },
+      {
+        "label": "Robot Models",
+        "value": "3 (Figure 01, 02, 03)",
+        "verified": false
+      },
+      {
+        "label": "BotQ Factory Capacity",
+        "value": "12,000 units/year initial, 100,000/year target",
+        "verified": false
+      },
+      {
+        "label": "Key AI Platform",
+        "value": "Helix VLA (proprietary)",
+        "verified": false
+      }
+    ],
+    "about": "Figure AI is an AI robotics company building general-purpose humanoid robots designed to operate in human environments—factories, warehouses, and homes. Founded in 2022 by Brett Adcock in Sunnyvale, California, the company went from zero to a working humanoid prototype in under 12 months, an industry record. Figure's approach combines proprietary hardware (custom actuators, dexterous hands, sensor suites) with its in-house Helix Vision-Language-Action AI model, giving it full-stack control from perception through motor execution.\n\nThe company's Figure 02 robot completed an 11-month commercial trial at BMW's Spartanburg, South Carolina plant, contributing to the production of over 30,000 BMW X3 vehicles and moving 90,000+ parts with 99% accuracy. Figure 03, unveiled in October 2025, is the production-grade model standing 5'8\", weighing 61 kg, with 48+ degrees of freedom, 20 kg payload capacity, wireless inductive foot charging, and tactile fingertip sensors detecting forces as small as 3 grams. The company operates the BotQ manufacturing facility in California, which ramped from one robot per day to one robot per hour between January and May 2026.\n\nFigure has raised approximately $1.9 billion across Seed, Series A ($70M), Series B ($675M), and Series C ($1B+) rounds, reaching a $39 billion post-money valuation. Backers include Microsoft, NVIDIA, Intel Capital, OpenAI Startup Fund, Jeff Bezos, Brookfield Asset Management, Salesforce, and Qualcomm Ventures. As of June 2026, Figure AI became the first company where deployed robots outnumber human employees—over 750 robots operating alongside approximately 600 humans.",
+    "latestSignal": [
+      {
+        "headline": "Figure and Nscale Sign Strategic Partnership For Up to 100,000 GPUs on the NVIDIA Vera Rubin Platform",
+        "abstract": "Figure AI announced a strategic partnership with Nscale for up to 100,000 GPUs on NVIDIA's next-gen Vera Rubin platform to accelerate Helix AI model training.",
+        "publisher": "Figure AI News",
+        "date": "2026-09-03",
+        "url": "https://www.figure.ai/news"
+      },
+      {
+        "headline": "Figure 03 Arrives at BMW",
+        "abstract": "Figure confirmed the arrival of its production-grade Figure 03 humanoid robots at BMW's Spartanburg plant, expanding the commercial deployment.",
+        "publisher": "Figure AI News",
+        "date": "2026-06-30",
+        "url": "https://www.figure.ai/news"
+      },
+      {
+        "headline": "Robots Now Outnumber Humans at Figure",
+        "abstract": "CEO Brett Adcock confirmed that Figure AI's deployed robot fleet has surpassed its human headcount for the first time—over 750 robots vs. ~600 humans.",
+        "publisher": "ExplainX",
+        "date": "2026-06-20",
+        "url": "https://www.explainx.ai/blog/figure-ai-robots-outnumber-humans-milestone-2026"
+      },
+      {
+        "headline": "Figure Signs Agreement with Catalyst Brands to Scale Humanoid Operations",
+        "abstract": "Figure AI signed an agreement with Catalyst Brands to scale humanoid robot operations, expanding beyond automotive into broader commercial applications.",
+        "publisher": "Figure AI News",
+        "date": "2026-05-26",
+        "url": "https://www.figure.ai/news"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2022-01-01",
+        "roundType": "Seed",
+        "amount": "~$100M",
+        "leadInvestors": ["Brett Adcock (self-funded)"],
+        "valuationAtRound": "N/A",
+        "sourceUrl": "https://sacra.com/c/figure-ai"
+      },
+      {
+        "date": "2023-05-24",
+        "roundType": "Series A",
+        "amount": "$70M",
+        "leadInvestors": ["Parkway Venture Capital"],
+        "valuationAtRound": "$500M",
+        "sourceUrl": "https://www.prnewswire.com/news-releases/figure-announces-70m-series-a-to-support-commercialization-of-figure-01-humanoid-robot-301832819.html"
+      },
+      {
+        "date": "2024-02-23",
+        "roundType": "Series B",
+        "amount": "$675M",
+        "leadInvestors": ["Microsoft", "OpenAI Startup Fund", "NVIDIA"],
+        "valuationAtRound": "$2.6B",
+        "sourceUrl": "https://www.therobotreport.com/figure-ai-ships-figure-02-humanoid-robots-paying-customer/"
+      },
+      {
+        "date": "2025-09-16",
+        "roundType": "Series C",
+        "amount": "$1B+",
+        "leadInvestors": ["Parkway Venture Capital"],
+        "valuationAtRound": "$39B",
+        "sourceUrl": "https://www.figure.ai/news/series-c"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Seed",
+        "valuation": "N/A",
+        "date": "2022"
+      },
+      {
+        "round": "Series A",
+        "valuation": "$500M",
+        "date": "2023-05"
+      },
+      {
+        "round": "Series B",
+        "valuation": "$2.6B",
+        "date": "2024-02"
+      },
+      {
+        "round": "Series C",
+        "valuation": "$39B",
+        "date": "2025-09"
+      }
+    ],
+    "revenueStatus": {
+      "text": "Early commercial revenue. Figure became a revenue-generating company in December 2024 when it shipped Figure 02 systems to paying customers. Estimated ARR ~$60M as of 2026 per GetLatka. BMW deployment generates per-unit or service-based revenue. Company targeting $9B revenue by 2029 (aspirational).",
+      "sourced": false,
+      "source": "GetLatka, company disclosures"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Brett Adcock (Founder)",
+        "tier": "Founder",
+        "notes": "Founder & CEO, retains significant equity stake"
+      },
+      {
+        "investor": "Parkway Venture Capital",
+        "tier": "Tier 1 VC",
+        "notes": "Lead investor in Series A and Series C"
+      },
+      {
+        "investor": "Microsoft",
+        "tier": "Strategic",
+        "notes": "Series B investor, Azure AI infrastructure partnership"
+      },
+      {
+        "investor": "NVIDIA",
+        "tier": "Strategic",
+        "notes": "Series B & C investor, GPU compute partnership"
+      },
+      {
+        "investor": "OpenAI Startup Fund",
+        "tier": "Strategic",
+        "notes": "Series B investor (collaboration ended early 2025)"
+      },
+      {
+        "investor": "Intel Capital",
+        "tier": "Strategic",
+        "notes": "Series B & C investor, edge computing collaboration"
+      },
+      {
+        "investor": "Jeff Bezos",
+        "tier": "Angel / Strategic",
+        "notes": "Personal investment via Bezos Expeditions, Series B"
+      },
+      {
+        "investor": "Brookfield Asset Management",
+        "tier": "Institutional",
+        "notes": "Series C investor, strategic partnership"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Parkway Venture Capital",
+        "tier": "Tier 1 VC",
+        "roundsParticipated": ["Series A", "Series C"],
+        "totalEstimatedCheck": "$100M+",
+        "fundStageFocus": "Early to Growth Stage Deep Tech",
+        "profileUrl": "https://parkwayvc.com"
+      },
+      {
+        "firmName": "Microsoft",
+        "tier": "Strategic",
+        "roundsParticipated": ["Series B"],
+        "totalEstimatedCheck": "$100M+",
+        "fundStageFocus": "Strategic Corporate",
+        "profileUrl": "https://www.microsoft.com"
+      },
+      {
+        "firmName": "NVIDIA",
+        "tier": "Strategic",
+        "roundsParticipated": ["Series B", "Series C"],
+        "totalEstimatedCheck": "$100M+",
+        "fundStageFocus": "Strategic Corporate / GPU Infrastructure",
+        "profileUrl": "https://www.nvidia.com"
+      },
+      {
+        "firmName": "Intel Capital",
+        "tier": "Strategic",
+        "roundsParticipated": ["Series B", "Series C"],
+        "totalEstimatedCheck": "$50M+",
+        "fundStageFocus": "Strategic Corporate / Semiconductor",
+        "profileUrl": "https://www.intc.com"
+      },
+      {
+        "firmName": "Brookfield Asset Management",
+        "tier": "Institutional",
+        "roundsParticipated": ["Series C"],
+        "totalEstimatedCheck": "$100M+",
+        "fundStageFocus": "Infrastructure / Growth",
+        "profileUrl": "https://www.brookfield.com"
+      },
+      {
+        "firmName": "Jeff Bezos (Bezos Expeditions)",
+        "tier": "Angel / Strategic",
+        "roundsParticipated": ["Series B"],
+        "totalEstimatedCheck": "$100M+",
+        "fundStageFocus": "Personal / Strategic",
+        "profileUrl": "https://www.bezosexpeditions.com"
+      },
+      {
+        "firmName": "OpenAI Startup Fund",
+        "tier": "Strategic",
+        "roundsParticipated": ["Series B"],
+        "totalEstimatedCheck": "$50M+",
+        "fundStageFocus": "AI / Robotics",
+        "profileUrl": "https://openai.com"
+      },
+      {
+        "firmName": "Qualcomm Ventures",
+        "tier": "Strategic",
+        "roundsParticipated": ["Series C"],
+        "totalEstimatedCheck": "$25M+",
+        "fundStageFocus": "Strategic Corporate / Mobile & Edge AI",
+        "profileUrl": "https://www.qualcomm.com/ventures"
+      },
+      {
+        "firmName": "LG Technology Ventures",
+        "tier": "Strategic",
+        "roundsParticipated": ["Series C"],
+        "totalEstimatedCheck": "$25M+",
+        "fundStageFocus": "Strategic Corporate / Manufacturing Tech",
+        "profileUrl": "https://lgtv.lg.com"
+      },
+      {
+        "firmName": "Salesforce",
+        "tier": "Strategic",
+        "roundsParticipated": ["Series C"],
+        "totalEstimatedCheck": "$25M+",
+        "fundStageFocus": "Strategic Corporate",
+        "profileUrl": "https://www.salesforce.com"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Seed",
+        "investors": [
+          { "name": "Brett Adcock", "role": "Founder (self-funded)" },
+          { "name": "Bold Capital Partners", "role": "Investor" }
+        ]
+      },
+      {
+        "round": "Series A",
+        "investors": [
+          { "name": "Parkway Venture Capital", "role": "Lead" },
+          { "name": "Aliya Capital", "role": "Investor" },
+          { "name": "Bold Capital Partners", "role": "Investor" },
+          { "name": "Tamarack Global", "role": "Investor" },
+          { "name": "FJ Labs", "role": "Investor" },
+          { "name": "Till Reuter (KUKA Robotics CEO)", "role": "Angel" }
+        ]
+      },
+      {
+        "round": "Series B",
+        "investors": [
+          { "name": "Microsoft", "role": "Co-Lead / Strategic" },
+          { "name": "OpenAI Startup Fund", "role": "Co-Lead / Strategic" },
+          { "name": "NVIDIA", "role": "Co-Lead / Strategic" },
+          { "name": "Jeff Bezos", "role": "Strategic Angel" },
+          { "name": "Intel Capital", "role": "Investor" },
+          { "name": "Samsung", "role": "Investor" },
+          { "name": "Align Ventures", "role": "Investor" },
+          { "name": "ARK Invest", "role": "Investor" },
+          { "name": "Parkway Venture Capital", "role": "Investor" }
+        ]
+      },
+      {
+        "round": "Series C",
+        "investors": [
+          { "name": "Parkway Venture Capital", "role": "Lead" },
+          { "name": "Brookfield Asset Management", "role": "Co-Lead / Strategic" },
+          { "name": "NVIDIA", "role": "Strategic" },
+          { "name": "Intel Capital", "role": "Strategic" },
+          { "name": "Macquarie Capital", "role": "Investor" },
+          { "name": "Align Ventures", "role": "Investor" },
+          { "name": "Tamarack Global", "role": "Investor" },
+          { "name": "LG Technology Ventures", "role": "Strategic" },
+          { "name": "Salesforce", "role": "Strategic" },
+          { "name": "T-Mobile Ventures", "role": "Strategic" },
+          { "name": "Qualcomm Ventures", "role": "Strategic" }
+        ]
+      }
+    ],
+    "notableAngels": [
+      {
+        "name": "Jeff Bezos",
+        "background": "Founder of Amazon, world's former richest person. Investing via Bezos Expeditions. Also invested $1B in Agility Robotics.",
+        "linkedinUrl": ""
+      },
+      {
+        "name": "Till Reuter",
+        "background": "CEO of KUKA Robotics, one of the world's largest industrial robot manufacturers. Participated in Series A.",
+        "linkedinUrl": ""
+      }
+    ],
+    "products": [
+      {
+        "name": "Figure 01",
+        "description": "First-generation humanoid robot prototype for R&D and early demos.",
+        "category": "Humanoid Robot (Prototype)",
+        "deploymentStatus": "Retired / R&D phase",
+        "longDescription": "Figure 01 was the company's first humanoid robot, unveiled in March 2023. It stood approximately 170 cm tall, weighed ~60 kg, and featured 41 degrees of freedom with 7 DoF per arm and 6 DoF per legs. It had custom electromechanical actuators, RGB cameras, LiDAR, and tactile sensors. Figure 01 took its first public steps in October 2023 and demonstrated OpenAI integration for speech-to-speech reasoning. It was used for internal R&D and BMW testing before being superseded by Figure 02.",
+        "keySpecs": {
+          "height": "~170 cm",
+          "weight": "~60 kg",
+          "degreesOfFreedom": 41,
+          "payload": "20 kg",
+          "speed": "1.2 m/s",
+          "battery": "~2 hours",
+          "compute": "Custom boards",
+          "vision": "RGB cameras, LiDAR, tactile sensors"
+        },
+        "knownCustomers": [],
+        "differentiators": "First working humanoid from Figure, demonstrated OpenAI integration, proved core locomotion and manipulation concepts."
+      },
+      {
+        "name": "Figure 02",
+        "description": "Second-generation commercial humanoid robot for industrial deployment.",
+        "category": "Humanoid Robot (Commercial)",
+        "deploymentStatus": "Active commercial deployment at BMW Spartanburg",
+        "longDescription": "Figure 02, unveiled in August 2024, is Figure AI's primary commercial deployment platform. It stands 168 cm tall, weighs 70 kg, and features 35 degrees of freedom with 16-DoF dexterous hands. It has dual NVIDIA GPUs (3x compute of Figure 01), six RGB cameras for 360-degree vision, a 2.25 kWh battery for ~5 hours runtime, and all internal cabling. Powered by the Helix VLA model since early 2025, it controls full upper-body articulation at 200 Hz for zero-shot manipulation. Figure 02 completed an 11-month commercial trial at BMW Spartanburg, contributing to 30,000+ cars built, 90,000+ parts moved, and 1,250+ hours of operation.",
+        "keySpecs": {
+          "height": "168 cm",
+          "weight": "70 kg",
+          "degreesOfFreedom": 35,
+          "handDoF": 16,
+          "payload": "25 kg (hands), 20 kg (general)",
+          "speed": "1.2 m/s",
+          "battery": "2.25 kWh, ~5 hours",
+          "compute": "Dual NVIDIA GPUs",
+          "vision": "6x RGB cameras, 360-degree",
+          "aiModel": "Helix VLA"
+        },
+        "knownCustomers": ["BMW"],
+        "differentiators": "Most commercially proven humanoid in manufacturing. 11-month BMW deployment with verifiable production metrics. 16-DoF hands with human-equivalent grip strength. Helix VLA enables real-time manipulation without cloud dependency."
+      },
+      {
+        "name": "Figure 03",
+        "description": "Production-grade humanoid robot for factory and home deployment.",
+        "category": "Humanoid Robot (Production)",
+        "deploymentStatus": "In production at BotQ factory, deployed at BMW Spartanburg and reserved by Hyundai/Google DeepMind",
+        "longDescription": "Figure 03, unveiled October 9, 2025, is the production-grade model designed from the ground up for mass manufacturing. It stands 5'8\" (167.6 cm), weighs 61 kg (9% lighter than 02), has 48+ degrees of freedom, 20 kg payload, and walks at 1.2 m/s. Key upgrades include wireless inductive foot charging (2kW), tactile fingertip sensors detecting 3g of force, embedded palm cameras, 60% wider camera FOV, soft textile exterior with foam padding for human safety, and 10 Gbps mmWave data offload. Powered by Helix 02 with three-tier AI (S2 at 7-9 Hz, S1 at 200 Hz, S0 at 1000 Hz). Target price ~$20,000 for consumers. 40 units deployed at BMW Spartanburg as of mid-2026.",
+        "keySpecs": {
+          "height": "5'8\" / 167.6 cm",
+          "weight": "61 kg",
+          "degreesOfFreedom": 48,
+          "payload": "20 kg",
+          "speed": "1.2 m/s",
+          "battery": "~5 hours, wireless inductive charging",
+          "compute": "Onboard dual GPUs",
+          "vision": "Multiple RGB cameras, 60% wider FOV, palm cameras",
+          "touchSensitivity": "3g force detection",
+          "dataOffload": "10 Gbps mmWave",
+          "aiModel": "Helix 02 (S0/S1/S2)"
+        },
+        "knownCustomers": ["BMW", "Hyundai", "Google DeepMind"],
+        "differentiators": "First humanoid designed for mass production. Wireless foot charging. Tactile fingertips. Soft exterior for human safety. Helix 02 full-body autonomy with System 0 replacing 109K lines of C++. Target $20K consumer price. BotQ factory producing 1/hour."
+      }
+    ],
+    "pricingModel": "Robot-as-a-Service (RaaS) model at approximately $1,000/month per robot for industrial customers. Target consumer pricing of ~$20,000 per unit for Figure 03. Industrial deployment likely CapEx or hybrid model. Exact pricing not publicly disclosed.",
+    "integrationEcosystem": [
+      "NVIDIA GPU infrastructure",
+      "Azure AI (Microsoft partnership)",
+      "BMW manufacturing systems",
+      "Hyundai production lines",
+      "Warehouse management systems (WMS)",
+      "Manufacturing execution systems (MES)",
+      "mmWave data offload infrastructure",
+      "OTA update and remote diagnostics platform"
+    ],
+    "techStack": [
+      {
+        "category": "AI / Machine Learning",
+        "technologies": [
+          "Helix VLA (Vision-Language-Action) model",
+          "Helix 02 with 3-tier architecture (S0/S1/S2)",
+          "Reinforcement learning",
+          "End-to-end neural networks",
+          "Simulation-to-real transfer (200K+ parallel envs)"
+        ],
+        "plainEnglishExplanation": "The brain of the robot. Helix lets the robot see, understand language, and translate that into physical actions in real-time. It learns new tasks by watching humans demonstrate them, not by being programmed step-by-step."
+      },
+      {
+        "category": "Hardware / Actuation",
+        "technologies": [
+          "Custom electromechanical actuators",
+          "4th-gen dexterous hands (16-DoF)",
+          "Tactile fingertip sensors (3g sensitivity)",
+          "Embedded palm cameras",
+          "Wireless inductive foot charging"
+        ],
+        "plainEnglishExplanation": "The body of the robot. Custom-built motors and hands that can grip and manipulate objects with human-like precision. Tactile sensors let the robot feel how hard it's gripping something."
+      },
+      {
+        "category": "Compute / Edge",
+        "technologies": [
+          "Dual NVIDIA GPUs (onboard)",
+          "10 Gbps mmWave wireless",
+          "Onboard real-time inference",
+          "OTA firmware and model updates"
+        ],
+        "plainEnglishExplanation": "The robot's onboard computers. It runs AI models locally without needing to send data to the cloud, so it can react in real-time. High-speed wireless lets it upload training data and receive updates."
+      },
+      {
+        "category": "Perception",
+        "technologies": [
+          "6x RGB cameras (360-degree vision)",
+          "LiDAR",
+          "IMU / Gyroscope",
+          "Force sensors",
+          "Touchless human detection sensors",
+          "Microphones and speakers"
+        ],
+        "plainEnglishExplanation": "The robot's senses. Cameras give it 360-degree vision, IMU tells it how it's oriented, force sensors detect contact, and human detection sensors help it work safely around people."
+      },
+      {
+        "category": "Manufacturing",
+        "technologies": [
+          "BotQ production facility",
+          "Automated assembly line",
+          "Supply chain (3M actuators/4 years target)",
+          "Fleet data collection pipeline"
+        ],
+        "plainEnglishExplanation": "How they build the robots. BotQ is a dedicated factory producing one robot per hour, with plans to scale to 100,000 units per year."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Helix VLA Model",
+        "description": "Proprietary Vision-Language-Action model that unifies perception, language understanding, and learned motor control. Dual-system architecture with a 7B vision-language model (System 2, 7-9 Hz) and an 80M visuomotor policy (System 1, 200 Hz). Helix 02 adds System 0 (10M params, 1000 Hz) for whole-body locomotion.",
+        "category": "AI / Software",
+        "keySpecs": {
+          "system2": "7B VLM at 7-9 Hz",
+          "system1": "80M visuomotor policy at 200 Hz",
+          "system0": "10M whole-body controller at 1000 Hz",
+          "trainingData": "500-1000+ hours teleoperated demonstrations",
+          "capabilities": "Zero-shot manipulation, language-conditioned tasks"
+        },
+        "differentiators": "Three-tier architecture enables both reasoning and real-time reflexive control. System 0 replaces 109K lines of hand-engineered C++. Runs entirely onboard without cloud dependency.",
+        "plainEnglishExplanation": "The robot's brain. It can look at a scene, understand what you're asking it to do in plain English, and figure out how to physically do it—all in real-time without needing internet."
+      },
+      {
+        "name": "Custom Dexterous Hands (4th Gen)",
+        "description": "Fourth-generation robotic hands with 16 degrees of freedom each, integrated motor-sensor units per finger, human-equivalent grip strength, and tactile fingertips detecting 3g of force.",
+        "category": "Hardware",
+        "keySpecs": {
+          "degreesOfFreedom": 16,
+          "gripCapacity": "25 kg",
+          "tactileSensitivity": "3g force detection",
+          "generation": "4th"
+        },
+        "differentiators": "Each finger has its own integrated motor and sensor. Wrist has human-like range of motion. Tactile sensors enable delicate object handling.",
+        "plainEnglishExplanation": "Robot hands that can feel how hard they're squeezing. They're strong enough to lift 25 kg but sensitive enough to handle fragile objects without crushing them."
+      },
+      {
+        "name": "BotQ Manufacturing System",
+        "description": "Purpose-built high-volume manufacturing facility for humanoid robots in California. Achieved 24x throughput improvement in 120 days, ramping from 1/day to 1/hour.",
+        "category": "Manufacturing",
+        "keySpecs": {
+          "currentRate": "1 robot/hour (720/month)",
+          "initialCapacity": "12,000 units/year",
+          "targetCapacity": "100,000 units/year",
+          "actuatorTarget": "3 million actuators over 4 years"
+        },
+        "differentiators": "First dedicated humanoid robot factory. Designed for robots to eventually help build other robots. Rapid ramp demonstrates manufacturing scalability.",
+        "plainEnglishExplanation": "A factory specifically designed to mass-produce humanoid robots. It went from making one robot per day to one per hour in just 4 months."
+      },
+      {
+        "name": "Custom Electromechanical Actuators",
+        "description": "Proprietary rotary motor-based actuators designed in-house for each specific joint, optimizing torque and performance for that degree of freedom.",
+        "category": "Hardware",
+        "keySpecs": {
+          "type": "Custom rotary electromechanical",
+          "customization": "Per-joint optimization",
+          "speed": "2x faster in Figure 03 vs Figure 02"
+        },
+        "differentiators": "Each actuator is custom-designed for its specific joint, rather than using off-the-shelf motors. This optimizes the force-to-weight ratio for each body part.",
+        "plainEnglishExplanation": "Custom-built motors for each joint of the robot. Instead of using the same motor everywhere, each one is specifically designed for its job—like having different muscles for different body parts."
+      }
+    ],
+    "coreIP": {
+      "patents": [
+        {
+          "title": "Humanoid robot design and actuation systems",
+          "status": "Presumed filed (not publicly enumerated)",
+          "url": ""
+        },
+        {
+          "title": "Helix VLA model architecture",
+          "status": "Proprietary / Trade Secret",
+          "url": ""
+        }
+      ],
+      "proprietarySystems": [
+        "Helix Vision-Language-Action AI platform",
+        "BotQ manufacturing facility and processes",
+        "Custom actuator designs per joint",
+        "4th-gen dexterous hand mechanism",
+        "Wireless inductive foot charging system",
+        "Fleet data offload and training pipeline"
+      ],
+      "keyClaims": [
+        "First humanoid robot company to achieve 1 robot/hour production rate",
+        "First company where deployed robots outnumber human employees",
+        "Most commercially proven humanoid deployment (BMW, 11 months, 30K+ cars)",
+        "Fastest from founding to working prototype in humanoid robotics history",
+        "First humanoid designed from ground-up for mass production (Figure 03)"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Three-tier Helix VLA architecture (S0/S1/S2) enabling both reasoning and real-time control",
+        "System 0 replacing 109K lines of hand-engineered C++ with learned locomotion",
+        "Tactile fingertip sensors detecting 3g force on a humanoid",
+        "Wireless inductive charging through robot feet",
+        "Zero-shot manipulation of unseen objects via VLA"
+      ],
+      "commercialPositioned": [
+        "BMW Spartanburg: 11-month production deployment with 30K+ cars built",
+        "BotQ factory: First dedicated humanoid manufacturing facility",
+        "RaaS model at ~$1K/month making adoption affordable",
+        "40 Figure 03 units at BMW, Hyundai/Google DeepMind reserved 2026 capacity",
+        "Target $20K consumer price for Figure 03"
+      ]
+    },
+    "marketSize": {
+      "tam": "$38B by 2035 (Goldman Sachs) / $5T by 2050 total humanoid ecosystem (Morgan Stanley)",
+      "sam": "$15.26B by 2030 (humanoid robot hardware market, MarketsandMarkets)",
+      "som": "$4-5B in 2026 (current global humanoid market estimate)"
+    },
+    "marketDrivers": [
+      "Global labor shortages accelerating across manufacturing, logistics, and healthcare",
+      "Declining hardware costs making humanoid robots economically viable",
+      "Advances in foundation models enabling general-purpose robot learning",
+      "Automotive industry seeking flexible automation beyond fixed industrial robots",
+      "Warehouse and logistics operators facing capacity constraints",
+      "Aging populations in developed economies increasing demand for care robots",
+      "AI training infrastructure (GPU compute) becoming more accessible"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Tesla Optimus",
+        "type": "Corporate Division (Tesla)",
+        "funding": "Internal Tesla funding ($20B+ AI capex in 2026)",
+        "headcount": "~100+ dedicated (part of Tesla AI)",
+        "keyDifferentiator": "FSD AI transfer, Tesla manufacturing scale, $20-30K target price",
+        "moatSummary": "Tesla's manufacturing expertise and AI data flywheel from millions of vehicles. Not yet commercially deployed at third parties."
+      },
+      {
+        "name": "Boston Dynamics Atlas (Hyundai)",
+        "type": "Subsidiary (Hyundai)",
+        "funding": "Hyundai Motor Group (majority owner)",
+        "headcount": "~500+ at Boston Dynamics",
+        "keyDifferentiator": "Most capable dynamic locomotion, Google DeepMind AI partnership, 56 DoF, 50 kg lift",
+        "moatSummary": "34 years of robotics R&D, Hyundai manufacturing ecosystem, DeepMind partnership. 2026 production fully committed to Hyundai/DeepMind."
+      },
+      {
+        "name": "Agility Robotics Digit",
+        "type": "Independent Startup",
+        "funding": "$250M+ (Amazon-backed)",
+        "headcount": "~300+",
+        "keyDifferentiator": "Most commercially proven warehouse humanoid, Amazon as customer",
+        "moatSummary": "Purpose-built for logistics, Amazon deployment at scale, 100K+ totes moved. Narrow focus but proven."
+      },
+      {
+        "name": "1X Technologies NEO",
+        "type": "Independent Startup (Norwegian)",
+        "funding": "$400M+ (OpenAI-backed)",
+        "headcount": "~300+",
+        "keyDifferentiator": "First consumer humanoid, $20K price, soft-body design for home safety",
+        "moatSummary": "Consumer market first mover, OpenAI partnership, targeting Q3 2026 consumer shipping."
+      },
+      {
+        "name": "Apptronik Apollo",
+        "type": "Independent Startup",
+        "funding": "$520M (Google-lead, $5B valuation)",
+        "headcount": "~200+",
+        "keyDifferentiator": "Mercedes-Benz commercial agreement, Google partnership",
+        "moatSummary": "Strong automotive partnerships, Google backing, modular design."
+      },
+      {
+        "name": "Unitree Robotics",
+        "type": "Chinese Manufacturer",
+        "funding": "Private / State-backed",
+        "headcount": "500+",
+        "keyDifferentiator": "Lowest price ($16K G1), 5,500+ units shipped in 2025",
+        "moatSummary": "Price leader, massive Chinese manufacturing scale, open SDK. 39% global market share via AgiBot/Unitree."
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Commercial",
+        "description": "Gap between pilot success and scaled fleet deployment. BMW is a pilot, not full production deployment.",
+        "mitigation": "Expanding to 40+ Figure 03 units at BMW, adding Hyundai and Google DeepMind, demonstrating 1/hour production rate.",
+        "severity": "High",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Technical",
+        "description": "Helix AI generalization remains unproven at scale. Polished demos may not reflect reliability under uncontrolled conditions.",
+        "mitigation": "BMW 11-month deployment data, Helix 02 three-tier architecture, continuous fleet learning via mmWave data offload.",
+        "severity": "High",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Valuation",
+        "description": "At $39B valuation with limited revenue, company needs rapid commercial scaling to justify multiple.",
+        "mitigation": "BotQ factory ramping to 100K/year capacity, targeting $9B revenue by 2029, consumer market entry in late 2026.",
+        "severity": "High",
+        "confidence": "Low"
+      },
+      {
+        "category": "Competition",
+        "description": "Tesla, Boston Dynamics, Agility, Unitree, and 300+ Chinese humanoid companies competing for same market.",
+        "mitigation": "Full-stack ownership (hardware + AI), BMW commercial proof point, fastest execution speed in industry.",
+        "severity": "Medium",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Manufacturing",
+        "description": "Scaling humanoid robot production is fundamentally different from software scaling. Hardware failure modes are physical and costly.",
+        "mitigation": "BotQ dedicated factory, supply chain commitments (3M actuators/4 years), rapid throughput improvement demonstrated.",
+        "severity": "Medium",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Regulatory",
+        "description": "No established regulatory framework for humanoid robots in workplaces or homes. Safety certification unclear.",
+        "mitigation": "Soft exterior on Figure 03, proximity detection sensors, working within existing OSHA frameworks at BMW.",
+        "severity": "Medium",
+        "confidence": "Low"
+      },
+      {
+        "category": "Talent",
+        "description": "Intense competition for robotics, AI, and manufacturing talent from Tesla, Boston Dynamics, and Chinese companies.",
+        "mitigation": "Strong equity compensation, high-profile mission, 100+ years combined team experience, 78 active job postings.",
+        "severity": "Low",
+        "confidence": "Medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "OSHA workplace safety regulations (robot-human interaction zones)",
+        "ANSI/RIA R15.06 (industrial robot safety standards)",
+        "ISO 13482 (personal care robot safety)",
+        "State-level autonomous systems regulations (California)"
+      ],
+      "oversightBodies": [
+        "OSHA (Occupational Safety and Health Administration)",
+        "ANSI (American National Standards Institute)",
+        "ISO (International Organization for Standardization)"
+      ],
+      "pendingLegislation": [
+        "Federal AI regulation frameworks (evolving)",
+        "State-level robotics deployment guidelines (TBD)"
+      ],
+      "notes": "No specific humanoid robot legislation exists yet. Current deployments operate within existing industrial safety frameworks. Consumer deployment regulatory path is undefined."
+    },
+    "leadership": [
+      {
+        "name": "Brett Adcock",
+        "title": "Founder & CEO",
+        "initials": "BA",
+        "background": "Serial entrepreneur. Founded Vettery (acquired $100M), Archer Aviation (NYSE: ACHR, IPO $2.7B), Cover (AI security). Born 1986, University of Florida. Forbes net worth $19B.",
+        "linkedinUrl": "https://www.linkedin.com/in/brettadcock/"
+      },
+      {
+        "name": "Jerry Pratt",
+        "title": "CTO",
+        "initials": "JP",
+        "background": "20+ years in humanoid robotics. Former Co-Founder of Boardwalk Robotics. Expert in humanoid control systems and locomotion.",
+        "linkedinUrl": "https://www.linkedin.com/in/jerry-pratt-4488946/"
+      },
+      {
+        "name": "Lee Randaccio",
+        "title": "VP, Growth",
+        "initials": "LR",
+        "background": "Leads commercial growth and customer partnerships at Figure AI.",
+        "linkedinUrl": "https://www.linkedin.com/in/lee-randaccio/"
+      },
+      {
+        "name": "Logan Berkowitz",
+        "title": "VP, Business Operations",
+        "initials": "LB",
+        "background": "Leads business operations at Figure AI.",
+        "linkedinUrl": ""
+      },
+      {
+        "name": "Mathew DeDonato",
+        "title": "Director of Robotic Systems and Operations",
+        "initials": "MD",
+        "background": "Former Senior Manager of Vehicle Hardware Platforms at Woven Planet Holdings (Toyota subsidiary).",
+        "linkedinUrl": "https://www.linkedin.com/in/mattdedonato/"
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Brett Adcock",
+        "title": "Founder & CEO",
+        "affiliation": "Figure AI",
+        "isInvestorSeat": false
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [
+        {
+          "name": "Jerry Pratt",
+          "title": "CTO",
+          "date": "2023",
+          "previousCompany": "Boardwalk Robotics (Co-Founder)"
+        },
+        {
+          "name": "Bob Klunk",
+          "title": "Head of Warehouse Solutions",
+          "date": "2023",
+          "previousCompany": "Not disclosed"
+        },
+        {
+          "name": "Team from Boston Dynamics, Tesla, Google DeepMind, Apple",
+          "title": "Various engineering and AI roles",
+          "date": "2022-2025",
+          "previousCompany": "Boston Dynamics, Tesla, Google DeepMind, Apple"
+        }
+      ],
+      "notableDepartures": [
+        {
+          "name": "OpenAI partnership team",
+          "title": "AI collaboration partners",
+          "date": "2025-02"
+        }
+      ]
+    },
+    "gtmMotion": "Robot-as-a-Service (RaaS) for industrial customers at ~$1K/month per robot, with direct enterprise sales for large manufacturing partners. Consumer model targeted at ~$20K per unit with potential subscription model at ~$600/month. BMW serves as anchor reference customer. Expansion through strategic partnerships (Hyundai, Google DeepMind, Catalyst Brands).",
+    "targetCustomerSegments": [
+      {
+        "segment": "Automotive Manufacturing",
+        "tags": ["BMW", "Hyundai", "body shop", "assembly", "parts handling"]
+      },
+      {
+        "segment": "Warehouse & Logistics",
+        "tags": ["material handling", "palletizing", "kitting", "sorting"]
+      },
+      {
+        "segment": "Technology & AI Research",
+        "tags": ["Google DeepMind", "robotics research", "physical AI"]
+      },
+      {
+        "segment": "Consumer / Home",
+        "tags": ["household tasks", "laundry", "dishwasher", "home assistance"]
+      },
+      {
+        "segment": "General Industrial",
+        "tags": ["machine tending", "quality inspection", "packaging"]
+      }
+    ],
+    "distributionChannels": [
+      "Direct enterprise sales",
+      "Robot-as-a-Service (RaaS) subscription",
+      "Strategic partnership deployments (BMW, Hyundai)",
+      "Consumer direct sales (planned for late 2026)",
+      "Secondary market (Hiive for accredited investors, pre-IPO shares)"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "6-18 months (enterprise pilot to production deployment)",
+      "dealSizeRange": "$12K-$240K/year per robot (RaaS) or $20K-$250K per unit (CapEx)"
+    },
+    "knownCustomers": [
+      {
+        "name": "BMW Group",
+        "description": "11-month commercial trial at Spartanburg, SC plant. 30,000+ BMW X3 vehicles produced, 90,000+ parts moved, 1,250+ hours operation. 40 Figure 03 units deployed in 2026. Pilot programs at Munich, Regensburg, Leipzig.",
+        "isPublic": true
+      },
+      {
+        "name": "Hyundai",
+        "description": "Reserved 2026 production capacity. Strategic partner and potential deployment at Hyundai manufacturing facilities.",
+        "isPublic": true
+      },
+      {
+        "name": "Google DeepMind",
+        "description": "Reserved 2026 production capacity for research into real-world AI behavior and physical-world data collection.",
+        "isPublic": true
+      },
+      {
+        "name": "Catalyst Brands",
+        "description": "Signed agreement in May 2026 to scale humanoid operations.",
+        "isPublic": true
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "BMW Group",
+        "type": "Customer / Deployment Partner",
+        "description": "Multi-year commercial deployment at Spartanburg plant. First major industrial humanoid deployment in the US."
+      },
+      {
+        "partner": "NVIDIA",
+        "type": "Technology / Strategic Investor",
+        "description": "GPU infrastructure partnership for Helix AI training. Strategic investor in Series B and C."
+      },
+      {
+        "partner": "Microsoft",
+        "type": "Cloud / Strategic Investor",
+        "description": "Azure AI infrastructure partnership. Strategic investor in Series B."
+      },
+      {
+        "partner": "Hyundai",
+        "type": "Customer / Strategic",
+        "description": "Reserved 2026 production capacity. Potential manufacturing deployment partner."
+      },
+      {
+        "partner": "Google DeepMind",
+        "type": "Customer / Research Partner",
+        "description": "Reserved 2026 production capacity for physical AI research."
+      },
+      {
+        "partner": "Brookfield Asset Management",
+        "type": "Strategic Investor / Partner",
+        "description": "Series C investor with strategic partnership announced Sep 2025."
+      },
+      {
+        "partner": "Nscale",
+        "type": "Compute Partner",
+        "description": "Strategic partnership for up to 100,000 GPUs on NVIDIA Vera Rubin platform (Sep 2026)."
+      },
+      {
+        "partner": "Qualcomm",
+        "type": "Technology / Strategic Investor",
+        "description": "Qualcomm Ventures participated in Series C. Edge computing collaboration potential."
+      },
+      {
+        "partner": "OpenAI",
+        "type": "Former Technology Partner",
+        "description": "Series B investor and AI collaboration partner. Partnership ended early 2025 when Figure pivoted to Helix."
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2022-01",
+        "event": "Figure AI founded by Brett Adcock",
+        "description": "Brett Adcock founded Figure AI in Sunnyvale, CA with the goal of building general-purpose humanoid robots.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Figure_AI",
+        "category": "Founding"
+      },
+      {
+        "date": "2023-03",
+        "event": "Figure emerges from stealth",
+        "description": "Figure publicly revealed its humanoid robot concept and first images of Figure 01.",
+        "sourceUrl": "https://techcrunch.com/2023/03/02/figure-emerges-from-stealth-with-the-first-images-of-its-humanoid-robot/",
+        "category": "Product"
+      },
+      {
+        "date": "2023-05",
+        "event": "Series A: $70M raised",
+        "description": "Figure raised $70M Series A led by Parkway Venture Capital at $500M valuation.",
+        "sourceUrl": "https://www.prnewswire.com/news-releases/figure-announces-70m-series-a-to-support-commercialization-of-figure-01-humanoid-robot-301832819.html",
+        "category": "Funding"
+      },
+      {
+        "date": "2023-10",
+        "event": "Figure 01 takes first public steps",
+        "description": "Figure 01 humanoid robot demonstrated walking capabilities publicly.",
+        "sourceUrl": "https://www.therobotreport.com/figure-01-humanoid-takes-first-public-steps/",
+        "category": "Product"
+      },
+      {
+        "date": "2024-01",
+        "event": "BMW partnership announced",
+        "description": "Figure announced multi-year partnership with BMW Group to deploy humanoids at Spartanburg, SC plant.",
+        "sourceUrl": "https://www.figure.ai",
+        "category": "Partnership"
+      },
+      {
+        "date": "2024-02",
+        "event": "Series B: $675M raised at $2.6B valuation",
+        "description": "Massive round with Microsoft, OpenAI, NVIDIA, Jeff Bezos, Intel Capital, Samsung.",
+        "sourceUrl": "https://www.therobotreport.com/figure-ai-ships-figure-02-humanoid-robots-paying-customer/",
+        "category": "Funding"
+      },
+      {
+        "date": "2024-03",
+        "event": "OpenAI partnership for speech-to-speech reasoning",
+        "description": "Figure demonstrated Figure 01 with OpenAI's speech-to-speech reasoning capabilities.",
+        "sourceUrl": "https://www.figure.ai",
+        "category": "Partnership"
+      },
+      {
+        "date": "2024-08",
+        "event": "Figure 02 unveiled",
+        "description": "Second-generation humanoid robot with 16-DoF hands, dual NVIDIA GPUs, and 5-hour battery.",
+        "sourceUrl": "https://techcrunch.com/2024/09/12/face-to-face-with-figures-new-humanoid-robot/",
+        "category": "Product"
+      },
+      {
+        "date": "2024-12",
+        "event": "Figure 02 shipped to paying customer",
+        "description": "Figure officially became a revenue-generating company by shipping Figure 02 systems to a commercial customer.",
+        "sourceUrl": "https://www.therobotreport.com/figure-ai-ships-figure-02-humanoid-robots-paying-customer/",
+        "category": "Commercial"
+      },
+      {
+        "date": "2025-01",
+        "event": "Figure AI drops OpenAI partnership",
+        "description": "Figure pivoted away from OpenAI, citing LLM commoditization, and began developing Helix VLA model in-house.",
+        "sourceUrl": "https://the-decoder.com/robotics-startup-figure-ai-drops-openai-because-llms-are-getting-smarter-yet-more-commoditized/",
+        "category": "Strategy"
+      },
+      {
+        "date": "2025-02",
+        "event": "Helix VLA model announced",
+        "description": "Figure introduced Helix, its proprietary Vision-Language-Action model for generalist humanoid control.",
+        "sourceUrl": "https://www.figure.ai/news/helix",
+        "category": "Product"
+      },
+      {
+        "date": "2025-03",
+        "event": "BotQ factory unveiled",
+        "description": "Figure revealed BotQ, its high-volume manufacturing facility for humanoid robots.",
+        "sourceUrl": "https://www.figure.ai/news/botq",
+        "category": "Manufacturing"
+      },
+      {
+        "date": "2025-08",
+        "event": "Helix learns to fold laundry",
+        "description": "Figure demonstrated Helix enabling Figure 02 to fold laundry autonomously.",
+        "sourceUrl": "https://www.figure.ai/news/helix-learns-to-fold-laundry",
+        "category": "Product"
+      },
+      {
+        "date": "2025-09-16",
+        "event": "Series C: $1B+ at $39B valuation",
+        "description": "Figure exceeded $1B in committed capital at $39B post-money valuation. Led by Parkway Venture Capital.",
+        "sourceUrl": "https://www.figure.ai/news/series-c",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-10-09",
+        "event": "Figure 03 unveiled",
+        "description": "Production-grade humanoid robot with wireless charging, tactile fingertips, and Helix 02 AI.",
+        "sourceUrl": "https://www.figure.ai/news/introducing-figure-03",
+        "category": "Product"
+      },
+      {
+        "date": "2025-11",
+        "event": "F.02 contributed to 30,000 BMW cars",
+        "description": "Figure confirmed Figure 02 contributed to production of 30,000+ BMW X3 vehicles at Spartanburg.",
+        "sourceUrl": "https://www.figure.ai/news",
+        "category": "Commercial"
+      },
+      {
+        "date": "2026-01",
+        "event": "Helix 02 announced with full-body autonomy",
+        "description": "Helix 02 introduced System 0 for whole-body control, replacing 109K lines of C++ code.",
+        "sourceUrl": "https://www.figure.ai/news/helix-02",
+        "category": "Product"
+      },
+      {
+        "date": "2026-04",
+        "event": "BotQ production reaches 240 robots/month",
+        "description": "Figure's BotQ factory climbed from 60 to 240 robots per month between Feb and Apr 2026.",
+        "sourceUrl": "https://www.eweek.com/news/figure-03-humanoid-robot-production-helix-ai/",
+        "category": "Manufacturing"
+      },
+      {
+        "date": "2026-05",
+        "event": "One robot per hour milestone",
+        "description": "Figure achieved production rate of one robot per hour at BotQ, a 24x improvement in 120 days.",
+        "sourceUrl": "https://www.explainx.ai/blog/figure-ai-robots-outnumber-humans-milestone-2026",
+        "category": "Manufacturing"
+      },
+      {
+        "date": "2026-05-21",
+        "event": "CEO Brett Adcock launches Hark AI lab",
+        "description": "Adcock raised $700M for Hark, a separate AI hardware lab at $6B valuation.",
+        "sourceUrl": "https://www.businessinsider.com/figure-ai-brett-adcock-hark-raises-700-m-ai-hardware-2026-5",
+        "category": "Related"
+      },
+      {
+        "date": "2026-05-26",
+        "event": "Catalyst Brands partnership signed",
+        "description": "Figure signed agreement with Catalyst Brands to scale humanoid operations.",
+        "sourceUrl": "https://www.figure.ai/news",
+        "category": "Partnership"
+      },
+      {
+        "date": "2026-06-20",
+        "event": "Robots outnumber humans at Figure",
+        "description": "CEO Brett Adcock confirmed deployed robots (750+) surpassed human headcount (~600) for the first time.",
+        "sourceUrl": "https://www.explainx.ai/blog/figure-ai-robots-outnumber-humans-milestone-2026",
+        "category": "Milestone"
+      },
+      {
+        "date": "2026-06-30",
+        "event": "Figure 03 arrives at BMW",
+        "description": "Production-grade Figure 03 robots confirmed arriving at BMW Spartanburg plant.",
+        "sourceUrl": "https://www.figure.ai/news",
+        "category": "Commercial"
+      },
+      {
+        "date": "2026-08-25",
+        "event": "Index platform announced",
+        "description": "Figure introduced Index, building the world's largest and most diverse physical dataset for robot training.",
+        "sourceUrl": "https://www.figure.ai/news",
+        "category": "Product"
+      },
+      {
+        "date": "2026-09-03",
+        "event": "Nscale partnership for 100K GPUs",
+        "description": "Figure and Nscale signed strategic partnership for up to 100,000 GPUs on NVIDIA Vera Rubin platform.",
+        "sourceUrl": "https://www.figure.ai/news",
+        "category": "Partnership"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Figure and Nscale Sign Strategic Partnership For Up to 100,000 GPUs on NVIDIA Vera Rubin Platform",
+        "source": "Figure AI",
+        "date": "2026-09-03",
+        "summary": "Figure AI announced a strategic partnership with Nscale for up to 100,000 GPUs on NVIDIA's next-generation Vera Rubin platform to accelerate Helix AI model training and physical data compute infrastructure.",
+        "url": "https://www.figure.ai/news",
+        "categories": ["Partnership", "Infrastructure"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Figure 03 Arrives at BMW",
+        "source": "Figure AI",
+        "date": "2026-06-30",
+        "summary": "Figure confirmed deployment of its production-grade Figure 03 humanoid robots at BMW's Spartanburg manufacturing plant.",
+        "url": "https://www.figure.ai/news",
+        "categories": ["Commercial", "Deployment"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Robots Now Outnumber Humans at Figure",
+        "source": "ExplainX / Brett Adcock (X)",
+        "date": "2026-06-20",
+        "summary": "CEO Brett Adcock posted that Figure AI's deployed robot fleet now exceeds its human headcount—over 750 robots vs ~600 humans. First company of meaningful scale to confirm this milestone.",
+        "url": "https://www.explainx.ai/blog/figure-ai-robots-outnumber-humans-milestone-2026",
+        "categories": ["Milestone"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Figure Signs Agreement with Catalyst Brands to Scale Humanoid Operations",
+        "source": "Figure AI",
+        "date": "2026-05-26",
+        "summary": "Figure AI signed a commercial agreement with Catalyst Brands to scale humanoid robot operations in commercial settings.",
+        "url": "https://www.figure.ai/news",
+        "categories": ["Commercial", "Partnership"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Ramping Figure 03 Production",
+        "source": "Figure AI",
+        "date": "2026-04-29",
+        "summary": "Figure announced rapid ramp of Figure 03 production at BotQ factory, climbing from 60 units/month in Feb to 240/month in Apr 2026.",
+        "url": "https://www.figure.ai/news",
+        "categories": ["Manufacturing"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Figure CEO Brett Adcock's Hark Raises $700M, Eyes AI Hardware",
+        "source": "Business Insider",
+        "date": "2026-05-21",
+        "summary": "Brett Adcock launched Hark, a separate AI hardware lab that raised $700M at $6B valuation, while continuing as Figure AI CEO.",
+        "url": "https://www.businessinsider.com/figure-ai-brett-adcock-hark-raises-700-m-ai-hardware-2026-5",
+        "categories": ["Leadership", "Related"],
+        "isUnverified": false
+      },
+      {
+        "headline": "F.02 Contributed to the Production of 30,000 Cars at BMW",
+        "source": "Figure AI",
+        "date": "2025-11-19",
+        "summary": "Figure confirmed that its Figure 02 robot contributed to the production of over 30,000 BMW X3 vehicles at the Spartanburg plant during an 11-month commercial trial.",
+        "url": "https://www.figure.ai/news",
+        "categories": ["Commercial", "Deployment"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Figure Exceeds $1B in Series C Funding at $39B Post-Money Valuation",
+        "source": "Figure AI",
+        "date": "2025-09-16",
+        "summary": "Figure announced it exceeded $1B in committed Series C funding at a $39B post-money valuation, led by Parkway Venture Capital.",
+        "url": "https://www.figure.ai/news/series-c",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Introducing Figure 03",
+        "source": "Figure AI",
+        "date": "2025-10-09",
+        "summary": "Figure unveiled Figure 03, its production-grade humanoid robot with wireless charging, tactile fingertips, soft exterior, and Helix 02 AI.",
+        "url": "https://www.figure.ai/news/introducing-figure-03",
+        "categories": ["Product"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Introducing Helix 02: Full-Body Autonomy",
+        "source": "Figure AI",
+        "date": "2026-01-27",
+        "summary": "Figure released Helix 02 with System 0, a 10M-parameter learned locomotion controller replacing 109K lines of hand-engineered C++.",
+        "url": "https://www.figure.ai/news/helix-02",
+        "categories": ["Product", "AI"],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "Total funding $1.9B+, $39B valuation",
+        "sourceName": "Figure AI News / TechCrunch",
+        "url": "https://www.figure.ai/news/series-c",
+        "dateAccessed": "2026-09-06",
+        "verified": true
+      },
+      {
+        "claim": "Figure 02 built 30,000+ BMW X3 vehicles",
+        "sourceName": "Figure AI News",
+        "url": "https://www.figure.ai/news",
+        "dateAccessed": "2026-09-06",
+        "verified": true
+      },
+      {
+        "claim": "632 employees as of March 2026",
+        "sourceName": "Revelio Labs",
+        "url": "https://www.reveliolabs.com/companies/figure-al/employees",
+        "dateAccessed": "2026-09-06",
+        "verified": true
+      },
+      {
+        "claim": "One robot per hour production rate",
+        "sourceName": "ExplainX / Figure AI",
+        "url": "https://www.explainx.ai/blog/figure-ai-robots-outnumber-humans-milestone-2026",
+        "dateAccessed": "2026-09-06",
+        "verified": true
+      },
+      {
+        "claim": "Helix VLA architecture details",
+        "sourceName": "AI Wiki / Figure AI",
+        "url": "https://aiwiki.ai/wiki/figure_helix",
+        "dateAccessed": "2026-09-06",
+        "verified": true
+      },
+      {
+        "claim": "Figure 03 specs and pricing",
+        "sourceName": "Aparobot / Figure AI",
+        "url": "https://www.aparobot.com/robots/figure-03",
+        "dateAccessed": "2026-09-06",
+        "verified": true
+      },
+      {
+        "claim": "Competitive landscape and market data",
+        "sourceName": "RobotToday / Various",
+        "url": "https://robottoday.com/industry-briefing/tesla-optimus-vs-figure-ai-vs-hyundai-atlas-full-comparison-2026/6865",
+        "dateAccessed": "2026-09-06",
+        "verified": true
+      },
+      {
+        "claim": "Goldman Sachs humanoid market projection $38B by 2035",
+        "sourceName": "Goldman Sachs Research",
+        "url": "https://www.goldmansachs.com/insights/articles/the-global-market-for-robots-could-reach-38-billion-by-2035",
+        "dateAccessed": "2026-09-06",
+        "verified": true
+      }
+    ],
+    "jobs": "Figure AI is actively hiring with 78 active job postings in 2026. Key roles span robotics engineering, AI/ML, computer vision, reinforcement learning, mechanical engineering, manufacturing systems, and operations. Most positions are on-site at Sunnyvale HQ or BotQ manufacturing facility. The company particularly values candidates with backgrounds from Boston Dynamics, Tesla, Google DeepMind, and Apple. Average salary ~$127,800 globally. Open roles at: https://www.figure.ai/careers"
+  }
+}

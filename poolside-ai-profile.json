@@ -1,0 +1,167 @@
+{
+  "id": "poolside-ai",
+  "name": "Poolside AI",
+  "industry": "AI Code Generation & Software Engineering",
+  "tagline": "Building foundation models specifically for software development",
+  "elevatorPitch": "Poolside AI trains its own foundation models optimized for software engineering, deployed on-premises inside enterprise environments for maximum data privacy. Founded by former GitHub CTO Jason Warner and serial developer-tooling entrepreneur Eiso Kant, the company has raised over $1.6B including a landmark $6B Nvidia Model Factory license deal in August 2026.",
+  "logoEmoji": "🏊",
+  "websiteUrl": "https://poolside.ai",
+  "foundedYear": "2023",
+  "location": "San Francisco, CA, United States",
+  "founders": ["Jason Warner", "Eiso Kant"],
+  "lastUpdated": "2026-09-06T00:00:00.000Z",
+  "schemaVersion": 1,
+  "profile": {
+    "header": {
+      "logo": "🏊",
+      "name": "Poolside AI",
+      "tagline": "Building foundation models specifically for software development",
+      "foundedYear": "2023",
+      "hq": "San Francisco, CA, United States",
+      "employeeCount": "~150",
+      "website": "https://poolside.ai",
+      "stage": "Late Stage VC"
+    },
+    "theTake": "Poolside AI is a frontier AI lab that trains its own foundation models for software engineering, differentiating through on-premises deployment for regulated enterprises and a proprietary Reinforcement Learning from Code Execution Feedback (RLCEF) training approach. The company's August 2026 landmark deal with Nvidia — a $6B non-exclusive Model Factory license, $1B equity investment at $12B pre-money valuation, and offers to 109 employees — represents one of AI's most unusual transactions, effectively validating Poolside's model-development platform while preserving its independence.",
+    "quickStats": [
+      {"label": "Latest Valuation", "value": "$12B (pre-money, Aug 2026)", "verified": false},
+      {"label": "Total Funding Raised", "value": "~$1.6B+ (incl. Nvidia license)", "verified": false},
+      {"label": "Last Known Round", "value": "$500M Series B (Oct 2024) + $1B Nvidia equity (Aug 2026)", "verified": true},
+      {"label": "Headcount", "value": "~150", "verified": false},
+      {"label": "Founded", "value": "2023", "verified": true},
+      {"label": "Est. ARR (2025)", "value": "$50M", "verified": false},
+      {"label": "GPU Cluster", "value": "~10,000 NVIDIA H100s", "verified": false},
+      {"label": "Key Model", "value": "Laguna S 2.1 (118B params, 1M context)", "verified": true}
+    ],
+    "about": "Poolside AI is an American artificial intelligence company that trains its own foundation models specifically for software development and sells them to enterprises and regulated-industry customers who run the system on-premises or inside their own clouds. Founded in May 2023 by Jason Warner, the former CTO of GitHub, and Eiso Kant, a serial developer-tooling entrepreneur behind source{d} and Athenian, the company's core technical bet is Reinforcement Learning from Code Execution Feedback (RLCEF) — a training methodology that generates synthetic data from code execution rather than relying on proprietary customer code.\n\nThe company's flagship products include the Malibu and Point first-generation models, and from April 2026, the Laguna model family — including Laguna S 2.1, a 118-billion-parameter mixture-of-experts model with 1 million token context that is both open-weight and available via API. Poolside targets large enterprises with 5,000+ developers, particularly in highly regulated industries like financial services, defense, and government. Notable customers include RTX Corporation (served via AWS Bedrock) and the U.S. Department of Defense.\n\nIn August 2026, Poolside struck a landmark deal with Nvidia: a $6 billion non-exclusive license to its Model Factory platform, a $1 billion equity investment at $12 billion pre-money valuation, and Nvidia making offers to hire 109 Poolside engineers. The deal is explicitly not an acquisition — Poolside's founders retain control and the company continues operating independently.",
+    "latestSignal": [
+      {"headline": "Nvidia Pays Poolside $6B to License Model Factory, Invests $1B at $12B Valuation", "abstract": "Nvidia agreed to pay $6 billion for a non-exclusive license to Poolside's Model Factory, invested $1 billion at $12B pre-money valuation, and extended offers to hire 109 Poolside employees. Poolside founders retain control and the company continues independently.", "publisher": "Bloomberg / Newcomer", "date": "2026-08-21", "url": "https://www.bloomberg.com/news/articles/2026-08-20/nvidia-to-pay-ai-startup-poolside-a-6-billion-license-newcomer-says"},
+      {"headline": "Poolside Launches Open-Weight Laguna S 2.1 with Public API Pricing", "abstract": "Poolside released Laguna S 2.1, a 118B parameter mixture-of-experts model with 1M token context, open weights on HuggingFace, and first-ever public per-token API pricing ($0.10/$0.20 per 1M tokens). The model scored 70.2% on Terminal-Bench 2.1.", "publisher": "Poolside AI", "date": "2026-07-21", "url": "https://poolside.ai/blog"}
+    ],
+    "fundingRounds": [
+      {"date": "2026-08-21", "roundType": "Corporate License + Equity", "amount": "$6B license + $1B equity", "leadInvestors": "NVIDIA", "valuationAtRound": "$12B (pre-money)", "sourceUrl": "https://www.bloomberg.com/news/articles/2026-08-20/nvidia-to-pay-ai-startup-poolside-a-6-billion-license-newcomer-says"},
+      {"date": "2024-10-02", "roundType": "Series B", "amount": "$500M", "leadInvestors": "Bain Capital Ventures", "valuationAtRound": "$3B", "sourceUrl": "https://poolside.ai/blog/announcing-our-500-million-fundraise-to-make-progress-towards-agi"},
+      {"date": "2023-08-31", "roundType": "Series A (Seed Extension)", "amount": "$126M", "leadInvestors": "Felicis Ventures", "valuationAtRound": "$475M", "sourceUrl": "https://sifted.eu/articles/poolside-raises-126m-relocated-france-news"},
+      {"date": "2023-05-01", "roundType": "Seed", "amount": "$26M", "leadInvestors": "Undisclosed", "valuationAtRound": "Undisclosed", "sourceUrl": ""}
+    ],
+    "valuationHistory": [
+      {"round": "Nvidia License + Equity", "valuation": "$12B (pre-money)", "date": "2026-08-21"},
+      {"round": "Series B", "valuation": "$3B", "date": "2024-10-02"},
+      {"round": "Series A", "valuation": "$475M", "date": "2023-08-31"}
+    ],
+    "revenueStatus": {"text": "Estimated $50M ARR in 2025; $30M in 2024; $250K in 2023. Revenue primarily from enterprise contracts and AWS Bedrock partnership.", "sourced": false, "source": "getlatka.com estimate"},
+    "capTableSummary": [
+      {"investor": "Bain Capital Ventures", "tier": "Tier 1", "notes": "Series B lead investor. ~5% estimated ownership. ~$100M total invested."},
+      {"investor": "NVIDIA", "tier": "Tier 1 (Strategic)", "notes": "Participated in Series B; led $6B license deal + $1B equity at $12B valuation in Aug 2026."},
+      {"investor": "Felicis Ventures", "tier": "Tier 1", "notes": "Series A/Seed Extension lead."},
+      {"investor": "Redpoint Ventures", "tier": "Tier 1", "notes": "Series A/Seed Extension participant."},
+      {"investor": "DST Global", "tier": "Tier 1", "notes": "Series B participant."}
+    ],
+    "investorCards": [
+      {"firmName": "Bain Capital Ventures", "tier": "Tier 1", "roundsParticipated": ["Series B"], "totalEstimatedCheck": "~$100M", "fundStageFocus": "Growth-stage enterprise software", "profileUrl": "https://www.baincapitalventures.com"},
+      {"firmName": "NVIDIA (NVentures)", "tier": "Tier 1 (Strategic)", "roundsParticipated": ["Series B", "Nvidia License + Equity"], "totalEstimatedCheck": "$1B+ (equity) + $6B (license)", "fundStageFocus": "AI infrastructure and applications", "profileUrl": "https://www.nvidia.com/en-us/about-nvidia/"},
+      {"firmName": "Felicis Ventures", "tier": "Tier 1", "roundsParticipated": ["Seed Extension"], "totalEstimatedCheck": "Undisclosed", "fundStageFocus": "Early-stage frontier tech", "profileUrl": "https://www.felicis.com"},
+      {"firmName": "Redpoint Ventures", "tier": "Tier 1", "roundsParticipated": ["Seed Extension"], "totalEstimatedCheck": "Undisclosed", "fundStageFocus": "Infrastructure and developer tools", "profileUrl": "https://www.redpoint.com"},
+      {"firmName": "DST Global", "tier": "Tier 1", "roundsParticipated": ["Series B"], "totalEstimatedCheck": "Undisclosed", "fundStageFocus": "Late-stage technology", "profileUrl": "https://dst.global"}
+    ],
+    "roundByRound": [
+      {"round": "Nvidia License + Equity (Aug 2026)", "investors": [{"name": "NVIDIA", "role": "Lead — $6B license + $1B equity"}]},
+      {"round": "Series B (Oct 2024)", "investors": [{"name": "Bain Capital Ventures", "role": "Lead"}, {"name": "NVIDIA", "role": "Participant"}, {"name": "DST Global", "role": "Participant"}, {"name": "Felicis Ventures", "role": "Participant"}, {"name": "Redpoint Ventures", "role": "Participant"}]},
+      {"round": "Series A / Seed Extension (Aug 2023)", "investors": [{"name": "Felicis Ventures", "role": "Lead"}, {"name": "Redpoint Ventures", "role": "Participant"}, {"name": "Xavier Niel", "role": "Participant"}]}
+    ],
+    "notableAngels": [{"name": "Xavier Niel", "background": "French tech billionaire, founder of Free/Iliad, early investor in AI companies", "linkedInUrl": ""}],
+    "products": [
+      {"name": "Laguna S 2.1", "description": "118B-parameter mixture-of-experts open-weight coding model with 1M token context", "category": "Foundation Model", "deploymentStatus": "live", "longDescription": "Poolside's flagship open-weight model. A 118B-parameter mixture-of-experts architecture with roughly 8B active parameters per token, a 1 million token context window, and open weights on HuggingFace under the OpenMDW-1.1 license. Available via API ($0.10/$0.20 per 1M tokens) and self-hosted. Achieved 70.2% on Terminal-Bench 2.1 in thinking mode.", "keySpecs": "118B params, MoE architecture, ~8B active per token, 1M context window, open weights", "knownCustomers": [], "differentiators": "Purpose-built for software engineering, not general chat. Open weights with per-token API pricing."},
+      {"name": "Laguna M.1", "description": "225B-parameter MoE model built for government, defense, and regulated enterprise", "category": "Foundation Model", "deploymentStatus": "live", "longDescription": "A larger 225-billion-parameter mixture-of-experts model built for government, defense, and regulated enterprise environments requiring data sovereignty and maximum reasoning capability.", "keySpecs": "225B params, MoE architecture, 262K context, 30T token training mix", "knownCustomers": ["U.S. Department of Defense", "RTX Corporation"], "differentiators": "Designed for air-gapped and classified environments."},
+      {"name": "Malibu", "description": "First-generation large model for multi-file code generation, refactoring, and documentation", "category": "Foundation Model", "deploymentStatus": "live", "longDescription": "Poolside's first-generation large production model positioned for multi-step software-engineering tasks including multi-file code generation, test writing, refactoring, and documentation.", "keySpecs": ">1M token context, multi-file reasoning", "knownCustomers": [], "differentiators": "Enterprise-focused with on-premises deployment."},
+      {"name": "Point", "description": "Small, low-latency model for real-time in-IDE code completion", "category": "Foundation Model", "deploymentStatus": "live", "longDescription": "A smaller, low-latency model optimized for in-IDE code completion with sub-200-millisecond first-token latency.", "keySpecs": "Sub-200ms latency, >1M token context, 10x faster completions", "knownCustomers": [], "differentiators": "Real-time performance optimized for developer workflows."},
+      {"name": "Poolside Enterprise Platform", "description": "On-premises deployment platform for fine-tuning and running Poolside models within enterprise security boundaries", "category": "Enterprise Platform", "deploymentStatus": "live", "longDescription": "Full enterprise platform including single- and multi-agent orchestration, IDE extensions, secure connectors to internal data repositories, and foundation models deployed within enterprise boundaries.", "keySpecs": "On-premises, air-gapped, VPC, AWS Bedrock, EC2 integration", "knownCustomers": ["RTX Corporation", "U.S. Department of Defense"], "differentiators": "No customer data used for training. Forward-deployed research engineers embedded with customer teams."},
+      {"name": "Model Factory", "description": "Internal platform for end-to-end AI model development (data processing, training, RL, evaluation)", "category": "Infrastructure", "deploymentStatus": "live", "longDescription": "Poolside's proprietary end-to-end platform for developing AI models, covering data processing, training, reinforcement learning from code execution feedback, and evaluation. Licensed to Nvidia for $6 billion in August 2026.", "keySpecs": "End-to-end ML pipeline, RLCEF integration, ~10,000 GPU cluster", "knownCustomers": ["NVIDIA (licensee)"], "differentiators": "The core IP that drove the $6B Nvidia license deal."}
+    ],
+    "pricingModel": "Hybrid: Enterprise/government contracts are sales-quoted (seat-plus-deployment, consumption-based). Laguna API models priced per-token via OpenRouter: Laguna S 2.1 at $0.10/$0.20 per 1M input/output tokens; Laguna XS 2.1 at $0.06/$0.12 per 1M tokens. Free tiers available.",
+    "integrationEcosystem": ["Amazon Web Services (EC2, Bedrock, Trainium)", "OpenRouter", "Vercel AI Gateway", "Hugging Face (open weights)", "Dell Technologies (AI Factory with NVIDIA)", "NVIDIA (GB300, H100, H200 hardware)"],
+    "techStack": [
+      {"category": "Foundation Models", "technologies": ["Malibu", "Point", "Laguna family (XS.2, M.1, S 2.1)"], "plainEnglishExplanation": "Poolside trains its own AI models from scratch specifically for writing and understanding code."},
+      {"category": "Training Methodology", "technologies": ["Reinforcement Learning from Code Execution Feedback (RLCEF)", "Titan distributed training"], "plainEnglishExplanation": "Poolside's models learn by actually running code and getting feedback on whether it works."},
+      {"category": "Compute Infrastructure", "technologies": ["~10,000 NVIDIA H100 GPUs", "AWS Trainium chips", "NVIDIA GB300 NVL72"], "plainEnglishExplanation": "One of the largest private GPU clusters dedicated to code-focused AI training."},
+      {"category": "Deployment", "technologies": ["On-premises", "AWS VPC", "Air-gapped", "Amazon Bedrock", "OpenRouter API"], "plainEnglishExplanation": "Models can run entirely on customer infrastructure, via AWS, or through third-party API providers."}
+    ],
+    "proprietaryTech": [
+      {"name": "Reinforcement Learning from Code Execution Feedback (RLCEF)", "description": "A training methodology where models receive rewards based on whether generated code actually compiles, passes tests, and executes correctly, enabling synthetic data generation at scale without exposing customer code.", "category": "Training Methodology", "keySpecs": "Generates synthetic training data from code execution; no customer data required; scales to 30T+ token training mixes", "differentiators": "Core technical moat. Enables model improvement without proprietary data. Licensed to Nvidia for $6B.", "plainEnglishExplanation": "Instead of just reading code, the AI actually runs code and learns from whether it works."},
+      {"name": "Model Factory", "description": "End-to-end proprietary platform for AI model development covering data processing, pre-training, RLCEF-based reinforcement learning, evaluation, and deployment.", "category": "Infrastructure Platform", "keySpecs": "Complete ML pipeline; processes 350M+ repo corpus; handles distributed training on 10K+ GPUs", "differentiators": "The manufacturing system behind all Poolside models. Licensed to Nvidia for $6B.", "plainEnglishExplanation": "The complete factory that builds and improves Poolside's AI models."},
+      {"name": "Laguna Model Family", "description": "Second-generation mixture-of-experts foundation models for coding, ranging from lightweight (XS) to frontier-class (S 2.1, M.1).", "category": "Foundation Models", "keySpecs": "Laguna S 2.1: 118B params, 8B active, 1M context; Laguna M.1: 225B params; OpenMDW-1.1 license", "differentiators": "Open-weight frontier-class coding models.", "plainEnglishExplanation": "Poolside's latest AI models that can write, understand, and reason about code."}
+    ],
+    "coreIP": {"patents": [{"title": "6 patent filings (topics include fluid dynamics/mechanics per CB Insights)", "status": "Filed", "url": ""}], "proprietarySystems": ["Model Factory (end-to-end model development platform)", "RLCEF training pipeline", "Laguna, Malibu, and Point model families", "Enterprise deployment platform with on-premises support"], "keyClaims": ["First company to apply RLCEF at scale for code-specific foundation models", "10,000+ GPU dedicated training cluster for code AI", "Only AI coding company offering full on-premises/air-gapped deployment for regulated enterprises", "$6B non-exclusive license of Model Factory to Nvidia validates platform IP"]},
+    "differentiationFlags": {"technicallyNovel": ["RLCEF training methodology — models learn from actual code execution, not just text patterns", "Full proprietary model training stack rather than fine-tuning third-party models", "Mixture-of-experts architecture optimized specifically for software engineering tasks"], "commerciallyPositioned": ["On-premises and air-gapped deployment for defense, finance, and government", "No customer data used in training — critical for regulated industries", "Forward-deployed research engineers embedded with enterprise customers", "Open-weight models enabling self-hosted deployment"]},
+    "marketSize": {"tam": "$100B+ (AI-assisted software development and coding tools by 2030)", "sam": "$15-25B (enterprise AI coding and code generation market)", "som": "$1-3B (on-premises/regulated enterprise AI coding segment)"},
+    "marketDrivers": ["Enterprise demand for AI coding tools that maintain data sovereignty and regulatory compliance", "Growing gap between developer productivity with and without AI assistance", "Regulated industries (defense, finance, healthcare) require on-premises AI deployment", "Developer shortage driving demand for AI-augmented software engineering", "Government and defense spending on AI capabilities accelerating"],
+    "competitiveMatrix": [
+      {"name": "GitHub Copilot (Microsoft)", "type": "Big Tech Product", "funding": "N/A (Microsoft subsidiary)", "headcount": "Part of Microsoft's 220K+", "keyDifferentiator": "Largest distribution (25M+ paid users), integrated with GitHub ecosystem", "moatSummary": "Unmatched distribution through GitHub's 100M+ developers"},
+      {"name": "Cursor (Anysphere)", "type": "Startup", "funding": "~$3.4B", "headcount": "Not disclosed", "keyDifferentiator": "AI-native code editor, strongest commercial traction ($2B+ ARR)", "moatSummary": "Dominant developer adoption, daily-use product"},
+      {"name": "Cognition AI (Devin)", "type": "Startup", "funding": "~$2.1B", "headcount": "Not disclosed", "keyDifferentiator": "Autonomous AI software engineer (Devin), Windsurf IDE", "moatSummary": "Clearest autonomous coding agent"},
+      {"name": "Claude Code (Anthropic)", "type": "Big Lab Product", "funding": "$13B+ (Anthropic total)", "headcount": "Part of Anthropic's ~1,000+", "keyDifferentiator": "Highest benchmark performance (80.8% SWE-bench Verified)", "moatSummary": "Frontier model performance, massive scale"},
+      {"name": "Augment Code", "type": "Startup", "funding": "~$252M", "headcount": "Not disclosed", "keyDifferentiator": "Enterprise agents focused on large-codebase context understanding", "moatSummary": "Specialized in complex enterprise codebases"}
+    ],
+    "riskRegister": [
+      {"category": "Execution", "description": "Loss of 109 key engineers to Nvidia could significantly impair model development capabilities", "mitigation": "Founders retained; company continues operating independently; can recruit from expanded talent pool", "severity": "High", "confidence": "High"},
+      {"category": "Financial", "description": "Project Horizon collapse and failed $2B Series C raised questions about financial runway", "mitigation": "Nvidia $1B equity investment; $6B license proceeds; AWS partnership for compute", "severity": "Medium", "confidence": "Medium"},
+      {"category": "Competitive", "description": "Lags competitors on revenue ($50M vs Cursor's $2B+), distribution, and public benchmark scores", "mitigation": "Differentiation via on-premises deployment, open weights, regulated-industry focus", "severity": "High", "confidence": "High"},
+      {"category": "Talent", "description": "Nvidia hiring 109 employees creates significant brain drain risk", "mitigation": "Non-exclusive license means Poolside retains IP; founders and remaining team continue", "severity": "High", "confidence": "Medium"}
+    ],
+    "regulatoryEnvironment": {"relevantLaws": ["ITAR (International Traffic in Arms Regulations)", "EAR (Export Administration Regulations)", "FedRAMP", "SOC 2", "GDPR"], "oversightBodies": ["U.S. Department of Defense", "In-Q-Tel (CIA's venture capital arm)"], "pendingLegislation": ["EU AI Act", "U.S. AI executive orders"], "notes": "Poolside's on-premises deployment model is specifically designed for regulated environments."},
+    "leadership": [
+      {"name": "Jason Warner", "title": "Co-CEO & Co-Founder", "initials": "JW", "background": "Former CTO of GitHub (2017-2021), oversaw launch of GitHub Actions and GitHub Copilot. VP Engineering at Heroku. Managing Director at Redpoint Ventures.", "linkedInUrl": "https://www.linkedin.com/in/jasonwarner/"},
+      {"name": "Eiso Kant", "title": "Co-CEO & Co-Founder, CTO", "initials": "EK", "background": "Dutch serial entrepreneur. Founded source{d} (2015-2019), first company dedicated to AI for code. Co-founded Athenian (2019-2023), acquired by Linux Foundation.", "linkedInUrl": "https://www.linkedin.com/in/eisokant/"},
+      {"name": "Margarida Garcia", "title": "COO", "initials": "MG", "background": "Operations executive at Poolside.", "linkedInUrl": ""}
+    ],
+    "boardOfDirectors": [
+      {"name": "Jason Warner", "title": "Co-CEO & Co-Founder", "affiliation": "Poolside AI", "isInvestorSeat": false},
+      {"name": "Eiso Kant", "title": "Co-CEO & Co-Founder", "affiliation": "Poolside AI", "isInvestorSeat": false},
+      {"name": "Erica Brescia", "title": "Board Member", "affiliation": "Redpoint Ventures (Managing Director)", "isInvestorSeat": true}
+    ],
+    "keyHiresDepartures": {"notableHires": [{"name": "Tzachi Cohen", "title": "Head of Inference (Israel)", "date": "2025", "previousCompany": "AMD / Habana Labs"}], "notableDepartures": [{"name": "109 engineers (offered by Nvidia)", "title": "Laguna model development team", "date": "2026-08"}]},
+    "gtmMotion": "Enterprise sales-led with forward-deployed research engineers embedded in customer teams. First-party AWS offering for streamlined procurement. Open-weight models via OpenRouter and Vercel AI Gateway for developer adoption. Government/defense sales through direct engagement and AWS GovCloud.",
+    "targetCustomerSegments": [
+      {"segment": "Large Enterprises (5,000+ developers)", "tags": ["enterprise", "financial-services", "technology"]},
+      {"segment": "Defense & Government", "tags": ["defense", "government", "classified", "air-gapped"]},
+      {"segment": "Regulated Industries", "tags": ["finance", "healthcare", "compliance", "data-sovereignty"]}
+    ],
+    "distributionChannels": ["Amazon Web Services (EC2, Bedrock)", "OpenRouter (API marketplace)", "Vercel AI Gateway", "Direct enterprise sales", "Government procurement channels", "Hugging Face (open weights download)"],
+    "salesCycleSignal": {"estimatedCycleLength": "6-12+ months (enterprise), 3-6 months (government)", "dealSizeRange": "$500K-$10M+ annually (enterprise contracts)"},
+    "knownCustomers": [
+      {"name": "RTX Corporation (formerly Raytheon Technologies)", "description": "Served via AWS Bedrock partnership beginning Q1 2025", "isPublic": true},
+      {"name": "U.S. Department of Defense", "description": "Contracted customer identified in 2025 reporting", "isPublic": true},
+      {"name": "NVIDIA", "description": "Licensee of Model Factory platform; strategic partner", "isPublic": true}
+    ],
+    "partnershipEcosystem": [
+      {"partner": "Amazon Web Services", "type": "Strategic Cloud & Distribution", "description": "First-party AWS offering since Dec 2024. 10,000 GPU cluster. EC2 and Bedrock integration."},
+      {"partner": "NVIDIA", "type": "Strategic Investor & Hardware", "description": "Participated in Series B; $6B Model Factory license + $1B equity investment (Aug 2026)."},
+      {"partner": "Dell Technologies", "type": "Hardware & Deployment", "description": "On-premises AI deployment through Dell AI Factory with NVIDIA initiative."},
+      {"partner": "In-Q-Tel", "type": "Strategic Investor", "description": "CIA's venture capital arm. Provides government/intelligence community validation."}
+    ],
+    "timeline": [
+      {"date": "2023-05-01", "event": "Poolside AI founded", "description": "Jason Warner (former GitHub CTO) and Eiso Kant (founder of source{d} and Athenian) co-found Poolside in San Francisco.", "sourceUrl": "https://en.wikipedia.org/wiki/Poolside_AI", "category": "founding"},
+      {"date": "2023-08-31", "event": "Series A / Seed extension ($126M)", "description": "Raised $126M led by Felicis Ventures with Redpoint Ventures and Xavier Niel.", "sourceUrl": "https://sifted.eu/articles/poolside-raises-126m-relocated-france-news", "category": "funding"},
+      {"date": "2024-10-02", "event": "Series B ($500M at $3B valuation)", "description": "$500M Series B led by Bain Capital Ventures with NVIDIA, eBay Ventures, DST Global.", "sourceUrl": "https://poolside.ai/blog/announcing-our-500-million-fundraise-to-make-progress-towards-agi", "category": "funding"},
+      {"date": "2024-12-04", "event": "AWS Bedrock partnership announced", "description": "Poolside models available as first-party offering on Amazon Bedrock and EC2.", "sourceUrl": "https://poolside.ai/blog/unveiling-our-partnership-with-aws", "category": "partnership"},
+      {"date": "2025-10-30", "event": "Project Horizon announced (2GW AI campus)", "description": "Poolside announces 2 gigawatt AI campus in West Texas with CoreWeave as anchor tenant.", "sourceUrl": "https://poolside.ai/blog/announcing-project-horizon", "category": "infrastructure"},
+      {"date": "2026-04-28", "event": "Project Horizon collapses; Series C fails", "description": "CoreWeave terminates anchor lease. $2B Series C at $14B valuation falls apart.", "sourceUrl": "https://tech-insider.org/poolside-ai-project-horizon-coreweave-2gw-texas-collapse-2026/", "category": "setback"},
+      {"date": "2026-04-29", "event": "Laguna M.1 and XS.2 launched", "description": "Poolside releases second-generation Laguna model family.", "sourceUrl": "", "category": "product"},
+      {"date": "2026-07-21", "event": "Laguna S 2.1 released", "description": "118B-parameter MoE model with 1M token context. Open weights.", "sourceUrl": "https://poolside.ai/blog", "category": "product"},
+      {"date": "2026-08-21", "event": "Nvidia $6B license + $1B investment deal", "description": "Nvidia pays $6B for non-exclusive Model Factory license, invests $1B at $12B valuation.", "sourceUrl": "https://www.bloomberg.com/news/articles/2026-08-20/nvidia-to-pay-ai-startup-poolside-a-6-billion-license-newcomer-says", "category": "funding"}
+    ],
+    "news": [
+      {"headline": "Nvidia Pays Poolside $6B to License Model Factory, Invests $1B at $12B Valuation", "source": "Bloomberg / Newcomer", "date": "2026-08-21", "summary": "Nvidia agreed to pay $6B for a non-exclusive license to Poolside's Model Factory, invested $1B at $12B pre-money valuation.", "url": "https://www.bloomberg.com/news/articles/2026-08-20/nvidia-to-pay-ai-startup-poolside-a-6-billion-license-newcomer-says", "categories": ["funding", "partnership"], "isUnverified": false},
+      {"headline": "Poolside Launches Open-Weight Laguna S 2.1 with Public API Pricing", "source": "Poolside AI", "date": "2026-07-21", "summary": "118B-parameter MoE model with 1M token context, open weights, and first-ever public per-token pricing.", "url": "https://poolside.ai/blog", "categories": ["product"], "isUnverified": false},
+      {"headline": "CoreWeave Terminates Project Horizon; $2B Series C Collapses", "source": "Financial Times", "date": "2026-04-28", "summary": "CoreWeave exited its anchor-tenant role for Poolside's planned 2GW Texas campus.", "url": "https://tech-insider.org/poolside-ai-project-horizon-coreweave-2gw-texas-collapse-2026/", "categories": ["setback"], "isUnverified": false}
+    ],
+    "sources": [
+      {"claim": "Nvidia $6B license + $1B investment at $12B valuation (Aug 2026)", "sourceName": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-08-20/nvidia-to-pay-ai-startup-poolside-a-6-billion-license-newcomer-says", "dateAccessed": "2026-09-06", "verified": false},
+      {"claim": "Series B $500M at $3B valuation (Oct 2024)", "sourceName": "Poolside AI Blog", "url": "https://poolside.ai/blog/announcing-our-500-million-fundraise-to-make-progress-towards-agi", "dateAccessed": "2026-09-06", "verified": true},
+      {"claim": "Laguna S 2.1: 118B params, MoE, 1M context", "sourceName": "OpenRouter / Poolside AI", "url": "https://openrouter.ai/poolside/laguna-s-2.1", "dateAccessed": "2026-09-06", "verified": true},
+      {"claim": "Revenue estimated at $50M ARR in 2025", "sourceName": "GetLatka", "url": "https://getlatka.com/companies/poolside-ai", "dateAccessed": "2026-09-06", "verified": false},
+      {"claim": "Founded May 2023 by Jason Warner and Eiso Kant", "sourceName": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Poolside_AI", "dateAccessed": "2026-09-06", "verified": true}
+    ],
+    "jobs": "https://poolside.ai/careers"
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "id": "together-ai",
+  "name": "Together AI",
+  "industry": "AI Infrastructure / Cloud Computing",
+  "tagline": "The AI Native Cloud",
+  "elevatorPitch": "Together AI is a full-stack AI cloud platform that makes it dramatically cheaper and easier to run open-source AI models at scale, combining serverless inference, fine-tuning, and GPU clusters powered by frontier research including FlashAttention.",
+  "logoEmoji": "⚡",
+  "websiteUrl": "https://together.ai",
+  "foundedYear": "2022",
+  "location": "San Francisco, CA",
+  "founders": ["Vipul Ved Prakash", "Ce Zhang", "Percy Liang", "Chris Ré", "Tri Dao"],
+  "lastUpdated": "2026-09-06T00:00:00.000Z",
+  "schemaVersion": 1,
+  "profile": {
+    "header": {
+      "logo": "⚡",
+      "name": "Together AI",
+      "tagline": "The AI Native Cloud",
+      "foundedYear": "2022",
+      "hq": "San Francisco, CA",
+      "employeeCount": "400-450",
+      "website": "https://together.ai",
+      "stage": "Series C"
+    },
+    "theTake": "Together AI is a research-driven AI infrastructure company that has rapidly become a leading cloud platform for running open-source AI models. With $1.3B+ raised, $1.15B annual bookings, and a customer base including Cursor and Decagon, it occupies the broadest position in the open-model inference stack. Its FlashAttention research lineage and aggressive compute expansion (500+ MW secured) position it as a credible contender to hyperscaler AI clouds.",
+    "quickStats": [
+      {"label": "Total Funding", "value": "$1.33B+", "verified": false},
+      {"label": "Latest Valuation", "value": "$8.3B (Jul 2026)", "verified": false},
+      {"label": "Annual Bookings", "value": "$1.15B+ (Q2 2026)", "verified": false},
+      {"label": "Employees", "value": "~422 (Jul 2026)", "verified": false},
+      {"label": "Models Hosted", "value": "200+", "verified": false},
+      {"label": "Tokens Served Monthly", "value": "400 trillion", "verified": false},
+      {"label": "Developers Served", "value": "1,000,000+", "verified": false},
+      {"label": "Compute Capacity Secured", "value": "500+ MW", "verified": false}
+    ],
+    "about": "Together AI, founded in 2022 in San Francisco, is the AI Native Cloud — a full-stack platform combining state-of-the-art open-source models, high-performance inference infrastructure, and frontier research in AI efficiency and scalability. The company was co-founded by Vipul Ved Prakash (CEO, serial entrepreneur behind Cloudmark and Topsy), Ce Zhang (CTO, Stanford professor), Percy Liang (Chief Scientist, Stanford HAI director), Chris Ré (Stanford professor, Snorkel AI co-founder), and Tri Dao (Chief Scientist, FlashAttention creator). Together AI powers over a million developers and thousands of paying customers with production-scale inference, training, fine-tuning, and reinforcement learning.\n\nThe platform spans serverless inference across 200+ open-source models, dedicated GPU endpoints, batch processing, fine-tuning (full and LoRA), GPU clusters (on-demand and reserved), code sandboxes, and managed storage. Its research-to-production pipeline includes FlashAttention-4 (achieving 71% GPU utilization on Blackwell), RedPajama datasets (100T+ tokens used by Snowflake Arctic, AI2 OLMo, and Salesforce XGen), and ATLAS inference optimizations. Customers report 6x to 60x cost savings compared to closed-model pricing, with annual bookings crossing $1.15B.\n\nTogether AI has secured over 500 MW of compute capacity from investors and partners, including a landmark 250 MW deal with Saudi Arabia's HUMAIN (projected $5B gross annualized revenue), a $240M multi-year agreement with IBM Cloud for NVIDIA B300 clusters, and partnerships with Y Combinator for dedicated startup GPU clusters.",
+    "latestSignal": [
+      {"headline": "Together AI and HUMAIN Form Strategic Partnership for 250 MW Data Center in Saudi Arabia", "abstract": "Together AI signed a deal with Saudi Arabia's HUMAIN for 250 MW of power and 120,000 AI chips, projected to generate $5B in gross annualized revenue.", "publisher": "Business Wire", "date": "2026-08-31", "url": "https://finance.yahoo.com/technology/ai/articles/together-ai-humain-form-strategic-120000648.html"},
+      {"headline": "IBM and Together AI Sign $240M Multi-Year Agreement for NVIDIA B300 Inference on IBM Cloud", "abstract": "IBM will deploy a large cluster of NVIDIA HGX B300 systems on IBM Cloud for Together AI, expected available Q1 2027.", "publisher": "PR Newswire / Morningstar", "date": "2026-08-11", "url": "https://www.morningstar.com/news/pr-newswire/20260811ny23554/ibm-and-together-ai-sign-multi-year-agreement-to-scale-open-source-ai-inference-with-nvidia-ai-infrastructure-on-ibm-cloud"}
+    ],
+    "fundingRounds": [
+      {"date": "2026-07-01", "roundType": "Series C", "amount": "$800M", "leadInvestors": "Aramco Ventures", "valuationAtRound": "$8.3B", "sourceUrl": "https://www.together.ai/blog/announcing-our-series-c"},
+      {"date": "2025-02-20", "roundType": "Series B", "amount": "$305M", "leadInvestors": "Prosperity7 Ventures, General Catalyst", "valuationAtRound": "$3.3B", "sourceUrl": ""},
+      {"date": "2024-03-14", "roundType": "Series A Extension", "amount": "$106M", "leadInvestors": "Salesforce Ventures", "valuationAtRound": "$1.25B", "sourceUrl": ""},
+      {"date": "2023-11-29", "roundType": "Series A", "amount": "$102.5M", "leadInvestors": "Kleiner Perkins, NVIDIA, Emergence Capital", "valuationAtRound": "$1B", "sourceUrl": ""},
+      {"date": "2023-05-16", "roundType": "Seed", "amount": "$20M", "leadInvestors": "Lux Capital", "valuationAtRound": "Undisclosed", "sourceUrl": ""}
+    ],
+    "valuationHistory": [
+      {"round": "Series C", "valuation": "$8.3B", "date": "2026-07-01"},
+      {"round": "Series B", "valuation": "$3.3B", "date": "2025-02-20"},
+      {"round": "Series A Extension", "valuation": "$1.25B", "date": "2024-03-14"},
+      {"round": "Series A", "valuation": "$1B", "date": "2023-11-29"}
+    ],
+    "revenueStatus": {"text": "Annual bookings crossed $1.15B as of Q2 2026, with 400 trillion tokens served monthly. Revenue is growing rapidly with open-source model usage tripling year-over-year.", "sourced": false, "source": "Business Wire press release, July 2026"},
+    "capTableSummary": [
+      {"investor": "Aramco Ventures / Prosperity7", "tier": "Strategic", "notes": "Led Series C, co-led Series B; Saudi PIF-backed; 250 MW infrastructure partner"},
+      {"investor": "NVIDIA", "tier": "Strategic", "notes": "Participated in Series A, B, and C; hardware supplier and technology partner"},
+      {"investor": "General Catalyst", "tier": "Tier 1", "notes": "Co-led Series B; major institutional backer"},
+      {"investor": "Salesforce Ventures", "tier": "Corporate", "notes": "Led Series A extension; participated in B and C"},
+      {"investor": "Kleiner Perkins", "tier": "Tier 1", "notes": "Led Series A"},
+      {"investor": "Lux Capital", "tier": "Tier 1", "notes": "Led Seed; participated in A, A extension, and C"}
+    ],
+    "investorCards": [
+      {"firmName": "Aramco Ventures / Prosperity7", "tier": "Strategic", "roundsParticipated": ["Series B", "Series C"], "totalEstimatedCheck": "$350M+", "fundStageFocus": "Growth / Late-Stage", "profileUrl": "https://www.prosperity7.com"},
+      {"firmName": "General Catalyst", "tier": "Tier 1", "roundsParticipated": ["Series B", "Series C"], "totalEstimatedCheck": "$150M+", "fundStageFocus": "Series B-C", "profileUrl": "https://www.generalcatalyst.com"},
+      {"firmName": "NVIDIA", "tier": "Strategic", "roundsParticipated": ["Series A", "Series B", "Series C"], "totalEstimatedCheck": "$50M+", "fundStageFocus": "AI Infrastructure", "profileUrl": "https://www.nvidia.com"},
+      {"firmName": "Salesforce Ventures", "tier": "Corporate", "roundsParticipated": ["Series A Extension", "Series B", "Series C"], "totalEstimatedCheck": "$50M+", "fundStageFocus": "Series A-C", "profileUrl": "https://salesforceventures.com"},
+      {"firmName": "Kleiner Perkins", "tier": "Tier 1", "roundsParticipated": ["Series A"], "totalEstimatedCheck": "$25M+", "fundStageFocus": "Series A", "profileUrl": "https://www.kleinerperkins.com"},
+      {"firmName": "Lux Capital", "tier": "Tier 1", "roundsParticipated": ["Seed", "Series A Extension", "Series C"], "totalEstimatedCheck": "$20M+", "fundStageFocus": "Seed-C", "profileUrl": "https://luxcapital.com"}
+    ],
+    "roundByRound": [
+      {"round": "Series C (Jul 2026)", "investors": [{"name": "Aramco Ventures", "role": "Lead"}, {"name": "Vista Equity Partners", "role": "Participant"}, {"name": "General Catalyst", "role": "Participant"}, {"name": "NVIDIA", "role": "Participant"}, {"name": "Salesforce Ventures", "role": "Participant"}]},
+      {"round": "Series B (Feb 2025)", "investors": [{"name": "Prosperity7 Ventures", "role": "Lead"}, {"name": "General Catalyst", "role": "Co-Lead"}, {"name": "NVIDIA", "role": "Participant"}, {"name": "Salesforce Ventures", "role": "Participant"}]},
+      {"round": "Series A (Nov 2023)", "investors": [{"name": "Kleiner Perkins", "role": "Lead"}, {"name": "NVIDIA", "role": "Co-Lead"}, {"name": "Emergence Capital", "role": "Co-Lead"}]},
+      {"round": "Seed (May 2023)", "investors": [{"name": "Lux Capital", "role": "Lead"}]}
+    ],
+    "notableAngels": [
+      {"name": "Scott Banister", "background": "Serial angel investor, early PayPal executive", "linkedInUrl": "https://www.linkedin.com/in/scottbanister"},
+      {"name": "John Chambers", "background": "Former Cisco CEO", "linkedInUrl": "https://www.linkedin.com/in/johnchambers"}
+    ],
+    "products": [
+      {"name": "Serverless Inference", "description": "Pay-per-use API access to 200+ open-source models across chat, vision, image, video, audio, and embeddings modalities.", "category": "Inference", "deploymentStatus": "GA", "longDescription": "The fastest way to run open-source models on demand. Powered by in-house inference research including adaptive speculative decoding and cache-aware optimizations. OpenAI-compatible API with no infrastructure to manage.", "keySpecs": "200+ models, OpenAI-compatible API, 2x faster than next provider, Batch processing up to 50% off", "knownCustomers": ["Cursor", "Decagon", "Cognition"], "differentiators": "Research-optimized inference stack, Widest open-model catalog"},
+      {"name": "Dedicated Model Inference", "description": "Reserved GPU endpoints with Together's proprietary inference engine for production workloads.", "category": "Inference", "deploymentStatus": "GA", "longDescription": "Isolated GPU endpoints running Together's proprietary inference engine with ATLAS (Adaptive Speculative Decoding), cache-aware prefill-decode disaggregation, and custom kernel optimizations.", "keySpecs": "H100 and B200 GPUs, ATLAS speculative decoding, Sub-200ms first token, SOC 2 compliant", "knownCustomers": ["Cursor", "Decagon"], "differentiators": "Research-grade inference optimizations"},
+      {"name": "Accelerated Compute (GPU Clusters)", "description": "Self-serve GPU clusters from 8 to 4,000+ GPUs, optimized with Together Kernel Collection.", "category": "Compute", "deploymentStatus": "GA", "longDescription": "Spin up clusters in minutes with Kubernetes or Slurm. On-demand for flexibility, reserved for guaranteed capacity and better rates.", "keySpecs": "H100, H200, B200 GPUs, 8 to 4,000+ GPUs, Kubernetes/Slurm, SOC 2, ISO 27001", "knownCustomers": ["Y Combinator portfolio companies"], "differentiators": "Self-serve with instant provisioning"},
+      {"name": "Fine-Tuning", "description": "Full and LoRA fine-tuning for open-source models with research-grade techniques.", "category": "Model Shaping", "deploymentStatus": "GA", "longDescription": "Improve accuracy, reduce hallucinations, and control behavior without managing training infrastructure.", "keySpecs": "Full fine-tuning and LoRA, LoRA from $0.48/M tokens, Full from $8.00/M tokens, DPO support", "knownCustomers": [], "differentiators": "Most complete fine-tuning pipeline among competitors"},
+      {"name": "Batch Inference", "description": "Cost-effective async processing for massive workloads, scaling to 30 billion tokens per model.", "category": "Inference", "deploymentStatus": "GA", "longDescription": "Process large workloads asynchronously at up to 50% discount vs real-time inference.", "keySpecs": "30B tokens per model, 50% discount, Async processing", "knownCustomers": [], "differentiators": "Largest batch capacity"}
+    ],
+    "pricingModel": "Usage-based: pay-per-token for serverless inference ($0.0015-$15/M tokens), per-GPU-hour for dedicated compute ($3.99-$9.95/hour), per-token for fine-tuning ($0.48-$8.00/M tokens). $25 free credits for new accounts. Startup Accelerator offers $15K-$50K in credits.",
+    "integrationEcosystem": ["OpenAI-compatible API", "Hugging Face", "Kubernetes", "Slurm", "Python SDK", "REST API", "Vercel AI SDK", "LiteLLM"],
+    "techStack": [
+      {"category": "Inference Engine", "technologies": ["FlashAttention-4", "ATLAS (Adaptive Speculative Decoding)", "Together Megakernel", "together.compile", "Cache-aware prefill-decode disaggregation"], "plainEnglishExplanation": "Custom-built inference engine using cutting-edge GPU kernel optimizations for maximum throughput and minimum latency."},
+      {"category": "GPU Hardware", "technologies": ["NVIDIA H100", "NVIDIA H200", "NVIDIA B200", "NVIDIA B300"], "plainEnglishExplanation": "Runs on latest NVIDIA GPU generations with custom kernel optimizations for each architecture."},
+      {"category": "Research", "technologies": ["FlashAttention (1-4)", "RedPajama datasets", "Mamba architecture"], "plainEnglishExplanation": "Produces foundational AI research adopted across the industry, including FlashAttention used by most LLM frameworks."}
+    ],
+    "proprietaryTech": [
+      {"name": "FlashAttention-4", "description": "Algorithm and kernel co-design for asymmetric hardware scaling on NVIDIA Blackwell GPUs. Achieves 1605 TFLOPs/s (71% utilization) on B200.", "category": "Inference Optimization", "keySpecs": "1605 TFLOPs/s on B200, 71% GPU utilization, 1.3x faster than cuDNN 9.13", "differentiators": "Universally adopted attention algorithm family, now in its 4th generation.", "plainEnglishExplanation": "The fastest way to compute the core attention operation in AI models."},
+      {"name": "ATLAS (Adaptive Speculative Decoding)", "description": "Proprietary speculative decoding engine that accelerates inference by predicting and verifying output tokens in parallel.", "category": "Inference Optimization", "keySpecs": "Sub-200ms first token, Adaptive draft model selection", "differentiators": "Adaptive approach that selects optimal draft models based on input characteristics.", "plainEnglishExplanation": "An AI prediction system that guesses multiple future tokens at once and verifies them in parallel."},
+      {"name": "RedPajama Datasets", "description": "100+ trillion token open pretraining dataset with 46 quality signals per document.", "category": "Training Data", "keySpecs": "100+ trillion tokens, 46 quality signals, 84 Common Crawl snapshots", "differentiators": "Largest open pretraining dataset, used by Snowflake Arctic, AI2 OLMo, Salesforce XGen.", "plainEnglishExplanation": "The biggest freely available dataset for training language models."}
+    ],
+    "coreIP": {"patents": [], "proprietarySystems": ["FlashAttention algorithm family (1-4)", "ATLAS speculative decoding engine", "RedPajama dataset curation pipeline", "Together Megakernel optimization framework", "together.compile model compilation toolchain"], "keyClaims": ["First to achieve 71% GPU utilization on NVIDIA Blackwell with FlashAttention-4", "Largest open pretraining dataset with 100T+ tokens (RedPajama)", "2x faster serverless inference than next fastest provider", "Customers report 6x-60x cost savings vs closed-model pricing"]},
+    "differentiationFlags": {"technicallyNovel": ["FlashAttention algorithm family (universally adopted by LLM frameworks)", "ATLAS adaptive speculative decoding", "Kernel-level GPU optimizations for each NVIDIA generation", "RedPajama dataset with 46 quality signals"], "commerciallyPositioned": ["Broadest full-stack open-model platform (inference + training + fine-tuning + storage)", "200+ models behind unified API", "Strongest research-to-production pipeline in inference", "Strategic infrastructure partnerships (IBM, HUMAIN, YC)"]},
+    "marketSize": {"tam": "$200B+ (AI infrastructure market by 2030)", "sam": "$50B (AI inference and cloud compute market)", "som": "$5-10B (open-source model inference and fine-tuning market)"},
+    "marketDrivers": ["Enterprise shift from closed to open-source AI models for cost and control", "Exponential growth in AI inference demand", "Open-source models achieving parity with proprietary models", "Enterprise requirements for data sovereignty and model customization", "AI agent workloads driving 10-100x token consumption growth"],
+    "competitiveMatrix": [
+      {"name": "Fireworks AI", "type": "Direct Competitor", "funding": "$1.83B", "headcount": "~300", "keyDifferentiator": "Fastest inference speed, ex-PyTorch team, production reliability focus", "moatSummary": "Speed-optimized serving with custom FireAttention kernels"},
+      {"name": "Groq", "type": "Direct Competitor", "funding": "$2.4B+", "headcount": "~300", "keyDifferentiator": "Custom LPU hardware, fastest raw inference speed", "moatSummary": "Purpose-built silicon advantage"},
+      {"name": "Baseten", "type": "Direct Competitor", "funding": "$2B+", "headcount": "~200", "keyDifferentiator": "Truss framework for custom model deployment", "moatSummary": "Best deployment control for custom models"},
+      {"name": "Modal", "type": "Indirect Competitor", "funding": "$466M", "headcount": "~150", "keyDifferentiator": "Serverless GPU compute for arbitrary Python workloads", "moatSummary": "Best programmable infrastructure"},
+      {"name": "AWS Bedrock", "type": "Platform Competitor", "funding": "Amazon (public)", "headcount": "N/A", "keyDifferentiator": "Procurement convenience within existing cloud contracts", "moatSummary": "Enterprise distribution advantage"}
+    ],
+    "riskRegister": [
+      {"category": "Market", "description": "Hyperscalers increasingly bundle managed inference, squeezing the middle layer Together occupies.", "mitigation": "Differentiating on research pedigree, open-model breadth, and cost advantage.", "severity": "High", "confidence": "Medium"},
+      {"category": "Competition", "description": "Fireworks AI leads on inference speed; Baseten growing fastest. Open weights flatten model-level differentiation.", "mitigation": "Investing in broadest full-stack platform and securing massive compute capacity.", "severity": "High", "confidence": "High"},
+      {"category": "Infrastructure", "description": "GPU availability and power constraints are central bottleneck.", "mitigation": "Secured 500+ MW from investors; 250 MW HUMAIN deal; $240M IBM Cloud partnership.", "severity": "High", "confidence": "Medium"},
+      {"category": "Geopolitical", "description": "Heavy reliance on Saudi capital and infrastructure through HUMAIN/Aramco deals.", "mitigation": "Diversifying infrastructure across US, Europe, and other regions.", "severity": "Medium", "confidence": "Medium"}
+    ],
+    "regulatoryEnvironment": {"relevantLaws": ["EU AI Act", "US Executive Order on AI Safety", "Saudi AI regulations"], "oversightBodies": ["NIST AI Safety Institute", "EU AI Office"], "pendingLegislation": ["US AI transparency bills", "EU AI Act implementation phases"], "notes": "SOC 2 Type II and ISO 27001 certified. Enterprise compliance ready."},
+    "leadership": [
+      {"name": "Vipul Ved Prakash", "title": "Co-Founder & CEO", "initials": "VVP", "background": "Serial entrepreneur; co-founded Cloudmark (acquired by Proofpoint) and Topsy Labs (acquired by Apple). MS from Stanford.", "linkedInUrl": "https://www.linkedin.com/in/vipulved"},
+      {"name": "Ce Zhang", "title": "Co-Founder & CTO", "initials": "CZ", "background": "Stanford CS professor; pioneer in scalable machine learning and data systems. PhD from UC Berkeley.", "linkedInUrl": "https://www.linkedin.com/in/cezhang"},
+      {"name": "Percy Liang", "title": "Co-Founder & Chief Scientist", "initials": "PL", "background": "Stanford CS professor; director of Stanford HAI Foundation Model Index. PhD from Berkeley.", "linkedInUrl": "https://www.linkedin.com/in/percyliang"},
+      {"name": "Chris Ré", "title": "Co-Founder", "initials": "CR", "background": "Stanford professor; co-founded Snorkel AI, Numbers Station, Cartesia. Pioneer in data-centric AI.", "linkedInUrl": "https://www.linkedin.com/in/chrismre"},
+      {"name": "Tri Dao", "title": "Co-Founder & Chief Scientist", "initials": "TD", "background": "Princeton/Stanford; creator of FlashAttention (universally adopted by LLM frameworks). Key contributor to Mamba architecture.", "linkedInUrl": "https://www.linkedin.com/in/tri-dao"}
+    ],
+    "boardOfDirectors": [
+      {"name": "Vipul Ved Prakash", "title": "CEO & Co-Founder", "affiliation": "Together AI", "isInvestorSeat": false},
+      {"name": "Ce Zhang", "title": "CTO & Co-Founder", "affiliation": "Together AI / Stanford", "isInvestorSeat": false},
+      {"name": "Percy Liang", "title": "Chief Scientist & Co-Founder", "affiliation": "Together AI / Stanford", "isInvestorSeat": false},
+      {"name": "Representative", "title": "Board Seat", "affiliation": "General Catalyst", "isInvestorSeat": true},
+      {"name": "Representative", "title": "Board Seat", "affiliation": "Prosperity7 Ventures / Aramco", "isInvestorSeat": true}
+    ],
+    "keyHiresDepartures": {"notableHires": [{"name": "Charles Zedlewski", "title": "Chief Product Officer", "date": "2024", "previousCompany": "Databricks"}, {"name": "Kai Mak", "title": "Chief Revenue Officer", "date": "2025", "previousCompany": "Not disclosed"}], "notableDepartures": []},
+    "gtmMotion": "Product-led growth with self-serve platform ($25 free credits, 68 free models) combined with enterprise sales for large accounts. Startup Accelerator program ($15K-$50K credits) drives bottom-up adoption. Strategic partnerships (IBM, HUMAIN, YC) expand enterprise and sovereign AI distribution.",
+    "targetCustomerSegments": [
+      {"segment": "AI-Native Startups", "tags": ["Cursor", "Decagon", "Cognition", "ElevenLabs"]},
+      {"segment": "Enterprise SaaS", "tags": ["Salesforce", "Zoom", "Zomato"]},
+      {"segment": "AI Model Labs", "tags": ["Moonshot AI (Kimi)", "AI21 Labs"]},
+      {"segment": "Sovereign AI / Government", "tags": ["HUMAIN (Saudi Arabia)", "L&T (India)"]}
+    ],
+    "distributionChannels": ["Self-serve API platform", "Enterprise sales team", "Strategic partnerships (IBM, HUMAIN)", "Y Combinator partnership", "Startup Accelerator program", "Hugging Face integration"],
+    "salesCycleSignal": {"estimatedCycleLength": "2-8 weeks (self-serve), 3-6 months (enterprise)", "dealSizeRange": "$0 (free tier) - $10M+ (enterprise contracts)"},
+    "knownCustomers": [
+      {"name": "Cursor", "description": "AI-powered code editor; uses Together AI for real-time low-latency inference at scale", "isPublic": false},
+      {"name": "Decagon", "description": "AI customer support; cut inference costs 6x after moving to Together AI", "isPublic": false},
+      {"name": "Cognition", "description": "AI coding agent (Devin); uses Together AI for inference", "isPublic": false},
+      {"name": "ElevenLabs", "description": "AI voice synthesis; uses Together AI for model serving", "isPublic": false},
+      {"name": "Salesforce", "description": "Enterprise CRM; uses Together AI for open-model inference", "isPublic": true},
+      {"name": "Zoom", "description": "Video communications; uses Together AI for AI workloads", "isPublic": true}
+    ],
+    "partnershipEcosystem": [
+      {"partner": "NVIDIA", "type": "Hardware & Technology", "description": "Primary GPU supplier; FlashAttention collaboration; NVIDIA HGX B300 systems for IBM Cloud deployment"},
+      {"partner": "IBM Cloud", "type": "Infrastructure", "description": "$240M multi-year deal for dedicated B300 inference cluster on IBM Cloud"},
+      {"partner": "HUMAIN (Saudi PIF)", "type": "Infrastructure", "description": "250 MW data center in Saudi Arabia; 120K AI chips; projected $5B annual revenue"},
+      {"partner": "Y Combinator", "type": "Distribution", "description": "First dedicated YC GPU cluster; provides compute to YC portfolio companies"}
+    ],
+    "timeline": [
+      {"date": "2022-09", "event": "Company Founded", "description": "Together AI founded by Vipul Ved Prakash, Ce Zhang, Percy Liang, Chris Ré, and Tri Dao in San Francisco.", "sourceUrl": "", "category": "Company"},
+      {"date": "2023-05", "event": "Seed Round", "description": "Raised $20M Seed round led by Lux Capital.", "sourceUrl": "", "category": "Funding"},
+      {"date": "2023-11", "event": "Series A", "description": "Raised $102.5M Series A led by Kleiner Perkins, NVIDIA, and Emergence Capital at $1B valuation.", "sourceUrl": "", "category": "Funding"},
+      {"date": "2024-03", "event": "Series A Extension", "description": "Raised $106M Series A extension led by Salesforce Ventures at $1.25B valuation.", "sourceUrl": "", "category": "Funding"},
+      {"date": "2025-02", "event": "Series B", "description": "Raised $305M Series B led by Prosperity7 and General Catalyst at $3.3B valuation.", "sourceUrl": "", "category": "Funding"},
+      {"date": "2026-03", "event": "FlashAttention-4", "description": "Released FlashAttention-4 achieving 71% GPU utilization on NVIDIA Blackwell.", "sourceUrl": "https://www.together.ai/blog/flashattention-4", "category": "Research"},
+      {"date": "2026-07", "event": "Series C", "description": "Raised $800M Series C led by Aramco Ventures at $8.3B valuation. Secured 500+ MW compute capacity.", "sourceUrl": "https://www.together.ai/blog/announcing-our-series-c", "category": "Funding"},
+      {"date": "2026-08", "event": "IBM Cloud Deal", "description": "Signed $240M multi-year agreement with IBM Cloud for dedicated NVIDIA B300 inference cluster.", "sourceUrl": "", "category": "Partnership"},
+      {"date": "2026-08", "event": "HUMAIN Saudi Deal", "description": "Signed 250 MW data center deal with Saudi Arabia's HUMAIN; projected $5B annual revenue.", "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/together-ai-humain-form-strategic-120000648.html", "category": "Partnership"}
+    ],
+    "news": [
+      {"headline": "Together AI and HUMAIN Form Strategic Partnership for 250 MW Data Center", "source": "Business Wire", "date": "2026-08-31", "summary": "Together AI signed a deal with Saudi Arabia's HUMAIN for 250 MW of power and 120,000 AI chips.", "url": "https://finance.yahoo.com/technology/ai/articles/together-ai-humain-form-strategic-120000648.html", "categories": ["Partnership", "Infrastructure"], "isUnverified": false},
+      {"headline": "IBM and Together AI Sign $240M Multi-Year Agreement for NVIDIA B300 Inference", "source": "PR Newswire", "date": "2026-08-11", "summary": "IBM will deploy a large cluster of NVIDIA HGX B300 systems on IBM Cloud for Together AI.", "url": "", "categories": ["Partnership", "Enterprise"], "isUnverified": false},
+      {"headline": "Together AI Announces $800M Series C at $8.3B Valuation", "source": "Reuters", "date": "2026-07-01", "summary": "Raised $800M led by Aramco Ventures with participation from Vista Equity, General Catalyst, NVIDIA.", "url": "https://www.reuters.com/legal/transactional/together-ai-raises-800-million-83-billion-valuation-2026-07-01/", "categories": ["Funding"], "isUnverified": false}
+    ],
+    "sources": [
+      {"claim": "Series C $800M at $8.3B valuation", "sourceName": "Together AI Blog", "url": "https://www.together.ai/blog/announcing-our-series-c", "dateAccessed": "2026-09-06", "verified": true},
+      {"claim": "$1.15B annual bookings", "sourceName": "Business Wire", "url": "", "dateAccessed": "2026-09-06", "verified": true},
+      {"claim": "FlashAttention-4: 71% GPU utilization on Blackwell", "sourceName": "Together AI Blog", "url": "https://www.together.ai/blog/flashattention-4", "dateAccessed": "2026-09-06", "verified": true},
+      {"claim": "HUMAIN 250 MW deal, $5B projected revenue", "sourceName": "Business Wire", "url": "https://finance.yahoo.com/technology/ai/articles/together-ai-humain-form-strategic-120000648.html", "dateAccessed": "2026-09-06", "verified": false}
+    ],
+    "jobs": "https://together.ai/careers"
+  }
+}
