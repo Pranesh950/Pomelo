@@ -333,8 +333,11 @@ export async function verifyUser(req: any, res: any): Promise<any | null> {
     const decoded = await getAuth(admin.getApp()).verifyIdToken(idToken);
     req.user = decoded;
     return decoded;
-  } catch {
-    res.status(401).json({ error: "Invalid or expired authorization token" });
+  } catch (error: any) {
+    // Surface the real Firebase error code (auth/argument-error, auth/id-token-expired,
+    // auth/user-not-found, …) instead of collapsing every failure into one message.
+    console.error("[Launches] Token verification failed:", error?.code || error?.message || error);
+    res.status(401).json({ error: "Invalid or expired authorization token", ...(error?.code ? { code: error.code } : {}) });
     return null;
   }
 }

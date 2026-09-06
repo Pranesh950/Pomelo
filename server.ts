@@ -2250,8 +2250,9 @@ async function requireAdmin(req: any, res: any, next: any) {
     }
     (req as any).user = decoded;
     next();
-  } catch (err) {
-    return res.status(401).json({ error: "Invalid or expired authorization token" });
+  } catch (error: any) {
+    console.error("[Auth] Admin token verification failed:", error?.code || error?.message || error);
+    return res.status(401).json({ error: "Invalid or expired authorization token", ...(error?.code ? { code: error.code } : {}) });
   }
 }
 
@@ -2277,8 +2278,9 @@ function requireAuthenticatedUser(req: any, res: any, next: any) {
   Promise.all([import("firebase-admin"), import("firebase-admin/auth"), getFirebaseAdminApp()]).then(([, { getAuth }, firebaseApp]) => getAuth(firebaseApp).verifyIdToken(idToken)).then(decoded => {
     req.user = decoded;
     next();
-  }).catch(() => {
-    res.status(401).json({ error: "Invalid or expired authorization token" });
+  }).catch((error: any) => {
+    console.error("[Auth] Token verification failed:", error?.code || error?.message || error);
+    res.status(401).json({ error: "Invalid or expired authorization token", ...(error?.code ? { code: error.code } : {}) });
   });
 }
 
