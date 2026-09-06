@@ -348,7 +348,7 @@ export async function handleListLaunches(_req: any, res: any): Promise<void> {
     res.json(launches);
   } catch (error: any) {
     console.error("[Launches] Failed to list launches:", error);
-    res.status(500).json({ error: "Failed to load launches" });
+    res.status(500).json({ error: "Failed to load launches", detail: launchErrMsg(error) });
   }
 }
 
