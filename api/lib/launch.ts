@@ -263,7 +263,11 @@ async function readLaunches(): Promise<any[]> {
     }
   }
   try {
-    return fs.existsSync(LAUNCHES_FILE) ? JSON.parse(fs.readFileSync(LAUNCHES_FILE, "utf-8")) : [];
+    if (fs.existsSync(LAUNCHES_FILE)) {
+      const parsed = JSON.parse(fs.readFileSync(LAUNCHES_FILE, "utf-8"));
+      return Array.isArray(parsed) ? parsed : [];
+    }
+    return [];
   } catch {
     return [];
   }
