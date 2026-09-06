@@ -2552,6 +2552,7 @@ export default function App() {
                 <Link to="/blog" className="hover:text-black hover:underline">Blog</Link>
                 <Link to="/api-docs" className="hover:text-black hover:underline">API</Link>
               </div>
+              <a href="https://startupwiki.tech/launch" target="_blank" rel="noopener"><img src="https://startupwiki.tech/badges/featured-on-startupwiki-light.svg" alt="Featured on StartupWiki" width="360" height="84" /></a>
             </div>
           </div>
         </footer>
