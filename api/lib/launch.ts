@@ -329,7 +329,8 @@ export async function verifyUser(req: any, res: any): Promise<any | null> {
         admin.initializeApp({ projectId: "startupwiki-bf552" });
       }
     }
-    const decoded = await (admin as any).auth().verifyIdToken(idToken);
+    const { getAuth } = await import("firebase-admin/auth");
+    const decoded = await getAuth(admin.getApp()).verifyIdToken(idToken);
     req.user = decoded;
     return decoded;
   } catch {

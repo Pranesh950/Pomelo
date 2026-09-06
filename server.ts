@@ -2220,6 +2220,21 @@ function parseSandboxOutput(stdout: string): Record<string, string> {
 
 const ADMIN_EMAIL = "pranesh.shivaraj.k@gmail.com";
 
+// Resolve (or lazily create) the default Firebase Admin app. Launch auth only
+// needs token verification, so a bare projectId app is enough when no service
+// account file exists (e.g. on Vercel, where the JSON is gitignored).
+async function getFirebaseAdminApp(): Promise<any> {
+  const admin = await import("firebase-admin");
+  if (admin.getApps().length === 0) {
+    if (fs.existsSync(SERVICE_ACCOUNT_PATH)) {
+      const serviceAccount = JSON.parse(fs.readFileSync(SERVICE_ACCOUNT_PATH, "utf-8"));
+      return admin.initializeApp({ credential: admin.cert(serviceAccount) });
+    }
+    return admin.initializeApp({ projectId: firebaseProjectId });
+  }
+  return admin.getApp();
+}
+
 async function requireAdmin(req: any, res: any, next: any) {
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
@@ -2228,7 +2243,8 @@ async function requireAdmin(req: any, res: any, next: any) {
   const idToken = authHeader.slice(7);
   try {
     const admin = await import("firebase-admin");
-    const decoded = await (admin as any).auth().verifyIdToken(idToken);
+    const { getAuth } = await import("firebase-admin/auth");
+    const decoded = await getAuth(await getFirebaseAdminApp()).verifyIdToken(idToken);
     if (decoded.email !== ADMIN_EMAIL) {
       return res.status(403).json({ error: "Unauthorized: admin access required" });
     }
@@ -2243,7 +2259,8 @@ async function requireAdmin(req: any, res: any, next: any) {
 app.post("/api/auth/remove-new-user", requireAuthenticatedUser, async (req: any, res: any) => {
   try {
     const admin = await import("firebase-admin");
-    await (admin as any).auth().deleteUser(req.user.uid);
+    const { getAuth } = await import("firebase-admin/auth");
+    await getAuth(await getFirebaseAdminApp()).deleteUser(req.user.uid);
     res.status(204).end();
   } catch (err: any) {
     console.error("Failed to remove unauthorized new Firebase user:", err);
@@ -2257,7 +2274,7 @@ function requireAuthenticatedUser(req: any, res: any, next: any) {
     return res.status(401).json({ error: "Missing or invalid authorization token" });
   }
   const idToken = authHeader.slice(7);
-  import("firebase-admin").then(admin => (admin as any).auth().verifyIdToken(idToken)).then(decoded => {
+  Promise.all([import("firebase-admin"), import("firebase-admin/auth"), getFirebaseAdminApp()]).then(([, { getAuth }, firebaseApp]) => getAuth(firebaseApp).verifyIdToken(idToken)).then(decoded => {
     req.user = decoded;
     next();
   }).catch(() => {
