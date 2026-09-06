@@ -9,7 +9,7 @@ import BlogIndex from "./components/BlogIndex";
 import BlogPost from "./components/BlogPost";
 import GiveawayBanner from "./components/GiveawayBanner";
 import GiveawayPage from "./components/GiveawayPage";
-import LaunchPage, { LaunchSpotlight, LaunchLeaderboard } from "./components/LaunchPage";
+import LaunchPage, { LaunchSpotlight } from "./components/LaunchPage";
 import LaunchSubmissionForm from "./components/LaunchSubmissionForm";
 import SubmissionForm from "./components/SubmissionForm";
 import LiveStreamView from "./components/LiveStreamView";
@@ -2491,10 +2491,7 @@ export default function App() {
 
       </div>
 
-      {/* Launch leaderboard — replaces the former micro-businesses rail, homepage only */}
-      {!showAbout && !showApiDocs && !showBlog && !isLaunchRoute && !isLaunchSubmitRoute && (
-        <LaunchLeaderboard launches={launches} />
-      )}
+      
 
       {/* Scroll-to-top button */}
       {showScrollTop && (
