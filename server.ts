@@ -2,6 +2,7 @@ import { GoogleGenAI } from "@google/genai";
 import express, { Response as ExpressResponse } from "express";
 import path from "path";
 import fs from "fs";
+import os from "os";
 import crypto from "crypto";
 import { execSync } from "child_process";
 import dotenv from "dotenv";
@@ -305,11 +306,17 @@ const app = express();
 app.set('trust proxy', 1);
 const PORT = 3000;
 
-const UPLOADS_DIR = path.join(process.cwd(), "uploads");
-
-if (!fs.existsSync(UPLOADS_DIR)) {
-  fs.mkdirSync(UPLOADS_DIR, { recursive: true });
-}
+// Serverless platforms (Vercel functions) mount a read-only filesystem except
+// for /tmp, so any file writes must go to the OS temp dir there. Never throw at
+// module scope — an import-time crash here would take down every route.
+const IS_SERVERLESS = !!process.env.VERCEL;
+const DATA_DIR = IS_SERVERLESS ? os.tmpdir() : process.cwd();
+const UPLOADS_DIR = path.join(DATA_DIR, "uploads");
+try {
+  if (!fs.existsSync(UPLOADS_DIR)) {
+    fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+  }
+} catch { /* read-only FS — uploads fall back to external URLs only */ }
 
 app.use(express.json({ limit: "25mb" }));
 app.use(helmet({ contentSecurityPolicy: false }));
@@ -2545,7 +2552,7 @@ app.post("/api/launches/capture", async (req, res) => {
 
 app.post("/api/launches/verify", async (req, res) => {
   const websiteUrl = normalizeLaunchUrl(req.body?.websiteUrl);
-  if (!websiteUrl) return res.status(400).json({ verified: false, message: "Enter a valid public website URL." });
+  if (!websiteUrl) return res.status(400).json({ verified: false, code: "INVALID_URL", message: "Enter a valid public website URL." });
   try {
     let page;
     try {
@@ -2553,19 +2560,19 @@ app.post("/api/launches/verify", async (req, res) => {
     } catch (fetchErr: any) {
       const msg = fetchErr?.message || "";
       if (msg.includes("abort") || msg.includes("timeout") || msg.includes("fetch")) {
-        return res.status(422).json({ verified: false, message: `Could not reach ${websiteUrl}. Make sure the URL is correct and the site is live, then try again.` });
+        return res.status(422).json({ verified: false, code: "SITE_UNREACHABLE", message: `Could not reach ${websiteUrl}. Make sure the URL is correct and the site is live, then try again.` });
       }
-      return res.status(422).json({ verified: false, message: `Could not access ${websiteUrl}: ${msg || "unknown error"}. Check the URL and try again.` });
+      return res.status(422).json({ verified: false, code: "SITE_UNREACHABLE", message: `Could not access ${websiteUrl}: ${msg || "unknown error"}. Check the URL and try again.` });
     }
     const $ = cheerio.load(page.html);
     const verified = hasLaunchBadge(page);
-    if (!verified) return res.status(422).json({ verified: false, message: "We could not find the Featured on StartupWiki badge in your website's index.html. Add the badge embed to the index.html your server loads first — not only inside a JavaScript-rendered component — as a do-follow link to https://startupwiki.tech/launch, then try again." });
+    if (!verified) return res.status(422).json({ verified: false, code: "BADGE_NOT_FOUND", message: "We could not find the Featured on StartupWiki badge in your website's index.html. Add the badge embed below to the index.html your server loads first — not only inside a JavaScript-rendered component — as a do-follow link to https://startupwiki.tech/launch, then try again." });
     const domainRating = await getAhrefsDomainRating(websiteUrl);
-    if (domainRating === null) return res.status(502).json({ verified: false, message: "We could not look up your domain rating right now. Please try again in a few minutes." });
-    if (domainRating === 0) return res.status(422).json({ verified: false, message: "Your website has a Domain Rating (DR) of 0. A Domain Rating above 0 is required before you can launch." });
-    res.json({ verified: true, verifiedUrl: page.finalUrl, badgeUrl: LAUNCH_BADGE_URL, domainRating });
+    if (domainRating === null) return res.status(502).json({ verified: false, code: "DR_UNAVAILABLE", message: "We could not look up your domain rating right now. Please try again in a few minutes." });
+    if (domainRating === 0) return res.status(422).json({ verified: false, code: "DR_ZERO", message: "Your website has a Domain Rating (DR) of 0. A Domain Rating above 0 is required before you can launch." });
+    res.json({ verified: true, code: "OK", verifiedUrl: page.finalUrl, badgeUrl: LAUNCH_BADGE_URL, domainRating });
   } catch (error: any) {
-    res.status(422).json({ verified: false, message: error.message || "Verification failed. Please try again." });
+    res.status(422).json({ verified: false, code: "UNKNOWN", message: error.message || "Verification failed. Please try again." });
   }
 });
 

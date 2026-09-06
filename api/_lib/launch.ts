@@ -1,12 +1,16 @@
 // Shared launch-board logic for standalone Vercel functions.
 // Mirrors the launch routes in server.ts but keeps dependencies light
-// (cheerio + firebase-admin only) so each function builds and deploys
-// the same way api/sitemap.ts does — no dependency on the Express bundle.
+// (built-ins only + optional firebase-admin) so each function builds and
+// deploys the same way api/sitemap.ts does — no dependency on the Express
+// bundle. HTML reading is intentionally dependency-free: cheerio 1.x pulls in
+// undici 7, which requires Node >= 20.18, and Vercel functions can still run
+// on Node 18 — a top-level cheerio import would crash every launch endpoint
+// there. The tag/attribute scanners below are sufficient for badge
+// verification, safety scanning and meta-tag reads.
 import path from "path";
 import fs from "fs";
 import os from "os";
 import crypto from "crypto";
-import * as cheerio from "cheerio";
 
 const LAUNCH_COLLECTION = "launches";
 const LAUNCH_BADGE_URL = "https://startupwiki.tech/badges/featured-on-startupwiki.svg";
@@ -41,9 +45,45 @@ export function normalizeLaunchUrl(value: unknown): string | null {
   }
 }
 
+// Parse the attributes of a single HTML open tag (`<a href="x" rel="y">`,
+// `<img src="..." />`, ...) into a lowercased-name -> value map. Handles
+// double quotes, single quotes, unquoted values and extra whitespace.
+function parseTagAttrs(tagText: string): Record<string, string> {
+  const attrs: Record<string, string> = {};
+  const attrRe = /([a-zA-Z][^\s=/>]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]*)))?/g;
+  let match;
+  while ((match = attrRe.exec(tagText)) !== null) {
+    const name = match[1].toLowerCase();
+    if (!name) continue;
+    const value = match[2] ?? match[3] ?? match[4] ?? "";
+    if (!(name in attrs)) attrs[name] = value;
+  }
+  return attrs;
+}
+
+// Best-effort readable text from raw HTML — enough for the launch safety scan
+// and AI autofill context, without pulling in an HTML parser dependency.
+function htmlToText(html: string): string {
+  return html
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, " ")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi, " ")
+    .replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript\s*>/gi, " ")
+    .replace(/<head\b[^>]*>[\s\S]*?<\/head\s*>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export async function fetchLaunchPage(websiteUrl: string): Promise<{ html: string; text: string; finalUrl: string }> {
-  // Raw fetch + cheerio. A browser (Playwright) is not available inside Vercel
-  // functions, so client-side-rendered SPAs need the badge in static HTML.
+  // Raw fetch + lightweight tag scanning. A browser (Playwright) is not
+  // available inside Vercel functions, so client-side-rendered SPAs need the
+  // badge in static HTML.
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 10000);
   try {
@@ -54,8 +94,7 @@ export async function fetchLaunchPage(websiteUrl: string): Promise<{ html: strin
     });
     if (!response.ok) throw new Error(`Website returned ${response.status}`);
     const html = (await response.text()).slice(0, 2_000_000);
-    const $ = cheerio.load(html);
-    return { html, text: $("body").text().replace(/\s+/g, " ").trim(), finalUrl: response.url || websiteUrl };
+    return { html, text: htmlToText(html), finalUrl: response.url || websiteUrl };
   } finally {
     clearTimeout(timeout);
   }
@@ -89,16 +128,26 @@ function isStartupWikiBadgeImage(src: string | undefined, baseUrl: string): bool
 }
 
 export function hasLaunchBadge(page: { html: string; finalUrl: string }): boolean {
-  const $ = cheerio.load(page.html);
-  const baseUrl = page.finalUrl;
-  for (const anchor of $("a[href]").toArray()) {
-    const $anchor = $(anchor);
-    const rel = ($anchor.attr("rel") || "").toLowerCase().split(/\s+/);
+  const html = page.html;
+  const anchorRe = /<a\b[^>]*>/gi;
+  let anchor;
+  while ((anchor = anchorRe.exec(html)) !== null) {
+    const attrs = parseTagAttrs(anchor[0]);
+    const rel = (attrs.rel || "").toLowerCase().split(/\s+/);
     if (rel.includes("nofollow") || rel.includes("ugc")) continue;
-    if (!isLaunchBoardLink($anchor.attr("href"), baseUrl)) continue;
-    const hasBadgeImage = $anchor.find("img").toArray()
-      .some((img) => isStartupWikiBadgeImage($(img).attr("src") || undefined, baseUrl));
-    if (hasBadgeImage) return true;
+    if (!isLaunchBoardLink(attrs.href, page.finalUrl)) continue;
+    // HTML forbids nested anchors, so the badge image (if any) sits between
+    // this <a ...> and its matching </a>.
+    const after = html.slice(anchor.index + anchor[0].length);
+    const end = after.search(/<\/a/i);
+    if (end === -1) continue;
+    const inner = after.slice(0, end);
+    const imgRe = /<img\b[^>]*>/gi;
+    let img;
+    while ((img = imgRe.exec(inner)) !== null) {
+      const imgAttrs = parseTagAttrs(img[0]);
+      if (isStartupWikiBadgeImage(imgAttrs.src, page.finalUrl)) return true;
+    }
   }
   return false;
 }
@@ -288,7 +337,7 @@ export async function handleVerifyLaunch(req: any, res: any): Promise<void> {
   const body = await readJsonBody(req);
   const websiteUrl = normalizeLaunchUrl(body?.websiteUrl);
   if (!websiteUrl) {
-    res.status(400).json({ verified: false, message: "Enter a valid public website URL." });
+    res.status(400).json({ verified: false, code: "INVALID_URL", message: "Enter a valid public website URL." });
     return;
   }
   try {
@@ -298,29 +347,29 @@ export async function handleVerifyLaunch(req: any, res: any): Promise<void> {
     } catch (fetchErr: any) {
       const msg = fetchErr?.message || "";
       if (msg.includes("abort") || msg.includes("timeout") || msg.includes("fetch")) {
-        res.status(422).json({ verified: false, message: `Could not reach ${websiteUrl}. Make sure the URL is correct and the site is live, then try again.` });
+        res.status(422).json({ verified: false, code: "SITE_UNREACHABLE", message: `Could not reach ${websiteUrl}. Make sure the URL is correct and the site is live, then try again.` });
         return;
       }
-      res.status(422).json({ verified: false, message: `Could not access ${websiteUrl}: ${msg || "unknown error"}. Check the URL and try again.` });
+      res.status(422).json({ verified: false, code: "SITE_UNREACHABLE", message: `Could not access ${websiteUrl}: ${msg || "unknown error"}. Check the URL and try again.` });
       return;
     }
     const verified = hasLaunchBadge(page);
     if (!verified) {
-      res.status(422).json({ verified: false, message: "We could not find the Featured on StartupWiki badge in your website's index.html. Add the badge embed to the index.html your server loads first — not only inside a JavaScript-rendered component — as a do-follow link to https://startupwiki.tech/launch, then try again." });
+      res.status(422).json({ verified: false, code: "BADGE_NOT_FOUND", message: "We could not find the Featured on StartupWiki badge in your website's index.html. Add the badge embed below to the index.html your server loads first — not only inside a JavaScript-rendered component — as a do-follow link to https://startupwiki.tech/launch, then try again." });
       return;
     }
     const domainRating = await getAhrefsDomainRating(websiteUrl);
     if (domainRating === null) {
-      res.status(502).json({ verified: false, message: "We could not look up your domain rating right now. Please try again in a few minutes." });
+      res.status(502).json({ verified: false, code: "DR_UNAVAILABLE", message: "We could not look up your domain rating right now. Please try again in a few minutes." });
       return;
     }
     if (domainRating === 0) {
-      res.status(422).json({ verified: false, message: "Your website has a Domain Rating (DR) of 0. A Domain Rating above 0 is required before you can launch." });
+      res.status(422).json({ verified: false, code: "DR_ZERO", message: "Your website has a Domain Rating (DR) of 0. A Domain Rating above 0 is required before you can launch." });
       return;
     }
-    res.json({ verified: true, verifiedUrl: page.finalUrl, badgeUrl: LAUNCH_BADGE_URL, domainRating });
+    res.json({ verified: true, code: "OK", verifiedUrl: page.finalUrl, badgeUrl: LAUNCH_BADGE_URL, domainRating });
   } catch (error: any) {
-    res.status(422).json({ verified: false, message: error.message || "Verification failed. Please try again." });
+    res.status(422).json({ verified: false, code: "UNKNOWN", message: error.message || "Verification failed. Please try again." });
   }
 }
 
@@ -396,6 +445,39 @@ export async function handleSubmitLaunch(req: any, res: any): Promise<void> {
   }
 }
 
+// First <meta ...> whose `name`/`property` equals `value` — returns the raw
+// `content` attribute (cheerio's .attr() equivalent — no entity decoding).
+function getMetaContent(html: string, attr: "name" | "property", value: string): string {
+  const metaRe = /<meta\b[^>]*>/gi;
+  let match;
+  while ((match = metaRe.exec(html)) !== null) {
+    const attrs = parseTagAttrs(match[0]);
+    if ((attrs[attr] || "").toLowerCase() === value.toLowerCase() && typeof attrs.content === "string") {
+      return attrs.content.trim();
+    }
+  }
+  return "";
+}
+
+// <title> inner text — mirrors cheerio's $("title").text().trim().
+function getTitle(html: string): string {
+  const match = /<title\b[^>]*>([\s\S]*?)<\/title\s*>/i.exec(html);
+  return match ? htmlToText(match[1]) : "";
+}
+
+// First <link rel="...icon..."> href — mirrors $("link[rel*='icon']").first().attr("href").
+function getIconHref(html: string): string {
+  const linkRe = /<link\b[^>]*>/gi;
+  let match;
+  while ((match = linkRe.exec(html)) !== null) {
+    const attrs = parseTagAttrs(match[0]);
+    if (attrs.href && (attrs.rel || "").toLowerCase().includes("icon")) {
+      return attrs.href.trim();
+    }
+  }
+  return "";
+}
+
 export async function handleAutofillLaunch(req: any, res: any): Promise<void> {
   const body = await readJsonBody(req);
   const websiteUrl = normalizeLaunchUrl(body?.websiteUrl);
@@ -405,15 +487,17 @@ export async function handleAutofillLaunch(req: any, res: any): Promise<void> {
   }
   try {
     const page = await fetchLaunchPage(websiteUrl);
-    const $ = cheerio.load(page.html);
+    const description = getMetaContent(page.html, "name", "description");
+    const ogDescription = getMetaContent(page.html, "property", "og:description");
+    const ogImage = getMetaContent(page.html, "property", "og:image");
     const metadata: any = {
       websiteUrl,
-      productName: $("meta[property='og:site_name']").attr("content") || $("title").text().trim(),
-      tagline: $("meta[name='description']").attr("content") || $("meta[property='og:description']").attr("content") || "",
-      about: $("meta[property='og:description']").attr("content") || $("meta[name='description']").attr("content") || "",
-      longDescription: $("meta[name='description']").attr("content") || "",
-      logoUrl: $("link[rel*='icon']").first().attr("href") || $("meta[property='og:image']").attr("content") || "",
-      gallery: [$("meta[property='og:image']").attr("content")].filter(Boolean),
+      productName: getMetaContent(page.html, "property", "og:site_name") || getTitle(page.html),
+      tagline: description || ogDescription,
+      about: ogDescription || description,
+      longDescription: description,
+      logoUrl: getIconHref(page.html) || ogImage,
+      gallery: [ogImage].filter(Boolean),
     };
     if (metadata.logoUrl && !metadata.logoUrl.startsWith("http")) metadata.logoUrl = new URL(metadata.logoUrl, page.finalUrl).toString();
     metadata.gallery = metadata.gallery.map((image: string) => image.startsWith("http") ? image : new URL(image, page.finalUrl).toString());
@@ -432,8 +516,7 @@ export async function handleCaptureLaunch(req: any, res: any): Promise<void> {
   }
   try {
     const page = await fetchLaunchPage(websiteUrl);
-    const $ = cheerio.load(page.html);
-    const ogImage = $("meta[property='og:image']").attr("content") || $("link[rel*='icon']").first().attr("href");
+    const ogImage = getMetaContent(page.html, "property", "og:image") || getIconHref(page.html);
     if (ogImage) {
       res.json({ imageUrl: ogImage.startsWith("http") ? ogImage : new URL(ogImage, page.finalUrl).toString(), source: "website metadata" });
       return;
