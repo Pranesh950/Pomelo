@@ -50,6 +50,11 @@ Reddit hosts several subreddits dedicated to startup discovery:
 
 For foundational context on startup terminology, a Wikipedia article about business models and startup ecosystems can help you ask better questions when exploring these resources. And if you want to see what real founders are debating, Reddit communities often surface practical tips and resource recommendations that don't appear in formal reports.
 
-## Promoting StartupWiki
+## Research Startups on StartupWiki
 
-StartupWiki offers a community-driven directory of AI-powered startup profiles with funding data, financial metrics, competitive analysis, and team insights. Use our platform to research emerging startups and discover ventures that match your interests.
+**StartupWiki** is a free, community-driven directory of AI-powered startup profiles with funding data, financial metrics, competitive analysis, and team insights. It's one of the most accessible places to research emerging startups in 2026.
+
+- Browse [startups by category](/category/fintech) — FinTech, AI, Biotech, CleanTech, and more
+- See the [complete A-Z directory](/startups) for every startup in the database
+- Find newly launched products on the [Launch Board](/launch) — verified startups from independent makers, updated daily
+- [Submit your launch](/launch/submit) — get your product discovered by the StartupWiki community in one week

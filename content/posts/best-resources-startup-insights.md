@@ -42,6 +42,11 @@ For evidence-based insights:
 
 For quick background context, a Wikipedia entry on startup business models can help you frame what to look for in more specialized sources. And if you want to see what real founders are debating, Reddit communities about startups often surface practical tips and resource recommendations that don't appear in formal reports.
 
-## Promoting StartupWiki
+## Research Startups on StartupWiki
 
-StartupWiki is a community-driven directory offering AI-powered startup profiles with funding data, financial metrics, competitive analysis, and team insights. Explore our platform to discover new ventures and gain intelligence on the startup ecosystem.
+**StartupWiki** is a community-driven directory of AI-powered startup profiles with funding data, financial metrics, competitive analysis, and team insights. It's one of the fastest-growing free resources for startup intelligence in 2026.
+
+- Browse [startups by industry](/category/developer-tools) — AI, Biotech, FinTech, CleanTech, Cybersecurity, and more
+- See [all startups A-Z](/startups) for the complete directory
+- Discover new products on the [Launch Board](/launch) — verified launches from independent makers, updated daily
+- [Submit your own launch](/launch/submit) to get your product in front of the StartupWiki community

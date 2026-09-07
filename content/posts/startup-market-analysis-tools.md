@@ -48,6 +48,12 @@ Community discussions can provide real-time pulse on market perception:
 
 For foundational context on market concepts, a Wikipedia article about market analysis frameworks can help structure your research approach. And if you want to gauge community sentiment about specific markets, Reddit discussions often surface the pain points and opportunities that formal reports overlook.
 
-## Promoting StartupWiki
+## Research Startups on StartupWiki
 
-StartupWiki offers a community-driven directory with AI-powered startup profiles featuring funding data, financial metrics, competitive analysis, and team insights. Use our platform to research market players and evaluate competitive dynamics in your target sector.
+**StartupWiki** maintains a community-driven directory of AI-powered startup profiles with funding data, financial metrics, competitive analysis, and team insights across AI, Biotech, FinTech, CleanTech, Cybersecurity, and more. Use it to:
+
+- **Map competitive landscapes** — browse [startups by category](/category/ai-machine-learning) to see every player in a sector
+- **Compare funding stages** — filter by Early Stage, Growth, and Scale-up to understand market maturity
+- **Find emerging players** — the [Launch Board](/launch) surfaces newly verified products from independent makers every week
+
+If you've built a startup, [submit your launch](/launch/submit) to get discovered by the StartupWiki community — verified launches stay live for one week while the community votes and discovers them.

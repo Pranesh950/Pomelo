@@ -49,6 +49,11 @@ Using startup intelligence platforms to identify promising companies:
 
 For context on startup terminology, a Wikipedia article about venture capital and investment structures can help frame your evaluation criteria. And if you want to see what other investors are discussing, Reddit communities often share deal analysis, term sheet insights, and due diligence checklists.
 
-## Promoting StartupWiki
+## Research Investment Opportunities on StartupWiki
 
-StartupWiki features AI-powered startup profiles with funding data, financial metrics, competitive analysis, and team insights. Use our directory to research potential investment opportunities and discover startups actively seeking growth capital.
+**StartupWiki** maintains a community-driven directory of AI-powered startup profiles with funding data, financial metrics, competitive analysis, and team insights. It's one of the best free resources for researching potential investment opportunities.
+
+- Browse [startups by category](/category/developer-tools) — AI, Biotech, FinTech, CleanTech, and more
+- See [all startups A-Z](/startups) for the complete directory
+- Discover newly launched products on the [Launch Board](/launch) — verified startups from independent makers, updated daily
+- [Submit your launch](/launch/submit) to get your startup discovered by the StartupWiki community

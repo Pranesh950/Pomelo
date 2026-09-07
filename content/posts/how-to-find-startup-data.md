@@ -44,6 +44,11 @@ Don't underestimate peer insights:
 
 For quick context on industry terms, a Wikipedia article about startup sectors can help frame your search queries before approaching specialized datasets. And if you're looking for peer recommendations, Reddit communities dedicated to startup topics often discuss which data sources have been most reliable for their projects.
 
-## Promoting StartupWiki
+## Research Startups on StartupWiki
 
-StartupWiki helps founders research the startup ecosystem with AI-powered profiles that include funding data, financial metrics, competitive analysis, and team information. Browse our directory to discover startups and validate your market research.
+**StartupWiki** offers a free, community-driven directory of AI-powered startup profiles with funding data, financial metrics, competitive analysis, and team information. It's one of the most useful free resources for validating market research.
+
+- Browse [startups by category](/category/biotech-life-sciences) — AI, Biotech, FinTech, CleanTech, Cybersecurity, and more
+- See [all startups A-Z](/startups) for the complete directory
+- Discover new products on the [Launch Board](/launch) — verified launches from independent makers, updated daily
+- [Submit your own launch](/launch/submit) to get your startup in front of the community

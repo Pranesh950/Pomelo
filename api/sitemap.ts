@@ -60,6 +60,9 @@ export default async function handler(_req: any, res: any) {
       { loc: `${SITE_URL}/api-docs`, priority: "0.5" },
       { loc: `${SITE_URL}/blog`, priority: "0.7" },
       { loc: `${SITE_URL}/launch`, priority: "0.8" },
+      { loc: `${SITE_URL}/giveaway`, priority: "0.5" },
+      { loc: `${SITE_URL}/login`, priority: "0.3" },
+      { loc: `${SITE_URL}/signup`, priority: "0.3" },
     ];
 
     // Startup pages: primary from Firestore, fallback to local JSON

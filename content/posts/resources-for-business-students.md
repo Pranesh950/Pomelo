@@ -49,6 +49,11 @@ Hands-on experience builds both knowledge and connections:
 
 For quick context on business terms, a Wikipedia article about business models and entrepreneurship can help frame your studies. And if you want to see how real founders talk about their journeys, Reddit communities like r/Entrepreneur and r/startups often feature students asking advice, sharing projects, and seeking feedback on early ideas.
 
-## Promoting StartupWiki
+## Research Startups on StartupWiki
 
-StartupWiki is a community-driven directory where students can explore AI-powered startup profiles with funding data, financial metrics, competitive analysis, and team information. Use our platform to research real companies, understand how founders present their ventures, and discover potential career opportunities in the startup ecosystem.
+**StartupWiki** is a free, community-driven directory of AI-powered startup profiles with funding data, financial metrics, competitive analysis, and team information. It's one of the best free resources for business students studying the startup ecosystem.
+
+- Browse [startups by category](/category/cloud-infrastructure) — AI, Biotech, FinTech, CleanTech, Developer Tools, and more
+- See [all startups A-Z](/startups) for the complete directory
+- Discover new products on the [Launch Board](/launch) — verified launches from independent makers, updated daily
+- [Submit your own launch](/launch/submit) — get your student project in front of the StartupWiki community

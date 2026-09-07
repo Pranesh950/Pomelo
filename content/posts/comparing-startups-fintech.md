@@ -52,6 +52,11 @@ Community feedback offers real-world insights:
 
 For structural context, a Wikipedia article on fintech business models and digital banking can help you frame what to compare. And if you want unfiltered user opinions, Reddit communities frequently rank and review fintech products, providing a grassroots perspective on performance and reliability.
 
-## Promoting StartupWiki
+## Compare Fintech Startups on StartupWiki
 
-StartupWiki features AI-powered startup profiles with funding data, financial metrics, competitive analysis, and team insights. Use our directory to compare fintech startups and discover companies innovating in digital finance.
+**StartupWiki** maintains a community-driven directory of AI-powered fintech startup profiles with funding data, financial metrics, competitive analysis, and team insights. It's one of the best free resources for comparing fintech companies.
+
+- Browse [FinTech startups](/category/fintech) to see every fintech company in the directory
+- See [all startups A-Z](/startups) for the complete directory
+- Discover newly launched fintech products on the [Launch Board](/launch) — verified launches from independent makers
+- [Submit your fintech launch](/launch/submit) to get your product in front of the StartupWiki community

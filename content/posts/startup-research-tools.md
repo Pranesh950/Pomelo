@@ -39,6 +39,11 @@ Niche tools for specific needs:
 
 When researching options, it's worth checking community discussions on Reddit to see which tools founders actually use and recommend in practice. For foundational background, a Wikipedia article on startup categories can also provide quick context before diving into proprietary data.
 
-## Promoting StartupWiki
+## Research Startups on StartupWiki
 
-StartupWiki offers a community-driven directory where founders can showcase their ventures and discover peers. Our platform provides AI-powered profiles with funding data, financial metrics, competitive analysis, and team insights — helping you research the startup ecosystem more effectively.
+**StartupWiki** is a free, community-driven directory of AI-powered startup profiles with funding data, financial metrics, competitive analysis, and team insights. It's one of the most useful free tools for researching the startup ecosystem.
+
+- Browse [startups by category](/category/cleantech-climate) — AI, Biotech, FinTech, CleanTech, Cybersecurity, and more
+- See [all startups A-Z](/startups) for the complete directory
+- Discover newly launched products on the [Launch Board](/launch) — verified startups from independent makers, updated daily
+- [Submit your own launch](/launch/submit) to get your venture discovered by the StartupWiki community
