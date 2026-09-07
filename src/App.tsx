@@ -7,8 +7,6 @@ import StartupArticle from "./components/StartupArticle";
 import ApiDocs from "./components/ApiDocs";
 import BlogIndex from "./components/BlogIndex";
 import BlogPost from "./components/BlogPost";
-import GiveawayBanner from "./components/GiveawayBanner";
-import GiveawayPage from "./components/GiveawayPage";
 import LaunchPage, { LaunchSpotlight } from "./components/LaunchPage";
 import LaunchSubmissionForm from "./components/LaunchSubmissionForm";
 import SubmissionForm from "./components/SubmissionForm";
@@ -326,11 +324,6 @@ export default function App() {
   const userEmail = currentUser?.email?.toLowerCase().trim();
   const isAuthorisedEditor = userEmail === "pranesh.shivaraj.k@gmail.com";
 
-  // Anonymous visitors can browse every profile. A one-time prompt introduces
-  // the limited-time lifetime Pro giveaway after their first profile view.
-  const GIVEAWAY_PROMPT_KEY = "startupwiki:giveawayPromptShown:v2";
-  const [showGiveawayPrompt, setShowGiveawayPrompt] = useState(false);
-
   const handleProfileNavigation = useCallback((path: string) => {
     navigate(path);
   }, [navigate]);
@@ -348,9 +341,6 @@ export default function App() {
   // Blog page
   const [showBlog, setShowBlog] = useState(false);
 
-
-  // Lifetime Pro giveaway page
-  const [showGiveaway, setShowGiveaway] = useState(false);
 
   // Trending state
   const [trending, setTrending] = useState<any[]>([]);
@@ -476,61 +466,29 @@ export default function App() {
     return () => { unsubscribe(); clearTimeout(timeout); };
   }, []);
 
-  // Show the giveaway prompt once after the first profile view in this browser.
-  // Mark it as shown only when it is actually displayed, so re-renders cannot
-  // cancel the timer after consuming the one-time flag.
-  useEffect(() => {
-    if (authLoading || currentUser || !selectedStartupId) return;
-    const profileLoaded = startups.some((startup) => startup.id === selectedStartupId);
-    if (!profileLoaded) return;
-
-    const timer = window.setTimeout(() => {
-      try {
-        if (localStorage.getItem(GIVEAWAY_PROMPT_KEY) === "1") return;
-        localStorage.setItem(GIVEAWAY_PROMPT_KEY, "1");
-      } catch {
-        // Without localStorage, this remains a once-per-session prompt.
-      }
-      setShowGiveawayPrompt(true);
-    }, 450);
-
-    return () => window.clearTimeout(timer);
-  }, [authLoading, currentUser, selectedStartupId, startups.length]);
-
   // Sync URL to state for deep-linking
   useEffect(() => {
     if (urlStartupId) {
       setSelectedStartupId(urlStartupId);
       setShowAbout(false);
       setShowApiDocs(false);
-      setShowGiveaway(false);
     } else if (location.pathname === '/about') {
       setShowAbout(true);
       setShowApiDocs(false);
       setShowBlog(false);
-      setShowGiveaway(false);
       setSelectedStartupId(null);
     } else if (location.pathname === '/api-docs') {
       setShowApiDocs(true);
       setShowAbout(false);
       setShowBlog(false);
-      setShowGiveaway(false);
       setSelectedStartupId(null);
     } else if (location.pathname === '/launch/submit') {
       setShowAbout(false);
       setShowApiDocs(false);
       setShowBlog(false);
-      setShowGiveaway(false);
       setShowCategory(false);
       setSelectedStartupId(null);
     } else if (location.pathname === '/launch') {
-      setShowAbout(false);
-      setShowApiDocs(false);
-      setShowBlog(false);
-      setShowGiveaway(false);
-      setShowCategory(false);
-      setSelectedStartupId(null);
-    } else if (location.pathname === '/giveaway') {
       setShowAbout(false);
       setShowApiDocs(false);
       setShowBlog(false);
@@ -540,7 +498,6 @@ export default function App() {
       setShowBlog(true);
       setShowAbout(false);
       setShowApiDocs(false);
-      setShowGiveaway(false);
       setShowCategory(false);
       setSelectedStartupId(null);
     } else if (isCategoryRoute && categorySlug) {
@@ -550,7 +507,6 @@ export default function App() {
       setShowAbout(false);
       setShowApiDocs(false);
       setShowBlog(false);
-      setShowGiveaway(false);
       setSelectedStartupId(null);
       // Apply the category filter
       if (resolvedCategory && resolvedCategory !== 'All') {
@@ -565,7 +521,6 @@ export default function App() {
       setShowAbout(false);
       setShowApiDocs(false);
       setShowBlog(false);
-      setShowGiveaway(false);
       setShowCategory(false);
       setSelectedCategoryRoute(null);
     }
@@ -1075,18 +1030,6 @@ export default function App() {
       setMeta('name', 'twitter:title', 'Launch Board - StartupWiki');
       setMeta('name', 'twitter:description', 'Discover and upvote new products from independent makers and ambitious startups on the StartupWiki launch board.');
       setMeta('name', 'twitter:image', DEFAULT_OG_IMAGE);
-    } else if (location.pathname === '/giveaway') {
-      document.title = 'Lifetime Pro Giveaway - StartupWiki';
-      setMeta('name', 'description', 'Get the magic sign-up link for a limited-time giveaway of lifetime StartupWiki Pro subscriptions by subscribing to the StartupWiki Substack.');
-      setMeta('property', 'og:title', 'Lifetime Pro Giveaway - StartupWiki');
-      setMeta('property', 'og:description', 'A limited-time giveaway of lifetime StartupWiki Pro subscriptions for Substack subscribers.');
-      setMeta('property', 'og:type', 'website');
-      setMeta('property', 'og:url', window.location.href);
-      setMeta('property', 'og:image', DEFAULT_OG_IMAGE);
-      setMeta('name', 'twitter:card', 'summary_large_image');
-      setMeta('name', 'twitter:title', 'Lifetime Pro Giveaway - StartupWiki');
-      setMeta('name', 'twitter:description', 'Get the magic sign-up link by subscribing to the StartupWiki Substack.');
-      setMeta('name', 'twitter:image', DEFAULT_OG_IMAGE);
     } else if (isCategoryRoute && selectedCategoryRoute) {
       const catName = selectedCategoryRoute;
       const content = CATEGORY_CONTENT[catName];
@@ -1180,14 +1123,6 @@ export default function App() {
         "@type": ["CollectionPage", "ItemList"],
         "name": "StartupWiki Launch Board",
         "description": "Discover and upvote new products from independent makers and ambitious startups.",
-        "url": window.location.href,
-      });
-    } else if (location.pathname === '/giveaway') {
-      ldScript.textContent = JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "name": "Lifetime Pro Giveaway - StartupWiki",
-        "description": "A limited-time giveaway of lifetime StartupWiki Pro subscriptions for Substack subscribers.",
         "url": window.location.href,
       });
     } else if (isCategoryRoute && selectedCategoryRoute) {
@@ -1311,7 +1246,6 @@ export default function App() {
                 setShowAbout(false);
                 setShowApiDocs(false);
                 setShowBlog(false);
-                setShowGiveaway(false);
                 setShowApprovals(false);
                 setShowFlags(false);
                 setSelectedStartupId(null);
@@ -1391,8 +1325,6 @@ export default function App() {
         </div>
       </div>
 
-      {!currentUser && <GiveawayBanner />}
-
       {/* Outer Layout Grid Container */}
       <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${streamingTempIds.length > 0 ? "flex flex-col lg:flex-row gap-6" : ""}`}>
         
@@ -1414,8 +1346,6 @@ export default function App() {
             />
           ) : isLaunchRoute ? (
             <LaunchPage launches={launches} />
-          ) : showGiveaway ? (
-            <GiveawayPage />
           ) : showApiDocs ? (
             <ApiDocs />
           ) : showAbout ? (
@@ -2613,6 +2543,7 @@ export default function App() {
                 <Link to="/about" className="hover:text-black hover:underline">About</Link>
                 <Link to="/blog" className="hover:text-black hover:underline">Blog</Link>
                 <Link to="/api-docs" className="hover:text-black hover:underline">API</Link>
+                <a href="https://mossai.org" title="MossAI Tools" target="_blank" rel="noopener noreferrer" className="hover:text-black hover:underline">MossAI Tools</a>
               </div>
             </div>
           </div>
@@ -2634,54 +2565,6 @@ export default function App() {
         )}
       </AnimatePresence>
 
-
-      {/* Giveaway prompt — shown once after an anonymous visitor opens a profile */}
-      <AnimatePresence>
-        {showGiveawayPrompt && !currentUser && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 p-4"
-            onClick={() => setShowGiveawayPrompt(false)}
-          >
-            <motion.div
-              initial={{ scale: 0.95, y: 10 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.95, y: 10 }}
-              transition={{ duration: 0.15 }}
-              className="w-full max-w-sm rounded-sm border border-[#e0e0d8] bg-white p-6 text-center shadow-xl"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-sm bg-[#fff4c2] border border-[#ead77e]">
-                <Sparkles className="h-4 w-4 text-black" />
-              </div>
-              <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-gray-500">Limited-time offer</p>
-              <h3 className="mt-2 font-sans text-lg font-black tracking-tight text-gray-900">
-                We are giving away lifetime Pro subscriptions
-              </h3>
-              <p className="mt-2 text-xs font-sans leading-relaxed text-gray-500">
-                Get the magic sign-up link by subscribing to the StartupWiki Substack, then keep exploring the directory with Pro access.
-              </p>
-              <Link
-                to="/giveaway"
-                onClick={() => setShowGiveawayPrompt(false)}
-                className="mt-5 block w-full rounded-sm bg-black px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-white hover:bg-gray-800 transition-colors"
-              >
-                Find out how <span aria-hidden="true">→</span>
-              </Link>
-              <button
-                onClick={() => setShowGiveawayPrompt(false)}
-                className="mt-2 w-full rounded-sm px-4 py-2 text-[10px] font-mono font-bold uppercase tracking-wider text-gray-500 hover:bg-[#f6f6ef] hover:text-black transition-all cursor-pointer"
-              >
-                Continue browsing
-              </button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-      
     </div>
   );
 }
