@@ -2144,6 +2144,9 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
         >
           MossAI Tools
         </a>
+        <a target="_blank" href="https://acidtools.com/ai/startupwiki" className="flex items-center ml-4">
+          <img src="https://acidtools.com/assets/images/badge.png" alt="Acid Tools" height="54" loading="lazy" />
+        </a>
       </div>
 
       {isAuthorisedEditor && (
