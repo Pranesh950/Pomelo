@@ -62,10 +62,9 @@ export default function BlogPost() {
     setMeta("property", "og:description", post.description);
     setMeta("property", "og:type", "article");
     setMeta("property", "og:url", window.location.href);
-    if (post.featuredImage) {
-      setMeta("property", "og:image", post.featuredImage);
-      setMeta("name", "twitter:image", post.featuredImage);
-    }
+    const DEFAULT_IMAGE = window.location.origin + '/badges/featured-on-startupwiki.svg';
+    setMeta("property", "og:image", post.featuredImage || DEFAULT_IMAGE);
+    setMeta("name", "twitter:image", post.featuredImage || DEFAULT_IMAGE);
     setMeta("name", "twitter:card", "summary_large_image");
     setMeta("name", "twitter:title", `${post.title} - StartupWiki Blog`);
     setMeta("name", "twitter:description", post.description);

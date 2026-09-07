@@ -987,78 +987,149 @@ export default function App() {
     // Clear meta tags from the previous route to prevent duplicates
     clearAllDynamicMeta();
 
+    const DEFAULT_OG_IMAGE = window.location.origin + '/badges/featured-on-startupwiki.svg';
+
     if (selectedStartup) {
-      document.title = `${selectedStartup.name} - StartupWiki | AI Startup Research Directory`;
-      setMeta('name', 'description', selectedStartup.elevatorPitch || selectedStartup.tagline || '');
+      document.title = `${selectedStartup.name} - StartupWiki`;
+      const pitch = selectedStartup.elevatorPitch || selectedStartup.tagline || selectedStartup.about || '';
+      setMeta('name', 'description', pitch);
       setMeta('property', 'og:title', `${selectedStartup.name} - StartupWiki`);
-      setMeta('property', 'og:description', selectedStartup.elevatorPitch || selectedStartup.tagline || '');
+      setMeta('property', 'og:description', pitch);
       setMeta('property', 'og:type', 'website');
       setMeta('property', 'og:url', window.location.href);
+      setMeta('property', 'og:image', selectedStartup.profile?.header?.logo || DEFAULT_OG_IMAGE);
       setMeta('name', 'twitter:card', 'summary_large_image');
       setMeta('name', 'twitter:title', `${selectedStartup.name} - StartupWiki`);
-      setMeta('name', 'twitter:description', selectedStartup.elevatorPitch || selectedStartup.tagline || '');
+      setMeta('name', 'twitter:description', pitch);
+      setMeta('name', 'twitter:image', selectedStartup.profile?.header?.logo || DEFAULT_OG_IMAGE);
     } else if (location.pathname === '/api-docs') {
-      document.title = 'API Docs - StartupWiki | Free Startup Research API';
+      document.title = 'API Docs - StartupWiki';
       setMeta('name', 'description', 'Free and open API for StartupWiki — access AI-researched startup profiles, funding data, financial metrics, and more. No API key required.');
       setMeta('property', 'og:title', 'API Docs - StartupWiki');
+      setMeta('property', 'og:description', 'Free and open API for StartupWiki — access AI-researched startup profiles, funding data, financial metrics, and more. No API key required.');
+      setMeta('property', 'og:type', 'website');
+      setMeta('property', 'og:url', window.location.href);
+      setMeta('property', 'og:image', DEFAULT_OG_IMAGE);
+      setMeta('name', 'twitter:card', 'summary_large_image');
+      setMeta('name', 'twitter:title', 'API Docs - StartupWiki');
+      setMeta('name', 'twitter:description', 'Free and open API for StartupWiki — access AI-researched startup profiles, funding data, financial metrics, and more. No API key required.');
+      setMeta('name', 'twitter:image', DEFAULT_OG_IMAGE);
     } else if (location.pathname === '/about') {
-      document.title = 'About - StartupWiki | AI Startup Research Directory';
+      document.title = 'About - StartupWiki';
       setMeta('name', 'description', 'StartupWiki is a community-driven AI-powered research directory of global startup ventures.');
       setMeta('property', 'og:title', 'About - StartupWiki');
+      setMeta('property', 'og:description', 'StartupWiki is a community-driven AI-powered research directory of global startup ventures.');
+      setMeta('property', 'og:type', 'website');
+      setMeta('property', 'og:url', window.location.href);
+      setMeta('property', 'og:image', DEFAULT_OG_IMAGE);
+      setMeta('name', 'twitter:card', 'summary_large_image');
+      setMeta('name', 'twitter:title', 'About - StartupWiki');
+      setMeta('name', 'twitter:description', 'StartupWiki is a community-driven AI-powered research directory of global startup ventures.');
+      setMeta('name', 'twitter:image', DEFAULT_OG_IMAGE);
     } else if (location.pathname === '/blog') {
-      document.title = 'Blog - StartupWiki | Insights & Updates';
+      document.title = 'Blog - StartupWiki';
       setMeta('name', 'description', 'Insights, deep dives, and updates from the StartupWiki team.');
       setMeta('property', 'og:title', 'Blog - StartupWiki');
+      setMeta('property', 'og:description', 'Insights, deep dives, and updates from the StartupWiki team.');
+      setMeta('property', 'og:type', 'website');
+      setMeta('property', 'og:url', window.location.href);
+      setMeta('property', 'og:image', DEFAULT_OG_IMAGE);
+      setMeta('name', 'twitter:card', 'summary_large_image');
+      setMeta('name', 'twitter:title', 'Blog - StartupWiki');
+      setMeta('name', 'twitter:description', 'Insights, deep dives, and updates from the StartupWiki team.');
+      setMeta('name', 'twitter:image', DEFAULT_OG_IMAGE);
     } else if (location.pathname === '/startups') {
-      document.title = 'All Startups A-Z - StartupWiki Directory';
+      document.title = 'All Startups A-Z - StartupWiki';
       setMeta('name', 'description', `Complete A-Z directory of all ${startups.length} startups on StartupWiki with AI-researched profiles, funding data and competitive analysis.`);
       setMeta('property', 'og:title', 'All Startups A-Z - StartupWiki');
+      setMeta('property', 'og:description', `Complete A-Z directory of all ${startups.length} startups on StartupWiki with AI-researched profiles, funding data and competitive analysis.`);
+      setMeta('property', 'og:type', 'website');
+      setMeta('property', 'og:url', window.location.href);
+      setMeta('property', 'og:image', DEFAULT_OG_IMAGE);
+      setMeta('name', 'twitter:card', 'summary_large_image');
+      setMeta('name', 'twitter:title', 'All Startups A-Z - StartupWiki');
+      setMeta('name', 'twitter:description', `Complete A-Z directory of all ${startups.length} startups on StartupWiki with AI-researched profiles, funding data and competitive analysis.`);
+      setMeta('name', 'twitter:image', DEFAULT_OG_IMAGE);
     } else if (location.pathname === '/launch/submit') {
       document.title = 'Submit a Launch - StartupWiki';
       setMeta('name', 'description', 'Submit your product to the StartupWiki launch board — verify the Featured on StartupWiki badge on your website and get discovered by the community.');
       setMeta('property', 'og:title', 'Submit a Launch - StartupWiki');
+      setMeta('property', 'og:description', 'Submit your product to the StartupWiki launch board — verify the Featured on StartupWiki badge on your website and get discovered by the community.');
+      setMeta('property', 'og:type', 'website');
+      setMeta('property', 'og:url', window.location.href);
+      setMeta('property', 'og:image', DEFAULT_OG_IMAGE);
+      setMeta('name', 'twitter:card', 'summary_large_image');
+      setMeta('name', 'twitter:title', 'Submit a Launch - StartupWiki');
+      setMeta('name', 'twitter:description', 'Submit your product to the StartupWiki launch board — verify the Featured on StartupWiki badge on your website and get discovered by the community.');
+      setMeta('name', 'twitter:image', DEFAULT_OG_IMAGE);
       setMeta('name', 'robots', 'noindex');
     } else if (location.pathname === '/launch') {
-      document.title = 'Launch Board - StartupWiki | Discover New Products';
+      document.title = 'Launch Board - StartupWiki';
       setMeta('name', 'description', 'Discover and upvote new products from independent makers and ambitious startups on the StartupWiki launch board.');
       setMeta('property', 'og:title', 'Launch Board - StartupWiki');
       setMeta('property', 'og:description', 'Discover and upvote new products from independent makers and ambitious startups on the StartupWiki launch board.');
       setMeta('property', 'og:type', 'website');
       setMeta('property', 'og:url', window.location.href);
+      setMeta('property', 'og:image', DEFAULT_OG_IMAGE);
       setMeta('name', 'twitter:card', 'summary_large_image');
       setMeta('name', 'twitter:title', 'Launch Board - StartupWiki');
       setMeta('name', 'twitter:description', 'Discover and upvote new products from independent makers and ambitious startups on the StartupWiki launch board.');
+      setMeta('name', 'twitter:image', DEFAULT_OG_IMAGE);
     } else if (location.pathname === '/giveaway') {
+      document.title = 'Lifetime Pro Giveaway - StartupWiki';
       setMeta('name', 'description', 'Get the magic sign-up link for a limited-time giveaway of lifetime StartupWiki Pro subscriptions by subscribing to the StartupWiki Substack.');
       setMeta('property', 'og:title', 'Lifetime Pro Giveaway - StartupWiki');
       setMeta('property', 'og:description', 'A limited-time giveaway of lifetime StartupWiki Pro subscriptions for Substack subscribers.');
       setMeta('property', 'og:type', 'website');
       setMeta('property', 'og:url', window.location.href);
+      setMeta('property', 'og:image', DEFAULT_OG_IMAGE);
       setMeta('name', 'twitter:card', 'summary_large_image');
       setMeta('name', 'twitter:title', 'Lifetime Pro Giveaway - StartupWiki');
       setMeta('name', 'twitter:description', 'Get the magic sign-up link by subscribing to the StartupWiki Substack.');
+      setMeta('name', 'twitter:image', DEFAULT_OG_IMAGE);
     } else if (isCategoryRoute && selectedCategoryRoute) {
       const catName = selectedCategoryRoute;
       const content = CATEGORY_CONTENT[catName];
       const catDesc = content?.intro || `Browse our directory of ${catName} startups with AI-researched profiles.`;
-      document.title = `${catName} Startups - StartupWiki Directory`;
+      document.title = `${catName} Startups - StartupWiki`;
       setMeta('name', 'description', catDesc);
       setMeta('property', 'og:title', `${catName} Startups - StartupWiki`);
       setMeta('property', 'og:description', catDesc);
       setMeta('property', 'og:type', 'website');
       setMeta('property', 'og:url', window.location.href);
+      setMeta('property', 'og:image', DEFAULT_OG_IMAGE);
       setMeta('name', 'twitter:card', 'summary_large_image');
       setMeta('name', 'twitter:title', `${catName} Startups - StartupWiki`);
       setMeta('name', 'twitter:description', catDesc);
+      setMeta('name', 'twitter:image', DEFAULT_OG_IMAGE);
       if (filteredStartups.length === 0) {
         setMeta('name', 'robots', 'noindex');
       }
     } else if (urlStartupId && startups.length > 0 && !selectedStartup) {
-      document.title = 'Startup not found - StartupWiki';
+      document.title = 'Startup Not Found - StartupWiki';
       setMeta('name', 'description', 'The requested startup profile could not be found.');
+      setMeta('property', 'og:title', 'Startup Not Found - StartupWiki');
+      setMeta('property', 'og:description', 'The requested startup profile could not be found.');
+      setMeta('property', 'og:type', 'website');
+      setMeta('property', 'og:url', window.location.href);
+      setMeta('property', 'og:image', DEFAULT_OG_IMAGE);
+      setMeta('name', 'twitter:card', 'summary_large_image');
+      setMeta('name', 'twitter:title', 'Startup Not Found - StartupWiki');
+      setMeta('name', 'twitter:description', 'The requested startup profile could not be found.');
+      setMeta('name', 'twitter:image', DEFAULT_OG_IMAGE);
       setMeta('name', 'robots', 'noindex');
     } else {
       document.title = 'StartupWiki - AI-Powered Startup Research Directory';
+      setMeta('name', 'description', 'Community-driven AI-powered research directory of global startup ventures. Explore AI, Biotech, CleanTech, FinTech and more.');
+      setMeta('property', 'og:title', 'StartupWiki - AI Startup Research Directory');
+      setMeta('property', 'og:description', 'Community-driven AI-powered research directory of global startup ventures. Explore AI, Biotech, CleanTech, FinTech and more.');
+      setMeta('property', 'og:type', 'website');
+      setMeta('property', 'og:url', window.location.href);
+      setMeta('property', 'og:image', DEFAULT_OG_IMAGE);
+      setMeta('name', 'twitter:card', 'summary_large_image');
+      setMeta('name', 'twitter:title', 'StartupWiki - AI Startup Research Directory');
+      setMeta('name', 'twitter:description', 'Community-driven AI-powered research directory of global startup ventures. Explore AI, Biotech, CleanTech, FinTech and more.');
+      setMeta('name', 'twitter:image', DEFAULT_OG_IMAGE);
     }
 
     // JSON-LD structured data
@@ -1068,17 +1139,18 @@ export default function App() {
     const ldScript = document.createElement('script');
     ldScript.type = 'application/ld+json';
     if (selectedStartup) {
+      const pitch = selectedStartup.elevatorPitch || selectedStartup.tagline || selectedStartup.about || '';
       ldScript.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": `${selectedStartup.name} - StartupWiki`,
-        "description": selectedStartup.elevatorPitch || selectedStartup.tagline || '',
+        "description": pitch,
         "url": window.location.href,
         "about": {
           "@type": "Organization",
           "name": selectedStartup.name,
-          "description": selectedStartup.tagline || '',
-          "industry": selectedStartup.industry,
+          "description": pitch,
+          "industry": selectedStartup.industry || undefined,
         }
       });
     } else if (location.pathname === '/api-docs') {
