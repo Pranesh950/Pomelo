@@ -965,23 +965,27 @@ export default function App() {
 
   // Update meta tags for SEO based on selected startup
   useEffect(() => {
+    // Clean up ALL dynamic meta tags from the previous route before setting new ones.
+    // This prevents duplicate meta tags when navigating between pages.
+    const clearAllDynamicMeta = () => {
+      const toRemove = document.head.querySelectorAll('meta[name][content], meta[property][content]');
+      toRemove.forEach(el => el.remove());
+    };
+
     const setMeta = (attr: string, name: string, content: string) => {
       if (!content) return;
       const key = attr === 'property' ? 'property' : 'name';
-      let el = document.querySelector(`meta[${key}="${name}"]`);
-      if (!el) {
-        el = document.createElement('meta');
-        el.setAttribute(key, name);
-        document.head.appendChild(el);
-      }
+      // Remove any existing tag with the same key+name to avoid duplicates
+      const existing = document.head.querySelector(`meta[${key}="${name}"]`);
+      if (existing) existing.remove();
+      const el = document.createElement('meta');
+      el.setAttribute(key, name);
       el.setAttribute('content', content);
+      document.head.appendChild(el);
     };
 
-    const removeMeta = (attr: string, name: string) => {
-      const key = attr === 'property' ? 'property' : 'name';
-      const el = document.querySelector(`meta[${key}="${name}"]`);
-      if (el) el.remove();
-    };
+    // Clear meta tags from the previous route to prevent duplicates
+    clearAllDynamicMeta();
 
     if (selectedStartup) {
       document.title = `${selectedStartup.name} - StartupWiki | AI Startup Research Directory`;
@@ -1048,8 +1052,6 @@ export default function App() {
       setMeta('name', 'twitter:description', catDesc);
       if (filteredStartups.length === 0) {
         setMeta('name', 'robots', 'noindex');
-      } else {
-        removeMeta('name', 'robots');
       }
     } else if (urlStartupId && startups.length > 0 && !selectedStartup) {
       document.title = 'Startup not found - StartupWiki';
@@ -1057,15 +1059,6 @@ export default function App() {
       setMeta('name', 'robots', 'noindex');
     } else {
       document.title = 'StartupWiki - AI-Powered Startup Research Directory';
-      removeMeta('property', 'og:title');
-      removeMeta('name', 'description');
-      removeMeta('property', 'og:description');
-      removeMeta('name', 'robots');
-      removeMeta('property', 'og:type');
-      removeMeta('property', 'og:url');
-      removeMeta('name', 'twitter:card');
-      removeMeta('name', 'twitter:title');
-      removeMeta('name', 'twitter:description');
     }
 
     // JSON-LD structured data

@@ -29,6 +29,37 @@ try {
   if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 } catch { /* read-only FS — uploads fall back to external URLs only */ }
 
+/**
+ * Follow redirects on an image URL and return the final URL.
+ * Many startup websites serve images via CDNs that redirect
+ * (e.g. http→https, domain moves, CDN migrations). Storing the
+ * redirected URL means the image src on our pages points to a
+ * working, non-redirecting URL — avoiding "page has redirected image" flags.
+ */
+export async function resolveImageUrl(imageUrl: string): Promise<string> {
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    const response = await fetch(imageUrl, {
+      signal: controller.signal,
+      redirect: "follow",
+      headers: { "User-Agent": "StartupWiki Image Resolve/1.0" },
+    });
+    clearTimeout(timeout);
+    if (response.ok) {
+      const finalUrl = response.url;
+      // Only return the resolved URL if it actually changed (avoids
+      // unnecessary work when the URL is already final).
+      if (finalUrl !== imageUrl) {
+        return finalUrl;
+      }
+    }
+  } catch {
+    // If we can't resolve, fall back to the original URL
+  }
+  return imageUrl;
+}
+
 export function normalizeLaunchUrl(value: unknown): string | null {
   if (typeof value !== "string" || value.trim().length > 512) return null;
   try {
@@ -524,17 +555,29 @@ export async function handleAutofillLaunch(req: any, res: any): Promise<void> {
     const description = getMetaContent(page.html, "name", "description");
     const ogDescription = getMetaContent(page.html, "property", "og:description");
     const ogImage = getMetaContent(page.html, "property", "og:image");
+    const rawLogoUrl = getIconHref(page.html) || ogImage;
+    const rawGallery: string[] = [ogImage].filter(Boolean);
     const metadata: any = {
       websiteUrl,
       productName: getMetaContent(page.html, "property", "og:site_name") || getTitle(page.html),
       tagline: description || ogDescription,
       about: ogDescription || description,
       longDescription: description,
-      logoUrl: getIconHref(page.html) || ogImage,
-      gallery: [ogImage].filter(Boolean),
+      logoUrl: rawLogoUrl,
+      gallery: rawGallery,
     };
-    if (metadata.logoUrl && !metadata.logoUrl.startsWith("http")) metadata.logoUrl = new URL(metadata.logoUrl, page.finalUrl).toString();
-    metadata.gallery = metadata.gallery.map((image: string) => image.startsWith("http") ? image : new URL(image, page.finalUrl).toString());
+    // Resolve all external image URLs to their final non-redirecting form
+    // so the img src on our pages doesn't trigger "redirected image" flags.
+    if (metadata.logoUrl) {
+      if (!metadata.logoUrl.startsWith("http")) {
+        metadata.logoUrl = new URL(metadata.logoUrl, page.finalUrl).toString();
+      }
+      metadata.logoUrl = await resolveImageUrl(metadata.logoUrl);
+    }
+    metadata.gallery = await Promise.all(metadata.gallery.map(async (image: string) => {
+      if (!image.startsWith("http")) image = new URL(image, page.finalUrl).toString();
+      return resolveImageUrl(image);
+    }));
     res.json(metadata);
   } catch (error: any) {
     res.status(422).json({ error: error.message || "The website could not be read." });
@@ -552,7 +595,9 @@ export async function handleCaptureLaunch(req: any, res: any): Promise<void> {
     const page = await fetchLaunchPage(websiteUrl);
     const ogImage = getMetaContent(page.html, "property", "og:image") || getIconHref(page.html);
     if (ogImage) {
-      res.json({ imageUrl: ogImage.startsWith("http") ? ogImage : new URL(ogImage, page.finalUrl).toString(), source: "website metadata" });
+      let imageUrl = ogImage.startsWith("http") ? ogImage : new URL(ogImage, page.finalUrl).toString();
+      imageUrl = await resolveImageUrl(imageUrl);
+      res.json({ imageUrl, source: "website metadata" });
       return;
     }
     res.status(422).json({ error: "No preview image was found. Add a screenshot manually." });

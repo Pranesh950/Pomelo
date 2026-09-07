@@ -351,6 +351,32 @@ function saveDataUrlAsFile(dataUrl: string): string | null {
   return `/uploads/${filename}`;
 }
 
+/**
+ * Follow redirects on an image URL and return the final URL.
+ * Startup websites often serve images via CDNs that redirect
+ * (http->https, domain moves, CDN migrations). Storing the
+ * redirected URL means our img src points to a working,
+ * non-redirecting URL — fixing "page has redirected image" flags.
+ */
+async function resolveImageUrl(imageUrl: string): Promise<string> {
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    const response = await fetch(imageUrl, {
+      signal: controller.signal,
+      redirect: "follow",
+      headers: { "User-Agent": "StartupWiki Image Resolve/1.0" },
+    });
+    clearTimeout(timeout);
+    if (response.ok && response.url !== imageUrl) {
+      return response.url;
+    }
+  } catch {
+    // If we can't resolve, fall back to the original URL
+  }
+  return imageUrl;
+}
+
 function stripImageDataUrls(obj: any): any {
   if (!obj || typeof obj !== "object") return obj;
   if (Array.isArray(obj)) return obj.map(stripImageDataUrls);
@@ -2523,6 +2549,9 @@ app.post("/api/launches/autofill", async (req, res) => {
     };
     if (metadata.logoUrl && !metadata.logoUrl.startsWith("http")) metadata.logoUrl = new URL(metadata.logoUrl, page.finalUrl).toString();
     metadata.gallery = metadata.gallery.map((image: string) => image.startsWith("http") ? image : new URL(image, page.finalUrl).toString());
+    // Resolve external image URLs to their final non-redirecting form
+    if (metadata.logoUrl) metadata.logoUrl = await resolveImageUrl(metadata.logoUrl);
+    metadata.gallery = await Promise.all(metadata.gallery.map(async (image: string) => resolveImageUrl(image)));
 
     if (process.env.OPENROUTER_API_KEY || process.env.GEMINI_API_KEY) {
       try {
@@ -2554,7 +2583,11 @@ app.post("/api/launches/capture", async (req, res) => {
     const page = await fetchLaunchPage(websiteUrl);
     const $ = cheerio.load(page.html);
     const ogImage = $("meta[property='og:image']").attr("content") || $("link[rel*='icon']").first().attr("href");
-    if (ogImage) return res.json({ imageUrl: ogImage.startsWith("http") ? ogImage : new URL(ogImage, page.finalUrl).toString(), source: "website metadata" });
+    if (ogImage) {
+      let imageUrl = ogImage.startsWith("http") ? ogImage : new URL(ogImage, page.finalUrl).toString();
+      imageUrl = await resolveImageUrl(imageUrl);
+      return res.json({ imageUrl, source: "website metadata" });
+    }
 
     try {
       const { chromium } = await import("playwright");

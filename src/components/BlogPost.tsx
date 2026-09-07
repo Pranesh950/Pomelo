@@ -42,17 +42,20 @@ export default function BlogPost() {
 
   useEffect(() => {
     if (!post) return;
+    // Remove dynamic meta tags from any previous blog post to avoid duplicates
+    document.head.querySelectorAll('meta[name][content], meta[property][content]').forEach(el => el.remove());
+
     document.title = `${post.title} - StartupWiki Blog`;
     const setMeta = (attr: string, name: string, content: string) => {
       if (!content) return;
       const key = attr === "property" ? "property" : "name";
-      let el = document.querySelector(`meta[${key}="${name}"]`);
-      if (!el) {
-        el = document.createElement("meta");
-        el.setAttribute(key, name);
-        document.head.appendChild(el);
-      }
+      // Remove any existing tag with the same key+name before adding
+      const existing = document.head.querySelector(`meta[${key}="${name}"]`);
+      if (existing) existing.remove();
+      const el = document.createElement("meta");
+      el.setAttribute(key, name);
       el.setAttribute("content", content);
+      document.head.appendChild(el);
     };
     setMeta("name", "description", post.description);
     setMeta("property", "og:title", `${post.title} - StartupWiki Blog`);
