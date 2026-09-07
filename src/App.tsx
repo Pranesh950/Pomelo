@@ -2543,7 +2543,6 @@ export default function App() {
                 <Link to="/about" className="hover:text-black hover:underline">About</Link>
                 <Link to="/blog" className="hover:text-black hover:underline">Blog</Link>
                 <Link to="/api-docs" className="hover:text-black hover:underline">API</Link>
-                <a href="https://mossai.org" title="MossAI Tools" target="_blank" rel="noopener noreferrer" className="hover:text-black hover:underline">MossAI Tools</a>
               </div>
             </div>
           </div>

@@ -2135,6 +2135,15 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
             style={{ height: "50px" }}
           />
         </a>
+        <a
+          href="https://mossai.org"
+          title="MossAI Tools"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[11px] font-mono text-gray-400 hover:text-black hover:underline flex items-center ml-4"
+        >
+          MossAI Tools
+        </a>
       </div>
 
       {isAuthorisedEditor && (
