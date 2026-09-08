@@ -2147,6 +2147,9 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
         <a target="_blank" href="https://acidtools.com/ai/startupwiki" className="flex items-center ml-4">
           <img src="https://acidtools.com/assets/images/badge.png" alt="Acid Tools" height="54" loading="lazy" />
         </a>
+        <a href="https://toolrain.com/item/startupwiki" target="_blank" rel="noopener noreferrer" className="flex items-center ml-4">
+          <img src="https://toolrain.com/badges/badge-listed-light.svg" alt="Listed on ToolRain" style={{ height: "60px", width: "auto" }} loading="lazy" />
+        </a>
       </div>
 
       {isAuthorisedEditor && (
