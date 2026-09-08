@@ -80,12 +80,12 @@ export default function StartupCard({ startup, onClick }: StartupCardProps) {
   return (
     <div
       onClick={onClick}
-      className="group relative flex flex-col justify-between overflow-hidden rounded-sm border border-[#e0e0d8] bg-white p-5 cursor-pointer hover:border-black transition-all duration-200"
+      className="group relative flex flex-col justify-between overflow-hidden rounded-sm border-2 border-[#e0e0d8] bg-white p-5 cursor-pointer hover:border-black hover:shadow-[4px_4px_0_#000] transition-all duration-200"
       id={`startup-card-${startup.id}`}
     >
       <div>
         {/* Company Picture Banner above company name */}
-        <div className="relative h-36 w-full overflow-hidden rounded-sm bg-neutral-100 border border-neutral-200/40 mb-4">
+        <div className="relative h-36 w-full overflow-hidden rounded-sm bg-neutral-100 border-2 border-neutral-200/40 mb-4">
           {startup.bannerImage ? (
             <img
               src={startup.bannerImage}
