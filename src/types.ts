@@ -245,4 +245,13 @@ export interface StartupSubmission {
   elevatorPitch: string;
 }
 
+export interface LaunchComment {
+  id: string;
+  launchId: string;
+  authorName: string;
+  authorEmail?: string;
+  content: string;
+  createdAt: string;
+}
+
 

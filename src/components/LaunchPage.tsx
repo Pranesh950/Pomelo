@@ -3,6 +3,8 @@ import { motion } from "motion/react";
 import { ArrowRight, ArrowUp, Check, Clock, ExternalLink, Mail, Plus, Rocket, Sparkles, Trophy } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { LaunchRecord } from "../types";
+import { auth } from "../firebase";
+import CommentSection from "./CommentSection";
 
 interface LaunchProduct {
   id: string;
@@ -112,27 +114,35 @@ function ProductLink({ product, children, className }: { product: LaunchProduct;
 }
 
 function LaunchCard({ product, rank, count, hasVoted, onVote }: { product: LaunchProduct; rank: number; count: number; hasVoted: boolean; onVote: () => void }) {
+  const isLoggedIn = !!auth.currentUser;
+  const userEmail = auth.currentUser?.email?.toLowerCase().trim();
+  const realLaunchId = product.id.replace("launch-", "");
   return (
-    <article className="group relative flex items-stretch overflow-hidden rounded-sm border-2 border-black bg-white shadow-[5px_5px_0_#111] transition-all duration-150 hover:-translate-y-1 hover:shadow-[8px_8px_0_#111] active:translate-y-0 active:shadow-[2px_2px_0_#111]">
-      <div className={`flex w-12 shrink-0 flex-col items-center border-r-2 border-black pt-4 sm:w-16 ${rank === 1 ? "bg-[#ffd43b]" : rank === 2 ? "bg-[#dcdcd3]" : rank === 3 ? "bg-[#e0a458]" : "bg-[#f1eadb]"}`}>
-        <span className="text-[11px] font-mono font-black tracking-widest text-black">#{String(rank).padStart(2, "0")}</span>
-        <span className="mt-4 text-xl grayscale transition-all group-hover:grayscale-0">{product.emoji}</span>
-      </div>
-      <ProductLink product={product} className="flex min-w-0 flex-1 gap-3 p-3.5 sm:gap-5 sm:p-4">
-        <ProductImage product={product} />
-        <div className="min-w-0 flex-1 py-0.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="truncate font-sans text-base font-bold tracking-tight text-black group-hover:underline">{product.name}</h3>
-            {rank === 1 && <span className="inline-flex items-center gap-1 rounded-sm border border-black bg-[#ffd43b] px-1.5 py-0.5 text-[8px] font-mono font-bold uppercase tracking-wider text-black shadow-[2px_2px_0_#111]"><Trophy className="h-2.5 w-2.5" /> Leader</span>}
-          </div>
-          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-gray-600">{product.pitch}</p>
-          <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[9px] font-mono uppercase tracking-wider text-gray-400">
-            <span className="max-w-[180px] truncate">{product.maker}</span><span className="text-gray-300">·</span><span>{dateLabel(product.launchDate)}</span>
-            {product.isVerified && <><span className="text-gray-300">·</span><span className="inline-flex items-center gap-1 text-emerald-700"><Check className="h-3 w-3" /> Verified</span></>}
-          </div>
+    <article className="group relative flex flex-col overflow-hidden rounded-sm border-2 border-black bg-white shadow-[5px_5px_0_#111] transition-all duration-150 hover:-translate-y-1 hover:shadow-[8px_8px_0_#111] active:translate-y-0 active:shadow-[2px_2px_0_#111]">
+      <div className="flex items-stretch">
+        <div className={`flex w-12 shrink-0 flex-col items-center border-r-2 border-black pt-4 sm:w-16 ${rank === 1 ? "bg-[#ffd43b]" : rank === 2 ? "bg-[#dcdcd3]" : rank === 3 ? "bg-[#e0a458]" : "bg-[#f1eadb]"}`}>
+          <span className="text-[11px] font-mono font-black tracking-widest text-black">#{String(rank).padStart(2, "0")}</span>
+          <span className="mt-4 text-xl grayscale transition-all group-hover:grayscale-0">{product.emoji}</span>
         </div>
-      </ProductLink>
-      <div className="flex items-center pr-3 sm:pr-4"><VoteButton product={product} count={count} hasVoted={hasVoted} onVote={onVote} /></div>
+        <ProductLink product={product} className="flex min-w-0 flex-1 gap-3 p-3.5 sm:gap-5 sm:p-4">
+          <ProductImage product={product} />
+          <div className="min-w-0 flex-1 py-0.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="truncate font-sans text-base font-bold tracking-tight text-black group-hover:underline">{product.name}</h3>
+              {rank === 1 && <span className="inline-flex items-center gap-1 rounded-sm border border-black bg-[#ffd43b] px-1.5 py-0.5 text-[8px] font-mono font-bold uppercase tracking-wider text-black shadow-[2px_2px_0_#111]"><Trophy className="h-2.5 w-2.5" /> Leader</span>}
+            </div>
+            <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-gray-600">{product.pitch}</p>
+            <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[9px] font-mono uppercase tracking-wider text-gray-400">
+              <span className="max-w-[180px] truncate">{product.maker}</span><span className="text-gray-300">·</span><span>{dateLabel(product.launchDate)}</span>
+              {product.isVerified && <><span className="text-gray-300">·</span><span className="inline-flex items-center gap-1 text-emerald-700"><Check className="h-3 w-3" /> Verified</span></>}
+            </div>
+          </div>
+        </ProductLink>
+        <div className="flex items-center pr-3 sm:pr-4"><VoteButton product={product} count={count} hasVoted={hasVoted} onVote={onVote} /></div>
+      </div>
+      <div className="border-t border-gray-100 px-4 py-2.5 sm:pl-[calc(3rem+1rem)] sm:pl-[calc(4rem+1rem)]">
+        <CommentSection launchId={realLaunchId} isLoggedIn={isLoggedIn} userEmail={userEmail} />
+      </div>
     </article>
   );
 }

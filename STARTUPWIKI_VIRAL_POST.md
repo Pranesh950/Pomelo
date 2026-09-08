@@ -40,3 +40,7 @@ What's the one thing you wish you'd known when you shipped your first project?
 
 ---
 *Built by a 15-year-old who still crashes his bike on the regular. StartupWiki — research smarter, launch faster.*
+
+<div style="margin-top: 20px; padding: 10px; background: #f0f0f0; border-radius: 4px;">
+  <a href="https://www.showmysites.com" target="_blank" rel="noopener">ShowMySites</a>
+</div>
