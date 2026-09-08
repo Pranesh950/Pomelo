@@ -1601,10 +1601,10 @@ export default function App() {
                           <div
                             key={item.id}
                             onClick={() => handleProfileNavigation('/startup/' + item.id)}
-                            className="shrink-0 w-56 group flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
+                            className="shrink-0 w-56 group flex flex-col overflow-hidden rounded-sm border-2 border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-[4px_4px_0_#000] transition-all duration-200"
                           >
                             {item.screenshotImage && (
-                              <div className="h-28 overflow-hidden bg-gray-50 border-b border-[#e0e0d8]">
+                              <div className="h-28 overflow-hidden bg-gray-50 border-b-2 border-[#e0e0d8]">
                                 <img src={item.screenshotImage} alt={item.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                               </div>
                             )}
@@ -1646,7 +1646,7 @@ export default function App() {
               {/* Elegant Header Pairings — hidden during search and category pages */}
               {!isFilterActive && !showCategory && (
                 <header className="text-center select-none mb-8">
-                  <h1 className="font-sans text-4xl font-black tracking-tight text-black md:text-5xl leading-none">
+                  <h1 className="font-sans text-4xl font-black tracking-tight text-black md:text-5xl leading-none shadow-[2px_2px_0_#e0e0d8]">
                     StartupWiki
                   </h1>
                 </header>
@@ -1655,7 +1655,7 @@ export default function App() {
               {/* Flat styled Search Input Bar — hidden on category pages */}
               {!showCategory && (
               <div className="relative mx-auto w-full max-w-xl px-4">
-                <div className="relative flex items-center bg-white border border-[#e0e0d8] focus-within:border-blackrounded-full shadow-none transition-all"
+                <div className="relative flex items-center bg-white border-2 border-[#e0e0d8] focus-within:border-black focus-within:shadow-[2px_2px_0_#000] rounded-full shadow-none transition-all"
                           >
                             <Search className="absolute left-4 h-4 w-4 text-gray-400" />
                             <input
@@ -1700,9 +1700,9 @@ export default function App() {
                           handleProfileNavigation('/startup/' + pickFrom[idx].id);
                         }
                       }}
-                      className="px-4 py-2 text-[10px] font-mono font-bold tracking-wider text-gray-500 hover:text-black hover:bg-white border border-transparent hover:border-[#e0e0d8] rounded-sm transition-all cursor-pointer"
+                      className="px-4 py-2 text-[10px] font-mono font-bold tracking-wider text-gray-500 hover:text-black hover:bg-white border-2 border-transparent hover:border-[#e0e0d8] hover:shadow-[2px_2px_0_#000] rounded-sm transition-all cursor-pointer"
                     >
-                      I'm Feeling Lucky
+                      I'm Feeling Lucky ✦
                     </button>
                   </div>
                 )}
@@ -1717,7 +1717,7 @@ export default function App() {
                       setPrefilledSubName("");
                       setIsSubmitOpen(true);
                     }}
-                    className="group flex items-center justify-center rounded-sm border border-[#e0e0d8] bg-white px-6 py-2.5 text-xs font-mono font-bold tracking-wider text-black hover:border-black hover:bg-[#f6f6ef] active:scale-[0.98] transition-all cursor-pointer"
+                    className="group flex items-center justify-center rounded-sm border-2 border-[#e0e0d8] bg-white px-6 py-2.5 text-xs font-mono font-bold tracking-wider text-black hover:border-black hover:bg-[#f6f6ef] hover:shadow-[3px_3px_0_#000] active:scale-[0.98] transition-all cursor-pointer"
                     id="submit-startup-outline-btn"
                   >
                     <span>+ Suggest Startup</span>
@@ -1732,7 +1732,7 @@ export default function App() {
                     onClick={() => { setShowApprovals(false); setShowFlags(false); setShowNoBanner(false); }}
                     className={`px-4 py-2 text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer ${
                       !showApprovals && !showFlags && !showNoBanner
-                        ? "bg-black text-white"
+                        ? "bg-black text-white shadow-[2px_2px_0_#000]"
                         : "text-gray-500 hover:text-black hover:bg-[#f6f6ef]"
                     }`}
                   >
@@ -1743,7 +1743,7 @@ export default function App() {
                     onClick={() => { setShowApprovals(true); setShowFlags(false); setShowNoBanner(false); }}
                     className={`px-4 py-2 text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer ${
                       showApprovals
-                        ? "bg-black text-white"
+                        ? "bg-black text-white shadow-[2px_2px_0_#000]"
                         : "text-gray-500 hover:text-black hover:bg-[#f6f6ef]"
                     }`}
                   >
@@ -1759,7 +1759,7 @@ export default function App() {
                     onClick={() => { setShowFlags(true); setShowApprovals(false); setShowNoBanner(false); }}
                     className={`px-4 py-2 text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer flex items-center gap-1 ${
                       showFlags
-                        ? "bg-black text-white"
+                        ? "bg-black text-white shadow-[2px_2px_0_#000]"
                         : "text-gray-500 hover:text-black hover:bg-[#f6f6ef]"
                     }`}
                   >
@@ -1776,7 +1776,7 @@ export default function App() {
                     onClick={() => { setShowNoBanner(true); setShowApprovals(false); setShowFlags(false); }}
                     className={`px-4 py-2 text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer ${
                       showNoBanner
-                        ? "bg-black text-white"
+                        ? "bg-black text-white shadow-[2px_2px_0_#000]"
                         : "text-gray-500 hover:text-black hover:bg-[#f6f6ef]"
                     }`}
                   >
@@ -2059,9 +2059,8 @@ export default function App() {
                           {[...popularStartups, ...popularStartups].map((item, index) => (
                             <div
                               key={item.id + '-' + index}
-                              onClick={() => handleProfileNavigation('/startup/' + item.id)}
-                              className="shrink-0 w-56 group relative flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
-                            >
+                              onClick={() => handleProfileNavigation('/startup/' + item.id)}                            className="shrink-0 w-56 group relative flex flex-col overflow-hidden rounded-sm border-2 border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-[4px_4px_0_#000] transition-all duration-200"
+                          >
                               <div className="p-3 flex flex-col gap-1.5">
                                 <h3 className="font-sans text-sm font-bold tracking-tight text-gray-900 group-hover:text-black transition-colors leading-tight">
                                   {item.name}
@@ -2128,8 +2127,8 @@ export default function App() {
                         onClick={(e) => { e.stopPropagation(); setActiveDropdown(activeDropdown === 'type' ? null : 'type'); }}
                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-[10px] font-mono tracking-wider uppercase font-bold border transition-all cursor-pointer ${
                           selectedType !== "All"
-                            ? "bg-black border-black text-white"
-                            : "bg-[#f6f6ef]/85 hover:bg-[#f6f6ef] border-[#e0e0d8] text-gray-500 hover:text-black"
+                            ? "bg-black border-2 border-black text-white shadow-[2px_2px_0_#000]"
+                            : "bg-[#f6f6ef]/85 hover:bg-[#f6f6ef] border-2 border-[#e0e0d8] text-gray-500 hover:text-black"
                         }`}
                       >
                         {selectedType}
@@ -2159,8 +2158,8 @@ export default function App() {
                         onClick={(e) => { e.stopPropagation(); setActiveDropdown(activeDropdown === 'industry' ? null : 'industry'); }}
                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-[10px] font-mono tracking-wider uppercase font-bold border transition-all cursor-pointer ${
                           selectedCategory !== "All"
-                            ? "bg-black border-black text-white"
-                            : "bg-[#f6f6ef]/85 hover:bg-[#f6f6ef] border-[#e0e0d8] text-gray-500 hover:text-black"
+                            ? "bg-black border-2 border-black text-white shadow-[2px_2px_0_#000]"
+                            : "bg-[#f6f6ef]/85 hover:bg-[#f6f6ef] border-2 border-[#e0e0d8] text-gray-500 hover:text-black"
                         }`}
                       >
                         {selectedCategory === "All" ? "Industry" : selectedCategory}
@@ -2190,8 +2189,8 @@ export default function App() {
                         onClick={(e) => { e.stopPropagation(); setActiveDropdown(activeDropdown === 'stage' ? null : 'stage'); }}
                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-[10px] font-mono tracking-wider uppercase font-bold border transition-all cursor-pointer ${
                           selectedSize !== "All"
-                            ? "bg-black border-black text-white"
-                            : "bg-[#f6f6ef]/85 hover:bg-[#f6f6ef] border-[#e0e0d8] text-gray-500 hover:text-black"
+                            ? "bg-black border-2 border-black text-white shadow-[2px_2px_0_#000]"
+                            : "bg-[#f6f6ef]/85 hover:bg-[#f6f6ef] border-2 border-[#e0e0d8] text-gray-500 hover:text-black"
                         }`}
                       >
                         {selectedSize === "All" ? "Stage" : selectedSize}
@@ -2324,8 +2323,7 @@ export default function App() {
                     }
                     return null;
                   })()}
-                  {isFilterActive && displayItems.length === 0 && (
-                    <div className="mx-auto max-w-md rounded-sm border border-[#e0e0d8] bg-white p-8 text-center" id="empty-state-card">
+                  {isFilterActive && displayItems.length === 0 && (                     <div className="mx-auto max-w-md rounded-sm border-2 border-[#e0e0d8] bg-white p-8 text-center shadow-[3px_3px_0_#000]" id="empty-state-card">
                       <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-sm bg-[#f6f6ef] border border-[#e0e0d8]">
                         <BookOpen className="h-4 w-4 text-gray-400" />
                       </div>
@@ -2345,7 +2343,7 @@ export default function App() {
                                 setPrefilledSubName(searchQuery);
                                 setIsSubmitOpen(true);
                               }}
-                              className="mt-5 rounded-sm bg-black hover:bg-gray-900 px-5 py-2.5 text-xs font-mono font-semibold tracking-wider text-white active:scale-95 transition-all inline-flex items-center gap-2 cursor-pointer"
+                              className="mt-5 rounded-sm bg-black hover:bg-gray-900 px-5 py-2.5 text-xs font-mono font-semibold tracking-wider text-white hover:shadow-[3px_3px_0_#000] active:scale-95 transition-all inline-flex items-center gap-2 cursor-pointer"
                             >
                               Suggest Startup "{searchQuery.toUpperCase()}"
                             </button>

@@ -662,13 +662,13 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
   };
 
   return (
-    <div className="mx-auto max-w-[860px] px-4 py-8 sm:px-6 md:py-12 bg-white text-[#1a1a1a] border border-[#e0e0d8] rounded-sm mt-6 mb-12 shadow-none" id="startup-article-view">
+    <div className="mx-auto max-w-[860px] px-4 py-8 sm:px-6 md:py-12 bg-white text-[#1a1a1a] border-2 border-[#e0e0d8] rounded-sm mt-6 mb-12 shadow-[4px_4px_0_#000]" id="startup-article-view">
 
       <div className="mb-8 flex items-center justify-between border-b border-gray-200/50 pb-4">
         <div>
           <button
             onClick={onBack}
-            className="flex items-center text-xs font-mono font-semibold tracking-wider text-gray-500 hover:text-black transition-colors focus:outline-none cursor-pointer"
+            className="flex items-center text-xs font-mono font-semibold tracking-wider text-gray-500 hover:text-black hover:shadow-[1px_1px_0_#000] transition-all focus:outline-none cursor-pointer"
             id="back-dir-btn"
           >
             {"←"} BACK TO WIKI INDEX
@@ -701,14 +701,14 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
             <div className="flex items-center gap-1.5">
               <button
                 onClick={downloadCsv}
-                className="rounded-sm border border-[#e0e0d8] bg-white px-2.5 py-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-gray-600 transition-colors hover:border-black hover:text-black"
+                className="rounded-sm border-2 border-[#e0e0d8] bg-white px-2.5 py-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-gray-600 transition-all hover:border-black hover:text-black hover:shadow-[2px_2px_0_#000]"
                 title="Download this profile as CSV"
               >
                 CSV
               </button>
               <button
                 onClick={downloadPdf}
-                className="rounded-sm border border-[#e0e0d8] bg-white px-2.5 py-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-gray-600 transition-colors hover:border-black hover:text-black"
+                className="rounded-sm border-2 border-[#e0e0d8] bg-white px-2.5 py-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-gray-600 transition-all hover:border-black hover:text-black hover:shadow-[2px_2px_0_#000]"
                 title="Print or save this profile as PDF"
               >
                 PDF
@@ -725,10 +725,10 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
                 }
                 setIsEditing(!isEditing);
               }}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm border text-[10px] font-mono font-bold tracking-wider uppercase transition-colors cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm border-2 text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer ${
                 isEditing
                   ? "bg-amber-50 border-amber-200 text-amber-700 hover:bg-amber-100"
-                  : "bg-black border-black text-white hover:bg-neutral-800"
+                  : "bg-black border-black text-white hover:bg-neutral-800 hover:shadow-[2px_2px_0_#000]"
               }`}
               id="admin-toggle-edit-btn"
             >
@@ -741,7 +741,7 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
             <button
               onClick={handleUpdate}
               disabled={updateLoading || pendingRefresh}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-[10px] font-mono font-bold tracking-wider uppercase transition-colors cursor-pointer disabled:bg-gray-100 disabled:border-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm border-2 border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 hover:shadow-[2px_2px_0_#000] text-[10px] font-mono font-bold tracking-wider uppercase transition-all cursor-pointer disabled:bg-gray-100 disabled:border-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed"
               id="admin-update-btn"
               title="Check and update stale profile fields"
             >
@@ -917,7 +917,7 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
           {(isEditing ? (editedQuickStats.length >= 6 ? editedQuickStats.slice(0, 6) : [...editedQuickStats, ...Array(6 - editedQuickStats.length).fill({ label: "", value: "", verified: false })] ) : statsList).map((stat, idx) => (
             <div
               key={idx}
-              className="bg-white border border-gray-200/40 rounded-sm p-2 flex flex-col justify-between hover:shadow-2xs transition-shadow group"
+              className="bg-white border-2 border-gray-200/40 rounded-sm p-2 flex flex-col justify-between hover:shadow-[2px_2px_0_#000] transition-shadow group"
             >
               {isEditing ? (
                 <>
@@ -992,7 +992,7 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
               onClick={() => setActiveTab(tab.key as any)}
               className={`pb-1 font-bold uppercase tracking-wider transition-colors focus:outline-none cursor-pointer border-b-2 ${
                 activeTab === tab.key
-                  ? "border-black text-black"
+                  ? "border-black text-black shadow-[0_2px_0_#000]"
                   : "border-transparent text-gray-400 hover:text-[#1a1a1a]"
               }`}
             >
@@ -2102,7 +2102,7 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
                 key={s.id}
                 href={`/startup/${s.id}`}
                 title={s.tagline || s.elevatorPitch || s.name}
-                className="inline-flex items-center gap-1.5 px-2 py-1 bg-[#f6f6ef] border border-[#e0e0d8] rounded-sm text-[11px] font-mono font-semibold text-gray-700 hover:text-black hover:border-black transition-colors duration-150"
+                className="inline-flex items-center gap-1.5 px-2 py-1 bg-[#f6f6ef] border-2 border-[#e0e0d8] rounded-sm text-[11px] font-mono font-semibold text-gray-700 hover:text-black hover:border-black hover:shadow-[2px_2px_0_#000] transition-all duration-150"
               >
                 <span className="text-[13px] leading-none">{s.logoEmoji || "🚀"}</span>
                 <span>{s.name}</span>
