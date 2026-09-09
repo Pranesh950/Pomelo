@@ -1,0 +1,517 @@
+{
+  "id": "base-power",
+  "name": "Base Power",
+  "industry": "CleanTech & Climate",
+  "tagline": "Whole-home batteries sold like a subscription — building the distributed power plant of Texas",
+  "elevatorPitch": "Base Power is an Austin-based energy company founded in 2023 by Zach Dell and Justin Bonnar that installs home batteries and sells the electricity they store as a retail power plan — fixed low rates plus automatic backup. It manufactures its own batteries in Texas, has 23,000+ installed homes, and raised a $1B Series D at a $13B valuation in August 2026 (led by Ribbit, Addition, Valor), making it one of the fastest-scaling energy startups in the US.",
+  "logoEmoji": "🔋",
+  "websiteUrl": "https://www.basepowercompany.com",
+  "foundedYear": "2023",
+  "location": "Austin, TX, United States",
+  "founders": ["Zach Dell", "Justin Bonnar"],
+  "lastUpdated": "2026-09-09T00:00:00.000Z",
+  "schemaVersion": 1,
+  "profile": {
+    "header": {
+      "logo": "🔋",
+      "name": "Base Power",
+      "tagline": "Affordable power, whole-home backup, one bundle",
+      "foundedYear": "2023",
+      "hq": "Austin, TX, United States",
+      "employeeCount": "~500-1,000 (est.)",
+      "website": "https://www.basepowercompany.com",
+      "stage": "Late Stage VC ($13B valuation, Aug 2026)"
+    },
+    "theTake": "Base Power has built the most aggressive vertical integration in home energy: it manufactures its own lithium-iron-phosphate batteries in Austin, installs them for free (or low upfront cost), and sells the customer a bundled retail electricity plan — turning tens of thousands of homes into a virtual power plant that can bid into Texas's strained grid. Valuation nearly tripled in ten months: $1B Series C at $4B (October 2025, Addition-led) to $1B Series D at $13B (August 2026, Ribbit/Addition/Valor-led). The bull case: Texas's ERCOT grid is exactly where load growth (data centers, heat, EVs) and blackouts create urgency, and distributed batteries are cheaper than peaker plants. The bear case: hardware-heavy unit economics, retail power regulation, and reliance on grid-reliability pricing that could normalize.",
+    "quickStats": [
+      { "label": "Latest Valuation", "value": "$13B (Aug 2026)", "verified": true },
+      { "label": "Last Round", "value": "$1B Series D", "verified": true },
+      { "label": "Homes Installed", "value": "23,000+ (TX & IL)", "verified": true },
+      { "label": "Total Funding", "value": "~$2.5B", "verified": false },
+      { "label": "Founded", "value": "2023 (Austin, TX)", "verified": true },
+      { "label": "2026 Revenue Projection", "value": "~$70M (Sacra est.)", "verified": false }
+    ],
+    "about": "Base Power was founded in 2023 in Austin by Zach Dell (son of Dell Technologies founder Michael Dell) and Justin Bonnar, with a simple but radical retail proposition: instead of selling homeowners an expensive battery, Base installs one for free (or at steeply reduced cost) and makes money selling the household electricity — a fixed low rate plus whole-home backup that kicks in automatically during outages. The homeowner buys power; Base owns and operates the battery fleet.\n\nThe insight is that a distributed fleet of home batteries is a power plant: during grid stress (Texas's ERCOT grid is famous for both blackouts and price spikes), Base can aggregate its fleet and respond to grid signals, earning revenue that subsidizes the customer's rate. It's cheaper than building peaker plants, faster to deploy than utility-scale batteries, and gives homeowners something no generator offers — silent, automatic, whole-home backup bundled with their power bill.\n\nWhat makes Base unusual is vertical integration: rather than reselling OEM batteries (like Tesla Powerwall installers or Enphase), it designs and manufactures its own LFP battery packs in a factory in Austin — Gen 3 in production as of 2026 — which drives down per-home costs as it scales. Deployment has compounded: 23,000+ batteries installed across Texas and Illinois, expansion into Houston and Dallas, and a stated aim to scale beyond ERCOT into other retail-choice markets. Investors have funded this aggressively: ~$2.5B total, including a $1B Series C at $4B (October 2025, led by Addition) and a $1B Series D at $13B (August 2026, led by Ribbit, Addition, and Valor Equity Partners).",
+    "latestSignal": [
+      {
+        "headline": "Texas battery startup Base Power hits $13B valuation with $1B raise",
+        "abstract": "Base Power closed a $1 billion Series D at a $13 billion post-money valuation, with a new Gen 3 battery in production in Austin, Texas.",
+        "publisher": "Energy Capital HTX / Energy-Storage.news",
+        "date": "2026-08-04",
+        "url": "https://www.energy-storage.news/base-power-raises-another-us1-billion-in-series-d-financing-for-us-residential-bess/"
+      },
+      {
+        "headline": "Base Power Raises $1 Billion Series C to Build the Future of American Power",
+        "abstract": "October 2025: $1B Series C led by Addition at a $4B post-money valuation; all major existing investors re-invested.",
+        "publisher": "Business Wire",
+        "date": "2025-10-08",
+        "url": "https://www.businesswire.com/news/home/20251008106005/en/Base-Power-Raises-%241-Billion-Series-C-to-Build-the-Future-of-American-Power"
+      },
+      {
+        "headline": "Base Power hauls in $1B for mass deployment of huge home batteries",
+        "abstract": "Canary Media coverage of the October 2025 round and in-house manufacturing strategy.",
+        "publisher": "Canary Media",
+        "date": "2025-10-09",
+        "url": "https://www.canarymedia.com/articles/batteries/base-power-hauls-1b-for-mass-deployment-of-huge-home-batteries"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2025-10-08",
+        "roundType": "Series C",
+        "amount": "$1B",
+        "leadInvestors": "Addition",
+        "valuationAtRound": "$4B",
+        "sourceUrl": "https://www.businesswire.com/news/home/20251008106005/en/Base-Power-Raises-%241-Billion-Series-C-to-Build-the-Future-of-American-Power",
+        "roundNotes": "Led by Addition; all other major investors re-investing; funds battery factory scaling."
+      },
+      {
+        "date": "2026-08-03",
+        "roundType": "Series D",
+        "amount": "$1B",
+        "leadInvestors": "Ribbit, Addition, Valor Equity Partners",
+        "valuationAtRound": "$13B",
+        "sourceUrl": "https://www.sourcery.vc/p/breaking-base-power-hits-13b-on-1b",
+        "roundNotes": "Nearly 3x valuation in 10 months; funds Gen 3 battery rollout and Texas-to-national expansion."
+      }
+    ],
+    "valuationHistory": [
+      { "round": "Series C", "valuation": "$4B", "date": "2025-10-08" },
+      { "round": "Series D", "valuation": "$13B", "date": "2026-08-03" }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "— (not disclosed)",
+      "ltvCac": "— (not disclosed)",
+      "paybackPeriod": "— (not disclosed)",
+      "arr": "~$70M revenue projected for 2026 (Sacra est.); revenue = retail electricity sales + grid services"
+    },
+    "revenueStatus": {
+      "text": "Base Power earns revenue from bundled retail electricity plans sold to homeowners (fixed-rate power + backup) and from grid services across its battery fleet. Sacra projects ~$70M revenue for 2026, contingent on scaling Gen 3 in-house battery manufacturing and expanding beyond ERCOT. The hardware (battery) is typically not sold outright — it's monetized through the energy plan.",
+      "sourced": true,
+      "source": "https://sacra.com/c/base-power/"
+    },
+    "capTableSummary": [
+      { "investor": "Zach Dell", "tier": "Founder", "notes": "Co-founder & CEO" },
+      { "investor": "Justin Bonnar", "tier": "Founder", "notes": "Co-founder" },
+      { "investor": "Addition", "tier": "Lead", "notes": "Led $1B Series C (Oct 2025); re-invested in Series D" },
+      { "investor": "Ribbit Capital", "tier": "Lead", "notes": "Co-led $1B Series D (Aug 2026)" },
+      { "investor": "Valor Equity Partners", "tier": "Lead", "notes": "Co-led $1B Series D (Aug 2026)" },
+      { "investor": "a16z (Andreessen Horowitz)", "tier": "Tier 1", "notes": "Investor across rounds" },
+      { "investor": "Thrive Capital", "tier": "Tier 1", "notes": "Investor across rounds" },
+      { "investor": "Spark Capital", "tier": "Tier 1", "notes": "Investor across rounds" }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Addition",
+        "tier": "lead",
+        "roundsParticipated": ["Series C", "Series D"],
+        "totalEstimatedCheck": "$300M+ (est.)",
+        "fundStageFocus": "Growth",
+        "profileUrl": "https://www.additionvc.com",
+        "firmDescription": "Lee Fixel's growth fund (former Tiger Global); led Base's Series C.",
+        "notablePortfolio": "Plaid, Carta, Anduril",
+        "investorType": "Venture Capital",
+        "partnerName": "Lee Fixel",
+        "firmWebsite": "https://www.additionvc.com"
+      },
+      {
+        "firmName": "Ribbit Capital",
+        "tier": "lead",
+        "roundsParticipated": ["Series D"],
+        "totalEstimatedCheck": "Undisclosed (co-led $1B round)",
+        "fundStageFocus": "Early to Growth",
+        "profileUrl": "https://www.ribbitcap.com",
+        "firmDescription": "Fintech-focused fund expanding into infrastructure-like consumer assets.",
+        "notablePortfolio": "Coinbase, Robinhood, Stripe",
+        "investorType": "Venture Capital",
+        "partnerName": "—",
+        "firmWebsite": "https://www.ribbitcap.com"
+      },
+      {
+        "firmName": "Valor Equity Partners",
+        "tier": "lead",
+        "roundsParticipated": ["Series D"],
+        "totalEstimatedCheck": "Undisclosed (co-led $1B round)",
+        "fundStageFocus": "Growth to Pre-IPO",
+        "profileUrl": "https://www.valorequity.com",
+        "firmDescription": "Chicago-based growth firm known for Tesla, SpaceX, Anduril positions.",
+        "notablePortfolio": "Tesla, SpaceX, Anduril",
+        "investorType": "Private Equity / Growth",
+        "partnerName": "Antonio Gracias",
+        "firmWebsite": "https://www.valorequity.com"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Series C (October 2025)",
+        "investors": [
+          { "name": "Addition", "role": "Lead" },
+          { "name": "Existing investors", "role": "Participant" }
+        ],
+        "roundHighlights": "$1B at $4B post-money; factory scale-up."
+      },
+      {
+        "round": "Series D (August 2026)",
+        "investors": [
+          { "name": "Ribbit", "role": "Lead" },
+          { "name": "Addition", "role": "Lead" },
+          { "name": "Valor Equity Partners", "role": "Lead" }
+        ],
+        "roundHighlights": "$1B at $13B — 3.25x step-up in 10 months on deployment traction."
+      }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "Home Battery + Retail Power Plan",
+        "description": "Free/low-cost whole-home battery bundled with fixed-rate electricity",
+        "category": "energy service",
+        "deploymentStatus": "live",
+        "longDescription": "Base's core consumer offer: Base installs a whole-home battery at no (or minimal) upfront cost, and the customer buys electricity from Base at a fixed low rate. During outages the battery takes over automatically — whole-home backup without a generator. Base earns on the energy plan and grid services, not the hardware sale.",
+        "keySpecs": "LFP chemistry, automatic switchover, fixed-rate plan, no panels/electricians hassle (Base handles install)",
+        "knownCustomers": ["Texas and Illinois homeowners"],
+        "differentiators": "Battery-as-subscription model instead of $10K+ hardware purchase"
+      },
+      {
+        "name": "Gen 3 Battery (in-house)",
+        "description": "Base's third-generation home battery, manufactured in Austin",
+        "category": "hardware",
+        "deploymentStatus": "in production (2026)",
+        "longDescription": "Base designs and manufactures its own battery packs in Austin, Texas — LFP chemistry with high capacity per unit. Gen 3, in production as of 2026, increases capacity and lowers cost per kWh, letting Base deploy bigger backup per home while keeping subscription pricing viable.",
+        "keySpecs": "LFP chemistry, Austin TX manufacturing, higher capacity per install",
+        "knownCustomers": ["Internal deployment fleet"],
+        "differentiators": "One of the only home-energy companies vertically integrated into battery manufacturing"
+      },
+      {
+        "name": "Virtual Power Plant / Grid Services",
+        "description": "Aggregated fleet response to ERCOT grid signals",
+        "category": "grid software",
+        "deploymentStatus": "live",
+        "longDescription": "Base aggregates its distributed battery fleet and offers it to the grid — responding to scarcity pricing and reliability needs (the economics that let it sell power cheaply). Effectively a distributed peaker plant that homeowners co-own via their backup battery.",
+        "keySpecs": "Fleet-level dispatch, ERCOT market participation, automatic demand response",
+        "knownCustomers": ["ERCOT market / utilities"],
+        "differentiators": "Distributed fleet scale with real-time dispatch"
+      }
+    ],
+    "platforms": [
+      {
+        "name": "Base Energy Platform",
+        "description": "Software orchestrating home batteries, retail plans, and grid participation",
+        "howItWorks": "Telemetry from every installed battery feeds a dispatch system that balances customer backup needs with grid-service opportunities, automating install scheduling, billing, and fleet optimization.",
+        "productsItPowers": ["Home Battery + Retail Power Plan", "Virtual Power Plant / Grid Services"]
+      }
+    ],
+    "pricingModel": "Consumer subscription: fixed-rate electricity plan (with the battery included) — customer pays for power, not hardware. Revenue layers: retail energy margin + grid services revenue from fleet dispatch. Optional plans for users bringing their own generation (solar).",
+    "integrationEcosystem": [
+      { "name": "ERCOT", "description": "Texas grid market participation for fleet dispatch", "integrationType": "strategic" },
+      { "name": "Oncor & Texas utilities (wires)", "description": "Interconnection for installs", "integrationType": "regulatory" },
+      { "name": "Illinois retail-choice market", "description": "First out-of-Texas expansion market", "integrationType": "strategic" },
+      { "name": "Austin factory supply chain", "description": "LFP cell supply and pack assembly", "integrationType": "strategic" }
+    ],
+    "techStack": [
+      {
+        "category": "Hardware",
+        "technologies": ["LFP battery packs (in-house)", "Inverters & power electronics", "Install kits"],
+        "plainEnglishExplanation": "Base builds its own batteries — most competitors resell someone else's."
+      },
+      {
+        "category": "Software",
+        "technologies": ["Fleet dispatch system", "Consumer app (backup + billing)", "Grid market integration"],
+        "plainEnglishExplanation": "Software that turns thousands of home batteries into one power plant."
+      },
+      {
+        "category": "Manufacturing",
+        "technologies": ["Austin TX battery factory", "Pack assembly automation"],
+        "plainEnglishExplanation": "Vertical integration drives down the cost per installed home."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "In-house Gen 3 LFP battery",
+        "description": "Purpose-built home battery manufactured in Austin",
+        "category": "Energy Hardware",
+        "keySpecs": "LFP chemistry, high capacity, consumer-safety design",
+        "differentiators": "Cost control and product iteration speed vs. OEM resellers",
+        "plainEnglishExplanation": "Owning the battery design is how Base can give it away and still make money on power."
+      },
+      {
+        "name": "Fleet dispatch & VPP software",
+        "description": "Aggregation software that bids the fleet into grid needs",
+        "category": "Grid Software",
+        "keySpecs": "Real-time dispatch, reliability event response",
+        "differentiators": "Fleet scale with homeowner-aligned economics",
+        "plainEnglishExplanation": "When Texas needs power, thousands of Base batteries respond together."
+      }
+    ],
+    "coreIP": {
+      "patents": [
+        { "title": "Battery pack and installation-system patents (pending/granted portfolio)", "status": "Portfolio (details not public)" }
+      ],
+      "proprietarySystems": [
+        "Gen 3 battery pack design",
+        "Install logistics network",
+        "Fleet dispatch software",
+        "Retail energy bundling engine"
+      ],
+      "keyClaims": [
+        "23,000+ batteries installed",
+        "$13B valuation (Aug 2026)",
+        "~$2.5B total raised",
+        "In-house battery manufacturing in Austin"
+      ],
+      "plainLanguageSummary": "The moat is the bundle: cheap power + free backup is a consumer offer nobody can match without also controlling manufacturing, installs, and grid dispatch."
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Vertically integrated home-battery manufacturing (rare in residential energy)",
+        "Fleet-level VPP dispatch tied to retail pricing"
+      ],
+      "commerciallyPositioned": [
+        "23,000+ homes installed in ~3 years",
+        "$13B valuation after back-to-back $1B rounds",
+        "Consumer offer with no upfront hardware cost",
+        "Texas-first strategy in the highest-growth grid market"
+      ],
+      "summarySentence": "Base Power is rebuilding the electric utility from the customer's wall inward — battery by battery, plan by plan."
+    },
+    "marketSize": {
+      "tam": "$300B+ (US residential electricity retail + grid storage, est.)",
+      "sam": "$40-60B (retail-choice states with backup-battery demand, est.)",
+      "som": "$3-5B (near-term Texas + adjacent ERCOT-adjacent markets, est.)"
+    },
+    "marketDrivers": [
+      { "driver": "ERCOT load growth (data centers, electrification, heat)", "impact": "Scarcity pricing and reliability needs raise fleet revenue" },
+      { "driver": "Grid reliability anxiety after Uri/winterization events", "impact": "Consumer willingness to adopt backup" },
+      { "driver": "Falling LFP cell costs", "impact": "Improves per-home economics and capacity per install" },
+      { "driver": "Retail-choice market expansion", "impact": "Base's model only works where customers can pick providers — those states are the runway" }
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Tesla (Powerwall + Electric)",
+        "type": "direct",
+        "funding": "Public (NASDAQ: TSLA)",
+        "headcount": "140,000+",
+        "keyDifferentiator": "Iconic hardware + its own retail energy arm; customer buys hardware upfront",
+        "moatSummary": "Brand, manufacturing scale, solar+battery bundle",
+        "plainLanguageMoat": "The default home battery — but at a $10K+ purchase price."
+      },
+      {
+        "name": "Enphase",
+        "type": "indirect",
+        "funding": "Public (NASDAQ: ENPH)",
+        "headcount": "3,000+",
+        "keyDifferentiator": "Microinverter-led solar+battery ecosystem sold through installers",
+        "moatSummary": "Installer network and product quality",
+        "plainLanguageMoat": "Owns the solar installer channel."
+      },
+      {
+        "name": "Sunrun",
+        "type": "indirect",
+        "funding": "Public (NASDAQ: RUN)",
+        "headcount": "10,000+",
+        "keyDifferentiator": "Solar-as-a-service leases with battery add-ons",
+        "moatSummary": "Subscribed install base and financing engine",
+        "plainLanguageMoat": "Owns the customer relationship for millions of solar homes."
+      },
+      {
+        "name": "Traditional retail power providers (TXU, Reliant)",
+        "type": "direct",
+        "funding": "Public/Corporate",
+        "headcount": "Thousands each",
+        "keyDifferentiator": "Scale in energy supply but no hardware or backup product",
+        "moatSummary": "Brand, customer base, and supply capabilities",
+        "plainLanguageMoat": "Big incumbents without a battery story."
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Unit Economics / Hardware",
+        "description": "Giving away batteries while selling electricity only pays if install costs fall and fleet revenue holds; manufacturing at scale is capital-hungry.",
+        "mitigation": "In-house Gen 3 manufacturing, fleet grid revenue, and $2.5B+ of raised capital.",
+        "severity": "high",
+        "confidence": "medium"
+      },
+      {
+        "category": "Regulatory / Retail Power",
+        "description": "Retail electricity is regulated state-by-state; Base's bundle can face rate-design and consumer-protection scrutiny, and grid-service revenue rules can change.",
+        "mitigation": "Texas-first strategy inside the friendliest retail-choice market; policy engagement as it expands.",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "Market Concentration",
+        "description": "Revenue depends heavily on ERCOT scarcity pricing and reliability events; a calm-weather stretch or market-rule change hits the model.",
+        "mitigation": "Geographic expansion (Illinois, beyond) and product diversification.",
+        "severity": "high",
+        "confidence": "medium"
+      },
+      {
+        "category": "Competition",
+        "description": "Tesla, Enphase, Sunrun, and utilities could copy the subscription-battery bundle.",
+        "mitigation": "Vertical integration + install logistics + fleet software are operationally hard to replicate quickly.",
+        "severity": "medium",
+        "confidence": "medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "Texas retail electricity market rules (PUCT)",
+        "ERCOT market participation rules",
+        "Illinois retail-choice regulations",
+        "Interconnection standards (UL, NEC)"
+      ],
+      "oversightBodies": [
+        "Public Utility Commission of Texas (PUCT)",
+        "ERCOT",
+        "Illinois Commerce Commission",
+        "State consumer-protection agencies"
+      ],
+      "pendingLegislation": [
+        "ERCOT market-design changes (firmness, ancillary services)",
+        "Grid-resilience funding programs"
+      ],
+      "notes": "Base's model depends on retail-choice markets and grid-service compensation rules; Texas is the ideal launchpad but each new state brings a new regulatory onboarding."
+    },
+    "leadership": [
+      {
+        "name": "Zach Dell",
+        "title": "Co-Founder & CEO",
+        "initials": "ZD",
+        "background": "Son of Michael Dell; founded Base Power in 2023 after earlier ventures (Landis); leads the company's consumer energy model.",
+        "linkedInUrl": "https://www.linkedin.com/in/zach-dell",
+        "tenure": "2023–present"
+      },
+      {
+        "name": "Justin Bonnar",
+        "title": "Co-Founder",
+        "initials": "JB",
+        "background": "Co-founded Base Power with Dell; operations and hardware background.",
+        "linkedInUrl": "",
+        "tenure": "2023–present"
+      }
+    ],
+    "boardOfDirectors": [
+      { "name": "Zach Dell", "title": "Co-Founder & CEO", "affiliation": "Base Power", "isInvestorSeat": false, "tenure": "2023–present" }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      { "function": "Install & Field Operations", "percentage": "~45% (est.)", "headcount": "Large field force (est.)" },
+      { "function": "Manufacturing", "percentage": "~20% (est.)", "headcount": "Austin factory (est.)" },
+      { "function": "Software & Engineering", "percentage": "~15% (est.)", "headcount": "— (est.)" },
+      { "function": "G&A / Commercial", "percentage": "~20% (est.)", "headcount": "— (est.)" }
+    ],
+    "gtmMotion": "Direct-to-consumer in Texas: install the battery fast, bundle it with a fixed-rate power plan, and let word-of-mouth plus outage events drive adoption. Fleet scale then earns grid revenue that subsidizes the consumer offer — a flywheel where every install makes the next one cheaper.",
+    "targetCustomerSegments": [
+      { "segment": "Texas homeowners (ERCOT)", "tags": ["backup anxiety", "high summer bills", "retail choice"], "segmentSize": "Millions of households" },
+      { "segment": "New-home developments", "tags": ["builder partnerships", "bulk installs"], "segmentSize": "Growing TX/IL housing stock" },
+      { "segment": "Solar households (grid-adjacent)", "tags": ["backup add-on", "self-supply plans"], "segmentSize": "Hundreds of thousands in TX" },
+      { "segment": "The grid itself (as buyer)", "tags": ["VPP", "reliability services"], "segmentSize": "ERCOT-scale demand" }
+    ],
+    "distributionChannels": [
+      { "channel": "Direct-to-consumer sales & install crews", "efficiency": "Primary channel" },
+      { "channel": "Homebuilder partnerships", "efficiency": "Efficient for bulk new-build installs" },
+      { "channel": "Outage-driven word of mouth", "efficiency": "High conversion during grid events" }
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Days-weeks (consumer install scheduling)",
+      "dealSizeRange": "$0 upfront to consumer; ~$2-3K/yr equivalent plan value (est.)",
+      "winRate": "— (not disclosed)"
+    },
+    "knownCustomers": [
+      { "name": "Texas homeowners (23,000+ installs)", "description": "Core install base across Austin, Dallas, Houston metros", "isPublic": true, "useCase": "Fixed-rate power + whole-home backup" },
+      { "name": "Illinois homeowners", "description": "First expansion market outside Texas", "isPublic": true, "useCase": "Retail-choice backup bundle" }
+    ],
+    "partnershipEcosystem": [
+      { "partner": "ERCOT / Texas grid operators", "type": "strategic", "description": "Fleet dispatch participation for reliability services", "maturity": "growing" },
+      { "partner": "Texas homebuilders", "type": "commercial", "description": "New-construction battery installs", "maturity": "growing" },
+      { "partner": "LFP cell suppliers", "type": "strategic", "description": "Cell supply for the Austin factory", "maturity": "mature" }
+    ],
+    "timeline": [
+      { "date": "2023", "event": "Company Founded", "description": "Zach Dell and Justin Bonnar found Base Power in Austin, TX.", "sourceUrl": "https://www.basepowercompany.com", "category": "Founding", "impact": "Battery-as-subscription model begins" },
+      { "date": "2024", "event": "First installs & funding", "description": "Early installs across Texas; initial venture funding rounds.", "sourceUrl": "https://sacra.com/c/base-power/", "category": "Milestone", "impact": "Proves the bundled model" },
+      { "date": "2025-10-08", "event": "$1B Series C at $4B", "description": "Addition-led round; factory scaling; all major investors re-invest.", "sourceUrl": "https://www.businesswire.com/news/home/20251008106005/en/Base-Power-Raises-%241-Billion-Series-C-to-Build-the-Future-of-American-Power", "category": "Funding", "impact": "Manufacturing scale-up" },
+      { "date": "2026", "event": "Gen 3 battery in production; 23,000+ installs", "description": "In-house Gen 3 battery enters production; installs pass 23,000 across TX and IL; expansion into Houston.", "sourceUrl": "https://valueaddvc.com/blog/base-power-valuation-2026-13b-series-d-home-battery-startup", "category": "Milestone", "impact": "Vertical integration pays off" },
+      { "date": "2026-08-03", "event": "$1B Series D at $13B", "description": "Ribbit, Addition, Valor co-lead; valuation ~3x in 10 months.", "sourceUrl": "https://www.sourcery.vc/p/breaking-base-power-hits-13b-on-1b", "category": "Funding", "impact": "Funds national expansion beyond ERCOT" }
+    ],
+    "news": [
+      {
+        "headline": "Base Power hits $13B valuation with $1B Series D",
+        "source": "Energy-Storage.news",
+        "date": "2026-08-05",
+        "summary": "$1B raise at $13B post-money; new Austin-made battery in production.",
+        "url": "https://www.energy-storage.news/base-power-raises-another-us1-billion-in-series-d-financing-for-us-residential-bess/",
+        "categories": ["Funding"],
+        "isUnverified": false,
+        "sentiment": "positive"
+      },
+      {
+        "headline": "Base Power Raises $1 Billion Series C to Build the Future of American Power",
+        "source": "Business Wire",
+        "date": "2025-10-08",
+        "summary": "Addition-led $1B Series C at $4B post-money valuation.",
+        "url": "https://www.businesswire.com/news/home/20251008106005/en/Base-Power-Raises-%241-Billion-Series-C-to-Build-the-Future-of-American-Power",
+        "categories": ["Funding"],
+        "isUnverified": false,
+        "sentiment": "positive"
+      },
+      {
+        "headline": "Base Power hauls in $1B for mass deployment of huge home batteries",
+        "source": "Canary Media",
+        "date": "2025-10-09",
+        "summary": "Coverage of the Series C and in-house manufacturing strategy.",
+        "url": "https://www.canarymedia.com/articles/batteries/base-power-hauls-1b-for-mass-deployment-of-huge-home-batteries",
+        "categories": ["Product"],
+        "isUnverified": false,
+        "sentiment": "positive"
+      }
+    ],
+    "sources": [
+      {
+        "claim": "$1B Series D at $13B post-money valuation (Aug 2026); Gen 3 battery in production",
+        "sourceName": "Energy-Storage.news",
+        "url": "https://www.energy-storage.news/base-power-raises-another-us1-billion-in-series-d-financing-for-us-residential-bess/",
+        "dateAccessed": "2026-09-09",
+        "verified": true
+      },
+      {
+        "claim": "Series D led by Ribbit, Addition, Valor Equity Partners (Aug 2026)",
+        "sourceName": "Sourcery VC",
+        "url": "https://www.sourcery.vc/p/breaking-base-power-hits-13b-on-1b",
+        "dateAccessed": "2026-09-09",
+        "verified": true
+      },
+      {
+        "claim": "$1B Series C led by Addition at $4B post-money (Oct 2025)",
+        "sourceName": "Business Wire",
+        "url": "https://www.businesswire.com/news/home/20251008106005/en/Base-Power-Raises-%241-Billion-Series-C-to-Build-the-Future-of-American-Power",
+        "dateAccessed": "2026-09-09",
+        "verified": true
+      },
+      {
+        "claim": "23,000+ home batteries installed across Texas and Illinois",
+        "sourceName": "ValueAdd VC",
+        "url": "https://valueaddvc.com/blog/base-power-valuation-2026-13b-series-d-home-battery-startup",
+        "dateAccessed": "2026-09-09",
+        "verified": true
+      },
+      {
+        "claim": "~$70M 2026 revenue projection; funding history",
+        "sourceName": "Sacra",
+        "url": "https://sacra.com/c/base-power/",
+        "dateAccessed": "2026-09-09",
+        "verified": false
+      },
+      {
+        "claim": "Founders Zach Dell (CEO) and Justin Bonnar; founded 2023; Austin HQ",
+        "sourceName": "Energy-Storage.news / company",
+        "url": "https://www.energy-storage.news/base-power-raises-us1-billion-for-residential-energy-storage-systems/",
+        "dateAccessed": "2026-09-09",
+        "verified": true
+      }
+    ],
+    "jobs": "https://www.basepowercompany.com/careers"
+  }
+}

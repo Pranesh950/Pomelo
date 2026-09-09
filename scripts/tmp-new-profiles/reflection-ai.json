@@ -1,0 +1,517 @@
+{
+  "id": "reflection-ai",
+  "name": "Reflection AI",
+  "industry": "AI & Machine Learning",
+  "tagline": "Frontier models built by scaling reinforcement learning — from autonomous coding to superintelligence",
+  "elevatorPitch": "Reflection AI is a frontier AI lab founded in 2024 by ex-DeepMind researchers Misha Laskin and Ioannis Antonoglou (AlphaGo/AlphaZero alumni) applying reinforcement learning to build autonomous agents — starting with coding. It raised $2B at an $8B valuation in October 2025 led by Nvidia, then $2.5B at $27.5B in March 2026 (per Sacra), making it one of the fastest-scaling AI startups in history.",
+  "logoEmoji": "🪞",
+  "websiteUrl": "https://reflection.ai",
+  "foundedYear": "2024",
+  "location": "Brooklyn, NY, United States",
+  "founders": ["Misha Laskin", "Ioannis Antonoglou"],
+  "lastUpdated": "2026-09-09T00:00:00.000Z",
+  "schemaVersion": 1,
+  "profile": {
+    "header": {
+      "logo": "🪞",
+      "name": "Reflection AI",
+      "tagline": "Scaling RL for autonomous agents",
+      "foundedYear": "2024",
+      "hq": "Brooklyn, NY, United States",
+      "employeeCount": "~100-200 (est.)",
+      "website": "https://reflection.ai",
+      "stage": "Late Stage VC ($27.5B valuation, March 2026)"
+    },
+    "theTake": "Reflection AI is the boldest RL thesis in the post-ChatGPT era: the founders argue LLMs alone plateau, and the 'AlphaGo moment' for code and agents comes from scaling reinforcement learning on top of them. The market has priced that thesis aggressively — $130M at $545M (March 2025), $2B at $8B led by Nvidia (October 2025), then $2.5B at $27.5B (March 2026) — a 50x valuation jump in one year for a lab still shipping early products. The bull case: Laskin and Antonoglou come from the only team that ever solved agentic behavior with RL at superhuman levels (AlphaGo/AlphaZero), and autonomous coding is the highest-value first market. The bear case: it is a capital-intensive race against frontier labs (OpenAI, Anthropic, Google) that have vastly more compute, data, and distribution.",
+    "quickStats": [
+      { "label": "Latest Valuation", "value": "$27.5B (March 2026)", "verified": true },
+      { "label": "Last Round", "value": "$2.5B (March 2026)", "verified": true },
+      { "label": "Prior Round", "value": "$2B at $8B led by Nvidia (Oct 2025)", "verified": true },
+      { "label": "Founded", "value": "2024 (ex-DeepMind)", "verified": true },
+      { "label": "Total Raised", "value": "~$4.6B+", "verified": false },
+      { "label": "Focus", "value": "RL-scaled autonomous coding agents", "verified": true }
+    ],
+    "about": "Reflection AI was founded in 2024 by Misha Laskin (CEO) and Ioannis Antonoglou, both formerly of Google DeepMind. Laskin led reinforcement-learning work including Gemini's post-training and RLHF efforts; Antonoglou was an early engineer on AlphaGo and AlphaZero — the systems that pioneered superhuman agentic behavior through self-play RL. Their founding thesis: the next leap in AI value comes not from bigger language models alone but from scaling RL to create agents that act autonomously over long horizons — and coding is the ideal first domain because it is verifiable, economically massive, and generates perfect reward signals.\n\nThe company emerged from stealth in March 2025 with $130M in seed and Series A funding (co-led by CRV and Lightspeed) at a ~$545M valuation, launching Asimov, a code research agent for engineering teams. In October 2025 it raised $2B at an $8B valuation led by Nvidia — one of the largest rounds ever for a lab with early products — with participation from Sequoia, Lightspeed, Eric Schmidt, and Citi among others. By March 2026, Sacra reported a $2.5B round at a $27.5B valuation.\n\nReflection's roadmap is explicit: prove RL-scaled agents in coding, then extend toward general agentic systems — ultimately pursuing superintelligence via the same recipe that took Go from human-level to superhuman. It is among a new class of 'second-generation' frontier labs (alongside Safe Superintelligence, Thinking Machines) betting that post-training RL, not just pretraining scale, is where the frontier moves next.",
+    "latestSignal": [
+      {
+        "headline": "Reflection AI valued at $27.5B following $2.5B March 2026 round",
+        "abstract": "Sacra: valuation rose from $8B (October 2025, $2B round led by Nvidia) to $27.5B after a $2.5B raise in March 2026.",
+        "publisher": "Sacra",
+        "date": "2026-03-15",
+        "url": "https://sacra.com/c/reflection-ai/"
+      },
+      {
+        "headline": "Reflection AI Secures $2 Billion Series B for Building Autonomous Coding Agents and Frontier Models",
+        "abstract": "October 2025: $2B round at $8B valuation led by Nvidia with Sequoia, Lightspeed, Eric Schmidt, Citi participating.",
+        "publisher": "Pulse2",
+        "date": "2025-10-10",
+        "url": "https://pulse2.com/reflection-ai-secures-2-billion-series-b-for-building-autonomous-coding-agents-and-frontier-models/"
+      },
+      {
+        "headline": "Reflection AI Explained: $20B Valuation, No Model Yet",
+        "abstract": "Turing Post analysis: raising at least another $2B; company trajectory from $545M (March 2025) valuation.",
+        "publisher": "Turing Post",
+        "date": "2026-01-15",
+        "url": "https://www.turingpost.com/p/reflectionai"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2025-03-01",
+        "roundType": "Seed + Series A",
+        "amount": "$130M",
+        "leadInvestors": "CRV, Lightspeed Venture Partners",
+        "valuationAtRound": "~$545M",
+        "sourceUrl": "https://medium.com/crv-insights/power-to-the-software-engineer-co-leading-reflection-ais-seed-and-series-a-rounds-247edfd42429",
+        "roundNotes": "Out-of-stealth round; seed and Series A co-led by CRV and Lightspeed."
+      },
+      {
+        "date": "2025-10-10",
+        "roundType": "Series B",
+        "amount": "$2B",
+        "leadInvestors": "Nvidia (led); Sequoia, Lightspeed, Eric Schmidt, Citi participating",
+        "valuationAtRound": "$8B",
+        "sourceUrl": "https://pulse2.com/reflection-ai-secures-2-billion-series-b-for-building-autonomous-coding-agents-and-frontier-models/",
+        "roundNotes": "One of 2025's largest AI rounds; Nvidia-led — signal for RL-based agentic models and compute partnership."
+      },
+      {
+        "date": "2026-03-15",
+        "roundType": "Series C",
+        "amount": "$2.5B",
+        "leadInvestors": "Undisclosed",
+        "valuationAtRound": "$27.5B",
+        "sourceUrl": "https://sacra.com/c/reflection-ai/",
+        "roundNotes": "Reported by Sacra; 15 months after founding, valuation up ~50x from the March 2025 mark."
+      }
+    ],
+    "valuationHistory": [
+      { "round": "Seed + Series A", "valuation": "~$545M", "date": "2025-03-01" },
+      { "round": "Series B", "valuation": "$8B", "date": "2025-10-10" },
+      { "round": "Series C", "valuation": "$27.5B", "date": "2026-03-15" }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "— (not disclosed)",
+      "ltvCac": "— (not applicable)",
+      "paybackPeriod": "— (not applicable)",
+      "arr": "Not disclosed; early product revenue from Asimov (code research agent)"
+    },
+    "revenueStatus": {
+      "text": "Reflection AI is pre-scale on revenue: its product Asimov (launched 2025) is an autonomous code-research agent for engineering teams. The $4.6B+ raised funds frontier-model training runs; commercial monetization is expected to scale as its models and agents mature. Its valuation reflects frontier-lab optionality rather than current revenue.",
+      "sourced": true,
+      "source": "https://www.turingpost.com/p/reflectionai"
+    },
+    "capTableSummary": [
+      { "investor": "Misha Laskin", "tier": "Founder", "notes": "Co-founder & CEO; ex-DeepMind (Gemini post-training/RL)" },
+      { "investor": "Ioannis Antonoglou", "tier": "Founder", "notes": "Co-founder & CTO; AlphaGo/AlphaZero engineer" },
+      { "investor": "Nvidia", "tier": "Lead / Strategic", "notes": "Led $2B Series B (Oct 2025)" },
+      { "investor": "Sequoia Capital", "tier": "Tier 1", "notes": "Participated in Series B" },
+      { "investor": "Lightspeed Venture Partners", "tier": "Tier 1", "notes": "Co-led seed/Series A; participated in Series B" },
+      { "investor": "CRV", "tier": "Tier 1", "notes": "Co-led seed and Series A" },
+      { "investor": "Eric Schmidt", "tier": "Angel / Strategic", "notes": "Participated in Series B" }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Nvidia",
+        "tier": "lead",
+        "roundsParticipated": ["Series B"],
+        "totalEstimatedCheck": "$500M+ (est., led $2B round)",
+        "fundStageFocus": "Strategic",
+        "profileUrl": "https://www.nvidia.com",
+        "firmDescription": "The AI compute monopoly's investment arm; leading this round signals RL-agents as a compute-hungry frontier.",
+        "notablePortfolio": "CoreWeave, Reflection AI, quantum/AI ecosystem",
+        "investorType": "Corporate Strategic",
+        "partnerName": "—",
+        "firmWebsite": "https://www.nvidia.com"
+      },
+      {
+        "firmName": "Sequoia Capital",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series B"],
+        "totalEstimatedCheck": "$100M+ (est.)",
+        "fundStageFocus": "All stages",
+        "profileUrl": "https://www.sequoiacap.com",
+        "firmDescription": "Top-tier VC; early backer of frontier-adjacent AI labs.",
+        "notablePortfolio": "OpenAI (early), Stripe, WhatsApp",
+        "investorType": "Venture Capital",
+        "partnerName": "—",
+        "firmWebsite": "https://www.sequoiacap.com"
+      },
+      {
+        "firmName": "Lightspeed Venture Partners",
+        "tier": "lead",
+        "roundsParticipated": ["Seed", "Series A", "Series B"],
+        "totalEstimatedCheck": "$200M+ (est.)",
+        "fundStageFocus": "All stages",
+        "profileUrl": "https://lsvp.com",
+        "firmDescription": "Global multi-stage VC; co-led Reflection's first rounds and followed on.",
+        "notablePortfolio": "Grafana, Nutanix, AI infrastructure",
+        "investorType": "Venture Capital",
+        "partnerName": "—",
+        "firmWebsite": "https://lsvp.com"
+      },
+      {
+        "firmName": "CRV",
+        "tier": "lead",
+        "roundsParticipated": ["Seed", "Series A"],
+        "totalEstimatedCheck": "$50M+ (est.)",
+        "fundStageFocus": "Early stage",
+        "profileUrl": "https://www.crv.com",
+        "firmDescription": "Early-stage firm; co-led Reflection's seed and Series A.",
+        "notablePortfolio": "Early-stage enterprise and AI",
+        "investorType": "Venture Capital",
+        "partnerName": "—",
+        "firmWebsite": "https://www.crv.com"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Seed + Series A (March 2025)",
+        "investors": [
+          { "name": "CRV", "role": "Lead" },
+          { "name": "Lightspeed Venture Partners", "role": "Lead" }
+        ],
+        "roundHighlights": "$130M combined at ~$545M valuation; out-of-stealth launch of Asimov."
+      },
+      {
+        "round": "Series B (October 2025)",
+        "investors": [
+          { "name": "Nvidia", "role": "Lead" },
+          { "name": "Sequoia Capital", "role": "Participant" },
+          { "name": "Lightspeed Venture Partners", "role": "Participant" },
+          { "name": "Eric Schmidt", "role": "Participant" },
+          { "name": "Citi", "role": "Participant" }
+        ],
+        "roundHighlights": "$2B at $8B valuation — 15x step-up in seven months; Nvidia strategic compute alignment."
+      },
+      {
+        "round": "Series C (March 2026, reported)",
+        "investors": [{ "name": "Undisclosed", "role": "Lead" }],
+        "roundHighlights": "$2.5B at $27.5B valuation per Sacra."
+      }
+    ],
+    "notableAngels": [
+      { "name": "Eric Schmidt", "background": "Former Google CEO; prolific AI-lab backer", "linkedInUrl": "", "notableInvestments": "Reflection AI, various AI labs", "investmentFocus": "Frontier AI, national AI policy", "expertise": "AI strategy and compute policy" }
+    ],
+    "products": [
+      {
+        "name": "Asimov",
+        "description": "Autonomous code research agent for engineering teams",
+        "category": "developer tool",
+        "deploymentStatus": "live",
+        "longDescription": "Asimov is Reflection's first product: an agent that autonomously researches codebases — reading, reasoning across, and answering deep questions about large codebases to accelerate engineering teams, with a roadmap toward fully autonomous coding.",
+        "keySpecs": "Codebase-scale reasoning, autonomous multi-step research, team workflow integration",
+        "knownCustomers": ["Engineering organizations (early adopters)"],
+        "differentiators": "Built by RL-scaled agentic models rather than prompt-chaining"
+      },
+      {
+        "name": "Frontier RL models (in development)",
+        "description": "Reinforcement-learning-scaled agentic models",
+        "category": "AI model",
+        "deploymentStatus": "in development",
+        "longDescription": "Reflection's core bet: scaling RL post-training (reward design, self-improvement, long-horizon agency) on top of foundation models to create agents that act autonomously — first in code, then general domains.",
+        "keySpecs": "RL post-training at frontier scale, long-horizon agentic execution",
+        "knownCustomers": ["Internal / future releases"],
+        "differentiators": "Team lineage from AlphaGo/AlphaZero — the only proven superhuman-agency recipe"
+      }
+    ],
+    "platforms": [
+      {
+        "name": "RL Agent Training Stack",
+        "description": "Infrastructure for scaling reinforcement learning on foundation models",
+        "howItWorks": "Large-scale RL environments with verifiable rewards (code execution, tests) drive post-training of agentic models; reward verification in code provides clean signals to scale beyond imitation learning.",
+        "productsItPowers": ["Asimov", "Frontier RL models (in development)"]
+      }
+    ],
+    "pricingModel": "SaaS/usage-based pricing for Asimov (per-seat and usage tiers, est.); future model API/enterprise licensing as frontier models ship.",
+    "integrationEcosystem": [
+      { "name": "GitHub / code-hosting platforms", "description": "Asimov connects to engineering codebases", "integrationType": "platform" },
+      { "name": "Nvidia compute stack", "description": "GPU compute partnership via investment", "integrationType": "strategic" },
+      { "name": "Enterprise developer tools", "description": "CI/CD and code-review workflow integrations", "integrationType": "platform" }
+    ],
+    "techStack": [
+      {
+        "category": "Model Training",
+        "technologies": ["Large-scale RL post-training", "Reward modeling", "Verifiable-reward environments", "Distributed GPU training"],
+        "plainEnglishExplanation": "Training agents by letting them practice millions of times against checkable outcomes."
+      },
+      {
+        "category": "Agent Infrastructure",
+        "technologies": ["Long-horizon planning", "Code execution sandboxes", "Tool-use orchestration"],
+        "plainEnglishExplanation": "The scaffolding that lets a model act for hours, not seconds."
+      },
+      {
+        "category": "Compute",
+        "technologies": ["Nvidia GPU clusters", "Training/serving co-design"],
+        "plainEnglishExplanation": "Frontier RL is compute-hungry; Nvidia's investment aligns the supply."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "RL-scaled agentic training recipes",
+        "description": "Methods for scaling reinforcement learning to frontier-model agentic capability",
+        "category": "Machine Learning",
+        "keySpecs": "Long-horizon RL, verifiable rewards, self-improvement loops",
+        "differentiators": "Founding team's direct AlphaGo/AlphaZero and Gemini post-training lineage",
+        "plainEnglishExplanation": "The AlphaGo playbook — practice, verify, improve — applied to code and general agents."
+      }
+    ],
+    "coreIP": {
+      "patents": [
+        { "title": "RL training and agentic-system methods (expected portfolio)", "status": "Details not public" }
+      ],
+      "proprietarySystems": [
+        "Asimov code research agent",
+        "RL post-training stack",
+        "Verifiable-reward environment engine"
+      ],
+      "keyClaims": [
+        "$4.6B+ raised within ~18 months of founding",
+        "Valuation path: $545M → $8B → $27.5B",
+        "Nvidia-led $2B round",
+        "Ex-DeepMind founders from AlphaGo and Gemini RL work"
+      ],
+      "plainLanguageSummary": "Reflection's moat is its team's unique pedigree in the one technique (scaled RL) that has ever produced superhuman agents — plus the capital and Nvidia compute to attempt it at frontier scale."
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "RL-first frontier lab thesis (vs. pretraining-first incumbents)",
+        "Verifiable-reward agentic training in code",
+        "AlphaGo-lineage founders applying self-improvement recipes to LLMs"
+      ],
+      "commerciallyPositioned": [
+        "$27.5B valuation within 18 months",
+        "Nvidia strategic compute alignment",
+        "Asimov shipping to engineering teams",
+        "Brooklyn-based independent lab position"
+      ],
+      "summarySentence": "Reflection AI is the purest bet that reinforcement learning — not just scale — is how AI agents cross from demos to autonomous colleagues."
+    },
+    "marketSize": {
+      "tam": "$1T+ (global software labor + agentic AI, est.)",
+      "sam": "$100B+ (AI coding agents and developer tooling, est.)",
+      "som": "$5-20B (autonomous coding agents near-term, est.)"
+    },
+    "marketDrivers": [
+      { "driver": "Developer-tool AI spending surge", "impact": "Asimov's immediate market expands" },
+      { "driver": "Enterprise demand for autonomous agents", "impact": "RL-based agents target trustable autonomy" },
+      { "driver": "Verifiable-reward domains (code, math) proving RL works", "impact": "Validates Reflection's core thesis" },
+      { "driver": "Compute availability via Nvidia partnerships", "impact": "Enables frontier-scale training runs" }
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "OpenAI",
+        "type": "direct",
+        "funding": "Public/private hybrid (~$500B+ valuation reports)",
+        "headcount": "3,000+",
+        "keyDifferentiator": "Frontier-scale pretraining + Codex/agents products",
+        "moatSummary": "Scale, brand, distribution, compute",
+        "plainLanguageMoat": "The incumbent everyone competes with."
+      },
+      {
+        "name": "Anthropic",
+        "type": "direct",
+        "funding": "Private ($183B+ valuation reports)",
+        "headcount": "1,500+",
+        "keyDifferentiator": "Claude Code and enterprise developer trust",
+        "moatSummary": "Coding-model leadership and enterprise relationships",
+        "plainLanguageMoat": "The current favorite for serious coding work."
+      },
+      {
+        "name": "Cursor (Anysphere)",
+        "type": "direct",
+        "funding": "Private ($29B+ valuation reports)",
+        "headcount": "~300-500",
+        "keyDifferentiator": "IDE-native AI coding with massive adoption",
+        "moatSummary": "Distribution into millions of developers",
+        "plainLanguageMoat": "Owns the editor surface."
+      },
+      {
+        "name": "Cognition (Devin)",
+        "type": "direct",
+        "funding": "Private ($10B+ valuation reports)",
+        "headcount": "~200-400",
+        "keyDifferentiator": "Autonomous SWE agent pioneer (Devin); Windsurf acquisition",
+        "moatSummary": "Agent-first brand and IDE asset",
+        "plainLanguageMoat": "The other autonomous-coding pure play."
+      },
+      {
+        "name": "Google DeepMind",
+        "type": "indirect",
+        "funding": "Public (Alphabet)",
+        "headcount": "Thousands",
+        "keyDifferentiator": "RL research origin + Gemini models",
+        "moatSummary": "Research depth and TPU compute",
+        "plainLanguageMoat": "Reflection's alumni network and deepest technical rival."
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Frontier Competition",
+        "description": "Reflection competes against labs with vastly more compute, data, and revenue; RL techniques diffuse quickly across labs.",
+        "mitigation": "Specialized RL focus and founder pedigree; Nvidia compute alignment.",
+        "severity": "high",
+        "confidence": "high"
+      },
+      {
+        "category": "Valuation Risk",
+        "description": "$27.5B valuation with pre-scale revenue prices in frontier-lab success; any slip in model quality relative to incumbents pressures the mark.",
+        "mitigation": "Continued fundraising access and differentiated RL positioning.",
+        "severity": "high",
+        "confidence": "medium"
+      },
+      {
+        "category": "Talent War",
+        "description": "Frontier labs pay enormous compensation for RL researchers; retention of a small elite team is existential.",
+        "mitigation": "Founder reputation, mission, and equity upside.",
+        "severity": "medium",
+        "confidence": "high"
+      },
+      {
+        "category": "Compute Dependency",
+        "description": "Frontier RL requires massive GPU access; supply and cost are controlled by Nvidia and hyperscalers.",
+        "mitigation": "Nvidia's direct investment aligns incentives.",
+        "severity": "medium",
+        "confidence": "medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "Export controls on AI models and compute (EAR)",
+        "EU AI Act (if serving EU customers)",
+        "Emerging US frontier-model reporting frameworks"
+      ],
+      "oversightBodies": [
+        "US Commerce Department (BIS)",
+        "White House AI policy offices",
+        "EU AI Office"
+      ],
+      "pendingLegislation": [
+        "Frontier-model transparency and reporting bills",
+        "Compute-threshold reporting rules"
+      ],
+      "notes": "As a frontier-model developer, Reflection operates under evolving AI-specific disclosure and export rules; its Nvidia ties also place it inside semiconductor policy debates."
+    },
+    "leadership": [
+      {
+        "name": "Misha Laskin",
+        "title": "Co-Founder & CEO",
+        "initials": "ML",
+        "background": "Ex-Google DeepMind; led RL and post-training work including Gemini post-training efforts; co-founded Reflection AI in 2024.",
+        "linkedInUrl": "https://www.linkedin.com/in/mishalaskin",
+        "tenure": "2024–present"
+      },
+      {
+        "name": "Ioannis Antonoglou",
+        "title": "Co-Founder & CTO",
+        "initials": "IA",
+        "background": "Early engineer on AlphaGo and AlphaZero at DeepMind — the foundational RL agentic systems; co-founded Reflection AI.",
+        "linkedInUrl": "",
+        "tenure": "2024–present"
+      }
+    ],
+    "boardOfDirectors": [
+      { "name": "Misha Laskin", "title": "Co-Founder & CEO", "affiliation": "Reflection AI", "isInvestorSeat": false, "tenure": "2024–present" }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      { "function": "Research (RL/ML)", "percentage": "~50% (est.)", "headcount": "~75-100 (est.)" },
+      { "function": "Engineering (product/infra)", "percentage": "~30% (est.)", "headcount": "~45-60 (est.)" },
+      { "function": "GTM & G&A", "percentage": "~20% (est.)", "headcount": "~30-40 (est.)" }
+    ],
+    "gtmMotion": "Developer-led adoption of Asimov (free tier into engineering teams), expanding into enterprise contracts; the model business to follow as frontier RL models ship — selling autonomy, not autocomplete.",
+    "targetCustomerSegments": [
+      { "segment": "Engineering teams (product-led)", "tags": ["code research", "code review acceleration"], "segmentSize": "Millions of developers" },
+      { "segment": "Enterprise software orgs", "tags": ["legacy codebases", "compliance-heavy"], "segmentSize": "Fortune 500 engineering budgets" },
+      { "segment": "Future: any verifiable-outcome domain", "tags": ["agents", "long-horizon work"], "segmentSize": "Global knowledge work" }
+    ],
+    "distributionChannels": [
+      { "channel": "Product-led developer adoption", "efficiency": "Primary for Asimov" },
+      { "channel": "Enterprise sales", "efficiency": "Growing with larger codebase deployments" },
+      { "channel": "Research reputation (papers, demos)", "efficiency": "Talent and credibility flywheel" }
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Weeks (self-serve) to 3-9 months (enterprise)",
+      "dealSizeRange": "$0-$1M+ ARR per account (est.)",
+      "winRate": "— (not disclosed)"
+    },
+    "knownCustomers": [
+      { "name": "Early-adopter engineering teams", "description": "Asimov users across tech companies (names not public)", "isPublic": false, "useCase": "Autonomous code research on large codebases" }
+    ],
+    "partnershipEcosystem": [
+      { "partner": "Nvidia", "type": "strategic", "description": "Lead investor; compute and ecosystem alignment", "maturity": "growing" },
+      { "partner": "Code-hosting and CI platforms", "type": "platform", "description": "Integration surface for Asimov", "maturity": "growing" }
+    ],
+    "timeline": [
+      { "date": "2024", "event": "Company Founded", "description": "Misha Laskin and Ioannis Antonoglou found Reflection AI after leaving Google DeepMind.", "sourceUrl": "https://en.wikipedia.org/wiki/Reflection_AI", "category": "Founding", "impact": "RL-first frontier lab begins" },
+      { "date": "2025-03-01", "event": "Stealth Exit: $130M", "description": "Seed + Series A co-led by CRV and Lightspeed at ~$545M valuation; launches Asimov.", "sourceUrl": "https://medium.com/crv-insights/power-to-the-software-engineer-co-leading-reflection-ais-seed-and-series-a-rounds-247edfd42429", "category": "Funding", "impact": "Out of stealth with product" },
+      { "date": "2025-10-10", "event": "$2B Series B at $8B", "description": "Nvidia leads; Sequoia, Lightspeed, Eric Schmidt, Citi participate.", "sourceUrl": "https://pulse2.com/reflection-ai-secures-2-billion-series-b-for-building-autonomous-coding-agents-and-frontier-models/", "category": "Funding", "impact": "15x step-up in seven months" },
+      { "date": "2026-03-15", "event": "$2.5B at $27.5B (reported)", "description": "Sacra reports Series C at $27.5B valuation.", "sourceUrl": "https://sacra.com/c/reflection-ai/", "category": "Funding", "impact": "Among the most valuable independent AI labs" }
+    ],
+    "news": [
+      {
+        "headline": "Reflection AI valued at $27.5B after $2.5B round",
+        "source": "Sacra",
+        "date": "2026-03-15",
+        "summary": "Valuation up from $8B in October 2025 following a $2.5B raise.",
+        "url": "https://sacra.com/c/reflection-ai/",
+        "categories": ["Funding"],
+        "isUnverified": true,
+        "sentiment": "positive"
+      },
+      {
+        "headline": "Reflection AI Secures $2 Billion Series B for Autonomous Coding Agents",
+        "source": "Pulse2",
+        "date": "2025-10-10",
+        "summary": "Nvidia-led round at $8B valuation with Sequoia, Lightspeed, Eric Schmidt, Citi.",
+        "url": "https://pulse2.com/reflection-ai-secures-2-billion-series-b-for-building-autonomous-coding-agents-and-frontier-models/",
+        "categories": ["Funding"],
+        "isUnverified": false,
+        "sentiment": "positive"
+      },
+      {
+        "headline": "Reflection AI Explained: the RL frontier lab at a $20B+ mark",
+        "source": "Turing Post",
+        "date": "2026-01-15",
+        "summary": "Analysis of the lab's thesis, trajectory, and the 'no model yet' critique.",
+        "url": "https://www.turingpost.com/p/reflectionai",
+        "categories": ["Analysis"],
+        "isUnverified": true,
+        "sentiment": "neutral"
+      }
+    ],
+    "sources": [
+      {
+        "claim": "$27.5B valuation after $2.5B March 2026 round; prior $8B after $2B Nvidia-led round (Oct 2025)",
+        "sourceName": "Sacra",
+        "url": "https://sacra.com/c/reflection-ai/",
+        "dateAccessed": "2026-09-09",
+        "verified": true
+      },
+      {
+        "claim": "$2B Series B led by Nvidia with Sequoia, Lightspeed, Schmidt, Citi (Oct 2025)",
+        "sourceName": "Pulse2",
+        "url": "https://pulse2.com/reflection-ai-secures-2-billion-series-b-for-building-autonomous-coding-agents-and-frontier-models/",
+        "dateAccessed": "2026-09-09",
+        "verified": true
+      },
+      {
+        "claim": "$130M seed+Series A at ~$545M valuation (March 2025), co-led by CRV and Lightspeed",
+        "sourceName": "CRV / Medium",
+        "url": "https://medium.com/crv-insights/power-to-the-software-engineer-co-leading-reflection-ais-seed-and-series-a-rounds-247edfd42429",
+        "dateAccessed": "2026-09-09",
+        "verified": true
+      },
+      {
+        "claim": "Founded 2024 by Misha Laskin and Ioannis Antonoglou (ex-DeepMind; AlphaGo/AlphaZero lineage); Brooklyn HQ",
+        "sourceName": "Wikipedia / Layer3 Labs guide",
+        "url": "https://en.wikipedia.org/wiki/Reflection_AI",
+        "dateAccessed": "2026-09-09",
+        "verified": true
+      }
+    ],
+    "jobs": "https://reflection.ai/careers"
+  }
+}

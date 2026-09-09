@@ -2536,33 +2536,30 @@ export default function App() {
       {!showAbout && !showApiDocs && !showBlog && !isLaunchRoute && !isLaunchSubmitRoute &&  (
         <footer className="w-full mt-16 pt-12 pb-8 border-t border-[#e0e0d8]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col items-center gap-6">
-              <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-4">
-                <a href="https://launch-list.org/product/startupwiki" target="_blank" rel="noopener noreferrer">
-                  <img src="https://launch-list.org/badges/svg/launch_list_badge_live.svg" alt="Launch List Badge" style={{ height: "50px" }} loading="lazy" />
-                </a>
-                <a href="https://mossai.org" title="MossAI Tools" target="_blank" rel="noopener noreferrer" className="text-[11px] font-mono text-gray-400 hover:text-black hover:underline flex items-center">
-                  MossAI Tools
-                </a>
-                <a href="https://acidtools.com/ai/startupwiki" target="_blank" rel="noopener noreferrer">
-                  <img src="https://acidtools.com/assets/images/badge.png" alt="Acid Tools" height="54" loading="lazy" />
-                </a>
-                <a href="https://toolrain.com/item/startupwiki" target="_blank" rel="noopener noreferrer">
-                  <img src="https://toolrain.com/badges/badge-listed-light.svg" alt="Listed on ToolRain" style={{ height: "60px", width: "auto" }} loading="lazy" />
-                </a>
-                <a target="_blank" href="https://goodaitools.com/ai/startupwiki">
-                  <img src="https://goodaitools.com/assets/images/badge.png" alt="Good AI Tools" height="54" loading="lazy" />
-                </a>
-                <a target="_blank" href="https://apphublist.com/products/startupwiki">
-                  <img src="https://apphublist.com/assets/images/badge.png" alt="App Hub List" height="54" loading="lazy" />
-                </a>
+<div className="flex flex-col items-center gap-6">
+                <div className="flex gap-6 text-[10px] font-mono text-gray-400">
+                  <Link to="/about" className="hover:text-black hover:underline">About</Link>
+                  <Link to="/blog" className="hover:text-black hover:underline">Blog</Link>
+                  <Link to="/api-docs" className="hover:text-black hover:underline">API</Link>
+                </div>
+                <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-4">
+                  <a href="https://launch-list.org/product/startupwiki" target="_blank" rel="noopener noreferrer">
+                    <img src="https://launch-list.org/badges/svg/launch_list_badge_live.svg" alt="Launch List Badge" style={{ height: "50px" }} loading="lazy" />
+                  </a>
+                  <a href="https://mossai.org" title="MossAI Tools" target="_blank" rel="noopener noreferrer" className="text-[11px] font-mono text-gray-400 hover:text-black hover:underline flex items-center">
+                    MossAI Tools
+                  </a>
+                  <a href="https://acidtools.com/ai/startupwiki" target="_blank" rel="noopener noreferrer">
+                    <img src="https://acidtools.com/assets/images/badge.png" alt="Acid Tools" height="54" loading="lazy" />
+                  </a>
+                  <a href="https://toolrain.com/item/startupwiki" target="_blank" rel="noopener noreferrer">
+                    <img src="https://toolrain.com/badges/badge-listed-light.svg" alt="Listed on ToolRain" style={{ height: "60px", width: "auto" }} loading="lazy" />
+                  </a>
+                  <a target="_blank" href="https://goodaitools.com/ai/startupwiki">
+                    <img src="https://goodaitools.com/assets/images/badge.png" alt="Good AI Tools" height="54" loading="lazy" />
+                  </a>
+                </div>
               </div>
-              <div className="flex gap-6 text-[10px] font-mono text-gray-400">
-                <Link to="/about" className="hover:text-black hover:underline">About</Link>
-                <Link to="/blog" className="hover:text-black hover:underline">Blog</Link>
-                <Link to="/api-docs" className="hover:text-black hover:underline">API</Link>
-              </div>
-            </div>
           </div>
         </footer>
       )}

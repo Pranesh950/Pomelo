@@ -1,0 +1,533 @@
+{
+  "id": "tenstorrent",
+  "name": "Tenstorrent",
+  "industry": "AI Infrastructure / Semiconductor",
+  "tagline": "RISC-V-based AI chips and licensed IP — the open alternative to NVIDIA and Arm",
+  "elevatorPitch": "Tenstorrent is a Santa Clara-based AI chip company led by legendary silicon architect Jim Keller (Apple A-series, AMD Zen, Tesla FSD) that builds RISC-V-based AI processors and — uniquely among chip startups — licenses its CPU and AI accelerator IP to others. It closed a $693M Series D at a ~$2.6B valuation in December 2024 (Samsung Securities, AFW Partners), was in talks for $800M more at $3.2B+ pre-money in late 2025, and drew reported interest from Intel and Qualcomm (at ~$10B) — the highest-profile bet that open RISC-V and IP licensing can break NVIDIA's grip.",
+  "logoEmoji": "⚡",
+  "websiteUrl": "https://www.tenstorrent.com",
+  "foundedYear": "2016",
+  "location": "Santa Clara, CA, United States",
+  "founders": ["Ljubisa Bajic", "Milos Trajkovic", "Ivan Hamer"],
+  "lastUpdated": "2026-09-09T00:00:00.000Z",
+  "schemaVersion": 1,
+  "profile": {
+    "header": {
+      "logo": "⚡",
+      "name": "Tenstorrent",
+      "tagline": "Open-source silicon: RISC-V CPUs and AI accelerators",
+      "foundedYear": "2016",
+      "hq": "Santa Clara, CA, United States",
+      "employeeCount": "~500-1,000 (est.)",
+      "website": "https://www.tenstorrent.com",
+      "stage": "Late Stage VC (~$2.6-3.2B valuation, 2025-2026)"
+    },
+    "theTake": "Tenstorrent is the anti-NVIDIA bet: open RISC-V instruction sets instead of CUDA's walled garden, IP licensing instead of pure chip sales, and Jim Keller — the architect behind Apple's A-series, AMD's Zen, and Tesla's FSD chip — as the credibility anchor. It closed a $693M Series D at ~$2.6B (Dec 2024), was reportedly in talks for $800M at $3.2B+ pre-money (Fidelity-led, Nov 2025), and drew reported takeover interest from Intel and Qualcomm (~$10B) in 2026. The bull case: RISC-V is the only credible open path past Arm/NVIDIA control points, and licensing scales like software. The bear case: it is fighting NVIDIA's ecosystem and Arm's incumbency simultaneously, on revenue that remains small relative to rivals, and takeover talks may signal limited standalone optionality.",
+    "quickStats": [
+      { "label": "Last Confirmed Round", "value": "$693M Series D (Dec 2024)", "verified": true },
+      { "label": "Series D Valuation", "value": "~$2.6B post-money", "verified": true },
+      { "label": "Talks (Nov 2025)", "value": "$800M at $3.2B pre-money (Fidelity-led)", "verified": false },
+      { "label": "Reported Takeover Interest", "value": "Intel, Qualcomm (~$10B reports)", "verified": false },
+      { "label": "Total Raised", "value": "~$1.2B+", "verified": false },
+      { "label": "Founded / Led By", "value": "2016; CEO Jim Keller (since 2023)", "verified": true }
+    ],
+    "about": "Tenstorrent was founded in 2016 by Ljubisa Bajic, Milos Trajkovic, and Ivan Hamer — ex-NVIDIA/AMD/Intel silicon veterans — with a thesis that AI compute needed a new architecture: scalable, open, and built around dataflow rather than GPU generalities. After early hardware iterations (Grayskull, Wormhole), the company hired Jim Keller — the most celebrated CPU architect alive (DEC Alpha, AMD K8, Apple A4/A5, AMD Zen, Tesla FSD) — as CTO in 2021, then CEO in 2023.\n\nUnder Keller, Tenstorrent sharpened into a two-sided business that no other AI chip startup runs: first, AI accelerators and systems (Wormhole, Blackhole, and the coming Flute/Quasar) built on its Tensix cores paired with open RISC-V CPUs (Ascalon); second, and distinctively, IP licensing — selling its RISC-V CPU designs and AI accelerator IP to other silicon makers, much like Arm sells designs. The licensing model monetizes R&D across the industry and seeds the RISC-V ecosystem Tenstorrent needs to displace Arm's datacenter incumbency.\n\nFunding reflects the ambition: a $693M Series D closed December 2024 at a ~$2.6B post-money valuation, led by Samsung Securities and AFW Partners, with Bezos Expeditions, LG, Fidelity and others — bringing total raised past $1.2B. In November 2025, reports described talks for $800M at a $3.2B pre-money valuation led by Fidelity Management, and by mid-2026, The Next Web and others reported Intel and Qualcomm circling the company in a potential ~$10B takeover — the ultimate validation (or exit) for the open-silicon thesis.",
+    "latestSignal": [
+      {
+        "headline": "Intel and Qualcomm circle Tenstorrent as the NVIDIA-alternative trade heats up",
+        "abstract": "Tenstorrent was in talks to raise $800M at a $3.2B pre-money valuation led by Fidelity (Nov 2025); Intel and Qualcomm reported circling for a potential acquisition (~$10B).",
+        "publisher": "The Next Web",
+        "date": "2026-05-19",
+        "url": "https://thenextweb.com/news/tenstorrent-intel-qualcomm-takeover-jim-keller-risc-v"
+      },
+      {
+        "headline": "Tenstorrent closes $693M+ of Series D funding led by Samsung Securities and AFW Partners",
+        "abstract": "Series D closed at a pre-money valuation of $2B (≈$2.6B post-money); funds AI processors, RISC-V IP, and systems.",
+        "publisher": "Tenstorrent Newsroom",
+        "date": "2024-12-02",
+        "url": "https://tenstorrent.com/en/newsroom/tenstorrent-closes-693m-of-series-d-funding-led-by-samsung-securities-and-afw-partners"
+      },
+      {
+        "headline": "Jim Keller-Led Tenstorrent Raises Another $700M For AI Chips At $2B+",
+        "abstract": "Crunchbase coverage of the December 2024 Series D and Keller's open-silicon strategy.",
+        "publisher": "Crunchbase News",
+        "date": "2024-12-02",
+        "url": "https://news.crunchbase.com/semiconductors-and-5g/tenstorrent-ai-chips-unicorn-jim-keller/"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2024-12-02",
+        "roundType": "Series D",
+        "amount": "$693M+",
+        "leadInvestors": "Samsung Securities, AFW Partners",
+        "valuationAtRound": "~$2.6B post-money ($2B pre)",
+        "sourceUrl": "https://tenstorrent.com/en/newsroom/tenstorrent-closes-693m-of-series-d-funding-led-by-samsung-securities-and-afw-partners",
+        "roundNotes": "Investors included Bezos Expeditions, LG, Fidelity; funds Blackhole/Flute silicon and RISC-V IP licensing push."
+      },
+      {
+        "date": "2025-11-01",
+        "roundType": "Series E (in talks, reported)",
+        "amount": "$800M (reported)",
+        "leadInvestors": "Fidelity Management (reported)",
+        "valuationAtRound": "$3.2B pre-money (reported)",
+        "sourceUrl": "https://thenextweb.com/news/tenstorrent-intel-qualcomm-takeover-jim-keller-risc-v",
+        "roundNotes": "Reported talks as of Nov 2025; unconfirmed whether closed."
+      }
+    ],
+    "valuationHistory": [
+      { "round": "Series D", "valuation": "~$2.6B post", "date": "2024-12-02" },
+      { "round": "Series E (talks)", "valuation": "$3.2B pre (reported)", "date": "2025-11-01" },
+      { "round": "Reported takeover interest", "valuation": "~$10B (reports)", "date": "2026-05-01" }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "— (not disclosed)",
+      "ltvCac": "— (not applicable)",
+      "paybackPeriod": "— (not applicable)",
+      "arr": "Not disclosed; revenue from chip/system sales plus IP licensing deals (e.g., LG, Japan's Rapidus ecosystem, Hyundai partnerships reported)"
+    },
+    "revenueStatus": {
+      "text": "Tenstorrent's revenue comes from two streams: AI accelerator/systems sales (Wormhole, Blackhole cards and boards for developers and OEMs) and — distinctively — IP licensing deals for its RISC-V CPU cores and AI accelerator IP (reported deals with LG and Japanese partners including Rapidus-linked programs). Figures are not disclosed; the licensing model is the strategic differentiator.",
+      "sourced": true,
+      "source": "https://thenextweb.com/news/tenstorrent-intel-qualcomm-takeover-jim-keller-risc-v"
+    },
+    "capTableSummary": [
+      { "investor": "Jim Keller", "tier": "CEO", "notes": "CEO since 2023; legendary silicon architect" },
+      { "investor": "Samsung Securities", "tier": "Lead", "notes": "Co-led $693M Series D (Dec 2024)" },
+      { "investor": "AFW Partners", "tier": "Lead", "notes": "Co-led Series D" },
+      { "investor": "Bezos Expeditions", "tier": "Tier 1", "notes": "Jeff Bezos's family office; Series D participant" },
+      { "investor": "LG (LG Electronics/LG Corp)", "tier": "Strategic", "notes": "Investor and IP-licensing partner" },
+      { "investor": "Fidelity Management", "tier": "Tier 1", "notes": "Reported lead of the $800M talks (Nov 2025)" },
+      { "investor": "Hyundai Motor Group", "tier": "Strategic", "notes": "2025 partnership/investment reports for AI chips in vehicles" }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Samsung Securities",
+        "tier": "lead",
+        "roundsParticipated": ["Series D"],
+        "totalEstimatedCheck": "$200M+ (est.)",
+        "fundStageFocus": "Growth",
+        "profileUrl": "https://www.samsungsecurities.com",
+        "firmDescription": "Korean financial group bridging Tenstorrent to Korean industrial partners.",
+        "notablePortfolio": "Semiconductors, deep tech",
+        "investorType": "Strategic Financial",
+        "partnerName": "—",
+        "firmWebsite": "https://www.samsungsecurities.com"
+      },
+      {
+        "firmName": "AFW Partners",
+        "tier": "lead",
+        "roundsParticipated": ["Series D"],
+        "totalEstimatedCheck": "$100M+ (est.)",
+        "fundStageFocus": "Growth",
+        "profileUrl": "https://www.afwpartners.com",
+        "firmDescription": "Growth fund co-leading the Series D.",
+        "notablePortfolio": "Deep tech",
+        "investorType": "Venture Capital",
+        "partnerName": "—",
+        "firmWebsite": "https://www.afwpartners.com"
+      },
+      {
+        "firmName": "Bezos Expeditions",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series D"],
+        "totalEstimatedCheck": "Undisclosed",
+        "fundStageFocus": "Personal/family office",
+        "profileUrl": "https://www.bezos expeditions.com",
+        "firmDescription": "Jeff Bezos's investment vehicle; high-signal deep-tech bets.",
+        "notablePortfolio": "Space, biotech, AI silicon",
+        "investorType": "Family Office",
+        "partnerName": "Jeff Bezos",
+        "firmWebsite": "https://www.bezosexpeditions.com"
+      },
+      {
+        "firmName": "Hyundai Motor Group",
+        "tier": "Strategic",
+        "roundsParticipated": ["2025 partnership + investment"],
+        "totalEstimatedCheck": "Undisclosed",
+        "fundStageFocus": "Strategic",
+        "profileUrl": "https://www.hyundai.com",
+        "firmDescription": "Automotive strategic investor; Tenstorrent silicon targeted for future vehicle AI.",
+        "notablePortfolio": "Mobility silicon programs",
+        "investorType": "Corporate Strategic",
+        "partnerName": "—",
+        "firmWebsite": "https://www.hyundai.com"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Series D (December 2024)",
+        "investors": [
+          { "name": "Samsung Securities", "role": "Lead" },
+          { "name": "AFW Partners", "role": "Lead" },
+          { "name": "Bezos Expeditions", "role": "Participant" },
+          { "name": "LG", "role": "Participant" },
+          { "name": "Fidelity", "role": "Participant" }
+        ],
+        "roundHighlights": "$693M+ at ~$2.6B post-money; largest round in company history."
+      },
+      {
+        "round": "Series E talks (Nov 2025, reported)",
+        "investors": [{ "name": "Fidelity Management (reported)", "role": "Lead" }],
+        "roundHighlights": "$800M at $3.2B pre-money reported; unconfirmed closure."
+      }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "Wormhole / Blackhole AI cards",
+        "description": "AI accelerator cards and boards for developers and OEMs",
+        "category": "hardware",
+        "deploymentStatus": "live",
+        "longDescription": "Tenstorrent's current-generation AI accelerators: Wormhole (n150/n300) and Blackhole (p100/p150) cards pairing Tensix vector cores with RISC-V cores, aimed at developers, edge systems, and OEMs wanting non-NVIDIA options with open software.",
+        "keySpecs": "Tensix cores + RISC-V, Ethernet-based scaling, open-source software stack",
+        "knownCustomers": ["Developers", "OEMs", "national AI programs"],
+        "differentiators": "No CUDA lock-in; fully open software and instruction set"
+      },
+      {
+        "name": "Ascalon RISC-V CPU IP",
+        "description": "High-performance RISC-V CPU core licensed to silicon makers",
+        "category": "IP licensing",
+        "deploymentStatus": "licensed (emerging)",
+        "longDescription": "Tenstorrent's flagship RISC-V server-class CPU design, offered via IP licensing — the Arm-like side of the business. Partners embed Ascalon cores in their own chips for AI, automotive, and datacenter applications.",
+        "keySpecs": "Server-class RISC-V core, multi-issue out-of-order design",
+        "knownCustomers": ["LG (reported)", "Japanese semiconductor programs", "automotive partners"],
+        "differentiators": "One of the few credible high-performance RISC-V server cores available for license"
+      },
+      {
+        "name": "Flute / Quasar (roadmap)",
+        "description": "Next-generation AI processors combining Tensix and Ascalon",
+        "category": "hardware",
+        "deploymentStatus": "in development",
+        "longDescription": "Roadmap parts integrating Tenstorrent's AI cores with its own RISC-V CPUs on-die — a full-stack alternative to GPU+CPU complexes, targeting training and inference at datacenter scale.",
+        "keySpecs": "Tensix + Ascalon integration, chiplet-based design",
+        "knownCustomers": ["Datacenter customers (future)"],
+        "differentiators": "Vertically integrated open architecture"
+      }
+    ],
+    "platforms": [
+      {
+        "name": "TT-Metalium / TT-NN software stack",
+        "description": "Open-source software for Tenstorrent hardware",
+        "howItWorks": "Fully open compiler and operator library (Metalium) and neural network library (TT-NN) letting developers program Tenstorrent silicon directly — no proprietary SDK lock-in, in deliberate contrast to CUDA.",
+        "productsItPowers": ["Wormhole / Blackhole AI cards", "Flute / Quasar (roadmap)"]
+      }
+    ],
+    "pricingModel": "Hardware sales (cards/boards/systems at developer-friendly price points) plus IP licensing: upfront license fees + per-unit royalties on Ascalon CPU cores and accelerator IP — the Arm-style recurring revenue model.",
+    "integrationEcosystem": [
+      { "name": "LG", "description": "IP licensing + investment partnership", "integrationType": "strategic" },
+      { "name": "Hyundai Motor Group", "description": "Automotive AI silicon partnership", "integrationType": "strategic" },
+      { "name": "Rapidus / Japanese ecosystem", "description": "Reported Japan manufacturing/ licensing programs", "integrationType": "strategic" },
+      { "name": "Open RISC-V ecosystem", "description": "Standard-aligned CPU IP", "integrationType": "platform" }
+    ],
+    "techStack": [
+      {
+        "category": "Silicon",
+        "technologies": ["Tensix dataflow cores", "Ascalon RISC-V CPUs", "Chiplet architectures", "GDDDR/memory optimization"],
+        "plainEnglishExplanation": "Custom AI cores plus open CPUs on one die."
+      },
+      {
+        "category": "Software",
+        "technologies": ["TT-Metalium (open compiler)", "TT-NN (NN library)", "Open-source stack"],
+        "plainEnglishExplanation": "Everything is open — the anti-CUDA stance is the product."
+      },
+      {
+        "category": "IP Licensing",
+        "technologies": ["CPU core licensing", "Accelerator IP licensing", "Partner enablement"],
+        "plainEnglishExplanation": "Others build chips with Tenstorrent brains inside."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Tensix core architecture",
+        "description": "Dataflow AI compute core optimized for matrix workloads",
+        "category": "Semiconductor Architecture",
+        "keySpecs": "Tensix + RISC-V hybrid, Ethernet scale-out",
+        "differentiators": "Scales via Ethernet rather than proprietary interconnect",
+        "plainEnglishExplanation": "AI compute built like a network, not a monolith."
+      },
+      {
+        "name": "Ascalon RISC-V core",
+        "description": "Server-class open CPU design available for license",
+        "category": "CPU IP",
+        "keySpecs": "High-performance out-of-order RISC-V",
+        "differentiators": "Among the first credible Arm-class RISC-V server cores licensable",
+        "plainEnglishExplanation": "A serious CPU you can buy the blueprints to."
+      }
+    ],
+    "coreIP": {
+      "patents": [
+        { "title": "AI accelerator architecture and RISC-V implementation patents", "status": "Granted portfolio" }
+      ],
+      "proprietarySystems": [
+        "Tensix dataflow architecture",
+        "Ascalon RISC-V core family",
+        "Open software stack (TT-Metalium/TT-NN)",
+        "IP licensing platform"
+      ],
+      "keyClaims": [
+        "$693M Series D at ~$2.6B (Dec 2024)",
+        "~$1.2B+ total raised",
+        "Reported $800M talks at $3.2B pre (Nov 2025)",
+        "Reported ~$10B takeover interest (Intel, Qualcomm)"
+      ],
+      "plainLanguageSummary": "Tenstorrent sells both the chips and the blueprints — and its blueprints (open RISC-V) are the strategic weapon against Arm and NVIDIA lock-in."
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Dataflow AI architecture with Ethernet scale-out",
+        "Server-class licensable RISC-V CPU (Ascalon)",
+        "Fully open-source software stack"
+      ],
+      "commerciallyPositioned": [
+        "Dual revenue model: hardware + IP royalties",
+        "Korean/Japanese industrial partnerships (LG, Hyundai, Rapidus ecosystem)",
+        "Jim Keller leadership as industry credibility",
+        "Acquisition interest from Intel and Qualcomm reported at ~$10B"
+      ],
+      "summarySentence": "Tenstorrent is the open-silicon insurgency: give the industry an alternative to Arm and NVIDIA by selling chips, IP, and ideology together."
+    },
+    "marketSize": {
+      "tam": "$400B+ (global AI accelerators + server CPUs by 2030, est.)",
+      "sam": "$50-100B (non-NVIDIA AI compute + licensable RISC-V IP, est.)",
+      "som": "$2-10B (near-term cards + IP deals, est.)"
+    },
+    "marketDrivers": [
+      { "driver": "AI compute demand outstripping GPU supply", "impact": "Buyers seek alternatives at any credible performance" },
+      { "driver": "Geopolitical demand for non-US/single-source compute", "impact": "Korea/Japan partnerships and sovereign AI programs" },
+      { "driver": "RISC-V maturing for datacenter", "impact": "Validates the Ascalon licensing thesis" },
+      { "driver": "Hyperscaler custom silicon trend", "impact": "IP licensing fits the build-your-own-chip wave" }
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "NVIDIA",
+        "type": "direct",
+        "funding": "Public ($3T+ market cap)",
+        "headcount": "30,000+",
+        "keyDifferentiator": "CUDA ecosystem and full-stack dominance",
+        "moatSummary": "Software moat + supply chain control",
+        "plainLanguageMoat": "The incumbent Tenstorrent exists to unseat."
+      },
+      {
+        "name": "Arm (SoftBank)",
+        "type": "direct",
+        "funding": "Public (NASDAQ: ARM)",
+        "headcount": "~8,000",
+        "keyDifferentiator": "The incumbent IP-licensing model Tenstorrent challenges with open cores",
+        "moatSummary": "Installed base and ecosystem",
+        "plainLanguageMoat": "The licensing incumbent; RISC-V's target."
+      },
+      {
+        "name": "Groq",
+        "type": "direct",
+        "funding": "Private (~$2.8B+ valuation)",
+        "headcount": "~600-1,000",
+        "keyDifferentiator": "Ultra-low-latency LPU inference; cloud-first model",
+        "moatSummary": "Deterministic low-latency inference performance",
+        "plainLanguageMoat": "Speed-obsessed inference rival."
+      },
+      {
+        "name": "Cerebras",
+        "type": "direct",
+        "funding": "Public (2025 IPO)",
+        "headcount": "~800",
+        "keyDifferentiator": "Wafer-scale engines for training/inference",
+        "moatSummary": "Extreme scale silicon",
+        "plainLanguageMoat": "Biggest chip ever as the bet."
+      },
+      {
+        "name": "SiFive",
+        "type": "indirect",
+        "funding": "Private",
+        "headcount": "~500",
+        "keyDifferentiator": "Pure RISC-V IP licensing competitor (no chip sales)",
+        "moatSummary": "First-mover RISC-V IP position",
+        "plainLanguageMoat": "The IP-only rival in RISC-V."
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Ecosystem War",
+        "description": "NVIDIA's CUDA and Arm's installed base are the two hardest moats in computing; open alternatives have failed commercially before despite technical merit.",
+        "mitigation": "IP licensing model monetizes regardless of accelerator share; geopolitical tailwinds for open silicon.",
+        "severity": "high",
+        "confidence": "medium"
+      },
+      {
+        "category": "Execution/Scale",
+        "description": "Delivering competitive datacenter silicon cycle after cycle requires billions and flawless execution against NVIDIA's cadence.",
+        "mitigation": "Jim Keller's track record; chiplet architectures reduce per-node risk.",
+        "severity": "high",
+        "confidence": "medium"
+      },
+      {
+        "category": "Capital Intensity",
+        "description": "~$1.2B raised is small next to GPU-scale capital needs; the reported Series E and possible acquisition reflect that reality.",
+        "mitigation": "Licensing revenue and strategic/industrial investors stretch capital further.",
+        "severity": "medium",
+        "confidence": "high"
+      },
+      {
+        "category": "Acquisition/Independence",
+        "description": "Reported Intel/Qualcomm interest could end the independent open-silicon experiment; integration may blunt the open thesis.",
+        "mitigation": "Keller's stated commitment to open licensing; buyer incentives to preserve the model.",
+        "severity": "medium",
+        "confidence": "low"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "US export controls on advanced AI chips (EAR)",
+        "CHIPS Act and semiconductor industrial policy",
+        "CFIUS review (given foreign strategic investors)"
+      ],
+      "oversightBodies": [
+        "US Commerce Department (BIS)",
+        "CFIUS",
+        "Korean/Japanese trade regulators (partner-side)"
+      ],
+      "pendingLegislation": [
+        "AI-diffusion export rule revisions",
+        "RISC-V-specific policy debates in Congress"
+      ],
+      "notes": "Tenstorrent sits at the intersection of semiconductor policy and geopolitics: open RISC-V has been discussed in Congress as both a US advantage and an export-control blind spot, and its foreign strategic investors draw CFIUS attention."
+    },
+    "leadership": [
+      {
+        "name": "Jim Keller",
+        "title": "CEO",
+        "initials": "JK",
+        "background": "Legendary silicon architect: DEC Alpha, AMD K8/Zen, Apple A4/A5, Tesla FSD chip; Intel CPU veteran; Tenstorrent CTO 2021-2023, CEO since 2023.",
+        "linkedInUrl": "https://www.linkedin.com/in/jim-keller",
+        "tenure": "2021–present"
+      },
+      {
+        "name": "Ljubisa Bajic",
+        "title": "Co-Founder",
+        "initials": "LB",
+        "background": "Co-founder and original CEO; ex-NVIDIA/AMD/Intel silicon architect; architected Tenstorrent's original AI core approach.",
+        "linkedInUrl": "",
+        "tenure": "2016–present"
+      },
+      {
+        "name": "Milos Trajkovic",
+        "title": "Co-Founder",
+        "initials": "MT",
+        "background": "Co-founder; silicon engineering leadership; ex-NVIDIA/AMD.",
+        "linkedInUrl": "",
+        "tenure": "2016–present"
+      }
+    ],
+    "boardOfDirectors": [
+      { "name": "Jim Keller", "title": "CEO", "affiliation": "Tenstorrent", "isInvestorSeat": false, "tenure": "2023–present" }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      { "function": "Silicon Engineering", "percentage": "~55% (est.)", "headcount": "Majority of staff (est.)" },
+      { "function": "Software Engineering", "percentage": "~20% (est.)", "headcount": "— (est.)" },
+      { "function": "IP/Business Development", "percentage": "~15% (est.)", "headcount": "— (est.)" },
+      { "function": "G&A", "percentage": "~10% (est.)", "headcount": "— (est.)" }
+    ],
+    "gtmMotion": "Two-sided: developer/OEM hardware sales at disruptive price points (cards $1K-$15K) seeding an open-software community, while enterprise BD closes IP-licensing deals with national champions (LG, Hyundai, Japanese programs) — using licensing to fund architecture development and seed the ecosystem that makes hardware credible.",
+    "targetCustomerSegments": [
+      { "segment": "AI developers/researchers (cards)", "tags": ["open source", "no CUDA", "price-performance"], "segmentSize": "Hundreds of thousands" },
+      { "segment": "Sovereign/national AI programs", "tags": ["compute independence", "non-US suppliers"], "segmentSize": "Dozens of countries" },
+      { "segment": "Chip makers seeking CPU IP", "tags": ["RISC-V", "custom silicon"], "segmentSize": "Hundreds of silicon firms" },
+      { "segment": "Automotive (Hyundai et al.)", "tags": ["vehicle AI", "long design cycles"], "segmentSize": "Global auto industry" }
+    ],
+    "distributionChannels": [
+      { "channel": "Direct hardware sales (web/distributors)", "efficiency": "Developer and OEM reach" },
+      { "channel": "IP licensing BD", "efficiency": "High-value strategic deals" },
+      { "channel": "Strategic partners (LG, Hyundai, Samsung Securities network)", "efficiency": "Industrial scale introduction" }
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Weeks (cards) to 2-4 years (IP/automotive design wins)",
+      "dealSizeRange": "$1K (card) to $100M+ (IP license programs, est.)",
+      "winRate": "— (not disclosed)"
+    },
+    "knownCustomers": [
+      { "name": "LG", "description": "Reported IP-licensing and investment partnership", "isPublic": true, "useCase": "RISC-V cores in LG silicon" },
+      { "name": "Hyundai Motor Group", "description": "2025 partnership for AI silicon in vehicles", "isPublic": true, "useCase": "Automotive AI compute" },
+      { "name": "National AI programs (various)", "description": "Reported sovereign compute engagements", "isPublic": false, "useCase": "Non-NVIDIA national AI infrastructure" }
+    ],
+    "partnershipEcosystem": [
+      { "partner": "LG", "type": "strategic", "description": "IP licensing partner and investor", "maturity": "growing" },
+      { "partner": "Hyundai Motor Group", "type": "strategic", "description": "Automotive silicon partnership", "maturity": "early" },
+      { "partner": "Samsung Securities / AFW", "type": "financial", "description": "Series D leads bridging Korean industry", "maturity": "mature" }
+    ],
+    "timeline": [
+      { "date": "2016", "event": "Company Founded", "description": "Ljubisa Bajic, Milos Trajkovic, and Ivan Hamer found Tenstorrent in Toronto/Santa Clara.", "sourceUrl": "https://en.wikipedia.org/wiki/Tenstorrent", "category": "Founding", "impact": "New AI architecture thesis begins" },
+      { "date": "2021-01-01", "event": "Jim Keller joins as CTO", "description": "Legendary architect joins, later becoming CEO in 2023.", "sourceUrl": "https://en.wikipedia.org/wiki/Tenstorrent", "category": "Leadership", "impact": "Credibility and RISC-V pivot" },
+      { "date": "2023-01-01", "event": "Keller becomes CEO", "description": "Open RISC-V + IP licensing strategy crystallizes under Keller.", "sourceUrl": "https://en.wikipedia.org/wiki/Tenstorrent", "category": "Strategy", "impact": "Dual model: chips + blueprints" },
+      { "date": "2024-12-02", "event": "$693M Series D", "description": "Samsung Securities and AFW lead; Bezos Expeditions, LG, Fidelity participate; ~$2.6B valuation.", "sourceUrl": "https://tenstorrent.com/en/newsroom/tenstorrent-closes-693m-of-series-d-funding-led-by-samsung-securities-and-afw-partners", "category": "Funding", "impact": "Funds Blackhole and IP push" },
+      { "date": "2025-11-01", "event": "$800M talks reported", "description": "Fidelity-led $800M at $3.2B pre-money reported (unconfirmed close).", "sourceUrl": "https://thenextweb.com/news/tenstorrent-intel-qualcomm-takeover-jim-keller-risc-v", "category": "Funding", "impact": "Valuation momentum" },
+      { "date": "2026-05-01", "event": "Takeover interest reported", "description": "Intel and Qualcomm reported circling at ~$10B.", "sourceUrl": "https://thenextweb.com/news/tenstorrent-intel-qualcomm-takeover-jim-keller-risc-v", "category": "M&A", "impact": "Open-silicon thesis attracts strategics" }
+    ],
+    "news": [
+      {
+        "headline": "Intel and Qualcomm circle Tenstorrent as the NVIDIA-alternative trade heats up",
+        "source": "The Next Web",
+        "date": "2026-05-19",
+        "summary": "Takeover interest at ~$10B; $800M Fidelity-led round talks at $3.2B pre.",
+        "url": "https://thenextweb.com/news/tenstorrent-intel-qualcomm-takeover-jim-keller-risc-v",
+        "categories": ["M&A", "Funding"],
+        "isUnverified": true,
+        "sentiment": "positive"
+      },
+      {
+        "headline": "Tenstorrent closes $693M+ Series D led by Samsung Securities and AFW Partners",
+        "source": "Tenstorrent",
+        "date": "2024-12-02",
+        "summary": "~$2.6B post-money valuation; Bezos Expeditions, LG, Fidelity participate.",
+        "url": "https://tenstorrent.com/en/newsroom/tenstorrent-closes-693m-of-series-d-funding-led-by-samsung-securities-and-afw-partners",
+        "categories": ["Funding"],
+        "isUnverified": false,
+        "sentiment": "positive"
+      },
+      {
+        "headline": "Jim Keller-Led Tenstorrent Raises Another $700M For AI Chips",
+        "source": "Crunchbase News",
+        "date": "2024-12-02",
+        "summary": "Coverage of the Series D and the open-silicon strategy.",
+        "url": "https://news.crunchbase.com/semiconductors-and-5g/tenstorrent-ai-chips-unicorn-jim-keller/",
+        "categories": ["Funding"],
+        "isUnverified": false,
+        "sentiment": "positive"
+      }
+    ],
+    "sources": [
+      {
+        "claim": "$693M+ Series D at ~$2.6B post-money; Samsung Securities and AFW Partners led",
+        "sourceName": "Tenstorrent Newsroom",
+        "url": "https://tenstorrent.com/en/newsroom/tenstorrent-closes-693m-of-series-d-funding-led-by-samsung-securities-and-afw-partners",
+        "dateAccessed": "2026-09-09",
+        "verified": true
+      },
+      {
+        "claim": "Talks for $800M at $3.2B pre-money (Fidelity-led, Nov 2025); Intel/Qualcomm takeover interest ~$10B",
+        "sourceName": "The Next Web",
+        "url": "https://thenextweb.com/news/tenstorrent-intel-qualcomm-takeover-jim-keller-risc-v",
+        "dateAccessed": "2026-09-09",
+        "verified": true
+      },
+      {
+        "claim": "Series D pre-money $2B; investors incl. Bezos Expeditions, LG",
+        "sourceName": "Crunchbase News",
+        "url": "https://news.crunchbase.com/semiconductors-and-5g/tenstorrent-ai-chips-unicorn-jim-keller/",
+        "dateAccessed": "2026-09-09",
+        "verified": true
+      },
+      {
+        "claim": "Founded 2016 by Ljubisa Bajic, Milos Trajkovic, Ivan Hamer; Keller CEO since 2023",
+        "sourceName": "Wikipedia / company",
+        "url": "https://en.wikipedia.org/wiki/Tenstorrent",
+        "dateAccessed": "2026-09-09",
+        "verified": true
+      }
+    ],
+    "jobs": "https://tenstorrent.com/en/careers"
+  }
+}

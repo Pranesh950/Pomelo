@@ -1,0 +1,539 @@
+{
+  "id": "world-labs",
+  "name": "World Labs",
+  "industry": "AI & Machine Learning",
+  "tagline": "Spatial intelligence — AI that understands and builds the 3D world",
+  "elevatorPitch": "World Labs is a San Francisco spatial-intelligence company founded in 2024 by Fei-Fei Li ('godmother of AI,' ImageNet creator) with Justin Johnson, Ben Mildenhall, and Christoph Lassner. It builds large world models that turn images into explorable, persistent 3D environments — its first commercial product, Marble, launched November 2025. After a $230M debut (Sept 2024) and a $1B round announced February 18, 2026 (bringing total capital to $1.23B, with AMD, Autodesk, Nvidia and Salesforce Ventures participating), it is the flagship bet that spatial intelligence is AI's next frontier.",
+  "logoEmoji": "🌍",
+  "websiteUrl": "https://www.worldlabs.ai",
+  "foundedYear": "2024",
+  "location": "San Francisco, CA, United States",
+  "founders": ["Fei-Fei Li", "Justin Johnson", "Ben Mildenhall", "Christoph Lassner"],
+  "lastUpdated": "2026-09-09T00:00:00.000Z",
+  "schemaVersion": 1,
+  "profile": {
+    "header": {
+      "logo": "🌍",
+      "name": "World Labs",
+      "tagline": "Spatial intelligence — AI that understands and builds the 3D world",
+      "foundedYear": "2024",
+      "hq": "San Francisco, CA, United States",
+      "employeeCount": "~100+ (est.)",
+      "website": "https://www.worldlabs.ai",
+      "stage": "Late Stage VC ($1B+ new round Feb 2026)"
+    },
+    "theTake": "World Labs is the highest-profile bet that the next AI frontier is 3D: large world models that perceive, generate, and let you interact with persistent, explorable 3D environments. Founded by Fei-Fei Li — whose ImageNet catalyzed deep learning — with the inventors of key 3D deep learning technology (NeRF's Ben Mildenhall, GAN-era visual synthesis leader Justin Johnson, and rendering veteran Christoph Lassner), it shipped its first commercial product (Marble) in November 2025 and raised $1B more in February 2026 with strategic investors (AMD, Autodesk, Nvidia, Salesforce Ventures) who are also distribution partners. The bull case: if AI is to act in the physical world (robots, AR, industrial design), it needs spatial understanding that 2D models lack. The bear case: 3D generation is becoming commoditized quickly, and the 'spatial intelligence' category remains undefined commercially.",
+    "quickStats": [
+      { "label": "Latest Round", "value": "$1B (Feb 2026)", "verified": true },
+      { "label": "Total Raised", "value": "$1.23B", "verified": true },
+      { "label": "Debut Round", "value": "$230M (Sept 2024)", "verified": true },
+      { "label": "First Product", "value": "Marble (Nov 2025)", "verified": true },
+      { "label": "Founded", "value": "2024", "verified": true },
+      { "label": "Strategic Backers", "value": "AMD, Autodesk, Nvidia, Salesforce Ventures", "verified": true }
+    ],
+    "about": "World Labs was founded in 2024 by Fei-Fei Li, the Stanford professor whose ImageNet dataset catalyzed the modern deep-learning era and who is often called 'the godmother of AI,' alongside three co-founders who are leaders in 3D machine learning: Justin Johnson (University of Michigan professor; generative visual modeling), Ben Mildenhall (inventor of NeRF, the breakthrough technique for photorealistic 3D reconstruction from images, ex-Google), and Christoph Lassner (rendering and Gaussian-splatting pioneer, ex-Amazon, Epic Games). The thesis: language and 2D image models are only part of intelligence — real understanding requires models that perceive, generate, and reason about 3D worlds.\n\nWorld Labs' models generate persistent, explorable 3D environments from a single image or text prompt — not flat images or short videos, but worlds you can navigate in a browser, export to standard 3D formats, and use for games, VFX, simulation, and robotics training. Its first commercial product, Marble, launched November 12, 2025 (TechCrunch), converting photos and prompts into explorable 3D worlds and downloadable meshes.\n\nCapital followed conviction: a $230M debut round (September 2024) from Radical Ventures, NEA, and angels including Andrej Karpathy and Geoffrey Hinton; a reported raising at a ~$5B valuation (Bloomberg, early 2026); then a $1B round announced February 18, 2026 — bringing total capital to $1.23B — with strategic investors AMD, Autodesk, Nvidia, and Salesforce Ventures joining, each a potential distribution channel (chips, 3D design software, robotics, enterprise software).",
+    "latestSignal": [
+      {
+        "headline": "World Labs Announces New Funding",
+        "abstract": "Company announced $1B in new funding February 18, 2026, with investors including AMD, Autodesk, and others; total capital raised reaches $1.23B.",
+        "publisher": "World Labs (company blog)",
+        "date": "2026-02-18",
+        "url": "https://www.worldlabs.ai/blog/funding-2026"
+      },
+      {
+        "headline": "Fei-Fei Li's World Labs speeds up the world model race with Marble, its first commercial product",
+        "abstract": "Marble launches as World Labs' first commercial world-model product, available via subscription with downloadable outputs.",
+        "publisher": "TechCrunch",
+        "date": "2025-11-12",
+        "url": "https://techcrunch.com/2025/11/12/fei-fei-li-s-world-labs-speeds-up-the-world-model-race-with-marble-its-first-commercial-product/"
+      },
+      {
+        "headline": "AI expert Fei-Fei Li secures $1B in funding for startup",
+        "abstract": "LinkedIn News summary of the February 2026 round with AMD and Autodesk participating.",
+        "publisher": "LinkedIn News",
+        "date": "2026-02-18",
+        "url": "https://www.linkedin.com/news/story/ai-expert-fei-fei-li-secures-1b-in-funding-for-startup-7641649/"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2024-09-16",
+        "roundType": "Seed/Series A",
+        "amount": "$230M",
+        "leadInvestors": "Radical Ventures, NEA",
+        "valuationAtRound": "~$1B (est., reported)",
+        "sourceUrl": "https://radical.vc/introducing-world-labs/",
+        "roundNotes": "Debut round; angels included Andrej Karpathy, Geoffrey Hinton, Reid Hoffman."
+      },
+      {
+        "date": "2026-02-18",
+        "roundType": "Series B",
+        "amount": "$1B",
+        "leadInvestors": "Undisclosed lead; AMD, Autodesk, Nvidia-linked, Salesforce Ventures participating",
+        "valuationAtRound": "~$5B (reported, Bloomberg)",
+        "sourceUrl": "https://www.worldlabs.ai/blog/funding-2026",
+        "roundNotes": "Brings total capital to $1.23B; strategic investors double as ecosystem partners."
+      }
+    ],
+    "valuationHistory": [
+      { "round": "Debut (Sept 2024)", "valuation": "~$1B (est.)", "date": "2024-09-16" },
+      { "round": "Series B (Feb 2026)", "valuation": "~$5B (reported)", "date": "2026-02-18" }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "— (not disclosed)",
+      "ltvCac": "— (not applicable)",
+      "paybackPeriod": "— (not applicable)",
+      "arr": "Not disclosed; early revenue from Marble subscriptions and API access"
+    },
+    "revenueStatus": {
+      "text": "World Labs launched its first commercial product, Marble, in November 2025 (subscription tiers plus API), marking the transition from pure research lab to revenue-generating company. Revenue figures are not disclosed; the $1.23B raised funds continued world-model scaling.",
+      "sourced": true,
+      "source": "https://techcrunch.com/2025/11/12/fei-fei-li-s-world-labs-speeds-up-the-world-model-race-with-marble-its-first-commercial-product/"
+    },
+    "capTableSummary": [
+      { "investor": "Fei-Fei Li", "tier": "Founder", "notes": "Co-founder & CEO; Stanford HAI co-director" },
+      { "investor": "Radical Ventures", "tier": "Tier 1", "notes": "Debut round lead (Toronto-based AI-focused VC)" },
+      { "investor": "NEA", "tier": "Tier 1", "notes": "Debut round lead" },
+      { "investor": "AMD Ventures", "tier": "Strategic", "notes": "Participated in Feb 2026 $1B round" },
+      { "investor": "Autodesk", "tier": "Strategic", "description": "3D design software leader; distribution and integration partner", "notes": "Participated in Feb 2026 round" },
+      { "investor": "Salesforce Ventures", "tier": "Strategic", "notes": "Participated in Feb 2026 round" },
+      { "investor": "Andrej Karpathy (angel)", "tier": "Angel", "notes": "Ex-Tesla AI director, OpenAI founding member" },
+      { "investor": "Geoffrey Hinton (angel)", "tier": "Angel", "notes": "Turing Award winner; early angel" }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Radical Ventures",
+        "tier": "lead",
+        "roundsParticipated": ["Debut (Sept 2024)"],
+        "totalEstimatedCheck": "$50M+ (est.)",
+        "fundStageFocus": "AI-native VC",
+        "profileUrl": "https://www.radical.vc",
+        "firmDescription": "Toronto-based AI-focused VC; Fei-Fei Li is an operating partner there, making World Labs a natural lead.",
+        "notablePortfolio": "Cohere, World Labs",
+        "investorType": "Venture Capital",
+        "partnerName": "—",
+        "firmWebsite": "https://www.radical.vc"
+      },
+      {
+        "firmName": "NEA",
+        "tier": "lead",
+        "roundsParticipated": ["Debut (Sept 2024)"],
+        "totalEstimatedCheck": "$50M+ (est.)",
+        "fundStageFocus": "All stages",
+        "profileUrl": "https://www.nea.com",
+        "firmDescription": "One of the largest VCs by AUM; co-led the debut round.",
+        "notablePortfolio": "Multi-decade, multi-stage portfolio",
+        "investorType": "Venture Capital",
+        "partnerName": "—",
+        "firmWebsite": "https://www.nea.com"
+      },
+      {
+        "firmName": "AMD Ventures",
+        "tier": "Strategic",
+        "roundsParticipated": ["Series B (Feb 2026)"],
+        "totalExpectedCheck": "Undisclosed",
+        "totalEstimatedCheck": "Undisclosed",
+        "fundStageFocus": "Strategic",
+        "profileUrl": "https://www.amd.com",
+        "firmDescription": "AMD's strategic arm; pairs World Labs' models with GPU/accelerator roadmap.",
+        "notablePortfolio": "AI ecosystem investments",
+        "investorType": "Corporate Strategic",
+        "partnerName": "—",
+        "firmWebsite": "https://www.amd.com"
+      },
+      {
+        "firmName": "Autodesk",
+        "tier": "Strategic",
+        "roundsParticipated": ["Series B (Feb 2026)"],
+        "totalEstimatedCheck": "Undisclosed (CEO Andrew Anagnost announced Feb 2026)",
+        "fundStageFocus": "Strategic",
+        "profileUrl": "https://www.autodesk.com",
+        "firmDescription": "3D design software leader (Maya, AutoCAD); both investor and distribution/integration partner for generative 3D.",
+        "notablePortfolio": "AEC and media/entertainment ecosystem",
+        "investorType": "Corporate Strategic",
+        "partnerName": "Andrew Anagnost (CEO announced the investment)",
+        "firmWebsite": "https://www.autodesk.com"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Debut (September 2024)",
+        "investors": [
+          { "name": "Radical Ventures", "role": "Lead" },
+          { "name": "NEA", "role": "Lead" }
+        ],
+        "roundHighlights": "$230M at ~$1B reported valuation; angels including Karpathy and Hinton."
+      },
+      {
+        "round": "Series B (February 2026)",
+        "investors": [
+          { "name": "AMD", "role": "Participant" },
+          { "name": "Autodesk", "role": "Participant" },
+          { "name": "Salesforce Ventures", "role": "Participant" }
+        ],
+        "roundHighlights": "$1B round bringing total to $1.23B; strategic investors with distribution potential."
+      }
+    ],
+    "notableAngels": [
+      { "name": "Andrej Karpathy", "background": "Ex-Tesla AI director; OpenAI founding member", "linkedInUrl": "", "notableInvestments": "World Labs (early angel)", "investmentFocus": "Frontier AI", "expertise": "Deep learning, vision" },
+      { "name": "Geoffrey Hinton", "background": "Turing Award winner; deep learning pioneer", "linkedInUrl": "", "notableInvestments": "World Labs (early angel)", "investmentFocus": "Foundational AI research", "expertise": "Neural networks" },
+      { "name": "Reid Hoffman", "background": "LinkedIn co-founder; Greylock partner", "linkedInUrl": "", "notableInvestments": "World Labs (early angel)", "investmentFocus": "AI and networks", "expertise": "Consumer internet, AI policy" }
+    ],
+    "products": [
+      {
+        "name": "Marble",
+        "description": "First commercial world model — generate explorable 3D worlds from images or text",
+        "category": "generative 3D",
+        "deploymentStatus": "live (Nov 2025)",
+        "longDescription": "Marble converts a single photo or text prompt into a persistent, explorable 3D world in the browser — with downloadable meshes (Gaussian splats, meshes) for game engines, VFX, and simulation. It's the first commercial product built on World Labs' large world models.",
+        "keySpecs": "Image/text-to-3D world generation, persistent navigation, export to standard formats",
+        "knownCustomers": ["Game studios", "VFX teams", "creative professionals"],
+        "differentiators": "Persistent 3D worlds rather than single-frame generation"
+      },
+      {
+        "name": "Large World Models (LWMs)",
+        "description": "Foundation models for 3D perception, generation, and interaction",
+        "category": "AI model",
+        "deploymentStatus": "research/development",
+        "longDescription": "World Labs' core research product: foundation models that understand scenes as 3D — inferring geometry, physics, and spatial relationships — enabling simulation-ready environments for robotics, AR, and industrial design.",
+        "keySpecs": "3D-consistent generation, geometry-aware inference, action-conditioned prediction (roadmap)",
+        "knownCustomers": ["Research community", "future enterprise customers"],
+        "differentiators": "Founded by the inventors of key 3D deep learning techniques (NeRF et al.)"
+      },
+      {
+        "name": "Robotics & Simulation Integration (roadmap)",
+        "description": "World models as training environments for embodied AI",
+        "category": "simulation",
+        "deploymentStatus": "roadmap",
+        "longDescription": "World Labs' models aim to become the training environments where robots and embodied agents learn — generated worlds that simulate the physical world well enough to transfer skills. Strategic investors (Nvidia, AMD) align with this roadmap.",
+        "keySpecs": "Sim-ready world generation, physics plausibility, action conditioning",
+        "knownCustomers": ["Robotics companies (future)"],
+        "differentiators": "Fei-Fei Li's robotics background (BEHAVIOR benchmark) anchors this direction"
+      }
+    ],
+    "platforms": [
+      {
+        "name": "World Model Platform",
+        "description": "Foundation models + generation pipeline for persistent 3D environments",
+        "howItWorks": "Models infer 3D structure from images/text, generate geometry and appearance, and render navigable environments — exported to engines or used via API/browser.",
+        "productsItPowers": ["Marble", "LWMs", "Robotics & Simulation Integration (roadmap)"]
+      }
+    ],
+    "pricingModel": "Marble: subscription tiers (free tier + paid tiers, est.) and API access; future enterprise licensing for world models in simulation/design workflows.",
+    "integrationEcosystem": [
+      { "name": "Game engines (Unity, Unreal)", "description": "Export paths for generated worlds", "integrationType": "platform" },
+      { "name": "Autodesk tools", "description": "Strategic partner for design workflows", "integrationType": "strategic" },
+      { "name": "AMD/Nvidia GPU ecosystems", "description": "Compute partners via strategic investments", "integrationType": "strategic" },
+      { "name": "Robotics simulators", "description": "Future training-environment integrations", "integrationType": "platform" }
+    ],
+    "techStack": [
+      {
+        "category": "World Models",
+        "technologies": ["3D-aware diffusion/autoregressive models", "Gaussian splatting", "NeRF-lineage techniques", "Geometry estimation"],
+        "plainEnglishExplanation": "Models that don't just draw a picture of a place — they build the place."
+      },
+      {
+        "category": "Rendering & Export",
+        "technologies": ["Real-time neural rendering", "Mesh/splat export", "Browser navigation"],
+        "plainEnglishExplanation": "Making generated worlds usable in the tools creators already use."
+      },
+      {
+        "category": "Compute",
+        "technologies": ["GPU training clusters", "Inference optimization"],
+        "plainEnglishExplanation": "3D generation is compute-heavy; strategic GPU partners matter."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Large World Models (LWMs)",
+        "description": "Foundation models generating persistent, explorable 3D environments",
+        "category": "Generative AI",
+        "keySpecs": "3D consistency, persistence, navigability",
+        "differentiators": "Team invented core techniques (NeRF) and commercialized first (Marble)",
+        "plainEnglishExplanation": "The AI doesn't make a picture of a room — it makes the room."
+      }
+    ],
+    "coreIP": {
+      "patents": [
+        { "title": "3D generation and world-model patents (portfolio)", "status": "Pending/granted (details not public)" }
+      ],
+      "proprietarySystems": [
+        "LWM architecture and training pipeline",
+        "Marble generation/export stack",
+        "3D scene-understanding models"
+      ],
+      "keyClaims": [
+        "$1.23B total capital",
+        "First commercial world model product (Marble, Nov 2025)",
+        "Founding team includes NeRF inventor and ImageNet creator",
+        "Strategic investors: AMD, Autodesk, Salesforce Ventures (+Nvidia-linked)"
+      ],
+      "plainLanguageSummary": "The moat is the team: the people who invented 3D deep learning's core techniques, led by the person who kickstarted modern AI — plus first-mover commercialization."
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Persistent 3D world generation (vs. single-frame or short-video models)",
+        "NeRF/Gaussian-splatting lineage in one founding team",
+        "Action-conditioned world models roadmap for robotics"
+      ],
+      "commerciallyPositioned": [
+        "Marble shipping since Nov 2025",
+        "$1.23B raised; strategic ecosystem investors",
+        "Design/gaming/VFX demand is immediate and paying",
+        "Fei-Fei Li's credibility attracts both talent and customers"
+      ],
+      "summarySentence": "World Labs is turning 'AI that sees' into 'AI that builds' — and selling the builder's output today."
+    },
+    "marketSize": {
+      "tam": "$500B+ (global creative software + simulation + spatial computing, est.)",
+      "sam": "$50-100B (3D content creation and simulation markets, est.)",
+      "som": "$1-5B (near-term generative 3D subscriptions and API, est.)"
+    },
+    "marketDrivers": [
+      { "driver": "Explosive demand for 3D content (games, film, AR/VR)", "impact": "Direct Marble demand" },
+      { "driver": "Simulation for robotics/embodied AI", "impact": "World models become training infrastructure" },
+      { "driver": "Spatial computing platforms (Vision Pro, Quest)", "impact": "New surface for 3D content consumption" },
+      { "driver": "Generative AI budget shifting to spatial/embodied", "impact": "Category expansion" }
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Google (Genie/Veo/NeRF teams)",
+        "type": "direct",
+        "funding": "Public (Alphabet)",
+        "headcount": "Thousands (relevant teams)",
+        "keyDifferentiator": "Genie interactive world models; DeepMind research depth",
+        "moatSummary": "Research scale and compute",
+        "plainLanguageMoat": "The research incumbent with the most-cited world-model papers."
+      },
+      {
+        "name": "Decart ( Oasis / world models)",
+        "type": "direct",
+        "funding": "Private (~$3B+ valuation reports)",
+        "headcount": "~100",
+        "keyDifferentiator": "Real-time world-model demos (Oasis/Minecraft-like)",
+        "moatSummary": "Speed of iteration and virality",
+        "plainLanguageMoat": "The fast-moving rival with viral demos."
+      },
+      {
+        "name": "Odyssey (visual AI)",
+        "type": "direct",
+        "funding": "Private",
+        "headcount": "~50",
+        "keyDifferentiator": "Hollywood-grade visual world capture/generation",
+        "moatSummary": "Film-industry positioning",
+        "plainLanguageMoat": "Cinematic focus."
+      },
+      {
+        "name": "Niantic Spatial",
+        "type": "indirect",
+        "funding": "Private (spun out of Niantic)",
+        "headcount": "Hundreds",
+        "keyDifferentiator": "Real-world 3D mapping (VPS) at planetary scale",
+        "moatSummary": "Geospatial data moat",
+        "plainLanguageMoat": "Owns real-world scan data, not generated worlds."
+      },
+      {
+        "name": "Unity / Unreal (engine incumbents)",
+        "type": "indirect",
+        "funding": "Public",
+        "headcount": "Thousands",
+        "keyDifferentiator": "Where 3D content is consumed/created today",
+        "moatSummary": "Toolchain lock-in",
+        "plainLanguageMoat": "World Labs' output lands in their pipelines — partners, not rivals (yet)."
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Category Definition",
+        "description": "'Spatial intelligence' as a commercial category is unproven; enterprises may buy 3D generation point solutions rather than a platform thesis.",
+        "mitigation": "Marble monetizes creatives today while the larger thesis matures.",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "Commoditization",
+        "description": "3D generation is improving rapidly across labs (Google, Decart, startups); differentiation may compress quickly.",
+        "mitigation": "Founding-team technical depth and persistence/navigation focus.",
+        "severity": "high",
+        "confidence": "medium"
+      },
+      {
+        "category": "Compute Cost",
+        "description": "World-model training and inference are compute-intensive; margins depend on efficiency gains.",
+        "mitigation": "Strategic GPU investors (AMD) and inference optimization.",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "Robotics Timeline",
+        "description": "The robotics-training-environment market is real but early; over-reliance on that future demand is risky.",
+        "mitigation": "Near-term creative-market revenue while robotics matures.",
+        "severity": "medium",
+        "confidence": "low"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "Copyright/IP frameworks for AI-generated 3D content",
+        "Data provenance requirements (training data disclosure)",
+        "Export controls (minimal for creative software)"
+      ],
+      "oversightBodies": [
+        "US Copyright Office (AI-generated works)",
+        "FTC (consumer claims)"
+      ],
+      "pendingLegislation": [
+        "AI training-data transparency rules",
+        "Synthetic-media labeling requirements"
+      ],
+      "notes": "World Labs' regulatory exposure is lighter than frontier-LLM labs — creative tooling raises IP questions more than safety ones."
+    },
+    "leadership": [
+      {
+        "name": "Fei-Fei Li",
+        "title": "Co-Founder & CEO",
+        "initials": "FL",
+        "background": "Stanford professor; creator of ImageNet; co-director of Stanford HAI; author of 'The Worlds I See'; called 'the godmother of AI.'",
+        "linkedInUrl": "https://www.linkedin.com/in/fei-fei-li",
+        "tenure": "2024–present"
+      },
+      {
+        "name": "Justin Johnson",
+        "title": "Co-Founder",
+        "initials": "JJ",
+        "background": "University of Michigan professor; leader in generative visual modeling (GANs to world models).",
+        "linkedInUrl": "",
+        "tenure": "2024–present"
+      },
+      {
+        "name": "Ben Mildenhall",
+        "title": "Co-Founder",
+        "initials": "BM",
+        "background": "Inventor of NeRF while at Google Research; the breakthrough in photorealistic 3D reconstruction from images.",
+        "linkedInUrl": "",
+        "tenure": "2024–present"
+      },
+      {
+        "name": "Christoph Lassner",
+        "title": "Co-Founder",
+        "initials": "CL",
+        "background": "Rendering pioneer (EDUS2, Gaussian splatting research); ex-Amazon, Epic Games; leads real-time rendering direction.",
+        "linkedInUrl": "",
+        "tenure": "2024–present"
+      }
+    ],
+    "boardOfDirectors": [
+      { "name": "Fei-Fei Li", "title": "Co-Founder & CEO", "affiliation": "World Labs", "isInvestorSeat": false, "tenure": "2024–present" }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      { "function": "Research (world models)", "percentage": "~50% (est.)", "headcount": "~50 (est.)" },
+      { "function": "Product/Engineering", "percentage": "~30% (est.)", "headcount": "~30 (est.)" },
+      { "function": "GTM & G&A", "percentage": "~20% (est.)", "headcount": "~20 (est.)" }
+    ],
+    "gtmMotion": "Creative-professional beachhead (Marble subscriptions for game/VFX/design) → API for studios → enterprise/design partnerships (Autodesk) → long-term robotics simulation markets. Credibility-led: Fei-Fei Li's standing and the founding team's research fame drive adoption among elite creative and research buyers.",
+    "targetCustomerSegments": [
+      { "segment": "Game studios & VFX", "tags": ["environment art", "worldbuilding", "previz"], "segmentSize": "Thousands of studios globally" },
+      { "segment": "Architecture/design (via Autodesk tie-up)", "tags": ["visualization", "concepting"], "segmentSize": "Millions of design professionals" },
+      { "segment": "Robotics/embodied AI companies", "tags": ["simulation environments"], "segmentSize": "Hundreds (fast-growing)" },
+      { "segment": "Creative professionals/prosumers", "tags": ["3D for everyone", "browser-native"], "segmentSize": "Tens of millions" }
+    ],
+    "distributionChannels": [
+      { "channel": "Direct product (Marble web)", "efficiency": "Primary; low-friction browser access" },
+      { "channel": "API/enterprise partnerships", "efficiency": "Autodesk, game engines" },
+      { "channel": "Research brand & community", "efficiency": "Fei-Fei Li and NeRF-lineage credibility" }
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Self-serve immediate; enterprise 3-9 months",
+      "dealSizeRange": "$0-$500K+ (enterprise/studio deals, est.)",
+      "winRate": "— (not disclosed)"
+    },
+    "knownCustomers": [
+      { "name": "Game/VFX studios (early adopters)", "description": "Marble users for environment art and previz (names not public)", "isPublic": false, "useCase": "Rapid worldbuilding" }
+    ],
+    "partnershipEcosystem": [
+      { "partner": "Autodesk", "type": "strategic", "description": "Investor + design-workflow integration partner", "maturity": "early" },
+      { "partner": "AMD", "type": "strategic", "description": "Investor + compute partner", "maturity": "early" },
+      { "partner": "Game engines (Unity/Unreal)", "type": "platform", "description": "Export destinations for generated worlds", "maturity": "emerging" }
+    ],
+    "timeline": [
+      { "date": "2024", "event": "Company Founded", "description": "Fei-Fei Li, Justin Johnson, Ben Mildenhall, and Christoph Lassner found World Labs.", "sourceUrl": "https://www.worldlabs.ai/about", "category": "Founding", "impact": "Spatial intelligence becomes a company" },
+      { "date": "2024-09-16", "event": "$230M Debut Round", "description": "Radical Ventures and NEA lead; angels include Karpathy and Hinton.", "sourceUrl": "https://radical.vc/introducing-world-labs/", "category": "Funding", "impact": "Instant unicorn status" },
+      { "date": "2025-11-12", "event": "Marble Launch", "description": "First commercial world-model product: images/text to explorable 3D worlds.", "sourceUrl": "https://techcrunch.com/2025/11/12/fei-fei-li-s-world-labs-speeds-up-the-world-model-race-with-marble-its-first-commercial-product/", "category": "Product", "impact": "From lab to revenue" },
+      { "date": "2026-02-18", "event": "$1B Round", "description": "AMD, Autodesk, Salesforce Ventures participate; total capital reaches $1.23B.", "sourceUrl": "https://www.worldlabs.ai/blog/funding-2026", "category": "Funding", "impact": "Ecosystem partners buy in" }
+    ],
+    "news": [
+      {
+        "headline": "World Labs Announces $1B in New Funding",
+        "source": "World Labs",
+        "date": "2026-02-18",
+        "summary": "Total capital $1.23B; AMD, Autodesk among investors.",
+        "url": "https://www.worldlabs.ai/blog/funding-2026",
+        "categories": ["Funding"],
+        "isUnverified": false,
+        "sentiment": "positive"
+      },
+      {
+        "headline": "Fei-Fei Li's World Labs speeds up the world model race with Marble",
+        "source": "TechCrunch",
+        "date": "2025-11-12",
+        "summary": "First commercial product launches — explorable 3D worlds from images/prompts.",
+        "url": "https://techcrunch.com/2025/11/12/fei-fei-li-s-world-labs-speeds-up-the-world-model-race-with-marble-its-first-commercial-product/",
+        "categories": ["Product"],
+        "isUnverified": false,
+        "sentiment": "positive"
+      },
+      {
+        "headline": "World Labs reportedly raising at ~$5B valuation",
+        "source": "Bloomberg (via commentary)",
+        "date": "2026-01-20",
+        "summary": "Reported raise size up to ~$500M at ~$5B ahead of the Feb 2026 announcement.",
+        "url": "https://x.com/rohanpaul_ai/status/2014877019021181164",
+        "categories": ["Funding"],
+        "isUnverified": true,
+        "sentiment": "neutral"
+      }
+    ],
+    "sources": [
+      {
+        "claim": "$1B new funding announced Feb 18, 2026; total $1.23B; investors include AMD, Autodesk",
+        "sourceName": "World Labs blog",
+        "url": "https://www.worldlabs.ai/blog/funding-2026",
+        "dateAccessed": "2026-09-09",
+        "verified": true
+      },
+      {
+        "claim": "Marble, first commercial product, launched Nov 12, 2025",
+        "sourceName": "TechCrunch",
+        "url": "https://techcrunch.com/2025/11/12/fei-fei-li-s-world-labs-speeds-up-the-world-model-race-with-marble-its-first-commercial-product/",
+        "dateAccessed": "2026-09-09",
+        "verified": true
+      },
+      {
+        "claim": "Founders: Fei-Fei Li, Justin Johnson, Ben Mildenhall, Christoph Lassner",
+        "sourceName": "World Labs About page",
+        "url": "https://www.worldlabs.ai/about",
+        "dateAccessed": "2026-09-09",
+        "verified": true
+      },
+      {
+        "claim": "$230M debut round (Sept 2024) led by Radical Ventures/NEA with angels incl. Karpathy, Hinton",
+        "sourceName": "Radical Ventures / LinkedIn News",
+        "url": "https://radical.vc/introducing-world-labs/",
+        "dateAccessed": "2026-09-09",
+        "verified": true
+      },
+      {
+        "claim": "Reported raising at ~$5B valuation (Bloomberg report)",
+        "sourceName": "Bloomberg via commentary",
+        "url": "https://x.com/rohanpaul_ai/status/2014877019021181164",
+        "dateAccessed": "2026-09-09",
+        "verified": false
+      }
+    ],
+    "jobs": "https://www.worldlabs.ai/careers"
+  }
+}
