@@ -1,0 +1,668 @@
+{
+  "id": "skild-ai",
+  "name": "Skild AI",
+  "industry": "Robotics / Embodied AI",
+  "tagline": "The Skild Brain — a unified robotics foundation model for any robot, any task",
+  "elevatorPitch": "Skild AI is a Pittsburgh-based robotics company founded in 2023 by Carnegie Mellon professors Deepak Pathak and Abhinav Gupta that builds the Skild Brain, a general-purpose robotics foundation model designed to work across any robot and any task. It is among the most heavily funded companies in physical AI: a $300M Series A (July 2024, with Lightspeed, Coatue, SoftBank, and Bezos Expeditions) followed by a $1.4B Series C led by SoftBank in January 2026 at a $14B+ valuation — with ~$1.7-1.8B total raised, ~$30M revenue in its first months of 2025, and deployments across warehouses, factories, and homes.",
+  "logoEmoji": "🧠",
+  "websiteUrl": "https://www.skild.ai",
+  "foundedYear": "2023",
+  "location": "Pittsburgh, PA, United States",
+  "founders": [
+    "Deepak Pathak",
+    "Abhinav Gupta"
+  ],
+  "lastUpdated": "2026-09-08T00:00:00.000Z",
+  "schemaVersion": 1,
+  "profile": {
+    "header": {
+      "logo": "🧠",
+      "name": "Skild AI",
+      "tagline": "The robotics foundation model company",
+      "foundedYear": "2023",
+      "hq": "Pittsburgh, PA, United States",
+      "employeeCount": "~150 (2026, est.)",
+      "website": "https://www.skild.ai",
+      "stage": "Late Stage VC (Series C, $14B+)"
+    },
+    "theTake": "Skild AI embodies the 'software eats hardware' thesis of physical AI: instead of building its own robot, it builds the Skild Brain — a foundation model that turns any robot into an intelligent one. The team (CMU professors Pathak and Gupta, with deep Meta AI research roots) convinced SoftBank, NVIDIA, Lightspeed, Coatue, and Bezos Expeditions to back them to the tune of ~$1.8B — a $300M Series A and a $1.4B Series C at a $14B+ valuation just 18 months after launch. Early revenue (~$30M in the first months of 2025, growing exponentially) and deployments across warehouses, factories, and homes validate the platform approach. The bull case is owning the 'Android of robotics' — the model layer every hardware maker uses; the bear case is that robot foundation models are a young, crowded field (Physical Intelligence, Figure, 1X, NVIDIA's GR00T) and the capital required to stay at the frontier is enormous.",
+    "quickStats": [
+      {
+        "label": "Latest Valuation",
+        "value": "$14B+ (Series C, Jan 2026)",
+        "verified": true
+      },
+      {
+        "label": "Last Round",
+        "value": "$1.4B Series C",
+        "verified": true
+      },
+      {
+        "label": "Total Funding",
+        "value": "~$1.7-1.8B",
+        "verified": true
+      },
+      {
+        "label": "Series C Lead",
+        "value": "SoftBank",
+        "verified": true
+      },
+      {
+        "label": "Revenue",
+        "value": "~$30M in first months of 2025",
+        "verified": true
+      },
+      {
+        "label": "Founded",
+        "value": "2023 (CMU professors)",
+        "verified": true
+      },
+      {
+        "label": "Flagship",
+        "value": "Skild Brain (robot foundation model)",
+        "verified": true
+      }
+    ],
+    "about": "Skild AI was founded in 2023 in Pittsburgh by Deepak Pathak and Abhinav Gupta, two of the most respected names in embodied AI research — both Carnegie Mellon professors and former Meta AI research leads whose prior work (including path to the 'Grounded Decoding' and world-model research lineages) shaped the field. Their founding bet: the next big AI platform isn't a robot company, it's a foundation model that works across all robots — the 'Android moment' for robotics, where hardware commoditizes and the model layer captures the value.\\n\\nThe company built the Skild Brain, an omni-bodied foundation model trained on massive, diverse robot data to control any robot for any task — manipulation, locomotion, and beyond — without robot-specific retraining. The approach attracted record capital: a $14.5M seed co-led by Lightspeed and Sequoia (2023), a $300M Series A in July 2024 (Lightspeed, Coatue, SoftBank, and Bezos Expeditions), and a $1.4B Series C announced in January 2026, led by SoftBank with NVIDIA participation, valuing the company at $14B+ — roughly tripling its valuation, and one of the largest rounds in robotics history.\\n\\nThe commercial traction backed the hype: Skild says it grew from zero to about $30 million in revenue 'in just a few months' in 2025 and is 'growing exponentially,' with deployments across warehouses, factories, and homes, and partnerships across the robotics ecosystem. With ~$1.7-1.8B raised, SoftBank and NVIDIA backing, and a platform strategy that touches every robot maker, Skild AI is the leading bet that a single 'brain' will power the physical-AI era.",
+    "latestSignal": [
+      {
+        "headline": "Skild AI Raises $1.4B, Now Valued Over $14B",
+        "abstract": "The raise brings total funding to over $1.8B; Skild Brain is positioned as the industry's first unified robotics foundation model.",
+        "publisher": "Business Wire",
+        "date": "2026-01-14",
+        "url": "https://www.businesswire.com/news/home/20260114335623/en/Skild-AI-Raises-%241.4B-Now-Valued-Over-%2414B"
+      },
+      {
+        "headline": "Robotics startup Skild AI lands $1.4B, tripling valuation",
+        "abstract": "Led by SoftBank; total raised over $1.83B; ~$30M revenue 'in just a few months' of 2025, growing exponentially.",
+        "publisher": "Crunchbase News",
+        "date": "2026-01-14",
+        "url": "https://news.crunchbase.com/venture/robotics-startup-skild-ai-triples-valuation/"
+      },
+      {
+        "headline": "Skild AI Raises $1.4B for General Robotics Brain",
+        "abstract": "Series C from SoftBank and NVIDIA scales the omni-bodied 'Skild Brain' for any robot and any task.",
+        "publisher": "AI Pressroom",
+        "date": "2026-01-23",
+        "url": "https://aipressroom.com/skild-1-4b-robotics-brain/"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2023-06-01",
+        "roundType": "Seed",
+        "amount": "$14.5M",
+        "leadInvestors": "Lightspeed Venture Partners, Sequoia Capital",
+        "valuationAtRound": "Undisclosed",
+        "sourceUrl": "https://sacra.com/c/skild-ai/"
+      },
+      {
+        "date": "2024-07-01",
+        "roundType": "Series A",
+        "amount": "$300M",
+        "leadInvestors": "Lightspeed Venture Partners, Coatue, SoftBank, Bezos Expeditions",
+        "valuationAtRound": "Undisclosed (reported ~$1.5B)",
+        "sourceUrl": "https://sacra.com/c/skild-ai/"
+      },
+      {
+        "date": "2026-01-14",
+        "roundType": "Series C",
+        "amount": "$1.4B",
+        "leadInvestors": "SoftBank (with NVIDIA participation)",
+        "valuationAtRound": "$14B+",
+        "sourceUrl": "https://www.businesswire.com/news/home/20260114335623/en/Skild-AI-Raises-%241.4B-Now-Valued-Over-%2414B"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series A",
+        "valuation": "~$1.5B (reported)",
+        "date": "2024-07-01"
+      },
+      {
+        "round": "Series C",
+        "valuation": "$14B+",
+        "date": "2026-01-14"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "—",
+      "ltvCac": "—",
+      "paybackPeriod": "—",
+      "arr": "~$30M revenue in first months of 2025, growing exponentially (company-reported)"
+    },
+    "revenueStatus": {
+      "text": "Skild AI reports it grew from zero to about $30M in revenue 'in just a few months' in 2025 and is 'growing exponentially,' with deployments across warehouses, factories, and homes (Crunchbase News, January 2026).",
+      "sourced": true,
+      "source": "https://news.crunchbase.com/venture/robotics-startup-skild-ai-triples-valuation/"
+    },
+    "capTableSummary": [
+      {
+        "investor": "SoftBank",
+        "tier": "Lead",
+        "notes": "Led $1.4B Series C (Jan 2026); also Series A participant"
+      },
+      {
+        "investor": "Lightspeed Venture Partners",
+        "tier": "Lead",
+        "notes": "Co-led seed; led Series A"
+      },
+      {
+        "investor": "Sequoia Capital",
+        "tier": "Tier 1",
+        "notes": "Co-led seed"
+      },
+      {
+        "investor": "Coatue",
+        "tier": "Tier 1",
+        "notes": "Series A participant/co-lead"
+      },
+      {
+        "investor": "Bezos Expeditions",
+        "tier": "Tier 1",
+        "notes": "Series A participant"
+      },
+      {
+        "investor": "NVIDIA",
+        "tier": "Tier 1",
+        "notes": "Participated in Series C"
+      },
+      {
+        "investor": "Deepak Pathak",
+        "tier": "Founder",
+        "notes": "Co-Founder and CEO (CMU professor)"
+      },
+      {
+        "investor": "Abhinav Gupta",
+        "tier": "Founder",
+        "notes": "Co-Founder (CMU professor, ex-Meta AI)"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "SoftBank",
+        "tier": "Lead",
+        "roundsParticipated": ["Series A", "Series C"],
+        "totalEstimatedCheck": "$500M+ (led $1.4B round)",
+        "fundStageFocus": "Growth",
+        "profileUrl": "https://group.softbank"
+      },
+      {
+        "firmName": "Lightspeed Venture Partners",
+        "tier": "Lead",
+        "roundsParticipated": ["Seed", "Series A"],
+        "totalEstimatedCheck": "$100M+",
+        "fundStageFocus": "Early to Growth",
+        "profileUrl": "https://lsvp.com"
+      },
+      {
+        "firmName": "Sequoia Capital",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Seed"],
+        "totalEstimatedCheck": "Undisclosed",
+        "fundStageFocus": "Early to Growth",
+        "profileUrl": "https://www.sequoiacap.com"
+      },
+      {
+        "firmName": "Coatue",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series A"],
+        "totalEstimatedCheck": "Undisclosed",
+        "fundStageFocus": "Growth",
+        "profileUrl": "https://www.coatue.com"
+      },
+      {
+        "firmName": "NVIDIA",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series C"],
+        "totalEstimatedCheck": "Undisclosed",
+        "fundStageFocus": "Strategic",
+        "profileUrl": "https://www.nvidia.com"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Seed (2023)",
+        "investors": [
+          { "name": "Lightspeed Venture Partners", "role": "Lead" },
+          { "name": "Sequoia Capital", "role": "Lead" }
+        ]
+      },
+      {
+        "round": "Series A (July 2024)",
+        "investors": [
+          { "name": "Lightspeed Venture Partners", "role": "Lead" },
+          { "name": "Coatue", "role": "Lead" },
+          { "name": "SoftBank", "role": "Lead" },
+          { "name": "Bezos Expeditions", "role": "Lead" }
+        ]
+      },
+      {
+        "round": "Series C (January 2026)",
+        "investors": [
+          { "name": "SoftBank", "role": "Lead" },
+          { "name": "NVIDIA", "role": "Participant" }
+        ]
+      }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "Skild Brain (Robotics Foundation Model)",
+        "description": "A unified model that controls any robot for any task",
+        "category": "model",
+        "deploymentStatus": "live",
+        "longDescription": "The flagship: an omni-bodied foundation model trained on massive, diverse robot data that works across different robot hardware, embodiments, and tasks — manipulation, locomotion, and beyond — without robot-specific retraining. The 'Android of robotics' bet: one brain, many robots.",
+        "keySpecs": "Omni-bodied, cross-robot generalization, manipulation + locomotion, task-agnostic",
+        "knownCustomers": ["Warehouse operators", "factory automation", "home robot makers"],
+        "differentiators": "Cross-embodiment generalization from diverse data at scale"
+      },
+      {
+        "name": "Skild Deployments (Warehouses, Factories, Homes)",
+        "description": "Commercial deployments across physical environments",
+        "category": "software",
+        "deploymentStatus": "live",
+        "longDescription": "Skild's model is deployed across warehouses, factories, and homes, powering real robots in real operations. The company reports ~$30M revenue from its first months of commercialization (2025), growing exponentially.",
+        "keySpecs": "Warehouse, factory, and home deployments; ~$30M early revenue",
+        "knownCustomers": ["Warehouse and logistics operators", "factory automation customers", "home robotics"],
+        "differentiators": "Proven deployments across multiple environments in one platform"
+      },
+      {
+        "name": "Skild Platform & Partnerships",
+        "description": "The integration layer for robot hardware makers",
+        "category": "platform",
+        "deploymentStatus": "live",
+        "longDescription": "An integration surface and partnership program that lets robot hardware companies plug the Skild Brain into their robots — the ecosystem motion that turns Skild into the model layer of the robotics industry.",
+        "keySpecs": "Robot SDK/integration, hardware-agnostic, partnership ecosystem",
+        "knownCustomers": ["Robot hardware makers", "OEMs"],
+        "differentiators": "Hardware-agnostic model layer with ecosystem gravity"
+      }
+    ],
+    "pricingModel": "Platform/licensing model: customers pay for the Skild Brain on a per-robot or subscription basis, with enterprise deployments across warehouses and factories. Revenue is model-licensing-driven rather than hardware-driven — the pure software bet on physical AI.",
+    "integrationEcosystem": [
+      "Robot hardware makers (multiple OEMs)",
+      "Warehouse and logistics automation systems",
+      "Factory robotics and industrial automation",
+      "Home robot platforms",
+      "NVIDIA ecosystem and compute"
+    ],
+    "techStack": [
+      {
+        "category": "Foundation Model",
+        "technologies": ["Omni-bodied robot foundation models", "Cross-embodiment representation learning", "Massive diverse robot data", "Manipulation + locomotion policies"],
+        "plainEnglishExplanation": "One AI model trained on many different robots' experiences so it can control any robot."
+      },
+      {
+        "category": "Data",
+        "technologies": ["Large-scale robot data collection", "Synthetic and simulated data", "Teleoperation pipelines", "Real-world deployment data"],
+        "plainEnglishExplanation": "The data engine that makes the model general across robots and tasks."
+      },
+      {
+        "category": "Platform",
+        "technologies": ["Deployment infrastructure", "Robot integration SDKs", "Fleet monitoring", "NVIDIA-accelerated training"],
+        "plainEnglishExplanation": "The systems that put the brain into real robots and keep it improving."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Skild Brain — Omni-Bodied Foundation Model",
+        "description": "Proprietary robotics foundation model trained for cross-robot, cross-task generalization",
+        "category": "Embodied AI",
+        "keySpecs": "Any robot, any task; manipulation + locomotion; data-scale advantage",
+        "differentiators": "Leading bet on the 'Android of robotics' platform layer",
+        "plainEnglishExplanation": "A single AI brain that any robot maker can install, learned from the collective experience of many robots."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Skild Brain foundation model",
+        "Cross-embodiment training infrastructure",
+        "Large-scale robot data pipelines",
+        "Deployment and integration platform"
+      ],
+      "keyClaims": [
+        "$1.4B Series C at $14B+ valuation (Jan 2026)",
+        "~$1.7-1.8B total funding",
+        "~$30M revenue in first months of 2025, growing exponentially",
+        "SoftBank-led with NVIDIA participation"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Cross-embodiment foundation model (any robot, any task)",
+        "CMU/Meta AI research pedigree (Pathak, Gupta)",
+        "Data-scale approach to robot learning"
+      ],
+      "commerciallyPositioned": [
+        "~$1.8B raised — among the most-funded physical-AI companies",
+        "SoftBank and NVIDIA backing",
+        "Proven deployments and early revenue",
+        "Platform strategy touching every robot maker"
+      ]
+    },
+    "marketSize": {
+      "tam": "$100B+ by 2035 (physical AI and robotics software market, estimate)",
+      "sam": "$20-50B (robotics foundation models and software, estimate)",
+      "som": "$2-5B (near-term Skild addressable segment, estimate)"
+    },
+    "marketDrivers": [
+      "Physical AI becoming the next frontier after language models",
+      "Robotics hardware commoditizing — value moving to the model layer",
+      "Warehouse/factory labor shortages driving automation",
+      "Capital wave into embodied AI",
+      "Foundation-model approach proven in language transferring to robotics"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Physical Intelligence (π0)",
+        "type": "direct",
+        "funding": "~$800M raised",
+        "headcount": "~50",
+        "keyDifferentiator": "Robot foundation models (π0) for general manipulation",
+        "moatSummary": "Research leadership in generalist robot policies"
+      },
+      {
+        "name": "Figure AI",
+        "type": "indirect",
+        "funding": "~$39B valuation (2026)",
+        "headcount": "~500",
+        "keyDifferentiator": "Vertically integrated humanoid + Helix model",
+        "moatSummary": "Hardware + software vertical integration"
+      },
+      {
+        "name": "1X Technologies",
+        "type": "indirect",
+        "funding": "$10B+ target valuation",
+        "headcount": "~150",
+        "keyDifferentiator": "Home humanoids with embodied AI data flywheel",
+        "moatSummary": "Consumer-home data and hardware"
+      },
+      {
+        "name": "NVIDIA (GR00T / Isaac)",
+        "type": "indirect",
+        "funding": "Public (NVDA)",
+        "headcount": "30,000+",
+        "keyDifferentiator": "Robot foundation models and simulation platform",
+        "moatSummary": "Compute, simulation, and ecosystem"
+      },
+      {
+        "name": "Google DeepMind (RT-2/Gemini Robotics)",
+        "type": "indirect",
+        "funding": "Public (Alphabet)",
+        "headcount": "1,000+",
+        "keyDifferentiator": "Frontier robot models from the Gemini lineage",
+        "moatSummary": "Model scale and research depth"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Competition",
+        "description": "Physical Intelligence, NVIDIA GR00T, Figure, and DeepMind all chase robot foundation models with enormous resources",
+        "mitigation": "Data-scale approach, platform neutrality, and SoftBank/NVIDIA backing",
+        "severity": "high",
+        "confidence": "high"
+      },
+      {
+        "category": "Capital Intensity",
+        "description": "Frontier robot-model training and data collection are extremely capital-intensive; staying at the frontier requires constant raises",
+        "mitigation": "~$1.8B raised and SoftBank-led access to further capital",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "Generalization Gap",
+        "description": "Cross-embodiment generalization is still early; real-world reliability at scale remains unproven",
+        "mitigation": "Deployment-driven data loops across warehouses, factories, and homes",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "Valuation",
+        "description": "At $14B+ on ~$30M early revenue, the valuation embeds platform-scale outcomes",
+        "mitigation": "Exponential revenue growth and multi-environment deployments",
+        "severity": "medium",
+        "confidence": "medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "Robot safety standards (ISO/ANSI)",
+        "Workplace automation and labor regulations",
+        "Data privacy for robot-collected data (GDPR, CCPA)",
+        "Emerging embodied-AI safety and accountability rules"
+      ],
+      "oversightBodies": [
+        "OSHA (workplace safety)",
+        "US and EU robot safety bodies",
+        "Data protection authorities"
+      ],
+      "pendingLegislation": [
+        "Robot and autonomous-system liability frameworks (emerging)",
+        "Embodied-AI safety regulations"
+      ],
+      "notes": "As the model layer for physical robots, Skild's regulatory surface comes mostly through its deployments: workplace safety for warehouse/factory robots, and privacy for robots operating in homes. The broader embodied-AI liability debate will likely shape the category as deployments scale."
+    },
+    "leadership": [
+      {
+        "name": "Deepak Pathak",
+        "title": "Co-Founder & CEO",
+        "initials": "DP",
+        "background": "Carnegie Mellon professor and leading embodied-AI researcher (ex-Meta AI); co-founded Skild AI in 2023",
+        "linkedInUrl": "https://www.linkedin.com/in/deepak-pathak"
+      },
+      {
+        "name": "Abhinav Gupta",
+        "title": "Co-Founder",
+        "initials": "AG",
+        "background": "Carnegie Mellon professor and ex-Meta AI research lead; co-founded Skild AI in 2023",
+        "linkedInUrl": "https://www.linkedin.com/in/abhinav-gupta"
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Deepak Pathak",
+        "title": "Co-Founder & CEO",
+        "affiliation": "Skild AI",
+        "isInvestorSeat": false
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Research & AI",
+        "percentage": "~60% (est.)"
+      },
+      {
+        "function": "Engineering & Platform",
+        "percentage": "~25% (est.)"
+      },
+      {
+        "function": "GTM & Deployments",
+        "percentage": "~10% (est.)"
+      },
+      {
+        "function": "G&A",
+        "percentage": "~5% (est.)"
+      }
+    ],
+    "gtmMotion": "Platform-led: land the Skild Brain in anchor deployments (warehouses, factories, homes), prove reliability and ROI, then expand across environments and robot types. Partnerships with robot hardware makers grow the ecosystem; revenue scales with robots powered by Skild rather than robots sold by Skild.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Warehouse & Logistics Operators",
+        "tags": ["automation", "labor shortage", "deployments"]
+      },
+      {
+        "segment": "Factory & Industrial Automation",
+        "tags": ["manipulation", "quality", "throughput"]
+      },
+      {
+        "segment": "Robot Hardware Makers",
+        "tags": ["model licensing", "SDK", "differentiation"]
+      },
+      {
+        "segment": "Home Robotics Companies",
+        "tags": ["consumer robots", "general capability"]
+      }
+    ],
+    "distributionChannels": [
+      "Direct enterprise deployments",
+      "Robot maker partnerships and licensing",
+      "Warehouse/factory automation integrators",
+      "Investor ecosystem (SoftBank portfolio companies)",
+      "NVIDIA ecosystem"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "3-12 months (enterprise deployments)",
+      "dealSizeRange": "$100K-$10M+ per deployment/license"
+    },
+    "knownCustomers": [
+      {
+        "name": "Warehouse Operators",
+        "description": "Logistics deployments powered by the Skild Brain",
+        "isPublic": false
+      },
+      {
+        "name": "Factory Automation Customers",
+        "description": "Industrial deployments across manufacturing",
+        "isPublic": false
+      },
+      {
+        "name": "Home Robot Partners",
+        "description": "Consumer robot platforms using Skild",
+        "isPublic": false
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "SoftBank",
+        "type": "Investor / Strategic",
+        "description": "Led $1.4B Series C; strategic backing for physical AI"
+      },
+      {
+        "partner": "NVIDIA",
+        "type": "Investor / Strategic",
+        "description": "Series C participant; compute and robotics ecosystem"
+      },
+      {
+        "partner": "Lightspeed / Coatue / Bezos Expeditions",
+        "type": "Investors",
+        "description": "Seed and Series A backers"
+      },
+      {
+        "partner": "Robot Hardware Ecosystem",
+        "type": "Commercial",
+        "description": "Hardware-agnostic deployments and partnerships"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2023",
+        "event": "Company Founded",
+        "description": "Deepak Pathak and Abhinav Gupta found Skild AI in Pittsburgh.",
+        "sourceUrl": "",
+        "category": "Founding"
+      },
+      {
+        "date": "2023",
+        "event": "Seed: $14.5M",
+        "description": "Co-led by Lightspeed and Sequoia Capital.",
+        "sourceUrl": "https://sacra.com/c/skild-ai/",
+        "category": "Funding"
+      },
+      {
+        "date": "2024-07",
+        "event": "Series A: $300M",
+        "description": "Led by Lightspeed, Coatue, SoftBank, and Bezos Expeditions — among the largest Series A rounds in robotics.",
+        "sourceUrl": "https://sacra.com/c/skild-ai/",
+        "category": "Funding"
+      },
+      {
+        "date": "2025",
+        "event": "First Revenue",
+        "description": "~$30M revenue in the first months of 2025, growing exponentially; deployments across warehouses, factories, and homes.",
+        "sourceUrl": "https://news.crunchbase.com/venture/robotics-startup-skild-ai-triples-valuation/",
+        "category": "Milestone"
+      },
+      {
+        "date": "2026-01-14",
+        "event": "Series C: $1.4B at $14B+",
+        "description": "Led by SoftBank with NVIDIA; total funding ~$1.8B; valuation tripled.",
+        "sourceUrl": "https://www.businesswire.com/news/home/20260114335623/en/Skild-AI-Raises-%241.4B-Now-Valued-Over-%2414B",
+        "category": "Funding"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Skild AI Raises $1.4B, Now Valued Over $14B",
+        "source": "Business Wire",
+        "date": "2026-01-14",
+        "summary": "SoftBank-led Series C; Skild Brain positioned as the industry's first unified robotics foundation model.",
+        "url": "https://www.businesswire.com/news/home/20260114335623/en/Skild-AI-Raises-%241.4B-Now-Valued-Over-%2414B",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Robotics startup Skild AI lands $1.4B, tripling valuation",
+        "source": "Crunchbase News",
+        "date": "2026-01-14",
+        "summary": "Total raised over $1.83B; ~$30M revenue in first months of 2025, growing exponentially.",
+        "url": "https://news.crunchbase.com/venture/robotics-startup-skild-ai-triples-valuation/",
+        "categories": ["Funding", "Revenue"],
+        "isUnverified": false
+      },
+      {
+        "headline": "SoftBank leads $1.4B Skild AI round as physical AI investment reaches record levels",
+        "source": "US Tech Times",
+        "date": "2026-01-21",
+        "summary": "The round validates robotics foundation models dominating industrial automation.",
+        "url": "https://ustechtimes.com/softbank-leads-1-4b-skild-ai-round-as-physical-ai-investment-reaches-record-levels/",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Robotics software maker Skild AI hits $14B valuation",
+        "source": "TechCrunch",
+        "date": "2026-01-14",
+        "summary": "General-purpose robotic software company raises $1.4B led by SoftBank.",
+        "url": "https://techcrunch.com/2026/01/14/robotic-software-maker-skild-ai-hits-14b-valuation/",
+        "categories": ["Funding"],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "$1.4B Series C at $14B+ valuation led by SoftBank with NVIDIA (Jan 2026); total raised over $1.83B",
+        "sourceName": "Business Wire / Crunchbase News",
+        "url": "https://www.businesswire.com/news/home/20260114335623/en/Skild-AI-Raises-%241.4B-Now-Valued-Over-%2414B",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "$300M Series A (July 2024) led by Lightspeed, Coatue, SoftBank, Bezos Expeditions; $14.5M seed co-led by Lightspeed and Sequoia",
+        "sourceName": "Sacra",
+        "url": "https://sacra.com/c/skild-ai/",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "~$30M revenue in first months of 2025, growing exponentially; deployments across warehouses, factories, homes",
+        "sourceName": "Crunchbase News",
+        "url": "https://news.crunchbase.com/venture/robotics-startup-skild-ai-triples-valuation/",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Founded 2023 in Pittsburgh by CMU professors Deepak Pathak and Abhinav Gupta; Skild Brain omni-bodied foundation model",
+        "sourceName": "Fobi / Crunchbase",
+        "url": "https://www.fobi.com/robotics/companies/skild-ai",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      }
+    ],
+    "jobs": "https://www.skild.ai/careers"
+  }
+}

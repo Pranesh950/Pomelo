@@ -1,0 +1,647 @@
+{
+  "id": "zhipu-ai",
+  "name": "Zhipu AI (Z.ai)",
+  "industry": "Generative AI / Foundation Models",
+  "tagline": "The Tsinghua-spun GLM lab — China's first listed 'AI Tiger' and most valuable public AI pure play",
+  "elevatorPitch": "Zhipu AI, rebranded Z.ai, is a Beijing-based AI company spun out of Tsinghua University's Knowledge Engineering Group that builds the GLM foundation-model family — one of China's most influential model lineages and the country's first-mover open-source LLM series. One of China's six 'AI Tigers,' it raised ~$1.5B privately, listed on the Hong Kong Stock Exchange in January 2026 (raising ~$558M at a ~$6.6B valuation), and became the most valuable public AI pure play in China — with its market cap soaring past US$128B in June 2026 and H1 2026 revenue up ~400% YoY to ~$142M.",
+  "logoEmoji": "🧬",
+  "websiteUrl": "https://www.z.ai",
+  "foundedYear": "2019",
+  "location": "Beijing, China",
+  "founders": [
+    "Zhang Peng",
+    "Tang Jie"
+  ],
+  "lastUpdated": "2026-09-08T00:00:00.000Z",
+  "schemaVersion": 1,
+  "profile": {
+    "header": {
+      "logo": "🧬",
+      "name": "Zhipu AI (Z.ai)",
+      "tagline": "The Tsinghua-spun GLM lab and China's most valuable public AI pure play",
+      "foundedYear": "2019",
+      "hq": "Beijing, China",
+      "employeeCount": "1,000+ (2026)",
+      "website": "https://www.z.ai",
+      "stage": "Public (HKEX, January 2026)"
+    },
+    "theTake": "Zhipu AI is the academic heart of China's AI-tiger wave: spun out of Tsinghua's Knowledge Engineering Group, it built GLM — China's first open-source LLM lineage — and turned a research lab into one of the country's biggest AI businesses. The 2025-26 period was extraordinary: after raising ~$1.5B privately, it listed on the Hong Kong Stock Exchange in January 2026 at ~$6.6B, and its shares rode China's AI-stock frenzy to a market cap above US$128B by June 2026 (later ~$62B as of August 2026), making it the most valuable public AI pure play in China. Fundamentals are catching up — H1 2026 revenue of ~$142M was up ~400% YoY with open-platform/API revenue up 28x — but the valuation swings are enormous. The bull case is Tsinghua pedigree, enterprise and government traction, and open-source leadership; the bear case is a public-market valuation that has run far ahead of current revenue and relentless competition from DeepSeek, Moonshot, and ByteDance.",
+    "quickStats": [
+      {
+        "label": "Market Cap",
+        "value": "~$62B (Aug 2026); peaked >$128B",
+        "verified": true
+      },
+      {
+        "label": "IPO Valuation",
+        "value": "~$6.6B (Jan 2026)",
+        "verified": true
+      },
+      {
+        "label": "IPO Raise",
+        "value": "~$558M (HKEX)",
+        "verified": true
+      },
+      {
+        "label": "Pre-IPO Funding",
+        "value": "~$1.5B",
+        "verified": true
+      },
+      {
+        "label": "H1 2026 Revenue",
+        "value": "~$142M (up ~400% YoY)",
+        "verified": true
+      },
+      {
+        "label": "Flagship",
+        "value": "GLM model family",
+        "verified": true
+      },
+      {
+        "label": "Founded",
+        "value": "2019 (Tsinghua spin-out)",
+        "verified": true
+      }
+    ],
+    "about": "Zhipu AI traces its roots to 2019 and the Knowledge Engineering Group (KEG) at Tsinghua University, led by Professor Tang Jie — making it the most academically pedigreed of China's 'AI Tigers.' The company, with Zhang Peng as CEO, built GLM (General Language Model), China's first open-source LLM lineage: GLM-130B (2022) was among the first serious open Chinese LLMs, and the GLM-4 / GLM-5 / GLM-5.2 series kept Zhipu at the frontier alongside DeepSeek and Moonshot.\\n\\nThe company rebranded as Z.ai in 2025, emphasizing international ambition: open-weights GLM models are widely adopted globally (GLM-4.5 and GLM-5 ranked among the best open models of their generations), and the Z.ai app and API serve consumers, developers, and enterprises — with especially strong traction in Chinese enterprise and government segments, where Tsinghua credentials carry weight.\\n\\nFinancially, Zhipu raised roughly $1.5B before its IPO (a 2023 round valued it at ~$2.8B, and it reached ~$3B by March 2024). On January 8, 2026 it listed on the Hong Kong Stock Exchange: shares priced at HK$116.20, raising ~HK$4.35B (~$558M) at an implied ~$6.6B valuation, and quickly rallied. By June 2026 its market cap topped HK$1 trillion (US$128B) as GLM-5.2 hype and China's AI-stock boom drove a spectacular run; it later settled around US$62B (August 2026), still making Z.ai the most valuable public AI pure play in China. Revenue is scaling fast: H1 2026 revenue was ~RMB 954M (~$142M), up roughly 400% year-over-year, with open-platform and API revenue up 28x to ~$122M.",
+    "latestSignal": [
+      {
+        "headline": "Zhipu AI market cap tops HK$1 trillion as shares of GLM-5.2 developer soar",
+        "abstract": "Z.ai's market cap surpassed HK$1 trillion (US$128B) in June 2026 amid the Chinese AI-stock boom.",
+        "publisher": "South China Morning Post",
+        "date": "2026-06-22",
+        "url": "https://www.scmp.com/tech/article/3357858/zhipu-ai-market-cap-tops-hk1-trillion-shares-glm-52-developer-soar"
+      },
+      {
+        "headline": "Hong Kong-listed Z.ai reports H1 2026 revenue up 5x YoY to ~$142M",
+        "abstract": "Open platform and API revenue up 28x to ~$122M; net loss narrowed.",
+        "publisher": "Techmeme / company filings",
+        "date": "2026-09-01",
+        "url": "https://www.facebook.com/Techmeme/posts/hong-kong-listed-zai-reports-h1-2026-revenue-up-5x-yoy-to-142m-with-open-platfor/1516424193853223/"
+      },
+      {
+        "headline": "Zhipu AI IPOs in Hong Kong, Valued at ~$6.6B",
+        "abstract": "Creators of GLM listed January 8, 2026, raising ~HK$4.35B.",
+        "publisher": "Yahoo Finance / company",
+        "date": "2026-01-08",
+        "url": "https://sg.finance.yahoo.com/news/chinas-agi-pioneer-leader-z-084700183.html"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2023-01-01",
+        "roundType": "Series B (reported)",
+        "amount": "Undisclosed",
+        "leadInvestors": "Undisclosed (state-linked and tech investors)",
+        "valuationAtRound": "$2.8B (reported)",
+        "sourceUrl": "https://www.linkedin.com/posts/josephjacks_creators-of-glm-zai-1st-foundation-model-activity-7411827351379955713-9CI1"
+      },
+      {
+        "date": "2024-03-01",
+        "roundType": "Series C (reported)",
+        "amount": "Undisclosed",
+        "leadInvestors": "Undisclosed",
+        "valuationAtRound": "~$3B (reported)",
+        "sourceUrl": "https://getlatka.com/companies/zhipu-ai"
+      },
+      {
+        "date": "2026-01-08",
+        "roundType": "IPO (HKEX)",
+        "amount": "~$558M (HK$4.35B)",
+        "leadInvestors": "Public market",
+        "valuationAtRound": "~$6.6B",
+        "sourceUrl": "https://sg.finance.yahoo.com/news/chinas-agi-pioneer-leader-z-084700183.html"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Pre-IPO (2023)",
+        "valuation": "$2.8B (reported)",
+        "date": "2023-01-01"
+      },
+      {
+        "round": "Pre-IPO (2024)",
+        "valuation": "~$3B (reported)",
+        "date": "2024-03-01"
+      },
+      {
+        "round": "IPO (HKEX)",
+        "valuation": "~$6.6B",
+        "date": "2026-01-08"
+      },
+      {
+        "round": "Public Market Peak",
+        "valuation": ">$128B (HK$1T)",
+        "date": "2026-06-22"
+      },
+      {
+        "round": "Public Market (Aug 2026)",
+        "valuation": "~$62B",
+        "date": "2026-08-01"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "—",
+      "ltvCac": "—",
+      "paybackPeriod": "—",
+      "arr": "H1 2026 revenue ~$142M (up ~400% YoY); open platform + API revenue ~$122M (up 28x)"
+    },
+    "revenueStatus": {
+      "text": "Z.ai reported H1 2026 revenue of ~RMB 954M (~$142M), up roughly 400-500% year-over-year, with open-platform and API revenue up 28x to ~$122M and net loss narrowing. Pre-IPO reports cited ~$168M ARR for 2024.",
+      "sourced": true,
+      "source": "https://www.ventureatlas.org/company/zhipu-ai"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Tsinghua University (KEG)",
+        "tier": "Institutional",
+        "notes": "Academic origin — spun out of the Knowledge Engineering Group"
+      },
+      {
+        "investor": "State-Linked & Tech Investors",
+        "tier": "Tier 1",
+        "notes": "~$1.5B raised pre-IPO from Chinese tech and state-linked investors"
+      },
+      {
+        "investor": "Public Shareholders (HKEX)",
+        "tier": "Public",
+        "notes": "IPO raised ~$558M; most valuable public AI pure play in China (2026)"
+      },
+      {
+        "investor": "Zhang Peng",
+        "tier": "Founder",
+        "notes": "Co-Founder and CEO"
+      },
+      {
+        "investor": "Tang Jie",
+        "tier": "Founder",
+        "notes": "Co-Founder; Tsinghua KEG professor and GLM academic lead"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Tsinghua University (KEG)",
+        "tier": "Institutional",
+        "roundsParticipated": ["Founding"],
+        "totalEstimatedCheck": "Academic origin",
+        "fundStageFocus": "Academic",
+        "profileUrl": "https://www.tsinghua.edu.cn"
+      },
+      {
+        "firmName": "Public Markets (HKEX)",
+        "tier": "Public",
+        "roundsParticipated": ["IPO"],
+        "totalEstimatedCheck": "~$558M",
+        "fundStageFocus": "Public",
+        "profileUrl": "https://www.hkex.com.hk"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Pre-IPO Rounds (2021-2025)",
+        "investors": [
+          { "name": "Chinese tech and state-linked investors", "role": "Lead" }
+        ]
+      },
+      {
+        "round": "IPO (January 2026)",
+        "investors": [
+          { "name": "Hong Kong public market", "role": "Lead" }
+        ]
+      }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "GLM Model Family",
+        "description": "China's first open-source LLM lineage — GLM-130B through GLM-4/4.5/5/5.2",
+        "category": "model",
+        "deploymentStatus": "live",
+        "longDescription": "The core asset: a frontier model lineage with open-weights releases. GLM-130B (2022) was among the first serious open Chinese LLMs; GLM-4 and GLM-4.5 set open-model benchmarks; GLM-5 and GLM-5.2 (2026) ranked among the best open models of their generations and drove Z.ai's public-market surge.",
+        "keySpecs": "Open weights, frontier performance, strong Chinese-language capability, agentic support",
+        "knownCustomers": ["Global developers", "Chinese enterprises", "government customers"],
+        "differentiators": "Academic pedigree (Tsinghua KEG) and one of China's longest open-model lineages"
+      },
+      {
+        "name": "Z.ai App & API Platform",
+        "description": "Consumer assistant and developer API built on GLM",
+        "category": "platform",
+        "deploymentStatus": "live",
+        "longDescription": "The commercial surface: the Z.ai chat app for consumers and a usage-based API for developers. Open-platform and API revenue grew 28x year-over-year to ~$122M in H1 2026, making it the company's fastest-growing revenue line.",
+        "keySpecs": "Chat app, usage-based API, open-weights + commercial tiers",
+        "knownCustomers": ["Consumers", "developers", "enterprises"],
+        "differentiators": "Open-model quality with commercial serving and Chinese enterprise trust"
+      },
+      {
+        "name": "Enterprise & Government Deployments",
+        "description": "GLM deployments for Chinese enterprises and government customers",
+        "category": "software",
+        "deploymentStatus": "live",
+        "longDescription": "Zhipu's enterprise and government business — built on Tsinghua credibility — deploys GLM for Chinese companies and public-sector customers, a segment with high trust requirements where the company has notable penetration (Z.ai is open to government customers in China).",
+        "keySpecs": "Private deployments, sovereign/hybrid options, Chinese-language excellence",
+        "knownCustomers": ["Chinese enterprises", "government agencies"],
+        "differentiators": "Tsinghua pedigree and domestic trust advantage"
+      }
+    ],
+    "pricingModel": "Open-weights models free for many uses; commercial revenue from the Z.ai API (usage-based), enterprise and government deployment contracts, and consumer subscriptions. API/open-platform is the fastest-growing revenue line (28x YoY in H1 2026).",
+    "integrationEcosystem": [
+      "Open-weights distribution (Hugging Face, ModelScope)",
+      "Z.ai API for developers",
+      "Chinese enterprise and government deployments",
+      "Cloud marketplaces",
+      "Developer frameworks and agent tooling"
+    ],
+    "techStack": [
+      {
+        "category": "Models",
+        "technologies": ["GLM transformer architecture", "MoE variants", "Long-context support", "Agentic and multimodal extensions"],
+        "plainEnglishExplanation": "Frontier language models with deep Chinese-language strength and open-weights releases."
+      },
+      {
+        "category": "Products",
+        "technologies": ["Z.ai chat app", "API gateway", "Enterprise serving", "Open-platform tooling"],
+        "plainEnglishExplanation": "The consumer, developer, and enterprise surfaces for GLM."
+      },
+      {
+        "category": "Infrastructure",
+        "technologies": ["Large-scale GPU clusters", "Inference optimization", "Sovereign deployment options"],
+        "plainEnglishExplanation": "Compute backbone for training and serving, including private deployments."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "GLM Foundation Model Stack",
+        "description": "Proprietary GLM architecture and training from Tsinghua's Knowledge Engineering Group lineage",
+        "category": "Foundation Models",
+        "keySpecs": "Open-weights frontier models, Chinese-language leadership, long-context and agentic capability",
+        "differentiators": "Deep academic lineage and one of China's first open-source LLMs",
+        "plainEnglishExplanation": "GLM is a family of top-tier open AI models born in a university lab — trusted in China and adopted globally."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "GLM architecture and training pipeline",
+        "Open-platform and API serving infrastructure",
+        "Enterprise/sovereign deployment systems",
+        "Chinese-language model optimization"
+      ],
+      "keyClaims": [
+        "Most valuable public AI pure play in China (~$62B market cap, Aug 2026)",
+        "Market cap surpassed US$128B in June 2026",
+        "H1 2026 revenue up ~400% YoY; API revenue up 28x",
+        "China's first open-source LLM lineage (GLM-130B, 2022)"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Tsinghua KEG academic lineage — China's most prestigious AI origin story",
+        "One of the longest open-weights model lineages (GLM-130B → GLM-5.2)",
+        "Frontier Chinese-language and agentic model capability"
+      ],
+      "commerciallyPositioned": [
+        "First AI Tiger to list (HKEX, Jan 2026)",
+        "Most valuable public AI pure play in China",
+        "Enterprise and government traction",
+        "400% YoY revenue growth with 28x API growth"
+      ]
+    },
+    "marketSize": {
+      "tam": "$150B+ by 2030 (generative AI market, estimate)",
+      "sam": "$30-50B (Chinese foundation models, API, and enterprise AI, estimate)",
+      "som": "$2-5B (Z.ai's addressable segment, estimate)"
+    },
+    "marketDrivers": [
+      "Chinese enterprise and government AI adoption",
+      "Open-weights models becoming global defaults",
+      "China's AI-stock boom and domestic AI industrial policy",
+      "Agentic AI driving API usage",
+      "Frontier-model race with DeepSeek, Moonshot, and ByteDance"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "DeepSeek",
+        "type": "direct",
+        "funding": "Bootstrapped (High-Flyer)",
+        "headcount": "~300",
+        "keyDifferentiator": "Open-weights frontier models at extreme efficiency",
+        "moatSummary": "Research brand and cost leadership"
+      },
+      {
+        "name": "Moonshot AI",
+        "type": "direct",
+        "funding": "~$35B valuation (2026)",
+        "headcount": "~1,000",
+        "keyDifferentiator": "Kimi assistant and open-weights K2 models",
+        "moatSummary": "Consumer brand and open-model gravity"
+      },
+      {
+        "name": "MiniMax",
+        "type": "direct",
+        "funding": "Public (HKEX, 2026)",
+        "headcount": "~1,000",
+        "keyDifferentiator": "Multimodal models with Talkie and Hailuo apps",
+        "moatSummary": "Consumer product monetization"
+      },
+      {
+        "name": "ByteDance (Doubao)",
+        "type": "direct",
+        "funding": "Private (giant)",
+        "headcount": "100,000+",
+        "keyDifferentiator": "Doubao assistant and massive distribution",
+        "moatSummary": "Distribution at national scale"
+      },
+      {
+        "name": "OpenAI / Anthropic",
+        "type": "indirect",
+        "funding": "Public-market scale",
+        "headcount": "3,000+",
+        "keyDifferentiator": "Closed frontier models",
+        "moatSummary": "Frontier model quality, but closed"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Valuation Volatility",
+        "description": "Market cap swung from ~$6.6B (IPO) to >$128B (peak) to ~$62B (Aug 2026) — extreme public-market swings driven by AI-stock sentiment",
+        "mitigation": "Fundamental growth (400% YoY revenue) beginning to catch the multiple",
+        "severity": "high",
+        "confidence": "high"
+      },
+      {
+        "category": "Competition",
+        "description": "DeepSeek, Moonshot, MiniMax, and ByteDance all compete for the same model and enterprise demand",
+        "mitigation": "Tsinghua pedigree, enterprise/government traction, and open-weights adoption",
+        "severity": "high",
+        "confidence": "high"
+      },
+      {
+        "category": "Regulation & Geopolitics",
+        "description": "Chinese AI content rules, export-control exposure for global open-weights distribution, and US-China tech tensions",
+        "mitigation": "Domestic-first enterprise motion plus compliance infrastructure",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "Monetization Gap",
+        "description": "At a $62B market cap, revenue (~$142M H1 2026) remains small relative to valuation",
+        "mitigation": "Rapid API and enterprise revenue scaling",
+        "severity": "high",
+        "confidence": "medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "China's interim measures for generative AI services",
+        "Chinese algorithm and deep-synthesis rules",
+        "Data privacy (PIPL) and cross-border data rules",
+        "Export controls on advanced AI models and compute"
+      ],
+      "oversightBodies": [
+        "CAC (Cyberspace Administration of China)",
+        "MIIT",
+        "Hong Kong securities regulators (HKEX listing)"
+      ],
+      "pendingLegislation": [
+        "China's national AI law (in draft)",
+        "International AI model export regimes"
+      ],
+      "notes": "As a public company with deep Tsinghua and state-linked ties, Z.ai sits at the intersection of Chinese AI industrial policy and global AI regulation. Its enterprise and government business is domestically focused, while open-weights GLM distribution abroad draws export-control attention — a balance most Chinese model labs now navigate."
+    },
+    "leadership": [
+      {
+        "name": "Zhang Peng",
+        "title": "Co-Founder & CEO",
+        "initials": "ZP",
+        "background": "Tsinghua-affiliated AI leader; led Zhipu AI from academic spin-out to China's most valuable public AI pure play",
+        "linkedInUrl": "https://www.linkedin.com/in/zhang-peng-zhipu"
+      },
+      {
+        "name": "Tang Jie",
+        "title": "Co-Founder & Chief Scientist",
+        "initials": "TJ",
+        "background": "Professor at Tsinghua University's Knowledge Engineering Group; academic lead of the GLM project",
+        "linkedInUrl": "https://www.linkedin.com/in/jie-tang-tsinghua"
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Zhang Peng",
+        "title": "Co-Founder & CEO",
+        "affiliation": "Z.ai (Zhipu AI)",
+        "isInvestorSeat": false
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Research & Engineering",
+        "percentage": "~65% (est.)"
+      },
+      {
+        "function": "Product & Design",
+        "percentage": "~15% (est.)"
+      },
+      {
+        "function": "GTM & Operations",
+        "percentage": "~15% (est.)"
+      },
+      {
+        "function": "G&A",
+        "percentage": "~5% (est.)"
+      }
+    ],
+    "gtmMotion": "Open-weights research gravity plus domestic enterprise/government sales: GLM's open releases build global developer adoption and API usage, while Tsinghua credibility drives Chinese enterprise and public-sector contracts. The Z.ai app captures consumer demand. The HKEX listing turned the company into a public-market AI proxy stock during China's 2026 AI rally, funding further compute investment.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Chinese Enterprises & Government",
+        "tags": ["GLM deployments", "sovereign AI", "trust"]
+      },
+      {
+        "segment": "Global Developers",
+        "tags": ["open-weights GLM", "API", "self-hosting"]
+      },
+      {
+        "segment": "Chinese Consumers",
+        "tags": ["Z.ai app", "assistant"]
+      },
+      {
+        "segment": "Cloud & Platform Partners",
+        "tags": ["marketplace distribution", "model hosting"]
+      }
+    ],
+    "distributionChannels": [
+      "Open-weights releases (Hugging Face, ModelScope)",
+      "Z.ai app and API",
+      "Enterprise and government direct sales",
+      "Cloud marketplaces",
+      "Public-market visibility (HKEX)"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Instant (self-serve); 1-6 months (enterprise/government)",
+      "dealSizeRange": "$10-$50/mo (consumer); $50K-$5M+/yr (enterprise/government)"
+    },
+    "knownCustomers": [
+      {
+        "name": "Chinese Enterprises & Government",
+        "description": "GLM deployments across Chinese companies and public-sector customers",
+        "isPublic": true
+      },
+      {
+        "name": "Global Developer Community",
+        "description": "Developers worldwide building on open-weights GLM",
+        "isPublic": true
+      },
+      {
+        "name": "Consumers via Z.ai",
+        "description": "Users of the Z.ai assistant app",
+        "isPublic": true
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Tsinghua University (KEG)",
+        "type": "Academic",
+        "description": "Spin-out origin and ongoing research collaboration"
+      },
+      {
+        "partner": "HKEX",
+        "type": "Public Market",
+        "description": "Listed January 2026; China's most valuable public AI pure play"
+      },
+      {
+        "partner": "Hugging Face / ModelScope",
+        "type": "Ecosystem",
+        "description": "Open-weights distribution"
+      },
+      {
+        "partner": "Chinese Cloud & Enterprise Partners",
+        "type": "Strategic",
+        "description": "Enterprise and government deployments"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2019",
+        "event": "Company Founded",
+        "description": "Zhipu AI spun out of Tsinghua University's Knowledge Engineering Group (Tang Jie, Zhang Peng).",
+        "sourceUrl": "",
+        "category": "Founding"
+      },
+      {
+        "date": "2022",
+        "event": "GLM-130B Release",
+        "description": "One of the first serious open Chinese LLMs — establishes the GLM lineage.",
+        "sourceUrl": "",
+        "category": "Product"
+      },
+      {
+        "date": "2023",
+        "event": "~$2.8B Valuation",
+        "description": "Pre-IPO valuation reported at ~$2.8B; ~$1.5B raised pre-IPO in total.",
+        "sourceUrl": "https://www.linkedin.com/posts/josephjacks_creators-of-glm-zai-1st-foundation-model-activity-7411827351379955713-9CI1",
+        "category": "Funding"
+      },
+      {
+        "date": "2025",
+        "event": "Rebrand to Z.ai",
+        "description": "International-facing rebrand; GLM-4.5/5 rank among the best open models of their generations.",
+        "sourceUrl": "",
+        "category": "Company"
+      },
+      {
+        "date": "2026-01-08",
+        "event": "HKEX IPO at ~$6.6B",
+        "description": "Shares priced at HK$116.20, raising ~HK$4.35B (~$558M).",
+        "sourceUrl": "https://sg.finance.yahoo.com/news/chinas-agi-pioneer-leader-z-084700183.html",
+        "category": "Funding"
+      },
+      {
+        "date": "2026-06-22",
+        "event": "Market Cap Tops HK$1 Trillion",
+        "description": "Market cap surpassed US$128B amid the GLM-5.2-driven AI-stock boom.",
+        "sourceUrl": "https://www.scmp.com/tech/article/3357858/zhipu-ai-market-cap-tops-hk1-trillion-shares-glm-52-developer-soar",
+        "category": "Milestone"
+      },
+      {
+        "date": "2026-08",
+        "event": "H1 2026 Results: ~$142M Revenue (up ~400% YoY)",
+        "description": "Open platform and API revenue up 28x to ~$122M; market cap ~$62B.",
+        "sourceUrl": "https://www.ventureatlas.org/company/zhipu-ai",
+        "category": "Milestone"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Zhipu AI market cap tops HK$1 trillion as shares of GLM-5.2 developer soar",
+        "source": "South China Morning Post",
+        "date": "2026-06-22",
+        "summary": "Market cap surpassed US$128B amid China's AI-stock boom.",
+        "url": "https://www.scmp.com/tech/article/3357858/zhipu-ai-market-cap-tops-hk1-trillion-shares-glm-52-developer-soar",
+        "categories": ["Public Market"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Hong Kong-listed Z.ai reports H1 2026 revenue up 5x YoY to ~$142M",
+        "source": "Techmeme / company filings",
+        "date": "2026-09-01",
+        "summary": "Open platform and API revenue up 28x to ~$122M; net loss narrowed.",
+        "url": "https://www.facebook.com/Techmeme/posts/hong-kong-listed-zai-reports-h1-2026-revenue-up-5x-yoy-to-142m-with-open-platfor/1516424193853223/",
+        "categories": ["Revenue"],
+        "isUnverified": false
+      },
+      {
+        "headline": "China's AGI Pioneer and Leader Z.ai Listed on Hong Kong Stock Exchange",
+        "source": "Yahoo Finance",
+        "date": "2026-01-08",
+        "summary": "Shares issued at HK$116.20, opened at HK$120, market cap ~HK$52.83B at open.",
+        "url": "https://sg.finance.yahoo.com/news/chinas-agi-pioneer-leader-z-084700183.html",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Zhipu AI IPOs in Hong Kong, Valued at $6.7B",
+        "source": "LinkedIn / Joseph Jacks",
+        "date": "2025-12-30",
+        "summary": "Creators of GLM to list January 8, 2026; ~$1.5B raised since founding.",
+        "url": "https://www.linkedin.com/posts/josephjacks_creators-of-glm-zai-1st-foundation-model-activity-7411827351379955713-9CI1",
+        "categories": ["Funding"],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "Market cap topped HK$1 trillion (US$128B) June 2026; ~$62B as of August 2026 (most valuable public AI pure play in China)",
+        "sourceName": "SCMP / Wikipedia",
+        "url": "https://www.scmp.com/tech/article/3357858/zhipu-ai-market-cap-tops-hk1-trillion-shares-glm-52-developer-soar",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "HKEX IPO January 8, 2026: HK$116.20/share, ~HK$4.35B raised, ~$6.6B valuation",
+        "sourceName": "Yahoo Finance / company",
+        "url": "https://sg.finance.yahoo.com/news/chinas-agi-pioneer-leader-z-084700183.html",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "H1 2026 revenue ~RMB 954M (~$142M), up ~400% YoY; API revenue up 28x to ~$122M",
+        "sourceName": "VentureAtlas / Techmeme",
+        "url": "https://www.ventureatlas.org/company/zhipu-ai",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Founded 2019 from Tsinghua KEG (Zhang Peng, Tang Jie); ~$1.5B raised pre-IPO",
+        "sourceName": "The Turing Post / LinkedIn",
+        "url": "https://www.turingpost.com/p/zhipu",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      }
+    ],
+    "jobs": "https://www.z.ai/careers"
+  }
+}

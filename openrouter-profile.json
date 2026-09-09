@@ -1,0 +1,618 @@
+{
+  "id": "openrouter",
+  "name": "OpenRouter",
+  "industry": "AI Infrastructure / Model Routing",
+  "tagline": "The universal gateway to every AI model — acquired by Stripe for ~$7.5B",
+  "elevatorPitch": "OpenRouter is a San Francisco-based AI infrastructure company founded in 2023 by Steven Heidel that gives developers a single API to access every major AI model — routing requests across providers for the best price, quality, and reliability. It bootstrapped its way to massive developer adoption, raised a $113M Series B led by CapitalG at a ~$1.3B valuation in May 2026, hit ~$160M annualized revenue by August 2026, and was then acquired by Stripe for ~$7.5B — roughly 54x revenue — in one of the largest AI infrastructure exits of the year.",
+  "logoEmoji": "🔀",
+  "websiteUrl": "https://openrouter.ai",
+  "foundedYear": "2023",
+  "location": "San Francisco, CA, United States",
+  "founders": [
+    "Steven Heidel"
+  ],
+  "lastUpdated": "2026-09-08T00:00:00.000Z",
+  "schemaVersion": 1,
+  "profile": {
+    "header": {
+      "logo": "🔀",
+      "name": "OpenRouter",
+      "tagline": "The universal gateway to every AI model",
+      "foundedYear": "2023",
+      "hq": "San Francisco, CA, United States",
+      "employeeCount": "~60 (2026, est.)",
+      "website": "https://openrouter.ai",
+      "stage": "Acquired by Stripe (August 2026)"
+    },
+    "theTake": "OpenRouter solved a real pain point of the multi-model era: developers shouldn't have to integrate with a dozen providers when one API could reach them all. The company bootstrapped into the default gateway for AI developers — free model access plus a unified API with intelligent routing across hundreds of models — and turned that gravity into real revenue: ~$160M annualized by August 2026, a $113M Series B at ~$1.3B (May 2026), and a ~$7.5B acquisition by Stripe (August 2026) at roughly 54x revenue. The bull case was distribution and network effects — every request passing through the router made the platform more valuable — and Stripe's acquisition extends that thesis into payments for AI usage. The cautionary note is that routing margins are thin and the model providers themselves keep pushing their own platforms.",
+    "quickStats": [
+      {
+        "label": "Acquisition",
+        "value": "~$7.5B (Stripe, Aug 2026)",
+        "verified": true
+      },
+      {
+        "label": "Last Round",
+        "value": "$113M Series B",
+        "verified": true
+      },
+      {
+        "label": "Series B Valuation",
+        "value": "~$1.3B",
+        "verified": true
+      },
+      {
+        "label": "Total Funding",
+        "value": "~$174M",
+        "verified": true
+      },
+      {
+        "label": "Annualized Revenue",
+        "value": "~$160M (Aug 2026)",
+        "verified": true
+      },
+      {
+        "label": "Founded",
+        "value": "2023",
+        "verified": true
+      },
+      {
+        "label": "Models Accessible",
+        "value": "Hundreds (all major providers)",
+        "verified": true
+      }
+    ],
+    "about": "OpenRouter was founded in 2023 by Steven Heidel, a machine-learning engineer and researcher (previously at Topology/Etsy and known in the ML community), who saw that the exploding number of AI models was creating a fragmentation problem: developers had to learn a new API for each provider, compare pricing manually, and manage reliability across vendors. OpenRouter's answer was a single API endpoint that routes requests across hundreds of models from every major provider — OpenAI, Anthropic, Google, Meta, Mistral, DeepSeek, and open-weights models alike — choosing the best price, latency, and quality for each call.\\n\\nThe company bootstrapped for its first two years, growing purely on developer word-of-mouth (including a hugely popular free tier that made OpenRouter the default place to try new models), before raising its first institutional round in mid-2025. The growth numbers were extraordinary: annualized revenue went from ~$50M at the end of 2025 to ~$160M by August 2026 (Sacra), as AI applications and agent products routed billions of tokens through the gateway. In May 2026 OpenRouter raised a $113M Series B led by CapitalG (Alphabet's growth fund) at a ~$1.3B post-money valuation, with participation from NVentures, ServiceNow Ventures, and MongoDB Ventures — and then, three months later, Stripe agreed to acquire the company for ~$7.5B (reported ~$7.5B, about 54x annualized revenue). The acquisition is widely read as Stripe's bet that AI usage-based billing and model routing become core payments infrastructure.",
+    "latestSignal": [
+      {
+        "headline": "Stripe buys OpenRouter for $7.5B",
+        "abstract": "Stripe agreed to acquire OpenRouter for a reported ~$7.5B — about 54x its ~$140M annualized revenue.",
+        "publisher": "Dealroom / press reports",
+        "date": "2026-08-19",
+        "url": "https://dealroom.co/charts/stripe-buys-openrouter.html"
+      },
+      {
+        "headline": "OpenRouter Raises $113M Series B",
+        "abstract": "Led by CapitalG with participation from NVentures, ServiceNow Ventures, and MongoDB Ventures.",
+        "publisher": "OpenRouter",
+        "date": "2026-05-28",
+        "url": "https://openrouter.ai/blog/announcements/series-b/"
+      },
+      {
+        "headline": "OpenRouter hits $160M in annualized revenue",
+        "abstract": "Sacra estimates $160M annualized revenue in August 2026, up from $50M at the end of 2025.",
+        "publisher": "Sacra",
+        "date": "2026-08-25",
+        "url": "https://sacra.com/c/openrouter/"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2025-06-25",
+        "roundType": "Series A",
+        "amount": "$61M (reported)",
+        "leadInvestors": "Undisclosed",
+        "valuationAtRound": "~$600M (reported)",
+        "sourceUrl": "https://tracxn.com/d/companies/openrouter/__Lg9aF1YF73rpdFzOWAWfZHRphHDo22r0dbDoJyu5fUY"
+      },
+      {
+        "date": "2026-05-28",
+        "roundType": "Series B",
+        "amount": "$113M",
+        "leadInvestors": "CapitalG",
+        "valuationAtRound": "~$1.3B",
+        "sourceUrl": "https://openrouter.ai/blog/announcements/series-b/"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series A",
+        "valuation": "~$600M (reported)",
+        "date": "2025-06-25"
+      },
+      {
+        "round": "Series B",
+        "valuation": "~$1.3B",
+        "date": "2026-05-28"
+      },
+      {
+        "round": "Acquisition",
+        "valuation": "~$7.5B (Stripe)",
+        "date": "2026-08-19"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "—",
+      "ltvCac": "—",
+      "paybackPeriod": "—",
+      "arr": "~$160M annualized (Aug 2026); ~$50M (end 2025); ~$140M at acquisition"
+    },
+    "revenueStatus": {
+      "text": "OpenRouter monetizes by marking up token prices across its model marketplace; Sacra estimates annualized revenue of ~$160M by August 2026 (from ~$50M at end of 2025). Stripe's ~$7.5B acquisition price was reported at roughly 54x the ~$140M annualized revenue at the time of the deal.",
+      "sourced": true,
+      "source": "https://sacra.com/c/openrouter/"
+    },
+    "capTableSummary": [
+      {
+        "investor": "CapitalG",
+        "tier": "Lead",
+        "notes": "Led $113M Series B at ~$1.3B valuation (May 2026)"
+      },
+      {
+        "investor": "NVentures (NVIDIA)",
+        "tier": "Tier 1",
+        "notes": "Participated in Series B"
+      },
+      {
+        "investor": "ServiceNow Ventures",
+        "tier": "Tier 1",
+        "notes": "Participated in Series B"
+      },
+      {
+        "investor": "MongoDB Ventures",
+        "tier": "Tier 1",
+        "notes": "Participated in Series B"
+      },
+      {
+        "investor": "Stripe",
+        "tier": "Acquirer",
+        "notes": "Acquired OpenRouter for ~$7.5B (August 2026)"
+      },
+      {
+        "investor": "Steven Heidel",
+        "tier": "Founder",
+        "notes": "Founder and CEO"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "CapitalG",
+        "tier": "Lead",
+        "roundsParticipated": ["Series B"],
+        "totalEstimatedCheck": "$60M+ (led $113M round)",
+        "fundStageFocus": "Growth",
+        "profileUrl": "https://www.capitalg.com"
+      },
+      {
+        "firmName": "NVentures (NVIDIA)",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series B"],
+        "totalEstimatedCheck": "Undisclosed",
+        "fundStageFocus": "Strategic",
+        "profileUrl": "https://www.nvidia.com"
+      },
+      {
+        "firmName": "Stripe",
+        "tier": "Acquirer",
+        "roundsParticipated": ["Acquisition"],
+        "totalEstimatedCheck": "~$7.5B",
+        "fundStageFocus": "Strategic / M&A",
+        "profileUrl": "https://stripe.com"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Series A (June 2025)",
+        "investors": [
+          { "name": "Undisclosed institutional investors", "role": "Lead" }
+        ]
+      },
+      {
+        "round": "Series B (May 2026)",
+        "investors": [
+          { "name": "CapitalG", "role": "Lead" },
+          { "name": "NVentures", "role": "Participant" },
+          { "name": "ServiceNow Ventures", "role": "Participant" },
+          { "name": "MongoDB Ventures", "role": "Participant" }
+        ]
+      }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "OpenRouter API (Model Routing Gateway)",
+        "description": "Single API to access hundreds of models across all major providers",
+        "category": "platform",
+        "deploymentStatus": "live",
+        "longDescription": "The core product: one unified API where developers call any model — OpenAI, Anthropic, Google, Meta, Mistral, DeepSeek, open-weights and more — with automatic routing across providers for price, latency, and reliability. Includes fallbacks, load balancing, and unified usage tracking, making it the default integration layer for the multi-model AI era.",
+        "keySpecs": "Hundreds of models, one API, smart routing, fallbacks, unified billing",
+        "knownCustomers": ["AI applications", "agent platforms", "developer tools"],
+        "differentiators": "Default gateway with the widest model coverage and free-tier discovery funnel"
+      },
+      {
+        "name": "OpenRouter Model Marketplace",
+        "description": "Web platform for discovering, comparing, and trying models",
+        "category": "consumer software",
+        "deploymentStatus": "live",
+        "longDescription": "A hugely popular web destination where developers and curious users browse, compare, and test hundreds of models side by side — the discovery funnel that built OpenRouter's brand and drove API adoption.",
+        "keySpecs": "Model comparison, live testing, leaderboards, community",
+        "knownCustomers": ["Millions of developers"],
+        "differentiators": "Category-defining model discovery destination"
+      },
+      {
+        "name": "OpenRouter for Agents & Apps (post-acquisition)",
+        "description": "Model routing + usage-based payments inside Stripe",
+        "category": "platform",
+        "deploymentStatus": "in development",
+        "longDescription": "Inside Stripe, OpenRouter is positioned to combine AI model access with usage-based billing and payments — letting developers build, route, and bill AI features on one platform. This is the strategic thesis behind the ~$7.5B acquisition.",
+        "keySpecs": "Model routing, usage-based metering, payments integration",
+        "knownCustomers": ["Stripe's developer ecosystem (planned)"],
+        "differentiators": "AI infrastructure + payments convergence"
+      }
+    ],
+    "pricingModel": "Free tier for discovery and small usage; paid usage-based pricing with a markup over provider prices (per-token), plus premium features and credits. Revenue is consumption-driven and scales with AI traffic through the gateway.",
+    "integrationEcosystem": [
+      "Every major model provider (OpenAI, Anthropic, Google, Meta, Mistral, DeepSeek, etc.)",
+      "OpenAI-compatible API surface (drop-in for most SDKs)",
+      "Developer frameworks (LangChain, Vercel AI SDK, etc.)",
+      "Agent and application platforms",
+      "Stripe payments (post-acquisition)"
+    ],
+    "techStack": [
+      {
+        "category": "Routing",
+        "technologies": ["Model routing and load balancing", "Provider failover", "Latency and price optimization", "Token metering"],
+        "plainEnglishExplanation": "Smart systems that send each AI request to the best provider for price, speed, and reliability."
+      },
+      {
+        "category": "API Platform",
+        "technologies": ["Unified API gateway", "OpenAI-compatible surface", "Credits and billing", "Usage analytics"],
+        "plainEnglishExplanation": "One developer-facing API that hides the complexity of hundreds of providers."
+      },
+      {
+        "category": "Product",
+        "technologies": ["Model marketplace web app", "Live model testing", "Community features"],
+        "plainEnglishExplanation": "The discovery surface where developers find and try models."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Universal Model Routing Engine",
+        "description": "Proprietary routing, fallback, and metering infrastructure across hundreds of models",
+        "category": "AI Infrastructure",
+        "keySpecs": "Hundreds of providers, intelligent routing, failover, unified metering",
+        "differentiators": "Default gateway position with network effects from developer adoption",
+        "plainEnglishExplanation": "OpenRouter's magic: one API that picks the best model and provider for every request, with billing and reliability handled automatically."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Multi-provider model routing engine",
+        "Unified API gateway and metering",
+        "Model marketplace and discovery platform",
+        "Provider failover and reliability systems"
+      ],
+      "keyClaims": [
+        "~$7.5B acquisition by Stripe (Aug 2026)",
+        "~$160M annualized revenue by August 2026",
+        "~$1.3B Series B led by CapitalG (May 2026)",
+        "Default gateway for multi-model AI development"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Intelligent routing across every major model provider",
+        "Drop-in OpenAI-compatible surface with fallbacks",
+        "Network-effect data on model performance and pricing"
+      ],
+      "commerciallyPositioned": [
+        "Bootstrapped to scale before institutional capital",
+        "Revenue growth ~$50M → ~$160M annualized in 8 months",
+        "CapitalG, NVIDIA, ServiceNow, and MongoDB backing",
+        "~$7.5B exit to Stripe at ~54x revenue"
+      ]
+    },
+    "marketSize": {
+      "tam": "$100B+ by 2030 (AI model API and inference market, estimate)",
+      "sam": "$20-40B (model gateway/routing and usage billing, estimate)",
+      "som": "$1-3B (near-term OpenRouter addressable segment, estimate)"
+    },
+    "marketDrivers": [
+      "Multi-model world — developers need access to many providers",
+      "Agentic AI driving massive token volumes",
+      "Usage-based AI billing becoming core infrastructure",
+      "Open-weights models multiplying the model universe",
+      "Developer preference for one-API integration"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Model provider native APIs (OpenAI, Anthropic, Google)",
+        "type": "indirect",
+        "funding": "Frontier labs",
+        "headcount": "3,000+",
+        "keyDifferentiator": "Native platforms with their own SDKs and billing",
+        "moatSummary": "Model quality, but single-provider lock-in"
+      },
+      {
+        "name": "LiteLLM (open-source gateway)",
+        "type": "direct",
+        "funding": "Open source / Berri AI",
+        "headcount": "~50",
+        "keyDifferentiator": "Open-source proxy for model routing",
+        "moatSummary": "Self-hostable control, less managed convenience"
+      },
+      {
+        "name": "Portkey / Helicone (gateway & observability)",
+        "type": "direct",
+        "funding": "~$10-30M raised",
+        "headcount": "~50",
+        "keyDifferentiator": "Gateway plus observability features",
+        "moatSummary": "Feature breadth in some niches"
+      },
+      {
+        "name": "Cloud marketplaces (Bedrock, Vertex)",
+        "type": "indirect",
+        "funding": "Hyperscalers",
+        "headcount": "100,000+",
+        "keyDifferentiator": "Model access bundled with cloud",
+        "moatSummary": "Distribution and bundling"
+      },
+      {
+        "name": "Stripe (post-acquisition parent)",
+        "type": "parent",
+        "funding": "Public-market scale",
+        "headcount": "8,000+",
+        "keyDifferentiator": "Payments infrastructure + AI routing",
+        "moatSummary": "Payments distribution for AI usage billing"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Thin Routing Margins",
+        "description": "Gateway markup on tokens is a low-margin business; model providers can cut out intermediaries",
+        "mitigation": "Scale, network effects, and Stripe's payments convergence",
+        "severity": "medium",
+        "confidence": "high"
+      },
+      {
+        "category": "Provider Disintermediation",
+        "description": "OpenAI, Anthropic, and Google push native platforms and direct enterprise deals",
+        "mitigation": "Widest model coverage and developer-default position",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "Integration Risk (post-acquisition)",
+        "description": "Inside Stripe, OpenRouter's independence and developer trust must survive platform integration",
+        "mitigation": "Stripe's developer-first brand and AI payments thesis",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "Pricing Pressure",
+        "description": "Falling token prices compress the markup; open-weights commoditization continues",
+        "mitigation": "Volume growth, premium features, and usage-based billing revenue",
+        "severity": "medium",
+        "confidence": "medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "EU AI Act (intermediary obligations for model access)",
+        "Data privacy laws (GDPR, CCPA) for request data",
+        "Payment and billing regulations (post-Stripe)",
+        "AI model export-control considerations (access to models)"
+      ],
+      "oversightBodies": [
+        "EU AI Office",
+        "US FTC",
+        "Financial regulators (via Stripe)"
+      ],
+      "pendingLegislation": [
+        "EU AI Act implementation phases",
+        "US federal AI transparency bills"
+      ],
+      "notes": "As an intermediary, OpenRouter sits between model providers and developers: most content and model-safety obligations rest with providers, but the gateway handles request data (privacy obligations) and, post-acquisition, becomes part of Stripe's regulated payments infrastructure — adding financial-services compliance to its regulatory surface."
+    },
+    "leadership": [
+      {
+        "name": "Steven Heidel",
+        "title": "Founder & CEO",
+        "initials": "SH",
+        "background": "ML engineer and researcher; founded OpenRouter in 2023 and bootstrapped it to a ~$7.5B Stripe acquisition in three years",
+        "linkedInUrl": "https://www.linkedin.com/in/stevenheidel"
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Steven Heidel",
+        "title": "Founder & CEO",
+        "affiliation": "OpenRouter",
+        "isInvestorSeat": false
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering",
+        "percentage": "~65% (est.)"
+      },
+      {
+        "function": "Product & Design",
+        "percentage": "~10% (est.)"
+      },
+      {
+        "function": "GTM & Support",
+        "percentage": "~15% (est.)"
+      },
+      {
+        "function": "G&A",
+        "percentage": "~10% (est.)"
+      }
+    ],
+    "gtmMotion": "Developer-led growth with a free discovery funnel: the marketplace and free tier make OpenRouter the default place to try models, converting into paid API usage as developers build in production. Usage is consumption-driven and compounds with the AI application and agent boom. The capstone was strategic: a $113M Series B from Alphabet-linked CapitalG followed three months later by the ~$7.5B Stripe acquisition.",
+    "targetCustomerSegments": [
+      {
+        "segment": "AI Application Developers",
+        "tags": ["multi-model", "one API", "routing"]
+      },
+      {
+        "segment": "Agent Platforms",
+        "tags": ["high token volume", "reliability", "fallbacks"]
+      },
+      {
+        "segment": "Indie Developers & Hobbyists",
+        "tags": ["free tier", "model discovery"]
+      },
+      {
+        "segment": "Enterprises (via Stripe, post-acquisition)",
+        "tags": ["usage billing", "AI payments"]
+      }
+    ],
+    "distributionChannels": [
+      "OpenRouter web marketplace (model discovery)",
+      "Free tier and viral developer word-of-mouth",
+      "Drop-in OpenAI-compatible API",
+      "Developer framework integrations",
+      "Stripe's payments distribution (post-acquisition)"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Self-serve (instant); enterprise 1-3 months",
+      "dealSizeRange": "$5-$5,000/mo (self-serve); $50K-$1M+/yr (enterprise)"
+    },
+    "knownCustomers": [
+      {
+        "name": "Millions of Developers",
+        "description": "Global developer community using the OpenRouter marketplace and API",
+        "isPublic": true
+      },
+      {
+        "name": "AI Applications & Agents",
+        "description": "Production AI products routing through the gateway",
+        "isPublic": false
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Stripe",
+        "type": "Acquirer",
+        "description": "Acquired OpenRouter for ~$7.5B to converge AI routing with payments"
+      },
+      {
+        "partner": "CapitalG",
+        "type": "Investor",
+        "description": "Led $113M Series B at ~$1.3B valuation"
+      },
+      {
+        "partner": "Model Providers (all major labs)",
+        "type": "Ecosystem",
+        "description": "Hundreds of models accessible through the gateway"
+      },
+      {
+        "partner": "NVIDIA (NVentures), ServiceNow, MongoDB",
+        "type": "Investor / Strategic",
+        "description": "Series B participants"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2023",
+        "event": "Company Founded",
+        "description": "Steven Heidel founds OpenRouter in San Francisco; bootstrapped growth begins.",
+        "sourceUrl": "",
+        "category": "Founding"
+      },
+      {
+        "date": "2025-06-25",
+        "event": "Series A",
+        "description": "First institutional round (~$61M reported) after two years of bootstrapping.",
+        "sourceUrl": "https://tracxn.com/d/companies/openrouter/__Lg9aF1YF73rpdFzOWAWfZHRphHDo22r0dbDoJyu5fUY",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-12",
+        "event": "~$50M Annualized Revenue",
+        "description": "Annualized revenue reaches ~$50M by end of 2025 (Sacra).",
+        "sourceUrl": "https://sacra.com/c/openrouter/",
+        "category": "Milestone"
+      },
+      {
+        "date": "2026-05-28",
+        "event": "Series B: $113M at ~$1.3B",
+        "description": "Led by CapitalG with NVentures, ServiceNow Ventures, and MongoDB Ventures.",
+        "url": "https://openrouter.ai/blog/announcements/series-b/",
+        "category": "Funding"
+      },
+      {
+        "date": "2026-08-19",
+        "event": "Stripe Acquires OpenRouter for ~$7.5B",
+        "description": "Reported ~$7.5B deal — about 54x the ~$140M annualized revenue.",
+        "sourceUrl": "https://dealroom.co/charts/stripe-buys-openrouter.html",
+        "category": "Acquisition"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Stripe buys OpenRouter for $7.5B",
+        "source": "Dealroom / press reports",
+        "date": "2026-08-19",
+        "summary": "Stripe agreed to buy OpenRouter for a reported ~$7.5B, about 54x annualized revenue.",
+        "url": "https://dealroom.co/charts/stripe-buys-openrouter.html",
+        "categories": ["Acquisition"],
+        "isUnverified": false
+      },
+      {
+        "headline": "OpenRouter more than doubles valuation to $1.3B in a year",
+        "source": "TechCrunch",
+        "date": "2026-05-26",
+        "summary": "The popular AI gateway raised a $113M Series B, more than doubling its valuation in a year.",
+        "url": "https://techcrunch.com/2026/05/26/openrouter-more-than-doubles-valuation-to-1-3b-in-a-year/",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "OpenRouter Raises $113M Series B",
+        "source": "OpenRouter",
+        "date": "2026-05-28",
+        "summary": "Led by CapitalG with NVentures, ServiceNow Ventures, and MongoDB Ventures.",
+        "url": "https://openrouter.ai/blog/announcements/series-b/",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "OpenRouter Fields Takeover Interest After $1.3B Series B",
+        "source": "AI Weekly",
+        "date": "2026-07-17",
+        "summary": "Acquisition interest surfaced within two months of the Series B.",
+        "url": "https://aiweekly.co/alerts/openrouter-fields-takeover-interest-after-13b-series-b",
+        "categories": ["Acquisition"],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "Stripe acquired OpenRouter for ~$7.5B (Aug 2026), ~54x ~$140M annualized revenue",
+        "sourceName": "Dealroom / press reports",
+        "url": "https://dealroom.co/charts/stripe-buys-openrouter.html",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "$113M Series B led by CapitalG at ~$1.3B post-money (May 2026)",
+        "sourceName": "OpenRouter / TechCrunch",
+        "url": "https://openrouter.ai/blog/announcements/series-b/",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "~$160M annualized revenue Aug 2026, up from ~$50M end of 2025",
+        "sourceName": "Sacra",
+        "url": "https://sacra.com/c/openrouter/",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Founded 2023 by Steven Heidel; ~$174M total funding over 3 rounds",
+        "sourceName": "Tracxn / Forge Global",
+        "url": "https://tracxn.com/d/companies/openrouter/__Lg9aF1YF73rpdFzOWAWfZHRphHDo22r0dbDoJyu5fUY",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      }
+    ],
+    "jobs": "https://openrouter.ai/jobs"
+  }
+}

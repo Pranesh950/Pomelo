@@ -1,0 +1,595 @@
+{
+  "id": "ollama",
+  "name": "Ollama",
+  "industry": "AI Infrastructure / Developer Tools",
+  "tagline": "The easiest way to run open models locally — the developer default for on-device AI",
+  "elevatorPitch": "Ollama is a developer platform founded in 2023 by Jeff Morgan that makes running open-weights AI models locally as easy as installing an app — a one-line install, a model library, and an OpenAI-compatible API for on-device inference. It became the default tool for local AI: 8.9 million monthly developers, ~85% Fortune 500 penetration, and a $65M Series B in July 2026 (led by Theory Ventures, bringing total funding to $88M with Benchmark, 8VC, and Y Combinator backing) that valued the open-model runner as a core layer of the AI platform stack.",
+  "logoEmoji": "🦙",
+  "websiteUrl": "https://ollama.com",
+  "foundedYear": "2023",
+  "location": "San Francisco, CA, United States",
+  "founders": [
+    "Jeff Morgan"
+  ],
+  "lastUpdated": "2026-09-08T00:00:00.000Z",
+  "schemaVersion": 1,
+  "profile": {
+    "header": {
+      "logo": "🦙",
+      "name": "Ollama",
+      "tagline": "The easiest way to run open models locally",
+      "foundedYear": "2023",
+      "hq": "San Francisco, CA, United States",
+      "employeeCount": "~40 (2026, est.)",
+      "website": "https://ollama.com",
+      "stage": "Early Stage VC (Series B)"
+    },
+    "theTake": "Ollama is the 'Docker for AI models': it took the friction out of running open-weights models locally and became the developer default for on-device AI — 8.9M monthly developers and ~85% Fortune 500 penetration by mid-2026, a staggering reach for a ~40-person company. It rides the open-models wave (Llama, Mistral, Qwen, DeepSeek and thousands of community models run locally via Ollama), and investors bet it becomes a durable platform layer: $88M total funding including a $65M Series B led by Theory Ventures (July 2026) with Benchmark, 8VC, and YC. The bull case is local-AI gravity — privacy, cost, and offline capability — plus a brand that owns 'run models locally'; the bear case is that the core product is free open source, monetization is still early, and local compute keeps getting commoditized by hardware and cloud defaults.",
+    "quickStats": [
+      {
+        "label": "Last Round",
+        "value": "$65M Series B",
+        "verified": true
+      },
+      {
+        "label": "Total Funding",
+        "value": "$88M",
+        "verified": true
+      },
+      {
+        "label": "Monthly Developers",
+        "value": "8.9M",
+        "verified": true
+      },
+      {
+        "label": "Fortune 500 Penetration",
+        "value": "~85%",
+        "verified": true
+      },
+      {
+        "label": "Founded",
+        "value": "2023",
+        "verified": true
+      },
+      {
+        "label": "Key Backers",
+        "value": "Theory Ventures, Benchmark, YC",
+        "verified": true
+      },
+      {
+        "label": "Model Library",
+        "value": "Thousands of open models",
+        "verified": true
+      }
+    ],
+    "about": "Ollama was founded in 2023 by Jeff Morgan (previously a principal engineer at LinkedIn) with a simple but powerful idea: running an open-weights language model should be as easy as running any other developer tool. The result is a single, polished CLI and app that downloads, runs, and manages local models — with a model library covering Llama, Mistral, Qwen, DeepSeek, Gemma, and thousands of community models, plus an OpenAI-compatible API so local models drop into existing applications.\\n\\nThe product spread entirely through developer word-of-mouth: it became the fastest way to try open models privately, without cloud costs or data leaving the machine. By 2025-2026 Ollama's reach was extraordinary for a tiny team — 8.9 million monthly developers, ~85% penetration among Fortune 500 companies (who use it for private, on-premise AI experimentation), and deep integration into the broader AI toolchain (VS Code extensions, Docker, Homebrew, and countless tutorials).\\n\\nFinancially, Ollama raised a $22M Series A (2024, reportedly led by Benchmark) and a $65M Series B led by Theory Ventures in July 2026, bringing total funding to $88M — with Benchmark, 8VC, Y Combinator, and Docker founder Solomon Hykes among backers. The company's strategy is to stay the neutral, open default for local and on-premise model execution while building commercial products (Ollama Cloud, enterprise offerings) on top of the massive distribution. Its founding from Y Combinator (S24 batch) and its position as the top-of-mind local-AI brand make it one of the most influential small companies in the AI stack.",
+    "latestSignal": [
+      {
+        "headline": "Ollama raises $65M as its open-model runner hits nearly 9M users",
+        "abstract": "Series B led by Theory Ventures; total funding reaches $88M; 8.9M monthly developers and ~85% Fortune 500 penetration.",
+        "publisher": "TechCrunch / The Next Web",
+        "date": "2026-07-09",
+        "url": "https://techcrunch.com/2026/07/09/popular-open-source-ai-developer-tool-ollama-raises-65m-grows-to-nearly-9m-users/"
+      },
+      {
+        "headline": "Ollama: all aboard open models",
+        "abstract": "Ollama announces $88M raised from Benchmark, Theory Ventures, 8VC, YC, and angels, serving 8.9M developers.",
+        "publisher": "Ollama (blog)",
+        "date": "2026-07-09",
+        "url": "https://ollama.com/blog/all-aboard-open-models"
+      },
+      {
+        "headline": "$65M Ollama Series B — AI Platform Layer",
+        "abstract": "The round positions Ollama as an AI platform layer in the local and on-premise open-model stack.",
+        "publisher": "ValueAddVC",
+        "date": "2026-07-12",
+        "url": "https://valueaddvc.com/blog/ollama-65m-series-b-theory-ventures-ai-platform-layer"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2024-01-01",
+        "roundType": "Series A",
+        "amount": "$22M",
+        "leadInvestors": "Benchmark (reported)",
+        "valuationAtRound": "Undisclosed",
+        "sourceUrl": "https://www.woodenscale.ai/blogs/ollama-funding-theory-leads-65m-local-ai-bet/"
+      },
+      {
+        "date": "2026-07-09",
+        "roundType": "Series B",
+        "amount": "$65M",
+        "leadInvestors": "Theory Ventures",
+        "valuationAtRound": "Undisclosed",
+        "sourceUrl": "https://techcrunch.com/2026/07/09/popular-open-source-ai-developer-tool-ollama-raises-65m-grows-to-nearly-9m-users/"
+      }
+    ],
+    "valuationHistory": [],
+    "keyFinancialMetrics": {
+      "grossMargin": "—",
+      "ltvCac": "—",
+      "paybackPeriod": "—",
+      "arr": "Not disclosed; monetization via Ollama Cloud and enterprise offerings"
+    },
+    "revenueStatus": {
+      "text": "Ollama has not publicly disclosed revenue. Monetization is developing through Ollama Cloud (managed local-equivalent inference) and enterprise offerings layered on the free open-source runner, which reaches 8.9M monthly developers.",
+      "sourced": true,
+      "source": "https://techcrunch.com/2026/07/09/popular-open-source-ai-developer-tool-ollama-raises-65m-grows-to-nearly-9m-users/"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Theory Ventures",
+        "tier": "Lead",
+        "notes": "Led $65M Series B (July 2026)"
+      },
+      {
+        "investor": "Benchmark",
+        "tier": "Tier 1",
+        "notes": "Led (reported) Series A; participated in Series B"
+      },
+      {
+        "investor": "8VC",
+        "tier": "Tier 1",
+        "notes": "Participated in Series B"
+      },
+      {
+        "investor": "Y Combinator",
+        "tier": "Tier 1",
+        "notes": "YC-backed (S24); participated in later rounds"
+      },
+      {
+        "investor": "Solomon Hykes",
+        "tier": "Angel",
+        "notes": "Docker founder; angel investor"
+      },
+      {
+        "investor": "Jeff Morgan",
+        "tier": "Founder",
+        "notes": "Founder and CEO"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Theory Ventures",
+        "tier": "Lead",
+        "roundsParticipated": ["Series B"],
+        "totalEstimatedCheck": "$30M+ (led $65M round)",
+        "fundStageFocus": "Growth",
+        "profileUrl": "https://www.theory.ventures"
+      },
+      {
+        "firmName": "Benchmark",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series A", "Series B"],
+        "totalEstimatedCheck": "$20M+",
+        "fundStageFocus": "Early Stage",
+        "profileUrl": "https://www.benchmark.com"
+      },
+      {
+        "firmName": "Y Combinator",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Seed", "Series B"],
+        "totalEstimatedCheck": "Undisclosed",
+        "fundStageFocus": "Early Stage",
+        "profileUrl": "https://www.ycombinator.com"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Series A (2024)",
+        "investors": [
+          { "name": "Benchmark", "role": "Lead (reported)" }
+        ]
+      },
+      {
+        "round": "Series B (July 2026)",
+        "investors": [
+          { "name": "Theory Ventures", "role": "Lead" },
+          { "name": "Benchmark", "role": "Participant" },
+          { "name": "8VC", "role": "Participant" },
+          { "name": "Y Combinator", "role": "Participant" }
+        ]
+      }
+    ],
+    "notableAngels": [
+      "Solomon Hykes"
+    ],
+    "products": [
+      {
+        "name": "Ollama (Local Model Runner)",
+        "description": "One-command install and runtime for running open models locally",
+        "category": "developer tools",
+        "deploymentStatus": "live",
+        "longDescription": "The core product: a fast, polished CLI and desktop app that downloads, runs, and manages open-weights models on any machine (macOS, Linux, Windows). One command (`ollama run llama3`) starts a local model; thousands of models are available from the library, with GPU acceleration, quantization, and an OpenAI-compatible API. The default way developers try open models locally.",
+        "keySpecs": "CLI + desktop app, 8.9M monthly developers, thousands of models, GPU support, OpenAI-compatible API",
+        "knownCustomers": ["Millions of developers", "~85% of Fortune 500 companies"],
+        "differentiators": "The de-facto standard for local open-model execution"
+      },
+      {
+        "name": "Ollama Cloud",
+        "description": "Managed inference for open models without local hardware",
+        "category": "platform",
+        "deploymentStatus": "live",
+        "longDescription": "Ollama's commercial cloud offering: run the same open models and workflow remotely when local hardware isn't enough — the monetization path that turns the open-source distribution into revenue.",
+        "keySpecs": "Managed open-model inference, same API surface, scalable",
+        "knownCustomers": ["Developers", "enterprises scaling from local to cloud"],
+        "differentiators": "Seamless local-to-cloud path on the Ollama model library"
+      },
+      {
+        "name": "Ollama Enterprise",
+        "description": "On-premise and managed options for organizations",
+        "category": "software",
+        "deploymentStatus": "live",
+        "longDescription": "Enterprise deployments of the Ollama platform for organizations that want private, on-premise open-model infrastructure — data stays in-house, models stay open. The Fortune 500 penetration (~85%) reflects broad enterprise experimentation on Ollama.",
+        "keySpecs": "On-premise deployment, governance, support",
+        "knownCustomers": ["Fortune 500 companies"],
+        "differentiators": "Private open-model infrastructure with developer-friendly UX"
+      }
+    ],
+    "pricingModel": "Core runner is free and open source; commercial revenue from Ollama Cloud (usage-based managed inference) and enterprise offerings. The company follows the open-core model: free distribution builds gravity, paid products monetize scale.",
+    "integrationEcosystem": [
+      "Thousands of open models (Llama, Mistral, Qwen, DeepSeek, Gemma, community)",
+      "OpenAI-compatible API (drop-in for existing apps)",
+      "VS Code and developer tooling extensions",
+      "Docker and Homebrew ecosystems",
+      "Cloud and on-premise deployment options"
+    ],
+    "techStack": [
+      {
+        "category": "Runtime",
+        "technologies": ["Local model serving engine", "GPU acceleration (CUDA, Metal, ROCm)", "Quantization and optimization", "Model management"],
+        "plainEnglishExplanation": "The engine that runs big AI models efficiently on your own machine."
+      },
+      {
+        "category": "Product",
+        "technologies": ["CLI + desktop app", "Model library and registry", "OpenAI-compatible API server"],
+        "plainEnglishExplanation": "The user surfaces that make running models one command away."
+      },
+      {
+        "category": "Cloud",
+        "technologies": ["Managed inference infrastructure", "Multi-tenant serving", "Enterprise deployment tooling"],
+        "plainEnglishExplanation": "The paid cloud layer for when local hardware isn't enough."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Local Model Runtime & Library",
+        "description": "Proprietary runtime and distribution for running open models locally at scale",
+        "category": "Developer Platform",
+        "keySpecs": "One-command install, GPU-accelerated serving, huge model library, OpenAI-compatible API",
+        "differentiators": "Developer-default brand and distribution (8.9M monthly developers)",
+        "plainEnglishExplanation": "Ollama made running an AI model locally as easy as running a dev server — the reason it became the default."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Local model serving runtime",
+        "Model library and distribution registry",
+        "Ollama Cloud managed inference",
+        "Desktop and CLI product surface"
+      ],
+      "keyClaims": [
+        "8.9M monthly developers (July 2026)",
+        "~85% Fortune 500 penetration",
+        "$88M total funding (Benchmark, Theory, 8VC, YC)",
+        "De-facto standard for local open-model execution"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Best-in-class local model runtime UX",
+        "Huge, curated model library with one-command installs",
+        "OpenAI-compatible local API surface"
+      ],
+      "commerciallyPositioned": [
+        "Developer-default brand for local AI",
+        "8.9M monthly developers and ~85% Fortune 500 reach",
+        "Backing from Benchmark, Theory Ventures, 8VC, and YC",
+        "Open-core monetization path (Ollama Cloud)"
+      ]
+    },
+    "marketSize": {
+      "tam": "$50B+ by 2030 (local/on-premise AI inference and tooling, estimate)",
+      "sam": "$10-20B (developer tools and local inference for open models, estimate)",
+      "som": "$300M-1B (near-term Ollama addressable segment, estimate)"
+    },
+    "marketDrivers": [
+      "Privacy and data-residency demand for local AI",
+      "Open-weights models becoming strong enough for local use",
+      "Developer preference for free, open, self-hosted tooling",
+      "Edge and on-device AI momentum",
+      "Enterprise interest in on-premise open-model infrastructure"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "vLLM / llama.cpp / LM Studio",
+        "type": "direct",
+        "funding": "Open source / community",
+        "headcount": "—",
+        "keyDifferentiator": "High-performance local serving engines",
+        "moatSummary": "Performance and control, but less polish and distribution"
+      },
+      {
+        "name": "LM Studio / GPT4All",
+        "type": "direct",
+        "funding": "Small / community",
+        "headcount": "<50",
+        "keyDifferentiator": "GUI-first local model runners",
+        "moatSummary": "Nice GUIs, smaller developer mindshare"
+      },
+      {
+        "name": "Together / Baseten / Fireworks (cloud open-model serving)",
+        "type": "indirect",
+        "funding": "$1B+ valuations",
+        "headcount": "100-250",
+        "keyDifferentiator": "Cloud open-model inference at scale",
+        "moatSummary": "Scale and reliability, but cloud not local"
+      },
+      {
+        "name": "Apple / Microsoft (on-device AI)",
+        "type": "indirect",
+        "funding": "Public",
+        "headcount": "100,000+",
+        "keyDifferentiator": "OS-integrated on-device AI",
+        "moatSummary": "Platform distribution, but closed/limited"
+      },
+      {
+        "name": "Hugging Face",
+        "type": "indirect",
+        "funding": "~$500M raised",
+        "headcount": "~300",
+        "keyDifferentiator": "The model hub itself with inference options",
+        "moatSummary": "Model discovery, less local-runtime focus"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Open-Source Monetization",
+        "description": "Core product is free; commercial revenue (Ollama Cloud, enterprise) is early and unproven at scale",
+        "mitigation": "Massive distribution funnel converting to cloud and enterprise",
+        "severity": "high",
+        "confidence": "medium"
+      },
+      {
+        "category": "Commoditization",
+        "description": "Local inference keeps getting easier via hardware (Apple Silicon, NPUs) and competing runtimes",
+        "mitigation": "Brand, distribution, and platform features (library, cloud, enterprise)",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "Model-Library Dependency",
+        "description": "Open-model ecosystem (Meta, Mistral, Qwen) controls model supply; licensing shifts could matter",
+        "mitigation": "Neutral aggregator position across all open models",
+        "severity": "low",
+        "confidence": "medium"
+      },
+      {
+        "category": "Enterprise Race",
+        "description": "Cloud inference providers and hyperscalers chase the same enterprise open-model demand",
+        "mitigation": "Local-first and privacy positioning distinct from cloud vendors",
+        "severity": "medium",
+        "confidence": "medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "Open-source licensing considerations",
+        "EU AI Act (distribution of open-weights models and obligations)",
+        "Data privacy (GDPR, CCPA) — local inference minimizes data transfer",
+        "Model safety and content rules for distributed models"
+      ],
+      "oversightBodies": [
+        "EU AI Office",
+        "US FTC",
+        "Open-source governance bodies"
+      ],
+      "pendingLegislation": [
+        "EU AI Act open-source carve-out implementation",
+        "US federal AI transparency bills"
+      ],
+      "notes": "Ollama's local-first design is a privacy advantage — models run on-device, minimizing data collection. As a distributor of open-weights models, it inherits some obligations around model documentation and safety, but the EU AI Act's open-source carve-outs generally favor its position versus closed API providers."
+    },
+    "leadership": [
+      {
+        "name": "Jeff Morgan",
+        "title": "Founder & CEO",
+        "initials": "JM",
+        "background": "Ex-principal engineer at LinkedIn; founded Ollama in 2023 and built it into the default local-AI platform with 8.9M monthly developers",
+        "linkedInUrl": "https://www.linkedin.com/in/jeff-morgan-ollama"
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Jeff Morgan",
+        "title": "Founder & CEO",
+        "affiliation": "Ollama",
+        "isInvestorSeat": false
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering",
+        "percentage": "~70% (est.)"
+      },
+      {
+        "function": "Product & Design",
+        "percentage": "~10% (est.)"
+      },
+      {
+        "function": "GTM & Operations",
+        "percentage": "~15% (est.)"
+      },
+      {
+        "function": "G&A",
+        "percentage": "~5% (est.)"
+      }
+    ],
+    "gtmMotion": "Pure developer-led growth: a free, viral, one-command product that distributes itself through tutorials, forums, and word-of-mouth. The funnel (8.9M monthly developers, ~85% Fortune 500) converts into Ollama Cloud and enterprise revenue. The Series B funds commercial expansion while keeping the open-source core free — the classic open-core playbook executed on the largest developer base in local AI.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Individual Developers",
+        "tags": ["local models", "privacy", "free", "experimentation"]
+      },
+      {
+        "segment": "Enterprises",
+        "tags": ["on-premise AI", "data residency", "open models"]
+      },
+      {
+        "segment": "AI Startups",
+        "tags": ["prototyping", "local-to-cloud path", "open models"]
+      },
+      {
+        "segment": "Edge & On-Device Applications",
+        "tags": ["embedded AI", "local inference"]
+      }
+    ],
+    "distributionChannels": [
+      "Viral developer word-of-mouth",
+      "CLI and desktop app distribution (Homebrew, direct download)",
+      "Model library (ollama.com)",
+      "Cloud and enterprise sales",
+      "Framework and tool integrations"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Self-serve (instant); enterprise 1-3 months",
+      "dealSizeRange": "$0 (open source); $20-$1,000/mo (cloud); $50K-$500K+/yr (enterprise)"
+    },
+    "knownCustomers": [
+      {
+        "name": "8.9M Monthly Developers",
+        "description": "Developers using Ollama monthly (July 2026)",
+        "isPublic": true
+      },
+      {
+        "name": "~85% of Fortune 500",
+        "description": "Fortune 500 companies with Ollama adoption",
+        "isPublic": true
+      },
+      {
+        "name": "Ollama Cloud Customers",
+        "description": "Teams using managed open-model inference",
+        "isPublic": false
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Theory Ventures",
+        "type": "Investor",
+        "description": "Led $65M Series B"
+      },
+      {
+        "partner": "Benchmark",
+        "type": "Investor",
+        "description": "Led (reported) Series A; participated in Series B"
+      },
+      {
+        "partner": "Y Combinator",
+        "type": "Accelerator / Investor",
+        "description": "YC S24 batch; continued participation"
+      },
+      {
+        "partner": "Open-Model Community (Meta, Mistral, Qwen, etc.)",
+        "type": "Ecosystem",
+        "description": "Library of thousands of open models"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2023",
+        "event": "Company Founded",
+        "description": "Jeff Morgan founds Ollama to make local open-model execution one-command simple.",
+        "sourceUrl": "",
+        "category": "Founding"
+      },
+      {
+        "date": "2024",
+        "event": "Series A: $22M",
+        "description": "Reportedly led by Benchmark; YC-backed (S24).",
+        "sourceUrl": "https://www.woodenscale.ai/blogs/ollama-funding-theory-leads-65m-local-ai-bet/",
+        "category": "Funding"
+      },
+      {
+        "date": "2025",
+        "event": "Open-Model Wave",
+        "description": "DeepSeek, Llama, Mistral, and Qwen adoption drives explosive Ollama growth.",
+        "sourceUrl": "",
+        "category": "Milestone"
+      },
+      {
+        "date": "2026-07-09",
+        "event": "Series B: $65M",
+        "description": "Led by Theory Ventures; total funding reaches $88M; 8.9M monthly developers, ~85% Fortune 500.",
+        "sourceUrl": "https://techcrunch.com/2026/07/09/popular-open-source-ai-developer-tool-ollama-raises-65m-grows-to-nearly-9m-users/",
+        "category": "Funding"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Popular open source AI developer tool Ollama raises $65M, grows to nearly 9M users",
+        "source": "TechCrunch",
+        "date": "2026-07-09",
+        "summary": "Series B led by Theory Ventures; 8.9M monthly developers.",
+        "url": "https://techcrunch.com/2026/07/09/popular-open-source-ai-developer-tool-ollama-raises-65m-grows-to-nearly-9m-users/",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Ollama raises $65M as its open-model runner hits nearly 9M users",
+        "source": "The Next Web",
+        "date": "2026-07-09",
+        "summary": "Total funding reaches $88M.",
+        "url": "https://thenextweb.com/news/ollama-65m-series-b-theory-ventures-open-models",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Ollama: all aboard open models",
+        "source": "Ollama",
+        "date": "2026-07-09",
+        "summary": "Serving 8.9M developers; raised $88M from Benchmark, Theory, 8VC, YC, and angels.",
+        "url": "https://ollama.com/blog/all-aboard-open-models",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "$65M Ollama Series B — AI Platform Layer",
+        "source": "ValueAddVC",
+        "date": "2026-07-12",
+        "summary": "Analysis of Ollama as an AI platform layer in the open-model stack.",
+        "url": "https://valueaddvc.com/blog/ollama-65m-series-b-theory-ventures-ai-platform-layer",
+        "categories": ["Analysis"],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "$65M Series B led by Theory Ventures (July 2026); total funding $88M; 8.9M monthly developers; ~85% Fortune 500 penetration",
+        "sourceName": "TechCrunch / AFP / Ollama",
+        "url": "https://techcrunch.com/2026/07/09/popular-open-source-ai-developer-tool-ollama-raises-65m-grows-to-nearly-9m-users/",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Backers: Benchmark, Theory Ventures, 8VC, Y Combinator, Solomon Hykes (Docker founder)",
+        "sourceName": "Ollama / ExplainX",
+        "url": "https://ollama.com/blog/all-aboard-open-models",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Founded 2023 by Jeff Morgan (ex-LinkedIn); YC S24",
+        "sourceName": "TechCrunch / press",
+        "url": "https://techcrunch.com/2026/07/09/popular-open-source-ai-developer-tool-ollama-raises-65m-grows-to-nearly-9m-users/",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      }
+    ],
+    "jobs": "https://ollama.com/careers"
+  }
+}

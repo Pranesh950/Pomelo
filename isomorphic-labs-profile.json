@@ -1,0 +1,626 @@
+{
+  "id": "isomorphic-labs",
+  "name": "Isomorphic Labs",
+  "industry": "AI for Drug Discovery / Biotech",
+  "tagline": "The DeepMind spin-out building an AI drug design engine — backed by $2.7B+ and Big Pharma deals",
+  "elevatorPitch": "Isomorphic Labs is a London-based AI drug discovery company spun out of Google DeepMind in 2021 by Demis Hassabis to apply the AlphaFold revolution to drug design. Its AI 'drug design engine' (IsoDDE) powers partnerships with Eli Lilly and Novartis that could be worth up to ~$3B in milestones, and the company has raised $2.7B+ — a $600M Series A (2025) and a $2.1B Series B (May 2026) led by Thrive Capital with Alphabet, GV, Temasek, and MGX — making it the most heavily funded AI-first biotech of its kind.",
+  "logoEmoji": "💊",
+  "websiteUrl": "https://www.isomorphiclabs.com",
+  "foundedYear": "2021",
+  "location": "London, United Kingdom",
+  "founders": [
+    "Demis Hassabis"
+  ],
+  "lastUpdated": "2026-09-08T00:00:00.000Z",
+  "schemaVersion": 1,
+  "profile": {
+    "header": {
+      "logo": "💊",
+      "name": "Isomorphic Labs",
+      "tagline": "The AI drug design engine from the creators of AlphaFold",
+      "foundedYear": "2021",
+      "hq": "London, United Kingdom",
+      "employeeCount": "~200 (2026, est.)",
+      "website": "https://www.isomorphiclabs.com",
+      "stage": "Late Stage VC (Series B)"
+    },
+    "theTake": "Isomorphic Labs is the purest expression of the 'AI-first drug discovery' thesis: a DeepMind spin-out, founded by Demis Hassabis himself, applying frontier AI directly to molecular drug design. Its IsoDDE engine has already attracted two of pharma's biggest names — Eli Lilly and Novartis — in deals potentially worth ~$3B in milestones, and the $2.1B Series B (May 2026, led by Thrive Capital with Alphabet, GV, Temasek, and MGX) made it the best-capitalized AI biotech in the world. The bull case is the AlphaFold pedigree, Alphabet backing, and a platform approach that compounds across every program it touches; the bear case is that AI-designed drugs still have to clear clinical trials — the real test — and that rivals (Recursion, Xaira, EvolutionaryScale, big-pharma internal AI) are racing the same goal.",
+    "quickStats": [
+      {
+        "label": "Total Raised",
+        "value": "$2.7B+",
+        "verified": true
+      },
+      {
+        "label": "Last Round",
+        "value": "$2.1B Series B (May 2026)",
+        "verified": true
+      },
+      {
+        "label": "Series B Lead",
+        "value": "Thrive Capital",
+        "verified": true
+      },
+      {
+        "label": "Big Pharma Deals",
+        "value": "Eli Lilly + Novartis (~$3B milestones)",
+        "verified": true
+      },
+      {
+        "label": "Founded",
+        "value": "2021 (DeepMind spin-out)",
+        "verified": true
+      },
+      {
+        "label": "HQ",
+        "value": "London, UK",
+        "verified": true
+      },
+      {
+        "label": "Founder",
+        "value": "Demis Hassabis",
+        "verified": true
+      }
+    ],
+    "about": "Isomorphic Labs was founded in November 2021 as an independent company spun out of Google DeepMind, with DeepMind CEO Demis Hassabis as founder and CEO. Its mission is deliberately grand: use computational AI to rethink drug discovery from first principles — rather than merely accelerate existing workflows. The company builds IsoDDE (Isomorphic Drug Design Engine), a suite of AI models that design, predict, and optimize molecules across the drug discovery pipeline, from target understanding to candidate molecules.\\n\\nIsomorphic's breakthrough moment for credibility came in January 2024 when it announced landmark partnerships with Eli Lilly and Novartis — deals structured around R&D funding plus success-based milestones that analysts estimated could be worth up to ~$3B combined. The company followed with its first external funding: a $600M Series A (May 2025), and then a $2.1B Series B in May 2026 led by Thrive Capital, with Alphabet, GV, MGX, Temasek, CapitalG, and the UK government's sovereign investment vehicle participating — bringing total capital to roughly $2.7B and making it one of the most-funded AI biotechs ever.\\n\\nOperationally, Isomorphic runs like an AI lab crossed with a biotech: deep research collaborations with Google DeepMind and Alphabet compute resources, an expanding pipeline of internal drug programs (its first candidates have entered preclinical and early clinical development), and a platform built to be reused across every partnership. With Hassabis's Nobel-Prize-level credibility and Alphabet's balance sheet, Isomorphic is the flagship of the AI-native drug discovery category.",
+    "latestSignal": [
+      {
+        "headline": "Isomorphic Labs announces Series B investment round: $2.1 Billion",
+        "abstract": "Led by Thrive Capital, with Alphabet, GV, MGX, Temasek, CapitalG, and the UK sovereign fund participating.",
+        "publisher": "Isomorphic Labs",
+        "date": "2026-05-12",
+        "url": "https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-b-investment-round"
+      },
+      {
+        "headline": "Alphabet's AI biotech Isomorphic Labs bags $2.1B series B",
+        "abstract": "Thrive Capital led the round; new backers include MGX, Temasek, CapitalG, and the UK government.",
+        "publisher": "Fierce Biotech",
+        "date": "2026-05-12",
+        "url": "https://www.fiercebiotech.com/biotech/alphabets-ai-biotech-isomorphic-labs-bags-21b-series-b-fuel-next-gen-drug-design-model"
+      },
+      {
+        "headline": "Isomorphic Labs secures $2.1 Billion funding to scale its AI drug design engine",
+        "abstract": "Funding to power the IsoDDE engine, scale globally, and progress the drug candidate pipeline.",
+        "publisher": "PR Newswire",
+        "date": "2026-05-12",
+        "url": "https://www.prnewswire.com/news-releases/isomorphic-labs-secures-2-1-billion-funding-to-scale-its-ai-drug-design-engine-302769674.html"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2025-05-01",
+        "roundType": "Series A",
+        "amount": "$600M",
+        "leadInvestors": "Thrive Capital (reported)",
+        "valuationAtRound": "Undisclosed",
+        "sourceUrl": "https://intuitionlabs.ai/articles/isomorphic-labs-series-b-ai-drug-discovery"
+      },
+      {
+        "date": "2026-05-12",
+        "roundType": "Series B",
+        "amount": "$2.1B",
+        "leadInvestors": "Thrive Capital",
+        "valuationAtRound": "Undisclosed",
+        "sourceUrl": "https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-b-investment-round"
+      }
+    ],
+    "valuationHistory": [],
+    "keyFinancialMetrics": {
+      "grossMargin": "—",
+      "ltvCac": "—",
+      "paybackPeriod": "—",
+      "arr": "Not disclosed; revenue from pharma partnerships (Lilly, Novartis) with up to ~$3B in milestones"
+    },
+    "revenueStatus": {
+      "text": "Isomorphic generates revenue primarily through pharma partnerships: Eli Lilly and Novartis deals combine R&D funding with success-based milestones estimated at up to ~$3B combined. Total capital raised is ~$2.7B ($600M Series A + $2.1B Series B), with Alphabet remaining a major shareholder.",
+      "sourced": true,
+      "source": "https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-b-investment-round"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Thrive Capital",
+        "tier": "Lead",
+        "notes": "Led $2.1B Series B (May 2026)"
+      },
+      {
+        "investor": "Alphabet",
+        "tier": "Tier 1",
+        "notes": "Founding shareholder (DeepMind spin-out); participated in Series A and B"
+      },
+      {
+        "investor": "GV (Google Ventures)",
+        "tier": "Tier 1",
+        "notes": "Participated in Series A and B"
+      },
+      {
+        "investor": "MGX",
+        "tier": "Tier 1",
+        "notes": "New investor in Series B"
+      },
+      {
+        "investor": "Temasek",
+        "tier": "Tier 1",
+        "notes": "New investor in Series B"
+      },
+      {
+        "investor": "CapitalG",
+        "tier": "Tier 1",
+        "notes": "New investor in Series B"
+      },
+      {
+        "investor": "UK Government (sovereign vehicle)",
+        "tier": "Tier 1",
+        "notes": "New investor in Series B"
+      },
+      {
+        "investor": "Demis Hassabis",
+        "tier": "Founder",
+        "notes": "Founder and CEO; also CEO of Google DeepMind"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Thrive Capital",
+        "tier": "Lead",
+        "roundsParticipated": ["Series A", "Series B"],
+        "totalEstimatedCheck": "$500M+ (led $2.1B round)",
+        "fundStageFocus": "Growth",
+        "profileUrl": "https://thrivecap.com"
+      },
+      {
+        "firmName": "Alphabet",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series A", "Series B"],
+        "totalEstimatedCheck": "Strategic (founding shareholder)",
+        "fundStageFocus": "Strategic",
+        "profileUrl": "https://abc.xyz"
+      },
+      {
+        "firmName": "GV (Google Ventures)",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series A", "Series B"],
+        "totalEstimatedCheck": "Undisclosed",
+        "fundStageFocus": "Growth",
+        "profileUrl": "https://www.gv.com"
+      },
+      {
+        "firmName": "Temasek",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series B"],
+        "totalEstimatedCheck": "Undisclosed",
+        "fundStageFocus": "Growth",
+        "profileUrl": "https://www.temasek.com.sg"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Series A (May 2025)",
+        "investors": [
+          { "name": "Thrive Capital", "role": "Lead (reported)" },
+          { "name": "Alphabet", "role": "Participant" },
+          { "name": "GV", "role": "Participant" }
+        ]
+      },
+      {
+        "round": "Series B (May 2026)",
+        "investors": [
+          { "name": "Thrive Capital", "role": "Lead" },
+          { "name": "Alphabet", "role": "Participant" },
+          { "name": "GV", "role": "Participant" },
+          { "name": "MGX", "role": "Participant" },
+          { "name": "Temasek", "role": "Participant" },
+          { "name": "CapitalG", "role": "Participant" },
+          { "name": "UK Government (sovereign vehicle)", "role": "Participant" }
+        ]
+      }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "IsoDDE (Isomorphic Drug Design Engine)",
+        "description": "AI platform for molecular design, prediction, and optimization",
+        "category": "platform",
+        "deploymentStatus": "live",
+        "longDescription": "The core platform: a suite of AI models that design and optimize drug molecules across the discovery pipeline — from protein target understanding to candidate selection. Built on the AlphaFold lineage, IsoDDE is applied both to internal programs and to partners' pipelines, and improves with every program it runs.",
+        "keySpecs": "Molecule design, property prediction, optimization, AlphaFold lineage",
+        "knownCustomers": ["Eli Lilly", "Novartis", "internal pipeline"],
+        "differentiators": "Frontier AI models from the AlphaFold/DeepMind lineage"
+      },
+      {
+        "name": "Internal Drug Candidate Pipeline",
+        "description": "AI-designed drug programs advancing into preclinical and clinical development",
+        "category": "biotech pipeline",
+        "deploymentStatus": "in development",
+        "longDescription": "Isomorphic's own drug programs — designed by IsoDDE — advancing through preclinical and early clinical development. The first candidates mark the transition from platform company to drug developer, the true test of the AI-first thesis.",
+        "keySpecs": "Multiple programs in preclinical/early clinical stages",
+        "knownCustomers": ["Internal programs (pipeline)"],
+        "differentiators": "AI-designed molecules reaching the clinic"
+      },
+      {
+        "name": "Pharma Partnership Programs",
+        "description": "Co-developed programs with Eli Lilly and Novartis",
+        "category": "partnership",
+        "deploymentStatus": "live",
+        "longDescription": "Multi-target collaborations with Eli Lilly (announced January 2024) and Novartis: Isomorphic designs candidates with its engine, partners advance and pay milestones. Combined deal value estimated at up to ~$3B in success-based milestones.",
+        "keySpecs": "R&D funding + success milestones, multi-program collaborations",
+        "knownCustomers": ["Eli Lilly", "Novartis"],
+        "differentiators": "Biggest pharma validation of AI-first discovery to date"
+      }
+    ],
+    "pricingModel": "Partnership-based: R&D funding from pharma partners plus success-based milestone and royalty payments (Lilly and Novartis deals, up to ~$3B combined). No subscription or per-use pricing — revenue is deal-driven, with upside tied to clinical success.",
+    "integrationEcosystem": [
+      "Google DeepMind research collaboration",
+      "Alphabet compute infrastructure (TPUs, cloud)",
+      "AlphaFold/AlphaFold 3 model lineage",
+      "Eli Lilly and Novartis partnership workflows",
+      "UK life-science ecosystem"
+    ],
+    "techStack": [
+      {
+        "category": "AI Models",
+        "technologies": ["Protein structure prediction (AlphaFold lineage)", "Generative molecular design", "Property and safety prediction", "Multi-modal biological models"],
+        "plainEnglishExplanation": "Frontier AI models that understand proteins and design drug molecules."
+      },
+      {
+        "category": "Platform",
+        "technologies": ["IsoDDE engine", "Simulation and validation pipelines", "High-throughput in-silico screening"],
+        "plainEnglishExplanation": "The engineering system that turns model predictions into drug candidates."
+      },
+      {
+        "category": "Infrastructure",
+        "technologies": ["Alphabet compute (TPUs)", "Large-scale training", "Biological data pipelines"],
+        "plainEnglishExplanation": "The compute and data backbone shared with DeepMind."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "IsoDDE AI Drug Design Engine",
+        "description": "Proprietary AI platform for end-to-end drug design built on the AlphaFold lineage",
+        "category": "AI for Biology",
+        "keySpecs": "Molecule design, prediction, optimization; AlphaFold heritage; pharma-validated",
+        "differentiators": "DeepMind pedigree and Alphabet-scale compute",
+        "plainEnglishExplanation": "A system that designs drug molecules the way AlphaFold predicts protein shapes — learned from billions of data points and improved by every real program."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "IsoDDE drug design engine",
+        "Generative molecular design models",
+        "AI-driven target and safety prediction",
+        "DeepMind/AlphaFold research collaboration access"
+      ],
+      "keyClaims": [
+        "$2.7B+ total raised, including $2.1B Series B (May 2026)",
+        "Lilly and Novartis partnerships worth up to ~$3B in milestones",
+        "Founded by Demis Hassabis, DeepMind spin-out",
+        "Flagship of the AI-first drug discovery category"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "AlphaFold/DeepMind lineage — the deepest AI-biology pedigree in the world",
+        "Platform AI drug design across the full pipeline",
+        "Alphabet-scale compute advantage"
+      ],
+      "commerciallyPositioned": [
+        "Lilly and Novartis validation with ~$3B milestone potential",
+        "$2.7B+ raised from Thrive, Alphabet, Temasek, MGX",
+        "Nobel-level founder credibility (Hassabis)",
+        "Best-capitalized AI-first biotech"
+      ]
+    },
+    "marketSize": {
+      "tam": "$200B+ by 2030 (global drug discovery R&D spend, estimate)",
+      "sam": "$50-80B (AI-addressable discovery and preclinical spend, estimate)",
+      "som": "$2-5B (Isomorphic's near-term partnership segment, estimate)"
+    },
+    "marketDrivers": [
+      "AI transforming drug discovery economics",
+      "AlphaFold-class breakthroughs making structure-aware design possible",
+      "Big Pharma seeking productivity gains via AI partnerships",
+      "Capital flooding into AI biotech",
+      "First AI-designed drugs entering the clinic"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Recursion Pharmaceuticals",
+        "type": "direct",
+        "funding": "~$1.5B+ raised (public)",
+        "headcount": "~500",
+        "keyDifferentiator": "High-throughput biological data + AI discovery",
+        "moatSummary": "Proprietary phenotypic data flywheel"
+      },
+      {
+        "name": "Xaira Therapeutics",
+        "type": "direct",
+        "funding": "$1B+ raised",
+        "headcount": "~100",
+        "keyDifferentiator": "AI drug discovery with massive seed backing",
+        "moatSummary": "Capital and talent concentration"
+      },
+      {
+        "name": "EvolutionaryScale",
+        "type": "direct",
+        "funding": "$142M raised",
+        "headcount": "~50",
+        "keyDifferentiator": "Protein language models (ESM3) for generative biology",
+        "moatSummary": "Frontier protein-generation models"
+      },
+      {
+        "name": "Big Pharma internal AI (Novartis, Roche, etc.)",
+        "type": "indirect",
+        "funding": "Public (giants)",
+        "headcount": "100,000+",
+        "keyDifferentiator": "In-house AI capabilities and data",
+        "moatSummary": "Clinical data and regulatory muscle"
+      },
+      {
+        "name": "Insilico Medicine",
+        "type": "direct",
+        "funding": "~$400M+ raised",
+        "headcount": "~300",
+        "keyDifferentiator": "Generative AI drug design with clinical candidates",
+        "moatSummary": "First-mover pipeline execution"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Clinical Execution Risk",
+        "description": "AI-designed candidates must still clear clinical trials — the ultimate test of the platform thesis",
+        "mitigation": "Partnership risk-sharing (Lilly, Novartis) and rigorous internal validation",
+        "severity": "high",
+        "confidence": "medium"
+      },
+      {
+        "category": "Competition",
+        "description": "Recursion, Xaira, EvolutionaryScale, and big-pharma internal AI race the same goal",
+        "mitigation": "DeepMind pedigree, Alphabet compute, and platform breadth",
+        "severity": "high",
+        "confidence": "medium"
+      },
+      {
+        "category": "Partnership Concentration",
+        "description": "Lilly and Novartis deals dominate near-term economics; milestone realization is uncertain",
+        "mitigation": "Internal pipeline diversification and new partnerships",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "Alphabet Relationship",
+        "description": "Deep ties to Alphabet create strategic dependence (compute, talent, IP)",
+        "mitigation": "Independent funding (Thrive-led rounds) and standalone operations",
+        "severity": "low",
+        "confidence": "medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "Drug development regulations (FDA, EMA, MHRA) for AI-designed candidates",
+        "EU AI Act (AI in regulated medical contexts)",
+        "Data privacy and biological data governance",
+        "UK life-science and sovereign investment frameworks"
+      ],
+      "oversightBodies": [
+        "FDA (US), EMA (EU), MHRA (UK)",
+        "EU AI Office",
+        "UK government (investor via sovereign vehicle)"
+      ],
+      "pendingLegislation": [
+        "AI-in-drug-development guidance (FDA, EMA)",
+        "EU AI Act implementation phases"
+      ],
+      "notes": "AI-designed drugs face the same clinical regulatory pathway as any drug, plus emerging AI-specific expectations around model validation and transparency (FDA and EMA are issuing AI-in-drug-development guidance). Isomorphic's UK base and sovereign investment add a national-strategic dimension to its regulatory posture."
+    },
+    "leadership": [
+      {
+        "name": "Demis Hassabis",
+        "title": "Founder & CEO",
+        "initials": "DH",
+        "background": "Nobel Prize-winning CEO of Google DeepMind; founded Isomorphic Labs in 2021 to apply AlphaFold-era AI to drug design",
+        "linkedInUrl": "https://www.linkedin.com/in/demishassabis"
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Demis Hassabis",
+        "title": "Founder & CEO",
+        "affiliation": "Isomorphic Labs / Google DeepMind",
+        "isInvestorSeat": false
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Research & AI",
+        "percentage": "~55% (est.)"
+      },
+      {
+        "function": "Drug Discovery & Biology",
+        "percentage": "~25% (est.)"
+      },
+      {
+        "function": "Partnerships & Operations",
+        "percentage": "~15% (est.)"
+      },
+      {
+        "function": "G&A",
+        "percentage": "~5% (est.)"
+      }
+    ],
+    "gtmMotion": "Partnership-led: anchor with a few landmark pharma deals (Lilly, Novartis) that validate the platform and fund operations, while building an internal pipeline that captures full upside on AI-designed drugs. The Series B funds global scaling and pipeline progression; credibility (Hassabis, Alphabet) opens doors that money alone cannot.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Large Pharma",
+        "tags": ["partnerships", "milestones", "pipeline productivity"]
+      },
+      {
+        "segment": "Biotech Partners",
+        "tags": ["target programs", "co-development"]
+      },
+      {
+        "segment": "Internal Pipeline (self-serve)",
+        "tags": ["AI-designed drugs", "full-value capture"]
+      },
+      {
+        "segment": "Sovereign & Strategic Investors",
+        "tags": ["UK government", "Temasek", "MGX", "national AI strategy"]
+      }
+    ],
+    "distributionChannels": [
+      "Direct pharma partnerships (Lilly, Novartis)",
+      "Internal pipeline development",
+      "DeepMind/Alphabet collaboration network",
+      "UK and global life-science ecosystem",
+      "Investor network (Thrive, sovereign funds)"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "6-24 months (pharma partnership cycles)",
+      "dealSizeRange": "$100M-$1B+ per partnership (potential milestone value)"
+    },
+    "knownCustomers": [
+      {
+        "name": "Eli Lilly",
+        "description": "Landmark AI drug discovery partnership (announced January 2024)",
+        "isPublic": true
+      },
+      {
+        "name": "Novartis",
+        "description": "Landmark AI drug discovery partnership (announced January 2024)",
+        "isPublic": true
+      },
+      {
+        "name": "Internal Pipeline Programs",
+        "description": "AI-designed candidates in preclinical and early clinical development",
+        "isPublic": false
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Google DeepMind",
+        "type": "Research",
+        "description": "Deep research collaboration and AlphaFold lineage"
+      },
+      {
+        "partner": "Alphabet",
+        "type": "Strategic / Investor",
+        "description": "Founding shareholder; compute and infrastructure"
+      },
+      {
+        "partner": "Eli Lilly",
+        "type": "Pharma Partnership",
+        "description": "AI drug discovery collaboration with milestone upside"
+      },
+      {
+        "partner": "Novartis",
+        "type": "Pharma Partnership",
+        "description": "AI drug discovery collaboration with milestone upside"
+      },
+      {
+        "partner": "UK Government",
+        "type": "Sovereign Investor",
+        "description": "Participated in Series B via sovereign investment vehicle"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2021-11",
+        "event": "Company Founded",
+        "description": "Isomorphic Labs spun out of Google DeepMind, founded by Demis Hassabis.",
+        "sourceUrl": "",
+        "category": "Founding"
+      },
+      {
+        "date": "2024-01",
+        "event": "Lilly + Novartis Partnerships",
+        "description": "Landmark AI drug discovery deals announced; combined milestones estimated up to ~$3B.",
+        "sourceUrl": "",
+        "category": "Partnership"
+      },
+      {
+        "date": "2025-05",
+        "event": "Series A: $600M",
+        "description": "First external funding round to scale the IsoDDE engine.",
+        "sourceUrl": "https://intuitionlabs.ai/articles/isomorphic-labs-series-b-ai-drug-discovery",
+        "category": "Funding"
+      },
+      {
+        "date": "2026-05-12",
+        "event": "Series B: $2.1B",
+        "description": "Led by Thrive Capital with Alphabet, GV, MGX, Temasek, CapitalG, and the UK government.",
+        "sourceUrl": "https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-b-investment-round",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-2026",
+        "event": "Pipeline Progress",
+        "description": "AI-designed candidates advance into preclinical and early clinical development.",
+        "sourceUrl": "",
+        "category": "Milestone"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Isomorphic Labs announces Series B investment round",
+        "source": "Isomorphic Labs",
+        "date": "2026-05-12",
+        "summary": "$2.1B round led by Thrive Capital to power the AI drug design engine.",
+        "url": "https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-b-investment-round",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Alphabet's AI biotech Isomorphic Labs bags $2.1B series B",
+        "source": "Fierce Biotech",
+        "date": "2026-05-12",
+        "summary": "Thrive Capital led; new backers include MGX, Temasek, CapitalG, and the UK government.",
+        "url": "https://www.fiercebiotech.com/biotech/alphabets-ai-biotech-isomorphic-labs-bags-21b-series-b-fuel-next-gen-drug-design-model",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Isomorphic Labs $2.1B Series B: AI Drug Design Analysis",
+        "source": "IntuitionLabs",
+        "date": "2026-05-15",
+        "summary": "Analysis of Isomorphic's origins, IsoDDE, and the $600M Series A → $2.1B Series B trajectory.",
+        "url": "https://intuitionlabs.ai/articles/isomorphic-labs-series-b-ai-drug-discovery",
+        "categories": ["Analysis"],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "$2.1B Series B led by Thrive Capital (May 2026); Alphabet, GV, MGX, Temasek, CapitalG, UK government participation",
+        "sourceName": "Isomorphic Labs / Fierce Biotech / PR Newswire",
+        "url": "https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-b-investment-round",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "$600M Series A (May 2025); total ~$2.7B raised",
+        "sourceName": "IntuitionLabs / Matrx",
+        "url": "https://intuitionlabs.ai/articles/isomorphic-labs-series-b-ai-drug-discovery",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Eli Lilly and Novartis partnerships potentially worth up to $3B in milestone payments",
+        "sourceName": "Press reports (2024-2025)",
+        "url": "https://www.isomorphiclabs.com/press/isomorphic-labs-funding",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Founded 2021 as DeepMind spin-out by Demis Hassabis; HQ London",
+        "sourceName": "Isomorphic Labs",
+        "url": "https://www.isomorphiclabs.com",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      }
+    ],
+    "jobs": "https://www.isomorphiclabs.com/careers"
+  }
+}

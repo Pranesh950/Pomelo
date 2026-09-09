@@ -1,0 +1,577 @@
+{
+  "id": "baichuan",
+  "name": "Baichuan Intelligence",
+  "industry": "Generative AI / Foundation Models",
+  "tagline": "The Chinese AI tiger focused on math and healthcare",
+  "elevatorPitch": "Baichuan Intelligence is a Beijing-based AI company founded in April 2023 by Wang Xiaochuan, the founder and former CEO of Sogou, that builds the Baichuan foundation-model family — one of China's six 'AI Tigers.' It raised a $691M Series A (July 2024) at a ~$2.7B valuation backed by Alibaba and other strategic investors, has raised $1B+ total, and has differentiated itself by focusing on math reasoning (Baichuan-M1) and healthcare AI — a contrarian bet within China's brutal foundation-model race.",
+  "logoEmoji": "🏔️",
+  "websiteUrl": "https://www.baichuan-ai.com",
+  "foundedYear": "2023",
+  "location": "Beijing, China",
+  "founders": [
+    "Wang Xiaochuan"
+  ],
+  "lastUpdated": "2026-09-08T00:00:00.000Z",
+  "schemaVersion": 1,
+  "profile": {
+    "header": {
+      "logo": "🏔️",
+      "name": "Baichuan Intelligence",
+      "tagline": "The AI tiger focused on math and healthcare",
+      "foundedYear": "2023",
+      "hq": "Beijing, China",
+      "employeeCount": "~130 (2026, est.)",
+      "website": "https://www.baichuan-ai.com",
+      "stage": "Late Stage VC (~$2.7B valuation)"
+    },
+    "theTake": "Baichuan is the 'tiger that zigged': while China's other big-model labs chased general chat assistants, founder Wang Xiaochuan (who built Sogou's search empire) bet on differentiated verticals — mathematical reasoning and healthcare AI — plus early open-source releases that built international credibility. The result was a $691M Series A at ~$2.7B (July 2024) backed by Alibaba, one of the largest AI rounds of 2024, and $1B+ raised total. The bull case is founder pedigree, strategic capital, and vertical focus in math and healthcare that giants may not prioritize; the bear case is brutal competition from DeepSeek, Zhipu, Moonshot, and ByteDance, a valuation that has plateaued (~$2.7-3B) while peers soared, and the difficulty of building a consumer brand against better-capitalized rivals.",
+    "quickStats": [
+      {
+        "label": "Latest Valuation",
+        "value": "~$2.7-3B (2024-2025)",
+        "verified": true
+      },
+      {
+        "label": "Last Round",
+        "value": "$691M Series A (July 2024)",
+        "verified": true
+      },
+      {
+        "label": "Total Funding",
+        "value": "$1B+",
+        "verified": true
+      },
+      {
+        "label": "Founded",
+        "value": "2023",
+        "verified": true
+      },
+      {
+        "label": "Focus",
+        "value": "Math reasoning (M1) + healthcare AI",
+        "verified": true
+      },
+      {
+        "label": "Founder",
+        "value": "Wang Xiaochuan (ex-Sogou CEO)",
+        "verified": true
+      },
+      {
+        "label": "Key Backer",
+        "value": "Alibaba",
+        "verified": true
+      }
+    ],
+    "about": "Baichuan Intelligence was founded in April 2023 by Wang Xiaochuan, the legendary founder and former CEO of Sogou (China's search and input-method company, acquired by Tencent in 2021). Wang emerged from retirement to chase AGI, and Baichuan became one of China's six 'AI Tigers' — the elite group of privately funded foundation-model companies racing DeepSeek and ByteDance.\\n\\nBaichuan moved early and openly: its Baichuan-7B and Baichuan-13B open-source models (mid-2023) were among the first serious open Chinese LLMs and built international credibility, and its Baichuan 2 and Baichuan 3 series kept the model line competitive. But the company's defining bet is differentiation: rather than fight DeepSeek and Moonshot head-on in general chat, Baichuan focused on mathematical reasoning — releasing Baichuan-M1, a family of math-reasoning models that ranked among the best in Chinese and multilingual math benchmarks — and healthcare AI, applying its models to medical reasoning and clinical assistance where accuracy and domain depth matter more than general conversational polish.\\n\\nFinancially, Baichuan raised ~$350M in earlier rounds (a $300M round in 2023 taking it past unicorn status at ~$1B) and then a landmark $691M Series A in July 2024 at a ~$2.7B valuation (20 billion RMB), backed by Alibaba and other strategic investors — one of the largest single AI rounds of 2024 — bringing total funding above $1B. In January 2026, Wang said the company still had roughly 3 billion RMB (~$400M) in the bank, reflecting a deliberately capital-efficient strategy. Baichuan's bet: in China's hyper-competitive AI market, the winners will be the labs that pick underserved verticals (math, healthcare) and execute efficiently — not the ones that out-spend everyone.",
+    "latestSignal": [
+      {
+        "headline": "Baichuan Intelligence: The AI Tiger Focused on Math and Healthcare",
+        "abstract": "Profile of Wang Xiaochuan's contrarian bet on math reasoning and healthcare AI.",
+        "publisher": "The Turing Post",
+        "date": "2025-01-01",
+        "url": "https://www.turingpost.com/p/baichuan"
+      },
+      {
+        "headline": "Alibaba-Backed Chinese AI Unicorn Baichuan Completes $693 Million Series A",
+        "abstract": "5 billion yuan (~$691M) raised at a ~$2.7B valuation (July 2024).",
+        "publisher": "Forbes",
+        "date": "2024-07-25",
+        "url": "https://www.forbes.com/sites/zinnialee/2024/07/25/alibaba-backed-chinese-ai-unicorn-baichuan-completes-693-million-series-a/"
+      },
+      {
+        "headline": "Baichuan AI Infrastructure 2026: A Strategic Deep Dive",
+        "abstract": "Founder Wang Xiaochuan confirmed in January 2026 that Baichuan retains ~RMB 3B in cash.",
+        "publisher": "Enki AI",
+        "date": "2026-01-01",
+        "url": "https://enkiai.com/ai-market-intelligence/baichuan-ai-infrastructure-2026-a-strategic-deep-dive/"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2023-07-01",
+        "roundType": "Series A (reported)",
+        "amount": "$300M",
+        "leadInvestors": "Undisclosed (strategic investors)",
+        "valuationAtRound": "~$1B (unicorn)",
+        "sourceUrl": "https://siliconvalleyinvestclub.com/companies/baichuan-ai/"
+      },
+      {
+        "date": "2024-07-25",
+        "roundType": "Series A Extension (reported)",
+        "amount": "$691M (RMB 5B)",
+        "leadInvestors": "Alibaba (among backers)",
+        "valuationAtRound": "~$2.7B",
+        "sourceUrl": "https://www.forbes.com/sites/zinnialee/2024/07/25/alibaba-backed-chinese-ai-unicorn-baichuan-completes-693-million-series-a/"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Early Series A",
+        "valuation": "~$1B",
+        "date": "2023-07-01"
+      },
+      {
+        "round": "Series A Extension",
+        "valuation": "~$2.7B",
+        "date": "2024-07-25"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "—",
+      "ltvCac": "—",
+      "paybackPeriod": "—",
+      "arr": "~$15M ARR est. (2025, GetLatka); ~RMB 3B cash remaining (Jan 2026)"
+    },
+    "revenueStatus": {
+      "text": "Baichuan has not disclosed official revenue; third-party estimates put 2025 ARR around $15M (GetLatka). Founder Wang Xiaochuan said in January 2026 the company still held roughly RMB 3B (~$400M) in cash, reflecting a capital-efficient strategy.",
+      "sourced": true,
+      "source": "https://getlatka.com/companies/baichuan-ai.com"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Alibaba",
+        "tier": "Lead",
+        "notes": "Key backer of the $691M Series A (July 2024)"
+      },
+      {
+        "investor": "Wang Xiaochuan",
+        "tier": "Founder",
+        "notes": "Founder and CEO (ex-Sogou CEO)"
+      },
+      {
+        "investor": "Strategic Chinese investors",
+        "tier": "Tier 1",
+        "notes": "Rounds since 2023 totaling $1B+"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Alibaba",
+        "tier": "Lead",
+        "roundsParticipated": ["Series A"],
+        "totalEstimatedCheck": "$200M+ (reported)",
+        "fundStageFocus": "Growth",
+        "profileUrl": "https://www.alibabagroup.com"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Early Series A (2023)",
+        "investors": [
+          { "name": "Strategic Chinese investors", "role": "Lead" }
+        ]
+      },
+      {
+        "round": "Series A Extension (July 2024)",
+        "investors": [
+          { "name": "Alibaba", "role": "Lead (reported)" }
+        ]
+      }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "Baichuan Foundation Models",
+        "description": "Open and commercial language models (Baichuan 1-3 series)",
+        "category": "model",
+        "deploymentStatus": "live",
+        "longDescription": "The base model family: Baichuan-7B/13B were among the first serious open Chinese LLMs (2023), and the Baichuan 2 and Baichuan 3 generations kept the line competitive across general and Chinese-language tasks, with open-weights releases building international developer adoption.",
+        "keySpecs": "Open + commercial tiers, Chinese-language strength, general + domain models",
+        "knownCustomers": ["Developers", "Chinese enterprises"],
+        "differentiators": "Early open-source leadership among Chinese tigers"
+      },
+      {
+        "name": "Baichuan-M1 (Math Reasoning Models)",
+        "description": "Specialized mathematical reasoning model family",
+        "category": "model",
+        "deploymentStatus": "live",
+        "longDescription": "Baichuan's flagship differentiator: a family of math-reasoning models that ranked among the best in Chinese and multilingual math benchmarks — targeting STEM education, quantitative finance, and research applications where step-by-step reasoning accuracy is the product.",
+        "keySpecs": "Frontier math reasoning, Chinese + multilingual, benchmark leadership",
+        "knownCustomers": ["Education", "quant finance", "research"],
+        "differentiators": "Math-specialized models few rivals prioritize"
+      },
+      {
+        "name": "Baichuan Healthcare AI",
+        "description": "Medical reasoning and clinical assistance models",
+        "category": "model",
+        "deploymentStatus": "live",
+        "longDescription": "The healthcare bet: applying Baichuan's models to medical reasoning and clinical assistance — a domain where accuracy and depth matter more than conversational polish, and where Wang sees underserved demand in China's aging-population healthcare system.",
+        "keySpecs": "Medical reasoning, clinical assistance, domain depth",
+        "knownCustomers": ["Healthcare institutions", "medical AI developers"],
+        "differentiators": "Vertical healthcare focus among Chinese model labs"
+      }
+    ],
+    "pricingModel": "Open-weights models free for many uses; commercial revenue from API access, enterprise deployments, and vertical solutions (education, healthcare, finance). Revenue is early (~$15M est. ARR) with a deliberately efficient cost structure.",
+    "integrationEcosystem": [
+      "Alibaba ecosystem (investor and cloud partner)",
+      "Chinese enterprise deployments",
+      "Open-weights distribution (Hugging Face, ModelScope)",
+      "Education and healthcare verticals",
+      "Developer community"
+    ],
+    "techStack": [
+      {
+        "category": "Models",
+        "technologies": ["Transformer LLMs", "Math reasoning training (M1)", "Medical domain fine-tuning", "MoE variants"],
+        "plainEnglishExplanation": "Foundation models plus specialized math and medical variants."
+      },
+      {
+        "category": "Products",
+        "technologies": ["API platform", "Enterprise deployment", "Vertical solutions"],
+        "plainEnglishExplanation": "The commercial surfaces for models and verticals."
+      },
+      {
+        "category": "Infrastructure",
+        "technologies": ["GPU training clusters", "Inference serving", "Efficient cost management"],
+        "plainEnglishExplanation": "Compute backbone managed with capital discipline."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Math and Healthcare Specialized Model Stack",
+        "description": "Proprietary training for mathematical reasoning and medical domain models",
+        "category": "Foundation Models",
+        "keySpecs": "Benchmark-leading math reasoning, medical domain depth",
+        "differentiators": "Vertical differentiation within China's model race",
+        "plainEnglishExplanation": "Models trained to reason step-by-step in math and understand medicine — the niches where accuracy is the product."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Baichuan model family",
+        "Baichuan-M1 math reasoning models",
+        "Healthcare AI models",
+        "Efficient training and serving infrastructure"
+      ],
+      "keyClaims": [
+        "$691M Series A at ~$2.7B (July 2024) — one of 2024's largest AI rounds",
+        "$1B+ total funding",
+        "Math reasoning leadership (M1)",
+        "~RMB 3B cash retained (Jan 2026) — capital-efficient strategy"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Benchmark-leading math reasoning models",
+        "Early open-source Chinese LLM leadership",
+        "Healthcare domain specialization"
+      ],
+      "commerciallyPositioned": [
+        "Founder pedigree (Wang Xiaochuan, Sogou)",
+        "Alibaba-backed $691M Series A",
+        "Vertical focus avoiding the general-chat bloodbath",
+        "Capital efficiency with ~RMB 3B cash"
+      ]
+    },
+    "marketSize": {
+      "tam": "$150B+ by 2030 (generative AI market, estimate)",
+      "sam": "$20-40B (Chinese models, math/education AI, healthcare AI, estimate)",
+      "som": "$1-3B (near-term Baichuan addressable segment, estimate)"
+    },
+    "marketDrivers": [
+      "Chinese enterprise AI adoption",
+      "STEM education AI demand",
+      "Healthcare AI in an aging population",
+      "Open-weights model ecosystem",
+      "China's national AI industrial policy"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "DeepSeek",
+        "type": "direct",
+        "funding": "Bootstrapped (High-Flyer)",
+        "headcount": "~300",
+        "keyDifferentiator": "Open-weights frontier models at extreme efficiency",
+        "moatSummary": "Research brand and cost leadership"
+      },
+      {
+        "name": "Zhipu AI (Z.ai)",
+        "type": "direct",
+        "funding": "Public (HKEX)",
+        "headcount": "1,000+",
+        "keyDifferentiator": "GLM models with enterprise and government traction",
+        "moatSummary": "Enterprise distribution and public-market scale"
+      },
+      {
+        "name": "Moonshot AI",
+        "type": "direct",
+        "funding": "~$35B valuation (2026)",
+        "headcount": "~1,000",
+        "keyDifferentiator": "Kimi assistant and open-weights K2 models",
+        "moatSummary": "Consumer brand and open-model gravity"
+      },
+      {
+        "name": "MiniMax",
+        "type": "direct",
+        "funding": "Public (HKEX)",
+        "headcount": "~1,000",
+        "keyDifferentiator": "Multimodal models with consumer apps",
+        "moatSummary": "Consumer product monetization"
+      },
+      {
+        "name": "ByteDance (Doubao)",
+        "type": "direct",
+        "funding": "Private (giant)",
+        "headcount": "100,000+",
+        "keyDifferentiator": "Doubao assistant and massive distribution",
+        "moatSummary": "Distribution at national scale"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Competition",
+        "description": "DeepSeek, Zhipu, Moonshot, MiniMax, and ByteDance vastly outspend and out-scale Baichuan",
+        "mitigation": "Vertical differentiation (math, healthcare) and capital efficiency",
+        "severity": "high",
+        "confidence": "high"
+      },
+      {
+        "category": "Valuation Plateau",
+        "description": "Valuation ~$2.7-3B while peers reached $10-35B+; perception of falling behind",
+        "mitigation": "Efficiency narrative and vertical execution",
+        "severity": "high",
+        "confidence": "medium"
+      },
+      {
+        "category": "Talent Retention",
+        "description": "Chinese labs compete fiercely for top AI researchers",
+        "mitigation": "Founder leadership and focused mission",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "Regulation",
+        "description": "Chinese generative-AI content rules and healthcare AI scrutiny",
+        "mitigation": "Compliance-first vertical deployments",
+        "severity": "medium",
+        "confidence": "medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "China's interim measures for generative AI services",
+        "Chinese algorithm and deep-synthesis rules",
+        "Healthcare AI regulation (medical software)",
+        "Data privacy (PIPL) rules"
+      ],
+      "oversightBodies": [
+        "CAC (Cyberspace Administration of China)",
+        "MIIT",
+        "Chinese healthcare regulators (for medical AI)"
+      ],
+      "pendingLegislation": [
+        "China's national AI law (in draft)",
+        "Medical AI approval frameworks"
+      ],
+      "notes": "Baichuan navigates China's strict generative-AI content rules, with additional regulatory surface in healthcare AI (medical software approval). Its vertical focus means compliance is a feature: regulated domains reward the careful, well-capitalized players willing to meet standards."
+    },
+    "leadership": [
+      {
+        "name": "Wang Xiaochuan",
+        "title": "Founder & CEO",
+        "initials": "WX",
+        "background": "Founder and former CEO of Sogou (acquired by Tencent); founded Baichuan in April 2023 to pursue AGI",
+        "linkedInUrl": "https://www.linkedin.com/in/xiaochuan-wang"
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Wang Xiaochuan",
+        "title": "Founder & CEO",
+        "affiliation": "Baichuan Intelligence",
+        "isInvestorSeat": false
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Research & Engineering",
+        "percentage": "~65% (est.)"
+      },
+      {
+        "function": "Product & Vertical Solutions",
+        "percentage": "~15% (est.)"
+      },
+      {
+        "function": "GTM & Operations",
+        "percentage": "~15% (est.)"
+      },
+      {
+        "function": "G&A",
+        "percentage": "~5% (est.)"
+      }
+    ],
+    "gtmMotion": "Open-source credibility + vertical land-and-expand: early open releases built developer trust, while the go-to-market focuses on math/education, healthcare, and Chinese enterprise deployments where domain specialization wins against general-purpose rivals. Capital discipline (RMB 3B in the bank) funds a patient buildout.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Chinese Enterprises",
+        "tags": ["model deployment", "API", "custom AI"]
+      },
+      {
+        "segment": "Education & STEM",
+        "tags": ["math reasoning", "tutoring", "assessment"]
+      },
+      {
+        "segment": "Healthcare",
+        "tags": ["medical AI", "clinical assistance"]
+      },
+      {
+        "segment": "Developers",
+        "tags": ["open-weights models", "API"]
+      }
+    ],
+    "distributionChannels": [
+      "Open-weights releases (Hugging Face, ModelScope)",
+      "API and enterprise sales in China",
+      "Vertical partnerships (education, healthcare)",
+      "Alibaba ecosystem",
+      "Developer community"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Instant (API); 1-6 months (enterprise/vertical)",
+      "dealSizeRange": "$10K-$1M+ per enterprise/vertical deal"
+    },
+    "knownCustomers": [
+      {
+        "name": "Chinese Enterprise Customers",
+        "description": "Enterprises deploying Baichuan models",
+        "isPublic": false
+      },
+      {
+        "name": "Education & Healthcare Partners",
+        "description": "Vertical deployments in math education and medical AI",
+        "isPublic": false
+      },
+      {
+        "name": "Developer Community",
+        "description": "Open-weights model users worldwide",
+        "isPublic": true
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Alibaba",
+        "type": "Investor / Strategic",
+        "description": "Key backer of the $691M Series A"
+      },
+      {
+        "partner": "Hugging Face / ModelScope",
+        "type": "Ecosystem",
+        "description": "Open-weights distribution"
+      },
+      {
+        "partner": "Education & Healthcare Partners",
+        "type": "Vertical",
+        "description": "Domain deployments"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2023-04",
+        "event": "Company Founded",
+        "description": "Wang Xiaochuan founds Baichuan Intelligence in Beijing.",
+        "sourceUrl": "",
+        "category": "Founding"
+      },
+      {
+        "date": "2023-06",
+        "event": "Open Models Released",
+        "description": "Baichuan-7B and 13B — among the first serious open Chinese LLMs.",
+        "sourceUrl": "",
+        "category": "Product"
+      },
+      {
+        "date": "2023-07",
+        "event": "Unicorn Status",
+        "description": "~$300M round at ~$1B valuation.",
+        "sourceUrl": "https://siliconvalleyinvestclub.com/companies/baichuan-ai/",
+        "category": "Funding"
+      },
+      {
+        "date": "2024-07-25",
+        "event": "$691M Series A at ~$2.7B",
+        "description": "RMB 5B raise backed by Alibaba — one of 2024's largest AI rounds.",
+        "sourceUrl": "https://www.forbes.com/sites/zinnialee/2024/07/25/alibaba-backed-chinese-ai-unicorn-baichuan-completes-693-million-series-a/",
+        "category": "Funding"
+      },
+      {
+        "date": "2025",
+        "event": "Math + Healthcare Focus",
+        "description": "Baichuan-M1 math reasoning models and healthcare AI become the strategy.",
+        "sourceUrl": "https://www.turingpost.com/p/baichuan",
+        "category": "Product"
+      },
+      {
+        "date": "2026-01",
+        "event": "Capital Efficiency Confirmed",
+        "description": "Wang says Baichuan retains ~RMB 3B in cash.",
+        "sourceUrl": "https://enkiai.com/ai-market-intelligence/baichuan-ai-infrastructure-2026-a-strategic-deep-dive/",
+        "category": "Milestone"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Alibaba-Backed Chinese AI Unicorn Baichuan Completes $693 Million Series A",
+        "source": "Forbes",
+        "date": "2024-07-25",
+        "summary": "RMB 5B (~$691M) at a ~$2.7B valuation.",
+        "url": "https://www.forbes.com/sites/zinnialee/2024/07/25/alibaba-backed-chinese-ai-unicorn-baichuan-completes-693-million-series-a/",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Baichuan Intelligence: The AI Tiger Focused on Math and Healthcare",
+        "source": "The Turing Post",
+        "date": "2025-01-01",
+        "summary": "Profile of Wang Xiaochuan's contrarian vertical bet.",
+        "url": "https://www.turingpost.com/p/baichuan",
+        "categories": ["Company"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Baichuan AI Infrastructure 2026: A Strategic Deep Dive",
+        "source": "Enki AI",
+        "date": "2026-01-01",
+        "summary": "Founder confirms ~RMB 3B cash; analysis of the capital-efficient strategy.",
+        "url": "https://enkiai.com/ai-market-intelligence/baichuan-ai-infrastructure-2026-a-strategic-deep-dive/",
+        "categories": ["Analysis"],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "$691M Series A (RMB 5B) at ~$2.7B backed by Alibaba (July 2024); $1B+ total funding",
+        "sourceName": "Forbes / Yahoo Finance / Tracxn",
+        "url": "https://www.forbes.com/sites/zinnialee/2024/07/25/alibaba-backed-chinese-ai-unicorn-baichuan-completes-693-million-series-a/",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Founded April 2023 by Wang Xiaochuan (ex-Sogou CEO); one of China's six 'AI Tigers'",
+        "sourceName": "Yahoo Finance / Turing Post",
+        "url": "https://finance.yahoo.com/news/chinese-startup-baichuan-ai-secures-083506038.html",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Math reasoning (Baichuan-M1) and healthcare focus; ~RMB 3B cash (Jan 2026)",
+        "sourceName": "Turing Post / Enki AI",
+        "url": "https://www.turingpost.com/p/baichuan",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "~$15M ARR est. (2025)",
+        "sourceName": "GetLatka",
+        "url": "https://getlatka.com/companies/baichuan-ai.com",
+        "dateAccessed": "2026-09-08",
+        "verified": false
+      }
+    ],
+    "jobs": "https://www.baichuan-ai.com/careers"
+  }
+}

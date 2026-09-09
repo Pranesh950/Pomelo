@@ -1,0 +1,578 @@
+{
+  "id": "genspark",
+  "name": "Genspark",
+  "industry": "AI Search / Agentic AI",
+  "tagline": "The AI search engine that grew from $85M to $250M annualized revenue in three months",
+  "elevatorPitch": "Genspark is a Palo Alto-based AI company founded in 2024 by ex-Google senior staff engineer Eric Jing and ex-Microsoft engineer Kay Zhu that built an AI-native search engine — generating 'Sparkpages,' dynamic AI-built pages that answer queries with synthesized, cited content instead of blue links. It went from a $1.6B valuation (November 2025) to $2.6B (June 2026) with $545M raised, hit $250M in annualized revenue by March 2026 (up from $85M at end of 2025) with 2M+ monthly active users, and expanded into an agentic AI workspace.",
+  "logoEmoji": "🔍",
+  "websiteUrl": "https://www.genspark.ai",
+  "foundedYear": "2024",
+  "location": "Palo Alto, CA, United States",
+  "founders": [
+    "Eric Jing",
+    "Kay Zhu"
+  ],
+  "lastUpdated": "2026-09-08T00:00:00.000Z",
+  "schemaVersion": 1,
+  "profile": {
+    "header": {
+      "logo": "🔍",
+      "name": "Genspark",
+      "tagline": "AI-native search with Sparkpages — now an agentic AI workspace",
+      "foundedYear": "2024",
+      "hq": "Palo Alto, CA, United States",
+      "employeeCount": "~100 (2026, est.)",
+      "website": "https://www.genspark.ai",
+      "stage": "Late Stage VC ($2.6B valuation)"
+    },
+    "theTake": "Genspark is the fastest-scaling independent AI search challenger: founded in 2024 by two deeply experienced engineers, it built a genuinely different search experience (AI-generated 'Sparkpages' instead of link lists) and grew with staggering speed — annualized revenue from $85M (end 2025) to $250M (March 2026), a $275M Series B at $1.6B (November 2025), and a $100M extension at $2.6B (June 2026). The bull case is search-adjacent AI monetization (subscriptions plus AI-native ad products) and a pivot into agentic workspaces where Genspark's synthesis engine differentiates; the bear case is the search incumbency problem — OpenAI, Perplexity, and Google all defend the same territory with far more capital — and the open question of durable retention against AI-search fatigue.",
+    "quickStats": [
+      {
+        "label": "Latest Valuation",
+        "value": "$2.6B (June 2026)",
+        "verified": true
+      },
+      {
+        "label": "Last Round",
+        "value": "$100M Series B extension",
+        "verified": true
+      },
+      {
+        "label": "Total Funding",
+        "value": "~$545M",
+        "verified": true
+      },
+      {
+        "label": "Annualized Revenue",
+        "value": "$250M (March 2026)",
+        "verified": true
+      },
+      {
+        "label": "Monthly Active Users",
+        "value": "2M+",
+        "verified": true
+      },
+      {
+        "label": "Founded",
+        "value": "2024",
+        "verified": true
+      },
+      {
+        "label": "Flagship",
+        "value": "Sparkpages (AI-generated answers)",
+        "verified": true
+      }
+    ],
+    "about": "Genspark was founded in 2024 by Eric Jing — a senior staff engineer at Google Search who helped build the infrastructure behind the world's most-used product — and Kay Zhu, an ex-Microsoft engineer with deep systems experience. Their founding critique of AI search: most 'AI search' products still returned a chatbot answer plus links, rather than rethinking what search should be in the AI era. Genspark's answer is Sparkpages: when you search, Genspark generates a rich, AI-built page synthesizing the answer from multiple sources — structured, cited, and continuously regenerated — rather than a list of blue links.\\n\\nThe product grew with exceptional velocity: 2M+ monthly active users, and revenue ramping from $85M annualized at end of 2025 to $250M by March 2026 (Sacra), monetized through a $30/user/month Pro tier and AI-native advertising. The company raised a $275M Series B led by Emergence Capital at a $1.6B valuation (November 2025), extended the Series B to $485M total at a $2.6B post-money valuation (June 2026), and joined the World Economic Forum's Unicorn Innovator Community. With the June 2026 extension, Genspark appointed a Chief Revenue Officer and repositioned itself as an 'agentic AI company building workspace solutions' — expanding from search into agentic task execution, where its synthesis engine becomes the backbone of a work platform rather than just a search box.",
+    "latestSignal": [
+      {
+        "headline": "Genspark.ai Extends Series B to $485M at $2.6B Post-Money Valuation",
+        "abstract": "Appoints Jamison Powell as Chief Revenue Officer; new financing marks a $1B valuation step-up.",
+        "publisher": "Business Wire",
+        "date": "2026-06-17",
+        "url": "https://www.businesswire.com/news/home/20260617758937/en/Genspark.ai-Extends-Series-B-to-%24485M-at-%242.6B-Post-Money-Valuation-Appoints-Jamison-Powell-as-Chief-Revenue-Officer"
+      },
+      {
+        "headline": "Genspark hit $250M in annualized revenue",
+        "abstract": "Up from $85M at the end of 2025; priced at $30/user/month with 2M+ monthly active users.",
+        "publisher": "Sacra",
+        "date": "2026-03-01",
+        "url": "https://sacra.com/c/genspark/"
+      },
+      {
+        "headline": "Genspark Raises $275M Series B, Launches AI Workspace",
+        "abstract": "Valued at $2.6B in the latest round; joins the WEF Unicorn Innovator Community.",
+        "publisher": "Yahoo Finance",
+        "date": "2025-11-20",
+        "url": "https://finance.yahoo.com/news/genspark-raises-275m-series-b-170000902.html"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2025-11-20",
+        "roundType": "Series B",
+        "amount": "$275M",
+        "leadInvestors": "Emergence Capital",
+        "valuationAtRound": "$1.6B",
+        "sourceUrl": "https://finance.yahoo.com/news/genspark-raises-275m-series-b-170000902.html"
+      },
+      {
+        "date": "2026-06-17",
+        "roundType": "Series B Extension",
+        "amount": "$100M",
+        "leadInvestors": "Undisclosed",
+        "valuationAtRound": "$2.6B",
+        "sourceUrl": "https://www.businesswire.com/news/home/20260617758937/en/Genspark.ai-Extends-Series-B-to-%24485M-at-%242.6B-Post-Money-Valuation-Appoints-Jamison-Powell-as-Chief-Revenue-Officer"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series B",
+        "valuation": "$1.6B",
+        "date": "2025-11-20"
+      },
+      {
+        "round": "Series B Extension",
+        "valuation": "$2.6B",
+        "date": "2026-06-17"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "—",
+      "ltvCac": "—",
+      "paybackPeriod": "—",
+      "arr": "$250M annualized (March 2026); $85M (end 2025); $30/user/month Pro with 2M+ MAU"
+    },
+    "revenueStatus": {
+      "text": "Genspark reached $250M in annualized revenue by March 2026, up from $85M at end of 2025 (Sacra), monetized through the $30/user/month Pro tier and AI-native advertising, with 2M+ monthly active users.",
+      "sourced": true,
+      "source": "https://sacra.com/c/genspark/"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Emergence Capital",
+        "tier": "Lead",
+        "notes": "Led $275M Series B at $1.6B (Nov 2025)"
+      },
+      {
+        "investor": "Eric Jing",
+        "tier": "Founder",
+        "notes": "Co-Founder and CEO (ex-Google senior staff engineer)"
+      },
+      {
+        "investor": "Kay Zhu",
+        "tier": "Founder",
+        "notes": "Co-Founder (ex-Microsoft engineer)"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Emergence Capital",
+        "tier": "Lead",
+        "roundsParticipated": ["Series B"],
+        "totalEstimatedCheck": "$100M+ (led $275M round)",
+        "fundStageFocus": "Early to Growth",
+        "profileUrl": "https://www.emcap.com"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Series B (November 2025)",
+        "investors": [
+          { "name": "Emergence Capital", "role": "Lead" }
+        ]
+      },
+      {
+        "round": "Series B Extension (June 2026)",
+        "investors": [
+          { "name": "Undisclosed investors", "role": "Lead" }
+        ]
+      }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "Genspark Search (Sparkpages)",
+        "description": "AI-generated, cited answer pages instead of link lists",
+        "category": "consumer software",
+        "deploymentStatus": "live",
+        "longDescription": "The flagship: search that generates Sparkpages — rich, AI-built pages synthesizing answers from multiple cited sources, regenerated as new information appears. A fundamentally different search experience from blue links, with 2M+ monthly active users.",
+        "keySpecs": "Sparkpages, cited synthesis, continuous regeneration, 2M+ MAU",
+        "knownCustomers": ["Consumers", "researchers"],
+        "differentiators": "Category-defining AI-generated search pages"
+      },
+      {
+        "name": "Genspark Pro",
+        "description": "Premium subscription at $30/user/month",
+        "category": "consumer software",
+        "deploymentStatus": "live",
+        "longDescription": "The premium tier driving revenue growth: higher limits, advanced models, and power-user features at $30/user/month — the core of Genspark's path from $85M to $250M annualized revenue.",
+        "keySpecs": "$30/user/month, premium features, higher usage",
+        "knownCustomers": ["Pro subscribers"],
+        "differentiators": "Premium AI search monetization"
+      },
+      {
+        "name": "Genspark AI Workspace (Agentic)",
+        "description": "Agentic workspace solutions built on the synthesis engine",
+        "category": "platform",
+        "deploymentStatus": "live",
+        "longDescription": "The strategic pivot (2026): Genspark positions itself as an agentic AI company building workspace solutions — using its synthesis engine to power agents that research, create, and execute tasks, with a Chief Revenue Officer appointed to scale the enterprise motion.",
+        "keySpecs": "Agentic task execution, workspace products, synthesis backbone",
+        "knownCustomers": ["Knowledge workers", "enterprises"],
+        "differentiators": "From search box to agentic work platform"
+      }
+    ],
+    "pricingModel": "Freemium: free search with a $30/user/month Pro tier for premium features and higher usage, plus AI-native advertising. Revenue is a mix of subscriptions and ads, scaling with search and workspace usage.",
+    "integrationEcosystem": [
+      "Web and real-time information sources",
+      "AI model ecosystem (multi-model synthesis)",
+      "Workspace and productivity tools",
+      "Agent frameworks",
+      "Advertising ecosystem (AI-native ads)"
+    ],
+    "techStack": [
+      {
+        "category": "Search",
+        "technologies": ["AI-native retrieval", "Sparkpage generation", "Cited synthesis", "Continuous regeneration"],
+        "plainEnglishExplanation": "Search that builds a full, cited answer page instead of returning links."
+      },
+      {
+        "category": "Agents",
+        "technologies": ["Agentic task execution", "Workspace tools", "Multi-model orchestration"],
+        "plainEnglishExplanation": "Agents that use the synthesis engine to do work, not just answer."
+      },
+      {
+        "category": "Platform",
+        "technologies": ["Scaling infrastructure", "Subscription and billing", "Ad platform"],
+        "plainEnglishExplanation": "The systems behind users, revenue, and growth."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Sparkpage Synthesis Engine",
+        "description": "Proprietary AI system that generates cited, structured answer pages and powers agents",
+        "category": "AI Search",
+        "keySpecs": "Sparkpages, cited synthesis, agent backbone",
+        "differentiators": "Category-defining search experience with real revenue",
+        "plainEnglishExplanation": "An AI that writes the answer page for your question — cited, structured, and continuously updated."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Sparkpage generation engine",
+        "Cited synthesis pipeline",
+        "AI-native ad platform",
+        "Agentic workspace infrastructure"
+      ],
+      "keyClaims": [
+        "$250M annualized revenue by March 2026",
+        "$2.6B valuation (June 2026)",
+        "2M+ monthly active users",
+        "$545M raised in under two years"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Category-defining Sparkpages",
+        "Continuous regeneration of answers",
+        "Synthesis engine as agent backbone"
+      ],
+      "commerciallyPositioned": [
+        "Revenue $85M → $250M annualized in 3 months",
+        "Emergence Capital backing",
+        "2M+ MAU and Pro monetization",
+        "WEF Unicorn community and enterprise pivot"
+      ]
+    },
+    "marketSize": {
+      "tam": "$100B+ by 2030 (global search and knowledge work, estimate)",
+      "sam": "$30-50B (AI search and agentic workspaces, estimate)",
+      "som": "$1-3B (near-term Genspark addressable segment, estimate)"
+    },
+    "marketDrivers": [
+      "AI-native search replacing link lists",
+      "Subscriptions as the new search monetization",
+      "Agentic work platforms converging with search",
+      "Multi-model synthesis quality improving",
+      "User fatigue with traditional search results"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Perplexity",
+        "type": "direct",
+        "funding": "~$20B valuation (2026)",
+        "headcount": "~200",
+        "keyDifferentiator": "The original AI answer engine",
+        "moatSummary": "Brand, distribution, and search-ad partnerships"
+      },
+      {
+        "name": "OpenAI (ChatGPT Search)",
+        "type": "direct",
+        "funding": "Frontier lab",
+        "headcount": "3,000+",
+        "keyDifferentiator": "Search inside ChatGPT",
+        "moatSummary": "Distribution through ChatGPT"
+      },
+      {
+        "name": "Google (AI Overviews + Gemini)",
+        "type": "direct",
+        "funding": "Public (GOOGL)",
+        "headcount": "100,000+",
+        "keyDifferentiator": "AI answers in the dominant search engine",
+        "moatSummary": "Search distribution and infrastructure"
+      },
+      {
+        "name": "Microsoft Bing / Copilot",
+        "type": "direct",
+        "funding": "Public (MSFT)",
+        "headcount": "100,000+",
+        "keyDifferentiator": "AI search across Bing and Windows",
+        "moatSummary": "Distribution and OpenAI partnership"
+      },
+      {
+        "name": "Agentic startups (Manus, others)",
+        "type": "indirect",
+        "funding": "Varies",
+        "headcount": "Varies",
+        "keyDifferentiator": "General-purpose agents doing knowledge work",
+        "moatSummary": "Agent autonomy depth"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Search Incumbency",
+        "description": "Google, OpenAI, Perplexity, and Microsoft all defend search with vastly more capital and distribution",
+        "mitigation": "Differentiated Sparkpages and fast product velocity",
+        "severity": "high",
+        "confidence": "high"
+      },
+      {
+        "category": "Monetization Mix",
+        "description": "Subscription + AI-ad revenue is still being proven at scale in AI search",
+        "mitigation": "Rapid revenue growth ($85M → $250M) validates willingness to pay",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "User Retention",
+        "description": "AI-search novelty can fade; retention and habitual usage are the real test",
+        "mitigation": "Workspace/agentic expansion increases stickiness",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "Valuation",
+        "description": "At $2.6B, valuation embeds continued hyper-growth against giant competitors",
+        "mitigation": "Sustained revenue growth and enterprise expansion",
+        "severity": "medium",
+        "confidence": "medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "EU AI Act (search and general-purpose AI)",
+        "Copyright and content-sourcing rules for AI answers",
+        "Data privacy (GDPR, CCPA)",
+        "Advertising regulation for AI-native ads"
+      ],
+      "oversightBodies": [
+        "EU AI Office",
+        "US FTC",
+        "Copyright regulators and publishers (licensing debates)"
+      ],
+      "pendingLegislation": [
+        "AI-search transparency and content-payment rules",
+        "EU AI Act implementation phases"
+      ],
+      "notes": "AI search sits at the center of the content-economy debate: publishers argue AI-generated answers appropriate their content. Genspark's citation-first design is its regulatory posture — cited synthesis is both a quality feature and a defense against content-appropriation claims, though licensing and transparency rules will keep evolving."
+    },
+    "leadership": [
+      {
+        "name": "Eric Jing",
+        "title": "Co-Founder & CEO",
+        "initials": "EJ",
+        "background": "Senior staff engineer at Google Search; co-founded Genspark in 2024 to reinvent AI search",
+        "linkedInUrl": "https://www.linkedin.com/in/eric-jing-genspark"
+      },
+      {
+        "name": "Kay Zhu",
+        "title": "Co-Founder",
+        "initials": "KZ",
+        "background": "Ex-Microsoft engineer; co-founded Genspark in 2024",
+        "linkedInUrl": ""
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Eric Jing",
+        "title": "Co-Founder & CEO",
+        "affiliation": "Genspark",
+        "isInvestorSeat": false
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [
+        {
+          "name": "Jamison Powell",
+          "role": "Chief Revenue Officer",
+          "date": "2026-06-17",
+          "notes": "Appointed with the Series B extension to scale enterprise revenue"
+        }
+      ],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering & AI",
+        "percentage": "~60% (est.)"
+      },
+      {
+        "function": "Product & Design",
+        "percentage": "~15% (est.)"
+      },
+      {
+        "function": "GTM (Sales, Revenue)",
+        "percentage": "~15% (est.)"
+      },
+      {
+        "function": "G&A",
+        "percentage": "~10% (est.)"
+      }
+    ],
+    "gtmMotion": "Consumer-led growth with Pro monetization, then enterprise expansion: Sparkpages build the brand and user base, Pro subscriptions drive revenue, and the agentic workspace pivot (with a dedicated CRO) opens enterprise accounts. Revenue compounds as search usage converts to subscriptions and ads.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Consumers & Researchers",
+        "tags": ["Sparkpages", "cited answers", "search"]
+      },
+      {
+        "segment": "Pro Users",
+        "tags": ["$30/mo", "premium features", "higher usage"]
+      },
+      {
+        "segment": "Knowledge Workers",
+        "tags": ["agentic workspace", "research", "task execution"]
+      },
+      {
+        "segment": "Enterprises",
+        "tags": ["workspace solutions", "CRO-led expansion"]
+      }
+    ],
+    "distributionChannels": [
+      "Genspark web and app",
+      "Viral AI-search word-of-mouth",
+      "Pro subscription funnel",
+      "Enterprise workspace sales",
+      "AI-native advertising platform"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Instant (consumer self-serve); 1-6 months (enterprise)",
+      "dealSizeRange": "$30/user/month (Pro); $50K-$1M+ (enterprise)"
+    },
+    "knownCustomers": [
+      {
+        "name": "2M+ Monthly Active Users",
+        "description": "Users of Genspark search",
+        "isPublic": true
+      },
+      {
+        "name": "Pro Subscribers",
+        "description": "Paying users at $30/month",
+        "isPublic": true
+      },
+      {
+        "name": "Enterprise Workspace Customers",
+        "description": "Organizations adopting the agentic workspace",
+        "isPublic": false
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Emergence Capital",
+        "type": "Investor",
+        "description": "Led $275M Series B at $1.6B"
+      },
+      {
+        "partner": "World Economic Forum (Unicorn Community)",
+        "type": "Institutional",
+        "description": "Joined the Unicorn Innovator Community"
+      },
+      {
+        "partner": "AI Model Ecosystem",
+        "type": "Ecosystem",
+        "description": "Multi-model synthesis and agent orchestration"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2024",
+        "event": "Company Founded",
+        "description": "Eric Jing and Kay Zhu found Genspark in Palo Alto.",
+        "sourceUrl": "",
+        "category": "Founding"
+      },
+      {
+        "date": "2025-11-20",
+        "event": "Series B: $275M at $1.6B",
+        "description": "Led by Emergence Capital; launches AI workspace; joins WEF Unicorn Community.",
+        "sourceUrl": "https://finance.yahoo.com/news/genspark-raises-275m-series-b-170000902.html",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-12",
+        "event": "$85M Annualized Revenue",
+        "description": "Annualized revenue reaches $85M by end of 2025.",
+        "sourceUrl": "https://sacra.com/c/genspark/",
+        "category": "Milestone"
+      },
+      {
+        "date": "2026-03",
+        "event": "$250M Annualized Revenue",
+        "description": "Annualized revenue hits $250M; 2M+ MAU at $30/user/month Pro.",
+        "sourceUrl": "https://sacra.com/c/genspark/",
+        "category": "Milestone"
+      },
+      {
+        "date": "2026-06-17",
+        "event": "Series B Extension: $100M at $2.6B",
+        "description": "Total Series B $485M; CRO appointed; agentic workspace expansion.",
+        "sourceUrl": "https://www.businesswire.com/news/home/20260617758937/en/Genspark.ai-Extends-Series-B-to-%24485M-at-%242.6B-Post-Money-Valuation-Appoints-Jamison-Powell-as-Chief-Revenue-Officer",
+        "category": "Funding"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Genspark.ai Extends Series B to $485M at $2.6B Post-Money Valuation",
+        "source": "Business Wire",
+        "date": "2026-06-17",
+        "summary": "Appoints Jamison Powell as CRO; $1B valuation step-up.",
+        "url": "https://www.businesswire.com/news/home/20260617758937/en/Genspark.ai-Extends-Series-B-to-%24485M-at-%242.6B-Post-Money-Valuation-Appoints-Jamison-Powell-as-Chief-Revenue-Officer",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Genspark hit $250M in annualized revenue",
+        "source": "Sacra",
+        "date": "2026-03-01",
+        "summary": "Up from $85M at end of 2025; 2M+ MAU.",
+        "url": "https://sacra.com/c/genspark/",
+        "categories": ["Revenue"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Genspark Raises $275M Series B, Launches AI Workspace",
+        "source": "Yahoo Finance",
+        "date": "2025-11-20",
+        "summary": "Valued at $1.6B; joins WEF Unicorn Innovator Community.",
+        "url": "https://finance.yahoo.com/news/genspark-raises-275m-series-b-170000902.html",
+        "categories": ["Funding"],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "Series B extension to $485M total at $2.6B post-money (June 2026); CRO appointed",
+        "sourceName": "Business Wire",
+        "url": "https://www.businesswire.com/news/home/20260617758937/en/Genspark.ai-Extends-Series-B-to-%24485M-at-%242.6B-Post-Money-Valuation-Appoints-Jamison-Powell-as-Chief-Revenue-Officer",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "$250M annualized revenue March 2026 from $85M end 2025; $30/user/month; 2M+ MAU",
+        "sourceName": "Sacra",
+        "url": "https://sacra.com/c/genspark/",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "$275M Series B led by Emergence Capital at $1.6B (Nov 2025); founded 2024 by Eric Jing and Kay Zhu",
+        "sourceName": "Yahoo Finance / Silicon Valley Invest Club",
+        "url": "https://finance.yahoo.com/news/genspark-raises-275m-series-b-170000902.html",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      }
+    ],
+    "jobs": "https://www.genspark.ai/careers"
+  }
+}

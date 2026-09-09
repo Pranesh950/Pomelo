@@ -1,0 +1,595 @@
+{
+  "id": "nous-research",
+  "name": "Nous Research",
+  "industry": "Generative AI / Open-Source AI",
+  "tagline": "The American open-source AI lab behind Hermes — now with the Psyche decentralized network",
+  "elevatorPitch": "Nous Research is a New York-based AI research lab founded in 2023 that trains world-class open-source language models and agents — most notably the Hermes series (including DeepHermes and the Hermes agent) — and pioneered DisTrO, an open-source technique that cuts distributed-training bandwidth by 1,000x. It raised ~$70M across early rounds, is raising a ~$75M round at a ~$1.5B valuation (July 2026) led by Robot Ventures with USV participation, and is building the Psyche Network to decentralize AI training — the leading American open-source-AI lab after Meta's Llama.",
+  "logoEmoji": "🧙",
+  "websiteUrl": "https://nousresearch.com",
+  "foundedYear": "2023",
+  "location": "New York, NY, United States",
+  "founders": [
+    "Karan Malhotra",
+    "Jeffrey Quesnelle"
+  ],
+  "lastUpdated": "2026-09-08T00:00:00.000Z",
+  "schemaVersion": 1,
+  "profile": {
+    "header": {
+      "logo": "🧙",
+      "name": "Nous Research",
+      "tagline": "The American open-source AI lab behind Hermes",
+      "foundedYear": "2023",
+      "hq": "New York, NY, United States",
+      "employeeCount": "~40 (2026, est.)",
+      "website": "https://nousresearch.com",
+      "stage": "Early Stage VC (~$1.5B valuation, in progress)"
+    },
+    "theTake": "Nous Research is the most interesting open-source AI lab in America: a tiny team with outsize influence. Its Hermes fine-tune family became the default 'instruct' layer for thousands of open models, DisTrO showed how to cut distributed-training bandwidth by 1,000x (a potential moonshot for decentralized training), and the Hermes agent turned the lab into a serious agentic-AI contender. The market validated it: ~$75M round in talks at a ~$1.5B valuation (July 2026, led by Robot Ventures with USV). The bull case is open-source gravity plus genuinely novel infrastructure research (DisTrO, Psyche); the bear case is that open-weights labs monetize poorly, frontier labs keep pulling away, and the decentralized-training thesis is years from proven economics.",
+    "quickStats": [
+      {
+        "label": "Target Valuation",
+        "value": "~$1.5B (round in progress, July 2026)",
+        "verified": true
+      },
+      {
+        "label": "Round in Progress",
+        "value": "~$75M (Robot Ventures-led)",
+        "verified": true
+      },
+      {
+        "label": "Total Funding",
+        "value": "~$70M (prior rounds)",
+        "verified": true
+      },
+      {
+        "label": "Flagship",
+        "value": "Hermes models + Hermes agent",
+        "verified": true
+      },
+      {
+        "label": "Key Research",
+        "value": "DisTrO (1,000x bandwidth reduction)",
+        "verified": true
+      },
+      {
+        "label": "Founded",
+        "value": "2023",
+        "verified": true
+      },
+      {
+        "label": "HQ",
+        "value": "New York, NY",
+        "verified": true
+      }
+    ],
+    "about": "Nous Research was founded in 2023 in New York by Karan Malhotra (CEO) and Jeffrey Quesnelle, building on Quesnelle's earlier open-source work fine-tuning models like WizardLM. The lab quickly became one of the most respected names in the open-source AI community: its Hermes fine-tunes — instruction-tuned versions of base models like Llama and Qwen — became the default 'instruct' layer for thousands of derivative models across Hugging Face, effectively the community standard for high-quality open instruct models. DeepHermes extended the family with deep-thinking capabilities.\\n\\nIn 2024 Nous released DisTrO (Distributed Training Over-the-Internet), a breakthrough optimization that cut inter-node communication during training by as much as 1,000x — the paper that made decentralized training of frontier-scale models look feasible for the first time and earned Nous a 'Nobel-adjacent' reputation in the open-AI community. The lab followed with Nous Forge (a synthetic-data curation and model-optimization service) and, in 2025-2026, the Hermes agent — an open agentic AI product that moved Nous from model-maker to consumer-facing agent company, with the Psyche Network (a decentralized training network) as its long-horizon moonshot.\\n\\nFinancially, Nous raised roughly $70M across early rounds, and in July 2026 was reported to be raising at least $75M more at a ~$1.5B valuation, led by Robot Ventures with significant USV participation. The round values not just the models but the thesis: that open, decentralized AI — American-style — can compete with closed frontier labs, and that the infrastructure (DisTrO, Psyche) to make it happen is worth building.",
+    "latestSignal": [
+      {
+        "headline": "Hermes agent maker Nous Research in talks for new funding at $1.5B valuation",
+        "abstract": "Raising at least $75M led by Robot Ventures with significant USV participation.",
+        "publisher": "TechCrunch",
+        "date": "2026-07-13",
+        "url": "https://techcrunch.com/2026/07/13/hermes-agent-maker-nous-research-in-talks-for-new-funding-at-1-5b-valuation/"
+      },
+      {
+        "headline": "Nous Research funding is great news — I just hope they don't blow it",
+        "abstract": "Community reaction to the reported $1.5B valuation round.",
+        "publisher": "Reddit / r/hermesagent",
+        "date": "2026-07-13",
+        "url": "https://www.reddit.com/r/hermesagent/comments/1uw8dye/nous_research_funding_is_great_news_i_just_hope/"
+      },
+      {
+        "headline": "Nous Research Nears $75M Funding Round at $1.5B Valuation for Open-Source AI Agent Hermes",
+        "abstract": "Backed by Robot Ventures, the newly minted $1.5B tech pioneer scales its Hermes AI agent.",
+        "publisher": "The AI Insider",
+        "date": "2026-07-14",
+        "url": "https://theaiinsider.tech/2026/07/14/nous-research-nears-75m-funding-round-at-1-5b-valuation-for-open-source-ai-agent-hermes/"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2024-01-01",
+        "roundType": "Seed / Early Rounds",
+        "amount": "~$70M (total prior)",
+        "leadInvestors": "Undisclosed",
+        "valuationAtRound": "Undisclosed",
+        "sourceUrl": "https://tracxn.com/d/companies/nous-research/__sxOeTQ0bR0asJ45fh7NztgITONmEs-3WvnsCDc8GeE8"
+      },
+      {
+        "date": "2026-07-13",
+        "roundType": "Series A (in progress, reported)",
+        "amount": "$75M+",
+        "leadInvestors": "Robot Ventures",
+        "valuationAtRound": "~$1.5B",
+        "sourceUrl": "https://techcrunch.com/2026/07/13/hermes-agent-maker-nous-research-in-talks-for-new-funding-at-1-5b-valuation/"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series A (in progress)",
+        "valuation": "~$1.5B",
+        "date": "2026-07-13"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "—",
+      "ltvCac": "—",
+      "paybackPeriod": "—",
+      "arr": "Not disclosed; monetization via Nous Forge services, Hermes agent, and enterprise"
+    },
+    "revenueStatus": {
+      "text": "Nous Research has not disclosed revenue. Monetization paths include Nous Forge (synthetic-data and model-optimization services), the Hermes agent, and enterprise deployments; the reported ~$1.5B valuation round funds the agent and Psyche Network buildout.",
+      "sourced": true,
+      "source": "https://techcrunch.com/2026/07/13/hermes-agent-maker-nous-research-in-talks-for-new-funding-at-1-5b-valuation/"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Robot Ventures",
+        "tier": "Lead",
+        "notes": "Leading the ~$75M round at ~$1.5B (July 2026)"
+      },
+      {
+        "investor": "Union Square Ventures (USV)",
+        "tier": "Tier 1",
+        "notes": "Significant participation in the round"
+      },
+      {
+        "investor": "Karan Malhotra",
+        "tier": "Founder",
+        "notes": "Co-Founder and CEO"
+      },
+      {
+        "investor": "Jeffrey Quesnelle",
+        "tier": "Founder",
+        "notes": "Co-Founder (open-source fine-tuning pioneer)"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Robot Ventures",
+        "tier": "Lead",
+        "roundsParticipated": ["Series A"],
+        "totalEstimatedCheck": "$25M+ (leading $75M round)",
+        "fundStageFocus": "Early Stage",
+        "profileUrl": "https://robotventures.com"
+      },
+      {
+        "firmName": "Union Square Ventures (USV)",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series A"],
+        "totalEstimatedCheck": "Undisclosed",
+        "fundStageFocus": "Early Stage",
+        "profileUrl": "https://usv.com"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Seed / Early Rounds (2024)",
+        "investors": [
+          { "name": "Undisclosed investors", "role": "Lead" }
+        ]
+      },
+      {
+        "round": "Series A (July 2026, in progress)",
+        "investors": [
+          { "name": "Robot Ventures", "role": "Lead" },
+          { "name": "Union Square Ventures", "role": "Participant" }
+        ]
+      }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "Hermes Models (Open-Source)",
+        "description": "The community-standard instruct fine-tune family",
+        "category": "model",
+        "deploymentStatus": "live",
+        "longDescription": "Nous's core contribution: instruction-tuned open models (Hermes, DeepHermes, and the Hermes 4 generation) that became the default instruct layer for thousands of derivative models on Hugging Face — effectively the community standard for high-quality open instruct AI.",
+        "keySpecs": "Open weights, instruct tuning, DeepHermes deep reasoning, massive community adoption",
+        "knownCustomers": ["Open-source AI community", "derivative model makers"],
+        "differentiators": "Community-standard instruct quality and influence"
+      },
+      {
+        "name": "Hermes Agent",
+        "description": "Open agentic AI product",
+        "category": "consumer software",
+        "deploymentStatus": "live",
+        "longDescription": "Nous's move from model-maker to agent company: the Hermes agent is an open agentic AI that executes multi-step tasks, positioned as the open alternative to closed agent products — the product the ~$1.5B round is funding.",
+        "keySpecs": "Open agentic AI, task execution, consumer + developer surfaces",
+        "knownCustomers": ["Consumers", "developers"],
+        "differentiators": "Open-source agent challenger to closed incumbents"
+      },
+      {
+        "name": "DisTrO + Psyche Network",
+        "description": "Distributed training infrastructure — 1,000x bandwidth reduction",
+        "category": "infrastructure",
+        "deploymentStatus": "in development",
+        "longDescription": "DisTrO (Distributed Training Over-the-Internet) cut inter-node training communication by up to 1,000x — making frontier-scale training over ordinary internet links conceivable. Psyche is the resulting decentralized training network: the long-horizon bet that open AI can be trained by distributed compute rather than centralized data centers.",
+        "keySpecs": "1,000x bandwidth reduction, decentralized training, open infrastructure",
+        "knownCustomers": ["Open-AI ecosystem (research)"],
+        "differentiators": "Moonshot infrastructure with no closed-lab equivalent"
+      },
+      {
+        "name": "Nous Forge",
+        "description": "Synthetic data and model optimization services",
+        "category": "platform",
+        "deploymentStatus": "live",
+        "longDescription": "A commercial service for curating synthetic data and optimizing models — the monetization surface that funds the open research, serving enterprises that want Nous-quality data pipelines.",
+        "keySpecs": "Synthetic data curation, model optimization, enterprise services",
+        "knownCustomers": ["Enterprises", "model builders"],
+        "differentiators": "Nous-quality data and optimization expertise"
+      }
+    ],
+    "pricingModel": "Open-weights models free; revenue from Nous Forge (services), the Hermes agent (subscription/usage), and enterprise work. The reported round funds scaling the agent and Psyche Network while keeping the core research open.",
+    "integrationEcosystem": [
+      "Hugging Face (open model distribution)",
+      "Open-source community and derivative models",
+      "Decentralized compute ecosystem (Psyche)",
+      "Enterprise data and model pipelines",
+      "Agent platforms"
+    ],
+    "techStack": [
+      {
+        "category": "Models",
+        "technologies": ["Instruct fine-tuning (Hermes)", "Deep-thinking variants (DeepHermes)", "Agentic training", "Synthetic data pipelines"],
+        "plainEnglishExplanation": "Frontier-quality open models built through expert fine-tuning."
+      },
+      {
+        "category": "Infrastructure",
+        "technologies": ["DisTrO distributed training", "Psyche decentralized network", "Model optimization"],
+        "plainEnglishExplanation": "Technology that lets big models train over ordinary internet connections."
+      },
+      {
+        "category": "Products",
+        "technologies": ["Hermes agent", "Nous Forge platform", "API surfaces"],
+        "plainEnglishExplanation": "The products that turn open research into usable AI."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "DisTrO + Hermes Stack",
+        "description": "Proprietary distributed-training technology and community-standard open models",
+        "category": "Open-Source AI",
+        "keySpecs": "1,000x training bandwidth reduction, Hermes instruct standard",
+        "differentiators": "Unique infrastructure research no closed lab matches",
+        "plainEnglishExplanation": "Open models trained with a new technique that could let anyone — not just hyperscalers — train frontier AI."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Hermes model family",
+        "DisTrO distributed training",
+        "Psyche decentralized network",
+        "Nous Forge data pipelines"
+      ],
+      "keyClaims": [
+        "Hermes: the community-standard open instruct family",
+        "DisTrO: 1,000x training bandwidth reduction",
+        "~$1.5B valuation round (July 2026)",
+        "Leading American open-source-AI lab after Meta"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "DisTrO — a genuine infrastructure breakthrough",
+        "Community-standard Hermes instruct quality",
+        "Psyche decentralized training vision"
+      ],
+      "commerciallyPositioned": [
+        "~$1.5B valuation with Robot Ventures and USV",
+        "Hermes agent consumer traction",
+        "Open-source gravity across Hugging Face",
+        "First-mover in decentralized training"
+      ]
+    },
+    "marketSize": {
+      "tam": "$100B+ by 2030 (open-source and agentic AI, estimate)",
+      "sam": "$10-30B (open models, agents, decentralized training, estimate)",
+      "som": "$500M-2B (near-term Nous addressable segment, estimate)"
+    },
+    "marketDrivers": [
+      "Open-source AI as a counterweight to closed labs",
+      "Agentic AI demand",
+      "Decentralized compute and training momentum",
+      "Enterprise desire for open, controllable models",
+      "Community preference for open weights"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Meta (Llama)",
+        "type": "direct",
+        "funding": "Public (META)",
+        "headcount": "70,000+",
+        "keyDifferentiator": "The default open frontier models",
+        "moatSummary": "Scale and brand"
+      },
+      {
+        "name": "Mistral AI",
+        "type": "direct",
+        "funding": "~$1B+ raised",
+        "headcount": "~200",
+        "keyDifferentiator": "European open-weights frontier lab",
+        "moatSummary": "Open frontier models and enterprise business"
+      },
+      {
+        "name": "DeepSeek",
+        "type": "direct",
+        "funding": "Bootstrapped",
+        "headcount": "~300",
+        "keyDifferentiator": "Open frontier models at extreme efficiency",
+        "moatSummary": "Research brand"
+      },
+      {
+        "name": "OpenAI / Anthropic (closed)",
+        "type": "indirect",
+        "funding": "Frontier labs",
+        "headcount": "3,000+",
+        "keyDifferentiator": "Closed frontier models and agents",
+        "moatSummary": "Model quality and distribution"
+      },
+      {
+        "name": "Prime Intellect / decentralized-training peers",
+        "type": "direct",
+        "funding": "Early",
+        "headcount": "<50",
+        "keyDifferentiator": "Decentralized training pioneers",
+        "moatSummary": "Shared moonshot, early stage"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Open-Source Monetization",
+        "description": "Open-weights labs struggle to monetize; revenue is unproven at the ~$1.5B valuation",
+        "mitigation": "Hermes agent, Nous Forge, and enterprise services",
+        "severity": "high",
+        "confidence": "medium"
+      },
+      {
+        "category": "Frontier Gap",
+        "description": "Closed labs (and Meta/DeepSeek) keep pushing model quality; open labs must keep pace",
+        "mitigation": "Community adoption and infrastructure differentiation (DisTrO)",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "Decentralized-Training Risk",
+        "description": "DisTrO/Psyche is a long-horizon bet; decentralized training at frontier scale is unproven",
+        "mitigation": "Short-term products (agent, Forge) fund the research",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "Talent & Governance",
+        "description": "Small lab with founder-led governance; open-source community expectations are high",
+        "mitigation": "Public benefit positioning and community trust",
+        "severity": "low",
+        "confidence": "medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "EU AI Act (open-weights model obligations and carve-outs)",
+        "Open-source licensing considerations",
+        "Export controls on AI models and compute",
+        "Data privacy for agent data"
+      ],
+      "oversightBodies": [
+        "EU AI Office",
+        "US Commerce Department (export controls)",
+        "Open-source governance bodies"
+      ],
+      "pendingLegislation": [
+        "EU AI Act open-source implementation",
+        "US federal AI transparency bills"
+      ],
+      "notes": "As an open-source AI lab, Nous benefits from EU AI Act open-source carve-outs while facing the same export-control questions as every frontier model developer. Its decentralized-training ambitions (Psyche) could eventually draw compute-governance attention if they scale."
+    },
+    "leadership": [
+      {
+        "name": "Karan Malhotra",
+        "title": "Co-Founder & CEO",
+        "initials": "KM",
+        "background": "AI researcher (ex-Governor's School of NJ); co-founded Nous Research in 2023",
+        "linkedInUrl": "https://www.linkedin.com/in/karan-malhotra"
+      },
+      {
+        "name": "Jeffrey Quesnelle",
+        "title": "Co-Founder",
+        "initials": "JQ",
+        "background": "Open-source fine-tuning pioneer (WizardLM lineage); co-founded Nous Research",
+        "linkedInUrl": "https://www.linkedin.com/in/jeffrey-quesnelle"
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Karan Malhotra",
+        "title": "Co-Founder & CEO",
+        "affiliation": "Nous Research",
+        "isInvestorSeat": false
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Research & Engineering",
+        "percentage": "~70% (est.)"
+      },
+      {
+        "function": "Product (Hermes agent, Forge)",
+        "percentage": "~15% (est.)"
+      },
+      {
+        "function": "GTM & Operations",
+        "percentage": "~10% (est.)"
+      },
+      {
+        "function": "G&A",
+        "percentage": "~5% (est.)"
+      }
+    ],
+    "gtmMotion": "Open-source gravity first: release world-class open models to build community and credibility, then monetize through the Hermes agent, Nous Forge services, and enterprise work. The round funds scaling the agent while the Psyche Network builds the decentralized-training moonshot.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Open-Source AI Community",
+        "tags": ["Hermes models", "fine-tunes", "credibility"]
+      },
+      {
+        "segment": "Consumers & Developers",
+        "tags": ["Hermes agent", "open agentic AI"]
+      },
+      {
+        "segment": "Enterprises",
+        "tags": ["Nous Forge", "model optimization", "synthetic data"]
+      },
+      {
+        "segment": "Decentralized Compute Ecosystem",
+        "tags": ["DisTrO", "Psyche Network"]
+      }
+    ],
+    "distributionChannels": [
+      "Open-weights releases (Hugging Face)",
+      "Hermes agent app",
+      "Nous Forge enterprise services",
+      "Research publications and community",
+      "Investor ecosystem"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Self-serve (instant); enterprise 1-3 months",
+      "dealSizeRange": "$0 (open models); $10K-$500K+ (enterprise services)"
+    },
+    "knownCustomers": [
+      {
+        "name": "Open-Source Community",
+        "description": "Thousands of derivative models built on Hermes",
+        "isPublic": true
+      },
+      {
+        "name": "Hermes Agent Users",
+        "description": "Consumers and developers using the open agent",
+        "isPublic": true
+      },
+      {
+        "name": "Enterprise Forge Customers",
+        "description": "Companies using Nous data and optimization services",
+        "isPublic": false
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Robot Ventures",
+        "type": "Investor",
+        "description": "Leading the ~$75M round at ~$1.5B"
+      },
+      {
+        "partner": "Union Square Ventures",
+        "type": "Investor",
+        "description": "Significant participation in the round"
+      },
+      {
+        "partner": "Hugging Face",
+        "type": "Ecosystem",
+        "description": "Open model distribution"
+      },
+      {
+        "partner": "Decentralized Compute Ecosystem",
+        "type": "Research",
+        "description": "Psyche Network and DisTrO collaborators"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2023",
+        "event": "Company Founded",
+        "description": "Karan Malhotra and Jeffrey Quesnelle found Nous Research in New York.",
+        "sourceUrl": "",
+        "category": "Founding"
+      },
+      {
+        "date": "2023-2024",
+        "event": "Hermes Becomes the Community Standard",
+        "description": "Hermes fine-tunes become the default instruct layer for thousands of open models.",
+        "sourceUrl": "",
+        "category": "Milestone"
+      },
+      {
+        "date": "2024",
+        "event": "DisTrO Released",
+        "description": "Distributed training over the internet with 1,000x bandwidth reduction.",
+        "sourceUrl": "",
+        "category": "Product"
+      },
+      {
+        "date": "2025",
+        "event": "Nous Forge + Early Funding",
+        "description": "~$70M raised; synthetic-data and optimization services launch.",
+        "sourceUrl": "https://tracxn.com/d/companies/nous-research/__sxOeTQ0bR0asJ45fh7NztgITONmEs-3WvnsCDc8GeE8",
+        "category": "Funding"
+      },
+      {
+        "date": "2026-07-13",
+        "event": "~$75M Round at ~$1.5B (in progress)",
+        "description": "Robot Ventures-led with USV participation; funds the Hermes agent and Psyche.",
+        "sourceUrl": "https://techcrunch.com/2026/07/13/hermes-agent-maker-nous-research-in-talks-for-new-funding-at-1-5b-valuation/",
+        "category": "Funding"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Hermes agent maker Nous Research in talks for new funding at $1.5B valuation",
+        "source": "TechCrunch",
+        "date": "2026-07-13",
+        "summary": "Raising at least $75M led by Robot Ventures with USV participation.",
+        "url": "https://techcrunch.com/2026/07/13/hermes-agent-maker-nous-research-in-talks-for-new-funding-at-1-5b-valuation/",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Nous Research Secures a Massive $75M USD to Scale Its Hermes AI Agent",
+        "source": "Hypebeast",
+        "date": "2026-07-14",
+        "summary": "Backed by Robot Ventures; newly minted $1.5B tech pioneer.",
+        "url": "https://hypebeast.com/2026/7/nous-researchs-hermes-ai-nears-1-5-billion-valuation",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Nous Research and Decentralized AI Innovation",
+        "source": "Blockchain Council",
+        "date": "2026-07-15",
+        "summary": "Funding backs Hermes agents and the decentralized Psyche Network.",
+        "url": "https://www.blockchain-council.org/news/nous-research-funding-decentralized-ai-innovation/",
+        "categories": ["Funding", "Analysis"],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "~$75M round in talks at ~$1.5B valuation, led by Robot Ventures with USV (July 2026)",
+        "sourceName": "TechCrunch",
+        "url": "https://techcrunch.com/2026/07/13/hermes-agent-maker-nous-research-in-talks-for-new-funding-at-1-5b-valuation/",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "~$70M raised across prior rounds",
+        "sourceName": "Tracxn",
+        "url": "https://tracxn.com/d/companies/nous-research/__sxOeTQ0bR0asJ45fh7NztgITONmEs-3WvnsCDc8GeE8",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Hermes community-standard models; DisTrO 1,000x bandwidth reduction; Psyche Network; founded 2023 by Malhotra and Quesnelle",
+        "sourceName": "Nous Research / community reports",
+        "url": "https://nousresearch.com",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      }
+    ],
+    "jobs": "https://nousresearch.com/careers"
+  }
+}

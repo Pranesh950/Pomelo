@@ -1,0 +1,740 @@
+{
+  "id": "crusoe",
+  "name": "Crusoe",
+  "industry": "AI Infrastructure / Energy",
+  "tagline": "The energy-first AI factory company — vertically integrated, clean-powered AI data centers and cloud",
+  "elevatorPitch": "Crusoe is a Denver-based AI infrastructure company founded in 2018 by Chase Lochmiller and Cully Cavness that pioneered turning wasted energy — starting with stranded oilfield flare gas — into compute, and has since become one of the largest independent builders of AI data centers in the U.S. With $276M in 2024 revenue, ~$3.9B raised, a reported $3B round at a ~$30B valuation in September 2026, and anchor customers including Meta, Microsoft, and OpenAI, Crusoe is executing an 'energy-first' strategy: secure cheap, clean power first, then build AI factories around it — exemplified by its gigawatt-scale Abilene, Texas campus.",
+  "logoEmoji": "🏭",
+  "websiteUrl": "https://www.crusoe.ai",
+  "foundedYear": "2018",
+  "location": "Denver, CO, United States",
+  "founders": [
+    "Chase Lochmiller",
+    "Cully Cavness"
+  ],
+  "lastUpdated": "2026-09-08T00:00:00.000Z",
+  "schemaVersion": 1,
+  "profile": {
+    "header": {
+      "logo": "🏭",
+      "name": "Crusoe",
+      "tagline": "The energy-first AI factory company",
+      "foundedYear": "2018",
+      "hq": "Denver, CO, United States",
+      "employeeCount": "~600 (2026, est.)",
+      "website": "https://www.crusoe.ai",
+      "stage": "Late Stage VC (Pre-IPO)"
+    },
+    "theTake": "Crusoe has executed one of the cleanest strategic pivots in infrastructure: from mining bitcoin on flared gas in oilfields to becoming a top-tier AI data center developer whose anchor customers include Meta, Microsoft, and OpenAI. Its 'energy-first' thesis — lock up cheap, clean, or stranded power before building compute — is exactly what the AI buildout needs, and it has the capital ($3.9B raised, a reported $3B pre-IPO round at ~$30B) and projects (the gigawatt-scale Abilene campus) to prove it. The bull case is that power, not chips, is the binding constraint on AI, and Crusoe owns the power-first playbook; the bear case is intense competition from CoreWeave, Lambda, and hyperscalers, heavy debt-financed capex, and the execution risk of building multi-billion-dollar campuses on schedule.",
+    "quickStats": [
+      {
+        "label": "Latest Valuation",
+        "value": "~$30B (reported, Sep 2026)",
+        "verified": false
+      },
+      {
+        "label": "Last Round",
+        "value": "$3B (reported, Sep 2026)",
+        "verified": false
+      },
+      {
+        "label": "Total Funding",
+        "value": "~$3.9B (pre-Sep 2026)",
+        "verified": true
+      },
+      {
+        "label": "Revenue (2024)",
+        "value": "$276M (+82% YoY)",
+        "verified": true
+      },
+      {
+        "label": "Founded",
+        "value": "2018",
+        "verified": true
+      },
+      {
+        "label": "Headcount",
+        "value": "~600 (est.)",
+        "verified": false
+      },
+      {
+        "label": "Flagship Campus",
+        "value": "Abilene, TX (gigawatt-scale)",
+        "verified": true
+      }
+    ],
+    "about": "Crusoe was founded in 2018 by Chase Lochmiller (CEO) and Cully Cavness (President) in Denver, Colorado, with an unusual origin story: the company built modular data centers powered by stranded natural gas that would otherwise be flared off at oilfields — using that energy to mine bitcoin while reducing methane emissions. That Digital Flare Mitigation® business became a real, profitable operation and gave Crusoe deep expertise in deploying compute infrastructure wherever power is cheap and available.\n\nAs AI compute demand exploded, Crusoe pivoted to the same playbook at massive scale: secure power first, then build AI data centers and a GPU cloud (Crusoe Cloud) around it. The company now describes itself as an 'energy-first AI factory' company, developing gigawatt-scale campuses, including a landmark ~$15B AI data center project in Abilene, Texas developed with Blue Owl Capital and Primary Digital with Meta as anchor tenant, plus sites across the U.S. and internationally.\n\nFinancially, Crusoe reported $276M in revenue for 2024 (up 82% year over year), driven by GPU cloud operations and customers including Sony and Databricks, with Meta, Microsoft, and OpenAI now reported among its anchor customers. The company has raised approximately $3.9 billion — a $350M Series C (2022), a $600M Series D at $2.8B (December 2024, led by Founders Fund with NVIDIA), a $1.375B Series E at $10B+ (October 2025, co-led by Valor Equity Partners and Mubadala Capital) — and in September 2026 was reported to be closing a $3B round at roughly a $30B valuation ahead of a potential 2026 IPO.",
+    "latestSignal": [
+      {
+        "headline": "Crusoe reportedly raises $3B at a $30B valuation",
+        "abstract": "Data center developer Crusoe, which counts Meta, Microsoft, and OpenAI as customers, raised a new $3 billion round at about a $30 billion valuation.",
+        "publisher": "TechCrunch",
+        "date": "2026-09-03",
+        "url": "https://techcrunch.com/2026/09/03/crusoe-reportedly-raises-3b-at-a-30b-valuation/"
+      },
+      {
+        "headline": "Crusoe raises $1.375B Series E, expands AI factories",
+        "abstract": "Series E co-led by Valor Equity Partners and Mubadala Capital at a valuation just over $10 billion.",
+        "publisher": "Crusoe / Yahoo Finance",
+        "date": "2025-10-15",
+        "url": "https://www.crusoe.ai/resources/newsroom"
+      },
+      {
+        "headline": "Crusoe closes $600M Series D at $2.8B valuation to power AI",
+        "abstract": "Series D led by Founders Fund with NVIDIA participation; customer count grew over 7x in the prior 12 months.",
+        "publisher": "Crusoe Newsroom",
+        "date": "2024-12-12",
+        "url": "https://www.crusoe.ai/resources/newsroom/crusoe-closes-series-d-funding"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2022-04-21",
+        "roundType": "Series C",
+        "amount": "$350M",
+        "leadInvestors": "Undisclosed (Mubadala participated)",
+        "valuationAtRound": "Undisclosed",
+        "sourceUrl": "https://www.crusoe.ai/resources/newsroom/crusoe-series-c-bloomberg"
+      },
+      {
+        "date": "2024-12-12",
+        "roundType": "Series D",
+        "amount": "$600M",
+        "leadInvestors": "Founders Fund",
+        "valuationAtRound": "$2.8B",
+        "sourceUrl": "https://www.crusoe.ai/resources/newsroom/crusoe-closes-series-d-funding"
+      },
+      {
+        "date": "2025-10-15",
+        "roundType": "Series E",
+        "amount": "$1.375B",
+        "leadInvestors": "Valor Equity Partners, Mubadala Capital",
+        "valuationAtRound": "$10B+",
+        "sourceUrl": "https://www.crusoe.ai/resources/newsroom"
+      },
+      {
+        "date": "2026-09-03",
+        "roundType": "Series F (reported)",
+        "amount": "$3B",
+        "leadInvestors": "Undisclosed (reported)",
+        "valuationAtRound": "~$30B (reported)",
+        "sourceUrl": "https://techcrunch.com/2026/09/03/crusoe-reportedly-raises-3b-at-a-30b-valuation/"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series D",
+        "valuation": "$2.8B",
+        "date": "2024-12-12"
+      },
+      {
+        "round": "Series E",
+        "valuation": "$10B+",
+        "date": "2025-10-15"
+      },
+      {
+        "round": "Series F (reported)",
+        "valuation": "~$30B (reported)",
+        "date": "2026-09-03"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "—",
+      "ltvCac": "—",
+      "paybackPeriod": "—",
+      "arr": "$276M revenue in 2024 (+82% YoY)"
+    },
+    "revenueStatus": {
+      "text": "Crusoe reported $276M in revenue for 2024, up 82% year over year, driven by GPU cloud operations and key customers including Sony and Databricks (StartEngine filing). Revenue figures for 2025-2026 are not public; anchor relationships with Meta, Microsoft, and OpenAI point to significant growth.",
+      "sourced": true,
+      "source": "https://www.startengine.com/offering/crusoe-2"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Founders Fund",
+        "tier": "Lead",
+        "notes": "Led $600M Series D at $2.8B valuation (Dec 2024)"
+      },
+      {
+        "investor": "Valor Equity Partners",
+        "tier": "Lead",
+        "notes": "Co-led $1.375B Series E at $10B+ (Oct 2025)"
+      },
+      {
+        "investor": "Mubadala Capital",
+        "tier": "Lead",
+        "notes": "Co-led Series E; participated in Series C (2022)"
+      },
+      {
+        "investor": "NVIDIA",
+        "tier": "Strategic",
+        "notes": "Participated in Series D (Dec 2024)"
+      },
+      {
+        "investor": "G2 Venture Partners",
+        "tier": "Tier 1",
+        "notes": "Early institutional backer of Crusoe"
+      },
+      {
+        "investor": "Bain Capital (credit)",
+        "tier": "Tier 1",
+        "notes": "Debt/credit provider for data center buildout"
+      },
+      {
+        "investor": "Chase Lochmiller",
+        "tier": "Founder",
+        "notes": "Co-Founder and CEO"
+      },
+      {
+        "investor": "Cully Cavness",
+        "tier": "Founder",
+        "notes": "Co-Founder and President"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Founders Fund",
+        "tier": "Lead",
+        "roundsParticipated": ["Series D"],
+        "totalEstimatedCheck": "$150M+ (led $600M round)",
+        "fundStageFocus": "Early to Growth",
+        "profileUrl": "https://foundersfund.com"
+      },
+      {
+        "firmName": "Valor Equity Partners",
+        "tier": "Lead",
+        "roundsParticipated": ["Series E"],
+        "totalEstimatedCheck": "$300M+ (co-led $1.375B round)",
+        "fundStageFocus": "Growth / Late Stage",
+        "profileUrl": "https://www.valorep.com"
+      },
+      {
+        "firmName": "Mubadala Capital",
+        "tier": "Lead",
+        "roundsParticipated": ["Series C", "Series E"],
+        "totalEstimatedCheck": "$400M+",
+        "fundStageFocus": "Growth / Crossover",
+        "profileUrl": "https://www.mubadala.com"
+      },
+      {
+        "firmName": "NVIDIA",
+        "tier": "Strategic",
+        "roundsParticipated": ["Series D"],
+        "totalEstimatedCheck": "Undisclosed",
+        "fundStageFocus": "Strategic / Corporate",
+        "profileUrl": "https://www.nvidia.com"
+      },
+      {
+        "firmName": "G2 Venture Partners",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series C", "Series D"],
+        "totalEstimatedCheck": "$50M+",
+        "fundStageFocus": "Early to Growth",
+        "profileUrl": "https://www.g2vp.com"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Series C (April 2022)",
+        "investors": [
+          { "name": "Undisclosed institutional investors", "role": "Lead" },
+          { "name": "Mubadala Capital", "role": "Participant" },
+          { "name": "G2 Venture Partners", "role": "Participant" }
+        ]
+      },
+      {
+        "round": "Series D (December 2024)",
+        "investors": [
+          { "name": "Founders Fund", "role": "Lead" },
+          { "name": "NVIDIA", "role": "Strategic" },
+          { "name": "G2 Venture Partners", "role": "Participant" }
+        ]
+      },
+      {
+        "round": "Series E (October 2025)",
+        "investors": [
+          { "name": "Valor Equity Partners", "role": "Co-Lead" },
+          { "name": "Mubadala Capital", "role": "Co-Lead" }
+        ]
+      },
+      {
+        "round": "Series F (September 2026, reported)",
+        "investors": [
+          { "name": "Undisclosed (reported)", "role": "Lead" }
+        ]
+      }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "Crusoe Cloud",
+        "description": "GPU cloud computing platform on clean, low-cost energy",
+        "category": "infrastructure",
+        "deploymentStatus": "live",
+        "longDescription": "Crusoe's managed GPU cloud for AI training and inference, running on data centers powered by clean or stranded energy. Offers on-demand and reserved GPU capacity (NVIDIA H100-class and newer) with a focus on energy cost advantages passed to customers.",
+        "keySpecs": "Managed GPU instances, clean power, low-cost energy inputs, reserved capacity",
+        "knownCustomers": ["Sony", "Databricks", "AI startups"],
+        "differentiators": "Energy-cost advantage from power-first site selection (stranded and renewable energy)"
+      },
+      {
+        "name": "AI Data Center Development",
+        "description": "Large-scale AI data center campuses built around secure, affordable power",
+        "category": "infrastructure",
+        "deploymentStatus": "live",
+        "longDescription": "Crusoe develops gigawatt-scale AI data center campuses, the flagship being a ~$15B project in Abilene, Texas developed with Blue Owl Capital and Primary Digital with Meta as anchor tenant. The company's 'energy-first' model secures power and site permits before construction, enabling faster, cleaner buildouts than traditional developers.",
+        "keySpecs": "Gigawatt-scale campuses, liquid cooling, power-procurement-first development, anchor hyperscaler tenants",
+        "knownCustomers": ["Meta", "Microsoft", "OpenAI"],
+        "differentiators": "Vertical integration of energy, real estate, and compute; speed via power-first development"
+      },
+      {
+        "name": "Digital Flare Mitigation®",
+        "description": "Original business converting stranded oilfield gas into compute, reducing methane emissions",
+        "category": "energy",
+        "deploymentStatus": "live (legacy/expanding)",
+        "longDescription": "Crusoe's founding technology: modular data centers colocated with oil and gas operations convert gas that would otherwise be flared into electricity for compute — cutting methane emissions while powering bitcoin mining historically and now broader workloads. This business seeded the company's energy expertise and ESG story.",
+        "keySpecs": "Modular micro data centers, flare-gas power conversion, methane reduction",
+        "knownCustomers": ["Energy producers", "carbon-focused programs"],
+        "differentiators": "Pioneer of stranded-energy compute; strong environmental credentials"
+      }
+    ],
+    "pricingModel": "Hybrid: managed GPU cloud with usage-based and reserved pricing (Crusoe Cloud), plus build-to-suit data center development with long-term leases and power-purchase economics for hyperscale customers. Energy-cost advantages flow into competitive cloud pricing.",
+    "integrationEcosystem": [
+      "NVIDIA GPU ecosystem",
+      "Kubernetes and cloud-native tooling",
+      "Hugging Face and open-model ecosystem",
+      "Hyperscaler and enterprise AI platforms (Meta, Microsoft, OpenAI workloads)"
+    ],
+    "techStack": [
+      {
+        "category": "Energy",
+        "technologies": ["Stranded/flare-gas power conversion", "Renewable and grid power procurement", "Liquid cooling", "Battery and peaker integration"],
+        "plainEnglishExplanation": "Crusoe's edge is power: it secures cheap, clean, or otherwise-wasted electricity first, then builds compute around it — the opposite of traditional data center development."
+      },
+      {
+        "category": "Compute",
+        "technologies": ["NVIDIA H100-class and next-gen GPUs", "High-performance networking", "GPU orchestration (Kubernetes)", "Storage"],
+        "plainEnglishExplanation": "Standard-issue, latest-generation GPU infrastructure managed as a cloud service."
+      },
+      {
+        "category": "Development",
+        "technologies": ["Modular construction", "Pre-fabricated data center units", "Rapid site permitting", "Gigawatt campus planning"],
+        "plainEnglishExplanation": "Crusoe builds data centers faster and cheaper using modular designs and power-first site selection."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Digital Flare Mitigation® (DFM)",
+        "description": "Proprietary technology converting stranded oilfield gas into electricity for modular compute data centers",
+        "category": "Energy Infrastructure",
+        "keySpecs": "Flare-gas-to-power conversion, modular deployment, methane emissions reduction",
+        "differentiators": "Pioneered the stranded-energy compute model and the environmental narrative that underpins Crusoe's brand",
+        "plainEnglishExplanation": "Instead of burning off gas at oilfields, Crusoe pipes it into generators that power computing — cutting emissions and getting cheap electricity."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Digital Flare Mitigation® technology",
+        "Energy-first data center development process",
+        "Crusoe Cloud GPU platform"
+      ],
+      "keyClaims": [
+        "$276M revenue in 2024, up 82% YoY",
+        "Customers include Meta, Microsoft, and OpenAI (2026)",
+        "~$15B Abilene, TX AI data center campus with Meta as anchor",
+        "~$3.9B raised; ~$30B valuation reported (Sep 2026)"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Digital Flare Mitigation® — compute powered by previously wasted energy",
+        "Power-first development process for AI data centers",
+        "Vertical integration across energy, real estate, and compute"
+      ],
+      "commerciallyPositioned": [
+        "Anchor hyperscaler customers (Meta, Microsoft, OpenAI)",
+        "$3B round at ~$30B valuation reported (Sep 2026)",
+        "Pre-IPO candidate for 2026",
+        "ESG-friendly AI infrastructure narrative"
+      ]
+    },
+    "marketSize": {
+      "tam": "$200B+ by 2030 (AI data center infrastructure, estimate)",
+      "sam": "$60-80B (US AI data center development through 2030, estimate)",
+      "som": "$3-5B (Crusoe's current project pipeline, estimate)"
+    },
+    "marketDrivers": [
+      "Power, not chips, becoming the binding constraint on AI infrastructure",
+      "Massive hyperscaler AI capex (Meta, Microsoft, OpenAI)",
+      "Demand for faster, vertically integrated data center development",
+      "Grid interconnection delays pushing development to energy-abundant regions",
+      "Energy security and reshoring of compute infrastructure"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "CoreWeave",
+        "type": "direct",
+        "funding": "Public (NASDAQ: CRWV)",
+        "headcount": "1,000+",
+        "keyDifferentiator": "Largest independent GPU cloud with hyperscale contracts and its own data centers",
+        "moatSummary": "Scale, financing depth, and anchor hyperscaler contracts"
+      },
+      {
+        "name": "Lambda",
+        "type": "direct",
+        "funding": "$2.4B+ raised; ~$4-5B valuation",
+        "headcount": "~400",
+        "keyDifferentiator": "GPU cloud and clusters with a Microsoft GB300 mega-deal and hardware heritage",
+        "moatSummary": "Developer community, price leadership, and hyperscale deal momentum"
+      },
+      {
+        "name": "Nebius",
+        "type": "direct",
+        "funding": "Public (NASDAQ: NBIS)",
+        "headcount": "~1,000",
+        "keyDifferentiator": "Full-stack AI cloud from the Yandex spinout",
+        "moatSummary": "Public capital and European footprint"
+      },
+      {
+        "name": "Vantage Data Centers",
+        "type": "indirect",
+        "funding": "Private (equity-backed)",
+        "headcount": "~500",
+        "keyDifferentiator": "Hyperscale data center developer with strong power portfolio",
+        "moatSummary": "Established real estate footprint, less compute integration"
+      },
+      {
+        "name": "AWS / Azure / GCP",
+        "type": "indirect",
+        "funding": "Public",
+        "headcount": "100,000+",
+        "keyDifferentiator": "Integrated hyperscale clouds with in-house data center buildouts",
+        "moatSummary": "Distribution, scale, and ecosystem lock-in"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Capital Intensity",
+        "description": "Gigawatt-scale data centers require tens of billions in capital; heavy debt financing raises interest and refinancing risk",
+        "mitigation": "Diversified equity (Valor, Mubadala) and credit (Bain Capital), anchor tenant prepayments (Meta, Microsoft)",
+        "severity": "high",
+        "confidence": "high"
+      },
+      {
+        "category": "Competition",
+        "description": "CoreWeave, Lambda, Nebius, and hyperscalers are all racing to build the same infrastructure; pricing pressure on GPU cloud",
+        "mitigation": "Energy-cost advantage, speed of development, and anchor hyperscaler relationships",
+        "severity": "high",
+        "confidence": "medium"
+      },
+      {
+        "category": "Execution",
+        "description": "Multi-billion-dollar campuses face construction, permitting, and power-interconnection delays",
+        "mitigation": "Power-first site selection, modular construction, and experienced infrastructure leadership",
+        "severity": "high",
+        "confidence": "medium"
+      },
+      {
+        "category": "Customer Concentration",
+        "description": "A small number of hyperscaler tenants anchor the largest campuses",
+        "mitigation": "Multiple anchor customers (Meta, Microsoft, OpenAI) and diversified sites",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "Valuation",
+        "description": "The reported ~$30B valuation on ~$276M (2024) revenue prices in massive, not-yet-realized project economics",
+        "mitigation": "Convert pipeline into contracted revenue as campuses come online",
+        "severity": "medium",
+        "confidence": "medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "Energy and utility regulations (grid interconnection, power purchase)",
+        "Environmental regulations (methane, emissions reporting)",
+        "Local permitting and zoning for data centers",
+        "Federal AI infrastructure bills (energy permitting reform)"
+      ],
+      "oversightBodies": [
+        "State public utility commissions",
+        "EPA (methane and emissions)",
+        "Local and county planning authorities",
+        "FERC (grid interconnection)"
+      ],
+      "pendingLegislation": [
+        "Federal AI infrastructure and energy permitting reform bills",
+        "Data center energy efficiency mandates",
+        "Grid reliability regulations"
+      ],
+      "notes": "Crusoe's model depends on navigating energy regulation — securing power, interconnection, and permits — faster than competitors. Its methane-reduction heritage gives it a favorable environmental story, and U.S. policy momentum around AI infrastructure is a tailwind for fast-tracked development."
+    },
+    "leadership": [
+      {
+        "name": "Chase Lochmiller",
+        "title": "Co-Founder & CEO",
+        "initials": "CL",
+        "background": "MIT-educated co-founder and CEO of Crusoe; led the pivot from flare-gas bitcoin mining to AI data center development",
+        "linkedInUrl": "https://www.linkedin.com/in/chaselochmiller"
+      },
+      {
+        "name": "Cully Cavness",
+        "title": "Co-Founder & President",
+        "initials": "CC",
+        "background": "Co-founder and President; former U.S. Army officer with oil-and-gas industry background, leads operations and energy strategy",
+        "linkedInUrl": "https://www.linkedin.com/in/cully-cavness"
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Chase Lochmiller",
+        "title": "Co-Founder & CEO",
+        "affiliation": "Crusoe",
+        "isInvestorSeat": false
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering & Cloud",
+        "percentage": "~35% (est.)"
+      },
+      {
+        "function": "Data Center Development & Energy",
+        "percentage": "~30% (est.)"
+      },
+      {
+        "function": "Sales & Customer Success",
+        "percentage": "~20% (est.)"
+      },
+      {
+        "function": "G&A / Finance / Legal",
+        "percentage": "~15% (est.)"
+      }
+    ],
+    "gtmMotion": "Top-down hyperscale motion: win anchor tenants (Meta, Microsoft, OpenAI) with build-to-suit data center capacity and energy-first economics, while Crusoe Cloud monetizes leftover and dedicated capacity for enterprises and AI startups. Development is financed with equity plus debt and anchored by long-term leases, positioning Crusoe for a potential 2026 IPO.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Hyperscalers",
+        "tags": ["Meta", "Microsoft", "OpenAI", "build-to-suit campuses"]
+      },
+      {
+        "segment": "Enterprises",
+        "tags": ["private AI training", "inference at scale", "energy-cost advantage"]
+      },
+      {
+        "segment": "AI Startups & Labs",
+        "tags": ["GPU cloud", "reserved capacity", "clean power"]
+      },
+      {
+        "segment": "Energy & ESG Programs",
+        "tags": ["stranded gas", "methane reduction", "Digital Flare Mitigation"]
+      }
+    ],
+    "distributionChannels": [
+      "Direct hyperscaler development agreements",
+      "Crusoe Cloud self-serve platform",
+      "Partnerships with developers and financiers (Blue Owl, Primary Digital)",
+      "Government/utility relationships for power access"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "6-18 months for large development deals; minutes-to-days for cloud self-serve",
+      "dealSizeRange": "$100M - $15B+ (campus deals); $10K-$5M/yr (cloud)"
+    },
+    "knownCustomers": [
+      {
+        "name": "Meta",
+        "description": "Anchor tenant of the Abilene, TX AI data center campus",
+        "isPublic": true
+      },
+      {
+        "name": "Microsoft",
+        "description": "Reported customer for AI data center capacity",
+        "isPublic": true
+      },
+      {
+        "name": "OpenAI",
+        "description": "Reported customer for AI data center capacity",
+        "isPublic": true
+      },
+      {
+        "name": "Sony",
+        "description": "Crusoe Cloud customer (2024 filing)",
+        "isPublic": true
+      },
+      {
+        "name": "Databricks",
+        "description": "Crusoe Cloud customer (2024 filing)",
+        "isPublic": true
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Meta",
+        "type": "Anchor Customer",
+        "description": "Anchor tenant for the ~$15B Abilene, TX AI data center campus"
+      },
+      {
+        "partner": "Blue Owl Capital",
+        "type": "Capital Partner",
+        "description": "Development and financing partner for the Abilene campus"
+      },
+      {
+        "partner": "Primary Digital",
+        "type": "Development Partner",
+        "description": "Co-developer for large-scale AI data center projects"
+      },
+      {
+        "partner": "NVIDIA",
+        "type": "Strategic / Hardware",
+        "description": "Strategic investor (Series D) and GPU supplier"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2018",
+        "event": "Company Founded",
+        "description": "Chase Lochmiller and Cully Cavness found Crusoe in Denver, CO, pioneering flare-gas-powered compute.",
+        "sourceUrl": "",
+        "category": "Founding"
+      },
+      {
+        "date": "2022-04-21",
+        "event": "Series C: $350M",
+        "description": "Raised $350M with Mubadala participation to scale its energy-to-compute model.",
+        "sourceUrl": "https://www.crusoe.ai/resources/newsroom/crusoe-series-c-bloomberg",
+        "category": "Funding"
+      },
+      {
+        "date": "2023",
+        "event": "Crusoe Cloud Launches",
+        "description": "Formally launched Crusoe Cloud, its GPU cloud platform powered by Digital Flare Mitigation and renewable energy.",
+        "sourceUrl": "https://www.crusoe.ai/resources/blog/crusoes-founders-letter-2023-esg-report",
+        "category": "Product"
+      },
+      {
+        "date": "2024-12-12",
+        "event": "Series D: $600M at $2.8B",
+        "description": "Led by Founders Fund with NVIDIA participation; customer count grew over 7x in 12 months.",
+        "sourceUrl": "https://www.crusoe.ai/resources/newsroom/crusoe-closes-series-d-funding",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-07",
+        "event": "$15B Abilene, TX Campus Announced",
+        "description": "Crusoe, Blue Owl Capital, and Primary Digital announce one of the world's largest AI data centers in Abilene, Texas, with Meta as anchor tenant.",
+        "sourceUrl": "https://www.linkedin.com/posts/crusoe_crusoe-blue-owl-capital-and-primary-digital-activity-7330964746118029313",
+        "category": "Milestone"
+      },
+      {
+        "date": "2025-10-15",
+        "event": "Series E: $1.375B at $10B+",
+        "description": "Co-led by Valor Equity Partners and Mubadala Capital to expand AI factories.",
+        "sourceUrl": "https://www.crusoe.ai/resources/newsroom",
+        "category": "Funding"
+      },
+      {
+        "date": "2026-09-03",
+        "event": "$3B Round at ~$30B (Reported)",
+        "description": "Reported raise of $3B at about a $30B valuation ahead of a potential IPO.",
+        "sourceUrl": "https://techcrunch.com/2026/09/03/crusoe-reportedly-raises-3b-at-a-30b-valuation/",
+        "category": "Funding"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Crusoe reportedly raises $3B at a $30B valuation",
+        "source": "TechCrunch",
+        "date": "2026-09-03",
+        "summary": "Crusoe raised a $3B round at about a $30B valuation; counts Meta, Microsoft, and OpenAI among customers.",
+        "url": "https://techcrunch.com/2026/09/03/crusoe-reportedly-raises-3b-at-a-30b-valuation/",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Crusoe Eyes IPO as AI Infrastructure Capital Race Grows",
+        "source": "Channel Insider",
+        "date": "2026-08-20",
+        "summary": "Crusoe is an IPO candidate; a completed round at ~$35B would be a steep jump from the $10B+ October 2025 valuation.",
+        "url": "https://www.channelinsider.com/infrastructure/news-crusoe-ipo-ai-infrastructure-capital/",
+        "categories": ["IPO", "Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Crusoe announces $15 billion AI data center in Texas",
+        "source": "Crusoe (LinkedIn)",
+        "date": "2025-07",
+        "summary": "Crusoe, Blue Owl Capital, and Primary Digital announced a $15B AI data center in Abilene, Texas — among the world's largest.",
+        "url": "https://www.linkedin.com/posts/crusoe_crusoe-blue-owl-capital-and-primary-digital-activity-7330964746118029313",
+        "categories": ["Milestone"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Crusoe closes $600M Series D at $2.8B valuation to power AI",
+        "source": "Crusoe Newsroom",
+        "date": "2024-12-12",
+        "summary": "Series D led by Founders Fund with NVIDIA participation; customer count grew over 7x in 12 months.",
+        "url": "https://www.crusoe.ai/resources/newsroom/crusoe-closes-series-d-funding",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Crusoe's AI power bet: data centers where energy's cheap",
+        "source": "Bain Capital Ventures",
+        "date": "2026-01-19",
+        "summary": "Insight into Crusoe's strategy of planting data centers next to cheap power sources before AI was mainstream.",
+        "url": "https://baincapitalventures.com/insight/crusoe-climb-betting-on-power-before-ai-was-cool/",
+        "categories": ["Analysis"],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "Crusoe raised ~$3B at ~$30B valuation (reported, Sep 2026); customers include Meta, Microsoft, OpenAI",
+        "sourceName": "TechCrunch",
+        "url": "https://techcrunch.com/2026/09/03/crusoe-reportedly-raises-3b-at-a-30b-valuation/",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Series E of $1.375B at $10B+ valuation, co-led by Valor Equity Partners and Mubadala Capital (Oct 2025)",
+        "sourceName": "Yahoo Finance / Crusoe",
+        "url": "https://www.crusoe.ai/resources/newsroom",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Series D of $600M at $2.8B led by Founders Fund with NVIDIA (Dec 2024)",
+        "sourceName": "Crusoe Newsroom",
+        "url": "https://www.crusoe.ai/resources/newsroom/crusoe-closes-series-d-funding",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Revenue of $276M in 2024, up 82% YoY; customers Sony and Databricks",
+        "sourceName": "StartEngine filing",
+        "url": "https://www.startengine.com/offering/crusoe-2",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Founded 2018 by Chase Lochmiller and Cully Cavness; HQ Denver; Crusoe Cloud launched 2023",
+        "sourceName": "Crusoe / Silicon Valley Investclub",
+        "url": "https://siliconvalleyinvestclub.com/companies/crusoe-energy/",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "~$15B Abilene, TX AI data center with Meta as anchor tenant, developed with Blue Owl and Primary Digital",
+        "sourceName": "Crusoe (LinkedIn) / Data Center Richness",
+        "url": "https://datacenterrichness.substack.com/p/crusoes-velocity-play-speed-is-the",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      }
+    ],
+    "jobs": "https://www.crusoe.ai/careers"
+  }
+}

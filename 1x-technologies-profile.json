@@ -1,0 +1,622 @@
+{
+  "id": "1x-technologies",
+  "name": "1X Technologies",
+  "industry": "Robotics / Embodied AI",
+  "tagline": "The humanoid home robot company — NEO brings a robot into your house for $20K",
+  "elevatorPitch": "1X Technologies is a Palo Alto-based AI and robotics company founded by Bernt Børnich (originally in Norway as Halodi Robotics) that builds safe humanoid robots for the home — Eve, a wheeled android, and NEO, the first purpose-built home humanoid with published pricing ($20,000 or $499/month). Backed early by OpenAI's Startup Fund and EQT Ventures, 1X launched NEO into Early Access customer homes in 2026, plans to deploy thousands of units in homes, and has been seeking a ~$1B round at a $10B+ valuation — positioning it as the leading consumer-humanoid challenger to Figure, Tesla, and Boston Dynamics.",
+  "logoEmoji": "🤖",
+  "websiteUrl": "https://www.1x.tech",
+  "foundedYear": "2015",
+  "location": "Palo Alto, CA, United States",
+  "founders": [
+    "Bernt Børnich"
+  ],
+  "lastUpdated": "2026-09-08T00:00:00.000Z",
+  "schemaVersion": 1,
+  "profile": {
+    "header": {
+      "logo": "🤖",
+      "name": "1X Technologies",
+      "tagline": "Safe humanoid robots for the home",
+      "foundedYear": "2015",
+      "hq": "Palo Alto, CA, United States (founded in Norway)",
+      "employeeCount": "~150 (2026, est.)",
+      "website": "https://www.1x.tech",
+      "stage": "Late Stage VC (seeking ~$1B round at $10B+ valuation)"
+    },
+    "theTake": "1X is the most consumer-focused of the humanoid-robot leaders: while Figure and Tesla chase factories and warehouses, 1X is selling NEO into people's homes — with real published pricing ($20K or $499/month), a safety-first design (soft, compliant actuation), and Early Access home deployments in 2026. Its thesis is distinctive: homes are the ultimate training ground for embodied AI, and every deployed NEO feeds data back into the model. The bull case is first-mover consumer positioning, an OpenAI-backed pedigree, and a path to thousands of home deployments; the bear case is that home humanoids are years from proven economics, competitors (Figure at $39B, Tesla Optimus) are vastly better capitalized, and consumer safety/liability risk is severe.",
+    "quickStats": [
+      {
+        "label": "Target Valuation",
+        "value": "$10B+ (seeking ~$1B round)",
+        "verified": true
+      },
+      {
+        "label": "Last Round",
+        "value": "$100M Series B (Jan 2024)",
+        "verified": true
+      },
+      {
+        "label": "Total Funding",
+        "value": "$125M+ (before 2026 round)",
+        "verified": true
+      },
+      {
+        "label": "NEO Price",
+        "value": "$20,000 or $499/mo",
+        "verified": true
+      },
+      {
+        "label": "Flagship Products",
+        "value": "NEO (home humanoid), Eve (wheeled android)",
+        "verified": true
+      },
+      {
+        "label": "Founded",
+        "value": "2015 (as Halodi Robotics)",
+        "verified": true
+      },
+      {
+        "label": "Early Backer",
+        "value": "OpenAI Startup Fund",
+        "verified": true
+      }
+    ],
+    "about": "1X Technologies was founded in 2015 in Norway as Halodi Robotics by Bernt Øyvind Børnich, a roboticist who believed general-purpose robots could coexist with humans — starting in the home. The company (renamed 1X, based in Palo Alto with a Norwegian heritage) built Eve, a wheeled android robot deployed for security and logistics duties, and spent years developing its signature 'soft robotics' approach: torque-controlled, compliant actuators that make robots safe around people rather than dangerously powerful.\\n\\n1X's breakthrough moment came in March 2023 when OpenAI's Startup Fund led its Series A2 — OpenAI's first robotics investment — putting 1X at the center of the humanoid-robot wave that exploded through 2024-2026 alongside Figure, Tesla Optimus, and Boston Dynamics. In January 2024 it raised a $100M Series B led by EQT Ventures with Samsung NEXT and Nistad Group. The company's flagship is NEO, unveiled as the first purpose-built home humanoid: lightweight, safe, and designed for chores and assistance, priced at $20,000 or $499/month with a $200 deposit — the first published consumer pricing in the category.\\n\\nIn 2026, 1X launched NEO into Early Access customer homes and began scaling deployments, with CEO Børnich telling TechCrunch the company plans to deploy several thousand units in homes. The company has been raising a large round — targeting ~$1B at a $10B+ valuation (more than 12x its previous valuation), per The Information — and positions each deployed NEO as a data-collection node for its embodied AI models. With its safety-first design, consumer focus, and OpenAI pedigree, 1X is the leading challenger in the race to put a humanoid in the home.",
+    "latestSignal": [
+      {
+        "headline": "Humanoid Robot Developer 1X Targets $1 Billion in New Funding",
+        "abstract": "The decade-old company aims for a valuation of at least $10B — more than 12x its previous valuation.",
+        "publisher": "The Information",
+        "date": "2025-09-22",
+        "url": "https://www.theinformation.com/articles/humanoid-robot-developer-1x-targets-1-billion-new-funding"
+      },
+      {
+        "headline": "NEO 2026: Transform Your Home",
+        "abstract": "1X launches NEO into Early Access customer homes and starts scaling deployments.",
+        "publisher": "1X Technologies",
+        "date": "2026-01-01",
+        "url": "https://www.1x.tech/about"
+      },
+      {
+        "headline": "1X Secures $100M in Series B Funding",
+        "abstract": "Led by EQT Ventures with Samsung NEXT and Nistad Group, following the OpenAI-led Series A2.",
+        "publisher": "1X Technologies",
+        "date": "2024-01-12",
+        "url": "https://www.1x.tech/discover/1x-secures-100m-in-series-b-funding"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2023-03-01",
+        "roundType": "Series A2",
+        "amount": "$23.5M",
+        "leadInvestors": "OpenAI Startup Fund",
+        "valuationAtRound": "Undisclosed",
+        "sourceUrl": "https://en.wikipedia.org/wiki/1X_Technologies"
+      },
+      {
+        "date": "2024-01-12",
+        "roundType": "Series B",
+        "amount": "$100M",
+        "leadInvestors": "EQT Ventures",
+        "valuationAtRound": "Undisclosed",
+        "sourceUrl": "https://www.1x.tech/discover/1x-secures-100m-in-series-b-funding"
+      },
+      {
+        "date": "2025-2026",
+        "roundType": "Series C (in progress, reported)",
+        "amount": "~$1B (targeted)",
+        "leadInvestors": "Undisclosed",
+        "valuationAtRound": "$10B+ (targeted)",
+        "sourceUrl": "https://www.theinformation.com/articles/humanoid-robot-developer-1x-targets-1-billion-new-funding"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series C (targeted)",
+        "valuation": "$10B+",
+        "date": "2025-2026"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "—",
+      "ltvCac": "—",
+      "paybackPeriod": "—",
+      "arr": "Not disclosed; NEO consumer pricing $20K upfront or $499/month"
+    },
+    "revenueStatus": {
+      "text": "1X has not disclosed revenue. Early revenue came from Eve deployments (security/logistics); NEO consumer pre-orders ($20K or $499/mo) began with Early Access home deployments in 2026, with plans to scale to thousands of home units.",
+      "sourced": true,
+      "source": "https://www.1x.tech"
+    },
+    "capTableSummary": [
+      {
+        "investor": "OpenAI Startup Fund",
+        "tier": "Lead",
+        "notes": "Led $23.5M Series A2 (March 2023) — OpenAI's first robotics investment"
+      },
+      {
+        "investor": "EQT Ventures",
+        "tier": "Lead",
+        "notes": "Led $100M Series B (January 2024)"
+      },
+      {
+        "investor": "Samsung NEXT",
+        "tier": "Tier 1",
+        "notes": "Participated in Series B"
+      },
+      {
+        "investor": "Nistad Group",
+        "tier": "Tier 1",
+        "notes": "Participated in Series B"
+      },
+      {
+        "investor": "Tiger Global",
+        "tier": "Tier 1",
+        "notes": "Participated in Series A"
+      },
+      {
+        "investor": "Bernt Børnich",
+        "tier": "Founder",
+        "notes": "Founder and CEO"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "OpenAI Startup Fund",
+        "tier": "Lead",
+        "roundsParticipated": ["Series A2"],
+        "totalEstimatedCheck": "$10M+ (led $23.5M round)",
+        "fundStageFocus": "Strategic / AI",
+        "profileUrl": "https://openai.com/fund"
+      },
+      {
+        "firmName": "EQT Ventures",
+        "tier": "Lead",
+        "roundsParticipated": ["Series B"],
+        "totalEstimatedCheck": "$40M+ (led $100M round)",
+        "fundStageFocus": "Growth",
+        "profileUrl": "https://eqtventures.com"
+      },
+      {
+        "firmName": "Samsung NEXT",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series B"],
+        "totalEstimatedCheck": "Undisclosed",
+        "fundStageFocus": "Strategic",
+        "profileUrl": "https://www.samsungnext.com"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Series A2 (March 2023)",
+        "investors": [
+          { "name": "OpenAI Startup Fund", "role": "Lead" },
+          { "name": "Tiger Global", "role": "Participant" }
+        ]
+      },
+      {
+        "round": "Series B (January 2024)",
+        "investors": [
+          { "name": "EQT Ventures", "role": "Lead" },
+          { "name": "Samsung NEXT", "role": "Participant" },
+          { "name": "Nistad Group", "role": "Participant" }
+        ]
+      },
+      {
+        "round": "Series C (2025-2026, in progress)",
+        "investors": [
+          { "name": "Undisclosed investors", "role": "Lead" }
+        ]
+      }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "NEO (Home Humanoid)",
+        "description": "The first purpose-built home humanoid robot — $20,000 or $499/month",
+        "category": "consumer hardware",
+        "deploymentStatus": "live (Early Access)",
+        "longDescription": "1X's flagship: a lightweight, safe humanoid designed for the home — cleaning, carrying, and personalized assistance. Built with soft, torque-controlled actuation for safety around people, NEO launched into Early Access customer homes in 2026 with plans to scale to thousands of units. Priced at $20,000 upfront or $499/month with a $200 deposit — the first published consumer pricing in the humanoid category.",
+        "keySpecs": "Soft/compliant actuation, home-safe design, $20K or $499/mo, Early Access 2026",
+        "knownCustomers": ["Early Access home customers"],
+        "differentiators": "Consumer-first home humanoid with safety-by-design and published pricing"
+      },
+      {
+        "name": "Eve (Wheeled Android)",
+        "description": "The wheeled android for security and logistics deployments",
+        "category": "enterprise hardware",
+        "deploymentStatus": "live",
+        "longDescription": "1X's first commercial robot: a humanoid upper body on a wheeled base, deployed for security patrols and logistics tasks. Eve proved the company's software and actuation stack in real deployments before NEO's home push.",
+        "keySpecs": "Wheeled mobility, security/logistics duties, deployed with customers",
+        "knownCustomers": ["Security and logistics operators"],
+        "differentiators": "Proven enterprise deployments on the 1X platform"
+      },
+      {
+        "name": "Embodied AI / World Model Platform",
+        "description": "The AI stack that trains and controls 1X robots",
+        "category": "software",
+        "deploymentStatus": "in development",
+        "longDescription": "The software thesis: each deployed robot collects real-world interaction data that trains 1X's embodied AI models, making the fleet smarter over time. Børnich sees consumer homes as the ideal training environment — a data flywheel competitors with factory-only deployments lack.",
+        "keySpecs": "Real-world training data loop, world models, fleet learning",
+        "knownCustomers": ["Internal platform (all robots)"],
+        "differentiators": "Home-deployment data flywheel for embodied AI"
+      }
+    ],
+    "pricingModel": "Consumer hardware: NEO at $20,000 upfront or $499/month subscription (with $200 refundable deposit), plus services. Enterprise deployments (Eve) via contracts. The subscription model lowers the barrier for home adoption and aligns with a services-plus-data business model.",
+    "integrationEcosystem": [
+      "OpenAI ecosystem (early investor; model collaboration)",
+      "Home automation and IoT devices",
+      "NEO app and control surface",
+      "Fleet management and OTA updates",
+      "Norway/US engineering bases (Oslo + Palo Alto)"
+    ],
+    "techStack": [
+      {
+        "category": "Hardware",
+        "technologies": ["Torque-controlled soft actuation", "Lightweight humanoid architecture", "Sensor suite (vision, proprioception)", "Battery and power systems"],
+        "plainEnglishExplanation": "Robots designed to be physically safe around people — soft and compliant rather than rigid and powerful."
+      },
+      {
+        "category": "AI",
+        "technologies": ["Embodied AI models", "Vision-language-action models", "World models", "Fleet learning from real-world data"],
+        "plainEnglishExplanation": "AI that lets robots perceive, reason about, and act in the real world, improving with deployed data."
+      },
+      {
+        "category": "Platform",
+        "technologies": ["Fleet management", "OTA updates", "Teleoperation and supervision", "Safety systems"],
+        "plainEnglishExplanation": "The software backbone that runs and improves the robot fleet."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Safe Humanoid Hardware + Embodied AI Stack",
+        "description": "Proprietary soft-actuation humanoid hardware paired with embodied AI models trained on fleet data",
+        "category": "Robotics",
+        "keySpecs": "Torque-controlled actuation, home-safety design, embodied AI + data flywheel",
+        "differentiators": "Consumer-home focus with safety-by-design and a home-deployment data loop",
+        "plainEnglishExplanation": "1X's edge: robots safe enough for homes, plus an AI brain that gets smarter with every robot deployed in the real world."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Soft/compliant humanoid actuation",
+        "NEO and Eve robot platforms",
+        "Embodied AI and world-model training",
+        "Fleet data collection and learning"
+      ],
+      "keyClaims": [
+        "NEO: first purpose-built home humanoid with published pricing",
+        "OpenAI Startup Fund's first robotics investment",
+        "Early Access home deployments scaling in 2026",
+        "Targeting $10B+ valuation on a ~$1B raise"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Safety-first soft actuation for consumer environments",
+        "Home-deployment data flywheel for embodied AI",
+        "First published consumer pricing in humanoids"
+      ],
+      "commerciallyPositioned": [
+        "OpenAI-backed pedigree (first robotics investment)",
+        "Consumer-first positioning vs. factory-focused rivals",
+        "Early Access home deployments and subscription model",
+        "Strong Norwegian/US engineering heritage"
+      ]
+    },
+    "marketSize": {
+      "tam": "$100B+ by 2035 (humanoid robot market, estimate)",
+      "sam": "$20-40B (home and consumer robotics, estimate)",
+      "som": "$1-5B (near-term NEO addressable segment, estimate)"
+    },
+    "marketDrivers": [
+      "Humanoids becoming the next computing platform",
+      "Embodied AI progress (VLA models, world models)",
+      "Labor shortage and aging populations",
+      "Consumer demand for home assistance robots",
+      "Capital wave into physical AI (Figure, Tesla, Skild)"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Figure AI",
+        "type": "direct",
+        "funding": "~$39B valuation (2026)",
+        "headcount": "~500",
+        "keyDifferentiator": "General-purpose humanoids for labor (warehouses, homes)",
+        "moatSummary": "Capital, OpenAI partnership, and commercial deployments"
+      },
+      {
+        "name": "Tesla Optimus",
+        "type": "direct",
+        "funding": "Public (TSLA)",
+        "headcount": "100,000+",
+        "keyDifferentiator": "Mass-manufactured humanoid at Tesla scale",
+        "moatSummary": "Manufacturing and cost engineering"
+      },
+      {
+        "name": "Boston Dynamics",
+        "type": "direct",
+        "funding": "Hyundai-owned",
+        "headcount": "~1,000",
+        "keyDifferentiator": "World-leading robot hardware and Atlas humanoid",
+        "moatSummary": "Hardware engineering reputation"
+      },
+      {
+        "name": "Agility Robotics (Digit)",
+        "type": "direct",
+        "funding": "~$200M raised",
+        "headcount": "~200",
+        "keyDifferentiator": "Warehouse-focused humanoids in pilot deployments",
+        "moatSummary": "Early logistics deployments"
+      },
+      {
+        "name": "Apptronik / Unitree / others",
+        "type": "direct",
+        "funding": "Varies",
+        "headcount": "Varies",
+        "keyDifferentiator": "Humanoids across price points and use cases",
+        "moatSummary": "Cost and niche focus"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Capital Gap",
+        "description": "Rivals Figure ($39B) and Tesla are vastly better capitalized; 1X's ~$1B round at $10B is a big but still smaller war chest",
+        "mitigation": "Consumer focus and capital efficiency; OpenAI/EQT backing",
+        "severity": "high",
+        "confidence": "medium"
+      },
+      {
+        "category": "Consumer Safety & Liability",
+        "description": "Home robots raise severe safety, liability, and trust questions — a robot around children and pets",
+        "mitigation": "Safety-first soft actuation and staged Early Access rollout",
+        "severity": "high",
+        "confidence": "medium"
+      },
+      {
+        "category": "Economics Uncertainty",
+        "description": "Home humanoid unit economics and consumer willingness-to-pay are unproven at scale",
+        "mitigation": "Subscription model ($499/mo) lowers adoption barrier",
+        "severity": "high",
+        "confidence": "medium"
+      },
+      {
+        "category": "Technology Risk",
+        "description": "General-purpose home autonomy is one of the hardest problems in robotics; timelines slip easily",
+        "mitigation": "Data flywheel from deployed units and focused use cases",
+        "severity": "high",
+        "confidence": "medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "Consumer product safety regulations (CPSC)",
+        "Robot safety standards (ISO/ANSI for personal care robots)",
+        "Data privacy laws (cameras/sensors in homes; GDPR, CCPA)",
+        "Emerging embodied-AI and autonomous-system rules"
+      ],
+      "oversightBodies": [
+        "CPSC (US consumer product safety)",
+        "EU and national robot safety bodies",
+        "Data protection authorities"
+      ],
+      "pendingLegislation": [
+        "Robot safety and liability frameworks (emerging)",
+        "Embodied-AI accountability rules"
+      ],
+      "notes": "Putting autonomous robots in homes is one of the most regulation-sensitive product categories in tech: consumer safety, privacy (cameras in bedrooms), and liability for robot-caused harm are all live issues. 1X's staged Early Access rollout and safety-first design are calibrated to earn regulatory and consumer trust gradually."
+    },
+    "leadership": [
+      {
+        "name": "Bernt Børnich",
+        "title": "Founder & CEO",
+        "initials": "BB",
+        "background": "Norwegian roboticist; founded 1X (originally Halodi Robotics) in 2015 to build safe general-purpose home robots",
+        "linkedInUrl": "https://no.linkedin.com/in/bernt-b%C3%B8rnich-032ba38"
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Bernt Børnich",
+        "title": "Founder & CEO",
+        "affiliation": "1X Technologies",
+        "isInvestorSeat": false
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering & Robotics",
+        "percentage": "~65% (est.)"
+      },
+      {
+        "function": "AI & Software",
+        "percentage": "~20% (est.)"
+      },
+      {
+        "function": "Operations & GTM",
+        "percentage": "~10% (est.)"
+      },
+      {
+        "function": "G&A",
+        "percentage": "~5% (est.)"
+      }
+    ],
+    "gtmMotion": "Consumer-led Early Access: open pre-orders with transparent pricing, deploy NEO into a growing set of homes, and let each unit both serve customers and train the fleet's embodied AI. Scaling plan: from Early Access (2026) to thousands of home deployments, with enterprise (Eve) as a steadier revenue base.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Early Adopter Households",
+        "tags": ["NEO pre-orders", "$20K/$499", "home assistance"]
+      },
+      {
+        "segment": "Security & Logistics Operators",
+        "tags": ["Eve deployments", "enterprise contracts"]
+      },
+      {
+        "segment": "High-Net-Worth / Tech Consumers",
+        "tags": ["first home humanoids", "novelty + utility"]
+      },
+      {
+        "segment": "AI & Robotics Research Partners",
+        "tags": ["embodied AI", "data flywheel"]
+      }
+    ],
+    "distributionChannels": [
+      "NEO direct pre-orders (website, $200 deposit)",
+      "Early Access customer program",
+      "Enterprise sales (Eve)",
+      "Viral product launches and media",
+      "OpenAI ecosystem and partnerships"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Consumer: deposit-to-delivery months; enterprise: 3-12 months",
+      "dealSizeRange": "$20,000 per unit (or $499/mo); enterprise contracts larger"
+    },
+    "knownCustomers": [
+      {
+        "name": "Early Access Home Customers",
+        "description": "First NEO households (2026)",
+        "isPublic": true
+      },
+      {
+        "name": "Security & Logistics Operators",
+        "description": "Eve deployments in commercial settings",
+        "isPublic": false
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "OpenAI",
+        "type": "Investor / Strategic",
+        "description": "OpenAI Startup Fund led Series A2 — first robotics investment"
+      },
+      {
+        "partner": "EQT Ventures",
+        "type": "Investor",
+        "description": "Led $100M Series B"
+      },
+      {
+        "partner": "Samsung NEXT",
+        "type": "Investor",
+        "description": "Series B participant"
+      },
+      {
+        "partner": "Norway + US Ecosystem",
+        "type": "Institutional",
+        "description": "Engineering bases in Oslo and Palo Alto"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2015",
+        "event": "Company Founded (Halodi Robotics)",
+        "description": "Bernt Børnich founds the company in Norway to build safe general-purpose robots.",
+        "sourceUrl": "",
+        "category": "Founding"
+      },
+      {
+        "date": "2023-03",
+        "event": "Series A2: $23.5M (OpenAI-led)",
+        "description": "OpenAI Startup Fund leads 1X's round — OpenAI's first robotics investment.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/1X_Technologies",
+        "category": "Funding"
+      },
+      {
+        "date": "2024-01-12",
+        "event": "Series B: $100M",
+        "description": "Led by EQT Ventures with Samsung NEXT and Nistad Group; NEO unveiled.",
+        "sourceUrl": "https://www.1x.tech/discover/1x-secures-100m-in-series-b-funding",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-09-22",
+        "event": "Targets ~$1B at $10B+ Valuation",
+        "description": "Reports of a large raise at more than 12x the previous valuation (The Information).",
+        "sourceUrl": "https://www.theinformation.com/articles/humanoid-robot-developer-1x-targets-1-billion-new-funding",
+        "category": "Funding"
+      },
+      {
+        "date": "2026",
+        "event": "NEO Early Access Home Deployments",
+        "description": "NEO launches into Early Access customer homes; scaling toward thousands of units.",
+        "sourceUrl": "https://www.1x.tech/about",
+        "category": "Product"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Humanoid Robot Developer 1X Targets $1 Billion in New Funding",
+        "source": "The Information",
+        "date": "2025-09-22",
+        "summary": "1X aims for a valuation of at least $10B — more than 12x its previous valuation.",
+        "url": "https://www.theinformation.com/articles/humanoid-robot-developer-1x-targets-1-billion-new-funding",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "1X Secures $100M in Series B Funding",
+        "source": "1X Technologies",
+        "date": "2024-01-12",
+        "summary": "Led by EQT Ventures to advance NEO and the humanoid platform.",
+        "url": "https://www.1x.tech/discover/1x-secures-100m-in-series-b-funding",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "1X Technologies raises $100M Series B to advance NEO humanoid robot",
+        "source": "The Robot Report",
+        "date": "2024-01-11",
+        "summary": "Coverage of the Series B and NEO development.",
+        "url": "https://www.therobotreport.com/1x-technologies-raises-100m-series-b-advance-neo-humanoid-robot/",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "1X NEO Review: Price, Pre-Order & Release Date (2026)",
+        "source": "RoboZaps",
+        "date": "2026-03-10",
+        "summary": "NEO pricing ($20K or $499/mo), pre-order, and 2026 timeline.",
+        "url": "https://blog.robozaps.com/b/1x-neo-review",
+        "categories": ["Product"],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "Targeting ~$1B raise at $10B+ valuation (Sept 2025); more than 12x previous valuation",
+        "sourceName": "The Information",
+        "url": "https://www.theinformation.com/articles/humanoid-robot-developer-1x-targets-1-billion-new-funding",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "$23.5M Series A2 led by OpenAI Startup Fund (March 2023); $100M Series B led by EQT Ventures (Jan 2024)",
+        "sourceName": "1X Technologies / Wikipedia / Robot Report",
+        "url": "https://www.1x.tech/discover/1x-secures-100m-in-series-b-funding",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "NEO: $20,000 or $499/month with $200 deposit; Early Access home deployments 2026; plans for thousands of home units",
+        "sourceName": "1X Technologies / RoboZaps / Dealroom",
+        "url": "https://www.1x.tech",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Founded by Bernt Børnich (originally Halodi Robotics, Norway); HQ Palo Alto",
+        "sourceName": "1X Technologies / LinkedIn",
+        "url": "https://www.1x.tech/about",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      }
+    ],
+    "jobs": "https://www.1x.tech/careers"
+  }
+}

@@ -1,0 +1,829 @@
+{
+  "id": "decagon",
+  "name": "Decagon",
+  "industry": "Enterprise AI / Customer Experience Agents",
+  "tagline": "AI concierge agents for enterprise customer experience — build, optimize, and scale support that treats every customer like the only one",
+  "elevatorPitch": "Decagon is a San Francisco-based enterprise AI company founded in 2023 by ex-Uber engineers Jesse Zhang and Ashwin Sreenivas that builds AI agents for customer experience — handling voice, chat, email, and SMS support end-to-end. Using its proprietary Agent Operating Procedures (AOPs) framework, Decagon lets CX teams write agent behavior in natural language that compiles into production code, enabling customers like Duolingo, Notion, Block, Avis Budget Group, and Deutsche Telekom to deflect 70%+ of support conversations. The company crossed $100M in annualized revenue in 2026 — roughly three years after founding — and raised a $250M Series D at a $4.5B valuation in January 2026, making it one of the fastest enterprise AI ramps on record.",
+  "logoEmoji": "🎧",
+  "websiteUrl": "https://decagon.ai",
+  "foundedYear": "2023",
+  "location": "San Francisco, CA, United States",
+  "founders": [
+    "Jesse Zhang",
+    "Ashwin Sreenivas"
+  ],
+  "lastUpdated": "2026-09-08T00:00:00.000Z",
+  "schemaVersion": 1,
+  "profile": {
+    "header": {
+      "logo": "🎧",
+      "name": "Decagon",
+      "tagline": "AI concierge agents for enterprise customer experience",
+      "foundedYear": "2023",
+      "hq": "San Francisco, CA, United States",
+      "employeeCount": "~200 (2026, est.)",
+      "website": "https://decagon.ai",
+      "stage": "Late Stage VC (Series D)"
+    },
+    "theTake": "Decagon is the fastest-scaling AI agent company in customer experience: founded in August 2023, it reached $100M in annualized revenue by mid-2026 and a $4.5B valuation in January 2026. Its edge is a product-driven approach — Agent Operating Procedures (AOPs) that compile natural-language instructions into code — which lets CX teams iterate on agents without professional-services armies, and its willingness to bet on outcome- and volume-based pricing. The bull case is that agentic CX is one of the largest near-term enterprise AI markets and Decagon has marquee logos (Duolingo, Notion, Block, Avis, Deutsche Telekom) plus 70%+ average deflection rates; the bear case is intense competition from Sierra, Intercom, Zendesk, and Salesforce Agentforce, and dependence on frontier LLM providers for core intelligence.",
+    "quickStats": [
+      {
+        "label": "Latest Valuation",
+        "value": "$4.5B",
+        "verified": true
+      },
+      {
+        "label": "Last Round",
+        "value": "$250M Series D",
+        "verified": true
+      },
+      {
+        "label": "Total Funding",
+        "value": "$481M",
+        "verified": true
+      },
+      {
+        "label": "Annualized Revenue",
+        "value": "$100M+ (2026)",
+        "verified": true
+      },
+      {
+        "label": "Enterprise Customers",
+        "value": "100+",
+        "verified": true
+      },
+      {
+        "label": "Avg. Deflection Rate",
+        "value": "~70%",
+        "verified": true
+      },
+      {
+        "label": "Headcount",
+        "value": "~200 (est.)",
+        "verified": false
+      },
+      {
+        "label": "Founded",
+        "value": "2023",
+        "verified": true
+      }
+    ],
+    "about": "Decagon is an enterprise AI company that builds autonomous AI agents for customer experience, founded in August 2023 by Jesse Zhang (CEO) and Ashwin Sreenivas (CTO), two engineers who previously led AI and machine-learning work at Uber. The company emerged from stealth in June 2024 with $35M in funding from Accel and Andreessen Horowitz, positioning itself against the incumbent chatbot market it considered fundamentally broken.\n\nThe platform lets brands deploy AI agents across voice, chat, email, and SMS that resolve issues, take actions, and complete tasks on behalf of customers 24/7. Its differentiator is the Agent Operating Procedures (AOPs) framework: CX teams write agent behavior in natural language — like how humans learn standard operating procedures — and those instructions automatically compile into code that production systems execute, giving business users hands-on control while technical teams retain full control over guardrails and integrations.\n\nTraction has been exceptional. Customers including Duolingo, Notion, Block, Avis Budget Group, Deutsche Telekom, Oura, and ClassPass report average deflection rates near 70% (Duolingo above 80%), a 95% reduction in the cost of support conversations for ClassPass, and a 3x CSAT improvement for Oura. The company grew from zero to 8-figure ARR in its first year and crossed $100M in annualized revenue in 2026, up roughly 3x from ~$44M at the end of 2025. Total funding stands at $481M, capped by a $250M Series D at a $4.5B valuation in January 2026 led by Coatue and Index Ventures — making Decagon one of the fastest enterprise AI valuations in history.",
+    "latestSignal": [
+      {
+        "headline": "AI Customer Support Startup Decagon Valued at $4.5 Billion",
+        "abstract": "Decagon raised $250 million in a new round that tripled its valuation to $4.5 billion, led by Coatue Management and Index Ventures.",
+        "publisher": "Bloomberg",
+        "date": "2026-01-28",
+        "url": "https://www.bloomberg.com/news/articles/2026-01-28/ai-customer-support-startup-decagon-valued-at-4-5-billion"
+      },
+      {
+        "headline": "Decagon Hit $100 Million Betting Against Forward Deployed Engineers",
+        "abstract": "Decagon crossed $100 million in annualized revenue by mid-2026, validating its product-driven approach to AI customer service over the services-heavy strategy used by rivals.",
+        "publisher": "Newcomer",
+        "date": "2026-08-11",
+        "url": "https://www.newcomer.co/p/decagon-hit-100-million-betting-against"
+      },
+      {
+        "headline": "Decagon raises series C at $1.5B valuation to deliver concierge customer experience",
+        "abstract": "One year after emerging from stealth, Decagon raised a $131M Series C at a $1.5B valuation, co-led by Accel and Andreessen Horowitz, with AOPs as the product centerpiece.",
+        "publisher": "Decagon Blog",
+        "date": "2025-06-22",
+        "url": "https://decagon.ai/blog/series-c-announcement"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2024-06-17",
+        "roundType": "Seed",
+        "amount": "$5M",
+        "leadInvestors": "Accel, Andreessen Horowitz",
+        "valuationAtRound": "Undisclosed",
+        "sourceUrl": "https://decagon.ai/blog/series-a"
+      },
+      {
+        "date": "2024-06-17",
+        "roundType": "Series A",
+        "amount": "$30M",
+        "leadInvestors": "Accel, Andreessen Horowitz",
+        "valuationAtRound": "Undisclosed",
+        "sourceUrl": "https://decagon.ai/blog/series-a"
+      },
+      {
+        "date": "2024-10-09",
+        "roundType": "Series B",
+        "amount": "$65M",
+        "leadInvestors": "Bain Capital Ventures",
+        "valuationAtRound": "~$650M (reported)",
+        "sourceUrl": "https://decagon.ai/blog/series-b"
+      },
+      {
+        "date": "2025-06-22",
+        "roundType": "Series C",
+        "amount": "$131M",
+        "leadInvestors": "Accel, Andreessen Horowitz",
+        "valuationAtRound": "$1.5B",
+        "sourceUrl": "https://decagon.ai/blog/series-c-announcement"
+      },
+      {
+        "date": "2026-01-28",
+        "roundType": "Series D",
+        "amount": "$250M",
+        "leadInvestors": "Coatue Management, Index Ventures",
+        "valuationAtRound": "$4.5B",
+        "sourceUrl": "https://decagon.ai/blog/series-d-announcement"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series B",
+        "valuation": "~$650M (reported)",
+        "date": "2024-10-09"
+      },
+      {
+        "round": "Series C",
+        "valuation": "$1.5B",
+        "date": "2025-06-22"
+      },
+      {
+        "round": "Series D",
+        "valuation": "$4.5B",
+        "date": "2026-01-28"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "—",
+      "ltvCac": "—",
+      "paybackPeriod": "—",
+      "arr": "$100M+ (2026, up ~3x YoY from ~$44M)"
+    },
+    "revenueStatus": {
+      "text": "Crossed $100M in annualized revenue in mid-2026 (Sacra, Newcomer), up ~3x from ~$44M ARR at the end of 2025. The company grew from zero to 8-figure ARR in its first year after launch (Decagon, June 2025).",
+      "sourced": true,
+      "source": "https://sacra.com/c/decagon/"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Coatue Management",
+        "tier": "Lead",
+        "notes": "Led $250M Series D at $4.5B valuation (Jan 2026)"
+      },
+      {
+        "investor": "Index Ventures",
+        "tier": "Lead",
+        "notes": "Co-led $250M Series D at $4.5B valuation (Jan 2026)"
+      },
+      {
+        "investor": "Accel",
+        "tier": "Tier 1",
+        "notes": "Co-led Seed/Series A and co-led Series C"
+      },
+      {
+        "investor": "Andreessen Horowitz",
+        "tier": "Tier 1",
+        "notes": "Co-led Seed/Series A and co-led Series C"
+      },
+      {
+        "investor": "Bain Capital Ventures",
+        "tier": "Tier 1",
+        "notes": "Led $65M Series B (Oct 2024)"
+      },
+      {
+        "investor": "BOND",
+        "tier": "Tier 2",
+        "notes": "Participated in Series B and Series C"
+      },
+      {
+        "investor": "A* (Astar)",
+        "tier": "Tier 2",
+        "notes": "Participated in Series B and Series C"
+      },
+      {
+        "investor": "Forerunner",
+        "tier": "Tier 2",
+        "notes": "New investor in Series C (June 2025)"
+      },
+      {
+        "investor": "Ribbit Capital",
+        "tier": "Tier 2",
+        "notes": "New investor in Series C (June 2025)"
+      },
+      {
+        "investor": "Elad Gil",
+        "tier": "Angel",
+        "notes": "Angel investor since Series B (Oct 2024)"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Coatue Management",
+        "tier": "Lead",
+        "roundsParticipated": ["Series D"],
+        "totalEstimatedCheck": "$100M+ (co-led $250M round)",
+        "fundStageFocus": "Growth / Late Stage",
+        "profileUrl": "https://www.coatue.com"
+      },
+      {
+        "firmName": "Index Ventures",
+        "tier": "Lead",
+        "roundsParticipated": ["Series D"],
+        "totalEstimatedCheck": "$100M+ (co-led $250M round)",
+        "fundStageFocus": "Early to Growth",
+        "profileUrl": "https://www.indexventures.com"
+      },
+      {
+        "firmName": "Accel",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Seed", "Series A", "Series B", "Series C"],
+        "totalEstimatedCheck": "$80M+",
+        "fundStageFocus": "Early to Growth",
+        "profileUrl": "https://www.accel.com"
+      },
+      {
+        "firmName": "Andreessen Horowitz",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Seed", "Series A", "Series B", "Series C"],
+        "totalEstimatedCheck": "$80M+",
+        "fundStageFocus": "Early to Growth",
+        "profileUrl": "https://a16z.com"
+      },
+      {
+        "firmName": "Bain Capital Ventures",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series B", "Series C"],
+        "totalEstimatedCheck": "$50M+",
+        "fundStageFocus": "Early to Growth",
+        "profileUrl": "https://www.baincapitalventures.com"
+      },
+      {
+        "firmName": "BOND",
+        "tier": "Tier 2",
+        "roundsParticipated": ["Series B", "Series C"],
+        "totalEstimatedCheck": "Undisclosed",
+        "fundStageFocus": "Early to Growth",
+        "profileUrl": "https://www.bondcap.com"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Seed & Series A (June 2024)",
+        "investors": [
+          { "name": "Accel", "role": "Co-Lead" },
+          { "name": "Andreessen Horowitz", "role": "Co-Lead" }
+        ]
+      },
+      {
+        "round": "Series B (October 2024)",
+        "investors": [
+          { "name": "Bain Capital Ventures", "role": "Lead" },
+          { "name": "Elad Gil", "role": "Angel" },
+          { "name": "A* (Astar)", "role": "Participant" },
+          { "name": "Accel", "role": "Participant" },
+          { "name": "BOND", "role": "Participant" },
+          { "name": "ACME Capital", "role": "Participant" }
+        ]
+      },
+      {
+        "round": "Series C (June 2025)",
+        "investors": [
+          { "name": "Accel", "role": "Co-Lead" },
+          { "name": "Andreessen Horowitz", "role": "Co-Lead" },
+          { "name": "A* (Astar)", "role": "Participant" },
+          { "name": "Bain Capital Ventures", "role": "Participant" },
+          { "name": "BOND", "role": "Participant" },
+          { "name": "Avra", "role": "Participant" },
+          { "name": "Forerunner", "role": "Participant" },
+          { "name": "Ribbit Capital", "role": "Participant" }
+        ]
+      },
+      {
+        "round": "Series D (January 2026)",
+        "investors": [
+          { "name": "Coatue Management", "role": "Lead" },
+          { "name": "Index Ventures", "role": "Co-Lead" }
+        ]
+      }
+    ],
+    "notableAngels": [
+      {
+        "name": "Elad Gil",
+        "background": "Prolific angel investor and operator; co-founder of Color Health, early Google/Stripe executive, investor in Airbnb, Stripe, and Instacart",
+        "linkedInUrl": "https://www.linkedin.com/in/eladgil"
+      }
+    ],
+    "products": [
+      {
+        "name": "Decagon Voice Agents",
+        "description": "Real-time AI voice agents that answer phone calls, resolve issues, and take actions on behalf of customers",
+        "category": "software",
+        "deploymentStatus": "live",
+        "longDescription": "Production-grade voice AI agents that handle inbound and outbound calls across the full support lifecycle — from authentication and issue diagnosis to resolution and post-call follow-up. Built for sub-second response latency, the agents run 24/7 in multiple languages and can take actions inside connected systems (rebooking, refunds, order changes).",
+        "keySpecs": "Real-time speech-to-speech, multilingual, low-latency, deep integration with enterprise backends",
+        "knownCustomers": ["Avis Budget Group", "Deutsche Telekom", "Block"],
+        "differentiators": "Autonomous action-taking across the full conversation lifecycle rather than deflection-only scripting; trained on customer-specific knowledge via AOPs"
+      },
+      {
+        "name": "Decagon Chat & Messaging Agents",
+        "description": "AI agents for web chat, email, SMS, and social messaging channels",
+        "category": "software",
+        "deploymentStatus": "live",
+        "longDescription": "Omnichannel conversational agents that handle asynchronous and real-time support across web chat, email, SMS, and social platforms. Agents remember context across channels and sessions, escalate seamlessly to humans when needed, and are managed through natural-language AOPs that business teams can author without engineering help.",
+        "keySpecs": "Omnichannel, context persistence across sessions, human handoff, natural-language agent authoring",
+        "knownCustomers": ["Duolingo", "Notion", "Oura", "ClassPass"],
+        "differentiators": "Duolingo achieves 80%+ deflection; ClassPass cut support conversation costs by 95%; Oura saw 3x CSAT improvement"
+      },
+      {
+        "name": "Agent Operating Procedures (AOPs)",
+        "description": "Proprietary framework where natural-language instructions compile into code that controls agent behavior",
+        "category": "platform",
+        "deploymentStatus": "live",
+        "longDescription": "AOPs are the core of Decagon's product: CX teams write agent behavior in natural language, similar to standard operating procedures (SOPs), and those instructions automatically compile into executable code. Business users get hands-on AI proficiency while technical teams retain full control over guardrails, internal-system connections, and fine-tuning — enabling rapid iteration without custom engineering for every new use case.",
+        "keySpecs": "Natural language → compiled code, dual-layer control (CX + engineering), versioned agent logic",
+        "knownCustomers": ["All Decagon enterprise customers"],
+        "differentiators": "Replaces the professional-services model of competitors with a product-driven, self-serve iteration loop"
+      },
+      {
+        "name": "Decagon Analytics & Concierge Suite",
+        "description": "Performance analytics, conversation insights, and proactive engagement tools for CX teams",
+        "category": "software",
+        "deploymentStatus": "live",
+        "longDescription": "Dashboards and analytics that measure deflection, CSAT, cost per conversation, and agent performance, plus tools for proactive outreach. The suite closes the loop between agent behavior, business outcomes, and AOP iteration.",
+        "keySpecs": "Deflection/CSAT/cost analytics, proactive messaging, AOP iteration loop",
+        "knownCustomers": ["Enterprise CX operations teams"],
+        "differentiators": "Outcome-linked metrics (deflection, CSAT, cost) tied directly to agent code changes"
+      }
+    ],
+    "pricingModel": "Enterprise platform pricing combining a reported ~$50K platform fee with outcome-based and volume-based tiers that scale with conversations handled. Positioned as a premium product relative to per-seat SaaS support tools, with pricing tied to business outcomes rather than seats.",
+    "integrationEcosystem": [
+      "Salesforce",
+      "Zendesk",
+      "Intercom",
+      "Freshdesk",
+      "Slack",
+      "Microsoft Teams",
+      "Twilio",
+      "Custom REST/API integrations",
+      "SSO / Okta"
+    ],
+    "techStack": [
+      {
+        "category": "AI / LLM",
+        "technologies": ["Frontier LLM orchestration (multi-model routing)", "Retrieval-augmented generation (RAG)", "Agentic reasoning loops", "Evaluation harnesses"],
+        "plainEnglishExplanation": "Decagon routes each conversation to the best frontier model and augments it with the customer's knowledge base, then uses agentic loops so the AI can reason, call tools, and take actions — not just answer questions."
+      },
+      {
+        "category": "Voice",
+        "technologies": ["Speech-to-text", "Text-to-speech", "Real-time audio streaming", "Turn-taking detection"],
+        "plainEnglishExplanation": "A full voice stack that lets agents converse naturally on phone calls with low latency, including interrupting, confirming, and multilingual speech."
+      },
+      {
+        "category": "Agent Platform",
+        "technologies": ["AOP compiler (natural language → code)", "Guardrails and policy engine", "Human-handoff routing", "Audit logging"],
+        "plainEnglishExplanation": "Business rules written in plain English are compiled into executable agent logic with enterprise guardrails, so non-engineers can change agent behavior safely."
+      },
+      {
+        "category": "Enterprise Infrastructure",
+        "technologies": ["SOC 2 Type II", "GDPR-compliant data handling", "SSO/SCIM", "Multi-region deployment"],
+        "plainEnglishExplanation": "Enterprise-grade security and compliance controls that let regulated brands run AI agents on customer data."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Agent Operating Procedures (AOP) Compiler",
+        "description": "System that compiles natural-language agent instructions into executable, versioned code with enterprise guardrails",
+        "category": "Agent Platform",
+        "keySpecs": "Natural language → code compilation, dual-layer control, versioning, guardrail enforcement",
+        "differentiators": "Unlike competitors that rely on professional services or rigid flow builders, AOPs give business users direct control over agent behavior while keeping engineering oversight",
+        "plainEnglishExplanation": "Think of it as letting support managers write the playbook in plain English, then automatically turning that playbook into software that the AI agents actually follow."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Agent Operating Procedures (AOP) compiler",
+        "Multi-channel agent runtime (voice, chat, email, SMS)",
+        "Natural-language guardrail and policy engine",
+        "Outcome-linked CX analytics suite"
+      ],
+      "keyClaims": [
+        "Average deflection rates near 70% across customers, with Duolingo above 80%",
+        "ClassPass reported a 95% reduction in the cost of support conversations",
+        "Oura reported a 3x CSAT improvement",
+        "Reached $100M ARR ~3 years after founding (2026)",
+        "100+ enterprise customers including Avis Budget Group, Block, and Deutsche Telekom"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "AOPs: natural-language instructions compiled into production code",
+        "Product-driven iteration loop that removes professional-services dependency",
+        "Full-stack voice + chat + email + SMS agents with action-taking, not just deflection"
+      ],
+      "commerciallyPositioned": [
+        "Outcome- and volume-based pricing tied to business results",
+        "Marquee enterprise logos (Duolingo, Notion, Block, Avis Budget Group, Deutsche Telekom)",
+        "$100M ARR in ~3 years — among the fastest enterprise AI ramps",
+        "Won large customers via live agent bake-offs against incumbents"
+      ]
+    },
+    "marketSize": {
+      "tam": "$20B+ by 2030 (AI customer service / CX software, estimate)",
+      "sam": "$6-8B (enterprise AI agents for support, estimate)",
+      "som": "$500M-1B (current addressable enterprise segment, estimate)"
+    },
+    "marketDrivers": [
+      "Agentic AI adoption in customer experience — the largest near-term enterprise AI use case",
+      "Rising labor costs and attrition in contact centers",
+      "Customer expectations for 24/7, personalized, action-taking support",
+      "Shift from deflection chatbots to autonomous, outcome-based agents",
+      "Incumbent support suites (Zendesk, Intercom, Salesforce) racing to add AI agents, validating the category"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Sierra",
+        "type": "direct",
+        "funding": "~$285M (Series B at $4.5B, Oct 2024)",
+        "headcount": "~200",
+        "keyDifferentiator": "Founded by Bret Taylor; AI agents for CX with an outcomes-first, enterprise motion",
+        "moatSummary": "Brand-name founder, early enterprise traction, and a services-heavy deployment model"
+      },
+      {
+        "name": "Intercom Fin",
+        "type": "direct",
+        "funding": "Bootstrapped to $200M+ ARR",
+        "headcount": "~900",
+        "keyDifferentiator": "Fin AI agent natively embedded in Intercom's established support platform",
+        "moatSummary": "Huge installed base of existing Intercom customers and workflow lock-in"
+      },
+      {
+        "name": "Zendesk AI Agents",
+        "type": "direct",
+        "funding": "Public (acquired by Hellman & Friedman/Permira)",
+        "headcount": "~5,000",
+        "keyDifferentiator": "AI agents bundled into the dominant ticketing platform",
+        "moatSummary": "Massive distribution and switch costs across SMB and mid-market support teams"
+      },
+      {
+        "name": "Salesforce Agentforce",
+        "type": "indirect",
+        "funding": "Public (CRM)",
+        "headcount": "70,000+",
+        "keyDifferentiator": "Autonomous agents inside the CRM ecosystem with unmatched data access",
+        "moatSummary": "CRM data moat and enterprise procurement relationships"
+      },
+      {
+        "name": "Ada",
+        "type": "direct",
+        "funding": "~$190M raised",
+        "headcount": "~300",
+        "keyDifferentiator": "Customer service automation platform with strong enterprise footprint",
+        "moatSummary": "Long track record and agent-builder ecosystem, but older no-code architecture"
+      },
+      {
+        "name": "Forethought",
+        "type": "direct",
+        "funding": "~$92M raised",
+        "headcount": "~200",
+        "keyDifferentiator": "Generative AI support automation (Solve, Triage, Assist)",
+        "moatSummary": "Early mover in generative CX, smaller scale than Decagon"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Competition",
+        "description": "Sierra, Intercom Fin, Zendesk AI, and Salesforce Agentforce are all attacking the same CX agent market with strong distribution and brand relationships",
+        "mitigation": "Continue to lead on product-driven AOP iteration, outcome pricing, and vertical-specific agent quality; land-and-expand within marquee logos",
+        "severity": "high",
+        "confidence": "high"
+      },
+      {
+        "category": "Model Dependency",
+        "description": "Agent intelligence depends on frontier LLMs (OpenAI, Anthropic, Google); pricing or capability changes by model providers could compress margins or commoditize the layer",
+        "mitigation": "Multi-model routing, proprietary AOP layer and evaluation harnesses that capture value above the raw model",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "Valuation",
+        "description": "At $4.5B on ~$100M ARR, Decagon trades at a rich multiple for a company still scaling; any growth deceleration would pressure the private valuation",
+        "mitigation": "Valuation is a market signal; focus on durable unit economics and margin profile as revenue scales",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "Data Privacy & Regulation",
+        "description": "Handling customer conversations exposes Decagon to GDPR, CCPA, and sector-specific rules (finance, healthcare); AI-specific regulation is evolving",
+        "mitigation": "SOC 2 Type II, GDPR-compliant architecture, regional deployment options, and enterprise security reviews",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "Execution at Scale",
+        "description": "Scaling from 100+ customers to hundreds more requires expanding implementation capacity without regressing to a services-heavy model",
+        "mitigation": "Self-serve AOP iteration reduces per-customer implementation effort; invest in product-led onboarding",
+        "severity": "medium",
+        "confidence": "medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "GDPR (EU data protection)",
+        "CCPA/CPRA (California consumer privacy)",
+        "EU AI Act (transparency and risk requirements for AI systems)",
+        "Sector-specific rules for finance and healthcare customer data"
+      ],
+      "oversightBodies": [
+        "FTC (U.S.)",
+        "EU AI Office",
+        "State attorneys general (privacy)"
+      ],
+      "pendingLegislation": [
+        "U.S. federal AI regulation proposals",
+        "EU AI Act implementation phases for high-risk systems"
+      ],
+      "notes": "Decagon processes customer conversations containing personal data, so privacy compliance and enterprise security certifications are table stakes. Its positioning as a tool for enterprises rather than a consumer product limits direct AI Act exposure, but customer-facing AI agents are likely to attract regulatory scrutiny as agentic AI adoption grows."
+    },
+    "leadership": [
+      {
+        "name": "Jesse Zhang",
+        "title": "Co-Founder & CEO",
+        "initials": "JZ",
+        "background": "Co-founded Decagon in August 2023 after leading AI and machine-learning engineering at Uber. Named to the Forbes 30 Under 30 list in AI (2026).",
+        "linkedInUrl": "https://www.linkedin.com/in/jesse-zhang-decagon"
+      },
+      {
+        "name": "Ashwin Sreenivas",
+        "title": "Co-Founder & CTO",
+        "initials": "AS",
+        "background": "Co-founded Decagon after engineering roles at Uber focused on machine learning and large-scale systems. Drives the agent platform and AOP architecture.",
+        "linkedInUrl": "https://www.linkedin.com/in/ashwin-sreenivas"
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Jesse Zhang",
+        "title": "Co-Founder & CEO",
+        "affiliation": "Decagon",
+        "isInvestorSeat": false
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering & Product",
+        "percentage": "~50% (est.)"
+      },
+      {
+        "function": "Go-to-Market (Sales, CS, Marketing)",
+        "percentage": "~35% (est.)"
+      },
+      {
+        "function": "Operations & Admin",
+        "percentage": "~15% (est.)"
+      }
+    ],
+    "gtmMotion": "Product-driven enterprise sales: Decagon wins large customers through live agent bake-offs against incumbents, then expands via outcome-based pricing and self-serve AOP iteration that lowers implementation cost. The go-to-market deliberately avoids the forward-deployed engineer (FDE) model used by rivals like Sierra — Decagon's product approach lets customers configure and iterate on agents themselves, enabling higher gross margins and faster scaling. Distribution is direct enterprise sales with an expanding London/EMEA presence and partner integrations into Salesforce, Zendesk, and Intercom ecosystems.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Consumer Platforms & Marketplaces",
+        "tags": ["Duolingo", "ClassPass", "high-volume support", "deflection"]
+      },
+      {
+        "segment": "Fintech & Payments",
+        "tags": ["Block", "card disputes", "compliance", "action-taking agents"]
+      },
+      {
+        "segment": "Travel & Mobility",
+        "tags": ["Avis Budget Group", "bookings", "rebooking", "multi-channel"]
+      },
+      {
+        "segment": "Telecommunications",
+        "tags": ["Deutsche Telekom", "voice agents", "high call volume"]
+      },
+      {
+        "segment": "SaaS & Productivity",
+        "tags": ["Notion", "tiered support", "CSAT", "concierge experience"]
+      }
+    ],
+    "distributionChannels": [
+      "Direct enterprise sales",
+      "London / EMEA expansion",
+      "Salesforce, Zendesk, and Intercom ecosystem integrations",
+      "Partner and systems-integrator channels",
+      "Product-led onboarding for AOP authoring"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "1-3 months for enterprise deals (bake-off driven)",
+      "dealSizeRange": "$100K - $1M+ ARR per enterprise account"
+    },
+    "knownCustomers": [
+      {
+        "name": "Duolingo",
+        "description": "Language-learning platform; reports deflection rates above 80%",
+        "isPublic": true
+      },
+      {
+        "name": "Notion",
+        "description": "All-in-one workspace platform; concierge support experience",
+        "isPublic": true
+      },
+      {
+        "name": "Avis Budget Group",
+        "description": "Global car rental company using Decagon voice and chat agents",
+        "isPublic": true
+      },
+      {
+        "name": "Block",
+        "description": "Financial services company (Square, Cash App) using Decagon agents",
+        "isPublic": true
+      },
+      {
+        "name": "Deutsche Telekom",
+        "description": "European telecommunications provider deploying Decagon voice agents",
+        "isPublic": true
+      },
+      {
+        "name": "Oura",
+        "description": "Wearable health company reporting a 3x CSAT improvement",
+        "isPublic": true
+      },
+      {
+        "name": "ClassPass",
+        "description": "Fitness platform reporting a 95% reduction in support conversation costs",
+        "isPublic": true
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Salesforce",
+        "type": "Ecosystem Integration",
+        "description": "Deep integration into Salesforce Service Cloud for case handling and data flow"
+      },
+      {
+        "partner": "Zendesk",
+        "type": "Ecosystem Integration",
+        "description": "Integration with Zendesk ticketing for omnichannel support workflows"
+      },
+      {
+        "partner": "Intercom",
+        "type": "Ecosystem Integration",
+        "description": "Works alongside Intercom's platform for chat and messaging support"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2023-08",
+        "event": "Company Founded",
+        "description": "Jesse Zhang and Ashwin Sreenivas found Decagon in San Francisco after leaving Uber.",
+        "sourceUrl": "https://research.contrary.com/company/decagon",
+        "category": "Founding"
+      },
+      {
+        "date": "2024-06-17",
+        "event": "Exits Stealth with $35M",
+        "description": "Announced $5M Seed and $30M Series A from Accel and Andreessen Horowitz.",
+        "sourceUrl": "https://decagon.ai/blog/series-a",
+        "category": "Funding"
+      },
+      {
+        "date": "2024-10-09",
+        "event": "Series B: $65M",
+        "description": "Series B led by Bain Capital Ventures, with Elad Gil, A*, Accel, BOND, and ACME participating.",
+        "sourceUrl": "https://decagon.ai/blog/series-b",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-06-22",
+        "event": "Series C: $131M at $1.5B",
+        "description": "Co-led by Accel and Andreessen Horowitz; introduced Agent Operating Procedures (AOPs) as the product centerpiece.",
+        "sourceUrl": "https://decagon.ai/blog/series-c-announcement",
+        "category": "Funding"
+      },
+      {
+        "date": "2026-01-28",
+        "event": "Series D: $250M at $4.5B",
+        "description": "Led by Coatue and Index Ventures, tripling Decagon's valuation; announced 100+ new global enterprise customers including Avis Budget Group, Block, and Deutsche Telekom.",
+        "sourceUrl": "https://decagon.ai/blog/series-d-announcement",
+        "category": "Funding"
+      },
+      {
+        "date": "2026-05-19",
+        "event": "CNBC Disruptor 50 (#38)",
+        "description": "Ranked #38 on the CNBC Disruptor 50 list; funding of $481M and $4.5B valuation highlighted.",
+        "sourceUrl": "https://www.cnbc.com/2026/05/19/decagon-cnbc-disruptor-50-ranking.html",
+        "category": "Milestone"
+      },
+      {
+        "date": "2026-08-11",
+        "event": "Crosses $100M ARR",
+        "description": "Decagon hit $100M in annualized revenue, validating its bet against forward-deployed-engineer models.",
+        "sourceUrl": "https://www.newcomer.co/p/decagon-hit-100-million-betting-against",
+        "category": "Milestone"
+      }
+    ],
+    "news": [
+      {
+        "headline": "AI Customer Support Startup Decagon Valued at $4.5 Billion",
+        "source": "Bloomberg",
+        "date": "2026-01-28",
+        "summary": "Decagon raised $250 million in a round led by Coatue and Index Ventures that tripled its valuation to $4.5 billion.",
+        "url": "https://www.bloomberg.com/news/articles/2026-01-28/ai-customer-support-startup-decagon-valued-at-4-5-billion",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "AI Agent Startup Decagon Triples Valuation To $4.5 Billion",
+        "source": "Forbes",
+        "date": "2026-02-06",
+        "summary": "Decagon tripled its valuation to $4.5 billion with total funding over $500 million, one of the fastest enterprise AI valuations.",
+        "url": "https://www.forbes.com/sites/alexyork/2026/02/06/ai-agent-startup-decagon-triples-valuation-to-45-billion/",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Decagon raises series C at $1.5B valuation",
+        "source": "Decagon Blog",
+        "date": "2025-06-22",
+        "summary": "One year after stealth, Decagon raised a $131M Series C at $1.5B, co-led by Accel and a16z, built around AOPs.",
+        "url": "https://decagon.ai/blog/series-c-announcement",
+        "categories": ["Funding", "Product"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Decagon Hit $100 Million Betting Against Forward Deployed Engineers",
+        "source": "Newcomer",
+        "date": "2026-08-11",
+        "summary": "Decagon crossed $100M ARR by mid-2026 with a product-driven approach rather than the FDE-heavy model of rivals.",
+        "url": "https://www.newcomer.co/p/decagon-hit-100-million-betting-against",
+        "categories": ["Revenue"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Decagon (#38) — CNBC Disruptor 50",
+        "source": "CNBC",
+        "date": "2026-05-19",
+        "summary": "Decagon ranked #38 on CNBC's Disruptor 50 with $481M raised and a $4.5B valuation.",
+        "url": "https://www.cnbc.com/2026/05/19/decagon-cnbc-disruptor-50-ranking.html",
+        "categories": ["Recognition"],
+        "isUnverified": false
+      },
+      {
+        "headline": "How AI Startup Decagon Plans To Take On Salesforce And Zendesk",
+        "source": "Forbes",
+        "date": "2025-12-01",
+        "summary": "Profile of 28-year-old founder Jesse Zhang and Decagon's push into the customer service market with agentic AI.",
+        "url": "https://www.forbes.com/sites/rashishrivastava/2025/12/01/-28-year-old-ai-founder-jesse-zhang-decagon-customer-service/",
+        "categories": ["Profile"],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "Decagon raised $250M Series D at a $4.5B valuation, led by Coatue and Index (Jan 2026)",
+        "sourceName": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/articles/2026-01-28/ai-customer-support-startup-decagon-valued-at-4-5-billion",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Decagon crossed $100M in annualized revenue by mid-2026, up from ~$44M at end of 2025",
+        "sourceName": "Sacra",
+        "url": "https://sacra.com/c/decagon/",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Series C of $131M at $1.5B co-led by Accel and Andreessen Horowitz; AOPs as product centerpiece",
+        "sourceName": "Decagon Blog",
+        "url": "https://decagon.ai/blog/series-c-announcement",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Series B of $65M led by Bain Capital Ventures (Oct 2024)",
+        "sourceName": "Decagon Blog",
+        "url": "https://decagon.ai/blog/series-b",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Founded Aug 2023 by Jesse Zhang and Ashwin Sreenivas; emerged from stealth June 2024 with $35M",
+        "sourceName": "Contrary Research",
+        "url": "https://research.contrary.com/company/decagon",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Total funding $481M; valuation $4.5B; founded 2023; HQ San Francisco",
+        "sourceName": "CNBC Disruptor 50",
+        "url": "https://www.cnbc.com/2026/05/19/decagon-cnbc-disruptor-50-ranking.html",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      }
+    ],
+    "jobs": "https://decagon.ai/careers"
+  }
+}

@@ -2121,37 +2121,6 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
         </div>
       )}
 
-      {/* Launch List Badge */}
-      <div className="mt-8 flex justify-center">
-        <a
-          href="https://launch-list.org/product/startupwiki"
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ display: "block", width: "fit-content" }}
-        >
-          <img
-            src="https://launch-list.org/badges/svg/launch_list_badge_live.svg"
-            alt="Launch List Badge"
-            style={{ height: "50px" }}
-          />
-        </a>
-        <a
-          href="https://mossai.org"
-          title="MossAI Tools"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-[11px] font-mono text-gray-400 hover:text-black hover:underline flex items-center ml-4"
-        >
-          MossAI Tools
-        </a>
-        <a target="_blank" href="https://acidtools.com/ai/startupwiki" className="flex items-center ml-4">
-          <img src="https://acidtools.com/assets/images/badge.png" alt="Acid Tools" height="54" loading="lazy" />
-        </a>
-        <a href="https://toolrain.com/item/startupwiki" target="_blank" rel="noopener noreferrer" className="flex items-center ml-4">
-          <img src="https://toolrain.com/badges/badge-listed-light.svg" alt="Listed on ToolRain" style={{ height: "60px", width: "auto" }} loading="lazy" />
-        </a>
-      </div>
-
       {isAuthorisedEditor && (
         <>
           <button type="button" onClick={() => { if (!pendingRefresh) setShowAdminChat(!showAdminChat); }}

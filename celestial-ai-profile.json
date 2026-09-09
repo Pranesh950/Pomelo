@@ -1,0 +1,600 @@
+{
+  "id": "celestial-ai",
+  "name": "Celestial AI",
+  "industry": "AI Infrastructure / Semiconductor",
+  "tagline": "The Photonic Fabric — moving data through AI systems with light",
+  "elevatorPitch": "Celestial AI is a Santa Clara-based AI infrastructure company founded in 2020 by serial entrepreneur David Lazovsky that builds the Photonic Fabric — an optical interconnect platform that moves data between AI compute and memory with light, attacking the same interconnect bottleneck that limits AI scaling. It has raised ~$589M, including a $175M Series C (March 2024) and a $250M round at a $2.5B valuation (March 2025, led by Fidelity with BlackRock and Tiger Global), reached ~$19.5M ARR, and is positioned as a leading alternative to electrical interconnects in the AI data-center buildout.",
+  "logoEmoji": "🌌",
+  "websiteUrl": "https://celestial.ai",
+  "foundedYear": "2020",
+  "location": "Santa Clara, CA, United States",
+  "founders": [
+    "David Lazovsky"
+  ],
+  "lastUpdated": "2026-09-08T00:00:00.000Z",
+  "schemaVersion": 1,
+  "profile": {
+    "header": {
+      "logo": "🌌",
+      "name": "Celestial AI",
+      "tagline": "The Photonic Fabric for AI compute",
+      "foundedYear": "2020",
+      "hq": "Santa Clara, CA, United States",
+      "employeeCount": "~150 (2026, est.)",
+      "website": "https://celestial.ai",
+      "stage": "Late Stage VC ($2.5B valuation)"
+    },
+    "theTake": "Celestial AI is Ayar Labs' most direct rival in the race to replace electrical interconnects with light — and it brings a different architecture (an optical 'fabric' that also addresses memory) plus heavyweight capital (Fidelity, BlackRock, Tiger Global) and an early revenue start (~$19.5M ARR). The Photonic Fabric targets both compute-to-compute and compute-to-memory connectivity, which its founder argues unlocks more AI efficiency than pure chip-to-chip optics. The bull case is that optical interconnect is inevitable in AI data centers and Celestial has the funding, revenue, and differentiation to win a major share; the bear case is that adoption timelines keep slipping, NVIDIA's roadmap and rivals loom, and the technology must survive a very hard physics-to-volume transition.",
+    "quickStats": [
+      {
+        "label": "Latest Valuation",
+        "value": "$2.5B (March 2025)",
+        "verified": true
+      },
+      {
+        "label": "Last Round",
+        "value": "$250M (March 2025)",
+        "verified": true
+      },
+      {
+        "label": "Total Funding",
+        "value": "~$589M",
+        "verified": true
+      },
+      {
+        "label": "ARR (2025)",
+        "value": "~$19.5M",
+        "verified": false
+      },
+      {
+        "label": "Founded",
+        "value": "2020",
+        "verified": true
+      },
+      {
+        "label": "Technology",
+        "value": "Photonic Fabric (optical interconnect)",
+        "verified": true
+      },
+      {
+        "label": "Key Backers",
+        "value": "Fidelity, BlackRock, Tiger Global",
+        "verified": true
+      }
+    ],
+    "about": "Celestial AI was founded in 2020 by David Lazovsky, a serial entrepreneur and semiconductor industry veteran (previously CEO of InterDigital and founder of multiple deep-tech companies). His thesis: the AI industry's real bottleneck isn't compute — it's data movement. As AI accelerators grew faster, electrical interconnects (both between chips and between chips and memory) became the wall, wasting power and limiting scaling. Celestial AI's answer is the Photonic Fabric: an optical interconnect platform that uses light to move data between compute and memory across the entire system, rather than just between adjacent chips.\\n\\nThe company positions the Photonic Fabric as solving both connectivity problems at once — compute-to-compute and compute-to-memory — which it argues delivers more AI performance per watt than electrical alternatives. Its technology has attracted major customers across AI chipmakers, hyperscalers, and memory vendors, and it claims a revenue start (~$19.5M ARR in 2025 per third-party estimates) ahead of most peers in the category.\\n\\nFinancially, Celestial AI raised $100M in Series B, a $175M Series C led by the U.S. Innovative Technology Fund (March 2024), and a $250M round at a $2.5B valuation in March 2025 led by Fidelity Management with BlackRock and Tiger Global — bringing total funding to roughly $589M. As AI data-center interconnect becomes one of the defining infrastructure battles of the decade, Celestial AI is the best-funded challenger to the incumbent electrical-interconnect order, alongside Ayar Labs.",
+    "latestSignal": [
+      {
+        "headline": "Celestial AI Closes $175 Million Series C funding round",
+        "abstract": "Developer of the Photonic Fabric optical interconnect platform raises $175M.",
+        "publisher": "Optics.org",
+        "date": "2024-03-28",
+        "url": "https://optics.org/news/celestial-ai-closes-175-million-series-c-funding-round"
+      },
+      {
+        "headline": "Celestial's AI Efficiency Tech",
+        "abstract": "CEO Dave Lazovsky outlines how the Photonic Fabric helps scale AI as the company raises $250M.",
+        "publisher": "Bloomberg",
+        "date": "2025-03-12",
+        "url": "https://www.bloomberg.com/news/videos/2025-03-12/celestial-s-ai-efficiency-tech-video"
+      },
+      {
+        "headline": "Celestial AI Revenue 2025: $19.5M ARR, $2.5B Valuation",
+        "abstract": "Consistent revenue growth since launch in 2020.",
+        "publisher": "GetLatka",
+        "date": "2025-09-18",
+        "url": "https://getlatka.com/companies/celestial.ai"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2024-03-27",
+        "roundType": "Series C",
+        "amount": "$175M",
+        "leadInvestors": "U.S. Innovative Technology Fund",
+        "valuationAtRound": "Undisclosed",
+        "sourceUrl": "https://optics.org/news/celestial-ai-closes-175-million-series-c-funding-round"
+      },
+      {
+        "date": "2025-03-11",
+        "roundType": "Series C1 / D (reported)",
+        "amount": "$250M",
+        "leadInvestors": "Fidelity Management and Research",
+        "valuationAtRound": "$2.5B",
+        "sourceUrl": "https://getlatka.com/companies/celestial.ai"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series C1 (March 2025)",
+        "valuation": "$2.5B",
+        "date": "2025-03-11"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "—",
+      "ltvCac": "—",
+      "paybackPeriod": "—",
+      "arr": "~$19.5M ARR (2025, GetLatka est.)"
+    },
+    "revenueStatus": {
+      "text": "Celestial AI reached ~$19.5M in ARR by 2025 (GetLatka estimate), ahead of most peers in optical interconnect, with revenue growing since the 2020 launch. The company has not disclosed official revenue figures.",
+      "sourced": true,
+      "source": "https://getlatka.com/companies/celestial.ai"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Fidelity Management and Research",
+        "tier": "Lead",
+        "notes": "Led $250M round at $2.5B valuation (March 2025)"
+      },
+      {
+        "investor": "BlackRock",
+        "tier": "Tier 1",
+        "notes": "Participated in $250M round"
+      },
+      {
+        "investor": "Tiger Global",
+        "tier": "Tier 1",
+        "notes": "Participated in $250M round"
+      },
+      {
+        "investor": "U.S. Innovative Technology Fund",
+        "tier": "Lead",
+        "notes": "Led $175M Series C (March 2024)"
+      },
+      {
+        "investor": "David Lazovsky",
+        "tier": "Founder",
+        "notes": "Founder and CEO (serial semiconductor entrepreneur)"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Fidelity Management and Research",
+        "tier": "Lead",
+        "roundsParticipated": ["Series C1"],
+        "totalEstimatedCheck": "$100M+ (led $250M round)",
+        "fundStageFocus": "Growth",
+        "profileUrl": "https://www.fidelity.com"
+      },
+      {
+        "firmName": "BlackRock",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series C1"],
+        "totalEstimatedCheck": "Undisclosed",
+        "fundStageFocus": "Growth",
+        "profileUrl": "https://www.blackrock.com"
+      },
+      {
+        "firmName": "Tiger Global",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series C1"],
+        "totalEstimatedCheck": "Undisclosed",
+        "fundStageFocus": "Growth",
+        "profileUrl": "https://www.tigerglobal.com"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Series C (March 2024)",
+        "investors": [
+          { "name": "U.S. Innovative Technology Fund", "role": "Lead" }
+        ]
+      },
+      {
+        "round": "Series C1 (March 2025)",
+        "investors": [
+          { "name": "Fidelity", "role": "Lead" },
+          { "name": "BlackRock", "role": "Participant" },
+          { "name": "Tiger Global", "role": "Participant" }
+        ]
+      }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "Photonic Fabric",
+        "description": "Optical interconnect platform for AI compute and memory",
+        "category": "platform",
+        "deploymentStatus": "live (early commercial)",
+        "longDescription": "The flagship: an optical interconnect fabric that moves data between compute and memory with light — addressing both compute-to-compute and compute-to-memory bottlenecks. Designed to plug into AI accelerators, memory systems, and data-center fabrics, delivering order-of-magnitude gains in bandwidth and power efficiency.",
+        "keySpecs": "Optical compute-to-memory and compute-to-compute fabric, high bandwidth, low power",
+        "knownCustomers": ["AI chipmakers", "hyperscalers", "memory vendors"],
+        "differentiators": "Addresses memory connectivity — broader than chip-to-chip optics"
+      },
+      {
+        "name": "Photonic Fabric for Memory",
+        "description": "Optical connectivity for memory expansion and disaggregation",
+        "category": "chip",
+        "deploymentStatus": "in development",
+        "longDescription": "The memory-focused application: using the Photonic Fabric to attach far more memory to AI compute than electrical channels allow — enabling larger models and lower memory costs per GPU.",
+        "keySpecs": "Memory expansion, disaggregation, capacity scaling",
+        "knownCustomers": ["Hyperscalers", "AI systems builders"],
+        "differentiators": "Memory-centric value proposition unique in the category"
+      },
+      {
+        "name": "Photonic Fabric for Compute",
+        "description": "Optical connectivity between AI accelerators",
+        "category": "chip",
+        "deploymentStatus": "in development",
+        "longDescription": "The compute-to-compute application: connecting AI accelerators with light for scale-out training and inference fabrics — the direct competitor to electrical and other optical interconnect approaches.",
+        "keySpecs": "Accelerator-to-accelerator optical fabric",
+        "knownCustomers": ["AI chipmakers", "hyperscalers"],
+        "differentiators": "Full-fabric approach vs. point-to-point optical links"
+      }
+    ],
+    "pricingModel": "Semiconductor licensing and supply: revenue from optical fabric components and platform licenses to chipmakers and system builders, plus design/engineering partnerships. Early revenue (~$19.5M ARR) comes from design wins and initial shipments.",
+    "integrationEcosystem": [
+      "AI accelerator vendors",
+      "Hyperscaler data-center programs",
+      "Memory vendors and HBM ecosystem",
+      "Advanced packaging partners",
+      "Semiconductor supply chain (TSMC etc.)"
+    ],
+    "techStack": [
+      {
+        "category": "Photonics",
+        "technologies": ["Silicon photonics", "Optical fabrics", "Multi-wavelength light sources", "Photonic switching"],
+        "plainEnglishExplanation": "Light-based technology for moving data across entire AI systems."
+      },
+      {
+        "category": "Architecture",
+        "technologies": ["Compute-to-memory optical fabric", "Compute-to-compute fabric", "Integration with accelerators"],
+        "plainEnglishExplanation": "An optical 'fabric' that connects all parts of an AI system."
+      },
+      {
+        "category": "Platform",
+        "technologies": ["Reference designs", "Customer integrations", "Manufacturing ramp"],
+        "plainEnglishExplanation": "The ecosystem that takes Photonic Fabric into production systems."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Photonic Fabric Architecture",
+        "description": "Proprietary optical interconnect covering compute and memory",
+        "category": "Semiconductor",
+        "keySpecs": "Compute + memory optical fabric, high bandwidth, low power",
+        "differentiators": "Broader architecture than chip-to-chip optics; early revenue",
+        "plainEnglishExplanation": "An optical network that connects AI chips and memory with light — unlocking more compute per watt."
+      }
+    ],
+    "coreIP": {
+      "patents": [
+        "Photonic fabric and optical interconnect patents (portfolio)"
+      ],
+      "proprietarySystems": [
+        "Photonic Fabric platform",
+        "Compute-to-memory optical connectivity",
+        "Photonic switching and light sources",
+        "Integration reference designs"
+      ],
+      "keyClaims": [
+        "~$589M raised at a $2.5B valuation",
+        "Fidelity, BlackRock, Tiger Global backing",
+        "~$19.5M ARR (2025, est.) — early revenue lead",
+        "Photonic Fabric addressing compute + memory bottlenecks"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Optical fabric spanning compute and memory",
+        "Memory-expansion value proposition",
+        "Full-system optical architecture"
+      ],
+      "commerciallyPositioned": [
+        "Fidelity, BlackRock, Tiger Global backing",
+        "Early revenue (~$19.5M ARR)",
+        "$2.5B valuation",
+        "Design wins across chipmakers and hyperscalers"
+      ]
+    },
+    "marketSize": {
+      "tam": "$50B+ by 2030 (optical interconnect for AI data centers, estimate)",
+      "sam": "$15-30B (optical compute/memory fabrics, estimate)",
+      "som": "$2-5B (near-term Celestial addressable segment, estimate)"
+    },
+    "marketDrivers": [
+      "AI compute hitting the data-movement wall",
+      "Memory capacity and bandwidth constraints",
+      "Power efficiency demands in data centers",
+      "Optical interconnect becoming the industry standard",
+      "Hyperscaler buildouts through 2027-2028"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Ayar Labs",
+        "type": "direct",
+        "funding": "$870M+ raised; $3.75B valuation",
+        "headcount": "~200",
+        "keyDifferentiator": "In-package optical I/O pioneer",
+        "moatSummary": "Technology lead and NVIDIA relationship"
+      },
+      {
+        "name": "Broadcom (co-packaged optics)",
+        "type": "direct",
+        "funding": "Public (AVGO)",
+        "headcount": "20,000+",
+        "keyDifferentiator": "Networking silicon giant pursuing CPO",
+        "moatSummary": "Scale and customer relationships"
+      },
+      {
+        "name": "Marvell / Intel (photonics)",
+        "type": "direct",
+        "funding": "Public",
+        "headcount": "7,000-100,000",
+        "keyDifferentiator": "Optical silicon and integrated photonics",
+        "moatSummary": "Existing positions and R&D scale"
+      },
+      {
+        "name": "NVIDIA (in-house interconnect)",
+        "type": "indirect",
+        "funding": "Public (NVDA)",
+        "headcount": "30,000+",
+        "keyDifferentiator": "Owns the accelerators and the roadmap",
+        "moatSummary": "Platform control of the AI stack"
+      },
+      {
+        "name": "Electrical interconnect incumbents",
+        "type": "indirect",
+        "funding": "Public",
+        "headcount": "Varies",
+        "keyDifferentiator": "Existing electrical SerDes solutions",
+        "moatSummary": "Incumbent deployment"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Adoption Timeline",
+        "description": "Optical fabric adoption depends on next-generation system cycles (2027-2028); timelines can slip",
+        "mitigation": "Early revenue and design wins build the case",
+        "severity": "high",
+        "confidence": "medium"
+      },
+      {
+        "category": "Competition",
+        "description": "Ayar Labs, Broadcom, Intel, and NVIDIA pursue the same transition with huge resources",
+        "mitigation": "Differentiated memory-fabric architecture and capital backing",
+        "severity": "high",
+        "confidence": "medium"
+      },
+      {
+        "category": "Technology & Manufacturing Risk",
+        "description": "Photonic fabric at scale is a hard physics and yield problem",
+        "mitigation": "Experienced founder and semiconductor supply-chain partnerships",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "Capital Intensity",
+        "description": "Scaling optical interconnect manufacturing is extremely capital-intensive",
+        "mitigation": "~$589M raised and institutional backing",
+        "severity": "medium",
+        "confidence": "medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "Export controls on advanced semiconductors and photonics",
+        "CHIPS Act and US semiconductor policy",
+        "National-security review (CFIUS)",
+        "Technology trade rules"
+      ],
+      "oversightBodies": [
+        "US Commerce Department (export controls)",
+        "CFIUS",
+        "Semiconductor industry bodies"
+      ],
+      "pendingLegislation": [
+        "CHIPS Act implementation and follow-ons",
+        "AI compute infrastructure policy"
+      ],
+      "notes": "Like its peers, Celestial AI operates under export controls and national-security frameworks as an advanced semiconductor technology. Its US-based development aligns with CHIPS Act industrial policy, while export rules govern international distribution of photonics technology."
+    },
+    "leadership": [
+      {
+        "name": "David Lazovsky",
+        "title": "Founder & CEO",
+        "initials": "DL",
+        "background": "Serial semiconductor entrepreneur (ex-CEO of InterDigital); founded Celestial AI in 2020",
+        "linkedInUrl": "https://www.linkedin.com/in/david-lazovsky-734058a"
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "David Lazovsky",
+        "title": "Founder & CEO",
+        "affiliation": "Celestial AI",
+        "isInvestorSeat": false
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering (Photonic + Chip)",
+        "percentage": "~70% (est.)"
+      },
+      {
+        "function": "Product & Business Development",
+        "percentage": "~15% (est.)"
+      },
+      {
+        "function": "Operations & Manufacturing",
+        "percentage": "~10% (est.)"
+      },
+      {
+        "function": "G&A",
+        "percentage": "~5% (est.)"
+      }
+    ],
+    "gtmMotion": "Design-win-led: secure reference designs with AI chipmakers and hyperscalers for next-generation systems, ship early commercial products (the ~$19.5M ARR start), and scale into volume as optical fabrics ramp. The memory-focused value proposition differentiates the pitch to hyperscalers expanding AI capacity.",
+    "targetCustomerSegments": [
+      {
+        "segment": "AI Chipmakers",
+        "tags": ["optical fabric", "reference designs"]
+      },
+      {
+        "segment": "Hyperscalers",
+        "tags": ["memory expansion", "power efficiency"]
+      },
+      {
+        "segment": "Memory Vendors",
+        "tags": ["disaggregated memory", "bandwidth"]
+      },
+      {
+        "segment": "AI Systems Builders",
+        "tags": ["scale-out fabrics", "compute density"]
+      }
+    ],
+    "distributionChannels": [
+      "Direct design-win partnerships",
+      "Hyperscaler programs",
+      "Advanced packaging partners",
+      "Semiconductor supply chain",
+      "Investor ecosystem (Fidelity, BlackRock)"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "12-36 months (semiconductor design-win cycles)",
+      "dealSizeRange": "$10M-$100M+ per program"
+    },
+    "knownCustomers": [
+      {
+        "name": "AI Chipmakers",
+        "description": "Design wins for next-generation accelerators",
+        "isPublic": false
+      },
+      {
+        "name": "Hyperscalers",
+        "description": "Data-center programs using Photonic Fabric",
+        "isPublic": false
+      },
+      {
+        "name": "Memory Vendors",
+        "description": "Memory expansion applications",
+        "isPublic": false
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Fidelity / BlackRock / Tiger Global",
+        "type": "Investors",
+        "description": "Led and participated in the $250M round at $2.5B"
+      },
+      {
+        "partner": "U.S. Innovative Technology Fund",
+        "type": "Investor",
+        "description": "Led $175M Series C"
+      },
+      {
+        "partner": "AI Chipmakers & Hyperscalers",
+        "type": "Commercial",
+        "description": "Design wins and programs"
+      },
+      {
+        "partner": "Advanced Packaging Ecosystem",
+        "type": "Manufacturing",
+        "description": "Integration and production"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2020",
+        "event": "Company Founded",
+        "description": "David Lazovsky founds Celestial AI in Santa Clara.",
+        "sourceUrl": "",
+        "category": "Founding"
+      },
+      {
+        "date": "2024-03-27",
+        "event": "Series C: $175M",
+        "description": "Led by U.S. Innovative Technology Fund.",
+        "sourceUrl": "https://optics.org/news/celestial-ai-closes-175-million-series-c-funding-round",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-03-11",
+        "event": "$250M at $2.5B",
+        "description": "Led by Fidelity with BlackRock and Tiger Global.",
+        "sourceUrl": "https://getlatka.com/companies/celestial.ai",
+        "category": "Funding"
+      },
+      {
+        "date": "2025",
+        "event": "~$19.5M ARR",
+        "description": "Early commercial revenue reported by third-party estimates.",
+        "sourceUrl": "https://getlatka.com/companies/celestial.ai",
+        "category": "Milestone"
+      },
+      {
+        "date": "2026-2028",
+        "event": "Production Ramp (planned)",
+        "description": "Photonic Fabric scaling into next-generation AI systems.",
+        "sourceUrl": "",
+        "category": "Milestone"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Celestial AI Closes $175 Million Series C funding round",
+        "source": "Optics.org",
+        "date": "2024-03-28",
+        "summary": "Photonic Fabric developer raises $175M.",
+        "url": "https://optics.org/news/celestial-ai-closes-175-million-series-c-funding-round",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Watch Celestial's AI Efficiency Tech",
+        "source": "Bloomberg",
+        "date": "2025-03-12",
+        "summary": "CEO Dave Lazovsky outlines the Photonic Fabric and the $250M raise.",
+        "url": "https://www.bloomberg.com/news/videos/2025-03-12/celestial-s-ai-efficiency-tech-video",
+        "categories": ["Funding", "Product"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Celestial AI Revenue 2025: $19.5M ARR, $2.5B Valuation",
+        "source": "GetLatka",
+        "date": "2025-09-18",
+        "summary": "Consistent revenue growth since launch.",
+        "url": "https://getlatka.com/companies/celestial.ai",
+        "categories": ["Revenue"],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "$250M at $2.5B led by Fidelity with BlackRock and Tiger Global (March 2025)",
+        "sourceName": "GetLatka / Fitz Gate",
+        "url": "https://getlatka.com/companies/celestial.ai",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "$175M Series C led by U.S. Innovative Technology Fund (March 2024); ~$589M total",
+        "sourceName": "Optics.org / Tracxn",
+        "url": "https://optics.org/news/celestial-ai-closes-175-million-series-c-funding-round",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Founded 2020 by David Lazovsky; Photonic Fabric for compute and memory; Santa Clara",
+        "sourceName": "Celestial AI / press",
+        "url": "https://celestial.ai",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "~$19.5M ARR (2025, third-party estimate)",
+        "sourceName": "GetLatka",
+        "url": "https://getlatka.com/companies/celestial.ai",
+        "dateAccessed": "2026-09-08",
+        "verified": false
+      }
+    ],
+    "jobs": "https://celestial.ai/careers"
+  }
+}

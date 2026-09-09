@@ -1,0 +1,605 @@
+{
+  "id": "verkada",
+  "name": "Verkada",
+  "industry": "Physical Security / AI Hardware & Software",
+  "tagline": "The AI-powered physical security platform protecting 30,000+ organizations",
+  "elevatorPitch": "Verkada is a San Mateo-based company founded in 2016 by Filip Kaliszan, James Ren, and Benjamin Bercovitz that builds cloud-native physical security — cameras, access control, environmental sensors, and alarms — unified on a single AI-powered platform. It surpassed $1 billion in annualized bookings across 30,000+ customers, raised a $200M Series E at $4.5B (February 2025, led by General Catalyst) and a $100M round at $5.8B (December 2025, led by CapitalG), and is one of the fastest-growing enterprise hardware-software companies ever built.",
+  "logoEmoji": "📹",
+  "websiteUrl": "https://www.verkada.com",
+  "foundedYear": "2016",
+  "location": "San Mateo, CA, United States",
+  "founders": [
+    "Filip Kaliszan",
+    "James Ren",
+    "Benjamin Bercovitz"
+  ],
+  "lastUpdated": "2026-09-08T00:00:00.000Z",
+  "schemaVersion": 1,
+  "profile": {
+    "header": {
+      "logo": "📹",
+      "name": "Verkada",
+      "tagline": "Cloud-native physical security with AI at the edge",
+      "foundedYear": "2016",
+      "hq": "San Mateo, CA, United States",
+      "employeeCount": "~2,500 (2026, est.)",
+      "website": "https://www.verkada.com",
+      "stage": "Late Stage VC ($5.8B valuation)"
+    },
+    "theTake": "Verkada did for physical security what the cloud did for software: replace fragmented, on-premise camera systems with a unified cloud platform where cameras, access control, sensors, and alarms live on one interface — then layer AI on top (search, alerts, analytics). The model produced exceptional growth: $1B+ annualized bookings, 30,000+ customers, and a valuation path from $4.5B (Feb 2025) to $5.8B (Dec 2025) with General Catalyst and CapitalG leading. The bull case is platform consolidation of a massive, antiquated industry plus AI features that keep expanding; the bear case is intense competition (Motorola, Avigilon, cloud rivals), enterprise security/trust scrutiny (Verkada has had notable security incidents), and the hardware-software complexity of scaling globally.",
+    "quickStats": [
+      {
+        "label": "Latest Valuation",
+        "value": "$5.8B (Dec 2025)",
+        "verified": true
+      },
+      {
+        "label": "Last Round",
+        "value": "$100M (Dec 2025, CapitalG)",
+        "verified": true
+      },
+      {
+        "label": "Total Funding",
+        "value": "$757M+",
+        "verified": true
+      },
+      {
+        "label": "Annualized Bookings",
+        "value": "$1B+",
+        "verified": true
+      },
+      {
+        "label": "Customers",
+        "value": "30,000+",
+        "verified": true
+      },
+      {
+        "label": "Founded",
+        "value": "2016",
+        "verified": true
+      },
+      {
+        "label": "HQ",
+        "value": "San Mateo, CA",
+        "verified": true
+      }
+    ],
+    "about": "Verkada was founded in 2016 in San Mateo, California, by Filip Kaliszan (CEO, previously co-founder of social analytics startup Addepar-scale ventures and an early engineer), James Ren, and Benjamin Bercovitz. The founding insight: physical security infrastructure — cameras, access control, alarms — was stuck in the 1990s, with fragmented hardware, local-only storage, and clunky software. Verkada's answer was a unified, cloud-native platform: every camera and sensor is a networked device streaming to the cloud, managed from a single web dashboard, with AI built in from day one.\\n\\nThe company scaled with remarkable velocity, crossing $1 billion in annualized bookings and 30,000+ customers across 100+ countries — from schools and retailers to Fortune 500 enterprises and major public institutions. Verkada's product surface expanded from video security to access control, environmental sensors (temperature, humidity, air quality), alarms, and AI analytics (person/vehicle search, anomaly detection), making it a full physical-security operating system rather than a camera vendor.\\n\\nFinancially, Verkada raised more than $757M across 12 rounds: a $100M Series D (October 2023), a $200M Series E at $4.5B led by General Catalyst (February 2025), and a $100M round at $5.8B led by CapitalG (December 2025). The company is frequently cited as an IPO candidate, and its growth — roughly tripling valuation in two years while maintaining private-market discipline — makes it one of the most important independent companies in the physical-security and AI-hardware category.",
+    "latestSignal": [
+      {
+        "headline": "CapitalG-backed Security startup Verkada hits $5.8 billion valuation",
+        "abstract": "A $100M financing, led by CapitalG, lifted the valuation by $1.3B.",
+        "publisher": "CNBC",
+        "date": "2025-12-03",
+        "url": "https://www.cnbc.com/2025/12/03/verkada-capitalg-valuation-security.html"
+      },
+      {
+        "headline": "Verkada raises $200M in funding to continue delivering category-defining security solutions",
+        "abstract": "$200M Series E at $4.5B valuation led by General Catalyst; $1B+ annualized bookings and 30,000+ customers.",
+        "publisher": "Verkada / PR Newswire",
+        "date": "2025-02-19",
+        "url": "https://www.verkada.com/blog/verkada-raises-200m-in-funding/"
+      },
+      {
+        "headline": "Security Systems Startup Verkada Hits $4.5B Valuation",
+        "abstract": "Crunchbase coverage of the General Catalyst-led Series E.",
+        "publisher": "Crunchbase News",
+        "date": "2025-02-19",
+        "url": "https://news.crunchbase.com/cybersecurity/startup-unicorn-verkada-ai-general-catalyst/"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2023-10-10",
+        "roundType": "Series D",
+        "amount": "$100M",
+        "leadInvestors": "Undisclosed",
+        "valuationAtRound": "Undisclosed",
+        "sourceUrl": "https://forgeglobal.com/verkada_ipo/"
+      },
+      {
+        "date": "2025-02-19",
+        "roundType": "Series E",
+        "amount": "$200M",
+        "leadInvestors": "General Catalyst",
+        "valuationAtRound": "$4.5B",
+        "sourceUrl": "https://www.verkada.com/blog/verkada-raises-200m-in-funding/"
+      },
+      {
+        "date": "2025-12-03",
+        "roundType": "Series E Extension (reported)",
+        "amount": "$100M",
+        "leadInvestors": "CapitalG",
+        "valuationAtRound": "$5.8B",
+        "sourceUrl": "https://www.cnbc.com/2025/12/03/verkada-capitalg-valuation-security.html"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series E",
+        "valuation": "$4.5B",
+        "date": "2025-02-19"
+      },
+      {
+        "round": "Series E Extension",
+        "valuation": "$5.8B",
+        "date": "2025-12-03"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "—",
+      "ltvCac": "—",
+      "paybackPeriod": "—",
+      "arr": "$1B+ annualized bookings (2025); 30,000+ customers"
+    },
+    "revenueStatus": {
+      "text": "Verkada surpassed $1 billion in annualized bookings across 30,000+ customers (announced with the February 2025 Series E). Revenue is recurring subscription-based (software + services on top of hardware), typical of the platform model.",
+      "sourced": true,
+      "source": "https://www.verkada.com/blog/verkada-raises-200m-in-funding/"
+    },
+    "capTableSummary": [
+      {
+        "investor": "General Catalyst",
+        "tier": "Lead",
+        "notes": "Led $200M Series E at $4.5B (Feb 2025)"
+      },
+      {
+        "investor": "CapitalG",
+        "tier": "Lead",
+        "notes": "Led $100M round at $5.8B (Dec 2025)"
+      },
+      {
+        "investor": "Filip Kaliszan",
+        "tier": "Founder",
+        "notes": "Co-Founder and CEO"
+      },
+      {
+        "investor": "James Ren",
+        "tier": "Founder",
+        "notes": "Co-Founder"
+      },
+      {
+        "investor": "Benjamin Bercovitz",
+        "tier": "Founder",
+        "notes": "Co-Founder"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "General Catalyst",
+        "tier": "Lead",
+        "roundsParticipated": ["Series E"],
+        "totalEstimatedCheck": "$75M+ (led $200M round)",
+        "fundStageFocus": "Growth",
+        "profileUrl": "https://generalcatalyst.com"
+      },
+      {
+        "firmName": "CapitalG",
+        "tier": "Lead",
+        "roundsParticipated": ["Series E Extension"],
+        "totalEstimatedCheck": "$100M (led round)",
+        "fundStageFocus": "Growth",
+        "profileUrl": "https://www.capitalg.com"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Series D (October 2023)",
+        "investors": [
+          { "name": "Undisclosed investors", "role": "Lead" }
+        ]
+      },
+      {
+        "round": "Series E (February 2025)",
+        "investors": [
+          { "name": "General Catalyst", "role": "Lead" }
+        ]
+      },
+      {
+        "round": "Series E Extension (December 2025)",
+        "investors": [
+          { "name": "CapitalG", "role": "Lead" }
+        ]
+      }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "Verkada Video Security (Cameras)",
+        "description": "Cloud-native cameras with edge AI and unified management",
+        "category": "hardware + software",
+        "deploymentStatus": "live",
+        "longDescription": "The core product line: a full range of IP cameras (indoor, outdoor, panoramic) with onboard AI — person/vehicle detection, license-plate recognition, and instant search across the fleet. All video streams to the cloud with a unified web interface, replacing legacy NVR/DVR systems.",
+        "keySpecs": "Edge AI, cloud management, instant search, scalable fleets",
+        "knownCustomers": ["30,000+ organizations"],
+        "differentiators": "Cloud-native simplicity with AI built in"
+      },
+      {
+        "name": "Access Control & Alarms",
+        "description": "Unified door access and alarm monitoring on the same platform",
+        "category": "hardware + software",
+        "deploymentStatus": "live",
+        "longDescription": "Access control (smart readers, door controllers) and alarm systems managed from the same dashboard as cameras — the platform consolidation that replaces multiple legacy vendors with one system.",
+        "keySpecs": "Unified access control, alarm monitoring, credential management",
+        "knownCustomers": ["Enterprises", "campuses", "facilities"],
+        "differentiators": "One platform for all physical security"
+      },
+      {
+        "name": "Environmental Sensors & AI Analytics",
+        "description": "Sensors and AI insights across the facility",
+        "category": "software",
+        "deploymentStatus": "live",
+        "longDescription": "Environmental sensors (temperature, humidity, air quality) and AI analytics that turn raw security data into operational intelligence — anomaly detection, occupancy insights, and automated alerts. The expansion from security into facility intelligence.",
+        "keySpecs": "Environmental sensing, AI analytics, anomaly alerts",
+        "knownCustomers": ["Facilities", "campuses", "enterprises"],
+        "differentiators": "Security platform expanding into facility operations"
+      }
+    ],
+    "pricingModel": "Hardware + subscription: customers buy Verkada devices and pay recurring software/service subscriptions for cloud management, storage, and AI features. Recurring revenue drives $1B+ annualized bookings; the model compounds as fleets grow.",
+    "integrationEcosystem": [
+      "Verkada Command (unified cloud platform)",
+      "Partner and installer network (100+ countries)",
+      "Identity and access integrations",
+      "Facility management integrations",
+      "Open API for enterprise workflows"
+    ],
+    "techStack": [
+      {
+        "category": "Hardware",
+        "technologies": ["Edge AI cameras", "Access control readers", "Environmental sensors", "Secure cloud-connected devices"],
+        "plainEnglishExplanation": "Physical devices with on-board intelligence that stream to the cloud."
+      },
+      {
+        "category": "Software",
+        "technologies": ["Verkada Command platform", "AI computer vision (detection, search)", "Unified device management", "Alerting and analytics"],
+        "plainEnglishExplanation": "One interface for every camera, door, and sensor."
+      },
+      {
+        "category": "Cloud",
+        "technologies": ["Secure cloud storage", "Encryption and compliance", "Global infrastructure"],
+        "plainEnglishExplanation": "The cloud backbone that makes everything manageable from anywhere."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Unified Cloud Security Platform + Edge AI",
+        "description": "Proprietary cloud-native platform unifying cameras, access, and sensors with AI",
+        "category": "Physical Security",
+        "keySpecs": "One platform, edge AI, instant search, $1B+ bookings",
+        "differentiators": "Category-defining cloud consolidation of physical security",
+        "plainEnglishExplanation": "Every camera, door, and sensor on one AI-powered cloud platform — the operating system for physical security."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Verkada Command platform",
+        "Edge AI computer vision stack",
+        "Unified camera/access/sensor management",
+        "Secure cloud video infrastructure"
+      ],
+      "keyClaims": [
+        "$1B+ annualized bookings",
+        "30,000+ customers across 100+ countries",
+        "$5.8B valuation (Dec 2025)",
+        "Category-defining cloud physical security"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Cloud-native consolidation of fragmented security hardware",
+        "Edge AI with instant fleet-wide search",
+        "One platform spanning cameras, access, sensors, alarms"
+      ],
+      "commerciallyPositioned": [
+        "$1B+ annualized bookings with 30,000+ customers",
+        "General Catalyst and CapitalG backing",
+        "Valuation $4.5B → $5.8B in 10 months",
+        "Global installer and partner network"
+      ]
+    },
+    "marketSize": {
+      "tam": "$100B+ by 2030 (global physical security market, estimate)",
+      "sam": "$40-60B (video surveillance, access control, alarms, estimate)",
+      "som": "$5-10B (near-term Verkada addressable segment, estimate)"
+    },
+    "marketDrivers": [
+      "Legacy security infrastructure modernization",
+      "Cloud migration of physical security",
+      "AI video analytics demand",
+      "Safety and compliance requirements",
+      "Convergence of security and facility operations"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Motorola Solutions (Avigilon)",
+        "type": "direct",
+        "funding": "Public (MSI)",
+        "headcount": "20,000+",
+        "keyDifferentiator": "Enterprise video and security at global scale",
+        "moatSummary": "Installed base and channel"
+      },
+      {
+        "name": "Johnson Controls / legacy security giants",
+        "type": "direct",
+        "funding": "Public",
+        "headcount": "100,000+",
+        "keyDifferentiator": "Full-building security systems",
+        "moatSummary": "Incumbent relationships"
+      },
+      {
+        "name": "Cloud rivals (Rhombus, Camio, Eagle Eye)",
+        "type": "direct",
+        "funding": "$50-150M raised",
+        "headcount": "100-500",
+        "keyDifferentiator": "Cloud video alternatives",
+        "moatSummary": "Niche cloud positions"
+      },
+      {
+        "name": "Axon (public safety AI)",
+        "type": "indirect",
+        "funding": "Public (AXON)",
+        "headcount": "4,000+",
+        "keyDifferentiator": "AI for law enforcement",
+        "moatSummary": "Public-safety dominance"
+      },
+      {
+        "name": "Bosch / Hanwha (hardware incumbents)",
+        "type": "indirect",
+        "funding": "Public (giants)",
+        "headcount": "100,000+",
+        "keyDifferentiator": "Camera hardware at scale",
+        "moatSummary": "Hardware manufacturing scale"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Security & Trust",
+        "description": "Cloud security cameras attract intense scrutiny; past security incidents (2021 breach) show the stakes",
+        "mitigation": "Security-hardened platform, encryption, and enterprise compliance",
+        "severity": "high",
+        "confidence": "medium"
+      },
+      {
+        "category": "Competition",
+        "description": "Motorola/Avigilon, legacy giants, and cloud rivals compete across segments",
+        "mitigation": "Platform breadth, AI features, and cloud-native simplicity",
+        "severity": "high",
+        "confidence": "medium"
+      },
+      {
+        "category": "Privacy & Regulation",
+        "description": "Video surveillance faces privacy regulation (EU, state laws) and public scrutiny",
+        "mitigation": "Compliance-first design and privacy controls",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "Hardware Complexity",
+        "description": "Global hardware manufacturing, supply chain, and installation logistics are operationally heavy",
+        "mitigation": "Partner network and scaled operations across 100+ countries",
+        "severity": "medium",
+        "confidence": "medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "Video surveillance privacy laws (EU GDPR, state laws)",
+        "Data residency and cross-border data rules",
+        "Product safety and certification standards",
+        "Government procurement rules"
+      ],
+      "oversightBodies": [
+        "EU data protection authorities",
+        "FTC (security and privacy practices)",
+        "State and local regulators",
+        "Export controls on surveillance technology"
+      ],
+      "pendingLegislation": [
+        "AI video analytics and biometric rules (EU AI Act)",
+        "Surveillance transparency laws"
+      ],
+      "notes": "Cloud video security sits at the center of privacy regulation: GDPR and emerging biometric/AI rules govern what cameras can capture and analyze, and export controls increasingly cover surveillance tech. Verkada's enterprise compliance posture and privacy controls are core to its ability to sell into regulated markets worldwide."
+    },
+    "leadership": [
+      {
+        "name": "Filip Kaliszan",
+        "title": "Co-Founder & CEO",
+        "initials": "FK",
+        "background": "Co-founded Verkada in 2016; scaled it to $1B+ bookings and a $5.8B valuation",
+        "linkedInUrl": "https://www.linkedin.com/in/filipkaliszan"
+      },
+      {
+        "name": "James Ren",
+        "title": "Co-Founder",
+        "initials": "JR",
+        "background": "Co-founded Verkada in 2016",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Benjamin Bercovitz",
+        "title": "Co-Founder",
+        "initials": "BB",
+        "background": "Co-founded Verkada in 2016",
+        "linkedInUrl": ""
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Filip Kaliszan",
+        "title": "Co-Founder & CEO",
+        "affiliation": "Verkada",
+        "isInvestorSeat": false
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering & Hardware",
+        "percentage": "~40% (est.)"
+      },
+      {
+        "function": "Sales & Channel",
+        "percentage": "~35% (est.)"
+      },
+      {
+        "function": "Operations & Support",
+        "percentage": "~15% (est.)"
+      },
+      {
+        "function": "G&A",
+        "percentage": "~10% (est.)"
+      }
+    ],
+    "gtmMotion": "Channel-powered land-and-expand: certified installer and partner networks deploy Verkada systems, subscriptions compound as customers add cameras, access control, and sensors to one platform. Enterprise sales target facilities, campuses, and organizations modernizing security; the platform's breadth drives expansion within accounts.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Enterprises & Facilities",
+        "tags": ["campus security", "access control", "modernization"]
+      },
+      {
+        "segment": "K-12 & Higher Education",
+        "tags": ["safety", "camera fleets", "alarms"]
+      },
+      {
+        "segment": "Retail & Hospitality",
+        "tags": ["loss prevention", "AI analytics"]
+      },
+      {
+        "segment": "Government & Public Institutions",
+        "tags": ["compliance", "enterprise security"]
+      }
+    ],
+    "distributionChannels": [
+      "Installer and partner channel (100+ countries)",
+      "Direct enterprise sales",
+      "Verkada Command platform (self-serve expansion)",
+      "Industry events and referrals",
+      "Online commerce for hardware"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "1-6 months (enterprise); faster via channel",
+      "dealSizeRange": "$10K-$1M+ per deployment (hardware + subscription)"
+    },
+    "knownCustomers": [
+      {
+        "name": "30,000+ Organizations",
+        "description": "Customers across 100+ countries",
+        "isPublic": true
+      },
+      {
+        "name": "Enterprise & Campus Customers",
+        "description": "Fortune 500, schools, and institutions modernizing security",
+        "isPublic": false
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "General Catalyst",
+        "type": "Investor",
+        "description": "Led $200M Series E at $4.5B"
+      },
+      {
+        "partner": "CapitalG",
+        "type": "Investor",
+        "description": "Led $100M round at $5.8B"
+      },
+      {
+        "partner": "Installer & Channel Partners",
+        "type": "Channel",
+        "description": "Global deployment network across 100+ countries"
+      },
+      {
+        "partner": "Enterprise Integrations",
+        "type": "Ecosystem",
+        "description": "Identity, facility, and workflow integrations"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2016",
+        "event": "Company Founded",
+        "description": "Filip Kaliszan, James Ren, and Benjamin Bercovitz found Verkada in San Mateo.",
+        "sourceUrl": "",
+        "category": "Founding"
+      },
+      {
+        "date": "2023-10-10",
+        "event": "Series D: $100M",
+        "description": "Raised ~$700M total to date.",
+        "sourceUrl": "https://forgeglobal.com/verkada_ipo/",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-02-19",
+        "event": "Series E: $200M at $4.5B",
+        "description": "Led by General Catalyst; $1B+ annualized bookings, 30,000+ customers.",
+        "sourceUrl": "https://www.verkada.com/blog/verkada-raises-200m-in-funding/",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-12-03",
+        "event": "$100M at $5.8B (CapitalG)",
+        "description": "Valuation up $1.3B in 10 months.",
+        "sourceUrl": "https://www.cnbc.com/2025/12/03/verkada-capitalg-valuation-security.html",
+        "category": "Funding"
+      }
+    ],
+    "news": [
+      {
+        "headline": "CapitalG-backed Security startup Verkada hits $5.8 billion valuation",
+        "source": "CNBC",
+        "date": "2025-12-03",
+        "summary": "$100M financing led by CapitalG lifted the valuation to $5.8B.",
+        "url": "https://www.cnbc.com/2025/12/03/verkada-capitalg-valuation-security.html",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Verkada raises $200M in funding to continue delivering category-defining security solutions",
+        "source": "Verkada / PR Newswire",
+        "date": "2025-02-19",
+        "summary": "$200M Series E at $4.5B led by General Catalyst.",
+        "url": "https://www.verkada.com/blog/verkada-raises-200m-in-funding/",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Security Systems Startup Verkada Hits $4.5B Valuation",
+        "source": "Crunchbase News",
+        "date": "2025-02-19",
+        "summary": "AI-powered security startup raises Series E from General Catalyst.",
+        "url": "https://news.crunchbase.com/cybersecurity/startup-unicorn-verkada-ai-general-catalyst/",
+        "categories": ["Funding"],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "$100M at $5.8B valuation led by CapitalG (Dec 2025)",
+        "sourceName": "CNBC",
+        "url": "https://www.cnbc.com/2025/12/03/verkada-capitalg-valuation-security.html",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "$200M Series E at $4.5B led by General Catalyst (Feb 2025); $1B+ annualized bookings; 30,000+ customers",
+        "sourceName": "Verkada / PR Newswire",
+        "url": "https://www.verkada.com/blog/verkada-raises-200m-in-funding/",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Founded 2016 by Filip Kaliszan, James Ren, Benjamin Bercovitz; HQ San Mateo; ~$757M raised",
+        "sourceName": "Tracxn / Crunchbase / Verkada",
+        "url": "https://tracxn.com/d/companies/verkada/__MabJwkKkg0oIExy7Z4aEaDyJpDpGhLgk1mfJDk_rdQA",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      }
+    ],
+    "jobs": "https://www.verkada.com/careers"
+  }
+}

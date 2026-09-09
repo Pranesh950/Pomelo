@@ -1,0 +1,676 @@
+{
+  "id": "abridge",
+  "name": "Abridge",
+  "industry": "Healthcare AI / Ambient Clinical Intelligence",
+  "tagline": "The ambient AI that listens to doctor-patient conversations and writes the notes — trusted by 150+ health systems",
+  "elevatorPitch": "Abridge is a Pittsburgh-based healthcare AI company founded in 2018 by cardiologist Shiv Rao and ML professor Zachary Lipton that records and summarizes doctor-patient conversations in real time — generating clinical notes, orders, and follow-ups at the point of care. It is the leading ambient clinical AI: first to be officially integrated into Epic, deployed in 150+ health systems, and growing revenue from $60M ARR (end 2024) to $100M (May 2025) — with a $250M Series D at $2.75B (Feb 2025) and a $300M Series E at $5.3B (June 2025) backed by a16z, Khosla, and others.",
+  "logoEmoji": "🎙️",
+  "websiteUrl": "https://www.abridge.com",
+  "foundedYear": "2018",
+  "location": "Pittsburgh, PA, United States",
+  "founders": [
+    "Shiv Rao",
+    "Zachary Lipton"
+  ],
+  "lastUpdated": "2026-09-08T00:00:00.000Z",
+  "schemaVersion": 1,
+  "profile": {
+    "header": {
+      "logo": "🎙️",
+      "name": "Abridge",
+      "tagline": "Ambient AI for clinicians — listen, understand, document",
+      "foundedYear": "2018",
+      "hq": "Pittsburgh, PA, United States",
+      "employeeCount": "~300 (2026, est.)",
+      "website": "https://www.abridge.com",
+      "stage": "Late Stage VC ($5.3B valuation)"
+    },
+    "theTake": "Abridge solved the most painful part of being a doctor: the charting. By recording patient conversations and generating notes automatically, it gives clinicians their evenings back — and that emotional wedge drove the fastest adoption in clinical AI: 150+ health systems, the first official Epic integration for an AI scribe, and ARR from $60M (end 2024) to $100M+ (May 2025) to a valuation of $5.3B within 18 months. The bull case is the doctor-first brand, Epic's seal of approval, and 'care intelligence' expanding from notes to orders and follow-ups; the bear case is competition from Epic's own AI, Nuance/Microsoft, and deep-pocketed rivals — plus the reality that ambient AI economics depend on per-clinician pricing in budget-constrained health systems.",
+    "quickStats": [
+      {
+        "label": "Latest Valuation",
+        "value": "$5.3B (Series E, June 2025)",
+        "verified": true
+      },
+      {
+        "label": "Last Round",
+        "value": "$300M Series E",
+        "verified": true
+      },
+      {
+        "label": "Total Funding",
+        "value": "~$760M+",
+        "verified": true
+      },
+      {
+        "label": "ARR",
+        "value": "$100M+ (May 2025)",
+        "verified": true
+      },
+      {
+        "label": "Health Systems",
+        "value": "150+",
+        "verified": true
+      },
+      {
+        "label": "Founded",
+        "value": "2018",
+        "verified": true
+      },
+      {
+        "label": "Key Backers",
+        "value": "a16z, Khosla, CVS, Mayo Clinic",
+        "verified": true
+      }
+    ],
+    "about": "Abridge was founded in 2018 in Pittsburgh by Dr. Shiv Rao (CEO, a practicing cardiologist who experienced charting burnout firsthand) and Zachary Lipton (a Carnegie Mellon ML professor). Their insight was personal and clinical: the best AI for healthcare would sit at the 'point of conversation' — listening to what doctors and patients actually say, and turning it into the documentation, orders, and follow-ups clinicians need.\\n\\nThe product records and transcribes doctor-patient conversations on a phone app, then uses specialized clinical models to structure the visit into accurate notes that flow directly into the EHR. Adoption exploded as physician burnout became a national crisis: Abridge reached 150+ health systems, became the first AI scribe officially integrated into Epic (the dominant EHR), and won endorsements from major health systems and strategic backers including CVS Health Ventures and Mayo Clinic.\\n\\nFinancially, Abridge went from a $200M valuation (October 2023) to $2.75B (February 2025 Series D, $250M) to $5.3B (June 2025 Series E, $300M, led by a16z with Khosla) — with a reported Series E extension (~$316M) reaffirming the $5.3B mark. ARR crossed $100M in May 2025 (up from $60M at end of 2024, with contracted ARR of $117M in Q1 2025) at roughly $2,500 per clinician per year. By 2026 Abridge had expanded from notes into orders, after-visit summaries, and care-intelligence products, cementing its position as the leading independent ambient clinical AI company.",
+    "latestSignal": [
+      {
+        "headline": "Abridge scores $300M series E, boosting valuation to $5.3B",
+        "abstract": "Backed by a16z and Khosla, just four months after the $250M Series D.",
+        "publisher": "Fierce Healthcare",
+        "date": "2025-06-24",
+        "url": "https://www.fiercehealthcare.com/ai-and-machine-learning/ambient-ai-startup-abridge-scores-300m-series-e-backed-a16z-and-khosla"
+      },
+      {
+        "headline": "Abridge hit $100M in ARR",
+        "abstract": "ARR reached $100M in May 2025, up from $60M at end of 2024; contracted ARR $117M in Q1 2025.",
+        "publisher": "Sacra",
+        "date": "2025-05-01",
+        "url": "https://sacra.com/c/abridge/"
+      },
+      {
+        "headline": "Abridge announces $300M series E investment led by a16z",
+        "abstract": "Pioneering a new paradigm of care intelligence at the point of conversation.",
+        "publisher": "Abridge",
+        "date": "2025-06-23",
+        "url": "https://www.abridge.com/blog/series-e"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2023-10-01",
+        "roundType": "Series B (reported)",
+        "amount": "$30M",
+        "leadInvestors": "Spark Capital, CVS Health Ventures, Mayo Clinic",
+        "valuationAtRound": "$200M",
+        "sourceUrl": "https://www.fiercehealthcare.com/ai-and-machine-learning/cvs-mayo-clinic-spark-capital-back-abridges-30m-round-scale-generative-ai"
+      },
+      {
+        "date": "2025-02-17",
+        "roundType": "Series D",
+        "amount": "$250M",
+        "leadInvestors": "Undisclosed (led by Elad Gil, among others)",
+        "valuationAtRound": "$2.75B",
+        "sourceUrl": "https://www.abridge.com/press-release/series-d"
+      },
+      {
+        "date": "2025-06-23",
+        "roundType": "Series E",
+        "amount": "$300M",
+        "leadInvestors": "Andreessen Horowitz",
+        "valuationAtRound": "$5.3B",
+        "sourceUrl": "https://www.abridge.com/blog/series-e"
+      },
+      {
+        "date": "2026-01-01",
+        "roundType": "Series E Extension (reported)",
+        "amount": "~$316M",
+        "leadInvestors": "Undisclosed",
+        "valuationAtRound": "$5.3B",
+        "sourceUrl": "https://valueaddvc.com/blog/abridge-valuation-2026-5-3b-100m-arr-and-how-the-ai-scribe-beat-nuance-and-ambience"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series B (reported)",
+        "valuation": "$200M",
+        "date": "2023-10-01"
+      },
+      {
+        "round": "Series D",
+        "valuation": "$2.75B",
+        "date": "2025-02-17"
+      },
+      {
+        "round": "Series E",
+        "valuation": "$5.3B",
+        "date": "2025-06-23"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "—",
+      "ltvCac": "—",
+      "paybackPeriod": "—",
+      "arr": "$100M+ ARR (May 2025); $60M (end 2024); contracted ARR $117M (Q1 2025); ~$2,500 per clinician/year"
+    },
+    "revenueStatus": {
+      "text": "Abridge reached $100M ARR in May 2025 (from $60M at end of 2024), with contracted ARR of $117M in Q1 2025 and pricing of roughly $2,500 per clinician per year (Sacra). Total funding ~$760M+.",
+      "sourced": true,
+      "source": "https://sacra.com/c/abridge/"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Andreessen Horowitz",
+        "tier": "Lead",
+        "notes": "Led $300M Series E (June 2025)"
+      },
+      {
+        "investor": "Khosla Ventures",
+        "tier": "Tier 1",
+        "notes": "Series E participant"
+      },
+      {
+        "investor": "CVS Health Ventures",
+        "tier": "Tier 1",
+        "notes": "Strategic backer (earlier rounds)"
+      },
+      {
+        "investor": "Mayo Clinic",
+        "tier": "Tier 1",
+        "notes": "Strategic backer and early customer"
+      },
+      {
+        "investor": "Spark Capital",
+        "tier": "Tier 1",
+        "notes": "Backer of earlier rounds"
+      },
+      {
+        "investor": "Shiv Rao",
+        "tier": "Founder",
+        "notes": "Co-Founder and CEO (cardiologist)"
+      },
+      {
+        "investor": "Zachary Lipton",
+        "tier": "Founder",
+        "notes": "Co-Founder (CMU ML professor)"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Andreessen Horowitz",
+        "tier": "Lead",
+        "roundsParticipated": ["Series E"],
+        "totalEstimatedCheck": "$100M+ (led $300M round)",
+        "fundStageFocus": "Early to Growth",
+        "profileUrl": "https://a16z.com"
+      },
+      {
+        "firmName": "Khosla Ventures",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series D", "Series E"],
+        "totalEstimatedCheck": "Undisclosed",
+        "fundStageFocus": "Early Stage",
+        "profileUrl": "https://www.khoslaventures.com"
+      },
+      {
+        "firmName": "CVS Health Ventures",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series B"],
+        "totalEstimatedCheck": "Undisclosed",
+        "fundStageFocus": "Strategic",
+        "profileUrl": "https://cvshealth.com"
+      },
+      {
+        "firmName": "Mayo Clinic",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series B"],
+        "totalEstimatedCheck": "Undisclosed",
+        "fundStageFocus": "Strategic",
+        "profileUrl": "https://www.mayoclinic.org"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Series B (October 2023)",
+        "investors": [
+          { "name": "Spark Capital", "role": "Lead" },
+          { "name": "CVS Health Ventures", "role": "Participant" },
+          { "name": "Mayo Clinic", "role": "Participant" }
+        ]
+      },
+      {
+        "round": "Series D (February 2025)",
+        "investors": [
+          { "name": "Elad Gil (among others)", "role": "Lead" }
+        ]
+      },
+      {
+        "round": "Series E (June 2025)",
+        "investors": [
+          { "name": "Andreessen Horowitz", "role": "Lead" },
+          { "name": "Khosla Ventures", "role": "Participant" }
+        ]
+      }
+    ],
+    "notableAngels": [
+      "Elad Gil"
+    ],
+    "products": [
+      {
+        "name": "Ambient Notes",
+        "description": "Automatic clinical documentation from doctor-patient conversations",
+        "category": "consumer software",
+        "deploymentStatus": "live",
+        "longDescription": "The core product: a phone app that records the clinical conversation, then generates accurate, structured notes that flow into the EHR. Clinicians review and sign in seconds instead of hours — the product that ended charting burnout for thousands of physicians.",
+        "keySpecs": "Real-time transcription, structured clinical notes, EHR integration, ~$2,500/clinician/year",
+        "knownCustomers": ["150+ health systems"],
+        "differentiators": "Best-in-class note quality and the first official Epic integration"
+      },
+      {
+        "name": "Orders, Summaries & Care Intelligence",
+        "description": "From documentation to orders, after-visit summaries, and follow-ups",
+        "category": "software",
+        "deploymentStatus": "live",
+        "longDescription": "Expanding from notes to the full 'care intelligence' stack: generating orders, after-visit summaries, patient instructions, and follow-up plans from the same conversation — moving Abridge from documentation to clinical action.",
+        "keySpecs": "Order generation, after-visit summaries, care plans",
+        "knownCustomers": ["Health systems expanding Abridge usage"],
+        "differentiators": "Conversation-to-action pipeline at the point of care"
+      },
+      {
+        "name": "Abridge for Enterprises (EHR Deep Integration)",
+        "description": "Deep Epic and EHR workflow integration",
+        "category": "platform",
+        "deploymentStatus": "live",
+        "longDescription": "The enterprise surface: Abridge is the first AI scribe officially integrated into Epic, with deep EHR workflow integration that makes the product invisible-in-workflow — the moat that health systems cite when standardizing on Abridge.",
+        "keySpecs": "Epic integration, EHR workflow embedding, enterprise governance",
+        "knownCustomers": ["Epic-based health systems"],
+        "differentiators": "Official Epic integration — the industry's gold standard"
+      }
+    ],
+    "pricingModel": "Per-clinician annual subscription (~$2,500 per clinician per year) contracted at the health-system level, with expansion as usage grows from notes into orders and summaries. Enterprise SaaS economics with health-system-scale contracts.",
+    "integrationEcosystem": [
+      "Epic (official AI-scribe integration)",
+      "Other major EHRs",
+      "Health-system IT workflows",
+      "CVS and Mayo Clinic strategic partnerships",
+      "Clinical NLP and speech infrastructure"
+    ],
+    "techStack": [
+      {
+        "category": "Speech & Transcription",
+        "technologies": ["Real-time speech recognition", "Speaker diarization", "Medical vocabulary tuning"],
+        "plainEnglishExplanation": "Captures and separates who said what during a clinical visit."
+      },
+      {
+        "category": "Clinical AI",
+        "technologies": ["Clinical summarization models", "Structured note generation", "Order and care-plan extraction", "Evidence grounding"],
+        "plainEnglishExplanation": "Turns raw conversation into accurate clinical documentation and actions."
+      },
+      {
+        "category": "Platform",
+        "technologies": ["EHR integration (Epic)", "Clinician review workflow", "Privacy and compliance infrastructure"],
+        "plainEnglishExplanation": "The systems that put notes where doctors work and keep patient data safe."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Ambient Clinical Intelligence Stack",
+        "description": "Proprietary speech-to-clinical-documentation pipeline tuned for the point of conversation",
+        "category": "Healthcare AI",
+        "keySpecs": "Real-time ambient capture, structured clinical output, Epic integration",
+        "differentiators": "Doctor-first design, note quality, and the Epic seal of approval",
+        "plainEnglishExplanation": "An AI that listens to the visit and does the doctor's charting — accurately and in seconds."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Ambient speech-to-note pipeline",
+        "Clinical summarization and structuring models",
+        "Order and care-plan extraction",
+        "Epic-integrated workflow platform"
+      ],
+      "keyClaims": [
+        "First AI scribe officially integrated into Epic",
+        "150+ health systems deployed",
+        "$100M+ ARR by May 2025",
+        "$5.3B valuation (Series E, 2025)"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Ambient capture at the point of conversation",
+        "Clinical-grade note accuracy and structure",
+        "Conversation-to-action (orders, summaries, follow-ups)"
+      ],
+      "commerciallyPositioned": [
+        "Official Epic integration — unique moat",
+        "150+ health systems and Mayo/CVS backing",
+        "Revenue $60M → $100M ARR in 6 months",
+        "Valuation $200M → $5.3B in 20 months"
+      ]
+    },
+    "marketSize": {
+      "tam": "$100B+ by 2030 (US healthcare administrative burden and clinical AI, estimate)",
+      "sam": "$20-40B (ambient clinical documentation and care intelligence, estimate)",
+      "som": "$2-5B (near-term Abridge addressable segment, estimate)"
+    },
+    "marketDrivers": [
+      "Physician burnout and documentation burden crisis",
+      "Health-system AI adoption accelerating",
+      "Epic ecosystem standardization",
+      "AI trust breakthroughs in clinical settings",
+      "Value-based care demanding workflow efficiency"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Nuance (Microsoft) DAX",
+        "type": "direct",
+        "funding": "Microsoft ($19.7B acquisition)",
+        "headcount": "10,000+",
+        "keyDifferentiator": "Ambient AI bundled with Microsoft cloud",
+        "moatSummary": "Microsoft distribution and EHR relationships"
+      },
+      {
+        "name": "Ambience Healthcare",
+        "type": "direct",
+        "funding": "$70M+ raised",
+        "headcount": "~100",
+        "keyDifferentiator": "Ambient AI with specialty-depth focus",
+        "moatSummary": "Specialty-specific workflows"
+      },
+      {
+        "name": "Epic (native AI)",
+        "type": "indirect",
+        "funding": "Private (dominant EHR)",
+        "headcount": "10,000+",
+        "keyDifferentiator": "AI natively embedded in the EHR",
+        "moatSummary": "EHR distribution and data access"
+      },
+      {
+        "name": "OpenEvidence",
+        "type": "indirect",
+        "funding": "$12B valuation (2026)",
+        "headcount": "~200",
+        "keyDifferentiator": "Evidence-grounded clinical Q&A (decision support)",
+        "moatSummary": "Physician adoption (~40% of US MDs)"
+      },
+      {
+        "name": "Google Health / other ambient entrants",
+        "type": "indirect",
+        "funding": "Public (GOOGL)",
+        "headcount": "100,000+",
+        "keyDifferentiator": "Frontier models and health partnerships",
+        "moatSummary": "Model scale"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Competition",
+        "description": "Nuance/Microsoft, Ambience, Epic's native AI, and Google all chase ambient clinical AI",
+        "mitigation": "Epic official integration, doctor-first brand, and adoption lead (150+ systems)",
+        "severity": "high",
+        "confidence": "high"
+      },
+      {
+        "category": "EHR Dependency",
+        "description": "Deep Epic integration is a moat but also a dependency; Epic's own AI ambitions are a strategic risk",
+        "mitigation": "Multi-EHR support and care-intelligence expansion beyond documentation",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "Clinical Accuracy & Liability",
+        "description": "Note-generation errors carry clinical and liability risk",
+        "mitigation": "Clinician review workflow, evidence grounding, and rigorous validation",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "Health-System Budgets",
+        "description": "Per-clinician pricing faces budget-constrained health systems",
+        "mitigation": "ROI story (physician time savings) and expansion into care intelligence",
+        "severity": "medium",
+        "confidence": "medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "HIPAA and patient-data privacy",
+        "FDA oversight of clinical decision support (SaMD)",
+        "Medical device and AI software regulations",
+        "EU AI Act (medical AI obligations)"
+      ],
+      "oversightBodies": [
+        "HHS/OCR (HIPAA)",
+        "FDA (clinical software)",
+        "State medical boards",
+        "EU AI Office"
+      ],
+      "pendingLegislation": [
+        "FDA AI/ML-enabled software framework updates",
+        "Ambient AI documentation standards"
+      ],
+      "notes": "Abridge operates at the intersection of HIPAA privacy, clinical software oversight, and AI regulation. Its design — clinician review of generated notes, evidence-based documentation, and Epic-level security — is calibrated to regulatory expectations, and its official Epic integration implies compliance with the industry's most demanding security and workflow standards."
+    },
+    "leadership": [
+      {
+        "name": "Shiv Rao",
+        "title": "Co-Founder & CEO",
+        "initials": "SR",
+        "background": "Practicing cardiologist and health-tech leader; founded Abridge in 2018 to end clinician charting burnout",
+        "linkedInUrl": "https://www.linkedin.com/in/shivrao"
+      },
+      {
+        "name": "Zachary Lipton",
+        "title": "Co-Founder",
+        "initials": "ZL",
+        "background": "Carnegie Mellon ML professor; leads Abridge's research direction",
+        "linkedInUrl": "https://www.linkedin.com/in/zachary-lipton"
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Shiv Rao",
+        "title": "Co-Founder & CEO",
+        "affiliation": "Abridge",
+        "isInvestorSeat": false
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering & AI",
+        "percentage": "~50% (est.)"
+      },
+      {
+        "function": "Clinical & Product",
+        "percentage": "~15% (est.)"
+      },
+      {
+        "function": "GTM (Sales, Customer Success)",
+        "percentage": "~25% (est.)"
+      },
+      {
+        "function": "G&A",
+        "percentage": "~10% (est.)"
+      }
+    ],
+    "gtmMotion": "Health-system land-and-expand: win flagship systems (Mayo Clinic, CVS partnerships) with clinician-led adoption, then expand per-clinician usage from notes into orders and care intelligence. The Epic official integration makes Abridge the default recommendation for Epic-based systems — the single most important distribution advantage in the category.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Epic-Based Health Systems",
+        "tags": ["official integration", "ambient notes", "clinician adoption"]
+      },
+      {
+        "segment": "Health Systems (multi-EHR)",
+        "tags": ["documentation", "burnout reduction"]
+      },
+      {
+        "segment": "Physician Groups & Practices",
+        "tags": ["notes", "after-visit summaries"]
+      },
+      {
+        "segment": "Specialty Departments",
+        "tags": ["orders", "care plans", "specialty workflows"]
+      }
+    ],
+    "distributionChannels": [
+      "Direct health-system sales",
+      "Epic ecosystem and integration",
+      "Clinician word-of-mouth",
+      "Strategic partnerships (Mayo, CVS)",
+      "Industry conferences and evidence"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "6-18 months (health-system contracting)",
+      "dealSizeRange": "$100K-$5M+ per health system per year"
+    },
+    "knownCustomers": [
+      {
+        "name": "150+ Health Systems",
+        "description": "Health systems with Abridge deployed",
+        "isPublic": true
+      },
+      {
+        "name": "Mayo Clinic",
+        "description": "Strategic partner and early adopter",
+        "isPublic": true
+      },
+      {
+        "name": "CVS Health",
+        "description": "Strategic investor and health ecosystem partner",
+        "isPublic": true
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Epic",
+        "type": "Strategic Integration",
+        "description": "First official AI-scribe integration into Epic"
+      },
+      {
+        "partner": "Mayo Clinic",
+        "type": "Strategic / Investor",
+        "description": "Early adopter and investor"
+      },
+      {
+        "partner": "CVS Health Ventures",
+        "type": "Strategic / Investor",
+        "description": "Investor and ecosystem partner"
+      },
+      {
+        "partner": "Andreessen Horowitz",
+        "type": "Investor",
+        "description": "Led $300M Series E"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2018",
+        "event": "Company Founded",
+        "description": "Shiv Rao and Zachary Lipton found Abridge in Pittsburgh.",
+        "sourceUrl": "",
+        "category": "Founding"
+      },
+      {
+        "date": "2023-10",
+        "event": "Series B: $30M at $200M",
+        "description": "CVS Health Ventures and Mayo Clinic back the generative AI expansion.",
+        "sourceUrl": "https://www.fiercehealthcare.com/ai-and-machine-learning/cvs-mayo-clinic-spark-capital-back-abridges-30m-round-scale-generative-ai",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-02-17",
+        "event": "Series D: $250M at $2.75B",
+        "description": "Deployed in 100+ health systems at announcement.",
+        "sourceUrl": "https://www.abridge.com/press-release/series-d",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-05",
+        "event": "$100M ARR",
+        "description": "ARR hits $100M, up from $60M at end of 2024.",
+        "sourceUrl": "https://sacra.com/c/abridge/",
+        "category": "Milestone"
+      },
+      {
+        "date": "2025-06-23",
+        "event": "Series E: $300M at $5.3B",
+        "description": "Led by a16z with Khosla; 150+ health systems.",
+        "sourceUrl": "https://www.abridge.com/blog/series-e",
+        "category": "Funding"
+      },
+      {
+        "date": "2026",
+        "event": "Care Intelligence Expansion",
+        "description": "Orders, after-visit summaries, and follow-up products expand beyond documentation.",
+        "sourceUrl": "",
+        "category": "Product"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Abridge scores $300M series E, boosting valuation to $5.3B",
+        "source": "Fierce Healthcare",
+        "date": "2025-06-24",
+        "summary": "Backed by a16z and Khosla, four months after the Series D.",
+        "url": "https://www.fiercehealthcare.com/ai-and-machine-learning/ambient-ai-startup-abridge-scores-300m-series-e-backed-a16z-and-khosla",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Abridge hit $100M in ARR",
+        "source": "Sacra",
+        "date": "2025-05-01",
+        "summary": "ARR $100M in May 2025 from $60M at end of 2024; contracted ARR $117M.",
+        "url": "https://sacra.com/c/abridge/",
+        "categories": ["Revenue"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Abridge announces $300M series E investment led by a16z",
+        "source": "Abridge",
+        "date": "2025-06-23",
+        "summary": "Pioneering care intelligence at the point of conversation.",
+        "url": "https://www.abridge.com/blog/series-e",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Who Wins the U.S. Clinical AI Market? Abridge, Doximity...",
+        "source": "Kakao Ventures blog",
+        "date": "2026-03-13",
+        "summary": "Abridge became the first AI scribe officially integrated into Epic through a formal partnership.",
+        "url": "https://blog.kakao.vc/us-healthcare-ai-market-clinical-workflow",
+        "categories": ["Analysis"],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "$300M Series E at $5.3B led by a16z with Khosla (June 2025); 150+ health systems",
+        "sourceName": "Fierce Healthcare / Abridge",
+        "url": "https://www.abridge.com/blog/series-e",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "$100M ARR May 2025 from $60M end 2024; contracted ARR $117M Q1 2025; ~$2,500/clinician/year",
+        "sourceName": "Sacra",
+        "url": "https://sacra.com/c/abridge/",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "$250M Series D at $2.75B (Feb 2025); $30M at $200M (Oct 2023) with CVS and Mayo",
+        "sourceName": "Abridge / Fierce Healthcare",
+        "url": "https://www.abridge.com/press-release/series-d",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Founded 2018 by Shiv Rao (cardiologist) and Zachary Lipton (CMU); HQ Pittsburgh; first official Epic AI-scribe integration",
+        "sourceName": "Abridge / Kakao Ventures blog",
+        "url": "https://www.abridge.com",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      }
+    ],
+    "jobs": "https://www.abridge.com/careers"
+  }
+}

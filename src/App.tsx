@@ -2550,6 +2550,9 @@ export default function App() {
                 <a href="https://toolrain.com/item/startupwiki" target="_blank" rel="noopener noreferrer">
                   <img src="https://toolrain.com/badges/badge-listed-light.svg" alt="Listed on ToolRain" style={{ height: "60px", width: "auto" }} loading="lazy" />
                 </a>
+                <a target="_blank" href="https://goodaitools.com/ai/startupwiki">
+                  <img src="https://goodaitools.com/assets/images/badge.png" alt="Good AI Tools" height="54" loading="lazy" />
+                </a>
               </div>
               <div className="flex gap-6 text-[10px] font-mono text-gray-400">
                 <Link to="/about" className="hover:text-black hover:underline">About</Link>

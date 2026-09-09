@@ -1,0 +1,772 @@
+{
+  "id": "baseten",
+  "name": "Baseten",
+  "industry": "AI Infrastructure / Inference",
+  "tagline": "The inference and post-training platform powering the AI-native era",
+  "elevatorPitch": "Baseten is a San Francisco-based AI infrastructure company founded in 2019 by Tuhin Srivastava, Amir Haghighat, Philip Howes, and Pankaj Gupta that lets companies deploy, post-train, and serve open-weight AI models at production scale. It is one of the fastest-growing infrastructure companies in history: annualized revenue hit $600M by March 2026 (up ~1,900% year-over-year and from $200M in December 2025), inference volume grew 40x in a year, and the company raised a $1.5B Series F at a $13B valuation in June 2026 — its fourth fundraise in 18 months — with customers including Cursor, Notion, Harvey, HubSpot, and Decagon.",
+  "logoEmoji": "⚙️",
+  "websiteUrl": "https://www.baseten.co",
+  "foundedYear": "2019",
+  "location": "San Francisco, CA, United States",
+  "founders": [
+    "Tuhin Srivastava",
+    "Amir Haghighat",
+    "Philip Howes",
+    "Pankaj Gupta"
+  ],
+  "lastUpdated": "2026-09-08T00:00:00.000Z",
+  "schemaVersion": 1,
+  "profile": {
+    "header": {
+      "logo": "⚙️",
+      "name": "Baseten",
+      "tagline": "The inference and post-training platform for the AI-native era",
+      "foundedYear": "2019",
+      "hq": "San Francisco, CA, United States",
+      "employeeCount": "~250 (2026, est.)",
+      "website": "https://www.baseten.co",
+      "stage": "Late Stage VC (Series F)"
+    },
+    "theTake": "Baseten has become the default inference layer for the AI-native startup wave — Cursor, Notion, Lovable, Harvey, HubSpot, Decagon, and dozens more run their models on it. The company's bet is that open-weight models plus post-training (custom fine-tunes, RL environments, proprietary-data harnesses) let every company own its intelligence, and that inference is therefore the most important layer in the AI stack. That thesis has translated into extraordinary numbers: $600M annualized revenue by March 2026 (up ~1,900% YoY), 40x inference-volume growth in a year, and a $1.5B Series F at $13B — the fourth raise in 18 months. The bull case is the gravity of the AI-native customer base and a platform that embeds deeply into customers' training pipelines; the bear case is the brutal competitive arena (Together, Fireworks, vLLM-based clouds, and the hyperscalers) and the risk that inference commoditizes faster than any single layer can defend.",
+    "quickStats": [
+      {
+        "label": "Latest Valuation",
+        "value": "$13B (Series F, June 2026)",
+        "verified": true
+      },
+      {
+        "label": "Last Round",
+        "value": "$1.5B Series F",
+        "verified": true
+      },
+      {
+        "label": "Total Funding",
+        "value": "$2B+",
+        "verified": true
+      },
+      {
+        "label": "Annualized Revenue",
+        "value": "$600M (March 2026)",
+        "verified": true
+      },
+      {
+        "label": "Revenue Growth",
+        "value": "~1,900% YoY (2026)",
+        "verified": true
+      },
+      {
+        "label": "Founded",
+        "value": "2019",
+        "verified": true
+      },
+      {
+        "label": "HQ",
+        "value": "San Francisco",
+        "verified": true
+      }
+    ],
+    "about": "Baseten was founded in 2019 in San Francisco by Tuhin Srivastava (CEO), Amir Haghighat (CTO), Philip Howes (Chief Scientist), and Pankaj Gupta, all of whom had previously worked at companies like Uber and built ML systems at scale. Their founding insight: deploying and serving machine-learning models in production was still painfully hard — and as models grew, the serving layer would become the critical bottleneck for every AI product.\\n\\nBaseten built a serverless-style inference platform where companies deploy, scale, monitor, and now post-train models with minimal ops burden. The company rode the LLM wave with exceptional timing: as open-weight models (Llama, Mistral, DeepSeek, Qwen) became strong enough to rival closed APIs, enterprises and AI startups turned to Baseten to serve and customize them. Revenue exploded from roughly $30M annualized in early 2025 to $200M by December 2025 and $600M by March 2026 (Sacra), with inference volume growing 40x over the same stretch.\\n\\nThe company raised rapidly through 2025-2026: a $75M Series C (November 2024), a $150M Series D at a $2.15B valuation (September 2025, led by Bond), a $300M Series E at a $5B valuation (early 2026, co-led with CapitalG, IVP, NVIDIA, Altimeter, and Battery Ventures), and a landmark $1.5B Series F at a $13B valuation in June 2026 led by Altimeter, Conviction, and Spark Capital with Sands Capital, Wellington, Greylock, IVP, and others. Today Baseten's customer roster reads like a who's-who of AI-native companies — Cursor, Notion, Lovable, Harvey, HubSpot, OpenEvidence, Abridge, Decagon, Parallel — and it has become the reference infrastructure for the post-training + inference era.",
+    "latestSignal": [
+      {
+        "headline": "Baseten Raises $1.5B Series F at $13B Valuation",
+        "abstract": "Baseten's fourth fundraise in 18 months — led by Altimeter, Conviction, and Spark Capital — funds aggressive investment in compute, software, and talent for the inference era.",
+        "publisher": "Business Wire / Baseten",
+        "date": "2026-06-22",
+        "url": "https://www.baseten.co/blog/announcing-our-series-f/"
+      },
+      {
+        "headline": "Baseten hits $600M in annualized revenue",
+        "abstract": "Annualized revenue reached $600M in March 2026, up about 1,900% year-over-year and from $200M in December 2025 (Sacra).",
+        "publisher": "Sacra",
+        "date": "2026-03-01",
+        "url": "https://sacra.com/c/baseten/"
+      },
+      {
+        "headline": "Baseten raises $300M Series E at $5B valuation",
+        "abstract": "Co-led by CapitalG, IVP, NVIDIA, Altimeter, and Battery Ventures — just months after the $150M Series D at $2.15B.",
+        "publisher": "Baseten",
+        "date": "2026-02-01",
+        "url": "https://www.baseten.co/blog/announcing-our-series-e/"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2024-11-01",
+        "roundType": "Series C",
+        "amount": "$75M",
+        "leadInvestors": "IVP",
+        "valuationAtRound": "Undisclosed",
+        "sourceUrl": "https://www.baseten.co/blog/announcing-baseten-75m-series-c/"
+      },
+      {
+        "date": "2025-09-05",
+        "roundType": "Series D",
+        "amount": "$150M",
+        "leadInvestors": "Bond",
+        "valuationAtRound": "$2.15B",
+        "sourceUrl": "https://fortune.com/2025/09/05/exclusive-baseten-ai-inference-unicorn-raises-150-million-at-2-15-billion-valuation/"
+      },
+      {
+        "date": "2026-02-01",
+        "roundType": "Series E",
+        "amount": "$300M",
+        "leadInvestors": "CapitalG, IVP, NVIDIA, Altimeter, Battery Ventures",
+        "valuationAtRound": "$5B",
+        "sourceUrl": "https://www.baseten.co/blog/announcing-our-series-e/"
+      },
+      {
+        "date": "2026-06-22",
+        "roundType": "Series F",
+        "amount": "$1.5B",
+        "leadInvestors": "Altimeter Capital, Conviction Partners, Spark Capital",
+        "valuationAtRound": "$13B",
+        "sourceUrl": "https://www.baseten.co/blog/announcing-our-series-f/"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series D",
+        "valuation": "$2.15B",
+        "date": "2025-09-05"
+      },
+      {
+        "round": "Series E",
+        "valuation": "$5B",
+        "date": "2026-02-01"
+      },
+      {
+        "round": "Series F",
+        "valuation": "$13B",
+        "date": "2026-06-22"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "—",
+      "ltvCac": "—",
+      "paybackPeriod": "—",
+      "arr": "$600M annualized (March 2026); $200M (Dec 2025); ~$30M (early 2025)"
+    },
+    "revenueStatus": {
+      "text": "Baseten reached $600M in annualized revenue by March 2026 (Sacra), up ~1,900% year-over-year and from $200M in December 2025; revenue grew 20x over the prior year and inference volume grew 40x, per the company's Series F announcement.",
+      "sourced": true,
+      "source": "https://sacra.com/c/baseten/"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Altimeter Capital",
+        "tier": "Lead",
+        "notes": "Led $1.5B Series F (June 2026)"
+      },
+      {
+        "investor": "Conviction Partners",
+        "tier": "Lead",
+        "notes": "Co-led $1.5B Series F (June 2026)"
+      },
+      {
+        "investor": "Spark Capital",
+        "tier": "Lead",
+        "notes": "Co-led $1.5B Series F (June 2026)"
+      },
+      {
+        "investor": "IVP",
+        "tier": "Tier 1",
+        "notes": "Led Series C; participated in Series E and F"
+      },
+      {
+        "investor": "CapitalG",
+        "tier": "Tier 1",
+        "notes": "Co-led Series E; participated in Series D and F"
+      },
+      {
+        "investor": "NVIDIA",
+        "tier": "Tier 1",
+        "notes": "Investor in Series E and F"
+      },
+      {
+        "investor": "Bond",
+        "tier": "Tier 1",
+        "notes": "Led $150M Series D at $2.15B valuation (Sept 2025)"
+      },
+      {
+        "investor": "Greylock",
+        "tier": "Tier 1",
+        "notes": "Early investor; participated in Series F"
+      },
+      {
+        "investor": "Tuhin Srivastava",
+        "tier": "Founder",
+        "notes": "Co-Founder and CEO"
+      },
+      {
+        "investor": "Amir Haghighat",
+        "tier": "Founder",
+        "notes": "Co-Founder and CTO"
+      },
+      {
+        "investor": "Philip Howes",
+        "tier": "Founder",
+        "notes": "Co-Founder and Chief Scientist"
+      },
+      {
+        "investor": "Pankaj Gupta",
+        "tier": "Founder",
+        "notes": "Co-Founder"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Altimeter Capital",
+        "tier": "Lead",
+        "roundsParticipated": ["Series F"],
+        "totalEstimatedCheck": "$400M+ (led $1.5B round)",
+        "fundStageFocus": "Growth",
+        "profileUrl": "https://www.altimeter.com"
+      },
+      {
+        "firmName": "Conviction Partners",
+        "tier": "Lead",
+        "roundsParticipated": ["Series F"],
+        "totalEstimatedCheck": "Undisclosed",
+        "fundStageFocus": "Growth",
+        "profileUrl": "https://www.conviction.com"
+      },
+      {
+        "firmName": "Spark Capital",
+        "tier": "Lead",
+        "roundsParticipated": ["Series F"],
+        "totalEstimatedCheck": "Undisclosed",
+        "fundStageFocus": "Growth",
+        "profileUrl": "https://www.sparkcapital.com"
+      },
+      {
+        "firmName": "IVP",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series C", "Series E", "Series F"],
+        "totalEstimatedCheck": "$100M+",
+        "fundStageFocus": "Growth",
+        "profileUrl": "https://www.ivp.com"
+      },
+      {
+        "firmName": "CapitalG",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series D", "Series E", "Series F"],
+        "totalEstimatedCheck": "$100M+",
+        "fundStageFocus": "Growth",
+        "profileUrl": "https://www.capitalg.com"
+      },
+      {
+        "firmName": "NVIDIA",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series E", "Series F"],
+        "totalEstimatedCheck": "Undisclosed",
+        "fundStageFocus": "Strategic",
+        "profileUrl": "https://www.nvidia.com"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Series C (November 2024)",
+        "investors": [
+          { "name": "IVP", "role": "Lead" }
+        ]
+      },
+      {
+        "round": "Series D (September 2025)",
+        "investors": [
+          { "name": "Bond", "role": "Lead" },
+          { "name": "CapitalG", "role": "Participant" }
+        ]
+      },
+      {
+        "round": "Series E (Early 2026)",
+        "investors": [
+          { "name": "CapitalG", "role": "Lead" },
+          { "name": "IVP", "role": "Lead" },
+          { "name": "NVIDIA", "role": "Participant" },
+          { "name": "Altimeter", "role": "Participant" },
+          { "name": "Battery Ventures", "role": "Participant" }
+        ]
+      },
+      {
+        "round": "Series F (June 2026)",
+        "investors": [
+          { "name": "Altimeter Capital", "role": "Lead" },
+          { "name": "Conviction Partners", "role": "Lead" },
+          { "name": "Spark Capital", "role": "Lead" },
+          { "name": "Sands Capital", "role": "Co-Lead" },
+          { "name": "Wellington Management", "role": "Co-Lead" },
+          { "name": "Battery Ventures", "role": "Participant" },
+          { "name": "Greylock", "role": "Participant" },
+          { "name": "IVP", "role": "Participant" },
+          { "name": "Durable Capital", "role": "Participant" },
+          { "name": "D.E. Shaw Ventures", "role": "Participant" },
+          { "name": "Blackbird", "role": "Participant" },
+          { "name": "Verified Capital", "role": "Participant" },
+          { "name": "01A", "role": "Participant" }
+        ]
+      }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "Baseten Inference Platform",
+        "description": "Serverless-style platform to deploy, serve, and scale open-weight models in production",
+        "category": "platform",
+        "deploymentStatus": "live",
+        "longDescription": "The core product: deploy any open-weight or fine-tuned model and serve it with production-grade latency, reliability, and observability. Handles autoscaling, GPU utilization, and infrastructure complexity so teams treat model serving like a managed API. Used by AI-native companies (Cursor, Notion, Harvey, Decagon) where intelligence is core to the user experience.",
+        "keySpecs": "Serverless inference, autoscaling, low-latency serving, observability, multi-region",
+        "knownCustomers": ["Cursor", "Notion", "Lovable", "Harvey", "HubSpot", "OpenEvidence", "Abridge", "Decagon"],
+        "differentiators": "Production-grade reliability and velocity for open-weight serving at scale"
+      },
+      {
+        "name": "Baseten Post-Training",
+        "description": "Fine-tune, align, and optimize custom models on proprietary data",
+        "category": "platform",
+        "deploymentStatus": "live",
+        "longDescription": "Embedded researchers and engineers help customers post-train and optimize specialized models — fine-tuning, custom RL environments, evals, and domain-specific harnesses — so companies build durable advantage from their own data, judgment, and feedback loops. This is the strategic bet behind the company's growth: enterprises owning their intelligence.",
+        "keySpecs": "Fine-tuning, RL environments, evals, custom harnesses, embedded research team",
+        "knownCustomers": ["AI-native companies across verticals"],
+        "differentiators": "Deep model-customization expertise combined with the serving platform"
+      },
+      {
+        "name": "Baseten Truss",
+        "description": "Open-source framework for packaging and deploying ML models",
+        "category": "developer tools",
+        "deploymentStatus": "live",
+        "longDescription": "Baseten's open-source developer framework for defining, testing, and deploying models to the Baseten platform — the developer wedge that lets teams move from local experimentation to production serving without rewriting infrastructure.",
+        "keySpecs": "Python framework, local testing, one-command deploy, open source",
+        "knownCustomers": ["Developer community", "ML engineering teams"],
+        "differentiators": "Standard developer workflow on top of managed inference"
+      }
+    ],
+    "pricingModel": "Usage-based pricing on inference (compute, tokens, and GPU time) with enterprise contracts for committed usage, post-training services, and dedicated capacity. Revenue is consumption-driven and scales with customer model traffic.",
+    "integrationEcosystem": [
+      "Open-weight model ecosystem (Llama, Mistral, DeepSeek, Qwen, and fine-tunes)",
+      "Baseten Truss (open-source deployment framework)",
+      "Kubernetes and cloud infrastructure (AWS, GCP)",
+      "Observability and monitoring integrations",
+      "ML tooling (evaluation, data, and post-training stacks)"
+    ],
+    "techStack": [
+      {
+        "category": "Inference Engine",
+        "technologies": ["GPU orchestration", "Autoscaling inference", "Model optimization (quantization, speculative decoding)", "Low-latency serving runtimes"],
+        "plainEnglishExplanation": "Technology that runs AI models quickly and cheaply at scale, automatically allocating GPU capacity as traffic fluctuates."
+      },
+      {
+        "category": "Post-Training",
+        "technologies": ["Fine-tuning pipelines", "RL environments", "Evals and harnesses", "Custom data pipelines"],
+        "plainEnglishExplanation": "Systems that adapt general models to a customer's specific data and tasks."
+      },
+      {
+        "category": "Platform",
+        "technologies": ["Serverless architecture", "Truss (open-source SDK)", "Observability stack", "Multi-region deployment"],
+        "plainEnglishExplanation": "The managed platform that makes deploying models feel like calling an API."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Production Inference & Post-Training Stack",
+        "description": "Proprietary serving infrastructure and post-training services for open-weight models",
+        "category": "AI Infrastructure",
+        "keySpecs": "40x inference-volume growth in a year, $600M annualized revenue, deep model optimization",
+        "differentiators": "Platform trust from the AI-native leaderboard plus embedded post-training expertise",
+        "plainEnglishExplanation": "Baseten's secret sauce is making open AI models run as reliably and cheaply as the big closed APIs, then helping customers customize those models to their own business."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Scalable inference and serving platform",
+        "Post-training and model-optimization pipelines",
+        "Truss open-source deployment framework",
+        "Observability and GPU-efficiency tooling"
+      ],
+      "keyClaims": [
+        "$600M annualized revenue by March 2026 (up ~1,900% YoY)",
+        "40x inference-volume growth in one year",
+        "$13B valuation after $1.5B Series F (June 2026)",
+        "Inference layer for Cursor, Notion, Harvey, HubSpot, Decagon, and more"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Production-grade open-weight inference with frontier-level latency and reliability",
+        "Embedded post-training and RL expertise for enterprise model customization",
+        "40x inference-volume growth in a single year"
+      ],
+      "commerciallyPositioned": [
+        "Gravity of AI-native customers (Cursor, Notion, Harvey, HubSpot)",
+        "$600M annualized revenue with ~1,900% YoY growth",
+        "NVIDIA, CapitalG, IVP, Greylock, and growth-lead investor backing",
+        "The 'partner of choice' brand for the post-training + inference era"
+      ]
+    },
+    "marketSize": {
+      "tam": "$100B+ by 2030 (AI inference and model-serving market, estimate)",
+      "sam": "$30-50B (open-weight inference and post-training, estimate)",
+      "som": "$2-5B (near-term Baseten addressable segment, estimate)"
+    },
+    "marketDrivers": [
+      "Open-weight models becoming serious alternatives to closed APIs",
+      "Inference emerging as the most important layer in the AI stack",
+      "AI-native applications scaling usage across every vertical",
+      "Enterprises wanting to own their intelligence via post-training",
+      "Commoditization of raw training driving value to serving and customization"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Together AI",
+        "type": "direct",
+        "funding": "~$700M raised; $8.2B valuation (2026)",
+        "headcount": "~200",
+        "keyDifferentiator": "Open-source inference cloud with a research flavor",
+        "moatSummary": "Open-model ecosystem and scale"
+      },
+      {
+        "name": "Fireworks AI",
+        "type": "direct",
+        "funding": "~$150M raised; unicorn",
+        "headcount": "~150",
+        "keyDifferentiator": "High-throughput open-model inference",
+        "moatSummary": "Speed and cost per token"
+      },
+      {
+        "name": "Groq",
+        "type": "direct",
+        "funding": "~$1B+ raised",
+        "headcount": "~600",
+        "keyDifferentiator": "Ultra-low-latency inference on custom LPU silicon",
+        "moatSummary": "Hardware-level inference performance"
+      },
+      {
+        "name": "vLLM-based clouds & OSS",
+        "type": "direct",
+        "funding": "Open source / community",
+        "headcount": "—",
+        "keyDifferentiator": "Free open-source serving engines for self-hosting",
+        "moatSummary": "Cost and control, but no managed reliability"
+      },
+      {
+        "name": "Hyperscalers (AWS SageMaker, GCP Vertex)",
+        "type": "indirect",
+        "funding": "Public",
+        "headcount": "100,000+",
+        "keyDifferentiator": "Managed model serving inside the big clouds",
+        "moatSummary": "Distribution and bundling"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Competition",
+        "description": "Together, Fireworks, Groq, vLLM clouds, and hyperscalers all compete for inference workloads; pricing per token keeps falling",
+        "mitigation": "Deep customer relationships, post-training differentiation, and velocity (4 raises in 18 months)",
+        "severity": "high",
+        "confidence": "high"
+      },
+      {
+        "category": "Commoditization",
+        "description": "Inference margins compress as hardware and open software improve; the platform must keep adding value above raw serving",
+        "mitigation": "Own the post-training layer where switching costs are high",
+        "severity": "high",
+        "confidence": "medium"
+      },
+      {
+        "category": "Customer Concentration",
+        "description": "A handful of hyper-growth AI-native customers drive a large share of usage; their churn or in-housing would dent revenue",
+        "mitigation": "Broad roster (Cursor, Notion, Harvey, HubSpot, Decagon, Abridge, OpenEvidence) and expanding enterprise reach",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "Valuation",
+        "description": "At $13B, the valuation embeds sustained hyper-growth; any growth deceleration would pressure the multiple",
+        "mitigation": "Continue 20x-scale revenue growth and expand total addressable enterprise market",
+        "severity": "medium",
+        "confidence": "medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "AI model transparency and safety regulations (EU AI Act GPAI obligations)",
+        "Export controls on advanced AI compute and models",
+        "Data privacy laws (GDPR, CCPA) for customer data in training pipelines",
+        "National-security review of AI infrastructure deals"
+      ],
+      "oversightBodies": [
+        "EU AI Office",
+        "US Commerce Department (export controls)",
+        "CFIUS (foreign investment in AI infrastructure)"
+      ],
+      "pendingLegislation": [
+        "US federal AI framework and compute-reporting bills",
+        "EU AI Act implementation phases"
+      ],
+      "notes": "As infrastructure serving open-weight models, Baseten sits in the middle of AI regulation debates: its customers bear model-safety obligations, but the platform itself must support compliance (data controls, observability, model provenance) and navigate compute-focused policy such as export controls and compute-reporting requirements."
+    },
+    "leadership": [
+      {
+        "name": "Tuhin Srivastava",
+        "title": "Co-Founder & CEO",
+        "initials": "TS",
+        "background": "Co-founded Baseten in 2019; previously a software engineer at Uber; scaled the company to $600M annualized revenue and a $13B valuation",
+        "linkedInUrl": "https://www.linkedin.com/in/tuhinsrivastava"
+      },
+      {
+        "name": "Amir Haghighat",
+        "title": "Co-Founder & CTO",
+        "initials": "AH",
+        "background": "Co-founder and CTO; architect of Baseten's inference and post-training platform",
+        "linkedInUrl": "https://www.linkedin.com/in/amirhaghighat"
+      },
+      {
+        "name": "Philip Howes",
+        "title": "Co-Founder & Chief Scientist",
+        "initials": "PH",
+        "background": "Co-founder and Chief Scientist; leads model optimization and post-training research",
+        "linkedInUrl": "https://www.linkedin.com/in/philip-howes"
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Tuhin Srivastava",
+        "title": "Co-Founder & CEO",
+        "affiliation": "Baseten",
+        "isInvestorSeat": false
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering & Research",
+        "percentage": "~60% (est.)"
+      },
+      {
+        "function": "Post-Training & Customer Solutions",
+        "percentage": "~15% (est.)"
+      },
+      {
+        "function": "GTM (Sales, Marketing, Support)",
+        "percentage": "~15% (est.)"
+      },
+      {
+        "function": "G&A",
+        "percentage": "~10% (est.)"
+      }
+    ],
+    "gtmMotion": "Developer-led with a land-and-expand motion: engineers adopt the platform for one model, it becomes mission-critical infrastructure, and usage compounds as their products scale. Embedded post-training teams deepen accounts and raise switching costs. Demand is pulled by the AI-native wave itself — customers like Cursor and Harvey generate massive usage, making Baseten's growth a leveraged bet on the whole AI application boom.",
+    "targetCustomerSegments": [
+      {
+        "segment": "AI-Native Startups",
+        "tags": ["Cursor", "Lovable", "agents", "inference core to product"]
+      },
+      {
+        "segment": "Enterprise Software",
+        "tags": ["HubSpot", "Notion", "open-weight adoption", "post-training"]
+      },
+      {
+        "segment": "Vertical AI (Healthcare, Legal, Support)",
+        "tags": ["OpenEvidence", "Abridge", "Harvey", "Decagon", "regulated data"]
+      },
+      {
+        "segment": "ML Engineering Teams",
+        "tags": ["self-hosting alternatives", "cost optimization", "Truss"]
+      }
+    ],
+    "distributionChannels": [
+      "Developer community and open-source (Truss)",
+      "Direct enterprise sales",
+      "Word-of-mouth among AI-native founders",
+      "Cloud marketplaces and partnerships",
+      "Embedded post-training services"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Self-serve (instant); enterprise 1-6 months",
+      "dealSizeRange": "$1K-$50K/mo (startups); $100K-$5M+/yr (enterprise)"
+    },
+    "knownCustomers": [
+      {
+        "name": "Cursor",
+        "description": "AI code editor running model inference on Baseten",
+        "isPublic": true
+      },
+      {
+        "name": "Notion",
+        "description": "AI features across the workspace platform",
+        "isPublic": true
+      },
+      {
+        "name": "Harvey",
+        "description": "Legal AI running on Baseten",
+        "isPublic": true
+      },
+      {
+        "name": "HubSpot",
+        "description": "AI across the CRM and marketing suite",
+        "isPublic": true
+      },
+      {
+        "name": "Decagon",
+        "description": "Enterprise AI agents for customer support",
+        "isPublic": true
+      },
+      {
+        "name": "Lovable, OpenEvidence, Abridge, Parallel",
+        "description": "Additional AI-native companies named in the Series F announcement",
+        "isPublic": true
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "NVIDIA",
+        "type": "Strategic / Investor",
+        "description": "NVIDIA is an investor (Series E, F); deep GPU-level collaboration"
+      },
+      {
+        "partner": "CapitalG",
+        "type": "Investor",
+        "description": "Google's growth fund; co-led Series E"
+      },
+      {
+        "partner": "Cloud Providers (AWS, GCP)",
+        "type": "Infrastructure",
+        "description": "Runs on hyperscaler infrastructure across regions"
+      },
+      {
+        "partner": "Open-Weight Model Community",
+        "type": "Ecosystem",
+        "description": "Serves Llama, Mistral, DeepSeek, Qwen, and custom fine-tunes"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2019",
+        "event": "Company Founded",
+        "description": "Tuhin Srivastava, Amir Haghighat, Philip Howes, and Pankaj Gupta found Baseten in San Francisco.",
+        "sourceUrl": "",
+        "category": "Founding"
+      },
+      {
+        "date": "2024-11-01",
+        "event": "Series C: $75M",
+        "description": "Led by IVP to power mission-critical AI inference.",
+        "sourceUrl": "https://www.baseten.co/blog/announcing-baseten-75m-series-c/",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-09-05",
+        "event": "Series D: $150M at $2.15B",
+        "description": "Led by Bond; valuation nearly tripled (Fortune).",
+        "sourceUrl": "https://fortune.com/2025/09/05/exclusive-baseten-ai-inference-unicorn-raises-150-million-at-2-15-billion-valuation/",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-12",
+        "event": "$200M Annualized Revenue",
+        "description": "Annualized revenue reaches $200M (Sacra).",
+        "sourceUrl": "https://sacra.com/c/baseten/",
+        "category": "Milestone"
+      },
+      {
+        "date": "2026-02-01",
+        "event": "Series E: $300M at $5B",
+        "description": "Co-led by CapitalG, IVP, NVIDIA, Altimeter, and Battery Ventures.",
+        "sourceUrl": "https://www.baseten.co/blog/announcing-our-series-e/",
+        "category": "Funding"
+      },
+      {
+        "date": "2026-03",
+        "event": "$600M Annualized Revenue",
+        "description": "Annualized revenue hits $600M, up ~1,900% year-over-year (Sacra).",
+        "sourceUrl": "https://sacra.com/c/baseten/",
+        "category": "Milestone"
+      },
+      {
+        "date": "2026-06-22",
+        "event": "Series F: $1.5B at $13B",
+        "description": "Fourth fundraise in 18 months; led by Altimeter, Conviction, and Spark Capital with Sands, Wellington, Greylock, IVP, and others.",
+        "sourceUrl": "https://www.baseten.co/blog/announcing-our-series-f/",
+        "category": "Funding"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Baseten Raises $1.5B Series F at $13B Valuation",
+        "source": "Business Wire / Baseten",
+        "date": "2026-06-22",
+        "summary": "Fourth fundraise in 18 months; revenue grew 20x and inference volume 40x over the prior year.",
+        "url": "https://www.baseten.co/blog/announcing-our-series-f/",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Baseten hits $600M in annualized revenue",
+        "source": "Sacra",
+        "date": "2026-03-01",
+        "summary": "Annualized revenue up ~1,900% YoY, from $200M in December 2025.",
+        "url": "https://sacra.com/c/baseten/",
+        "categories": ["Revenue"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Baseten raises $300M Series E at $5B valuation",
+        "source": "Baseten",
+        "date": "2026-02-01",
+        "summary": "Co-led by CapitalG, IVP, NVIDIA, Altimeter, and Battery Ventures.",
+        "url": "https://www.baseten.co/blog/announcing-our-series-e/",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Baseten, AI inference unicorn, raises $150 million at $2.15 billion valuation",
+        "source": "Fortune",
+        "date": "2025-09-05",
+        "summary": "Led by Bond, nearly tripling Baseten's valuation.",
+        "url": "https://fortune.com/2025/09/05/exclusive-baseten-ai-inference-unicorn-raises-150-million-at-2-15-billion-valuation/",
+        "categories": ["Funding"],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "$1.5B Series F at $13B valuation, June 2026; revenue grew 20x, inference volume 40x; customers Cursor, Notion, Harvey, HubSpot, Decagon, etc.",
+        "sourceName": "Baseten (Series F announcement)",
+        "url": "https://www.baseten.co/blog/announcing-our-series-f/",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "$600M annualized revenue March 2026, up ~1,900% YoY and from $200M in December 2025",
+        "sourceName": "Sacra",
+        "url": "https://sacra.com/c/baseten/",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Series D of $150M at $2.15B led by Bond (Sept 2025)",
+        "sourceName": "Fortune",
+        "url": "https://fortune.com/2025/09/05/exclusive-baseten-ai-inference-unicorn-raises-150-million-at-2-15-billion-valuation/",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Founded 2019 in San Francisco by Tuhin Srivastava, Amir Haghighat, Philip Howes, Pankaj Gupta",
+        "sourceName": "Baseten / Greylock / Contrary",
+        "url": "https://greylock.com/portfolio/baseten/",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "$75M Series C led by IVP (Nov 2024)",
+        "sourceName": "Baseten",
+        "url": "https://www.baseten.co/blog/announcing-baseten-75m-series-c/",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      }
+    ],
+    "jobs": "https://www.baseten.co/careers/"
+  }
+}

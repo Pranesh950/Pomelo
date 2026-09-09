@@ -1,0 +1,782 @@
+{
+  "id": "suno",
+  "name": "Suno",
+  "industry": "Generative AI / Music",
+  "tagline": "AI music creation for everyone — generate studio-quality songs from a text prompt",
+  "elevatorPitch": "Suno is a Cambridge, Massachusetts-based AI music company founded in 2023 by four ex-Kensho (S&P Global) engineers — Mikey Shulman, Martin Camacho, Georg Kucsko, and Keenan Freyberg — that lets anyone create full songs with vocals, lyrics, and instrumentation from a simple text prompt. Since launching its product in December 2023, Suno has become the breakout consumer AI app in music: over 2 million paid subscribers, $300M+ in annual revenue by early 2026, and a $5.4B valuation following a $400M+ Series D in June 2026 — all while fighting high-profile copyright litigation from the major record labels.",
+  "logoEmoji": "🎵",
+  "websiteUrl": "https://suno.com",
+  "foundedYear": "2023",
+  "location": "Cambridge, MA, United States",
+  "founders": [
+    "Mikey Shulman",
+    "Martin Camacho",
+    "Georg Kucsko",
+    "Keenan Freyberg"
+  ],
+  "lastUpdated": "2026-09-08T00:00:00.000Z",
+  "schemaVersion": 1,
+  "profile": {
+    "header": {
+      "logo": "🎵",
+      "name": "Suno",
+      "tagline": "AI music creation for everyone",
+      "foundedYear": "2023",
+      "hq": "Cambridge, MA, United States",
+      "employeeCount": "~150 (2026, est.)",
+      "website": "https://suno.com",
+      "stage": "Late Stage VC (Series D)"
+    },
+    "theTake": "Suno turned AI music generation from a research demo into a mass-market consumer product — 2M+ paid subscribers, $300M+ in annual revenue, and a $5.4B valuation within roughly two years of launch. Its early lead in song quality (full tracks with vocals, not just instrumentals), viral consumer distribution, and relentless model iteration (v1 through v4.5) created a category-defining brand that record labels are now both suing and licensing. The central tension is existential: the same training-data disputes that threaten its cost base (the major-label lawsuit) also validate its reach — and the outcome of that legal fight, plus the rise of incumbents (Google, ByteDance, Meta) and rivals (Udio, ElevenLabs), will determine whether Suno owns the AI music category or merely pioneered it.",
+    "quickStats": [
+      {
+        "label": "Latest Valuation",
+        "value": "$5.4B",
+        "verified": true
+      },
+      {
+        "label": "Last Round",
+        "value": "$400M+ Series D",
+        "verified": true
+      },
+      {
+        "label": "Total Funding",
+        "value": "$775M+ (disclosed)",
+        "verified": true
+      },
+      {
+        "label": "Annual Revenue",
+        "value": "$300M+ (2026)",
+        "verified": true
+      },
+      {
+        "label": "Paid Subscribers",
+        "value": "2M+",
+        "verified": true
+      },
+      {
+        "label": "Founded",
+        "value": "2023",
+        "verified": true
+      },
+      {
+        "label": "Headcount",
+        "value": "~150 (est.)",
+        "verified": false
+      },
+      {
+        "label": "Songs Created",
+        "value": "Hundreds of millions",
+        "verified": false
+      }
+    ],
+    "about": "Suno is an AI music generation company founded in April 2023 in Cambridge, Massachusetts, by four engineers who previously worked together at Kensho, the AI subsidiary of S&P Global: Mikey Shulman (CEO), Martin Camacho (President), Georg Kucsko, and Keenan Freyberg. The founding team's original project was an audio LLM for financial transcripts; they pivoted when they realized the same technology could let anyone make music. Suno launched publicly in December 2023 and went viral, growing from a Discord bot to one of the fastest-growing consumer AI products ever.\n\nThe platform lets users generate complete songs — lyrics, vocals, instrumentation, and production — from text prompts, with the latest v4.5 model delivering dramatically improved audio quality, intelligibility, and stylistic control. Music is created and shared on the web and mobile apps, with free and paid tiers (Pro and Premier) and an API for commercial integration. By early 2026 Suno reported over 2 million paid subscribers and more than $300 million in annual revenue, up from roughly $200M at its November 2025 Series C and $500M valuation at its May 2024 Series B.\n\nFunding totals more than $775M in disclosed equity, capped by a $400M+ Series D in June 2026 at a $5.4B post-money valuation led by Bond Capital. Suno's explosive growth has collided with the music industry: the RIAA sued Suno (alongside Udio) in June 2024 on behalf of Sony, Universal, and Warner for alleged copyright infringement in model training; Warner Music settled with Suno in November 2025, Universal settled with Udio, and litigation with Sony and a 2026 class action from artists like Jason Isbell continues, alongside a landmark German court ruling against Suno in August 2026.",
+    "latestSignal": [
+      {
+        "headline": "AI Music Startup Suno Raises Capital at $5.4 Billion Valuation",
+        "abstract": "Suno raised over $400 million at a $5.4 billion post-money valuation, led by Bond Capital, continuing its rapid climb from a $500M valuation in May 2024.",
+        "publisher": "Bloomberg",
+        "date": "2026-06-03",
+        "url": "https://www.bloomberg.com/news/articles/2026-06-03/ai-music-startup-suno-raises-capital-at-5-4-billion-valuation"
+      },
+      {
+        "headline": "AI Music Platform Suno Reaches 2 Million Subscribers — As Industry Backlash Grows",
+        "abstract": "Suno surpassed 2 million paid subscribers and $300 million in annual revenue, even as copyright litigation with the record industry continued.",
+        "publisher": "Forbes",
+        "date": "2026-02-26",
+        "url": "https://www.forbes.com/sites/conormurray/2026/02/26/ai-music-platform-suno-reaches-2-million-subscribers-as-industry-backlash-grows/"
+      },
+      {
+        "headline": "Suno Raises $250M at a $2.45B Valuation",
+        "abstract": "Suno announced a $250M Series C led by Menlo Ventures with participation from NVentures (NVIDIA), on ~$200M of revenue and 1M paid subscribers.",
+        "publisher": "Suno Blog",
+        "date": "2025-11-19",
+        "url": "https://suno.com/blog/series-c-announcement"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2024-04-01",
+        "roundType": "Seed",
+        "amount": "$10M",
+        "leadInvestors": "Andreessen Horowitz",
+        "valuationAtRound": "Undisclosed",
+        "sourceUrl": "https://research.contrary.com/company/suno"
+      },
+      {
+        "date": "2024-05-21",
+        "roundType": "Series B",
+        "amount": "$125M",
+        "leadInvestors": "Lightspeed Venture Partners",
+        "valuationAtRound": "$500M",
+        "sourceUrl": "https://www.waterandmusic.com/suno-funding-historic-shift-music-tech-investment/"
+      },
+      {
+        "date": "2025-11-19",
+        "roundType": "Series C",
+        "amount": "$250M",
+        "leadInvestors": "Menlo Ventures",
+        "valuationAtRound": "$2.45B",
+        "sourceUrl": "https://suno.com/blog/series-c-announcement"
+      },
+      {
+        "date": "2026-06-03",
+        "roundType": "Series D",
+        "amount": "$400M+",
+        "leadInvestors": "Bond Capital",
+        "valuationAtRound": "$5.4B",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-06-03/ai-music-startup-suno-raises-capital-at-5-4-billion-valuation"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series B",
+        "valuation": "$500M",
+        "date": "2024-05-21"
+      },
+      {
+        "round": "Series C",
+        "valuation": "$2.45B",
+        "date": "2025-11-19"
+      },
+      {
+        "round": "Series D",
+        "valuation": "$5.4B",
+        "date": "2026-06-03"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "—",
+      "ltvCac": "—",
+      "paybackPeriod": "—",
+      "arr": "$300M+ (2026, per Forbes)"
+    },
+    "revenueStatus": {
+      "text": "Surpassed $300M in annual revenue with 2M+ paid subscribers by February 2026 (Forbes). Revenue was ~$200M at the November 2025 Series C (Suno/StartupRiders). Reports cite cash-flow break-even ambitions for 2026 with low burn relative to revenue.",
+      "sourced": true,
+      "source": "https://www.forbes.com/sites/conormurray/2026/02/26/ai-music-platform-suno-reaches-2-million-subscribers-as-industry-backlash-grows/"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Bond Capital",
+        "tier": "Lead",
+        "notes": "Led $400M+ Series D at $5.4B valuation (June 2026)"
+      },
+      {
+        "investor": "Menlo Ventures",
+        "tier": "Lead",
+        "notes": "Led $250M Series C at $2.45B valuation (Nov 2025)"
+      },
+      {
+        "investor": "Lightspeed Venture Partners",
+        "tier": "Lead",
+        "notes": "Led $125M Series B at $500M valuation (May 2024)"
+      },
+      {
+        "investor": "Andreessen Horowitz",
+        "tier": "Tier 1",
+        "notes": "Led $10M seed round"
+      },
+      {
+        "investor": "NVentures (NVIDIA)",
+        "tier": "Strategic",
+        "notes": "Participated in Series C (Nov 2025)"
+      },
+      {
+        "investor": "Nat Friedman",
+        "tier": "Angel",
+        "notes": "Angel investor (former GitHub CEO); participated in Series B"
+      },
+      {
+        "investor": "Daniel Gross",
+        "tier": "Angel",
+        "notes": "Angel investor (AI investor, ex-Apple/YC); participated in Series B"
+      },
+      {
+        "investor": "Matrix Partners",
+        "tier": "Tier 2",
+        "notes": "Participated in Series B"
+      },
+      {
+        "investor": "Founder Collective",
+        "tier": "Tier 2",
+        "notes": "Participated in Series B"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Bond Capital",
+        "tier": "Lead",
+        "roundsParticipated": ["Series D"],
+        "totalEstimatedCheck": "$100M+ (led $400M+ round)",
+        "fundStageFocus": "Growth / Late Stage",
+        "profileUrl": "https://bondcap.com"
+      },
+      {
+        "firmName": "Menlo Ventures",
+        "tier": "Lead",
+        "roundsParticipated": ["Series C"],
+        "totalEstimatedCheck": "$100M+ (led $250M round)",
+        "fundStageFocus": "Early to Growth",
+        "profileUrl": "https://www.menlovc.com"
+      },
+      {
+        "firmName": "Lightspeed Venture Partners",
+        "tier": "Lead",
+        "roundsParticipated": ["Series B"],
+        "totalEstimatedCheck": "$50M+ (led $125M round)",
+        "fundStageFocus": "Early to Growth",
+        "profileUrl": "https://lsvp.com"
+      },
+      {
+        "firmName": "Andreessen Horowitz",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Seed"],
+        "totalEstimatedCheck": "$10M (led seed)",
+        "fundStageFocus": "Early Stage",
+        "profileUrl": "https://a16z.com"
+      },
+      {
+        "firmName": "NVentures (NVIDIA)",
+        "tier": "Strategic",
+        "roundsParticipated": ["Series C"],
+        "totalEstimatedCheck": "Undisclosed",
+        "fundStageFocus": "Strategic / Corporate",
+        "profileUrl": "https://www.nvidia.com"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Seed (2024)",
+        "investors": [
+          { "name": "Andreessen Horowitz", "role": "Lead" }
+        ]
+      },
+      {
+        "round": "Series B (May 2024)",
+        "investors": [
+          { "name": "Lightspeed Venture Partners", "role": "Lead" },
+          { "name": "Nat Friedman", "role": "Angel" },
+          { "name": "Daniel Gross", "role": "Angel" },
+          { "name": "Matrix Partners", "role": "Participant" },
+          { "name": "Founder Collective", "role": "Participant" }
+        ]
+      },
+      {
+        "round": "Series C (November 2025)",
+        "investors": [
+          { "name": "Menlo Ventures", "role": "Lead" },
+          { "name": "NVentures (NVIDIA)", "role": "Strategic" }
+        ]
+      },
+      {
+        "round": "Series D (June 2026)",
+        "investors": [
+          { "name": "Bond Capital", "role": "Lead" }
+        ]
+      }
+    ],
+    "notableAngels": [
+      {
+        "name": "Nat Friedman",
+        "background": "Former CEO of GitHub; prolific AI angel investor (Cerebras, Mistral, Perplexity)",
+        "linkedInUrl": "https://www.linkedin.com/in/natfriedman"
+      },
+      {
+        "name": "Daniel Gross",
+        "background": "AI investor and entrepreneur; former YC AI lead, Apple director of AI; angel in Suno's Series B",
+        "linkedInUrl": "https://www.linkedin.com/in/danielgross"
+      }
+    ],
+    "products": [
+      {
+        "name": "Suno Web & Mobile Apps",
+        "description": "Consumer platform for generating, editing, and sharing AI songs from text prompts",
+        "category": "consumer software",
+        "deploymentStatus": "live",
+        "longDescription": "The core Suno experience on web, iOS, and Android: users describe a song (style, mood, topic, or reference), and Suno generates complete tracks with lyrics, vocals, and instrumentation. Includes an Explore feed for community tracks, persona and cover-song tools, and Pro/Premier subscription tiers for faster generation, commercial use, and higher volumes.",
+        "keySpecs": "Text-to-song generation, full vocals + instrumentation, editing tools, social feed, mobile apps",
+        "knownCustomers": ["2M+ paid subscribers", "Tens of millions of registered users"],
+        "differentiators": "Best-in-class song quality with coherent vocals and lyrics; the category's strongest consumer brand"
+      },
+      {
+        "name": "Suno v4.5 Model",
+        "description": "Latest generation of Suno's audio model with major improvements in fidelity, intelligibility, and control",
+        "category": "model",
+        "deploymentStatus": "live",
+        "longDescription": "Released November 2025 alongside the Series C, v4.5 delivers markedly cleaner vocals, better lyric intelligibility, stronger adherence to style prompts, and improved long-form structure. It is the engine behind the consumer apps and the API.",
+        "keySpecs": "Higher audio fidelity, clearer vocals, better prompt adherence, improved song structure",
+        "knownCustomers": ["All Suno users and API partners"],
+        "differentiators": "Iterated rapidly from v1 to v4.5 in under two years — a pace that kept Suno ahead of open-source and rival models"
+      },
+      {
+        "name": "Suno API",
+        "description": "Commercial API for integrating AI music generation into third-party products",
+        "category": "developer platform",
+        "deploymentStatus": "live",
+        "longDescription": "Lets developers and companies generate music programmatically for apps, games, advertising, and content tools, with usage-based pricing and commercial-use rights. Extends Suno beyond its consumer surface into B2B distribution.",
+        "keySpecs": "REST API, usage-based pricing, commercial rights, partner integrations",
+        "knownCustomers": ["Third-party apps and content platforms"],
+        "differentiators": "One of the first commercial-grade AI music APIs at scale"
+      }
+    ],
+    "pricingModel": "Freemium consumer subscription: free tier for limited daily generations; Pro and Premier paid tiers (roughly $10 and $30/month) for unlimited or higher-volume generation, faster speeds, and commercial-use rights. API is usage-based. Suno also earns from partnerships and licensing as the legal landscape resolves.",
+    "integrationEcosystem": [
+      "Suno web app",
+      "iOS and Android apps",
+      "Suno API (REST)",
+      "Discord (original distribution)",
+      "Music distribution partners (emerging licensing deals)"
+    ],
+    "techStack": [
+      {
+        "category": "Audio Generation",
+        "technologies": ["Proprietary text-to-audio diffusion/transformer models", "Vocals + lyrics synthesis", "Music understanding models", "Audio tokenization"],
+        "plainEnglishExplanation": "Suno's core models turn text prompts into complete musical compositions, generating vocals, melody, harmony, and production in one pass — a much harder problem than instrumentals-only generation."
+      },
+      {
+        "category": "Inference & Scaling",
+        "technologies": ["Large-scale GPU inference", "Low-latency serving pipeline", "Content moderation and safety filters"],
+        "plainEnglishExplanation": "Generating full songs is compute-heavy; Suno operates a large-scale inference stack to serve millions of generations daily with safety guardrails."
+      },
+      {
+        "category": "Product & Distribution",
+        "technologies": ["Web (React) and native mobile apps", "Social/community feed", "API platform"],
+        "plainEnglishExplanation": "A polished consumer product layer on top of the models, including a viral share loop that drives growth."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Suno Text-to-Song Models (v1–v4.5)",
+        "description": "Proprietary generative audio models that create full songs with vocals, lyrics, and instrumentation from text prompts",
+        "category": "Generative Audio",
+        "keySpecs": "Full-track generation with vocals, coherent lyrics, style control, multi-language support",
+        "differentiators": "Vocal quality and song coherence that remain best-in-class versus open-source (MusicGen, Stable Audio) and rival commercial models",
+        "plainEnglishExplanation": "Unlike tools that generate instrumentals or short clips, Suno's model produces complete, listenable songs — vocals, lyrics, and arrangement — from a sentence."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Suno text-to-song generation models (v4.5)",
+        "Lyrics + vocals synthesis pipeline",
+        "Scale inference and serving infrastructure",
+        "Content safety and copyright guardrails"
+      ],
+      "keyClaims": [
+        "2M+ paid subscribers and $300M+ annual revenue by early 2026",
+        "Full songs with vocals from text — category-defining capability",
+        "Model iterations v1 → v4.5 in under two years",
+        "Fastest-growing consumer AI music product on record"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Full-song generation with coherent vocals, lyrics, and production in a single pass",
+        "Rapid model iteration cadence (v1 to v4.5 in under two years)",
+        "Scale serving pipeline for millions of daily generations"
+      ],
+      "commerciallyPositioned": [
+        "Category-defining consumer brand and viral distribution",
+        "2M+ paid subscribers and $300M+ ARR in ~2 years",
+        "Early-mover advantage and deep-pocketed backers (a16z, Lightspeed, Menlo, Bond, NVIDIA)",
+        "Commercial API extending into B2B"
+      ]
+    },
+    "marketSize": {
+      "tam": "$40B+ (global recorded music + music creation markets, estimate)",
+      "sam": "$8-10B (AI-assisted music creation and generation, estimate)",
+      "som": "$500M-1B (current consumer subscription reach, estimate)"
+    },
+    "marketDrivers": [
+      "Generative AI reaching audio — music is the next content category after text and image",
+      "Consumer demand for creator tools that lower the barrier to making music",
+      "Declining cost of audio generation inference",
+      "Record-label licensing settlements opening commercial pathways",
+      "Competition from big tech (Google, ByteDance, Meta) validating the category"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Udio",
+        "type": "direct",
+        "funding": "~$10M (a16z-backed)",
+        "headcount": "<50",
+        "keyDifferentiator": "High-quality AI music generation; settled with Universal (Oct 2025) and Warner (Nov 2025)",
+        "moatSummary": "Strong model quality but smaller consumer footprint and fewer resources"
+      },
+      {
+        "name": "ByteDance (Dreamina / Seed Music)",
+        "type": "direct",
+        "funding": "Public (private parent)",
+        "headcount": "100,000+",
+        "keyDifferentiator": "Music generation integrated into a massive consumer ecosystem",
+        "moatSummary": "Distribution at billion-user scale, but fewer dedicated music creators"
+      },
+      {
+        "name": "Google (MusicFX / Lyria)",
+        "type": "direct",
+        "funding": "Public (GOOGL)",
+        "headcount": "100,000+",
+        "keyDifferentiator": "DeepMind-built music models with research leadership",
+        "moatSummary": "Compute and research scale, but consumer product execution historically weaker"
+      },
+      {
+        "name": "Meta (MusicGen)",
+        "type": "indirect",
+        "funding": "Public (META)",
+        "headcount": "70,000+",
+        "keyDifferentiator": "Open-source music generation models",
+        "moatSummary": "Open-weights ecosystem, but no dedicated commercial music product"
+      },
+      {
+        "name": "ElevenLabs",
+        "type": "indirect",
+        "funding": "~$180M",
+        "headcount": "~200",
+        "keyDifferentiator": "Voice and audio AI leader expanding into music",
+        "moatSummary": "Best-in-class voice models and growing audio platform"
+      },
+      {
+        "name": "Stability AI (Stable Audio)",
+        "type": "indirect",
+        "funding": "~$125M+",
+        "headcount": "~100",
+        "keyDifferentiator": "Open audio models for music and sound",
+        "moatSummary": "Open model availability, but limited consumer product"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Legal / Copyright",
+        "description": "RIAA and major-label litigation (Sony ongoing; Warner settled Nov 2025) and artist class actions (Jason Isbell et al., Sept 2026) threaten the training-data model; a Munich court ruled against Suno in August 2026",
+        "mitigation": "Pursue settlements and licensing deals (Warner precedent); defend fair-use arguments; structure commercial licenses as the legal path resolves",
+        "severity": "high",
+        "confidence": "high"
+      },
+      {
+        "category": "Competition",
+        "description": "Big tech (Google, ByteDance, Meta) and rivals (Udio, ElevenLabs) are entering AI music with massive distribution or research scale",
+        "mitigation": "Maintain model-quality lead, deepen consumer brand and community, and extend into B2B via API and licensing",
+        "severity": "high",
+        "confidence": "medium"
+      },
+      {
+        "category": "Valuation",
+        "description": "At $5.4B on ~$300M revenue with unresolved legal exposure, the valuation embeds high growth expectations",
+        "mitigation": "Grow revenue and subscriber base; convert legal uncertainty into licensed revenue streams",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "Compute Costs",
+        "description": "Audio generation inference is compute-intensive; gross margins depend on continued efficiency gains",
+        "mitigation": "Model optimization, distillation, and hardware partnerships (NVentures investment)",
+        "severity": "medium",
+        "confidence": "medium"
+      },
+      {
+        "category": "Content & Artist Relations",
+        "description": "Artist backlash (voice imitation, identity use) risks brand damage and additional litigation",
+        "mitigation": "Opt-out tools, artist collaboration programs, and licensing agreements",
+        "severity": "medium",
+        "confidence": "medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "U.S. Copyright Act (fair use and training-data disputes)",
+        "DMCA (safe harbor and takedown obligations)",
+        "EU AI Act (training-data transparency for foundation models)",
+        "German copyright law (GEMA ruling, Aug 2026)"
+      ],
+      "oversightBodies": [
+        "U.S. Copyright Office (AI and copyright guidance)",
+        "RIAA / record labels (litigants)",
+        "GEMA (Germany)",
+        "EU AI Office"
+      ],
+      "pendingLegislation": [
+        "U.S. NO FAKES Act and federal right-of-publicity bills",
+        "EU AI Act foundation-model obligations",
+        "Ongoing label litigation outcomes"
+      ],
+      "notes": "Suno sits at the center of the most consequential copyright fight in generative AI. The resolution of the label lawsuits will set industry precedent for training-data licensing. Settlements with Warner (Nov 2025) suggest a licensing path forward, while the GEMA ruling and artist class actions show continued legal risk. The company argues its model learns patterns rather than copying, a fair-use position the courts are actively testing."
+    },
+    "leadership": [
+      {
+        "name": "Mikey Shulman",
+        "title": "Co-Founder & CEO",
+        "initials": "MS",
+        "background": "Formerly head of machine learning at Kensho (S&P Global); co-founded Suno in 2023 after building audio LLM technology for financial transcripts",
+        "linkedInUrl": "https://www.linkedin.com/in/mikey-shulman"
+      },
+      {
+        "name": "Martin Camacho",
+        "title": "Co-Founder & President",
+        "initials": "MC",
+        "background": "Former Kensho engineer; co-founder of Suno focused on product and business operations",
+        "linkedInUrl": "https://www.linkedin.com/in/martin-camacho"
+      },
+      {
+        "name": "Georg Kucsko",
+        "title": "Co-Founder",
+        "initials": "GK",
+        "background": "Former Kensho engineer; co-founder driving audio model development",
+        "linkedInUrl": "https://www.linkedin.com/in/georg-kucsko"
+      },
+      {
+        "name": "Keenan Freyberg",
+        "title": "Co-Founder",
+        "initials": "KF",
+        "background": "Former Kensho engineer; co-founder working on model and product infrastructure",
+        "linkedInUrl": "https://www.linkedin.com/in/keenan-freyberg"
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Mikey Shulman",
+        "title": "Co-Founder & CEO",
+        "affiliation": "Suno",
+        "isInvestorSeat": false
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Research & Engineering",
+        "percentage": "~55% (est.)"
+      },
+      {
+        "function": "Product, Design & Community",
+        "percentage": "~20% (est.)"
+      },
+      {
+        "function": "GTM, Legal & Operations",
+        "percentage": "~25% (est.)"
+      }
+    ],
+    "gtmMotion": "Consumer product-led growth: free tier generates viral shareable songs, converting users to Pro/Premier subscriptions via usage limits and commercial rights. Growth compounds through the Explore feed and social sharing of generated tracks. Suno complements consumer distribution with a commercial API and is positioning for licensing deals with labels and platforms as litigation resolves — converting the legal fight into a revenue channel.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Consumer Creators",
+        "tags": ["hobbyist musicians", "content creators", "songwriters", "viral sharing"]
+      },
+      {
+        "segment": "Content & Social Platforms",
+        "tags": ["background music", "licensing", "creator economy", "API"]
+      },
+      {
+        "segment": "Advertisers & Brands",
+        "tags": ["custom jingles", "campaign music", "rapid iteration"]
+      },
+      {
+        "segment": "Game & App Developers",
+        "tags": ["soundtracks", "procedural audio", "API integration"]
+      }
+    ],
+    "distributionChannels": [
+      "Suno web app",
+      "iOS and Android apps",
+      "Suno API",
+      "Social sharing and Explore feed (viral loop)",
+      "Discord (original launch channel)"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Instant (consumer self-serve); 1-3 months (API/enterprise)",
+      "dealSizeRange": "$10-$30/month (consumer); $10K-$500K+/yr (API and licensing)"
+    },
+    "knownCustomers": [
+      {
+        "name": "Consumer Subscribers (2M+)",
+        "description": "Paid Pro and Premier subscribers generating music for personal and commercial use",
+        "isPublic": true
+      },
+      {
+        "name": "Warner Music Group",
+        "description": "Settled copyright litigation with Suno in November 2025, establishing a licensing relationship",
+        "isPublic": true
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Warner Music Group",
+        "type": "Licensing",
+        "description": "November 2025 settlement resolving copyright litigation and establishing a commercial licensing relationship"
+      },
+      {
+        "partner": "NVIDIA (NVentures)",
+        "type": "Strategic Investor",
+        "description": "Strategic investment and compute partnership via NVentures participation in Series C"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2023-04",
+        "event": "Company Founded",
+        "description": "Mikey Shulman, Martin Camacho, Georg Kucsko, and Keenan Freyberg found Suno in Cambridge, MA, pivoting from an audio LLM for financial transcripts to AI music.",
+        "sourceUrl": "https://research.contrary.com/company/suno",
+        "category": "Founding"
+      },
+      {
+        "date": "2023-12",
+        "event": "Public Launch",
+        "description": "Suno launches publicly, going viral from its Discord bot origins.",
+        "sourceUrl": "",
+        "category": "Product"
+      },
+      {
+        "date": "2024-05-21",
+        "event": "Series B: $125M at $500M",
+        "description": "Largest round in music-tech history at the time, led by Lightspeed with angels Nat Friedman and Daniel Gross.",
+        "sourceUrl": "https://www.waterandmusic.com/suno-funding-historic-shift-music-tech-investment/",
+        "category": "Funding"
+      },
+      {
+        "date": "2024-06-24",
+        "event": "RIAA Lawsuit Filed",
+        "description": "Sony, Universal, and Warner sue Suno and Udio for alleged copyright infringement in training data.",
+        "sourceUrl": "",
+        "category": "Legal"
+      },
+      {
+        "date": "2025-11-19",
+        "event": "Series C: $250M at $2.45B + v4.5",
+        "description": "Led by Menlo Ventures with NVentures; ~$200M revenue and 1M paid subscribers; v4.5 model released.",
+        "sourceUrl": "https://suno.com/blog/series-c-announcement",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-11-25",
+        "event": "Warner Music Settlement",
+        "description": "Warner Music Group settles with Suno, establishing a licensing path amid ongoing label litigation.",
+        "sourceUrl": "",
+        "category": "Legal"
+      },
+      {
+        "date": "2026-02-26",
+        "event": "2M Subscribers / $300M Revenue",
+        "description": "Suno reports 2M+ paid subscribers and $300M+ annual revenue.",
+        "sourceUrl": "https://www.forbes.com/sites/conormurray/2026/02/26/ai-music-platform-suno-reaches-2-million-subscribers-as-industry-backlash-grows/",
+        "category": "Milestone"
+      },
+      {
+        "date": "2026-06-03",
+        "event": "Series D: $400M+ at $5.4B",
+        "description": "Led by Bond Capital, more than doubling Suno's valuation from the November 2025 round.",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2026-06-03/ai-music-startup-suno-raises-capital-at-5-4-billion-valuation",
+        "category": "Funding"
+      },
+      {
+        "date": "2026-08",
+        "event": "GEMA Court Ruling",
+        "description": "A Munich court rules against Suno in a landmark copyright case brought by German rights organization GEMA.",
+        "sourceUrl": "",
+        "category": "Legal"
+      }
+    ],
+    "news": [
+      {
+        "headline": "AI Music Startup Suno Raises Capital at $5.4 Billion Valuation",
+        "source": "Bloomberg",
+        "date": "2026-06-03",
+        "summary": "Suno raised over $400M at a $5.4B post-money valuation led by Bond Capital.",
+        "url": "https://www.bloomberg.com/news/articles/2026-06-03/ai-music-startup-suno-raises-capital-at-5-4-billion-valuation",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "AI Music Platform Suno Reaches 2 Million Subscribers — As Industry Backlash Grows",
+        "source": "Forbes",
+        "date": "2026-02-26",
+        "summary": "Suno surpassed 2M paid subscribers and $300M in annual revenue amid ongoing industry backlash.",
+        "url": "https://www.forbes.com/sites/conormurray/2026/02/26/ai-music-platform-suno-reaches-2-million-subscribers-as-industry-backlash-grows/",
+        "categories": ["Revenue", "Milestone"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Suno Raises $250M at a $2.45B Valuation",
+        "source": "Suno Blog",
+        "date": "2025-11-19",
+        "summary": "Series C led by Menlo Ventures with NVentures participation, on ~$200M revenue and 1M paid subscribers.",
+        "url": "https://suno.com/blog/series-c-announcement",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Two of Three Major Labels Are Suing AI-Music Giant Suno, But the Company Is Partnering With the Industry",
+        "source": "Rolling Stone",
+        "date": "2026-08-12",
+        "summary": "Sony and Warner litigate while Suno builds licensing relationships; legal landscape in flux.",
+        "url": "https://www.rollingstone.com",
+        "categories": ["Legal"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Musicians Sue A.I. Music Company for Imitating Their Voices",
+        "source": "The New York Times",
+        "date": "2026-09-01",
+        "summary": "Jason Isbell and three other musicians filed a class-action lawsuit accusing Suno of training on their work and imitating their identities.",
+        "url": "https://www.nytimes.com/2026/09/01/arts/music/jason-isbell-suno-ai-lawsuit.html",
+        "categories": ["Legal"],
+        "isUnverified": false
+      },
+      {
+        "headline": "Top record labels and start-up Suno hit impasse in talks over AI licensing",
+        "source": "Financial Times",
+        "date": "2026-04-06",
+        "summary": "Negotiations between Suno and the major labels over licensing reached an impasse amid ongoing litigation.",
+        "url": "https://www.ft.com/content/b066a226-4871-4669-97a8-f9617cdbf48b",
+        "categories": ["Legal", "Business"],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "Suno raised $400M+ Series D at $5.4B post-money valuation, led by Bond Capital (June 2026)",
+        "sourceName": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/articles/2026-06-03/ai-music-startup-suno-raises-capital-at-5-4-billion-valuation",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "2M+ paid subscribers and $300M+ annual revenue (Feb 2026)",
+        "sourceName": "Forbes",
+        "url": "https://www.forbes.com/sites/conormurray/2026/02/26/ai-music-platform-suno-reaches-2-million-subscribers-as-industry-backlash-grows/",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Series C of $250M at $2.45B led by Menlo Ventures with NVentures (Nov 2025)",
+        "sourceName": "Suno Blog",
+        "url": "https://suno.com/blog/series-c-announcement",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Series B of $125M at $500M led by Lightspeed (May 2024); largest music-tech round at the time",
+        "sourceName": "Water & Music",
+        "url": "https://www.waterandmusic.com/suno-funding-historic-shift-music-tech-investment/",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Founded 2023 by four ex-Kensho engineers; ~$942M total funding incl. debt instruments (Aug 2026)",
+        "sourceName": "Contrary Research",
+        "url": "https://research.contrary.com/company/suno",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      },
+      {
+        "claim": "Warner Music settled with Suno November 2025; Sony litigation and artist class actions ongoing",
+        "sourceName": "KQED / NYT",
+        "url": "https://www.nytimes.com/2026/09/01/arts/music/jason-isbell-suno-ai-lawsuit.html",
+        "dateAccessed": "2026-09-08",
+        "verified": true
+      }
+    ],
+    "jobs": "https://suno.com/careers"
+  }
+}
