@@ -2558,6 +2558,9 @@ export default function App() {
                   <a target="_blank" href="https://goodaitools.com/ai/startupwiki">
                     <img src="https://goodaitools.com/assets/images/badge.png" alt="Good AI Tools" height="54" loading="lazy" />
                   </a>
+                  <a href="https://aihuntlist.com/tool/startupwiki" target="_blank" rel="noopener noreferrer">
+                    <img src="https://aihuntlist.com/badge-light.svg" alt="Featured on aihuntlist.com" style={{ height: "54px", width: "auto" }} loading="lazy" />
+                  </a>
                 </div>
               </div>
           </div>
