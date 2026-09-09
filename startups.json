@@ -215005,5 +215005,3772 @@
       ],
       "jobs": "https://www.worldlabs.ai/careers"
     }
+  },
+  {
+    "id": "midjourney",
+    "name": "Midjourney",
+    "industry": "AI / Generative Media",
+    "tagline": "The self-funded AI research lab behind the most widely used AI image generator",
+    "elevatorPitch": "Midjourney is a San Francisco-based, fully self-funded AI research lab founded in 2021 by David Holz (co-founder of Leap Motion, ex-NASA) that builds the most widely adopted AI image generator in the world — an artistic, aesthetics-first tool used by over 20 million creators via its famous Discord server. Bootstrapped with zero external investors, it reached roughly $300-500M in revenue with a ~$10B estimated valuation, launched its first video model in 2025, licensed its tech to Meta, acquired astrology app Co-Star, and in June 2026 shocked the industry by announcing Midjourney Medical — a full-body ultrasound scanner.",
+    "logoEmoji": "🎨",
+    "websiteUrl": "https://www.midjourney.com",
+    "foundedYear": "2021",
+    "location": "San Francisco, CA, United States",
+    "founders": [
+      "David Holz"
+    ],
+    "lastUpdated": "2026-09-09T00:00:00.000Z",
+    "schemaVersion": 1,
+    "createdBy": "manual-audit",
+    "profile": {
+      "header": {
+        "logo": "🎨",
+        "name": "Midjourney",
+        "tagline": "AI image and video generation, plus a bold pivot into full-body ultrasound scanning",
+        "foundedYear": "2021",
+        "hq": "San Francisco, CA, United States",
+        "employeeCount": "~100-180 (2026, est.)",
+        "website": "https://www.midjourney.com",
+        "stage": "Bootstrapped / Self-funded (profitable, est. ~$10B valuation)"
+      },
+      "theTake": "Midjourney is the counterexample to the AI race's VC-fueled growth playbook: a famously lean, profitable, and entirely self-funded AI lab whose 20M+ creators produce the most aesthetically pleasing images in the industry. Its independence let it ignore pressure to chase scale or raise money — and then use its cash and confidence to do something no frontier lab dared: pivot into medical hardware with Midjourney Medical, a full-body ultrasound scanner announced June 2026. The bull case is a proven, profitable media business (est. $300-500M revenue) plus an ambitious new medical platform; the bear case is that the scanner's wellness-and-then-diagnostic claims are unproven, face deep skepticism from radiologists, and that the consumer image market is being squeezed by OpenAI, Google, and open-weight models. Either way, Midjourney remains one of the most unusual and influential companies in AI.",
+      "quickStats": [
+        {
+          "label": "Funding",
+          "value": "$0 external (self-funded)",
+          "verified": true
+        },
+        {
+          "label": "Est. Revenue",
+          "value": "~$300-500M ARR",
+          "verified": false
+        },
+        {
+          "label": "Est. Valuation",
+          "value": "~$10B (unvalidated)",
+          "verified": false
+        },
+        {
+          "label": "Registered Users",
+          "value": "20M+",
+          "verified": true
+        },
+        {
+          "label": "Discord Members",
+          "value": "21M+ (largest server)",
+          "verified": true
+        },
+        {
+          "label": "Latest Model",
+          "value": "V8.2 (Jul 2026)",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2021 (David Holz)",
+          "verified": true
+        }
+      ],
+      "about": "Midjourney was founded in August 2021 by David Holz, a physicist/mathematician who previously spent years at NASA Langley and the Max Planck Institute before co-founding Leap Motion, a hand-tracking hardware company acquired by Ultrahaptics in 2019. Holz set out to build an 'independent research lab' exploring new forms of imagination and creativity. The product launched into open beta on July 12, 2022 as a Discord bot, and quickly became the most widely used image generator in the world — beloved for its distinctive, painterly, artistically excellent output rather than raw prompt-following.\\n\\nFrom the start, Midjourney was deliberately and radically different on the business side: it took zero outside investment, rejected offers (including reported interest from Meta and others), and is profitable on millions of paying subscribers. This let it grow on its own terms, expanding from still images into a video generator (V1, June 2025), a personalization system, an enterprise API, and a web app atop its Discord home. By 2025-2026 it was licensing its aesthetic models to Meta, pursuing an enterprise API, and named to the Forbes AI 50 and Cloud 100.\\n\\n2026 marked a dramatic shift. Midjourney acquired the astrology app Co-Star (July 2026) — its first acquisition — bringing on a consumer-app team to build its first standalone mobile apps. And in June 2026 it stunned the AI world by announcing Midjourney Medical: a new division building a first-of-its-kind full-body ultrasonic scanner, with early technology developed in partnership with Butterfly Network. The scanner — which a user steps into for a full-body soft-tissue scan — is initially positioned as a general-wellness body-composition product (with FDA clearance for diagnostics to follow), with plans for a flagship 'Midjourney Spa' in San Francisco and an ambition to deploy tens of thousands of scanners worldwide. It represents a striking bet that an AI-image company can become a healthcare company.",
+      "latestSignal": [
+        {
+          "headline": "Midjourney launched Midjourney Medical, a full-body ultrasound scanner",
+          "abstract": "The AI-image company pivoted into a new medical-imaging division with a full-body ultrasonic scanner and plans for a San Francisco wellness spa.",
+          "publisher": "The Verge",
+          "date": "2026-06-18",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/952011/midjourney-medical-ai-ultrasound-scan"
+        },
+        {
+          "headline": "AI startup Midjourney buys astrology app Co-Star, is building its own apps",
+          "abstract": "First acquisition brings the Co-Star team (and its founder Banu Guler) to help build Midjourney's first standalone mobile apps.",
+          "publisher": "Bloomberg",
+          "date": "2026-07-24",
+          "url": "https://www.bloomberg.com/news/articles/2026-07-24/ai-startup-midjourney-buys-astrology-app-co-star-and-is-building-its-own-apps"
+        },
+        {
+          "headline": "Meta partners with Midjourney on AI image and video models",
+          "abstract": "Meta licensed Midjourney's 'aesthetic technology' for future AI models and products, its first licensing deal.",
+          "publisher": "TechCrunch",
+          "date": "2025-08-22",
+          "url": "https://techcrunch.com/2025/08/22/meta-partners-with-midjourney-on-ai-image-and-video-models/"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2021-08-01",
+          "roundType": "Bootstrapped",
+          "amount": "$0 (self-funded)",
+          "leadInvestors": "None (no external investors)",
+          "valuationAtRound": "N/A",
+          "sourceUrl": "https://www.theverge.com/2022/8/2/23285186/midjourney-ai-david-holz-interview"
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "None (no priced round)",
+          "valuation": "Est. ~$10B (analyst estimate, unvalidated)",
+          "date": "2026-01-01"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "Very high (software/GPU-time subscriptions, est. 80%+)",
+        "ltvCac": "N/A (no paid acquisition; organic/community-driven)",
+        "paybackPeriod": "Immediate (prepaid subscriptions)",
+        "arr": "Est. ~$300-500M (2024-2026, third-party estimates)"
+      },
+      "revenueStatus": {
+        "text": "Midjourney is profitable and fully self-funded, but publishes no financials. Third-party estimates put 2023 ARR at ~$200M, 2024 revenue at ~$300M, and 2025-26 ARR at roughly $500M+, driven by paid subscriptions ($10-120/month) and its 2025 Meta licensing deal.",
+        "sourced": false,
+        "source": "https://www.forbes.com/lists/ai50/"
+      },
+      "capTableSummary": [
+        {
+          "investor": "David Holz",
+          "tier": "Founder",
+          "notes": "Founder and CEO; retains full ownership given zero outside funding"
+        },
+        {
+          "investor": "Paying Subscribers",
+          "tier": "Community",
+          "notes": "~1.4M+ paying members fund operations"
+        }
+      ],
+      "investorCards": [],
+      "roundByRound": [],
+      "notableAngels": [],
+      "products": [
+        {
+          "name": "Midjourney Image Generation",
+          "description": "The flagship AI image generator, now at V8.2",
+          "category": "generative media",
+          "deploymentStatus": "live",
+          "longDescription": "Midjourney's core product: text-to-image and edit generation known for its distinctive, high-quality, artistic output. Iterated rapidly from V1 (2022) to V8.2 (July 2026), including V7 (April 2025), Draft Mode for fast, cheap exploration, a personalization system that learns individual preferences, and an Edit Model. Used by 20M+ creators via Discord and the web app.",
+          "keySpecs": "V8.2 default; native 2K/4K; personalization; Draft Mode; 10-100x quality improvements across versions",
+          "knownCustomers": [
+            "20M+ registered users",
+            "Adobe/Google/OpenAI consideration aside, the artistic image default"
+          ],
+          "differentiators": "Best-in-class aesthetics and an artistically distinctive style"
+        },
+        {
+          "name": "Midjourney Video V1",
+          "description": "AI image-to-video and text-to-video generation",
+          "category": "generative media",
+          "deploymentStatus": "live",
+          "longDescription": "Launched June 18, 2025, Midjourney's video model creates ~5-second clips (extendable up to ~21 seconds) from images or text, with motion controls. Positioned as dramatically cheaper than competitors on a per-job basis and integrated into the core subscription.",
+          "keySpecs": "5-21s clips; image-to-video; motion control; web-based",
+          "knownCustomers": [
+            "Midjourney subscribers"
+          ],
+          "differentiators": "Tight integration with best-in-class image model; low cost"
+        },
+        {
+          "name": "Midjourney Medical",
+          "description": "A full-body ultrasound scanner and new medical-imaging division",
+          "category": "medical hardware / software",
+          "deploymentStatus": "prototype / early",
+          "longDescription": "Announced June 18, 2026, Midjourney Medical is a major new division building 'the full body ultrasound' — the Midjourney Scanner, a hardware platform a user steps into for a ~60-second full-body soft-tissue scan. Built with 40 Butterfly Network ultrasound-on-chip modules (~500,000 sensors) and AI that reassembles echoes into a 3D map of muscle, fat, bone, and organs. Initially positioned as a general-wellness body-composition product (confirmed with the FDA) rather than a diagnostic device, with plans for a flagship 'Midjourney Spa' in San Francisco (before end of 2027) and an ambition of tens of thousands of scanners worldwide. It is prototype-stage and faces significant skepticism from radiologists.",
+          "keySpecs": "Full-body ultrasonic scanner; 40 ultrasound-on-chip modules; AI-driven 3D reconstruction; ~60s target scan; $15M + $10M/yr + up to $9M milestones to Butterfly Network (~5-year, up to $74M deal)",
+          "knownCustomers": [
+            "Prototype; ~a dozen people scanned as of mid-2026"
+          ],
+          "differentiators": "First-of-its-kind full-body ultrasonic CT concept from an AI company"
+        }
+      ],
+      "pricingModel": "Subscription metered by Fast GPU hours (not image count): Basic $10/mo (3.3 hrs), Standard $30/mo (15 hrs), Pro $60/mo (30 hrs + stealth), Mega $120/mo (60 hrs). Annual plans ~20% cheaper. No free tier or free trial. Companies grossing >$1M/yr must use Pro/Pro-only tiers for commercial asset ownership. Enterprise API available (2025).",
+      "integrationEcosystem": [
+        "Discord (primary distribution; largest server at 21M+ members)",
+        "Web app (midjourney.com)",
+        "First standalone mobile app (in development, 2026)",
+        "Enterprise API (2025)",
+        "Meta licensing partnership (2025)"
+      ],
+      "techStack": [
+        {
+          "category": "Core",
+          "technologies": [
+            "Proprietary diffusion/image models (V-series)",
+            "Video V1 model",
+            "Personalization sub-models"
+          ],
+          "plainEnglishExplanation": "Midjourney trains its own high-quality image and video generation models in-house."
+        },
+        {
+          "category": "Distribution",
+          "technologies": [
+            "Discord bot",
+            "Web application",
+            "Fast GPU compute"
+          ],
+          "plainEnglishExplanation": "The product runs in the browser and over Discord, powered by rented GPU capacity metered per subscriber."
+        },
+        {
+          "category": "Medical",
+          "technologies": [
+            "Butterfly Network ultrasound-on-chip",
+            "AI 3D reconstruction",
+            "Custom silicon (Gen 3 planned)"
+          ],
+          "plainEnglishExplanation": "The medical scanner combines off-the-shelf ultrasound modules with Midjourney's AI to build 3D body maps."
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Midjourney Diffusion Models (V7/V8 series)",
+          "description": "In-house high-aesthetic image and video generation models",
+          "category": "Generative AI",
+          "keySpecs": "V8.2 default, native 2K/4K, personalization, draft mode",
+          "differentiators": "Widely regarded as the industry's most aesthetically pleasing output",
+          "plainEnglishExplanation": "The AI models that turn words into gorgeous images, and are now tuned individually to each creator's taste."
+        },
+        {
+          "name": "Midjourney Medical Scanner",
+          "description": "Full-body ultrasonic imaging hardware with AI reconstruction",
+          "category": "Medical Hardware",
+          "keySpecs": "40 Butterfly ultrasound-on-chip modules; ~500,000 sensors; 60s target scan",
+          "differentiators": "First full-body ultrasonic 'CT-like' concept; bold claim, prototype stage",
+          "plainEnglishExplanation": "A booth you step into that scans your whole body with sound waves and turns the echoes into a 3D picture of your insides."
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "V-series image models",
+          "Video V1",
+          "Personalization system",
+          "Midjourney Medical full-body ultrasound scanner"
+        ],
+        "keyClaims": [
+          "Zero external funding; profitable since 2022",
+          "Est. $300-500M revenue",
+          "Est. ~$10B valuation",
+          "Most widely used AI image generator (20M+ users)",
+          "Midjourney Medical pivot (2026)"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "Distinctive, high-quality aesthetic output",
+          "Personalization sub-models per user",
+          "Full-body ultrasonic scanner concept"
+        ],
+        "commerciallyPositioned": [
+          "Fully self-funded and profitable",
+          "Meta licensing deal",
+          "Largest Discord server in the world",
+          "Forbes AI 50 / Cloud 100",
+          "Bold medical pivot"
+        ]
+      },
+      "marketSize": {
+        "tam": "$30B+ (generative media) and $50B+ (medical imaging / ultrasound, estimate)",
+        "sam": "~$10B (AI image/video creation tools)",
+        "som": "~$0.5B (current est. revenue)"
+      },
+      "marketDrivers": [
+        "Explosion of generative AI for creative professionals",
+        "Demand for aesthetically excellent rather than merely correct output",
+        "Shift from models to vertically integrated creative platforms",
+        "Broadening of AI companies into new industries (health, consumer apps)",
+        "Rise of self-funded, profitable AI labs"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "OpenAI (GPT Image / DALL-E / Sora)",
+          "type": "direct",
+          "funding": "Private (est. $100B+ valuations)",
+          "headcount": "3,000+",
+          "keyDifferentiator": "Distribution via ChatGPT; strong text-in-image",
+          "moatSummary": "Massive distribution and model scale"
+        },
+        {
+          "name": "Google (Imagen / Veo / Nano Banana)",
+          "type": "direct",
+          "funding": "Public (Alphabet)",
+          "headcount": "180,000+",
+          "keyDifferentiator": "Excellent models inside the Google ecosystem",
+          "moatSummary": "Ecosystem and model quality"
+        },
+        {
+          "name": "Black Forest Labs (FLUX)",
+          "type": "direct",
+          "funding": "~$475M",
+          "headcount": "~100",
+          "keyDifferentiator": "Open-weight quality benchmark",
+          "moatSummary": "Open-source leadership and photorealism"
+        },
+        {
+          "name": "Stability AI",
+          "type": "direct",
+          "funding": "~$250M+",
+          "headcount": "~150",
+          "keyDifferentiator": "Open-weight standard, self-hostable",
+          "moatSummary": "Open ecosystem"
+        },
+        {
+          "name": "Ideogram",
+          "type": "direct",
+          "funding": "~$100M",
+          "headcount": "~50",
+          "keyDifferentiator": "Typography/text-in-image leader",
+          "moatSummary": "Text rendering niche"
+        },
+        {
+          "name": "Runway / Pika / Luma (video)",
+          "type": "direct",
+          "funding": "Runway ~$300M; Pika ~$100M; Luma ~$100M",
+          "headcount": "30-200",
+          "keyDifferentiator": "Dedicated AI video generation",
+          "moatSummary": "Video-specialist focus"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Legal / Copyright",
+          "description": "Disney and Universal sued Midjourney (June 2025) alleging training on copyrighted characters; Midjourney argues transformative fair use",
+          "mitigation": "Fair-use defense; industry precedent from recent AI rulings",
+          "severity": "high",
+          "confidence": "medium"
+        },
+        {
+          "category": "Medical Credibility",
+          "description": "Midjourney Medical's wellness/diagnostic claims face strong skepticism from radiologists; prototype-stage with no peer-reviewed evidence",
+          "mitigation": "Positioned as general wellness initially; FDA engagement planned",
+          "severity": "high",
+          "confidence": "medium"
+        },
+        {
+          "category": "Competition",
+          "description": "OpenAI, Google, and open-weight models (FLUX) erode Midjourney's image-generation edge",
+          "mitigation": "Superior aesthetics, personalization, community, brand",
+          "severity": "medium",
+          "confidence": "medium"
+        },
+        {
+          "category": "Discovery",
+          "description": "Closed Discord-first ecosystem and lack of a public API constrain reach versus rivals",
+          "mitigation": "Web app, enterprise API, standalone mobile app",
+          "severity": "low",
+          "confidence": "high"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "Copyright law (training data, Disney/Universal suit)",
+          "Medical device regulation (FDA; wellness classification)",
+          "Data privacy (user-generated imagery)"
+        ],
+        "oversightBodies": [
+          "US courts (copyright litigation)",
+          "US FDA (medical scanner classification)",
+          "Data protection authorities"
+        ],
+        "pendingLegislation": [
+          "AI training-data regulations",
+          "Medical AI device standards"
+        ],
+        "notes": "Midjourney faces two regulatory fronts: an ongoing copyright lawsuit from Disney and Universal over training data, resolved via fair use or settlement; and the medical device path for Midjourney Medical, which is deliberately starting as an FDA-confirmed 'general wellness' body-composition product to avoid full diagnostic clearance, with plans to submit results for future diagnostic expansion."
+      },
+      "leadership": [
+        {
+          "name": "David Holz",
+          "title": "Founder & CEO",
+          "initials": "DH",
+          "background": "Physicist/mathematician; ex-NASA Langley and Max Planck; co-founded Leap Motion (acquired 2019); founded Midjourney 2021",
+          "linkedInUrl": "https://www.linkedin.com/in/david-holz-7391032b"
+        },
+        {
+          "name": "Sharmeen Browarek Chapp",
+          "title": "Chief Product Officer",
+          "initials": "SC",
+          "background": "Joined Sept 2025; ex-VP Google and Twitter, ex-Head of Product Revenue Suite at Stripe",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Nadia Ali, CPA",
+          "title": "Chief Operating Officer",
+          "initials": "NA",
+          "background": "Former CFO of Midjourney (2022-2025), became COO Nov 2025",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Banu Guler",
+          "title": "Chief Design Officer",
+          "initials": "BG",
+          "background": "Founder/CEO of Co-Star; became CDO following Co-Star acquisition (2026)",
+          "linkedInUrl": ""
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "David Holz",
+          "title": "Founder & CEO",
+          "affiliation": "Midjourney",
+          "isInvestorSeat": false
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [
+          {
+            "name": "Sharmeen Browarek Chapp",
+            "title": "CPO",
+            "date": "2025-09-22",
+            "previousCompany": "Stripe"
+          },
+          {
+            "name": "Banu Guler",
+            "title": "Chief Design Officer",
+            "date": "2026-01-01",
+            "previousCompany": "Co-Star"
+          }
+        ],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Engineering & Research",
+          "percentage": "~50% (est.)"
+        },
+        {
+          "function": "Product & Design",
+          "percentage": "~15% (est.)"
+        },
+        {
+          "function": "Operations & G&A",
+          "percentage": "~15% (est.)"
+        },
+        {
+          "function": "Medical / Special Projects",
+          "percentage": "~10% (est.)"
+        },
+        {
+          "function": "Community & Support",
+          "percentage": "~10% (est.)"
+        }
+      ],
+      "gtmMotion": "A pure community-and-brand flywheel backed by a remarkable constraint: no investors, so every decision is about building durable, loved products. Distribution runs through the world's largest Discord server and word of mouth; monetization is simple GPU-hour subscriptions. With control and cash, Midjourney then extended the brand into licensing (Meta), video, consumer apps (via Co-Star), and the audacious Midjourney Medical pivot.",
+      "targetCustomerSegments": [
+        {
+          "segment": "Creative professionals & artists",
+          "tags": [
+            "image gen",
+            "aesthetics",
+            "artistic output"
+          ]
+        },
+        {
+          "segment": "Designers & marketers",
+          "tags": [
+            "brand visuals",
+            "video",
+            "fast iteration"
+          ]
+        },
+        {
+          "segment": "General enthusiasts",
+          "tags": [
+            "Discord",
+            "consumer subscription"
+          ]
+        },
+        {
+          "segment": "Enterprises (API)",
+          "tags": [
+            "licensing",
+            "automation"
+          ]
+        },
+        {
+          "segment": "Health / wellness consumers (future)",
+          "tags": [
+            "Midjourney Medical",
+            "body composition"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "Discord (largest server, 21M+ members)",
+        "Web app (midjourney.com)",
+        "Word of mouth / creator community",
+        "Enterprise API (2025)",
+        "Standalone mobile apps (in development)"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "Instant (consumer self-serve subscription)",
+        "dealSizeRange": "$10-120/month consumer; custom enterprise/API contracts"
+      },
+      "knownCustomers": [
+        {
+          "name": "Meta",
+          "description": "Licensed Midjourney's aesthetic technology (2025)",
+          "isPublic": true
+        },
+        {
+          "name": "20M+ registered creators",
+          "description": "Consumer subscribers across Discord and web",
+          "isPublic": true
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "Meta",
+          "type": "Licensing",
+          "description": "Meta licensed Midjourney's aesthetic tech (Aug 2025)"
+        },
+        {
+          "partner": "Butterfly Network",
+          "type": "Co-development",
+          "description": "Up to $74M deal for ultrasound-on-chip modules for Midjourney Medical"
+        },
+        {
+          "partner": "Co-Star",
+          "type": "Acquired",
+          "description": "Astrology app acquired July 2026; brings consumer-app team and Banu Guler"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021-08",
+          "event": "Company Founded",
+          "description": "David Holz founds Midjourney as a self-funded AI research lab.",
+          "sourceUrl": "",
+          "category": "Founding"
+        },
+        {
+          "date": "2022-07-12",
+          "event": "Open Beta Launch",
+          "description": "Image generator launches into public beta on Discord.",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2023",
+          "event": "Est. $200M ARR; Profitable",
+          "description": "Midjourney sustains profitability with no external investors.",
+          "sourceUrl": "",
+          "category": "Milestone"
+        },
+        {
+          "date": "2025-04",
+          "event": "V7 + Draft Mode",
+          "description": "V7 model and cheap, fast Draft Mode released.",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2025-06-18",
+          "event": "Video V1 Launch",
+          "description": "Midjourney's first video model released.",
+          "sourceUrl": "https://updates.midjourney.com/introducing-our-v1-video-model/",
+          "category": "Product"
+        },
+        {
+          "date": "2025-06-11",
+          "event": "Disney/Universal Suit",
+          "description": "Disney and Universal sue Midjourney over training data.",
+          "sourceUrl": "https://apnews.com/article/disney-universal-midjourney-copyright-lawsuit-722b1b892192e7e1628f7ae5da8cc427",
+          "category": "Legal"
+        },
+        {
+          "date": "2025-08-22",
+          "event": "Meta Licensing Deal",
+          "description": "Meta licenses Midjourney's aesthetic technology.",
+          "sourceUrl": "https://techcrunch.com/2025/08/22/meta-partners-with-midjourney-on-ai-image-and-video-models/",
+          "category": "Partnership"
+        },
+        {
+          "date": "2026-06-18",
+          "event": "Midjourney Medical Announced",
+          "description": "Pivots into full-body ultrasound scanner and wellness division; partner Butterfly Network.",
+          "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/952011/midjourney-medical-ai-ultrasound-scan",
+          "category": "Product"
+        },
+        {
+          "date": "2026-07-24",
+          "event": "Co-Star Acquisition + V8.2",
+          "description": "Acquires astrology app Co-Star; V8.2 becomes default model.",
+          "sourceUrl": "https://techcrunch.com/2026/07/24/midjourney-acquired-the-astrology-app-co-star/",
+          "category": "Acquisition"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Midjourney launched Midjourney Medical, a full-body ultrasound scanner",
+          "source": "The Verge",
+          "date": "2026-06-18",
+          "summary": "Announced a new medical division building a full-body ultrasonic scanner and a San Francisco wellness spa.",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/952011/midjourney-medical-ai-ultrasound-scan",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "AI startup Midjourney buys astrology app Co-Star, is building its own apps",
+          "source": "Bloomberg",
+          "date": "2026-07-24",
+          "summary": "First acquisition brings Co-Star's team and its founder Banu Guler to build Midjourney's first standalone apps.",
+          "url": "https://techcrunch.com/2026/07/24/midjourney-acquired-the-astrology-app-co-star/",
+          "categories": [
+            "Acquisition"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Disney and Universal sue Midjourney",
+          "source": "AP News",
+          "date": "2025-06-11",
+          "summary": "Major record labels-free; studios allege training on copyrighted characters; Midjourney argues fair use.",
+          "url": "https://apnews.com/article/disney-universal-midjourney-copyright-lawsuit-722b1b892192e7e1628f7ae5da8cc427",
+          "categories": [
+            "Legal"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Meta partners with Midjourney on AI image and video models",
+          "source": "TechCrunch",
+          "date": "2025-08-22",
+          "summary": "Meta licensed Midjourney's aesthetic technology; company stays independent with no investors.",
+          "url": "https://techcrunch.com/2025/08/22/meta-partners-with-midjourney-on-ai-image-and-video-models/",
+          "categories": [
+            "Partnership"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "Fully self-funded, profitable, no external investors",
+          "sourceName": "The Verge (2022) / Forbes AI 50",
+          "url": "https://www.theverge.com/2022/8/2/23285186/midjourney-ai-david-holz-interview",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "Est. ~$300-500M revenue; ~$10B valuation estimate",
+          "sourceName": "GetLatka / CB Insights (analyst estimates)",
+          "url": "https://www.forbes.com/lists/ai50/",
+          "dateAccessed": "2026-09-09",
+          "verified": false
+        },
+        {
+          "claim": "Midjourney Medical full-body ultrasound scanner announced June 2026",
+          "sourceName": "The Verge / midjourney.com/medical",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/952011/midjourney-medical-ai-ultrasound-scan",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "Co-Star acquisition and standalone app plans (July 2026)",
+          "sourceName": "Bloomberg / TechCrunch",
+          "url": "https://techcrunch.com/2026/07/24/midjourney-acquired-the-astrology-app-co-star/",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        }
+      ],
+      "jobs": "https://www.midjourney.com/jobs"
+    }
+  },
+  {
+    "id": "gamma",
+    "name": "Gamma",
+    "industry": "AI Productivity / Presentation Software",
+    "tagline": "The AI-native 'anti-PowerPoint' tearing up the presentation market",
+    "elevatorPitch": "Gamma (Gamma Tech, Inc.) is a San Francisco-based AI-native presentation, document, and website platform founded in 2020 by three ex-Optimizely colleagues — Grant Lee, James Fox, and Jon Noronha — that lets anyone turn rough ideas into polished, web-native presentations in seconds. Its bet on generative AI (integrated March 2023) turned a small product into a rocket: 70M+ users, 600K+ paying subscribers, $100M+ ARR, profitable since 2023, and a $2.1B Series B valuation (a16z, November 2025) — the definitive challenger to PowerPoint in the AI era.",
+    "logoEmoji": "📊",
+    "websiteUrl": "https://gamma.app",
+    "foundedYear": "2020",
+    "location": "San Francisco, CA, United States",
+    "founders": [
+      "Grant Lee",
+      "James Fox",
+      "Jon Noronha"
+    ],
+    "lastUpdated": "2026-09-09T00:00:00.000Z",
+    "schemaVersion": 1,
+    "createdBy": "manual-audit",
+    "profile": {
+      "header": {
+        "logo": "📊",
+        "name": "Gamma",
+        "tagline": "AI-native presentations, documents, and websites — the anti-PowerPoint",
+        "foundedYear": "2020",
+        "hq": "San Francisco, CA, United States",
+        "employeeCount": "~100-150 (2026, est.)",
+        "website": "https://gamma.app",
+        "stage": "Late Stage VC ($2.1B valuation, Nov 2025)"
+      },
+      "theTake": "Gamma is proof that a mature, crowded category (presentation software) can be reinvented when you pair a radically better canvas with generative AI. Its founders — all ex-Optimizely operators who knew the slide-deck grind firsthand — built a web-native, card-based format that's responsive and collaborative, then made GPT-3.5 the engine that turns a vague prompt into a finished deck. The payoff has been exceptional capital efficiency: profitable since 2023, ~$100M ARR with only ~$23M of primary capital and roughly 50 employees before the Series B, now valued at $2.1B. The main risk is incumbency and scope: Microsoft and Google keep bolting AI onto PowerPoint and Slides, and Gamma's web-native format doesn't always export cleanly. But Gamma's growth — a ~21x ARR multiple, 70M+ users — suggests it has found a genuine discontinuity.",
+      "quickStats": [
+        {
+          "label": "Latest Valuation",
+          "value": "$2.1B (Series B, Nov 2025)",
+          "verified": true
+        },
+        {
+          "label": "ARR",
+          "value": "$100M+ (2025)",
+          "verified": true
+        },
+        {
+          "label": "Total Funding",
+          "value": "~$91M",
+          "verified": true
+        },
+        {
+          "label": "Users",
+          "value": "70M+",
+          "verified": true
+        },
+        {
+          "label": "Paying Subscribers",
+          "value": "600K+",
+          "verified": true
+        },
+        {
+          "label": "Profitable",
+          "value": "Since 2023",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2020 (ex-Optimizely)",
+          "verified": true
+        }
+      ],
+      "about": "Gamma was founded in late 2020 by Grant Lee, James Fox, and Jon Noronha — three former colleagues at the A/B testing company Optimizely whose careers had been built in slide decks, and who believed the slide format itself was the problem. They built a card-based, web-native canvas where content is responsive and designed automatically, rather than fixed 16:9 slides. The product launched in private beta in August 2021 and by late 2022 had ~60,000 users and only about a year of runway.\\n\\nThe turning point came in March 2023, when Gamma integrated GPT-3.5 for AI presentation generation. Daily signups jumped from hundreds to ~10,000/day — a rare, unmistakable product-market fit signal — and the company pivoted fully to an AI-first product. From there growth was exponential: ~$7M ARR (mid-2023), ~$30M (end 2024), $50M (May 2025), and $100M+ (November 2025), with the company profitable since 2023.\\n\\nFinancially, Gamma raised a $7M seed (Accel, October 2021), a $12M Series A (Accel, May 2024), and a landmark $68M Series B at a $2.1B valuation led by Andreessen Horowitz (November 2025) — notable for including a $20M secondary for early employees and for the fact that Gamma had not yet spent its Series A. The company has expanded from presentations into websites (Gamma Sites), an API, and, in March 2026, Gamma Imagine for logos and social graphics. With 70M+ users, 600K+ paying subscribers, and a profitable base, Gamma is now arguably the leading AI-native alternative to PowerPoint.",
+      "latestSignal": [
+        {
+          "headline": "Gamma raises $68M at a $2.1B valuation, backed by Andreessen Horowitz",
+          "abstract": "The AI presentation platform announced $100M+ ARR and 70M users alongside its Series B.",
+          "publisher": "BusinessWire / a16z",
+          "date": "2025-11-10",
+          "url": "https://www.businesswire.com/news/home/20251110005027/en/"
+        },
+        {
+          "headline": "Gamma Imagine launches",
+          "abstract": "AI-native design tool for logos, infographics, and social posts, expanding Gamma from presentations into marketing/visualization.",
+          "publisher": "Gamma",
+          "date": "2026-03-01",
+          "url": "https://gamma.app"
+        },
+        {
+          "headline": "Gamma Agent and API go live",
+          "abstract": "Gamma 3.0 introduced an AI design agent, an API, team plans, and a premium Ultra tier.",
+          "publisher": "Gamma",
+          "date": "2025-09-15",
+          "url": "https://gamma.app"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2021-10-01",
+          "roundType": "Seed",
+          "amount": "$7M",
+          "leadInvestors": "Accel",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://techcrunch.com/2021/10/21/gamma-raises-7m-to-replace-decks-with-web-native-presentations/"
+        },
+        {
+          "date": "2024-05-01",
+          "roundType": "Series A",
+          "amount": "$12M",
+          "leadInvestors": "Accel",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://gamma.app/about"
+        },
+        {
+          "date": "2025-11-10",
+          "roundType": "Series B",
+          "amount": "$68M",
+          "leadInvestors": "Andreessen Horowitz",
+          "valuationAtRound": "$2.1B",
+          "sourceUrl": "https://www.businesswire.com/news/home/20251110005027/en/"
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series B",
+          "valuation": "$2.1B",
+          "date": "2025-11-10"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "Very high (SaaS software, est. 85%+)",
+        "ltvCac": "Favorable (product-led growth; low CAC)",
+        "paybackPeriod": "Fast (self-serve subscriptions)",
+        "arr": "$100M+ (Nov 2025); ~$500/yr ARPU among 600K+ subscribers"
+      },
+      "revenueStatus": {
+        "text": "Gamma is profitable since early 2023. Revenue grew from ~$7M (2023) to ~$30M (end 2024) to $50M (May 2025) to $100M+ (November 2025), announced alongside its $2.1B Series B. ~600K paying subscribers among 70M+ users.",
+        "sourced": true,
+        "source": "https://www.businesswire.com/news/home/20251110005027/en/"
+      },
+      "capTableSummary": [
+        {
+          "investor": "Andreessen Horowitz",
+          "tier": "Lead",
+          "notes": "Led Series B (Nov 2025)"
+        },
+        {
+          "investor": "Accel",
+          "tier": "Lead",
+          "notes": "Led Seed and Series A"
+        },
+        {
+          "investor": "Founders (Grant Lee, James Fox, Jon Noronha)",
+          "tier": "Founder",
+          "notes": "Co-founders and operators"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Andreessen Horowitz",
+          "tier": "Lead",
+          "roundsParticipated": [
+            "Series B"
+          ],
+          "totalEstimatedCheck": "~$68M round lead",
+          "fundStageFocus": "Early to Growth",
+          "profileUrl": "https://a16z.com"
+        },
+        {
+          "firmName": "Accel",
+          "tier": "Lead",
+          "roundsParticipated": [
+            "Seed",
+            "Series A"
+          ],
+          "totalEstimatedCheck": "~$19M",
+          "fundStageFocus": "Early to Growth",
+          "profileUrl": "https://www.accel.com"
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Seed (2021)",
+          "investors": [
+            {
+              "name": "Accel",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series A (2024)",
+          "investors": [
+            {
+              "name": "Accel",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series B (2025)",
+          "investors": [
+            {
+              "name": "Andreessen Horowitz",
+              "role": "Lead"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [
+        {
+          "name": "Eric Yuan",
+          "background": "CEO, Zoom",
+          "linkedInUrl": "https://www.linkedin.com/in/ericyuanzoom"
+        },
+        {
+          "name": "Jeff Weiner",
+          "background": "Former CEO, LinkedIn",
+          "linkedInUrl": "https://www.linkedin.com/in/jeffweiner"
+        },
+        {
+          "name": "Julie Zhuo",
+          "background": "Former VP Product Design, Facebook",
+          "linkedInUrl": "https://www.linkedin.com/in/julie-zhuo"
+        }
+      ],
+      "products": [
+        {
+          "name": "Gamma Core Platform",
+          "description": "AI-native presentations, documents, and websites from a prompt",
+          "category": "productivity software",
+          "deploymentStatus": "live",
+          "longDescription": "The flagship product: turn text prompts, pasted content, or uploaded files into polished, web-native presentations, documents, and websites rendered as responsive cards (not fixed slides). Includes AI generation, real-time collaboration, embeds (YouTube, Figma, Miro), and exports (PDF, PPTX, Google Slides).",
+          "keySpecs": "Web-native; AI generation; collaboration; 10-60 cards per deck; embeds; exports",
+          "knownCustomers": [
+            "70M+ registered users",
+            "600K+ paying subscribers"
+          ],
+          "differentiators": "Fastest prompt-to-deck; web-native responsive design instead of fixed slides"
+        },
+        {
+          "name": "Gamma Agent",
+          "description": "AI design partner that researches, restyles, and critiques decks",
+          "category": "AI assistant",
+          "deploymentStatus": "live",
+          "longDescription": "Introduced with Gamma 3.0 (Sept 2025), the Agent does web research with citations, restyles content to match brand, and gives deck feedback — an always-on AI copilot within the platform.",
+          "keySpecs": "Web research with citations; restyling; deck feedback",
+          "knownCustomers": [
+            "Gamma subscribers"
+          ],
+          "differentiators": "Deeply integrated AI design partner"
+        },
+        {
+          "name": "Gamma Sites",
+          "description": "Publish presentations as live websites",
+          "category": "productivity software",
+          "deploymentStatus": "live",
+          "longDescription": "Turn any Gamma presentation into a multi-page website with custom domains, SEO, and analytics on free gamma.site subdomains or custom domains on paid plans.",
+          "keySpecs": "Multi-page; custom domains; SEO; mobile-responsive; analytics",
+          "knownCustomers": [
+            "Gamma users"
+          ],
+          "differentiators": "Presentation-to-website publishing"
+        },
+        {
+          "name": "Gamma Imagine",
+          "description": "AI-native logo, infographic, and social graphic generation",
+          "category": "design tool",
+          "deploymentStatus": "live",
+          "longDescription": "Launched March 2026, Gamma Imagine extends Gamma from decks into marketing/visual design, generating brand-specific imagery such as logos and infographics from prompts.",
+          "keySpecs": "Text-to-logo/infographic/social graphics; brand imagery",
+          "knownCustomers": [
+            "Gamma subscribers"
+          ],
+          "differentiators": "Expands Gamma into marketing and visualization"
+        }
+      ],
+      "pricingModel": "Freemium SaaS. Free tier (400 one-time credits, Gamma branding), Plus ~$12/mo, Pro ~$25/mo (API access, custom domains), Ultra ~$100/mo (advanced models, Studio Mode). Team ($20/seat/mo) and Business ($40/seat/mo with SSO) plans. Credits metered; roll over.",
+      "integrationEcosystem": [
+        "Zapier and Make.com (8,000+ apps via no-code automation)",
+        "ChatGPT and Claude connectors",
+        "MCP server for AI tools",
+        "Embeds: YouTube, Figma, Miro, Airtable, Power BI, Typeform, Calendly",
+        "Exports: PDF, PPTX, Google Slides, PNG"
+      ],
+      "techStack": [
+        {
+          "category": "Frontend",
+          "technologies": [
+            "React",
+            "Web-native card canvas"
+          ],
+          "plainEnglishExplanation": "The presentation canvas is built in the browser as responsive cards, not fixed slides."
+        },
+        {
+          "category": "AI",
+          "technologies": [
+            "GPT-4/advanced models for text",
+            "Advanced image models",
+            "Gamma Agent"
+          ],
+          "plainEnglishExplanation": "Multiple tiers of language and image models power generation, from basic prompts to premium image output."
+        },
+        {
+          "category": "Platform",
+          "technologies": [
+            "API",
+            "MCP",
+            "Zapier/Make integrations"
+          ],
+          "plainEnglishExplanation": "Programmatic generation and connections to thousands of other apps."
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Gamma Canvas / Card System",
+          "description": "Proprietary web-native, responsive content format",
+          "category": "Design System",
+          "keySpecs": "Responsive cards; adaptive layout; real-time collaboration",
+          "differentiators": "Replaces fixed-slide paradigm with adaptive, web-native design",
+          "plainEnglishExplanation": "Content automatically reflows and restyles for any screen instead of living on fixed-size slides."
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "Gamma Canvas",
+          "Gamma Agent",
+          "Gamma API",
+          "Gamma Imagine"
+        ],
+        "keyClaims": [
+          "$2.1B valuation (Nov 2025)",
+          "$100M+ ARR",
+          "Profitable since 2023",
+          "70M+ users, 600K+ paying subscribers",
+          "Fastest AI prompt-to-deck"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "Web-native card-based canvas",
+          "Deeply integrated AI design agent",
+          "Presentation-to-website publishing"
+        ],
+        "commerciallyPositioned": [
+          "$2.1B valuation",
+          "$100M+ ARR, profitable",
+          "Product-led hyper-growth",
+          "Forbes Next Billion-Dollar Startup 2025"
+        ]
+      },
+      "marketSize": {
+        "tam": "$15B+ (presentation and document software, estimate)",
+        "sam": "$3-5B (AI-native productivity tools)",
+        "som": "$100M+ (current ARR)"
+      },
+      "marketDrivers": [
+        "Generative AI making content creation instant",
+        "Desire to escape traditional slide-deck workflow",
+        "Remote/hybrid work and web-native sharing",
+        "Growing demand for no-code design tools",
+        "AI copilots embedded in the creation workflow"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "Microsoft PowerPoint + Copilot",
+          "type": "direct",
+          "funding": "Public (Microsoft)",
+          "headcount": "220,000+",
+          "keyDifferentiator": "1.5B+ users; enterprise lock-in; AI Copilot add-on",
+          "moatSummary": "Incumbency and enterprise distribution"
+        },
+        {
+          "name": "Google Slides + Gemini",
+          "type": "direct",
+          "funding": "Public (Alphabet)",
+          "headcount": "180,000+",
+          "keyDifferentiator": "Free; Gemini AI; deep Google ecosystem",
+          "moatSummary": "Free distribution and collaboration"
+        },
+        {
+          "name": "Canva (Magic Studio)",
+          "type": "direct",
+          "funding": "Private (est. $40B)",
+          "headcount": "4,000+",
+          "keyDifferentiator": "All-in-one design; huge template library",
+          "moatSummary": "Design ecosystem and brand"
+        },
+        {
+          "name": "Tome",
+          "type": "direct",
+          "funding": "$81M raised",
+          "headcount": "Small",
+          "keyDifferentiator": "Was the primary AI deck competitor",
+          "moatSummary": "Pivoted away from AI presentations (2025) — largely eliminated"
+        },
+        {
+          "name": "Beautiful.ai / Plus AI",
+          "type": "direct",
+          "funding": "$12-50M",
+          "headcount": "10-50",
+          "keyDifferentiator": "Brand-consistent smart slides / in-Office AI",
+          "moatSummary": "Niche brand/enterprise features"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Competition / Incumbency",
+          "description": "Microsoft and Google bolting AI onto PowerPoint and Slides; Canva's design platform",
+          "mitigation": "Radically faster, web-native format; strong brand; 70M+ user flywheel",
+          "severity": "medium",
+          "confidence": "medium"
+        },
+        {
+          "category": "Export Quality",
+          "description": "Web-native cards don't always convert cleanly to PPTX, a blocker for enterprise",
+          "mitigation": "Improved PPTX/Google Slides export; web-native sharing default",
+          "severity": "medium",
+          "confidence": "high"
+        },
+        {
+          "category": "Scope Creep",
+          "description": "Expanding into sites, design, enterprise raises competition and complexity",
+          "mitigation": "Stays focused on visual storytelling core; profitable funding runway",
+          "severity": "low",
+          "confidence": "high"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "Data privacy (GDPR, CCPA)",
+          "Copyright (AI-generated content)",
+          "Enterprise compliance (SOC 2)"
+        ],
+        "oversightBodies": [
+          "Data protection authorities",
+          "Enterprise security auditors"
+        ],
+        "pendingLegislation": [
+          "EU AI Act (AI-assisted content)"
+        ],
+        "notes": "Gamma is a general-purpose SaaS productivity tool with standard data-privacy obligations (SOC 2 Type II earned Oct 2025) and enterprise security/compliance needs (SSO). Its AI use is an EU AI Act 'limited risk' application rather than a high-risk one."
+      },
+      "leadership": [
+        {
+          "name": "Grant Lee",
+          "title": "Co-Founder & CEO",
+          "initials": "GL",
+          "background": "Stanford engineer; ex-CFO/Head of Strategic Finance at Optimizely; ex-COO ClearBrain (acquired by Amplitude)",
+          "linkedInUrl": "https://www.linkedin.com/in/grantjlee"
+        },
+        {
+          "name": "James Fox",
+          "title": "Co-Founder & CTO",
+          "initials": "JF",
+          "background": "Senior Staff Software Engineer at Optimizely; led frontend architecture",
+          "linkedInUrl": "https://www.linkedin.com/in/jamesfoxsf"
+        },
+        {
+          "name": "Jon Noronha",
+          "title": "Co-Founder & CPO",
+          "initials": "JN",
+          "background": "Ex-Optimizely product leader",
+          "linkedInUrl": "https://www.linkedin.com/in/jon-noronha"
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Grant Lee",
+          "title": "Co-Founder & CEO",
+          "affiliation": "Gamma",
+          "isInvestorSeat": false
+        },
+        {
+          "name": "Sarah Wang",
+          "title": "General Partner (Board)",
+          "affiliation": "Andreessen Horowitz",
+          "isInvestorSeat": true
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Engineering",
+          "percentage": "~50% (est.)"
+        },
+        {
+          "function": "Product & Design",
+          "percentage": "~15% (est.)"
+        },
+        {
+          "function": "Sales & Customer Success",
+          "percentage": "~15% (est.)"
+        },
+        {
+          "function": "Marketing & G&A",
+          "percentage": "~20% (est.)"
+        }
+      ],
+      "gtmMotion": "A powerful product-led-growth flywheel: give the AI tool away free, let one-prompt-to-deck wow spread virally across a massive user base, then convert to paid subscriptions (600K+) and layer on enterprise (API, SSO, team plans) as adoption grows. Hyper-efficient — ~$100M ARR was reached with only ~$23M primary capital and ~50 employees.",
+      "targetCustomerSegments": [
+        {
+          "segment": "Knowledge workers & presenters",
+          "tags": [
+            "decks",
+            "documents",
+            "meetings"
+          ]
+        },
+        {
+          "segment": "Sales & marketing teams",
+          "tags": [
+            "pitch decks",
+            "social graphics",
+            "brand"
+          ]
+        },
+        {
+          "segment": "Students & educators",
+          "tags": [
+            "presentations",
+            "free tier"
+          ]
+        },
+        {
+          "segment": "Enterprises",
+          "tags": [
+            "SSO",
+            "API",
+            "team plans",
+            "SOC 2"
+          ]
+        },
+        {
+          "segment": "Product & engineering teams",
+          "tags": [
+            "docs",
+            "API",
+            "MCP"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "Web app (gamma.app) with free tier",
+        "Virality of AI-generated content",
+        "No-code integrations (Zapier, Make)",
+        "ChatGPT/Claude connectors + MCP",
+        "Enterprise sales (growing)"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "Instant (self-serve); long for enterprise",
+        "dealSizeRange": "~$100/yr avg subscriber; $480/user/yr enterprise"
+      },
+      "knownCustomers": [
+        {
+          "name": "70M+ registered users",
+          "description": "Global freemium user base",
+          "isPublic": true
+        },
+        {
+          "name": "600K+ paying subscribers",
+          "description": "Paid Plus/Pro/Ultra/Team/Business users",
+          "isPublic": true
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "Andreessen Horowitz",
+          "type": "Investor",
+          "description": "Led Series B; uses Gamma internally"
+        },
+        {
+          "partner": "Accel",
+          "type": "Investor",
+          "description": "Led seed and Series A"
+        },
+        {
+          "partner": "Zapier / Make / MCP",
+          "type": "Integration",
+          "description": "8,000+ app connectivity for automation"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2020-10",
+          "event": "Incorporated",
+          "description": "Gamma Tech, Inc. founded by Grant Lee, James Fox, Jon Noronha.",
+          "sourceUrl": "",
+          "category": "Founding"
+        },
+        {
+          "date": "2021-10",
+          "event": "$7M Seed",
+          "description": "Seed round led by Accel.",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2023-03",
+          "event": "GPT-3.5 Integration",
+          "description": "AI integration drives daily signups to ~10K/day; AI-first pivot.",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2024-05",
+          "event": "$12M Series A",
+          "description": "Series A led by Accel.",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-05",
+          "event": "$50M ARR",
+          "description": "ARR crosses $50M.",
+          "sourceUrl": "",
+          "category": "Milestone"
+        },
+        {
+          "date": "2025-09-15",
+          "event": "Gamma 3.0",
+          "description": "Agent, API, Team plans, Ultra tier launched.",
+          "sourceUrl": "https://gamma.app",
+          "category": "Product"
+        },
+        {
+          "date": "2025-11-10",
+          "event": "$68M Series B at $2.1B",
+          "description": "a16z-led; $100M+ ARR; 70M users; 600K+ paying.",
+          "sourceUrl": "https://www.businesswire.com/news/home/20251110005027/en/",
+          "category": "Funding"
+        },
+        {
+          "date": "2026-03-01",
+          "event": "Gamma Imagine",
+          "description": "AI logo/infographic/social design tool launched.",
+          "sourceUrl": "https://gamma.app",
+          "category": "Product"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Gamma reaches $2.1B valuation in a16z-led round",
+          "source": "BusinessWire",
+          "date": "2025-11-10",
+          "summary": "$68M Series B at $2.1B; $100M+ ARR; profitable; 70M+ users.",
+          "url": "https://www.businesswire.com/news/home/20251110005027/en/",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Gamma Imagine: turning ideas into logos and infographics",
+          "source": "Gamma",
+          "date": "2026-03-01",
+          "summary": "New AI-native design tool expands Gamma into marketing/visualization.",
+          "url": "https://gamma.app",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "$68M Series B at $2.1B valuation; $100M+ ARR; 70M users; 600K+ paying; profitable since 2023",
+          "sourceName": "BusinessWire / a16z",
+          "url": "https://www.businesswire.com/news/home/20251110005027/en/",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "Founded 2020 by ex-Optimizely colleagues Grant Lee, James Fox, Jon Noronha",
+          "sourceName": "Gamma / LinkedIn / California filing",
+          "url": "https://gamma.app",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "$7M seed (Accel, 2021); $12M Series A (Accel, 2024)",
+          "sourceName": "TechCrunch / Gamma",
+          "url": "https://gamma.app/about",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        }
+      ],
+      "jobs": "https://gamma.app/careers"
+    }
+  },
+  {
+    "id": "lindy",
+    "name": "Lindy",
+    "industry": "AI / Agentic Workflow Automation",
+    "tagline": "The no-code platform for building AI employees that run your inbox, calendar, and sales",
+    "elevatorPitch": "Lindy is a San Francisco-based no-code AI agent platform (formerly the virtual-office startup Teamflow) founded in 2020 by Uber veteran Flo Crivello, reborn in 2023 as a platform for building 'AI employees' that automate email, scheduling, meetings, sales, support, and CRM across thousands of integrations. It raised ~$50-54M (backed by Battery Ventures, Menlo Ventures, Coatue, Tiger Global, and Elad Gil) at a ~$225M valuation, counts 5,000+ customers including Shopify and NVIDIA, and made waves in 2026 by shifting nearly all its AI traffic from Anthropic's Claude to DeepSeek to cut inference costs ~90%.",
+    "logoEmoji": "🤖",
+    "websiteUrl": "https://www.lindy.ai",
+    "foundedYear": "2023",
+    "location": "San Francisco, CA, United States",
+    "founders": [
+      "Flo Crivello"
+    ],
+    "lastUpdated": "2026-09-09T00:00:00.000Z",
+    "schemaVersion": 1,
+    "createdBy": "manual-audit",
+    "profile": {
+      "header": {
+        "logo": "🤖",
+        "name": "Lindy",
+        "tagline": "AI employees for email, meetings, and workflows — no code required",
+        "foundedYear": "2023 (Lindy); 2020 (Teamflow)",
+        "hq": "San Francisco, CA, United States",
+        "employeeCount": "~55 (2026, est.)",
+        "website": "https://www.lindy.ai",
+        "stage": "Late Seed / Series B (est. ~$225M valuation)"
+      },
+      "theTake": "Lindy is one of the more interesting second acts in the agentic-AI wave: a team that raised ~$50M for a virtual-office product (Teamflow), pivoted after that market fizzled, and re-emerged as a genuinely useful no-code platform for building AI employees. Its edge is pragmatism — instead of chasing exotic agent frameworks, it made it fast and easy for a normal business to get a working email/scheduling/CRM agent with thousands of integrations, then layered on voice (Gaia and Lindy Phone), computer-use (Autopilot), and enterprise security (SOC 2, HIPAA). The 2026 DeepSeek migration — slashing inference spend ~90% — shows ruthless cost discipline. Risks: a crowded, fast-moving agent market (Zapier, Google Vertex, UiPath, Manus) and a valuation (~$225M) that may understate its traction, though its funding and revenue record is comparatively modest.",
+      "quickStats": [
+        {
+          "label": "Total Funding",
+          "value": "~$50-54M (incl. Teamflow)",
+          "verified": true
+        },
+        {
+          "label": "Est. Valuation",
+          "value": "~$225M",
+          "verified": true
+        },
+        {
+          "label": "Customers",
+          "value": "5,000+",
+          "verified": true
+        },
+        {
+          "label": "ARR (2024)",
+          "value": "~$5.1M",
+          "verified": false
+        },
+        {
+          "label": "Employees",
+          "value": "~55",
+          "verified": true
+        },
+        {
+          "label": "Integrations",
+          "value": "1,000+ (up to 6,000+ across sources)",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2023 pivot (ex-Teamflow)",
+          "verified": true
+        }
+      ],
+      "about": "Lindy began life as Teamflow, a virtual-office startup founded by French engineer-turned-product-leader Flo Crivello in April 2020. Crivello — who led Uber Works and JUMP at Uber — built Teamflow to kill 'Zoom fatigue' with a spatial virtual office. It raised roughly $50M (a $3.9M seed from Menlo, an $11M Series A from Battery Ventures, and a $35M Series B from Coatue at a $225M valuation) with investors including Tiger Global, SV Angel, and Elad Gil.\\n\\nBut the virtual-office market cooled, and in January 2023 the team pivoted Teamflow into Lindy, an AI assistant and agent platform. The Serendipity: Crivello's capital cushion (the ~$50M raised for Teamflow) funded the pivot. Lindy publicly launched its AI assistant in March 2023 and its 'build AI employees' platform vision in November 2023.\\n\\nSince then Lindy has built a leading no-code agent platform: an Agent Builder that turns plain-English prompts into working agents, a flow editor, thousands of app integrations, AI phone agents (Lindy Phone and Gaia), medical scribe capabilities, and enterprise features (SOC 2, HIPAA, SSO). It reached ~$5.1M ARR by late 2024, claims 5,000+ customers (including Shopify, NVIDIA, Apple, Adobe, and McKinsey), and in 2026 made a bold cost move — migrating nearly all its AI traffic from Anthropic's Claude to DeepSeek v4 (hosted on US-based Atlas Cloud) to cut inference costs by ~90%, a move widely covered as a sign of the efficiency push in enterprise AI.",
+      "latestSignal": [
+        {
+          "headline": "AI startup Lindy ditched Claude entirely for DeepSeek, saving millions",
+          "abstract": "Lindy migrated ~100% of its AI traffic to DeepSeek v4, cutting inference costs ~90% as cost pressure mounts on frontier labs.",
+          "publisher": "The New Stack / CNBC",
+          "date": "2026-06-10",
+          "url": "https://thenewstack.io/lindy-deepseek-anthropic-switch"
+        },
+        {
+          "headline": "Lindy 3.0: Agent Builder, Autopilot, and Team Accounts",
+          "abstract": "Introduced no-code Agent Builder, computer-use Autopilot, and org-wide Team Accounts.",
+          "publisher": "Lindy",
+          "date": "2025-08-04",
+          "url": "https://www.lindy.ai/blog/lindy-3-0"
+        },
+        {
+          "headline": "Lindy Enterprise launched",
+          "abstract": "SSO, SCIM, audit logs, and centrally managed agents with SOC 2 Type II, HIPAA, and GDPR.",
+          "publisher": "Lindy",
+          "date": "2025-11-20",
+          "url": "https://www.lindy.ai/blog/lindy-enterprise-announcement"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2021-01-06",
+          "roundType": "Seed",
+          "amount": "$3.9M",
+          "leadInvestors": "Menlo Ventures",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://techcrunch.com/2021/01/06/teamflow-lands-3-9-million-for-a-productive-virtual-hq-platform"
+        },
+        {
+          "date": "2021-03-18",
+          "roundType": "Series A",
+          "amount": "$11M",
+          "leadInvestors": "Battery Ventures",
+          "valuationAtRound": "$70.7M",
+          "sourceUrl": "https://siliconangle.com/2021/03/23/teamflow-raises-11m-series-funding-provide-virtual-office-spaces"
+        },
+        {
+          "date": "2021-07-26",
+          "roundType": "Series B",
+          "amount": "$35M",
+          "leadInvestors": "Coatue",
+          "valuationAtRound": "$225M",
+          "sourceUrl": "https://www.forbes.com/sites/rebeccaszkutak/2021/07/26/virtual-office-startup-teamflow-raises-35-million-to-bring-informal-collaboration-to-hybrid-work"
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series B (Teamflow)",
+          "valuation": "$225M",
+          "date": "2021-07-26"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "High (SaaS + usage-based inference, est. 75%+)",
+        "ltvCac": "Favorable (product-led, low CAC)",
+        "paybackPeriod": "Fast (self-serve + credits)",
+        "arr": "~$5.1M (Oct 2024); growing '5.5x in 12 months' per founder (2026)"
+      },
+      "revenueStatus": {
+        "text": "Lindy reached ~$5.1M ARR in October 2024 (GetLatka) with ~$8.6M revenue per ZoomInfo. Founder Flo Crivello stated revenue '5.5x'd in the last 12 months' as of early 2026. The company does not publish formal financials.",
+        "sourced": false,
+        "source": "http://getlatka.com/companies/lindyai"
+      },
+      "capTableSummary": [
+        {
+          "investor": "Coatue",
+          "tier": "Lead",
+          "notes": "Led Series B (Teamflow era)"
+        },
+        {
+          "investor": "Battery Ventures",
+          "tier": "Lead",
+          "notes": "Led Series A"
+        },
+        {
+          "investor": "Menlo Ventures",
+          "tier": "Lead",
+          "notes": "Led Seed"
+        },
+        {
+          "investor": "Tiger Global",
+          "tier": "Backer",
+          "notes": "Series B"
+        },
+        {
+          "investor": "Elad Gil / SV Angel",
+          "tier": "Backer",
+          "notes": "Angel/early backers"
+        },
+        {
+          "investor": "Flo Crivello",
+          "tier": "Founder",
+          "notes": "Founder and CEO"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Coatue",
+          "tier": "Lead",
+          "roundsParticipated": [
+            "Series B"
+          ],
+          "totalEstimatedCheck": "~$35M round lead",
+          "fundStageFocus": "Growth",
+          "profileUrl": "https://www.coatue.com"
+        },
+        {
+          "firmName": "Battery Ventures",
+          "tier": "Lead",
+          "roundsParticipated": [
+            "Series A"
+          ],
+          "totalEstimatedCheck": "~$11M round lead",
+          "fundStageFocus": "Early to Growth",
+          "profileUrl": "https://www.battery.com"
+        },
+        {
+          "firmName": "Menlo Ventures",
+          "tier": "Lead",
+          "roundsParticipated": [
+            "Seed"
+          ],
+          "totalEstimatedCheck": "~$3.9M round lead",
+          "fundStageFocus": "Early",
+          "profileUrl": "https://menlovc.com"
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Seed (2021)",
+          "investors": [
+            {
+              "name": "Menlo Ventures",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series A (2021)",
+          "investors": [
+            {
+              "name": "Battery Ventures",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series B (2021)",
+          "investors": [
+            {
+              "name": "Coatue",
+              "role": "Lead"
+            },
+            {
+              "name": "Tiger Global",
+              "role": "Backer"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [
+        {
+          "name": "Elad Gil",
+          "background": "Investor/operator",
+          "linkedInUrl": "https://www.linkedin.com/in/eladgil"
+        },
+        {
+          "name": "Jack Altman",
+          "background": "Co-founder, Lattice",
+          "linkedInUrl": "https://www.linkedin.com/in/jackaltman"
+        },
+        {
+          "name": "Joe Thomas",
+          "background": "Co-founder, Loom",
+          "linkedInUrl": "https://www.linkedin.com/in/joe-thomas-loom"
+        }
+      ],
+      "products": [
+        {
+          "name": "Agent Builder",
+          "description": "No-code prompt-to-agents platform",
+          "category": "Agentic AI",
+          "deploymentStatus": "live",
+          "longDescription": "Lindy's core tool: build custom AI agents ('Lindies' / AI employees) from plain-English descriptions in minutes without code — with a flow editor for complex logic, thousands of app integrations, and model-agnostic backend (GPT-5, Gemini 3, Claude, DeepSeek).",
+          "keySpecs": "No-code; flow editor; model-agnostic; 1,000-6,000+ integrations",
+          "knownCustomers": [
+            "5,000+ customers"
+          ],
+          "differentiators": "Fastest path from prompt to a working multi-step agent"
+        },
+        {
+          "name": "Lindy Assistant",
+          "description": "Personal AI executive assistant",
+          "category": "AI assistant",
+          "deploymentStatus": "live",
+          "longDescription": "A consumer-facing personal assistant handling email triage/drafting, calendar scheduling, meeting prep/notes/follow-ups — accessible via iMessage, SMS, Slack, and browser (launched Feb 2026).",
+          "keySpecs": "Email, calendar, meetings; iMessage/SMS/Slack/browser",
+          "knownCustomers": [
+            "Professionals and teams"
+          ],
+          "differentiators": "Personal assistant UX layered on the agent platform"
+        },
+        {
+          "name": "Lindy Phone & Gaia",
+          "description": "AI phone agents for voice calls",
+          "category": "Voice AI",
+          "deploymentStatus": "live",
+          "longDescription": "Inbound/outbound AI phone agents (Lindy Phone, Jan 2025) and Gaia (Oct 2025), billed the 'fastest AI phone agent' via sub-second Deepgram-powered voice. Handles support, scheduling, and sales calls across 100+ countries and 30+ languages.",
+          "keySpecs": "Sub-second response; 30+ languages; 100+ countries; inbound/outbound",
+          "knownCustomers": [
+            "Businesses offloading support/sales calls"
+          ],
+          "differentiators": "Fast, integrated voice agents"
+        },
+        {
+          "name": "Autopilot",
+          "description": "Computer-use agents that operate any software",
+          "category": "Agentic AI",
+          "deploymentStatus": "live",
+          "longDescription": "Gives agents their own cloud-based computers so they can operate any interface without pre-built API integrations — positioned as 'the last integration you'll ever need' (Lindy 3.0, Aug 2025).",
+          "keySpecs": "Cloud computers; browser-based computer use",
+          "knownCustomers": [
+            "Lindy platform users"
+          ],
+          "differentiators": "Removes the need for pre-built integrations"
+        },
+        {
+          "name": "Lindy Enterprise / Medical Scribe",
+          "description": "Enterprise and healthcare agent suites",
+          "category": "Vertical/Enterprise",
+          "deploymentStatus": "live",
+          "longDescription": "Enterprise adds SSO, SCIM, audit logs, centrally managed agents, SOC 2 Type II, HIPAA, GDPR, signed BAA (Nov 2025). Medical Scribe transcribes patient interactions into EMR-ready notes with 50+ templates across 13-25 languages.",
+          "keySpecs": "SOC 2, HIPAA, GDPR, SSO; EMR-ready clinical notes",
+          "knownCustomers": [
+            "Enterprises",
+            "clinics"
+          ],
+          "differentiators": "Compliance-ready agent automation for enterprise and healthcare"
+        }
+      ],
+      "pricingModel": "Freemium, credit-based: Free (400 credits), Plus $29.99/user/mo (3K credits), Pro $99.99/user/mo (15K credits), Max $199.99/user/mo (35K credits), Enterprise (custom, with HIPAA/SSO). Top-ups at $10/1,000 credits. Phone numbers $10/mo.",
+      "integrationEcosystem": [
+        "1,000+ native integrations (6,000+ in earlier marketing/third-party counts)",
+        "MCP server for unlimited connectors",
+        "Model integrations: GPT-5, Gemini 3, Claude, DeepSeek v4, Mistral",
+        "Email (Gmail, Outlook, iMessage, Slack)",
+        "CRM (Salesforce, etc.), scheduling, support tools"
+      ],
+      "techStack": [
+        {
+          "category": "Model Layer",
+          "technologies": [
+            "GPT-5",
+            "Gemini 3",
+            "Claude",
+            "DeepSeek v4",
+            "Mistral"
+          ],
+          "plainEnglishExplanation": "Lindy is model-agnostic; it routes agent tasks across multiple frontier models and in 2026 shifted most traffic to DeepSeek for cost."
+        },
+        {
+          "category": "Agent Runtime",
+          "technologies": [
+            "Agent Builder",
+            "Flow editor",
+            "Autopilot (computer use)"
+          ],
+          "plainEnglishExplanation": "The software that lets you design, test, and run AI agents that operate apps and browsers."
+        },
+        {
+          "category": "Voice",
+          "technologies": [
+            "Deepgram Flux (Gaia)",
+            "Telephony infrastructure"
+          ],
+          "plainEnglishExplanation": "Voice models and phone infrastructure power AI phone agents."
+        },
+        {
+          "category": "Compliance",
+          "technologies": [
+            "SOC 2 Type II",
+            "HIPAA",
+            "GDPR",
+            "SSO/SCIM"
+          ],
+          "plainEnglishExplanation": "Enterprise-grade security and data-handling certifications."
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Agent Builder / Runtime",
+          "description": "Proprietary no-code agent construction and execution platform",
+          "category": "Agentic AI",
+          "keySpecs": "No-code builder; flow editor; multi-step orchestration; model routing",
+          "differentiators": "Balance of ease-of-use and agent depth",
+          "plainEnglishExplanation": "The engine that turns a plain-English description into a working AI employee with steps, tools, and logic."
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "Agent Builder",
+          "Lindy Assistant",
+          "Lindy Phone / Gaia",
+          "Autopilot",
+          "Medical Scribe"
+        ],
+        "keyClaims": [
+          "5,000+ customers",
+          "~$50-54M raised (incl. Teamflow)",
+          "~$225M Series B valuation",
+          "DeepSeek migration cutting inference costs ~90%"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "No-code agent construction",
+          "Computer-use Autopilot",
+          "Model-agnostic routing",
+          "DeepSeek cost optimization"
+        ],
+        "commerciallyPositioned": [
+          "~$50M+ raised",
+          "5,000+ customers",
+          "Enterprise + healthcare compliance (SOC 2, HIPAA)",
+          "Successful pivot from Teamflow"
+        ]
+      },
+      "marketSize": {
+        "tam": "$100B+ (global AI agents / workflow automation, estimate)",
+        "sam": "$20-30B (no-code agent platforms and AI assistants)",
+        "som": "~$5-10M (current ARR)"
+      },
+      "marketDrivers": [
+        "Explosion of agentic AI and 'AI employees'",
+        "Business demand for cost-efficient automation",
+        "No-code adoption of AI by non-technical teams",
+        "Falling LLM inference costs (DeepSeek etc.)",
+        "Convergence of voice, computer-use, and CRM agents"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "Google Vertex AI Agent Builder",
+          "type": "direct",
+          "funding": "Public (Alphabet)",
+          "headcount": "180,000+",
+          "keyDifferentiator": "Cloud-native, developer-oriented agent platform with Gemini",
+          "moatSummary": "Google Cloud ecosystem; but more technical"
+        },
+        {
+          "name": "Zapier",
+          "type": "direct",
+          "funding": "Private",
+          "headcount": "800+",
+          "keyDifferentiator": "7,000-9,000 integrations, deterministic no-code automation",
+          "moatSummary": "Integration depth and maturity"
+        },
+        {
+          "name": "UiPath",
+          "type": "direct",
+          "funding": "Public",
+          "headcount": "4,000+",
+          "keyDifferentiator": "Enterprise RPA + agentic automation",
+          "moatSummary": "Enterprise incumbency"
+        },
+        {
+          "name": "Relevance AI",
+          "type": "direct",
+          "funding": "~$10M",
+          "headcount": "~40",
+          "keyDifferentiator": "No-code AI 'workforce' platform, enterprise-focused",
+          "moatSummary": "Focused agent platform"
+        },
+        {
+          "name": "Manus",
+          "type": "direct",
+          "funding": "Private",
+          "headcount": "~50",
+          "keyDifferentiator": "General-purpose agentic action engine",
+          "moatSummary": "Consumer-led traction"
+        },
+        {
+          "name": "n8n",
+          "type": "direct",
+          "funding": "Open source",
+          "headcount": "~100",
+          "keyDifferentiator": "Open-source, self-hosted automation",
+          "moatSummary": "Developer control and extensibility"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Competition",
+          "description": "Crowded agent market (Zapier, Google Vertex, UiPath, Manus, and emerging startups)",
+          "mitigation": "No-code ease, integrations, enterprise compliance, cost discipline",
+          "severity": "high",
+          "confidence": "medium"
+        },
+        {
+          "category": "Model Dependency",
+          "description": "Dependence on third-party LLMs; DeepSeek price/availability shifts impact its cost model",
+          "mitigation": "Model-agnostic routing; multiple backends",
+          "severity": "medium",
+          "confidence": "high"
+        },
+        {
+          "category": "Trust & Safety",
+          "description": "Autonomous agents and phone agents present reliability and safety risks",
+          "mitigation": "Audit logs, permissions, human-in-the-loop, compliance",
+          "severity": "medium",
+          "confidence": "medium"
+        },
+        {
+          "category": "Scale",
+          "description": "Relatively modest funding/revenue vs. larger rivals",
+          "mitigation": "Profitable/capital-efficient thesis; fast unit economics",
+          "severity": "medium",
+          "confidence": "medium"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "Data protection (GDPR, CCPA)",
+          "Healthcare (HIPAA; medical scribe)",
+          "Telephony/consumer protection (voice agents)",
+          "EU AI Act"
+        ],
+        "oversightBodies": [
+          "Data protection authorities",
+          "HIPAA regulators",
+          "Telecom regulators"
+        ],
+        "pendingLegislation": [
+          "EU AI Act system requirements (autonomous agents)",
+          "Voice/robocall and AI-disclosure rules"
+        ],
+        "notes": "Lindy operates under standard SaaS data-privacy obligations plus, given its voice and healthcare products, telephony and HIPAA regulatory surfaces. Its agents are 'limited risk' under the EU AI Act but autonomous-phone and medical-scribe features invite closer scrutiny."
+      },
+      "leadership": [
+        {
+          "name": "Flo Crivello",
+          "title": "Founder & CEO",
+          "initials": "FC",
+          "background": "French-born; ex-Uber (led Uber Works, JUMP); founded Teamflow (2020), pivoted to Lindy (2023)",
+          "linkedInUrl": "https://www.linkedin.com/in/florentcrivello"
+        },
+        {
+          "name": "Lindy Drope",
+          "title": "Founding GTM / Head of Sales",
+          "initials": "LD",
+          "background": "Founding go-to-market; reports 340% to quota (2025) and $3.4M closed (2025); led first healthcare vertical",
+          "linkedInUrl": "https://www.linkedin.com/in/lindy-drope"
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Flo Crivello",
+          "title": "Founder & CEO",
+          "affiliation": "Lindy",
+          "isInvestorSeat": false
+        },
+        {
+          "name": "Neeraj Agrawal",
+          "title": "Partner (Board)",
+          "affiliation": "Battery Ventures",
+          "isInvestorSeat": true
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Product & Engineering",
+          "percentage": "~50% (est.)"
+        },
+        {
+          "function": "Design",
+          "percentage": "~10% (est.)"
+        },
+        {
+          "function": "Sales / GTM",
+          "percentage": "~20% (est.)"
+        },
+        {
+          "function": "Marketing & G&A",
+          "percentage": "~20% (est.)"
+        }
+      ],
+      "gtmMotion": "A product-led motion: free tier attracts professionals to try a working AI assistant; successful 'vibe-coding' of agents converts them to paid Plus/Pro/Max tiers; enterprise (SSO, HIPAA, audit) and vertical use cases (medical scribe, phone) deepen revenue. The DeepSeek migration shows a cost-obsessed operating culture that lets it price competitively.",
+      "targetCustomerSegments": [
+        {
+          "segment": "Solopreneurs & small teams",
+          "tags": [
+            "email",
+            "scheduling",
+            "assistant"
+          ]
+        },
+        {
+          "segment": "Sales & marketing teams",
+          "tags": [
+            "outbound",
+            "CRM",
+            "follow-ups"
+          ]
+        },
+        {
+          "segment": "Support teams",
+          "tags": [
+            "tickets",
+            "phone",
+            "chat"
+          ]
+        },
+        {
+          "segment": "Enterprises",
+          "tags": [
+            "SSO",
+            "SOC 2",
+            "centrally managed agents"
+          ]
+        },
+        {
+          "segment": "Healthcare",
+          "tags": [
+            "medical scribe",
+            "HIPAA",
+            "EMR"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "Web/self-serve signup (chat.lindy.ai)",
+        "Freemium viral adoption",
+        "Marketplace catalog of agents",
+        "Enterprise sales",
+        "Partner/agency ecosystem"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "Instant (self-serve); medium for enterprise",
+        "dealSizeRange": "$0-200/user/mo; custom enterprise contracts"
+      },
+      "knownCustomers": [
+        {
+          "name": "Shopify",
+          "description": "Notable logo; automation customer",
+          "isPublic": true
+        },
+        {
+          "name": "NVIDIA",
+          "description": "Notable logo; automation customer",
+          "isPublic": true
+        },
+        {
+          "name": "Apple / Adobe / McKinsey / Airbnb",
+          "description": "Cited as platform users",
+          "isPublic": true
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "DeepSeek / Atlas Cloud",
+          "type": "Model/Infra",
+          "description": "Migrated ~100% of AI traffic to DeepSeek v4 on Atlas Cloud (2026), cutting inference costs ~90%"
+        },
+        {
+          "partner": "Mistral",
+          "type": "Model",
+          "description": "First open-source model deployed on the platform (Apr 2026)"
+        },
+        {
+          "partner": "Anthropic / OpenAI / Google",
+          "type": "Model",
+          "description": "Claude, GPT-5, and Gemini 3 remain available backend options"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2020-04",
+          "event": "Teamflow Founded",
+          "description": "Flo Crivello founds virtual-office startup Teamflow.",
+          "sourceUrl": "",
+          "category": "Founding"
+        },
+        {
+          "date": "2021-07",
+          "event": "$35M Series B at $225M",
+          "description": "Coatue-led; total ~$50M raised.",
+          "sourceUrl": "https://www.forbes.com/sites/rebeccaszkutak/2021/07/26/virtual-office-startup-teamflow-raises-35-million-to-bring-informal-collaboration-to-hybrid-work",
+          "category": "Funding"
+        },
+        {
+          "date": "2023-01",
+          "event": "Pivot to Lindy",
+          "description": "Teamflow pivots into Lindy AI agent platform.",
+          "sourceUrl": "",
+          "category": "Pivot"
+        },
+        {
+          "date": "2023-03-22",
+          "event": "Lindy AI Assistant Launches",
+          "description": "Public AI assistant reveal.",
+          "sourceUrl": "https://www.lindy.ai/blog/meet-lindy",
+          "category": "Product"
+        },
+        {
+          "date": "2024-10",
+          "event": "~$5.1M ARR",
+          "description": "Lindy reaches ~$5.1M ARR.",
+          "sourceUrl": "http://getlatka.com/companies/lindyai",
+          "category": "Milestone"
+        },
+        {
+          "date": "2025-01-15",
+          "event": "Lindy Phone + Flow Editor",
+          "description": "AI phone calls and Lindy 2.0 flow editor launched.",
+          "sourceUrl": "https://lindy.ai/changelog",
+          "category": "Product"
+        },
+        {
+          "date": "2025-08-04",
+          "event": "Lindy 3.0",
+          "description": "Agent Builder, Autopilot (computer use), Team Accounts.",
+          "sourceUrl": "https://www.lindy.ai/blog/lindy-3-0",
+          "category": "Product"
+        },
+        {
+          "date": "2025-11-20",
+          "event": "Lindy Enterprise",
+          "description": "Enterprise/healthcare compliance suite (SOC 2, HIPAA) launched.",
+          "sourceUrl": "https://www.lindy.ai/blog/lindy-enterprise-announcement",
+          "category": "Product"
+        },
+        {
+          "date": "2026-06-10",
+          "event": "DeepSeek Migration",
+          "description": "Shifts ~100% of AI traffic to DeepSeek v4, cutting inference costs ~90%.",
+          "sourceUrl": "https://thenewstack.io/lindy-deepseek-anthropic-switch",
+          "category": "Milestone"
+        }
+      ],
+      "news": [
+        {
+          "headline": "AI startup Lindy ditched Claude entirely for DeepSeek, saving millions",
+          "source": "The New Stack",
+          "date": "2026-06-10",
+          "summary": "Cost-driven migration to DeepSeek v4, cutting inference costs ~90%.",
+          "url": "https://thenewstack.io/lindy-deepseek-anthropic-switch",
+          "categories": [
+            "Cost"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Lindy 3.0: Agent Builder, Autopilot, and Team Accounts",
+          "source": "Lindy",
+          "date": "2025-08-04",
+          "summary": "Major platform release with no-code agent building and computer use.",
+          "url": "https://www.lindy.ai/blog/lindy-3-0",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Gaia: 'The fastest AI phone agent in the world'",
+          "source": "Lindy",
+          "date": "2025-10-02",
+          "summary": "Sub-second Deepgram-powered voice agent launched.",
+          "url": "https://www.lindy.ai/blog/gaia-announcement",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "Pivoted from Teamflow (2020) to Lindy (2023); ~$50M raised at ~$225M valuation",
+          "sourceName": "PitchBook / Forbes / TechCrunch",
+          "url": "https://www.forbes.com/sites/rebeccaszkutak/2021/07/26/virtual-office-startup-teamflow-raises-35-million-to-bring-informal-collaboration-to-hybrid-work",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "Migrated ~100% of AI traffic to DeepSeek v4, cutting inference costs ~90%",
+          "sourceName": "The New Stack / CNBC",
+          "url": "https://thenewstack.io/lindy-deepseek-anthropic-switch",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "5,000+ customers; ~$5.1M ARR (2024); SOC 2/HIPAA enterprise suite",
+          "sourceName": "Lindy / GetLatka",
+          "url": "https://www.lindy.ai/ai-agent",
+          "dateAccessed": "2026-09-09",
+          "verified": false
+        }
+      ],
+      "jobs": "https://careers.lindy.ai"
+    }
+  },
+  {
+    "id": "krea-ai",
+    "name": "Krea AI",
+    "industry": "AI / Creative Tools",
+    "tagline": "The unified AI creative suite — generate, edit, and enhance images, video, and 3D",
+    "elevatorPitch": "Krea AI is a San Francisco-based AI creative platform founded in March 2022 by two Spanish founders, Victor Perez and Diego Rodriguez, that unifies 64+ image, video, and 3D models — from Veo 3 and FLUX to Sora 2 and its own in-house models — into one real-time creative suite used by 20M+ creators. It raised ~$83M (a $33M Series A led by a16z and a $47M Series B by Bain Capital Ventures at a ~$500M valuation), has enterprise clients like Pixar, LEGO, Samsung, Shopify, and Perplexity, and in 2026 released its own open-weight foundation model, Krea 2.",
+    "logoEmoji": "🎇",
+    "websiteUrl": "https://www.krea.ai",
+    "foundedYear": "2022",
+    "location": "San Francisco, CA, United States",
+    "founders": [
+      "Victor Perez",
+      "Diego Rodriguez"
+    ],
+    "lastUpdated": "2026-09-09T00:00:00.000Z",
+    "schemaVersion": 1,
+    "createdBy": "manual-audit",
+    "profile": {
+      "header": {
+        "logo": "🎇",
+        "name": "Krea AI",
+        "tagline": "The world's most powerful generative creative suite, in one place",
+        "foundedYear": "2022",
+        "hq": "San Francisco, CA, United States",
+        "employeeCount": "~50-60 (2026, est.)",
+        "website": "https://www.krea.ai",
+        "stage": "Late Seed / Series B (~$500M valuation)"
+      },
+      "theTake": "Krea is the aggregator play that actually worked in generative AI. Rather than trying to beat the frontier labs at raw model quality, Victor Perez and Diego Rodriguez built a single, beautiful, real-time creative workspace that routes across 64+ of the best models (Veo 3, FLUX, Kling, Sora 2) while also training their own (Krea 2) — giving creatives one place to do everything and giving Krea a moat as both a distributor and a model provider. The numbers support it: ~$8M ARR early on, 20M-30M+ users, enterprise logos from Pixar to Samsung, a ~$500M valuation backed by a16z and Bain, and a Forbes Next Billion-Dollar Startup nod. Risks: heavy dependence on third-party models it doesn't control, brutal competition from Midjourney/OpenAI/Google/Adobe, and a revenue base still modest relative to its valuation.",
+      "quickStats": [
+        {
+          "label": "Latest Valuation",
+          "value": "~$500M (Series B)",
+          "verified": true
+        },
+        {
+          "label": "Total Funding",
+          "value": "~$83M+",
+          "verified": true
+        },
+        {
+          "label": "ARR",
+          "value": "~$8M (2025, disclosed)",
+          "verified": true
+        },
+        {
+          "label": "Users",
+          "value": "20M+ (30M+ by 2026)",
+          "verified": true
+        },
+        {
+          "label": "Models",
+          "value": "64+ unified",
+          "verified": true
+        },
+        {
+          "label": "Own Model",
+          "value": "Krea 2 (open weights, 2026)",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2022 (Perez & Rodriguez)",
+          "verified": true
+        }
+      ],
+      "about": "Krea was founded in March 2022 by Victor Perez (CEO) and Diego Rodriguez (CTO), two friends from Barcelona who met studying audiovisual systems engineering at Universitat Pompeu Fabra. Both were awarded prestigious 'King of Spain' scholarships to Cornell — but Victor attended for about a day before persuading Diego to drop out and build Krea instead. Rodriguez applied to HF0, the 'YC for technical founders' residency, using Victor's concept (confessing later), and both were admitted.\\n\\nTheir early viral spark was 'AI spirals' and a localhost real-time generation demo that went viral on Twitter and Reddit, driving ~200,000 waitlist signups overnight. Krea raised a pre-seed/seed (~$3M, led by Pebblebed with HF0, A* Capital, and Google's Gradient Ventures), a $33M Series A led by Andreessen Horowitz (June 2023), and a $47M Series B led by Bain Capital Ventures at a ~$500M valuation (April 2025), for ~$83M total (with an additional ~$20M raise reported in 2026 for the Krea 2 model).\\n\\nThe strategy is unusual and effective: rather than a single model, Krea built a unified, real-time creative workspace aggregating 64+ of the best image, video, and 3D models (Veo 3, FLUX, Kling, Sora 2, Seedance, Wan, Runway, and more) alongside its own. It added LoRA fine-tuning (train on your own style/product/face), upscaling to 8K/120fps, real-time generation (<50ms), a node-based workflow builder, an enterprise API, and a 2026 mobile iPad app. In parallel it advanced its own-model strategy: FLUX.1 Krea (with Black Forest Labs), Krea Realtime 14B open weights, and its first fully in-house foundation image model, Krea 2 (K2), whose Raw and Turbo variants were released as open weights in June 2026. Krea also acquired the creative team behind Wand (Feb 2026) to lead product. With 20M-30M+ users, a Forbes Next Billion-Dollar Startup nod, and enterprise clients including Pixar, LEGO, Samsung, Shopify, and Perplexity, Krea has become a leading one-stop shop for AI creative work.",
+      "latestSignal": [
+        {
+          "headline": "Krea raises $47M led by Bain Capital Ventures at ~$500M valuation",
+          "abstract": "Series B disclosed ~$8M ARR and 20M+ users; a16z and Abstract continued.",
+          "publisher": "TechCrunch",
+          "date": "2025-04-07",
+          "url": "https://techcrunch.com/2025/04/07/kreas-founders-snubbed-postgrad-grants-from-the-king-of-spain-to-build-their-ai-startup-now-its-valued-at-500m/"
+        },
+        {
+          "headline": "Krea 2 Raw and Turbo open weights released",
+          "abstract": "Krea's first fully in-house foundation image model released as open weights under a custom license.",
+          "publisher": "VentureBeat",
+          "date": "2026-06-22",
+          "url": "https://venturebeat.com/technology/enterprise-grade-ai-image-generation-in-2-seconds-is-here-krea-2-raw-and-turbo-available-as-open-weights-under-custom-license"
+        },
+        {
+          "headline": "Krea named to Forbes Next Billion-Dollar Startups 2025",
+          "abstract": "Recognized as one of 25 companies on track to become billion-dollar startups.",
+          "publisher": "Forbes",
+          "date": "2025-08-12",
+          "url": "https://www.forbes.com.au/news/innovation/next-billion-dollar-startups-2025/"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2022-06-01",
+          "roundType": "Pre-seed/Seed",
+          "amount": "$3M",
+          "leadInvestors": "Pebblebed",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://a16z.com/announcement/investing-in-krea/"
+        },
+        {
+          "date": "2023-06-01",
+          "roundType": "Series A",
+          "amount": "$33M",
+          "leadInvestors": "Andreessen Horowitz",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://a16z.com/announcement/investing-in-krea/"
+        },
+        {
+          "date": "2025-04-07",
+          "roundType": "Series B",
+          "amount": "$47M",
+          "leadInvestors": "Bain Capital Ventures",
+          "valuationAtRound": "~$500M",
+          "sourceUrl": "https://techcrunch.com/2025/04/07/kreas-founders-snubbed-postgrad-grants-from-the-king-of-spain-to-build-their-ai-startup-now-its-valued-at-500m/"
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series B",
+          "valuation": "~$500M",
+          "date": "2025-04-07"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "High (SaaS + usage-based generation, est. 75%+)",
+        "ltvCac": "Strong (product-led, viral acquisition)",
+        "paybackPeriod": "Fast (self-serve subscriptions)",
+        "arr": "~$8M (disclosed April 2025); ~20x revenue growth since 2023"
+      },
+      "revenueStatus": {
+        "text": "Krea disclosed ~$8M ARR at its April 2025 Series B, with ~20x revenue growth since 2023. It claims 20M+ (~30M by 2026) users and subscription pricing ($10-60/mo). No more recent ARR is publicly confirmed.",
+        "sourced": true,
+        "source": "https://techcrunch.com/2025/04/07/kreas-founders-snubbed-postgrad-grants-from-the-king-of-spain-to-build-their-ai-startup-now-its-valued-at-500m/"
+      },
+      "capTableSummary": [
+        {
+          "investor": "Bain Capital Ventures",
+          "tier": "Lead",
+          "notes": "Led Series B"
+        },
+        {
+          "investor": "Andreessen Horowitz",
+          "tier": "Lead",
+          "notes": "Led Series A; participated in Series B"
+        },
+        {
+          "investor": "Pebblebed",
+          "tier": "Lead",
+          "notes": "Led seed; participated in Series B"
+        },
+        {
+          "investor": "Abstract Ventures",
+          "tier": "Backer",
+          "notes": "Series A & B"
+        },
+        {
+          "investor": "HF0 / A* Capital / Gradient Ventures",
+          "tier": "Backer",
+          "notes": "Early backers"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Bain Capital Ventures",
+          "tier": "Lead",
+          "roundsParticipated": [
+            "Series B"
+          ],
+          "totalEstimatedCheck": "~$47M round lead",
+          "fundStageFocus": "Early to Growth",
+          "profileUrl": "https://baincapitalventures.com"
+        },
+        {
+          "firmName": "Andreessen Horowitz",
+          "tier": "Lead",
+          "roundsParticipated": [
+            "Series A",
+            "Series B"
+          ],
+          "totalEstimatedCheck": "~$33M round lead",
+          "fundStageFocus": "Early to Growth",
+          "profileUrl": "https://a16z.com"
+        },
+        {
+          "firmName": "Pebblebed",
+          "tier": "Lead",
+          "roundsParticipated": [
+            "Seed",
+            "Series B"
+          ],
+          "totalEstimatedCheck": "~$3M round lead",
+          "fundStageFocus": "Early",
+          "profileUrl": "https://www.pebblebed.com"
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Pre-seed/Seed (2022-23)",
+          "investors": [
+            {
+              "name": "Pebblebed",
+              "role": "Lead"
+            },
+            {
+              "name": "HF0",
+              "role": "Backer"
+            },
+            {
+              "name": "A* Capital",
+              "role": "Backer"
+            },
+            {
+              "name": "Gradient Ventures",
+              "role": "Backer"
+            }
+          ]
+        },
+        {
+          "round": "Series A (2023)",
+          "investors": [
+            {
+              "name": "Andreessen Horowitz",
+              "role": "Lead"
+            },
+            {
+              "name": "Abstract Ventures",
+              "role": "Backer"
+            }
+          ]
+        },
+        {
+          "round": "Series B (2025)",
+          "investors": [
+            {
+              "name": "Bain Capital Ventures",
+              "role": "Lead"
+            },
+            {
+              "name": "Andreessen Horowitz",
+              "role": "Backer"
+            },
+            {
+              "name": "Pebblebed",
+              "role": "Backer"
+            },
+            {
+              "name": "Abstract Ventures",
+              "role": "Backer"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [],
+      "products": [
+        {
+          "name": "Krea Image Generation",
+          "description": "Unified text-to-image and generative editing across 20+ models",
+          "category": "generative media",
+          "deploymentStatus": "live",
+          "longDescription": "Generate and edit images across 20+ models (FLUX, Veo 3, Kling, Sora 2, and own Krea 2), with 1,000+ styles, native 4K, and multi-model comparison. Includes real-time generation (<50ms), inpainting/outpainting, background removal, and style transfer.",
+          "keySpecs": "20+ image models; 4K native; real-time; generative editing; 1,000+ styles",
+          "knownCustomers": [
+            "20M+ users",
+            "enterprise clients"
+          ],
+          "differentiators": "One interface over many best-in-class models plus real-time and editing"
+        },
+        {
+          "name": "Krea Video Generation",
+          "description": "AI text-to-video and image-to-video across 20+ video models",
+          "category": "generative media",
+          "deploymentStatus": "live",
+          "longDescription": "Generate video across 20+ models (Veo 3, Sora 2, Kling 3, HaiLuo, Wan, Runway Gen-4), with frame control, start/end frames, motion transfer, clip extend/merge, and upscaling to 8K/120fps.",
+          "keySpecs": "20+ video models; frame control; 8K/120fps upscaling",
+          "knownCustomers": [
+            "20M+ users"
+          ],
+          "differentiators": "Broad video model access with enhancement in one suite"
+        },
+        {
+          "name": "LoRA Fine-tuning",
+          "description": "Train custom models on your own style, product, or face",
+          "category": "model training",
+          "deploymentStatus": "live",
+          "longDescription": "End-users can fine-tune Krea's models (LoRA) on their own imagery — a face, product, or brand style — and share or use those custom models across the platform, a differentiator vs. closed labs like Midjourney.",
+          "keySpecs": "Consumer LoRA training; image + video; shareable",
+          "knownCustomers": [
+            "Creators, brands",
+            "ambassadors"
+          ],
+          "differentiators": "Accessible custom-model training rarely offered by closed rivals"
+        },
+        {
+          "name": "Krea Nodes & Node Agent",
+          "description": "Visual workflow builder and agentic creative automation",
+          "category": "workflow tooling",
+          "deploymentStatus": "live",
+          "longDescription": "Node-based visual pipeline builder that chains models into automated workflows (upscale-then-edit-then-video, etc.), with a Node Agent (Mar 2026) that turns plain-language descriptions into runnable workflows.",
+          "keySpecs": "Node workflow chaining; agentic automation",
+          "knownCustomers": [
+            "Power users and teams"
+          ],
+          "differentiators": "Automated multi-model creative pipelines"
+        },
+        {
+          "name": "Krea 2 (K2)",
+          "description": "First fully in-house foundation image model, open-weights in Raw & Turbo",
+          "category": "foundation model",
+          "deploymentStatus": "live",
+          "longDescription": "Krea 2 (announced May 2026, open weights June 2026) is Krea's first fully in-house 12B-parameter diffusion transformer with native 4K output and 1,000+ styles. Raw (undistilled, for fine-tuning) and Turbo (8-step, ~2s generation) variants released under a custom community license, with a technical report.",
+          "keySpecs": "12B DiT; native 4K; Raw (undistilled) + Turbo (~2s); open weights",
+          "knownCustomers": [
+            "Open-source community",
+            "enterprise/API users"
+          ],
+          "differentiators": "Moves Krea from aggregator to model provider"
+        }
+      ],
+      "pricingModel": "Freemium subscription: free tier for basic use; paid tiers ~$10-60/mo for more credits, real-time, and higher limits. Enterprise/API with SSO, IP indemnification, and custom pricing.",
+      "integrationEcosystem": [
+        "64+ third-party models (Veo 3/3.1, FLUX, Kling, Sora 2, Seedance, Wan, Hailuo, Runway Gen-4/4.5, Ideogram, Imagen, Nano Banana, Grok Imagine, Luma, Stable Diffusion)",
+        "LoRA sharing and custom models",
+        "Krea Nodes workflow automation",
+        "Krea API (40+ models via one endpoint)",
+        "Topaz-powered upscaling"
+      ],
+      "techStack": [
+        {
+          "category": "Models",
+          "technologies": [
+            "64+ third-party models",
+            "Krea 2 (K2) 12B DiT",
+            "FLUX.1 Krea",
+            "Krea Realtime 14B"
+          ],
+          "plainEnglishExplanation": "Krea has one interface covering dozens of the best AI models, plus its own image and real-time video models."
+        },
+        {
+          "category": "Inference Infra",
+          "technologies": [
+            "WEKA NeuralMesh",
+            "Kubernetes",
+            "multi-petabyte training cluster"
+          ],
+          "plainEnglishExplanation": "High-performance GPU infrastructure for real-time generation and model training."
+        },
+        {
+          "category": "Client",
+          "technologies": [
+            "Web app",
+            "Mobile/iPad app",
+            "Real-time rendering"
+          ],
+          "plainEnglishExplanation": "Krea runs in the browser with instant, real-time generation as you type or sketch."
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Krea 2 (K2) Foundation Model",
+          "description": "In-house 12B diffusion transformer image model",
+          "category": "Foundation Model",
+          "keySpecs": "12B DiT; Qwen Image VAE; native 4K; 1,000+ styles; Raw + Turbo variants",
+          "differentiators": "Own model moves Krea beyond being a reseller of others' models",
+          "plainEnglishExplanation": "Krea's own AI that turns words into images, built from scratch and released openly."
+        },
+        {
+          "name": "Real-time Generation Engine",
+          "description": "Sub-50ms real-time image generation and sketching",
+          "category": "AI Infrastructure",
+          "keySpecs": "<50ms latency; real-time video (Krea Realtime 14B)",
+          "differentiators": "One of the fastest real-time generation experiences available",
+          "plainEnglishExplanation": "Images appear nearly instantly as you type or draw, rather than after a long wait."
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "Krea 2 (K2)",
+          "FLUX.1 Krea",
+          "Krea Realtime 14B",
+          "Real-time generation engine",
+          "LoRA training pipeline",
+          "Krea Nodes"
+        ],
+        "keyClaims": [
+          "~$500M Series B valuation",
+          "~$83M+ raised",
+          "64+ unified models",
+          "20M-30M+ users",
+          "Open-weight Krea 2 (2026)"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "64+ model aggregation in one real-time suite",
+          "Consumer LoRA fine-tuning",
+          "In-house Krea 2 foundation model",
+          "Sub-50ms real-time generation"
+        ],
+        "commerciallyPositioned": [
+          "~$500M valuation",
+          "a16z + Bain backing",
+          "Enterprise logos (Pixar, Samsung, Shopify)",
+          "Forbes Next Billion-Dollar Startup 2025"
+        ]
+      },
+      "marketSize": {
+        "tam": "$30B+ (generative AI creative tools, estimate)",
+        "sam": "$5-10B (AI image/video/3D creation platforms)",
+        "som": "~$8-30M (current revenue range)"
+      },
+      "marketDrivers": [
+        "Explosion of AI creative tools for images, video, and 3D",
+        "Creators wanting many best models without many subscriptions",
+        "Demand for real-time generation and fine-tuning",
+        "Enterprise adoption of generative design",
+        "Open-weight model movement (Krea 2)"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "Midjourney",
+          "type": "direct",
+          "funding": "Self-funded (est. $10B)",
+          "headcount": "~150",
+          "keyDifferentiator": "Best-in-class aesthetic image output",
+          "moatSummary": "Artistic quality and brand"
+        },
+        {
+          "name": "Stability AI",
+          "type": "direct",
+          "funding": "~$250M+",
+          "headcount": "~150",
+          "keyDifferentiator": "Open-weights standard, model-first",
+          "moatSummary": "Open ecosystem"
+        },
+        {
+          "name": "Runway / Pika / Luma",
+          "type": "direct",
+          "funding": "Runway ~$300M; Pika ~$100M; Luma ~$100M",
+          "headcount": "30-200",
+          "keyDifferentiator": "Video-generation specialists",
+          "moatSummary": "Video model depth"
+        },
+        {
+          "name": "OpenAI (ChatGPT Image / Sora) & Google (Imagen/Veo)",
+          "type": "direct",
+          "funding": "Frontier labs",
+          "headcount": "3,000+ / 180,000+",
+          "keyDifferentiator": "Massive distribution and model quality",
+          "moatSummary": "Platform scale; also hosts its models"
+        },
+        {
+          "name": "Adobe Firefly / Canva",
+          "type": "direct",
+          "funding": "Public / Private (Canva est. $40B)",
+          "headcount": "30,000+ / 4,000+",
+          "keyDifferentiator": "Creative-industry incumbency, enterprise-safe",
+          "moatSummary": "Design ecosystem lock-in"
+        },
+        {
+          "name": "Ideogram / Bria / Photoroom",
+          "type": "direct",
+          "funding": "~$100M / ~$60M / ~$64M",
+          "headcount": "~50 / ~100 / ~500",
+          "keyDifferentiator": "Text-in-image / enterprise API / e-commerce editing",
+          "moatSummary": "Niche focus"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Model Dependency",
+          "description": "Core product relies on third-party models (Veo, FLUX, Kling, Sora) it doesn't control",
+          "mitigation": "In-house Krea 2 and open-weight strategy reduce dependence",
+          "severity": "medium",
+          "confidence": "medium"
+        },
+        {
+          "category": "Competition",
+          "description": "Fierce rivalry from Midjourney, OpenAI, Google, Adobe, and Canva",
+          "mitigation": "Aggregation breadth, real-time, fine-tuning, enterprise",
+          "severity": "high",
+          "confidence": "medium"
+        },
+        {
+          "category": "Revenue Scale",
+          "description": "~$8M ARR is modest relative to a ~$500M valuation and heavy compute costs",
+          "mitigation": "Rapid growth, enterprise API, model/API monetization",
+          "severity": "medium",
+          "confidence": "medium"
+        },
+        {
+          "category": "IP / Copyright",
+          "description": "Generative training and output raise copyright questions across the category",
+          "mitigation": "Model-license agreements; open-weights under custom license",
+          "severity": "medium",
+          "confidence": "medium"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "Copyright (training data and output)",
+          "Data privacy (user images)",
+          "EU AI Act (generative AI obligations)"
+        ],
+        "oversightBodies": [
+          "Copyright offices/courts",
+          "Data protection authorities"
+        ],
+        "pendingLegislation": [
+          "Training-data transparency",
+          "AI watermarking requirements"
+        ],
+        "notes": "Krea operates in the generative-AI category facing ongoing copyright and transparency questions, plus EU AI Act obligations for generative systems. Its open-weight releases use a custom community license. Enterprise use requires IP-indemnification and compliance (SOC 2, ISO 27001 for its enterprise tier)."
+      },
+      "leadership": [
+        {
+          "name": "Victor Perez",
+          "title": "Co-Founder & CEO",
+          "initials": "VP",
+          "background": "From Barcelona; audiovisual systems engineering at UPF; ex-Head of ML Research at Plyzer; papers at NeurIPS/ICCV; dropped his Cornell fellowship to found Krea",
+          "linkedInUrl": "https://www.linkedin.com/in/victorperezmassip"
+        },
+        {
+          "name": "Diego Rodriguez",
+          "title": "Co-Founder & CTO",
+          "initials": "DR",
+          "background": "From Barcelona; Cornell fellow (dropped out); applied to HF0 and built Krea's early viral real-time demo",
+          "linkedInUrl": "https://www.linkedin.com/in/diegordz"
+        },
+        {
+          "name": "Grant Davis",
+          "title": "Head of Product",
+          "initials": "GD",
+          "background": "Joined via Wand acquisition (Feb 2026)",
+          "linkedInUrl": ""
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Victor Perez",
+          "title": "Co-Founder & CEO",
+          "affiliation": "Krea AI",
+          "isInvestorSeat": false
+        },
+        {
+          "name": "Representative (Board)",
+          "title": "Partner",
+          "affiliation": "Andreessen Horowitz",
+          "isInvestorSeat": true
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [
+          {
+            "name": "Grant Davis",
+            "title": "Head of Product",
+            "date": "2026-02-12",
+            "previousCompany": "Wand"
+          }
+        ],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Engineering & Research",
+          "percentage": "~60% (est.)"
+        },
+        {
+          "function": "Product & Design",
+          "percentage": "~15% (est.)"
+        },
+        {
+          "function": "Operations & G&A",
+          "percentage": "~15% (est.)"
+        },
+        {
+          "function": "Go-to-Market",
+          "percentage": "~10% (est.)"
+        }
+      ],
+      "gtmMotion": "A creator-led, product-led flywheel: free real-time generation that's instantly shareable goes viral; broad model access and fine-tuning convert creators to paid tiers; enterprise API and brand deals (Pixar, Samsung, Shopify) add B2B revenue; open-weight releases (Krea 2) build developer/community distribution and credibility.",
+      "targetCustomerSegments": [
+        {
+          "segment": "AI artists & creators",
+          "tags": [
+            "image",
+            "video",
+            "real-time",
+            "styles"
+          ]
+        },
+        {
+          "segment": "Designers & brand teams",
+          "tags": [
+            "LoRA",
+            "brand style",
+            "generative editing"
+          ]
+        },
+        {
+          "segment": "Marketers & agencies",
+          "tags": [
+            "video",
+            "upscaling",
+            "batch",
+            "API"
+          ]
+        },
+        {
+          "segment": "Enterprises",
+          "tags": [
+            "SSO",
+            "IP indemnification",
+            "API",
+            "SOC 2"
+          ]
+        },
+        {
+          "segment": "Developers & open-source",
+          "tags": [
+            "Krea 2 open weights",
+            "API"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "Web app (krea.ai) with free tier",
+        "Virality of real-time generation demos",
+        "Community/Discord",
+        "Enterprise sales and API",
+        "Open-weights releases (Hugging Face, GitHub)"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "Instant (self-serve); medium for enterprise",
+        "dealSizeRange": "$10-60/mo consumer; custom enterprise/API contracts"
+      },
+      "knownCustomers": [
+        {
+          "name": "Pixar",
+          "description": "Enterprise creative client",
+          "isPublic": true
+        },
+        {
+          "name": "LEGO",
+          "description": "Enterprise creative client",
+          "isPublic": true
+        },
+        {
+          "name": "Samsung",
+          "description": "Enterprise creative client",
+          "isPublic": true
+        },
+        {
+          "name": "Shopify",
+          "description": "Enterprise creative client",
+          "isPublic": true
+        },
+        {
+          "name": "Perplexity",
+          "description": "Custom-trained model/customer",
+          "isPublic": true
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "Black Forest Labs",
+          "type": "Co-development",
+          "description": "Co-developed FLUX.1 Krea open-weight model"
+        },
+        {
+          "partner": "a16z / Bain Capital Ventures",
+          "type": "Investor",
+          "description": "Backers across Series A and B"
+        },
+        {
+          "partner": "Wand (team)",
+          "type": "Acquired",
+          "description": "Acquired Feb 2026; Grant Davis became Head of Product"
+        },
+        {
+          "partner": "WEKA",
+          "type": "Infrastructure",
+          "description": "High-performance AI storage for training and inference"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2022-03",
+          "event": "Company Founded",
+          "description": "Perez & Rodriguez found Krea in HF0.",
+          "sourceUrl": "",
+          "category": "Founding"
+        },
+        {
+          "date": "2022-06",
+          "event": "Pre-seed",
+          "description": "HF0, A* Capital, Gradient Ventures back Krea; viral AI spirals demo.",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2023-06",
+          "event": "$33M Series A (a16z)",
+          "description": "Andreessen Horowitz leads Series A.",
+          "sourceUrl": "https://a16z.com/announcement/investing-in-krea/",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-04-07",
+          "event": "$47M Series B at ~$500M",
+          "description": "Bain Capital Ventures leads; ~$8M ARR; 20M+ users.",
+          "sourceUrl": "https://techcrunch.com/2025/04/07/kreas-founders-snubbed-postgrad-grants-from-the-king-of-spain-to-build-their-ai-startup-now-its-valued-at-500m/",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-08-12",
+          "event": "Forbes Next Billion-Dollar Startup",
+          "description": "Named to Forbes' 2025 list.",
+          "sourceUrl": "https://www.forbes.com.au/news/innovation/next-billion-dollar-startups-2025/",
+          "category": "Recognition"
+        },
+        {
+          "date": "2025-10-15",
+          "event": "Krea Realtime 14B open weights",
+          "description": "Open-weight real-time video model released.",
+          "sourceUrl": "https://www.krea.ai/blog",
+          "category": "Product"
+        },
+        {
+          "date": "2026-02-12",
+          "event": "Wand Acquisition + iPad app",
+          "description": "Acquired Wand team; launched Krea iPad app.",
+          "sourceUrl": "https://www.linkedin.com/posts/krea-ai",
+          "category": "Acquisition"
+        },
+        {
+          "date": "2026-05-12",
+          "event": "Krea 2 (K2) Announced",
+          "description": "First in-house foundation model; ~$20M additional raise reported.",
+          "sourceUrl": "https://www.krea.ai/krea-2",
+          "category": "Product"
+        },
+        {
+          "date": "2026-06-22",
+          "event": "Krea 2 Open Weights Released",
+          "description": "Raw and Turbo variants released as open weights.",
+          "sourceUrl": "https://venturebeat.com/technology/enterprise-grade-ai-image-generation-in-2-seconds-is-here-krea-2-raw-and-turbo-available-as-open-weights-under-custom-license",
+          "category": "Product"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Krea raises $47M at ~$500M valuation",
+          "source": "TechCrunch",
+          "date": "2025-04-07",
+          "summary": "Bain-led Series B; ~$8M ARR; 20M+ users; founders snubbed King of Spain grants.",
+          "url": "https://techcrunch.com/2025/04/07/kreas-founders-snubbed-postgrad-grants-from-the-king-of-spain-to-build-their-ai-startup-now-its-valued-at-500m/",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Krea 2 Raw and Turbo open weights released",
+          "source": "VentureBeat",
+          "date": "2026-06-22",
+          "summary": "First fully in-house foundation model as open weights; 2-second enterprise-grade generation.",
+          "url": "https://venturebeat.com/technology/enterprise-grade-ai-image-generation-in-2-seconds-is-here-krea-2-raw-and-turbo-available-as-open-weights-under-custom-license",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Krea acquires Wand, launches iPad app",
+          "source": "Krea / LinkedIn",
+          "date": "2026-02-12",
+          "summary": "Acquired the creative tool's team; Grant Davis becomes Head of Product.",
+          "url": "https://www.linkedin.com/posts/krea-ai",
+          "categories": [
+            "Acquisition"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "Founded March 2022; ~$83M raised; ~$500M Series B (2025)",
+          "sourceName": "TechCrunch / a16z / Bain",
+          "url": "https://techcrunch.com/2025/04/07/kreas-founders-snubbed-postgrad-grants-from-the-king-of-spain-to-build-their-ai-startup-now-its-valued-at-500m/",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "~$8M ARR; 20M+ users at Series B; 64+ models",
+          "sourceName": "TechCrunch / WEKA",
+          "url": "https://www.weka.io/customers/krea-ai/",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "Krea 2 open weights (June 2026)",
+          "sourceName": "VentureBeat / Krea",
+          "url": "https://venturebeat.com/technology/enterprise-grade-ai-image-generation-in-2-seconds-is-here-krea-2-raw-and-turbo-available-as-open-weights-under-custom-license",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        }
+      ],
+      "jobs": "https://www.krea.ai/careers"
+    }
+  },
+  {
+    "id": "photoroom",
+    "name": "Photoroom",
+    "industry": "AI / E-commerce Photo Editing",
+    "tagline": "The AI photo editing platform built for e-commerce sellers, from solo resellers to enterprise",
+    "elevatorPitch": "Photoroom is a Paris-based AI photo editing platform founded in 2019 by Matthieu Rouif and Eliot Andres that automates product photography for e-commerce — background removal, AI-generated backgrounds, virtual fashion models, and batch editing — across mobile, web, and API. Backed by Y Combinator, Balderton Capital, and Aglaé Ventures, it raised ~$64M, reached a $500M valuation, is profitable, and serves 200M+ downloads, 300M+ registered users, and enterprise API customers like Netflix, Warner Bros., DoorDash, and Mercari.",
+    "logoEmoji": "📸",
+    "websiteUrl": "https://www.photoroom.com",
+    "foundedYear": "2019",
+    "location": "Paris, France",
+    "founders": [
+      "Matthieu Rouif",
+      "Eliot Andres"
+    ],
+    "lastUpdated": "2026-09-09T00:00:00.000Z",
+    "schemaVersion": 1,
+    "createdBy": "manual-audit",
+    "profile": {
+      "header": {
+        "logo": "📸",
+        "name": "Photoroom",
+        "tagline": "AI photo editing for e-commerce — background removal, virtual models, and batch tools",
+        "foundedYear": "2019",
+        "hq": "Paris, France (also New York)",
+        "employeeCount": "~400-500 (2026, est.)",
+        "website": "https://www.photoroom.com",
+        "stage": "Late Stage VC ($500M valuation, Feb 2024)"
+      },
+      "theTake": "Photoroom is the strongest example of Europe's success in applied generative AI: a genuinely profitable, capital-efficient business that found a laser-focused niche (e-commerce product photography) rather than chasing a broad creative platform. Co-founder Matthieu Rouif — an ex-GoPro product lead — nailed the workflow sellers actually need: remove the background, generate a studio or lifestyle scene, put it on a virtual model, batch-edit a whole catalog, and export marketplace-ready in seconds. The results are striking: profitable since ~2021, roughly $94M ARR (est.) on only ~$64M raised, a $500M valuation, 300M+ registered users, and the dominant Shopify AI photo app. Risks: fierce competition from Canva, Adobe, and well-funded AI rivals, and a consumer base with modest willingness-to-pay — but its enterprise API (Netflix, Warner Bros., DoorDash) and marketplace integrations are a durable moat.",
+      "quickStats": [
+        {
+          "label": "Valuation",
+          "value": "$500M (Series B, 2024)",
+          "verified": true
+        },
+        {
+          "label": "Total Funding",
+          "value": "~$64M",
+          "verified": true
+        },
+        {
+          "label": "Est. ARR",
+          "value": "~$94M (2024, est.)",
+          "verified": false
+        },
+        {
+          "label": "Downloads",
+          "value": "200M-300M+",
+          "verified": true
+        },
+        {
+          "label": "Registered Users",
+          "value": "300M+",
+          "verified": true
+        },
+        {
+          "label": "Profitable",
+          "value": "Since ~2021",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2019 (Paris, YC S20)",
+          "verified": true
+        }
+      ],
+      "about": "Photoroom was founded in Paris in 2019 by Matthieu Rouif (CEO) and Eliot Andres (CTO). Rouif, an ex-GoPro Senior Product Manager and Stanford-trained engineer, was frustrated by spending hours hand-tracing product images in Photoshop; he left, studied machine learning, and built a prototype with Andres in two weeks. They went through Y Combinator (Summer 2020), and launched iOS in February 2020. A cold-tweet to Gary Vaynerchuk seeded an early base of e-commerce resellers.\\n\\nThe product is purpose-built for e-commerce: AI background removal (with claimed ~99% accuracy), AI-generated studio/lifestyle backgrounds, AI shadows and relighting, a Virtual Model that puts clothing on AI-generated human models, ghost-mannequin and flat-lay effects, batch editing of up to 250 images, and marketplace-specific export presets for Amazon, eBay, Etsy, Walmart, Zalando, TikTok Shop, and more. It ships as iOS/Android apps, a web app, and an enterprise API.\\n\\nFinancially, Photoroom has been remarkably capital-efficient: it reached ~$20M ARR on only ~$2M of invested capital. It raised a YC seed ($125K), a ~$1.2M seed (Adjacent, Kima, FJ Labs), a $19M Series A (Balderton, Nov 2022), and a $43M Series B at a $500M valuation (Balderton + Aglaé, Feb 2024). The company is profitable and, by 2024, was estimated to be doing ~$94M ARR. It grew to 300M+ registered users and 3M+ images processed daily, and its API counts Netflix, Warner Bros., DoorDash, and Mercari among customers. In 2025-26 it expanded: its first acquisition (GenerateBanners, May 2025) added visual-ads automation; a Depop partnership embedded its editing in seller flow; and in 2026 it launched AI video generation, a product-fidelity QA layer, and Visual Agents for enterprise pipelines, while co-founder Eliot Andres stepped down as CTO (Aug 2026) with ex-Groupon's Javier Sotelo taking over.",
+      "latestSignal": [
+        {
+          "headline": "Photoroom launches Visual Agents for enterprise e-commerce",
+          "abstract": "Managed AI pipeline with auto-retry and QA for large catalog production.",
+          "publisher": "Photoroom",
+          "date": "2026-08-01",
+          "url": "https://www.photoroom.com"
+        },
+        {
+          "headline": "Photoroom's Eliot Andres steps down as CTO",
+          "abstract": "Co-founder moves to board member; Javier Sotelo (ex-Groupon) becomes CTO.",
+          "publisher": "Tech.eu",
+          "date": "2026-09-01",
+          "url": "https://www.tech.eu"
+        },
+        {
+          "headline": "Photoroom launches AI Video Generator",
+          "abstract": "300+ e-commerce video templates with multi-image input.",
+          "publisher": "Photoroom",
+          "date": "2025-11-01",
+          "url": "https://www.photoroom.com"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2020-08-01",
+          "roundType": "Seed (YC)",
+          "amount": "$125K",
+          "leadInvestors": "Y Combinator",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://www.ycombinator.com/companies/photoroom"
+        },
+        {
+          "date": "2020-12-01",
+          "roundType": "Seed",
+          "amount": "$1.2M",
+          "leadInvestors": "Adjacent",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://tech.eu"
+        },
+        {
+          "date": "2022-11-01",
+          "roundType": "Series A",
+          "amount": "$19M",
+          "leadInvestors": "Balderton Capital",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://tech.eu"
+        },
+        {
+          "date": "2024-02-01",
+          "roundType": "Series B",
+          "amount": "$43M",
+          "leadInvestors": "Balderton Capital",
+          "valuationAtRound": "$500M",
+          "sourceUrl": "https://techcrunch.com/2024/02/26/photoroom-raises-43m-at-a-500m-valuation-for-ai-powered-product-photography/"
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series B",
+          "valuation": "$500M",
+          "date": "2024-02-01"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "Very high (SaaS + API, est. 85%+)",
+        "ltvCac": "Strong (viral mobile growth; low CAC)",
+        "paybackPeriod": "~1 month (mobile customers paying upfront)",
+        "arr": "~$94M (2024, est.); ~$50M (Dec 2023)"
+      },
+      "revenueStatus": {
+        "text": "Photoroom reached ~$50M ARR by Dec 2023 and is estimated at ~$94M ARR by end 2024 (Sacra estimate; not officially confirmed). Profitable / break-even since ~2021 on only ~$64M total funding.",
+        "sourced": false,
+        "source": "https://sacra.com"
+      },
+      "capTableSummary": [
+        {
+          "investor": "Balderton Capital",
+          "tier": "Lead",
+          "notes": "Led Series A and Series B"
+        },
+        {
+          "investor": "Y Combinator",
+          "tier": "Backer",
+          "notes": "Seed (S20) and Series B"
+        },
+        {
+          "investor": "Aglaé Ventures",
+          "tier": "Backer",
+          "notes": "Series B"
+        },
+        {
+          "investor": "Adjacent / Kima / FJ Labs / Meta",
+          "tier": "Backer",
+          "notes": "Early investors"
+        },
+        {
+          "investor": "Matthieu Rouif / Eliot Andres",
+          "tier": "Founder",
+          "notes": "Co-founders"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Balderton Capital",
+          "tier": "Lead",
+          "roundsParticipated": [
+            "Series A",
+            "Series B"
+          ],
+          "totalEstimatedCheck": "~$62M",
+          "fundStageFocus": "Early to Growth",
+          "profileUrl": "https://www.balderton.com"
+        },
+        {
+          "firmName": "Y Combinator",
+          "tier": "Backer",
+          "roundsParticipated": [
+            "Seed",
+            "Series B"
+          ],
+          "totalEstimatedCheck": "Undisclosed",
+          "fundStageFocus": "Early",
+          "profileUrl": "https://www.ycombinator.com"
+        },
+        {
+          "firmName": "Aglaé Ventures",
+          "tier": "Backer",
+          "roundsParticipated": [
+            "Series B"
+          ],
+          "totalEstimatedCheck": "Undisclosed",
+          "fundStageFocus": "Growth",
+          "profileUrl": "https://www.aglaeventures.com"
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Seed (2020)",
+          "investors": [
+            {
+              "name": "Y Combinator",
+              "role": "Lead"
+            },
+            {
+              "name": "Adjacent",
+              "role": "Backer"
+            },
+            {
+              "name": "Kima Ventures",
+              "role": "Backer"
+            },
+            {
+              "name": "FJ Labs",
+              "role": "Backer"
+            }
+          ]
+        },
+        {
+          "round": "Series A (2022)",
+          "investors": [
+            {
+              "name": "Balderton Capital",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series B (2024)",
+          "investors": [
+            {
+              "name": "Balderton Capital",
+              "role": "Lead"
+            },
+            {
+              "name": "Aglaé Ventures",
+              "role": "Backer"
+            },
+            {
+              "name": "Y Combinator",
+              "role": "Backer"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [
+        {
+          "name": "Yann LeCun",
+          "background": "Chief AI Scientist, Meta",
+          "linkedInUrl": "https://www.linkedin.com/in/yann-lecun"
+        },
+        {
+          "name": "Clem Delangue",
+          "background": "CEO, Hugging Face",
+          "linkedInUrl": "https://www.linkedin.com/in/clementdelangue"
+        }
+      ],
+      "products": [
+        {
+          "name": "AI Background Removal & Generation",
+          "description": "Best-in-class background removal plus AI-generated studio/lifestyle scenes",
+          "category": "photo editing",
+          "deploymentStatus": "live",
+          "longDescription": "The core product: remove backgrounds with claimed ~99% accuracy and generate photorealistic studio, lifestyle, or seasonal scenes. Includes AI shadows (contact/ambient with direction control), relighting, and AI Scenes for natural placement.",
+          "keySpecs": "~99% background removal; AI backgrounds; AI shadows; AI relighting",
+          "knownCustomers": [
+            "E-commerce sellers",
+            "200M+ downloads"
+          ],
+          "differentiators": "E-commerce-specific, high-accuracy, mobile-first"
+        },
+        {
+          "name": "Virtual Models (AI Fashion Models)",
+          "description": "Put clothing on AI-generated human models",
+          "category": "fashion/e-commerce",
+          "deploymentStatus": "live",
+          "longDescription": "Turn a single flat clothing photo into on-model imagery using AI-generated models, with multi-product support (up to 4 items), custom model saving, and 4K quality tiers — a major differentiator for apparel sellers.",
+          "keySpecs": "Single-photo on-model; multi-product; custom models; 4K",
+          "knownCustomers": [
+            "Apparel brands and resellers"
+          ],
+          "differentiators": "Photorealistic virtual modeling without a photo shoot"
+        },
+        {
+          "name": "Batch Editing & Automation",
+          "description": "Process up to 250 images at once with all AI tools",
+          "category": "automation",
+          "deploymentStatus": "live",
+          "longDescription": "Batch-apply background removal, retouching, and enhancement to up to 250 images at once across web and mobile, with visual-ads automation that turns entire catalogs into branded ad creatives.",
+          "keySpecs": "Up to 250 images/batch; full AI toolset; catalog-to-ads",
+          "knownCustomers": [
+            "E-commerce teams"
+          ],
+          "differentiators": "Catalog-scale production speed"
+        },
+        {
+          "name": "AI Video Generator & Visual Agents",
+          "description": "E-commerce video templates and managed enterprise pipelines",
+          "category": "video/enterprise",
+          "deploymentStatus": "live",
+          "longDescription": "Generate e-commerce videos from 300+ templates using AI; Visual Agents (Aug 2026) provide a managed enterprise pipeline with auto-retry and QA, plus a product-fidelity validation layer and an MCP connector for AI workflows.",
+          "keySpecs": "300+ video templates; Visual Agents; fidelity QA; MCP",
+          "knownCustomers": [
+            "Enterprise API customers"
+          ],
+          "differentiators": "Catalog-to-video and enterprise-grade QA automation"
+        },
+        {
+          "name": "Photoroom API",
+          "description": "Programmatic photo editing at scale",
+          "category": "API/enterprise",
+          "deploymentStatus": "live",
+          "longDescription": "An API with two endpoint families (background removal and image editing) priced at ~$0.02/image, with SDKs for JS, Python, Node.js, iOS. Powers integrations and enterprise workflows; used by Mercari (millions of images monthly), DoorDash, and others.",
+          "keySpecs": "2 endpoint families; $0.02/image; SDKs; 5B+ images/yr",
+          "knownCustomers": [
+            "Netflix",
+            "Warner Bros.",
+            "Mercari",
+            "DoorDash"
+          ],
+          "differentiators": "Cheap, reliable image processing API at scale"
+        }
+      ],
+      "pricingModel": "Freemium. Free (watermarked, limited exports); Pro/Starter ~$12.99/mo; Max/Creator ~$34.99/mo; Ultra ~$99/mo (4K). Enterprise/API custom pricing. Annual plans substantially cheaper.",
+      "integrationEcosystem": [
+        "Shopify (native app; AI Listing Assistant; 50% of Shopify AI photo app market)",
+        "Depop (embedded AI editing in seller flow)",
+        "Amazon, eBay, Etsy, Walmart, Zalando, TikTok Shop, Google Shopping presets",
+        "Mercari (background-blur API)",
+        "Zapier, Make.com, Google Drive",
+        "Claude/Anthropic MCP connector"
+      ],
+      "techStack": [
+        {
+          "category": "AI Models",
+          "technologies": [
+            "Proprietary background-removal and relighting models",
+            "AI fashion/ghost-mannequin models",
+            "Generative fashion/lifestyle models"
+          ],
+          "plainEnglishExplanation": "Photoroom trains its own models specialized for product and apparel photography, which is what makes the edits look so clean."
+        },
+        {
+          "category": "Platform",
+          "technologies": [
+            "iOS/Android apps",
+            "Web app",
+            "REST API",
+            "Batch engine"
+          ],
+          "plainEnglishExplanation": "The product runs on phones, browsers, and as an API for enterprise automation."
+        },
+        {
+          "category": "Integrations",
+          "technologies": [
+            "Shopify app",
+            "Marketplace presets",
+            "MCP"
+          ],
+          "plainEnglishExplanation": "Connections to e-commerce platforms and AI workflows make it a drop-in part of a seller's process."
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "E-commerce Photo AI Suite",
+          "description": "Proprietary models specialized for product and apparel photography",
+          "category": "Generative AI / CV",
+          "keySpecs": "~99% background removal; virtual models; relighting; shadows; fidelity QA",
+          "differentiators": "Deeply specialized for e-commerce (ghost mannequin, virtual models) rather than general design",
+          "plainEnglishExplanation": "AI tools finely tuned to make product photos look professional — remove the background, add a model or scene — in seconds."
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "Background-removal engine",
+          "Virtual Model / ghost mannequin",
+          "AI scenes",
+          "Batch/automation engine",
+          "Fidelity QA layer"
+        ],
+        "keyClaims": [
+          "300M+ registered users",
+          "5B+ images/yr",
+          "~$94M ARR (2024 est.)",
+          "$500M valuation",
+          "50% of Shopify AI photo app market",
+          "Profitable since ~2021"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "E-commerce-specialized background removal",
+          "AI virtual fashion models",
+          "Product-fidelity QA layer",
+          "Catalog-to-ads automation"
+        ],
+        "commerciallyPositioned": [
+          "Profitable, capital-efficient ($94M ARR on $64M raised)",
+          "$500M valuation",
+          "Dominant Shopify integration",
+          "Enterprise API (Netflix, Warner Bros.)"
+        ]
+      },
+      "marketSize": {
+        "tam": "$20B+ (AI photo editing and e-commerce product-content tools, estimate)",
+        "sam": "$5-8B (e-commerce product photography/edit software)",
+        "som": "~$94M (current ARR, est.)"
+      },
+      "marketDrivers": [
+        "Explosive growth of e-commerce and online reselling",
+        "Sellers' need for professional product photos without studios",
+        "Generative AI making catalog production instant and cheap",
+        "Marketplace image-quality requirements",
+        "Enterprise demand for automated product-content pipelines"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "Canva (Magic Studio)",
+          "type": "direct",
+          "funding": "Private (est. $40B)",
+          "headcount": "4,000+",
+          "keyDifferentiator": "General design platform with background removal (Pro)",
+          "moatSummary": "Broad design ecosystem, but not e-commerce-specialized"
+        },
+        {
+          "name": "Adobe Photoshop / Express",
+          "type": "direct",
+          "funding": "Public (Adobe)",
+          "headcount": "30,000+",
+          "keyDifferentiator": "Professional creative tools, superior edge detection",
+          "moatSummary": "Creative-incumbency; expensive, not e-commerce-first"
+        },
+        {
+          "name": "Remove.bg",
+          "type": "direct",
+          "funding": "Private",
+          "headcount": "~20",
+          "keyDifferentiator": "Dedicated background removal specialist (API)",
+          "moatSummary": "High-accuracy niche, but no e-commerce suite"
+        },
+        {
+          "name": "Pixelcut",
+          "type": "direct",
+          "funding": "Private",
+          "headcount": "~30",
+          "keyDifferentiator": "Mobile-first AI photo editing, free HD exports",
+          "moatSummary": "Social-focused; less enterprise depth"
+        },
+        {
+          "name": "Magic Studio (Magic Labs)",
+          "type": "direct",
+          "funding": "~$200M",
+          "headcount": "~50",
+          "keyDifferentiator": "Broader AI image generation",
+          "moatSummary": "General AI creative; less e-commerce-focused"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Competition",
+          "description": "Canva, Adobe, and AI-well-funded rivals attacking the photo-editing space",
+          "mitigation": "E-commerce specialization, marketplace integrations, enterprise API",
+          "severity": "medium",
+          "confidence": "medium"
+        },
+        {
+          "category": "Monetization / Willingness-to-Pay",
+          "description": "Largely consumer base with low willingness to pay",
+          "mitigation": "Enterprise/API revenue, marketplace tie-ins, high-volume catalog use",
+          "severity": "medium",
+          "confidence": "medium"
+        },
+        {
+          "category": "Model Dependency",
+          "description": "Reliance on frontier LLMs/generative models for some features",
+          "mitigation": "Proprietary specialized CV models; MCP flexibility",
+          "severity": "low",
+          "confidence": "high"
+        },
+        {
+          "category": "Leadership Transition",
+          "description": "Co-founder/CTO Eliot Andres stepped down (Aug 2026)",
+          "mitigation": "New CTO Javier Sotelo (ex-Groupon); large engineering org",
+          "severity": "low",
+          "confidence": "high"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "Data privacy (GDPR, given EU HQ)",
+          "Consumer protection (marketplace imagery)",
+          "AI transparency (generated content)"
+        ],
+        "oversightBodies": [
+          "Data protection authorities (CNIL/GDPR)",
+          "EU AI Act regulators"
+        ],
+        "pendingLegislation": [
+          "EU AI Act (generative image systems)",
+          "AI watermarking/deepfake rules"
+        ],
+        "notes": "Photoroom, headquartered in France, operates under GDPR and the EU AI Act. Its generated imagery raises consumer-protection and transparency considerations around AI-manipulated product photos (many marketplaces now want AI-content labeling), and its enterprise API requires data-handling compliance."
+      },
+      "leadership": [
+        {
+          "name": "Matthieu Rouif",
+          "title": "Co-Founder & CEO",
+          "initials": "MR",
+          "background": "Stanford-trained engineer; ex-Senior PM at GoPro; founded Photoroom 2019",
+          "linkedInUrl": "https://www.linkedin.com/in/mrouif"
+        },
+        {
+          "name": "Eliot Andres",
+          "title": "Co-Founder (ex-CTO, board member)",
+          "initials": "EA",
+          "background": "Co-founded Photoroom 2019 as CTO; stepped down Aug 2026, remains board member",
+          "linkedInUrl": "https://www.linkedin.com/in/eliotandres"
+        },
+        {
+          "name": "Javier Sotelo",
+          "title": "CTO",
+          "initials": "JS",
+          "background": "Former Groupon executive; joined Jan 2026; became CTO Aug 2026",
+          "linkedInUrl": ""
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Matthieu Rouif",
+          "title": "Co-Founder & CEO",
+          "affiliation": "Photoroom",
+          "isInvestorSeat": false
+        },
+        {
+          "name": "Eliot Andres",
+          "title": "Co-Founder / Board Member",
+          "affiliation": "Photoroom",
+          "isInvestorSeat": false
+        },
+        {
+          "name": "Representative (Board)",
+          "title": "Partner",
+          "affiliation": "Balderton Capital",
+          "isInvestorSeat": true
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [
+          {
+            "name": "Javier Sotelo",
+            "title": "CTO",
+            "date": "2026-08-31",
+            "previousCompany": "Groupon"
+          }
+        ],
+        "notableDepartures": [
+          {
+            "name": "Eliot Andres",
+            "title": "CTO",
+            "date": "2026-08-31"
+          }
+        ]
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Engineering & AI Research",
+          "percentage": "~50% (est.)"
+        },
+        {
+          "function": "Product & Design",
+          "percentage": "~15% (est.)"
+        },
+        {
+          "function": "Sales / Enterprise & GTM",
+          "percentage": "~15% (est.)"
+        },
+        {
+          "function": "Marketing & G&A",
+          "percentage": "~20% (est.)"
+        }
+      ],
+      "gtmMotion": "A consumer-led, bottoms-up flywheel: free mobile AI editing goes viral among millions of sellers, converting them to paid tiers and driving marketplace/Shopify adoption; enterprise/API revenue (Netflix, Warner Bros., DoorDash, Mercari) monetizes high-volume catalog production. Highly capital-efficient — profitable with modest funding — with expansion into video, ads automation, and enterprise QA.",
+      "targetCustomerSegments": [
+        {
+          "segment": "E-commerce sellers & resellers",
+          "tags": [
+            "background removal",
+            "marketplace listings"
+          ]
+        },
+        {
+          "segment": "Apparel & fashion brands",
+          "tags": [
+            "virtual models",
+            "ghost mannequin"
+          ]
+        },
+        {
+          "segment": "Small businesses & marketplaces",
+          "tags": [
+            "batch",
+            "Shopify",
+            "Depop"
+          ]
+        },
+        {
+          "segment": "Enterprise / marketplaces",
+          "tags": [
+            "API",
+            "Visual Agents",
+            "OCR/fidelity"
+          ]
+        },
+        {
+          "segment": "Marketers & advertisers",
+          "tags": [
+            "catalog-to-ads",
+            "video"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "iOS/Android apps (App Store growth engines)",
+        "Web app (photoroom.com)",
+        "Shopify and Depop integrations",
+        "Marketplace presets (Amazon, eBay, Etsy, Walmart, TikTok)",
+        "Photoroom API / enterprise sales"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "Instant (consumer self-serve); medium for enterprise/API",
+        "dealSizeRange": "$0-99/mo consumer; custom enterprise/API contracts"
+      },
+      "knownCustomers": [
+        {
+          "name": "Netflix",
+          "description": "Enterprise API customer",
+          "isPublic": true
+        },
+        {
+          "name": "Warner Bros.",
+          "description": "Enterprise API customer (Barbie Selfie Generator, 13M+ shares)",
+          "isPublic": true
+        },
+        {
+          "name": "DoorDash",
+          "description": "Enterprise API customer",
+          "isPublic": true
+        },
+        {
+          "name": "Mercari",
+          "description": "Background-blur API customer (millions of images monthly)",
+          "isPublic": true
+        },
+        {
+          "name": "Depop",
+          "description": "Embedded AI editing partner (1M+ listings created)",
+          "isPublic": true
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "Shopify",
+          "type": "Integration",
+          "description": "Native app; 50% of Shopify AI photo app market; AI Listing Assistant"
+        },
+        {
+          "partner": "Depop",
+          "type": "Integration",
+          "description": "AI photo editing embedded in seller flow (2025)"
+        },
+        {
+          "partner": "Balderton Capital / YC / Aglaé",
+          "type": "Investor",
+          "description": "Core backers"
+        },
+        {
+          "partner": "GenerateBanners",
+          "type": "Acquired",
+          "description": "First acquisition (May 2025); enabled Visual Ads Automation"
+        },
+        {
+          "partner": "Anthropic (Claude)",
+          "type": "Integration",
+          "description": "MCP connector for AI workflows"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2019-08",
+          "event": "Company Founded",
+          "description": "Rouif & Andres found Photoroom in Paris.",
+          "sourceUrl": "",
+          "category": "Founding"
+        },
+        {
+          "date": "2020-02",
+          "event": "iOS Launch",
+          "description": "Product launches; cold-tweet to GaryVee seeds resellers.",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2020-08",
+          "event": "Y Combinator (S20)",
+          "description": "Goes through YC; $125K seed.",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2020-12",
+          "event": "Seed + Android",
+          "description": "$1.2M seed; Android app launches.",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2022-11",
+          "event": "$19M Series A",
+          "description": "Balderton leads Series A.",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2023",
+          "event": "100M downloads; $50M ARR",
+          "description": "Crosses 100M downloads and ~$50M ARR.",
+          "sourceUrl": "",
+          "category": "Milestone"
+        },
+        {
+          "date": "2024-02",
+          "event": "$43M Series B at $500M",
+          "description": "Balderton + Aglaé; API price cut to $0.02.",
+          "sourceUrl": "https://techcrunch.com/2024/02/26/photoroom-raises-43m-at-a-500m-valuation-for-ai-powered-product-photography/",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-05",
+          "event": "GenerateBanners Acquisition",
+          "description": "First acquisition; Visual Ads Automation launched.",
+          "sourceUrl": "",
+          "category": "Acquisition"
+        },
+        {
+          "date": "2025-11",
+          "event": "AI Video Generator",
+          "description": "300+ e-commerce video templates launched.",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2026-08-31",
+          "event": "CTO Transition",
+          "description": "Eliot Andres steps down as CTO; Javier Sotelo takes over.",
+          "sourceUrl": "https://www.tech.eu",
+          "category": "Leadership"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Photoroom raises $43M at a $500M valuation",
+          "source": "TechCrunch",
+          "date": "2024-02-26",
+          "summary": "Series B led by Balderton + Aglaé for AI-powered product photography.",
+          "url": "https://techcrunch.com/2024/02/26/photoroom-raises-43m-at-a-500m-valuation-for-ai-powered-product-photography/",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Photoroom's Eliot Andres steps down as CTO",
+          "source": "Tech.eu",
+          "date": "2026-09-01",
+          "summary": "Co-founder moves to board; ex-Groupon's Javier Sotelo becomes CTO.",
+          "url": "https://www.tech.eu",
+          "categories": [
+            "Leadership"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Photoroom launches AI Video Generator",
+          "source": "Photoroom",
+          "date": "2025-11-01",
+          "summary": "E-commerce video generation with 300+ templates.",
+          "url": "https://www.photoroom.com",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "Founded 2019; YC S20; ~$64M raised; $500M Series B (2024)",
+          "sourceName": "YC / TechCrunch",
+          "url": "https://techcrunch.com/2024/02/26/photoroom-raises-43m-at-a-500m-valuation-for-ai-powered-product-photography/",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "~$94M ARR (2024, est.); profitable since ~2021; 300M+ users",
+          "sourceName": "Sacra (estimate) / Photoroom",
+          "url": "https://www.photoroom.com",
+          "dateAccessed": "2026-09-09",
+          "verified": false
+        },
+        {
+          "claim": "Enterprise/API customers include Netflix, Warner Bros., DoorDash, Mercari",
+          "sourceName": "Photoroom / press",
+          "url": "https://www.photoroom.com",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        }
+      ],
+      "jobs": "https://www.photoroom.com/careers"
+    }
   }
 ]
