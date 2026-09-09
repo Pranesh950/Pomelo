@@ -2553,6 +2553,9 @@ export default function App() {
                 <a target="_blank" href="https://goodaitools.com/ai/startupwiki">
                   <img src="https://goodaitools.com/assets/images/badge.png" alt="Good AI Tools" height="54" loading="lazy" />
                 </a>
+                <a target="_blank" href="https://apphublist.com/products/startupwiki">
+                  <img src="https://apphublist.com/assets/images/badge.png" alt="App Hub List" height="54" loading="lazy" />
+                </a>
               </div>
               <div className="flex gap-6 text-[10px] font-mono text-gray-400">
                 <Link to="/about" className="hover:text-black hover:underline">About</Link>
