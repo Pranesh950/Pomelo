@@ -1,0 +1,463 @@
+{
+  "id": "bolt-new",
+  "name": "Bolt.new (StackBlitz)",
+  "industry": "Developer Tools",
+  "tagline": "Prompt-to-full-stack-app: the fastest-growing product in software history",
+  "elevatorPitch": "Bolt.new is the AI app-builder from StackBlitz, the San Francisco developer-tools company founded in 2017 by Eric Simons. Launched October 2024 on WebContainers (StackBlitz's in-browser Node.js runtime), Bolt went from zero to $20M ARR in two months and ~$40M ARR within five months — arguably the fastest revenue ramp in software history. After a $105.5M Series B at ~$700M valuation (January 2025, Emergence Capital and GV), total funding reached ~$135M by December 2025.",
+  "logoEmoji": "⚡",
+  "websiteUrl": "https://bolt.new",
+  "foundedYear": "2017",
+  "location": "San Francisco, CA, United States",
+  "founders": ["Eric Simons"],
+  "lastUpdated": "2026-09-09T00:00:00.000Z",
+  "schemaVersion": 1,
+  "profile": {
+    "header": {
+      "logo": "⚡",
+      "name": "Bolt.new",
+      "tagline": "Prompt, run, edit & deploy full-stack web apps",
+      "foundedYear": "2017",
+      "hq": "San Francisco, CA, United States",
+      "employeeCount": "~30-50 (est.)",
+      "website": "https://bolt.new",
+      "stage": "Growth Stage (~$700M valuation, Jan 2025)"
+    },
+    "theTake": "Bolt.new is the story of a seven-year overnight success: StackBlitz spent 2017-2024 building WebContainers — a Node.js runtime in the browser — as a modest IDE business, then pointed it at the AI wave and became, for a few months in late 2024, the fastest-growing software product ever recorded ($0 → $20M ARR in two months, ~$40M in five). The January 2025 $105.5M Series B at ~$700M (Emergence, GV) cemented the turn. The bull case: full-stack generation in-browser with zero local setup is a real moat versus competitors (Lovable, Replit, v0), and token-based pricing monetizes AI usage directly. The bear case: vibe-coding is brutally competitive and fast-commoditizing — Replit raised at $3B and Lovable at multi-billions with faster growth — leaving Bolt in a pricing/positioning squeeze between better-funded rivals.",
+    "quickStats": [
+      { "label": "ARR (peak ramp)", "value": "$20M in 2 months; ~$40M in 5 months", "verified": true },
+      { "label": "Series B", "value": "$105.5M (Jan 2025)", "verified": true },
+      { "label": "Valuation", "value": "~$700M (Jan 2025)", "verified": true },
+      { "label": "Total Funding", "value": "~$135M (by Dec 2025)", "verified": true },
+      { "label": "Founded", "value": "2017 (StackBlitz); Bolt launched Oct 2024", "verified": true },
+      { "label": "Core Tech", "value": "WebContainers (Node.js in-browser)", "verified": true }
+    ],
+    "about": "StackBlitz was founded in 2017 by Eric Simons, who had spent years building WebContainers: a WebAssembly-based runtime that runs the Node.js toolchain — npm, webpack, Vite — entirely inside the browser, with no servers involved. For seven years it powered a developer IDE used by millions and licensed to companies like Google and Apple, but the business stayed modest. As Simons tells it, that was seven years of 'failure' that became the foundation for everything after.\n\nIn October 2024, StackBlitz bolted an AI agent onto WebContainers and launched Bolt.new: type a prompt, watch a full-stack web app get generated, run, and edited live in your browser, then deploy it — no local setup, no environment hell. Because everything executes client-side, Bolt could scale instantly without provisioning infrastructure per user, an architectural edge no competitor could copy quickly. Growth was instant and record-breaking: $20M ARR within two months and roughly $40M by month five — widely cited as the fastest product revenue ramp in software history.\n\nIn January 2025, StackBlitz raised a $105.5M Series B led by Emergence Capital and GV (Google Ventures) at a ~$700M valuation, with Salesforce Ventures and others participating. Total funding reached ~$135M by December 2025. The company, still small (~30-50 people), now competes in the hottest and most crowded category in software — AI app builders — against Replit ($3B), Lovable, and Vercel's v0, differentiating on full-stack depth (real Node.js execution), instant scaling, and the developer-first DNA of the WebContainers platform.",
+    "latestSignal": [
+      {
+        "headline": "Bolt.new revenue, funding & news (Sacra)",
+        "abstract": "Valued at about $700M in January 2025 following its $105.5M Series B led by Emergence Capital and GV; total funding ~$135M by December 2025.",
+        "publisher": "Sacra",
+        "date": "2026-05-09",
+        "url": "https://sacra.com/c/bolt-new/"
+      },
+      {
+        "headline": "Bolt.new Statistics 2026: Users, Revenue & Traffic",
+        "abstract": "$105.5M announced; Sacra later reported StackBlitz total funding reached $135M by December 2025.",
+        "publisher": "Panto AI",
+        "date": "2026-08-21",
+        "url": "https://www.getpanto.ai/blog/bolt-new-statistics"
+      },
+      {
+        "headline": "How Bolt Hit $40M ARR in 5 Months",
+        "abstract": "The story of Eric Simons turning seven years of WebContainers work into a $700M company in three months.",
+        "publisher": "YouTube / founder commentary",
+        "date": "2025-06-22",
+        "url": "https://www.youtube.com/watch?v=ViAGOAc2LAo"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2025-01-15",
+        "roundType": "Series B",
+        "amount": "$105.5M",
+        "leadInvestors": "Emergence Capital, GV (Google Ventures)",
+        "valuationAtRound": "~$700M",
+        "sourceUrl": "https://sacra.com/c/bolt-new/",
+        "roundNotes": "Salesforce Ventures and top industry angels participated; raised just months after Bolt's October 2024 launch."
+      }
+    ],
+    "valuationHistory": [
+      { "round": "Series B", "valuation": "~$700M", "date": "2025-01-15" }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Constrained by model-inference costs (token-based pricing passes much through to LLM providers)",
+      "ltvCac": "— (not disclosed)",
+      "paybackPeriod": "— (not disclosed)",
+      "arr": "$20M ARR within 2 months of launch; ~$40M ARR by ~5 months (2025 reports)"
+    },
+    "revenueStatus": {
+      "text": "Bolt.new monetizes via token-based subscriptions (tiers by monthly token usage) — one of the first AI products to prove consumers and prosumers would pay heavily for vibe-coding. It hit $20M ARR within two months of launch (October-December 2024) and ~$40M ARR within five months, per founder statements and Sacra/GetLatka reporting. GetLatka cites $40M ARR with ~30 employees as of 2025.",
+      "sourced": true,
+      "source": "https://getlatka.com/companies/bolt.new"
+    },
+    "capTableSummary": [
+      { "investor": "Eric Simons", "tier": "Founder", "notes": "Founder & CEO" },
+      { "investor": "Emergence Capital", "tier": "Lead", "notes": "Co-led $105.5M Series B (Jan 2025)" },
+      { "investor": "GV (Google Ventures)", "tier": "Lead", "notes": "Co-led Series B" },
+      { "investor": "Salesforce Ventures", "tier": "Tier 1", "notes": "Participated in Series B" }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Emergence Capital",
+        "tier": "lead",
+        "roundsParticipated": ["Series B"],
+        "totalEstimatedCheck": "$40M+ (est.)",
+        "fundStageFocus": "Early to growth (B2B SaaS focus)",
+        "profileUrl": "https://www.emcap.com",
+        "firmDescription": "B2B SaaS specialist VC (early Salesforce investor); co-led Bolt's Series B.",
+        "notablePortfolio": "Salesforce, Veeva, Zoom",
+        "investorType": "Venture Capital",
+        "partnerName": "—",
+        "firmWebsite": "https://www.emcap.com"
+      },
+      {
+        "firmName": "GV (Google Ventures)",
+        "tier": "lead",
+        "roundsParticipated": ["Series B"],
+        "totalEstimatedCheck": "$40M+ (est.)",
+        "fundStageFocus": "All stages",
+        "profileUrl": "https://www.gv.com",
+        "firmDescription": "Alphabet's venture arm; co-led the Series B.",
+        "notablePortfolio": "Uber, Slack, Stripe",
+        "investorType": "Corporate VC",
+        "partnerName": "—",
+        "firmWebsite": "https://www.gv.com"
+      },
+      {
+        "firmName": "Salesforce Ventures",
+        "tier": "Tier 1",
+        "roundsParticipated": ["Series B"],
+        "totalEstimatedCheck": "$10-20M (est.)",
+        "fundStageFocus": "Strategic growth",
+        "profileUrl": "https://www.salesforceventures.com",
+        "firmDescription": "Salesforce's strategic arm; natural distribution alignment for enterprise app-building.",
+        "notablePortfolio": "Anthropic, OpenAI-ecosystem companies",
+        "investorType": "Corporate VC",
+        "partnerName": "—",
+        "firmWebsite": "https://www.salesforceventures.com"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Series B (January 2025)",
+        "investors": [
+          { "name": "Emergence Capital", "role": "Lead" },
+          { "name": "GV (Google Ventures)", "role": "Lead" },
+          { "name": "Salesforce Ventures", "role": "Participant" }
+        ],
+        "roundHighlights": "$105.5M at ~$700M valuation, ~3 months after launch — one of the fastest Series B in history."
+      }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "Bolt.new",
+        "description": "Prompt-to-full-stack-app builder running entirely in the browser",
+        "category": "AI developer tool",
+        "deploymentStatus": "live",
+        "longDescription": "Bolt.new generates, runs, edits, and deploys full-stack web apps from natural-language prompts. Unlike competitors that generate static previews, Bolt executes the real Node.js dev server in-browser via WebContainers — so apps actually run live as they're built, with npm installs and hot reload. One-click deployment follows.",
+        "keySpecs": "Real in-browser execution (WebContainers), npm support, framework-flexible (React, Next.js, Astro, etc.), one-click deploy (Netlify integration)",
+        "knownCustomers": ["Millions of developers and prosumers", "Agencies", "Enterprises piloting internal tools"],
+        "differentiators": "Full-stack execution in-browser — no servers needed, instant scale"
+      },
+      {
+        "name": "WebContainers",
+        "description": "WebAssembly-based Node.js runtime for the browser (the underlying platform)",
+        "category": "platform technology",
+        "deploymentStatus": "live",
+        "longDescription": "StackBlitz's foundational technology: a complete Node.js runtime compiled to WebAssembly, executing npm installs, dev servers, and builds entirely client-side. Licensed historically to Google, Apple, and others; now the engine underneath Bolt.new's instant, serverless scaling.",
+        "keySpecs": "Node.js API compatibility in-browser, zero server provisioning, offline-capable dev environments",
+        "knownCustomers": ["Google", "Apple", "StackBlitz IDE users"],
+        "differentiators": "Years of compiler/runtime R&D competitors cannot quickly replicate"
+      },
+      {
+        "name": "StackBlitz IDE",
+        "description": "The original in-browser development environment",
+        "category": "developer tool",
+        "deploymentStatus": "live",
+        "longDescription": "The pre-AI product: a browser IDE for web development used by millions and embedded in documentation sites (Angular, Firebase) — the distribution and reputation base from which Bolt launched.",
+        "keySpecs": "Instant dev environments, framework SDKs, documentation embeds",
+        "knownCustomers": ["Millions of developers", "Framework ecosystems"],
+        "differentiators": "Seven-year head start on in-browser dev tooling"
+      }
+    ],
+    "platforms": [
+      {
+        "name": "Bolt Platform",
+        "description": "AI agent + WebContainers runtime + deployment pipeline",
+        "howItWorks": "The AI agent plans and writes code; WebContainers execute it live in the user's browser (npm, dev server, hot reload); the deployment layer ships the finished app to hosting. All compute happens client-side, so marginal user cost stays near model-token cost only.",
+        "productsItPowers": ["Bolt.new"]
+      }
+    ],
+    "pricingModel": "Token-based subscriptions: monthly tiers sized by AI token usage (free tier; paid tiers roughly $20-$200+/month), with team/enterprise plans. Token pricing aligns revenue directly with model-inference costs.",
+    "integrationEcosystem": [
+      { "name": "Netlify", "description": "One-click deployment partner", "integrationType": "commercial" },
+      { "name": "Supabase", "description": "Database/auth integration for generated apps", "integrationType": "platform" },
+      { "name": "Claude / GPT models", "description": "LLM backbone for code generation (Claude default at launch)", "integrationType": "strategic" },
+      { "name": "Figma", "description": "Design-to-code imports (Bolt Figma integration)", "integrationType": "platform" }
+    ],
+    "techStack": [
+      {
+        "category": "Runtime",
+        "technologies": ["WebContainers (WebAssembly Node.js)", "In-browser npm/dev-server", "Service workers"],
+        "plainEnglishExplanation": "The browser itself is the dev server — that's the magic."
+      },
+      {
+        "category": "AI",
+        "technologies": ["Claude/GPT code generation", "Prompt orchestration", "File-system diffing/editing agents"],
+        "plainEnglishExplanation": "The LLM writes code; WebContainers makes it run instantly."
+      },
+      {
+        "category": "Deployment",
+        "technologies": ["Netlify integration", "Static + SSR export paths"],
+        "plainEnglishExplanation": "From prompt to live URL in minutes."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "WebContainers runtime",
+        "description": "Full Node.js toolchain running in WebAssembly inside the browser",
+        "category": "Runtime Infrastructure",
+        "keySpecs": "npm/Vite/webpack compatibility, zero server provisioning",
+        "differentiators": "Seven years of R&D; the architectural reason Bolt scales instantly",
+        "plainEnglishExplanation": "Anyone can ask an AI to write an app; only Bolt runs it instantly in your browser with zero setup."
+      }
+    ],
+    "coreIP": {
+      "patents": [
+        { "title": "In-browser development-runtime patents (WebContainers lineage)", "status": "Granted/pending portfolio" }
+      ],
+      "proprietarySystems": [
+        "WebContainers runtime",
+        "Bolt AI agent orchestration",
+        "In-browser dev-server tooling"
+      ],
+      "keyClaims": [
+        "$20M ARR in 2 months; ~$40M in 5 months (2024-2025)",
+        "$105.5M Series B at ~$700M (Jan 2025)",
+        "~$135M total funding (by Dec 2025)",
+        "WebContainers licensed by Google and Apple pre-Bolt"
+      ],
+      "plainLanguageSummary": "The moat is the runtime: WebContainers took seven years to build and powers instant, serverless execution that rivals on server-based architectures can't match on cost or speed."
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Real Node.js execution in-browser via WebAssembly",
+        "Client-side scaling architecture (no per-user server provisioning)",
+        "Live-running apps during generation (vs. static previews)"
+      ],
+      "commerciallyPositioned": [
+        "Fastest recorded product revenue ramp ($20M ARR/2 months)",
+        "$105.5M Series B within ~3 months of launch",
+        "Token-pricing model monetizes AI usage directly",
+        "Small team (~30-50) with exceptional revenue-per-employee"
+      ],
+      "summarySentence": "Bolt.new turned a seven-year runtime bet into the fastest product ramp in software history — and now must defend it against multi-billion-dollar rivals."
+    },
+    "marketSize": {
+      "tam": "$100B+ (global software development market addressed by AI app-building, est.)",
+      "sam": "$10-30B (AI app builders + no-code/low-code, est.)",
+      "som": "$1-3B (near-term AI app-builder subscriptions, est.)"
+    },
+    "marketDrivers": [
+      { "driver": "Explosive demand for software creation by non-developers (vibe-coding)", "impact": "Direct Bolt demand from prosumers and startups" },
+      { "driver": "LLM code-generation quality improvements", "impact": "Better outputs → higher willingness to pay" },
+      { "driver": "Prototype-to-production workflows shortening", "impact": "AI builders become entry point for real apps" },
+      { "driver": "Enterprise internal-tool demand", "impact": "Salesforce Ventures alignment signals buyer interest" }
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Replit",
+        "type": "direct",
+        "funding": "$250M+ ($3B valuation, 2025); $400M Series D (Mar 2026)",
+        "headcount": "~100-200",
+        "keyDifferentiator": "Full cloud IDE + Agent 3; hosting/database built-in",
+        "moatSummary": "Distribution among beginners and education",
+        "plainLanguageMoat": "The bigger-funded generalist rival."
+      },
+      {
+        "name": "Lovable",
+        "type": "direct",
+        "funding": "Private (multi-billion valuation reports)",
+        "headcount": "~50-100",
+        "keyDifferentiator": "Fastest-growing European AI builder; consumer-friendly UX",
+        "moatSummary": "Viral consumer growth",
+        "plainLanguageMoat": "The hype leader in Europe."
+      },
+      {
+        "name": "Vercel v0",
+        "type": "direct",
+        "funding": "Private ($9B+ valuation reports)",
+        "headcount": "~500+",
+        "keyDifferentiator": "Frontend-focused generation tied to Vercel's deploy platform",
+        "moatSummary": "Deployment platform integration",
+        "plainLanguageMoat": "Owns the hosting layer above the builder."
+      },
+      {
+        "name": "Cursor (Anysphere)",
+        "type": "indirect",
+        "funding": "Private ($29B+ valuation reports)",
+        "headcount": "~300-500",
+        "keyDifferentiator": "IDE-native AI for professional developers",
+        "moatSummary": "Pro-developer lock-in",
+        "plainLanguageMoat": "Different surface (IDE vs. browser builder)."
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Hyper-Competition",
+        "description": "The AI app-builder category is the most crowded in software; Replit ($3B), Lovable, and v0 outspend Bolt on brand and features.",
+        "mitigation": "WebContainers architecture (cost/scale advantage) and developer-tool credibility from the StackBlitz base.",
+        "severity": "high",
+        "confidence": "high"
+      },
+      {
+        "category": "Commoditization",
+        "description": "Underlying LLMs improve such that plain model APIs can generate full apps, compressing wrapper-layer margins.",
+        "mitigation": "Runtime/deployment integration and workflow UX beyond raw generation.",
+        "severity": "high",
+        "confidence": "medium"
+      },
+      {
+        "category": "Model Dependency",
+        "description": "Token pricing passes LLM costs through, but provider (Anthropic/OpenAI) pricing or model-access changes directly hit margins and product quality.",
+        "mitigation": "Multi-model support; WebContainers-side differentiation is model-agnostic.",
+        "severity": "medium",
+        "confidence": "high"
+      },
+      {
+        "category": "ARR Sustainability",
+        "description": "Early ramp included viral prosumer adoption with churn risk; sustaining $40M+ ARR requires conversion to durable teams/enterprise use.",
+        "mitigation": "Team features, enterprise pilots, and deployment persistence drive retention.",
+        "severity": "medium",
+        "confidence": "medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "Standard SaaS/consumer terms (no AI-specific burden)",
+        "Copyright questions on AI-generated code",
+        "Export controls: not applicable"
+      ],
+      "oversightBodies": [
+        "FTC (consumer subscription practices)",
+        "Copyright Office (AI-generated works)"
+      ],
+      "pendingLegislation": [
+        "AI-generated code IP clarifications"
+      ],
+      "notes": "Light regulatory exposure relative to frontier labs; main considerations are consumer-subscription practices and IP questions around generated code."
+    },
+    "leadership": [
+      {
+        "name": "Eric Simons",
+        "title": "Founder & CEO",
+        "initials": "ES",
+        "background": "Founded StackBlitz in 2017; spent seven years building WebContainers before the AI pivot to Bolt.new made it the fastest-growing software product on record.",
+        "linkedInUrl": "https://www.linkedin.com/in/ericsimons",
+        "tenure": "2017–present"
+      }
+    ],
+    "boardOfDirectors": [
+      { "name": "Eric Simons", "title": "Founder & CEO", "affiliation": "StackBlitz / Bolt.new", "isInvestorSeat": false, "tenure": "2017–present" }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      { "function": "Engineering", "percentage": "~60% (est.)", "headcount": "~20-30 (est.)" },
+      { "function": "GTM/Support", "percentage": "~25% (est.)", "headcount": "~10-12 (est.)" },
+      { "function": "G&A", "percentage": "~15% (est.)", "headcount": "~5-8 (est.)" }
+    ],
+    "gtmMotion": "Product-led virality: launch momentum (Twitter/Product Hunt) → free tier → token subscriptions as usage grows; developer credibility from the StackBlitz ecosystem; B2B expansion via teams/enterprise features and the Salesforce Ventures relationship. Revenue-per-employee is among the highest in software (~$40M ARR / ~30 staff).",
+    "targetCustomerSegments": [
+      { "segment": "Prosumers & founders", "tags": ["MVP in minutes", "no setup"], "segmentSize": "Tens of millions of aspiring builders" },
+      { "segment": "Professional web developers", "tags": ["scaffolding", "prototyping"], "segmentSize": "Millions of web devs" },
+      { "segment": "Agencies & freelancers", "tags": ["client delivery speed"], "segmentSize": "Hundreds of thousands" },
+      { "segment": "Enterprises (internal tools)", "tags": ["departmental apps", "Salesforce adjacency"], "segmentSize": "F500 IT budgets" }
+    ],
+    "distributionChannels": [
+      { "channel": "Self-serve web product", "efficiency": "Primary — viral loops and SEO" },
+      { "channel": "Community launches (Product Hunt, X)", "efficiency": "Historic launch virality" },
+      { "channel": "Strategic partners (Netlify, Supabase, Salesforce Ventures network)", "efficiency": "Ecosystem pull" }
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Immediate (self-serve); 1-3 months (team/enterprise)",
+      "dealSizeRange": "$0-$20K+/yr (consumer to team plans, est.)",
+      "winRate": "— (not disclosed)"
+    },
+    "knownCustomers": [
+      { "name": "Millions of developers & prosumers", "description": "Bolt.new user base (self-serve; individual names not public)", "isPublic": false, "useCase": "Full-stack app generation and deployment" },
+      { "name": "Google", "description": "Historic WebContainers licensing (StackBlitz platform)", "isPublic": true, "useCase": "In-browser dev environments" },
+      { "name": "Apple", "description": "Historic WebContainers licensing (StackBlitz platform)", "isPublic": true, "useCase": "In-browser dev environments" }
+    ],
+    "partnershipEcosystem": [
+      { "partner": "Netlify", "type": "commercial", "description": "One-click deployment for Bolt-generated apps", "maturity": "mature" },
+      { "partner": "Supabase", "type": "platform", "description": "Database/auth for generated full-stack apps", "maturity": "mature" },
+      { "partner": "Anthropic (Claude)", "type": "strategic", "description": "Default LLM powering code generation at launch", "maturity": "mature" }
+    ],
+    "timeline": [
+      { "date": "2017", "event": "StackBlitz Founded", "description": "Eric Simons founds StackBlitz to build in-browser dev environments.", "sourceUrl": "https://research.contrary.com/company/bolt", "category": "Founding", "impact": "WebContainers R&D begins" },
+      { "date": "2021", "event": "WebContainers Launch", "description": "Full Node.js runtime in the browser ships; licensed by Google, Apple, and others.", "sourceUrl": "https://research.contrary.com/company/bolt", "category": "Product", "impact": "The seven-year technical foundation" },
+      { "date": "2024-10-01", "event": "Bolt.new Launch", "description": "AI app-builder launches on WebContainers; goes viral immediately.", "sourceUrl": "https://research.contrary.com/company/bolt", "category": "Product", "impact": "Fastest revenue ramp in software begins" },
+      { "date": "2024-12-01", "event": "$20M ARR", "description": "Two months post-launch, ARR crosses $20M.", "sourceUrl": "https://www.todayin-ai.com/p/stackblitz", "category": "Milestone", "impact": "Records fall" },
+      { "date": "2025-01-15", "event": "$105.5M Series B", "description": "Emergence Capital and GV lead at ~$700M valuation; Salesforce Ventures participates.", "sourceUrl": "https://sacra.com/c/bolt-new/", "category": "Funding", "impact": "Capital to scale the category" },
+      { "date": "2025-05-01", "event": "~$40M ARR", "description": "Roughly five months post-launch, ARR reaches ~$40M.", "sourceUrl": "https://getlatka.com/companies/bolt.new", "category": "Milestone", "impact": "Category-establishing scale" },
+      { "date": "2025-12-01", "event": "Total funding ~$135M", "description": "Sacra reports StackBlitz total funding reached $135M by December 2025.", "sourceUrl": "https://www.getpanto.ai/blog/bolt-new-statistics", "category": "Funding", "impact": "War chest for the builder wars" }
+    ],
+    "news": [
+      {
+        "headline": "Bolt.new valued at ~$700M after $105.5M Series B",
+        "source": "Sacra",
+        "date": "2026-05-09",
+        "summary": "Emergence Capital and GV led the January 2025 round; total funding ~$135M.",
+        "url": "https://sacra.com/c/bolt-new/",
+        "categories": ["Funding"],
+        "isUnverified": false,
+        "sentiment": "positive"
+      },
+      {
+        "headline": "How Bolt Hit $40M ARR in 5 Months",
+        "source": "Founder commentary / YouTube",
+        "date": "2025-06-22",
+        "summary": "The seven-year WebContainers story behind the fastest product ramp in software.",
+        "url": "https://www.youtube.com/watch?v=ViAGOAc2LAo",
+        "categories": ["Financial", "Analysis"],
+        "isUnverified": true,
+        "sentiment": "positive"
+      },
+      {
+        "headline": "Replit vs Lovable vs Bolt.new: the AI builder valuation gap",
+        "source": "Tech Insider",
+        "date": "2026-08-25",
+        "summary": "Competitive analysis: Replit at $3B+, Lovable multi-billion, Bolt at ~$700M with record ARR ramp.",
+        "url": "https://tech-insider.org/replit-vs-lovable-vs-bolt-new-2026/",
+        "categories": ["Analysis"],
+        "isUnverified": true,
+        "sentiment": "neutral"
+      }
+    ],
+    "sources": [
+      {
+        "claim": "$105.5M Series B at ~$700M valuation led by Emergence Capital and GV (January 2025); ~$135M total by Dec 2025",
+        "sourceName": "Sacra",
+        "url": "https://sacra.com/c/bolt-new/",
+        "dateAccessed": "2026-09-09",
+        "verified": true
+      },
+      {
+        "claim": "$20M ARR within 2 months; ~$40M ARR within 5 months of launch",
+        "sourceName": "Today in AI / GetLatka",
+        "url": "https://www.todayin-ai.com/p/stackblitz",
+        "dateAccessed": "2026-09-09",
+        "verified": true
+      },
+      {
+        "claim": "~30 employees; founded 2017; ~$40M ARR (2025)",
+        "sourceName": "GetLatka",
+        "url": "https://getlatka.com/companies/bolt.new",
+        "dateAccessed": "2026-09-09",
+        "verified": false
+      },
+      {
+        "claim": "Bolt.new launched October 2024; WebContainers is the underlying runtime; Claude as default model",
+        "sourceName": "Contrary Research / Taskade",
+        "url": "https://research.contrary.com/company/bolt",
+        "dateAccessed": "2026-09-09",
+        "verified": true
+      }
+    ],
+    "jobs": "https://stackblitz.com/careers"
+  }
+}
