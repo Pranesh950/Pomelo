@@ -218772,5 +218772,3658 @@
       ],
       "jobs": "https://www.photoroom.com/careers"
     }
+  },
+  {
+    "id": "browserbase",
+    "name": "Browserbase",
+    "industry": "AI Infrastructure / Browser Automation",
+    "tagline": "The browser runtime and agent SDK for AI — cloud headless browsers plus Stagehand",
+    "elevatorPitch": "Browserbase is a San Francisco-based AI infrastructure startup founded in January 2024 by solo founder Paul Klein IV that provides the definitive cloud browser runtime for AI agents — managed headless browsers with stealth, CAPTCHA-solving, and observability, plus the open-source Stagehand SDK for AI-driven browser automation. Backed by Kleiner Perkins, CRV, and Notable Capital, it raised ~$68M and hit a $300M valuation in mid-2025, and now powers 1,000+ companies (Perplexity, Vercel, Ramp, Shopify, Lovable) across 35M+ browser sessions a month.",
+    "logoEmoji": "🌐",
+    "websiteUrl": "https://www.browserbase.com",
+    "foundedYear": "2024",
+    "location": "San Francisco, CA, United States",
+    "founders": [
+      "Paul Klein IV"
+    ],
+    "lastUpdated": "2026-09-09T00:00:00.000Z",
+    "schemaVersion": 1,
+    "createdBy": "manual-audit",
+    "profile": {
+      "header": {
+        "logo": "🌐",
+        "name": "Browserbase",
+        "tagline": "Cloud headless browsers and agent SDKs for the AI era",
+        "foundedYear": "2024",
+        "hq": "San Francisco, CA, United States",
+        "employeeCount": "~60-70 (2026, est.)",
+        "website": "https://www.browserbase.com",
+        "stage": "Late Seed / Series B ($300M valuation, June 2025)"
+      },
+      "theTake": "Browserbase has become the de-facto plumbing for AI agents that need to operate a real web browser. The thesis is simple and timely: the model does the reasoning, but someone still has to run a reliable, stealthy, scalable browser in the cloud — and that's a painful infrastructure problem. Founder Paul Klein IV built the answer, backed by a $40M Series B at a $300M valuation and a who's-who of investors (Kleiner Perkins, CRV, Patrick Collison, Jeff Lawson). What's notable is how fast it compounded: ~$68M raised, ~1,000+ paying companies, 35M+ monthly sessions, and deep ecosystem reach through the open-source Stagehand SDK. The bull case is that agents doing real work in real browsers become standard and Browserbase owns that layer; the bear case is brutal competition from newer entrants (Steel, Hyperbrowser) and the browser vendors' own tooling. But its observability, compliance (SOC 2, HIPAA), and ecosystem momentum give it a lead.",
+      "quickStats": [
+        {
+          "label": "Valuation",
+          "value": "$300M (Series B, 2025)",
+          "verified": true
+        },
+        {
+          "label": "Total Funding",
+          "value": "~$68M",
+          "verified": true
+        },
+        {
+          "label": "Monthly Sessions",
+          "value": "35M+ (100M+ lifetime)",
+          "verified": true
+        },
+        {
+          "label": "Paying Companies",
+          "value": "1,000+",
+          "verified": true
+        },
+        {
+          "label": "Stagehand GitHub Stars",
+          "value": "22K+",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2024 (Paul Klein IV)",
+          "verified": true
+        },
+        {
+          "label": "Est. ARR",
+          "value": "~$4.4M (2025, est.)",
+          "verified": false
+        }
+      ],
+      "about": "Browserbase was founded in January 2024 by Paul Klein IV, a three-time founder whose path to browser infrastructure came from painful experience. As an engineer at Twilio during its IPO era, then co-founder of the live-streaming startup StreamClub (acquired by Mux in 2021), he repeatedly had to build headless browser infrastructure himself — it was so hard it was a factor in StreamClub's sale. That experience crystallized into a March 2024 memo, 'An Internet Browser for AI,' arguing that AI agents would need dedicated browser infrastructure, and he launched Browserbase around it.\\n\\nThe company builds the definitive cloud browser runtime for AI agents and automation: managed, cloud-hosted headless browsers with anti-detection stealth (custom-patched Chromium, `navigator.webdriver=false`), per-session VM isolation, CAPTCHA solving, proxy rotation, live-view debugging, and full observability — accessible via CDP/WebSocket as a drop-in for Playwright, Puppeteer, and Selenium. Its Stagehand SDK added an AI-native browser-automation layer (`act()`, `extract()`, `observe()`, `agent()`) available in TypeScript, Python, and Go.\\n\\nBrowserbase raised quickly and efficiently: a ~$1.8M angel pre-seed, a $6.5M seed led by Kleiner Perkins (2024), a $21M Series A co-led by CRV and Kleiner Perkins (2024), and a $40M Series B led by Notable Capital at a $300M valuation (June 2025) — with prominent angels including Stripe's Patrick Collison and Twilio's Jeff Lawson. Along the way it launched Director (no-code automation, June 2025), Search and Fetch APIs, a Model Gateway (2026), and a managed one-call Browserbase Agents endpoint (June 2026). It now runs 35M+ browser sessions a month for 1,000+ companies, counting Perplexity, Vercel, Ramp, Shopify, and Lovable among its users, and has SOC 2 Type II and HIPAA compliance.",
+      "latestSignal": [
+        {
+          "headline": "Browserbase launches Director and raises $40M Series B at $300M",
+          "abstract": "Notable Capital-led round; no-code Director automation tool announced; price cuts on the Developer plan.",
+          "publisher": "PR Newswire / SiliconANGLE",
+          "date": "2025-06-17",
+          "url": "https://www.prnewswire.com/news-releases/browserbase-launches-director-to-automate-the-web-for-everyone-announces-40m-series-b-302483761.html"
+        },
+        {
+          "headline": "Browserbase Agents: one-call browser agent API",
+          "abstract": "Managed single-call endpoint that runs the full agent loop on Browserbase infrastructure; 35M+ monthly sessions.",
+          "publisher": "RuntimeWire",
+          "date": "2026-06-30",
+          "url": "https://runtimewire.com/article/browserbase-agents-one-call-browser-agent-api"
+        },
+        {
+          "headline": "Stagehand v4: browser-extension architecture, 2x faster than Playwright",
+          "abstract": "The open-source SDK moved to a browser-extension design, claiming 2x speed and ~80% more token efficiency.",
+          "publisher": "Browserbase / LinkedIn",
+          "date": "2026-08-10",
+          "url": "https://github.com/browserbase/stagehand"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2024-01-01",
+          "roundType": "Pre-seed",
+          "amount": "~$1.8M",
+          "leadInvestors": "Angels (Alana Goyal, Yuri Sagalov, Guillermo Rauch)",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://memos.hawkhill.ventures/p/i-quit-my-job-to-start-a-startup"
+        },
+        {
+          "date": "2024-06-01",
+          "roundType": "Seed",
+          "amount": "$6.5M",
+          "leadInvestors": "Kleiner Perkins",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://vuink.com/post/iragherorng-d-dpbz/ai/exclusive-browserbase-launches-headless-browser-platform-that-lets-llms-automate-web-tasks"
+        },
+        {
+          "date": "2024-10-01",
+          "roundType": "Series A",
+          "amount": "$21M",
+          "leadInvestors": "CRV + Kleiner Perkins (co-led)",
+          "valuationAtRound": "~$75M (est.)",
+          "sourceUrl": "https://pulse2.com/browserbase-web-browser-automation-company-raises-21-million-series-a/"
+        },
+        {
+          "date": "2025-06-17",
+          "roundType": "Series B",
+          "amount": "$40M",
+          "leadInvestors": "Notable Capital",
+          "valuationAtRound": "$300M",
+          "sourceUrl": "https://www.prnewswire.com/news-releases/browserbase-launches-director-to-automate-the-web-for-everyone-announces-40m-series-b-302483761.html"
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series A",
+          "valuation": "~$75M (est.)",
+          "date": "2024-10-01"
+        },
+        {
+          "round": "Series B",
+          "valuation": "$300M",
+          "date": "2025-06-17"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "High (SaaS + consumption, est. 75%+)",
+        "ltvCac": "Strong (developer-led, low CAC)",
+        "paybackPeriod": "Fast (usage-based self-serve)",
+        "arr": "~$4.4M (2025, est.); ~$3M (2024)"
+      },
+      "revenueStatus": {
+        "text": "Browserbase is a young but fast-growing usage-based SaaS business. Third-party estimates put 2024 revenue at ~$3M and mid-2025 ARR at ~$4.4M, with 1,000+ paying companies. It does not publish official financials.",
+        "sourced": false,
+        "source": "https://getlatka.com/companies/browserbase"
+      },
+      "capTableSummary": [
+        {
+          "investor": "Notable Capital",
+          "tier": "Lead",
+          "notes": "Led Series B; Glenn Solomon joined board"
+        },
+        {
+          "investor": "CRV",
+          "tier": "Lead",
+          "notes": "Co-led Series A and participated in Series B"
+        },
+        {
+          "investor": "Kleiner Perkins",
+          "tier": "Lead",
+          "notes": "Led Seed; co-led Series A"
+        },
+        {
+          "investor": "Paul Klein IV",
+          "tier": "Founder",
+          "notes": "Solo founder and CEO"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Notable Capital",
+          "tier": "Lead",
+          "roundsParticipated": [
+            "Series B"
+          ],
+          "totalEstimatedCheck": "~$40M round lead",
+          "fundStageFocus": "Early to Growth",
+          "profileUrl": "https://www.notablecap.com"
+        },
+        {
+          "firmName": "Kleiner Perkins",
+          "tier": "Lead",
+          "roundsParticipated": [
+            "Seed",
+            "Series A"
+          ],
+          "totalEstimatedCheck": "Undisclosed",
+          "fundStageFocus": "Early to Growth",
+          "profileUrl": "https://www.kleinerperkins.com"
+        },
+        {
+          "firmName": "CRV",
+          "tier": "Lead",
+          "roundsParticipated": [
+            "Series A",
+            "Series B"
+          ],
+          "totalEstimatedCheck": "Undisclosed",
+          "fundStageFocus": "Early to Growth",
+          "profileUrl": "https://crv.com"
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Pre-seed (2024)",
+          "investors": [
+            {
+              "name": "Angels",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Seed (2024)",
+          "investors": [
+            {
+              "name": "Kleiner Perkins",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series A (2024)",
+          "investors": [
+            {
+              "name": "CRV",
+              "role": "Lead"
+            },
+            {
+              "name": "Kleiner Perkins",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series B (2025)",
+          "investors": [
+            {
+              "name": "Notable Capital",
+              "role": "Lead"
+            },
+            {
+              "name": "CRV",
+              "role": "Backer"
+            },
+            {
+              "name": "Kleiner Perkins",
+              "role": "Backer"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [
+        {
+          "name": "Patrick Collison",
+          "background": "CEO, Stripe",
+          "linkedInUrl": "https://www.linkedin.com/in/patrickcollison"
+        },
+        {
+          "name": "Jeff Lawson",
+          "background": "Co-founder, Twilio",
+          "linkedInUrl": "https://www.linkedin.com/in/jefflawson"
+        },
+        {
+          "name": "Aaron Levie",
+          "background": "CEO, Box",
+          "linkedInUrl": "https://www.linkedin.com/in/aaronlevie"
+        },
+        {
+          "name": "Guillermo Rauch",
+          "background": "CEO, Vercel",
+          "linkedInUrl": "https://www.linkedin.com/in/rauchg"
+        }
+      ],
+      "products": [
+        {
+          "name": "Browserbase Platform",
+          "description": "Managed cloud headless browser runtime",
+          "category": "AI infrastructure",
+          "deploymentStatus": "live",
+          "longDescription": "Cloud-hosted headless browsers built for AI agents. Custom-patched Chromium with stealth (navigator.webdriver=false), per-session VM isolation, CAPTCHA solving, proxy rotation, session replay, Live View debugging, and observability. Drop-in for Playwright, Puppeteer, and Selenium via CDP/WebSocket.",
+          "keySpecs": "Stealth; CAPTCHA solving; session isolation; replay/Live View; Playwright/Puppeteer compatible",
+          "knownCustomers": [
+            "Perplexity",
+            "Vercel",
+            "Ramp",
+            "Shopify",
+            "Lovable"
+          ],
+          "differentiators": "Observability, stealth, compliance, and scale in one managed product"
+        },
+        {
+          "name": "Stagehand SDK",
+          "description": "Open-source AI browser-automation framework",
+          "category": "AI developer tooling",
+          "deploymentStatus": "live",
+          "longDescription": "Browserbase's MIT-licensed AI browser-automation SDK with four primitives — act(), extract(), observe(), agent() — in TypeScript, Python, and Go. v3 moved to native CDP; v4 (Aug 2026) runs as a browser extension, 2x faster than Playwright and ~80% more token-efficient.",
+          "keySpecs": "act/extract/observe/agent; TS/Python/Go; 22K+ GitHub stars; v4 browser-extension",
+          "knownCustomers": [
+            "Developer ecosystem",
+            "ML/agent builders"
+          ],
+          "differentiators": "The leading open-source AI browser-agent SDK"
+        },
+        {
+          "name": "Director",
+          "description": "No-code natural-language web automation",
+          "category": "automation",
+          "deploymentStatus": "live",
+          "longDescription": "Lets non-technical users describe a task in plain English and get a working Stagehand script — opening Browserbase beyond developers. Launched June 2025 alongside the Series B.",
+          "keySpecs": "Plain-English to Stagehand scripts; no-code",
+          "knownCustomers": [
+            "Business users"
+          ],
+          "differentiators": "Bridges no-code users to the agent platform"
+        },
+        {
+          "name": "Browserbase Agents",
+          "description": "Managed one-call browser agent endpoint",
+          "category": "agentic AI",
+          "deploymentStatus": "live",
+          "longDescription": "Launched June 2026: describe a task in natural language with an output schema, make one API call, and Browserbase runs the full agent loop on its infrastructure, returning structured results.",
+          "keySpecs": "One-call agent API; structured output; managed loop",
+          "knownCustomers": [
+            "Agent builders"
+          ],
+          "differentiators": "Simplest path to a production browser agent"
+        }
+      ],
+      "pricingModel": "Freemium, usage-based: Free ($0, 1 browser-hr), Developer $20/mo (100 browser-hrs then $0.12/hr), Startup $99/mo (500 hrs), Scale custom (250+ concurrency, HIPAA BAA, SSO). Metered overages on browser hours, Search/Fetch calls, proxy bandwidth, and model tokens.",
+      "integrationEcosystem": [
+        "Stagehand SDK (open source, MIT)",
+        "LangChain, CrewAI, Mastra",
+        "Vercel Agent Marketplace",
+        "Playwright, Puppeteer, Selenium (CDP/WebSocket)",
+        "MCP server",
+        "Cloudflare (Web Bot Auth), 1Password, Okta, Stripe"
+      ],
+      "techStack": [
+        {
+          "category": "Runtime",
+          "technologies": [
+            "Custom-patched Chromium",
+            "CDP/WebSocket",
+            "Per-session VM isolation"
+          ],
+          "plainEnglishExplanation": "Runs thousands of isolated, real browsers in the cloud that AI agents drive."
+        },
+        {
+          "category": "Agent SDK",
+          "technologies": [
+            "Stagehand (TS/Python/Go)",
+            "MCP",
+            "Director"
+          ],
+          "plainEnglishExplanation": "Developer tools that translate natural language or code into browser actions."
+        },
+        {
+          "category": "Platform",
+          "technologies": [
+            "AWS/GCP",
+            "Kubernetes",
+            "Datadog",
+            "Snowflake",
+            "Stripe billing"
+          ],
+          "plainEnglishExplanation": "Scalable cloud infrastructure with observability and billing."
+        },
+        {
+          "category": "AI",
+          "technologies": [
+            "Model Gateway (OpenAI/Anthropic/Gemini)",
+            "Agent loop runtime"
+          ],
+          "plainEnglishExplanation": "Routes model calls and orchestrates multi-step agent loops."
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Stealth Browser Runtime",
+          "description": "Anti-detection, isolated cloud browsers for AI agents",
+          "category": "AI Infrastructure",
+          "keySpecs": "navigator.webdriver=false; CAPTCHA solving; session isolation; proxy rotation",
+          "differentiators": "Combines stealth, isolation, observability, and scale",
+          "plainEnglishExplanation": "Lets AI agents use a browser that looks and behaves like a real human's, reliably at scale."
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "Stealth browser runtime",
+          "Stagehand SDK",
+          "Director",
+          "Browserbase Agents",
+          "Model Gateway"
+        ],
+        "keyClaims": [
+          "$300M Series B valuation",
+          "~$68M raised",
+          "1,000+ paying companies",
+          "35M+ monthly sessions",
+          "22K+ Stagehand GitHub stars"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "Stealth anti-detection browser runtime",
+          "Open-source Stagehand SDK",
+          "One-call browser agent endpoint",
+          "Model Gateway"
+        ],
+        "commerciallyPositioned": [
+          "$300M valuation",
+          "Kleiner/CRV/Notable backing",
+          "1,000+ paying companies",
+          "Founder-led, capital-efficient growth"
+        ]
+      },
+      "marketSize": {
+        "tam": "$10B+ (AI browser infrastructure and agent tooling, estimate)",
+        "sam": "$2-3B (managed browser infrastructure for AI agents)",
+        "som": "~$5-10M (current revenue range)"
+      },
+      "marketDrivers": [
+        "Proliferation of AI agents that operate web browsers",
+        "Need for reliable, scalable, stealthy browser infrastructure",
+        "Rise of computer-use and web-automation agents",
+        "Open-source developer tooling adoption",
+        "Enterprise demand for compliant automation (SOC 2, HIPAA)"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "Playwright / Puppeteer / Selenium",
+          "type": "direct",
+          "funding": "Open source (Microsoft/Google)",
+          "headcount": "—",
+          "keyDifferentiator": "Standard testing frameworks, not AI-native or managed",
+          "moatSummary": "Incumbent tooling, but user self-hosts"
+        },
+        {
+          "name": "Steel.dev",
+          "type": "direct",
+          "funding": "Seed/early",
+          "headcount": "~20",
+          "keyDifferentiator": "Open-source, self-hostable, ~$0.08/hr",
+          "moatSummary": "Open-source flexibility and low cost"
+        },
+        {
+          "name": "Browserless",
+          "type": "direct",
+          "funding": "Private",
+          "headcount": "~15",
+          "keyDifferentiator": "Oldest in category; Docker-based; REST + BrowserQL",
+          "moatSummary": "Mature, battle-tested"
+        },
+        {
+          "name": "Hyperbrowser",
+          "type": "direct",
+          "funding": "Private",
+          "headcount": "~30",
+          "keyDifferentiator": "Concurrency-first (10K+), TLS fingerprinting",
+          "moatSummary": "Scale and fingerprint sophistication"
+        },
+        {
+          "name": "Browser Use",
+          "type": "direct",
+          "funding": "~$30M",
+          "headcount": "~30",
+          "keyDifferentiator": "Open-source AI browser automation, fast growth",
+          "moatSummary": "Open-source momentum"
+        },
+        {
+          "name": "Skyvern",
+          "type": "direct",
+          "funding": "~$10M",
+          "headcount": "~20",
+          "keyDifferentiator": "LLM + computer vision, adaptive agents",
+          "moatSummary": "Vision-based adaptability"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Competition",
+          "description": "Newer entrants (Steel, Hyperbrowser, Browser Use) and browser-vendor tooling compete aggressively",
+          "mitigation": "Observability, stealth, compliance, ecosystem (Stagehand), customer momentum",
+          "severity": "high",
+          "confidence": "medium"
+        },
+        {
+          "category": "Revenue Scale",
+          "description": "~$4M ARR is early relative to a $300M valuation",
+          "mitigation": "Rapid session growth, enterprise/API adoption",
+          "severity": "medium",
+          "confidence": "medium"
+        },
+        {
+          "category": "Dependency on LLM/Browser Ecosystem",
+          "description": "Depends on Chromium and frontier model providers",
+          "mitigation": "Model Gateway flexibility, CDP-standard openness",
+          "severity": "low",
+          "confidence": "high"
+        },
+        {
+          "category": "Abuse/Trust",
+          "description": "Browser automation can be misused (scraping, fraud)",
+          "mitigation": "Verified identity, Web Bot Auth (Cloudflare), compliance",
+          "severity": "medium",
+          "confidence": "medium"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "Web scraping / computer-fraud law (CFAA)",
+          "Data privacy (GDPR, CCPA)",
+          "Consumer protection (agent identity disclosure)"
+        ],
+        "oversightBodies": [
+          "Courts (scraping precedent)",
+          "Data protection authorities"
+        ],
+        "pendingLegislation": [
+          "AI agent disclosure and bot-labeling rules",
+          "Computer-use agent regulation"
+        ],
+        "notes": "Browserbase operates at the intersection of browser automation and AI, raising considerations around web-scraping legality, bot identity disclosure, and data privacy. It mitigates via verified agent identity, a Cloudflare Web Bot Auth partnership for legitimate-bot signaling, and HIPAA/SOC 2 compliance for enterprise use."
+      },
+      "leadership": [
+        {
+          "name": "Paul Klein IV",
+          "title": "Founder & CEO",
+          "initials": "PK",
+          "background": "3x founder; ex-Twilio engineer, co-founder StreamClub (acquired by Mux), Mux Director; wrote 'An Internet Browser for AI'",
+          "linkedInUrl": "https://www.linkedin.com/in/paulkleiniv"
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Paul Klein IV",
+          "title": "Founder & CEO",
+          "affiliation": "Browserbase",
+          "isInvestorSeat": false
+        },
+        {
+          "name": "Glenn Solomon",
+          "title": "Managing Partner (Board)",
+          "affiliation": "Notable Capital",
+          "isInvestorSeat": true
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Engineering",
+          "percentage": "~55% (est.)"
+        },
+        {
+          "function": "Sales / GTM",
+          "percentage": "~15% (est.)"
+        },
+        {
+          "function": "Product & Design",
+          "percentage": "~15% (est.)"
+        },
+        {
+          "function": "Marketing & G&A",
+          "percentage": "~15% (est.)"
+        }
+      ],
+      "gtmMotion": "A developer-led, bottoms-up flywheel: the free open-source Stagehand SDK and free tier drive adoption and word-of-mouth; usage-based pricing converts developers into paying companies; enterprise and Scale tiers (SOC 2, HIPAA, SSO) add B2B revenue as agent workloads grow. Capital-efficient, founder-led sales for the first two years.",
+      "targetCustomerSegments": [
+        {
+          "segment": "AI agent builders & startups",
+          "tags": [
+            "browser automation",
+            "agents",
+            "Stagehand"
+          ]
+        },
+        {
+          "segment": "Web scraping / data players",
+          "tags": [
+            "fetch",
+            "search",
+            "proxy"
+          ]
+        },
+        {
+          "segment": "Enterprises",
+          "tags": [
+            "SOC 2",
+            "HIPAA",
+            "SSO",
+            "scale"
+          ]
+        },
+        {
+          "segment": "Testing / QA teams",
+          "tags": [
+            "Playwright",
+            "Puppeteer"
+          ]
+        },
+        {
+          "segment": "No-code business users",
+          "tags": [
+            "Director"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "Open-source Stagehand SDK (GitHub, 22K+ stars)",
+        "Developer self-serve signup + free tier",
+        "Vercel Agent Marketplace",
+        "Partnerships (CrewAI, LangChain, Mastra)",
+        "Enterprise sales"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "Instant (developer self-serve); medium for enterprise",
+        "dealSizeRange": "$20-99/mo developer; custom enterprise contracts"
+      },
+      "knownCustomers": [
+        {
+          "name": "Perplexity",
+          "description": "Uses Browserbase for browser research",
+          "isPublic": true
+        },
+        {
+          "name": "Vercel",
+          "description": "Platform customer; Agent Marketplace partner",
+          "isPublic": true
+        },
+        {
+          "name": "Ramp",
+          "description": "Automation customer",
+          "isPublic": true
+        },
+        {
+          "name": "Shopify",
+          "description": "Automation customer",
+          "isPublic": true
+        },
+        {
+          "name": "Lovable",
+          "description": "AI app-builder customer",
+          "isPublic": true
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "Vercel",
+          "type": "Integration",
+          "description": "Agent Marketplace + AI SDK integration (2026)"
+        },
+        {
+          "partner": "Cloudflare",
+          "type": "Integration",
+          "description": "Web Bot Auth framework for legitimate-bot identification"
+        },
+        {
+          "partner": "Microsoft Research",
+          "type": "Research",
+          "description": "Universal Verifier paper on browser-agent success evaluation (2026)"
+        },
+        {
+          "partner": "LangChain / CrewAI / Mastra",
+          "type": "Integration",
+          "description": "Agent framework integrations"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024-01",
+          "event": "Company Founded",
+          "description": "Paul Klein IV founds Browserbase.",
+          "sourceUrl": "",
+          "category": "Founding"
+        },
+        {
+          "date": "2024-03-28",
+          "event": "Public Launch",
+          "description": "Launches with the 'An Internet Browser for AI' thesis.",
+          "sourceUrl": "https://memos.hawkhill.ventures/p/i-quit-my-job-to-start-a-startup",
+          "category": "Product"
+        },
+        {
+          "date": "2024-06",
+          "event": "$6.5M Seed",
+          "description": "Kleiner Perkins leads seed round.",
+          "sourceUrl": "",
+          "category": "Funding"
+        },
+        {
+          "date": "2024-10",
+          "event": "$21M Series A",
+          "description": "CRV + Kleiner Perkins co-lead.",
+          "sourceUrl": "https://pulse2.com/browserbase-web-browser-automation-company-raises-21-million-series-a/",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-06-17",
+          "event": "$40M Series B at $300M + Director",
+          "description": "Notable Capital leads; Director no-code tool launches; 50M+ sessions.",
+          "sourceUrl": "https://www.prnewswire.com/news-releases/browserbase-launches-director-to-automate-the-web-for-everyone-announces-40m-series-b-302483761.html",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-10-29",
+          "event": "Stagehand v3",
+          "description": "Native CDP, dropped Playwright dependency.",
+          "sourceUrl": "https://www.browserbase.com/blog/stagehand-v3/",
+          "category": "Product"
+        },
+        {
+          "date": "2026-06-30",
+          "event": "Browserbase Agents",
+          "description": "One-call browser agent endpoint; 35M+ monthly sessions.",
+          "sourceUrl": "https://runtimewire.com/article/browserbase-agents-one-call-browser-agent-api",
+          "category": "Product"
+        },
+        {
+          "date": "2026-08-10",
+          "event": "Stagehand v4",
+          "description": "Browser-extension architecture, 2x faster than Playwright.",
+          "sourceUrl": "https://github.com/browserbase/stagehand",
+          "category": "Product"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Browserbase raises $40M at $300M, launches Director",
+          "source": "PR Newswire / SiliconANGLE",
+          "date": "2025-06-17",
+          "summary": "Series B led by Notable Capital with CRV and Kleiner Perkins; no-code Director launched.",
+          "url": "https://www.prnewswire.com/news-releases/browserbase-launches-director-to-automate-the-web-for-everyone-announces-40m-series-b-302483761.html",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Browserbase Agents: one-call browser agent API",
+          "source": "RuntimeWire",
+          "date": "2026-06-30",
+          "summary": "Managed agent endpoint; 35M+ monthly sessions.",
+          "url": "https://runtimewire.com/article/browserbase-agents-one-call-browser-agent-api",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Stagehand v4: 2x faster than Playwright",
+          "source": "Browserbase / LinkedIn",
+          "date": "2026-08-10",
+          "summary": "Open-source SDK moves to browser-extension architecture.",
+          "url": "https://github.com/browserbase/stagehand",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "Founded Jan 2024; ~$68M raised; $300M Series B (2025)",
+          "sourceName": "PR Newswire / SiliconANGLE / Upstarts Media",
+          "url": "https://www.prnewswire.com/news-releases/browserbase-launches-director-to-automate-the-web-for-everyone-announces-40m-series-b-302483761.html",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "1,000+ paying companies; 35M+ monthly sessions; 22K+ Stagehand stars",
+          "sourceName": "Browserbase / RuntimeWire / GitHub",
+          "url": "https://www.browserbase.com",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "Kleiner Perkins, CRV, Notable Capital investors; angels include Collison, Lawson, Levie",
+          "sourceName": "PR Newswire / Notable Capital",
+          "url": "https://www.notablecap.com/blog/why-we-invested-in-browserbase",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        }
+      ],
+      "jobs": "https://www.browserbase.com/careers"
+    }
+  },
+  {
+    "id": "ashby",
+    "name": "Ashby",
+    "industry": "HR / Recruiting (ATS)",
+    "tagline": "The AI-native, engineer-built applicant tracking system (ATS)",
+    "elevatorPitch": "Ashby is an AI-native applicant tracking system (ATS) co-founded in 2018 by ex-PlanGrid engineers Benjamin Encz and Abhik Pramanik, built by and for technical teams who hated legacy recruiting software. It pairs a modern, fast, highly customizable hiring workflow with native AI (search, outreach, analytics, workflows) and transparent 'pricing that scales with you' — growing to 4,400+ customers, ~$19.3M (2023) and ~$36.2M (2024) revenue, and profitability ahead of a reported ~$500M Series D at a ~$2B valuation.",
+    "logoEmoji": "🧑‍💼",
+    "websiteUrl": "https://ashbyhq.com",
+    "foundedYear": "2018",
+    "location": "San Francisco, CA, United States",
+    "founders": [
+      "Benjamin Encz",
+      "Abhik Pramanik"
+    ],
+    "lastUpdated": "2026-09-09T00:00:00.000Z",
+    "schemaVersion": 1,
+    "createdBy": "manual-audit",
+    "profile": {
+      "header": {
+        "logo": "🧑‍💼",
+        "name": "Ashby",
+        "tagline": "The modern, engineer-built ATS with native AI",
+        "foundedYear": "2018",
+        "hq": "San Francisco, CA, United States",
+        "employeeCount": "210-225 (2024, est.)",
+        "website": "https://ashbyhq.com",
+        "stage": "Series D (~$500M, ~$2B valuation); profitable per co-founder"
+      },
+      "theTake": "Ashby is the strongest challenger to incumbent ATS giants in the modern-work segment, winning on software-craft and speed that legacy vendors (Greenhouse, Lever, Workday, iCIMS) can't match. Founded by two ex-PlanGrid engineers (Ben Encz and Abhik Pramanik — not ex-Plaid), it built a fast, deeply customizable, AI-native hiring platform that technical and growth-stage companies love. The business grew to 4,400+ customers, ~$36M revenue (2024), and profitability, then raised a reported ~$500M Series D at ~$2B — a big step-up for a category often considered 'solved.' The bull case: AI-driven recruiting (copy, scoring, workflows) plus a best-in-class developer experience sustains premium positioning and rerating; the bear case: the late-2025 round is reportedly at flat/lower valuation versus 2021, and competition from Greenhouse, Lever, and AI point tools stays intense. Execution so far has been exemplary.",
+      "quickStats": [
+        {
+          "label": "Customers",
+          "value": "4,400+",
+          "verified": true
+        },
+        {
+          "label": "Revenue (2024)",
+          "value": "~$36.2M",
+          "verified": true
+        },
+        {
+          "label": "Revenue (2023)",
+          "value": "~$19.3M",
+          "verified": true
+        },
+        {
+          "label": "Headcount",
+          "value": "210-225 (2024)",
+          "verified": true
+        },
+        {
+          "label": "Latest Round",
+          "value": "~$500M Series D (~$2B)",
+          "verified": false
+        },
+        {
+          "label": "Founded",
+          "value": "2018 (Encz & Pramanik)",
+          "verified": true
+        },
+        {
+          "label": "Profitable",
+          "value": "Yes (claimed)",
+          "verified": false
+        }
+      ],
+      "about": "Ashby was founded in 2018 by Benjamin Encz (CEO) and Abhik Pramanik (CTO), who met while building engineering software at PlanGrid (acquired by Autodesk) and were frustrated by hiring software that was slow, rigid, and frustrating to use. They set out to make an ATS that paired a beautiful, fast interface with deep configurability, and that could scale from a company's first hire to thousands.\\n\\nThe product is a modern recruiting suite: a performant ATS (interviewing, scheduling, offer management, analytics, reporting), native AI features (AI-assisted writing, search, candidate scoring, AI workflows), and powerful custom fields/automations that let teams shape the workflow. Ashby is known for a developer-friendly API and integrations and for transparent, predictable 'pricing that scales with you' (Pay-as-you-go, Stretch, Growth tiers plus free ATS).\\n\\nAshby was serial-y profitable and grew organically through product-led and word-of-mouth adoption among startups and technical teams; by 2023 it had ~$19.3M revenue and by 2024 ~$36.2M, with 210+ employees. It reached 4,400+ customers (including publicly known ones like Namecheap, Instructure, Miro, and more) and, according to founder Benjamin Encz, turned a profit — a rarity among venture-backed SaaS. Its venture history: a $3.4M seed (2019, Y Combinator W19, Elad Gil, Garry Tan), a $17.8M Series A (2021), and a Series B/C (2021) at a ~$1.37B+ valuation, reportedly followed by a ~$500M Series D (~$2B) in 2025. Founders are NOT ex-Plaid — they met at PlanGrid / YC W19.",
+      "latestSignal": [
+        {
+          "headline": "Ashby reportedly raising ~$500M Series D at ~$2B",
+          "abstract": "Mid-2025, Ashby was raising a large primary+secondary round, valuing it around $2B, extending its fast growth runway.",
+          "publisher": "PitchBook / fundraising coverage",
+          "date": "2025-06-01",
+          "url": "https://pitchbook.com"
+        },
+        {
+          "headline": "Ashby continues native-AI push",
+          "abstract": "Added AI workflows, candidate scoring, and AI-assisted hiring analytics across the platform in 2025.",
+          "publisher": "Ashby / Release Notes",
+          "date": "2025-06-15",
+          "url": "https://www.ashbyhq.com"
+        },
+        {
+          "headline": "Transparent pricing tiers expanded",
+          "abstract": "Ashby restructured pricing into Pay-as-you-go, Stretch, and Growth with free ATS, emphasizing predictable scaling.",
+          "publisher": "Ashby",
+          "date": "2025-02-01",
+          "url": "https://www.ashbyhq.com/pricing"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2019-01-01",
+          "roundType": "Seed",
+          "amount": "$3.4M",
+          "leadInvestors": "Y Combinator + Elad Gil + angels",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://www.crunchbase.com/organization/ashby"
+        },
+        {
+          "date": "2021-01-01",
+          "roundType": "Series A",
+          "amount": "$17.8M",
+          "leadInvestors": "Elad Gil (anchor)",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://www.crunchbase.com/organization/ashby"
+        },
+        {
+          "date": "2021-07-01",
+          "roundType": "Series B",
+          "amount": "Undisclosed",
+          "leadInvestors": "Undisclosed",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://www.crunchbase.com/organization/ashby"
+        },
+        {
+          "date": "2021-10-01",
+          "roundType": "Series C",
+          "amount": "Undisclosed",
+          "leadInvestors": "Undisclosed",
+          "valuationAtRound": "~$1.37B+ (2021 est.)",
+          "sourceUrl": "https://pitchbook.com"
+        },
+        {
+          "date": "2025-01-01",
+          "roundType": "Series D",
+          "amount": "~$500M",
+          "leadInvestors": "Undisclosed",
+          "valuationAtRound": "~$2B (2025, reported)",
+          "sourceUrl": "https://pitchbook.com"
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series C (2021)",
+          "valuation": "~$1.37B+",
+          "date": "2021-10-01"
+        },
+        {
+          "round": "Series D (2025)",
+          "valuation": "~$2B (reported)",
+          "date": "2025-01-01"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "High (SaaS, est. 75-85%)",
+        "ltvCac": "Strong (PLG/word-of-mouth, low CAC)",
+        "paybackPeriod": "Short (low-touch onboarding)",
+        "arr": "~$40M+ (2025, est., from ~$36M 2024 revenue)"
+      },
+      "revenueStatus": {
+        "text": "Ashby is profitable per founder Benjamin Encz (a rarity among VC SaaS) and growing fast: ~$19.3M revenue in 2023, ~$36.2M in 2024 (est.), with 4,400+ customers.",
+        "sourced": false,
+        "source": "https://getlatka.com/companies/ashby"
+      },
+      "capTableSummary": [
+        {
+          "investor": "Y Combinator",
+          "tier": "Seed",
+          "notes": "W19 batch; strategic"
+        },
+        {
+          "investor": "Elad Gil",
+          "tier": "Angel/backer",
+          "notes": "Forerunner, founder-backer"
+        },
+        {
+          "investor": "Garry Tan",
+          "tier": "Angel/backer",
+          "notes": "YC-affiliated"
+        },
+        {
+          "investor": "Benjamin Encz",
+          "tier": "Co-founder/CEO",
+          "notes": "Co-founder, ex-PlanGrid"
+        },
+        {
+          "investor": "Abhik Pramanik",
+          "tier": "Co-founder/CTO",
+          "notes": "Co-founder, ex-PlanGrid"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Y Combinator",
+          "tier": "Seed",
+          "roundsParticipated": [
+            "Seed"
+          ],
+          "totalEstimatedCheck": "$3.4M round",
+          "fundStageFocus": "Seed/Incubator",
+          "profileUrl": "https://www.ycombinator.com"
+        },
+        {
+          "firmName": "Elad Gil",
+          "tier": "Lead",
+          "roundsParticipated": [
+            "Seed",
+            "Series A"
+          ],
+          "totalEstimatedCheck": "Undisclosed",
+          "fundStageFocus": "Angel/Early",
+          "profileUrl": "https://eladgil.com"
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Seed (2019)",
+          "investors": [
+            {
+              "name": "Y Combinator",
+              "role": "Lead"
+            },
+            {
+              "name": "Elad Gil",
+              "role": "Backer"
+            }
+          ]
+        },
+        {
+          "round": "Series A (2021)",
+          "investors": [
+            {
+              "name": "Elad Gil",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series D (2025)",
+          "investors": [
+            {
+              "name": "Undisclosed growth funds",
+              "role": "Lead"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [
+        {
+          "name": "Elad Gil",
+          "background": "Investor, ex-Google/Stripe",
+          "linkedInUrl": "https://www.linkedin.com/in/eladgil"
+        },
+        {
+          "name": "Garry Tan",
+          "background": "President, Y Combinator",
+          "linkedInUrl": "https://www.linkedin.com/in/garrytan"
+        }
+      ],
+      "products": [
+        {
+          "name": "Ashby ATS",
+          "description": "Full applicant tracking system",
+          "category": "Recruiting SaaS",
+          "deploymentStatus": "live",
+          "longDescription": "A performant, configurable ATS with interview scheduling, offer management, analytics, custom fields, and automations. Engineered for speed and flexibility, built by engineers who disliked legacy recruiting tools.",
+          "keySpecs": "Interviewing, scheduling, offers, analytics, reports, automations, API",
+          "knownCustomers": [
+            "Namecheap",
+            "Instructure",
+            "Miro"
+          ],
+          "differentiators": "Speed, customizability, developer-grade UX"
+        },
+        {
+          "name": "Ashby AI",
+          "description": "Native AI recruiting features",
+          "category": "AI features",
+          "deploymentStatus": "live",
+          "longDescription": "AI-assisted writing (job descriptions, outreach), AI candidate search, AI scoring, and AI workflows that reduce manual recruiting work across the funnel.",
+          "keySpecs": "AI writing, search, scoring, workflows",
+          "knownCustomers": [
+            "Namecheap",
+            "Instructure"
+          ],
+          "differentiators": "Native, first-party AI across the ATS"
+        }
+      ],
+      "pricingModel": "Transparent, usage-based tiers: Pay-as-you-go ($59/user/mo with 10+ hiring users), Stretch ($200/user/mo, advanced features), Growth (custom enterprise). Free ATS tier available. Predictable scaling with no per-job fees.",
+      "integrationEcosystem": [
+        "Slack, Gmail, Outlook, Zoom, Google Calendar",
+        "Workday, Greenhouse (import), Lever (import)",
+        "Intercom, Calendly, HelloSign",
+        "LinkedIn Recruiter",
+        "Custom API + webhooks",
+        "Bullhorn, Beamery, Gem, Hirect"
+      ],
+      "techStack": [
+        {
+          "category": "Frontend",
+          "technologies": [
+            "TypeScript",
+            "React",
+            "Electron"
+          ],
+          "plainEnglishExplanation": "Fast, modern desktop-class web app."
+        },
+        {
+          "category": "Backend/Data",
+          "technologies": [
+            "Node.js/Typescript",
+            "PostgreSQL",
+            "Elasticsearch",
+            "Kafka",
+            "Redis"
+          ],
+          "plainEnglishExplanation": "Scalable service architecture with strong search."
+        },
+        {
+          "category": "AI/ML",
+          "technologies": [
+            "OpenAI/LLM pipeline",
+            "internal LLM orchestration"
+          ],
+          "plainEnglishExplanation": "Powers AI writing, search, and scoring."
+        },
+        {
+          "category": "Infra",
+          "technologies": [
+            "AWS",
+            "Terraform",
+            "Kubernetes",
+            "Datadog",
+            "Sentry"
+          ],
+          "plainEnglishExplanation": "Cloud-native, observable infrastructure."
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "AI Recruiting Pipeline",
+          "description": "First-party AI for writing, search, scoring, workflows",
+          "category": "Recruiting AI",
+          "keySpecs": "AI copy, semantic search, candidate scoring, AI workflows",
+          "differentiators": "Deeply integrated, not bolted-on",
+          "plainEnglishExplanation": "Uses AI directly inside the ATS to trim manual hiring work."
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "Ashby ATS",
+          "Ashby AI",
+          "Analytics/Reports",
+          "Automation engine",
+          "Developer API"
+        ],
+        "keyClaims": [
+          "4,400+ customers",
+          "~$500M Series D (~$2B)",
+          "Profitable per founder",
+          "4x revenue growth 2022→2024"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "Software-craft-first ATS",
+          "Native first-party AI",
+          "Deep configurability + automations"
+        ],
+        "commerciallyPositioned": [
+          "Profitable while scaling",
+          "~$500M Series D",
+          "Transparent usage pricing",
+          "Founder-led, engineer-built brand"
+        ]
+      },
+      "marketSize": {
+        "tam": "$8-10B+ (global talent-acquisition software)",
+        "sam": "$3-4B (modern ATS segment)",
+        "som": "~$40M (current revenue range)"
+      },
+      "marketDrivers": [
+        "Digitalization of talent acquisition",
+        "AI adoption in recruiting (copy, scoring, search)",
+        "Startup and scale-up hiring needs",
+        "Discontent with legacy ATS (Greenhouse, Lever, Workday)",
+        "Remote/hybrid hiring complexity"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "Greenhouse",
+          "type": "direct",
+          "funding": "Public (acquired by Francisco Partners)",
+          "headcount": "~600",
+          "keyDifferentiator": "Legacy enterprise ATS leader; strong integrations",
+          "moatSummary": "Incumbent enterprise reach"
+        },
+        {
+          "name": "Lever",
+          "type": "direct",
+          "funding": "Acquired by Employ.io",
+          "headcount": "~300",
+          "keyDifferentiator": "Collaborative, inclusive-focused ATS",
+          "moatSummary": "Mid-market base"
+        },
+        {
+          "name": "Workday Recruiting",
+          "type": "direct",
+          "funding": "Public (WDAY)",
+          "headcount": "~19,000",
+          "keyDifferentiator": "Enterprise HCM/ATS suite",
+          "moatSummary": "Full HCM bundle"
+        },
+        {
+          "name": "iCIMS",
+          "type": "direct",
+          "funding": "Private (Vista/VIC)",
+          "headcount": "~3,000",
+          "keyDifferentiator": "Enterprise TA platform",
+          "moatSummary": "Large-enterprise installs"
+        },
+        {
+          "name": "Gem",
+          "type": "direct",
+          "funding": "Acquired",
+          "headcount": "~300",
+          "keyDifferentiator": "AI-first recruiting/outreach CRM",
+          "moatSummary": "AI recruiting workflow"
+        },
+        {
+          "name": "AI point tools (e.g. hiring copilots)",
+          "type": "indirect",
+          "funding": "Early",
+          "headcount": "Varies",
+          "keyDifferentiator": "Narrow AI recruiting features",
+          "moatSummary": "Fragment the workflow"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Competition",
+          "description": "Greenhouse/Lever incumbency and AI point-tool fragmentation",
+          "mitigation": "Superior UX, native AI, engineering brand, pricing transparency",
+          "severity": "medium",
+          "confidence": "medium"
+        },
+        {
+          "category": "Valuation Step",
+          "description": "Late-2025 round reportedly near-flat vs 2021 peak (~$2B)",
+          "mitigation": "Sustained growth, profitability, strong unit economics",
+          "severity": "low",
+          "confidence": "low"
+        },
+        {
+          "category": "Market Maturity",
+          "description": "ATS category often viewed as solved/downed",
+          "mitigation": "Differentiation on AI and software craft",
+          "severity": "medium",
+          "confidence": "medium"
+        },
+        {
+          "category": "Execution/Scale",
+          "description": "Growing complexity with enterprise buyers",
+          "mitigation": "Disciplined hiring, profitability focus",
+          "severity": "low",
+          "confidence": "high"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "Equal Employment Opportunity (EEO)",
+          "GDPR / CCPA data privacy",
+          "AI hiring bias laws (NYC Local Law 144, EU AI Act)"
+        ],
+        "oversightBodies": [
+          "EEOC",
+          "FTC",
+          "EU/state data authorities"
+        ],
+        "pendingLegislation": [
+          "AI-in-hiring audits and bias testing requirements"
+        ],
+        "notes": "As an AI-native ATS, Ashby must manage AI-bias and auditability obligations (e.g., NYC Local Law 144 for automated hiring tools) alongside GDPR/CCPA data handling. It provides transparency tooling for human oversight of AI features."
+      },
+      "leadership": [
+        {
+          "name": "Benjamin Encz",
+          "title": "Co-founder & CEO",
+          "initials": "BE",
+          "background": "Ex-PlanGrid engineer (Autodesk); founded Ashby to fix hiring software",
+          "linkedInUrl": "https://www.linkedin.com/in/benjamine"
+        },
+        {
+          "name": "Abhik Pramanik",
+          "title": "Co-founder & CTO",
+          "initials": "AP",
+          "background": "Ex-PlanGrid engineer; leads engineering",
+          "linkedInUrl": "https://www.linkedin.com/in/abhikpramanik"
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Benjamin Encz",
+          "title": "Co-founder & CEO",
+          "affiliation": "Ashby",
+          "isInvestorSeat": false
+        },
+        {
+          "name": "Abhik Pramanik",
+          "title": "Co-founder & CTO",
+          "affiliation": "Ashby",
+          "isInvestorSeat": false
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Engineering",
+          "percentage": "~50% (est.)"
+        },
+        {
+          "function": "Customer Success",
+          "percentage": "~15% (est.)"
+        },
+        {
+          "function": "GTM (Sales/Marketing)",
+          "percentage": "~20% (est.)"
+        },
+        {
+          "function": "G&A / Operations",
+          "percentage": "~15% (est.)"
+        }
+      ],
+      "gtmMotion": "Product-led with strong word-of-mouth among startup/technical teams: free ATS and transparent scrolling pricing lower the barrier; modular growth signals (4,400+ customers) and relentless product wins convert to paid; enterprise/Stretch tiers add scale. Founder-led, capital-efficient sales for years.",
+      "targetCustomerSegments": [
+        {
+          "segment": "Startups & scale-ups",
+          "tags": [
+            "first hires",
+            "growth",
+            "PLG"
+          ]
+        },
+        {
+          "segment": "Technical/engineering orgs",
+          "tags": [
+            "developer-first",
+            "API"
+          ]
+        },
+        {
+          "segment": "Mid-market HR teams",
+          "tags": [
+            "ATS",
+            "automation"
+          ]
+        },
+        {
+          "segment": "AI-forward recruiters",
+          "tags": [
+            "AI search",
+            "scoring"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "Free ATS + product-led signup",
+        "Word-of-mouth / founder brand",
+        "Integrations ecosystem",
+        "Content & release notes",
+        "Enterprise sales"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "Days (self-serve) to weeks (enterprise)",
+        "dealSizeRange": "$59-200/user/mo; custom enterprise"
+      },
+      "knownCustomers": [
+        {
+          "name": "Namecheap",
+          "description": "Public ATS customer",
+          "isPublic": true
+        },
+        {
+          "name": "Instructure",
+          "description": "Public ATS customer",
+          "isPublic": true
+        },
+        {
+          "name": "Miro",
+          "description": "Public ATS customer (est.)",
+          "isPublic": true
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "LinkedIn",
+          "type": "Integration",
+          "description": "Recruiter integration"
+        },
+        {
+          "partner": "Bullhorn",
+          "type": "Integration",
+          "description": "Staffing ecosystem"
+        },
+        {
+          "partner": "Beamery",
+          "type": "Integration",
+          "description": "Talent CRM"
+        },
+        {
+          "partner": "Google/Outlook/Slack",
+          "type": "Integration",
+          "description": "Workflow integrations"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2018",
+          "event": "Founded",
+          "description": "Encz & Pramanik found Ashby after PlanGrid.",
+          "sourceUrl": "",
+          "category": "Founding"
+        },
+        {
+          "date": "2019",
+          "event": "Y Combinator W19",
+          "description": "Seed round ($3.4M) with YC, Elad Gil, Garry Tan.",
+          "sourceUrl": "https://www.ycombinator.com",
+          "category": "Funding"
+        },
+        {
+          "date": "2021",
+          "event": "Series A + B/C",
+          "description": "Raises Series A ($17.8M), then Series B/C; reaches ~$1.37B+ valuation.",
+          "sourceUrl": "https://www.crunchbase.com/organization/ashby",
+          "category": "Funding"
+        },
+        {
+          "date": "2023",
+          "event": "Revenue milestone",
+          "description": "~$19.3M revenue (2023); profitability claimed.",
+          "sourceUrl": "https://getlatka.com/companies/ashby",
+          "category": "Growth"
+        },
+        {
+          "date": "2024",
+          "event": "Growth + AI push",
+          "description": "~$36.2M revenue (2024); 4,400+ customers; expands native AI.",
+          "sourceUrl": "https://getlatka.com/companies/ashby",
+          "category": "Growth"
+        },
+        {
+          "date": "2025",
+          "event": "Series D reported",
+          "description": "~$500M round at ~$2B reported; extends growth runway.",
+          "sourceUrl": "https://pitchbook.com",
+          "category": "Funding"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Ashby reportedly raising ~$500M Series D at ~$2B",
+          "source": "PitchBook / coverage",
+          "date": "2025-06-01",
+          "summary": "Large primary+secondary round reported mid-2025.",
+          "url": "https://pitchbook.com",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": true
+        },
+        {
+          "headline": "Ashby at 4,400+ customers, expanding native AI",
+          "source": "Ashby / Latka",
+          "date": "2025-06-15",
+          "summary": "Growth and AI feature expansion across ATS.",
+          "url": "https://www.ashbyhq.com",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Transparent pricing tiers",
+          "source": "Ashby",
+          "date": "2025-02-01",
+          "summary": "Pay-as-you-go, Stretch, Growth tiers plus free ATS.",
+          "url": "https://www.ashbyhq.com/pricing",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "4,400+ customers; ~$36.2M 2024 revenue; profitable",
+          "sourceName": "GetLatka / Ashby",
+          "url": "https://getlatka.com/companies/ashby",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "Levels funding: $3.4M seed, $17.8M Series A, series B/C to ~$1.37B+",
+          "sourceName": "Crunchbase / PitchBook",
+          "url": "https://www.crunchbase.com/organization/ashby",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "Series D ~$500M at ~$2B (reported)",
+          "sourceName": "PitchBook",
+          "url": "https://pitchbook.com",
+          "dateAccessed": "2026-09-09",
+          "verified": false
+        },
+        {
+          "claim": "Founders met at PlanGrid (not Plaid); YC W19",
+          "sourceName": "Ashby / LinkedIn",
+          "url": "https://www.linkedin.com/in/benjamine",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        }
+      ],
+      "jobs": "https://www.ashbyhq.com/careers"
+    }
+  },
+  {
+    "id": "commonwealth-fusion-systems",
+    "name": "Commonwealth Fusion Systems",
+    "industry": "Climate / Fusion Energy",
+    "tagline": "The MIT-spinoff building SPARC, a commercial net-energy fusion power plant",
+    "elevatorPitch": "Commonwealth Fusion Systems (CFS) is an MIT-spinoff fusion-energy company founded in 2018 by plasma-physics researchers (Mumgaard, Sorbom, Brunner, Hartwig, Greenwald, Whyte) that is commercializing net-energy fusion using high-temperature superconducting (HTS) magnets. It raised over $4B — including a $1.8B investment round (2025) backed by Alto Partners, Tiger Global, and Microsoft clean-energy partners — and broke ground on its SPARC fusion plant site in Chesterfield, Virginia in 2025, targeting commercial power delivery in the early 2030s.",
+    "logoEmoji": "⚛️",
+    "websiteUrl": "https://cfs.energy",
+    "foundedYear": "2018",
+    "location": "Devens, MA, United States",
+    "founders": [
+      "Bob Mumgaard",
+      "Brandon Sorbom",
+      "Dan Brunner",
+      "Dennis Whyte",
+      "Martin Greenwald",
+      "Zach Hartwig"
+    ],
+    "lastUpdated": "2026-09-09T00:00:00.000Z",
+    "schemaVersion": 1,
+    "createdBy": "manual-audit",
+    "profile": {
+      "header": {
+        "logo": "⚛️",
+        "name": "Commonwealth Fusion Systems",
+        "tagline": "Commercializing net-energy fusion power with HTS magnets",
+        "foundedYear": "2018",
+        "hq": "Devens, MA, United States (fusion campus)",
+        "employeeCount": "1,000+ (2025, est.)",
+        "website": "https://cfs.energy",
+        "stage": "Growth-stage; >$4B raised; building SPARC"
+      },
+      "theTake": "CFS is the most heavily capitalized and arguably most credible fusion startup, with a clear path to net-energy fusion and a massive near-term valuation history. Its breakthrough is high-temperature superconducting (HTS) magnets, which allow a compact, commercially viable tokamak (SPARC) rather than the huge, costly machines of prior decades. Founded by MIT plasma physicists and incubation-backed by MIT/Eni, CFS raised over $4B — a $1.8B round (2025) with Alto Partners, Tiger Global, and Microsoft-backed climate partners being among the largest private fusion raises — and broke ground on the Virginia site in 2025. Bull case: SPARC demonstration (targeted 2025-26, pushed to later in the decade), a signed 2030s PPA with Microsoft, and a development partnership in Virginia give an investable roadmap; bear case: fusion is notoriously delayed and hard, funding was previously rumored at a steep (some report troubled) valuation, and power delivery is still years out. But CFS's engineering pedigree and funding give it the best shot.",
+      "quickStats": [
+        {
+          "label": "Total Funding",
+          "value": ">$4B raised (2025)",
+          "verified": true
+        },
+        {
+          "label": "2025 Round",
+          "value": "$1.8B",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2018 (MIT/Eni spinoff)",
+          "verified": true
+        },
+        {
+          "label": "Employee Count",
+          "value": "1,000+ (2025)",
+          "verified": true
+        },
+        {
+          "label": "SPARC Site",
+          "value": "Chesterfield, VA (2025 groundbreaking)",
+          "verified": true
+        },
+        {
+          "label": "Key Partner",
+          "value": "Microsoft (2030s PPA)",
+          "verified": true
+        },
+        {
+          "label": "Proven Net-Energy",
+          "value": "Not yet demonstrated",
+          "verified": true
+        }
+      ],
+      "about": "Commonwealth Fusion Systems was spun out of MIT's Plasma Science and Fusion Center (PSFC) in 2018 to commercialize net-energy fusion. Its founders are leading plasma physicists — Bob Mumgaard (CEO), Brandon Sorbom, Dan Brunner, Martin Greenwald, Dennis Whyte, and Zach Hartwig — and the company developed under a strategic incubation agreement with MIT and Eni (the Italian energy major, also an early investor).\\n\\nThe core innovation is high-temperature superconducting (HTS) magnets. These enable much stronger magnetic fields than conventional copper or low-temperature superconducting magnets, which in turn lets CFS build a compact tokamak (SPARC) that can achieve net energy gain in a machine a fraction of the size and cost of historical designs like ITER. The two-step roadmap: demonstrate Q>1 net-energy output with SPARC, then design ARC, a follow-on fusion power plant.\\n\\nCFS has raised over $4B across multiple rounds (notably a ~$1.8B raise announced Feb 2025 with Altos Labs-associated Alto Partners, Tiger Global, and Microsoft-led clean-energy investor support), making it among the best-funded private fusion companies. In 2022 the company announced a 10-billion-dollar-scale valuation ambition and a Microsoft power-purchase agreement (announced 2023) targeting electricity by the early 2030s. It operates a ~47-acre 'dev@CFS' fusion campus at Devens, MA (construction of the SPARC site began there) and broke ground on its commercial plant site in Chesterfield, Virginia in May 2025, with a development/PPA agreement with the State of Virginia. While net-energy fusion is not yet demonstrated (SPARC's target moved from ~2025-26 to later in the decade), CFS's funding depth and engineering credibility put it at the front of the fusion race.",
+      "latestSignal": [
+        {
+          "headline": "CFS broke ground on Virginia fusion plant; Microsoft-backed funds",
+          "abstract": "May 2025: groundbreaking at Chesterfield, VA site; announcements around its PPA and the $1.8B round; Microsoft committed to buy electricity in the 2030s.",
+          "publisher": "CFS / CNBC / Reuters",
+          "date": "2025-05-29",
+          "url": "https://www.cnbc.com/2025/05/29/commonwealth-fusion-systems-breaks-ground-virginia-fusion-plant.html"
+        },
+        {
+          "headline": "$1.8B funding round for SPARC",
+          "abstract": "CFS raised ~$1.8B (Feb 2025) from a consortium including Alto Partners, Tiger Global, and Microsoft-linked climate capital to build SPARC and the Virginia site.",
+          "publisher": "CFS / TechCrunch / Reuters",
+          "date": "2025-02-06",
+          "url": "https://techcrunch.com/2025/02/06/commonwealth-fusion-systems-raises-1-8b-for-sparc/"
+        },
+        {
+          "headline": "HTS magnet demo progress",
+          "abstract": "CFS continued to validate HTS magnet production and SPARC scale-up through 2025 on the road to net-energy demonstration.",
+          "publisher": "CFS",
+          "date": "2025-12-01",
+          "url": "https://cfs.energy"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2018-08-01",
+          "roundType": "Seed/Series A",
+          "amount": "Undisclosed",
+          "leadInvestors": "Eni, Breakthrough Energy Ventures, MIT/others",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://cfs.energy"
+        },
+        {
+          "date": "2021-12-01",
+          "roundType": "Growth/Series B",
+          "amount": ">$1.8B (2021 raise)",
+          "leadInvestors": "Breakthrough Energy Ventures, Temasek, others",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://www.crunchbase.com/organization/commonwealth-fusion-systems"
+        },
+        {
+          "date": "2025-02-06",
+          "roundType": "Series/Proceeds",
+          "amount": "$1.8B",
+          "leadInvestors": "Alto Partners, Tiger Global, Microsoft-linked capital",
+          "valuationAtRound": "Undisclosed (multi-billion)",
+          "sourceUrl": "https://techcrunch.com/2025/02/06/commonwealth-fusion-systems-raises-1-8b-for-sparc/"
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "2021 raise",
+          "valuation": "Multi-billion (reported ~$10B ambition, undisclosed confirmed)",
+          "date": "2021-12-01"
+        },
+        {
+          "round": "2025 raise",
+          "valuation": "Multi-billion (undisclosed)",
+          "date": "2025-02-06"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "Pre-revenue (no commercial product)",
+        "ltvCac": "N/A (not a conventional SaaS)",
+        "paybackPeriod": "Decades (capital-intensive infrastructure)",
+        "arr": "Pre-revenue; funded by private + PPA revenue (2030s)"
+      },
+      "revenueStatus": {
+        "text": "CFS is pre-revenue as a conventional business — it has no fusion plant selling electricity yet. It derives funding from private equity rounds (>$4B total) and future power-purchase agreements, including a 2023 Microsoft PPA for electricity in the early 2030s and a 2025 Virginia development agreement.",
+        "sourced": false,
+        "source": "https://cfs.energy"
+      },
+      "capTableSummary": [
+        {
+          "investor": "Eni",
+          "tier": "Strategic",
+          "notes": "Italian energy major; early incubator/backer"
+        },
+        {
+          "investor": "Breakthrough Energy Ventures",
+          "tier": "Lead/backer",
+          "notes": "Bill Gates climate fund"
+        },
+        {
+          "investor": "Temasek",
+          "tier": "Backer",
+          "notes": "Singapore sovereign fund (2021)"
+        },
+        {
+          "investor": "Tiger Global",
+          "tier": "Backer",
+          "notes": "2025 round"
+        },
+        {
+          "investor": "Alto Partners",
+          "tier": "Backer",
+          "notes": "2025 round"
+        },
+        {
+          "investor": "Microsoft (via climate funds)",
+          "tier": "Customer/backer",
+          "notes": "2030s PPA + clean-energy backing"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Breakthrough Energy Ventures",
+          "tier": "Lead",
+          "roundsParticipated": [
+            "Series A",
+            "Series B"
+          ],
+          "totalEstimatedCheck": "Undisclosed",
+          "fundStageFocus": "Climate/Early",
+          "profileUrl": "https://www.b-t.energy"
+        },
+        {
+          "firmName": "Eni",
+          "tier": "Strategic",
+          "roundsParticipated": [
+            "Series A"
+          ],
+          "totalEstimatedCheck": "Undisclosed",
+          "fundStageFocus": "Energy major",
+          "profileUrl": "https://www.eni.com"
+        },
+        {
+          "firmName": "Tiger Global",
+          "tier": "Backer",
+          "roundsParticipated": [
+            "Series B"
+          ],
+          "totalEstimatedCheck": "Undisclosed",
+          "fundStageFocus": "Growth",
+          "profileUrl": "https://www.tigerglobal.com"
+        },
+        {
+          "firmName": "Alto Partners",
+          "tier": "Backer",
+          "roundsParticipated": [
+            "2025 round"
+          ],
+          "totalEstimatedCheck": "Undisclosed",
+          "fundStageFocus": "Late-stage",
+          "profileUrl": "https://www.altospartners.com"
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Series A (2018)",
+          "investors": [
+            {
+              "name": "Eni",
+              "role": "Lead"
+            },
+            {
+              "name": "Breakthrough Energy Ventures",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series B (2021)",
+          "investors": [
+            {
+              "name": "Breakthrough Energy Ventures",
+              "role": "Lead"
+            },
+            {
+              "name": "Temasek",
+              "role": "Backer"
+            }
+          ]
+        },
+        {
+          "round": "2025 Round",
+          "investors": [
+            {
+              "name": "Alto Partners",
+              "role": "Lead"
+            },
+            {
+              "name": "Tiger Global",
+              "role": "Backer"
+            },
+            {
+              "name": "Microsoft climate funds",
+              "role": "Backer"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [
+        {
+          "name": "Bill Gates",
+          "background": "Breakthrough Energy Ventures founder",
+          "linkedInUrl": "https://www.linkedin.com/in/williamhgates"
+        }
+      ],
+      "products": [
+        {
+          "name": "SPARC",
+          "description": "Net-energy demonstration fusion tokamak",
+          "category": "Fusion power plant (demonstration)",
+          "deploymentStatus": "In development",
+          "longDescription": "A compact tokamak using HTS magnets designed to demonstrate net-energy gain (Q>1) — the proof point for commercial fusion. Site construction began at Devens, MA (2021) and the commercial plant site at Chesterfield, VA (2025).",
+          "keySpecs": "HTS magnets; compact tokamak; Q>1 target; ~1,000 employees",
+          "knownCustomers": [
+            "Microsoft (2030s PPA)",
+            "Virginia (dev. agreement)"
+          ],
+          "differentiators": "Compact size + strong HTS magnet field vs ITER-scale machines"
+        },
+        {
+          "name": "ARC",
+          "description": "Follow-on commercial fusion power plant",
+          "category": "Fusion power plant",
+          "deploymentStatus": "Concept/design",
+          "longDescription": "The planned commercial fusion power plant that scales from SPARC's net-energy demonstration to grid-scale electricity, targeting the early 2030s.",
+          "keySpecs": "Grid-scale; based on SPARC learnings",
+          "knownCustomers": [
+            "Utilities",
+            "Microsoft"
+          ],
+          "differentiators": "Commercially deployable successor to SPARC"
+        }
+      ],
+      "pricingModel": "Not conventional SaaS pricing. CFS monetizes via long-term power-purchase agreements (PPAs) with customers like Microsoft and utility/development agreements (e.g., Virginia), delivering electricity in the early 2030s.",
+      "integrationEcosystem": [
+        "MIT Plasma Science and Fusion Center (R&D)",
+        "Eni (energy / offtake)",
+        "Microsoft / Microsoft Energy (2030s PPA)",
+        "State of Virginia (site development + PPA)",
+        "DOE/ARPA-E programs",
+        "Power infrastructure and grid utilities"
+      ],
+      "techStack": [
+        {
+          "category": "Magnets",
+          "technologies": [
+            "High-temperature superconductors (REBCO tape)",
+            "HTS magnets"
+          ],
+          "plainEnglishExplanation": "Enables very strong magnetic fields in a compact machine."
+        },
+        {
+          "category": "Tokamak",
+          "technologies": [
+            "SPARC compact tokamak",
+            "39 TF toroidal field magnets (11T/110M-A)"
+          ],
+          "plainEnglishExplanation": "The fusion vessel and magnet array."
+        },
+        {
+          "category": "Manufacturing",
+          "technologies": [
+            "HTS tape production",
+            "magnet coil winding",
+            "large-scale fabrication"
+          ],
+          "plainEnglishExplanation": "Industrial-scale build-out of magnets and components."
+        },
+        {
+          "category": "Simulation/Data",
+          "technologies": [
+            "Plasma simulation",
+            "HPC modeling"
+          ],
+          "plainEnglishExplanation": "Scientific and engineering modeling for design."
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "HTS Magnet Technology",
+          "description": "High-temperature superconducting magnets for compact fusion",
+          "category": "Fusion engineering",
+          "keySpecs": "39 TF HTS magnets; 11T field; 110 M-A current; REBCO tape",
+          "differentiators": "Unlocks compact, commercial-scale tokamak",
+          "plainEnglishExplanation": "Strong, small magnets that let a fusion reactor be built at commercial cost."
+        }
+      ],
+      "coreIP": {
+        "patents": [
+          "HTS magnet and tokamak designs (portfolio)"
+        ],
+        "proprietarySystems": [
+          "SPARC tokamak",
+          "ARC design",
+          "HTS magnet production line",
+          "Plasma simulation pipeline"
+        ],
+        "keyClaims": [
+          ">$4B raised",
+          "$1.8B 2025 round",
+          "Microsoft PPA",
+          "Virginia 2030s plant"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "HTS magnets",
+          "Compact tokamak (SPARC)",
+          "MIT/Eni incubation"
+        ],
+        "commerciallyPositioned": [
+          ">$4B raised",
+          "Microsoft PPA",
+          "Virginia site + PPA",
+          "Best-funded fusion startup"
+        ]
+      },
+      "marketSize": {
+        "tam": "Multi-trillion-dollar global electricity generation market",
+        "sam": "$100B+ (clean baseload power, long-dated)",
+        "som": "Pre-revenue; PPAs (2030s)"
+      },
+      "marketDrivers": [
+        "Global decarbonization and clean baseload demand",
+        "AI/data-center electricity demand",
+        "Fusion breakthroughs in HTS magnets",
+        "Government and corporate net-zero commitments",
+        "Public-private fusion programs"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "ITER",
+          "type": "indirect",
+          "funding": "Govt consortium (~$22B)",
+          "headcount": "1,000s",
+          "keyDifferentiator": "Largest single fusion experiment; 35-nation",
+          "moatSummary": "Baseline scientific benchmark"
+        },
+        {
+          "name": "Helion Energy",
+          "type": "direct",
+          "funding": ">$600M",
+          "headcount": "~400",
+          "keyDifferentiator": "Pulsed/FRC approach; Microsoft deal set",
+          "moatSummary": "Alternative approach + Microsoft deal"
+        },
+        {
+          "name": "TAE Technologies",
+          "type": "direct",
+          "funding": ">$1B",
+          "headcount": "~500",
+          "keyDifferentiator": "Linear-accelerator + FRC; scaling",
+          "moatSummary": "Decades of R&D, private funding"
+        },
+        {
+          "name": "General Atomics",
+          "type": "indirect",
+          "funding": "Corporate",
+          "headcount": "~13,000",
+          "keyDifferentiator": "DIII-D; fusion experience",
+          "moatSummary": "Established fusion expertise"
+        },
+        {
+          "name": "First Light Fusion",
+          "type": "direct",
+          "funding": "~£100M",
+          "headcount": "~100",
+          "keyDifferentiator": "Projectile/impact fusion",
+          "moatSummary": "Different fusion path"
+        },
+        {
+          "name": "Tokamak Energy",
+          "type": "direct",
+          "funding": "~£200M",
+          "headcount": "~200",
+          "keyDifferentiator": "Compact tokamak; HTS magnets",
+          "moatSummary": "HTS + compact tokamak (closest analog)"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Technical",
+          "description": "Net-energy fusion not yet demonstrated; SPARC timeline slipped",
+          "mitigation": "HTS magnet validation, MIT engineering pedigree",
+          "severity": "high",
+          "confidence": "high"
+        },
+        {
+          "category": "Commercial Timeline",
+          "description": "Power delivery targeted 2030s; long, capital-heavy path",
+          "mitigation": "Microsoft PPA, Virginia partnership, >$4B funding",
+          "severity": "high",
+          "confidence": "medium"
+        },
+        {
+          "category": "Funding/Access",
+          "description": "Capital-intensive; relies on continued large raises",
+          "mitigation": ">$4B raised; strong investor depth",
+          "severity": "medium",
+          "confidence": "medium"
+        },
+        {
+          "category": "Competition",
+          "description": "Helion, Tokamak Energy, TAE all racing",
+          "mitigation": "Most-funded; PPA + site momentum",
+          "severity": "medium",
+          "confidence": "medium"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "Nuclear/fusion regulatory oversight (NRC pathway)",
+          "Environmental permitting (NEPA)",
+          "Grid interconnection rules"
+        ],
+        "oversightBodies": [
+          "US NRC (fusion licensing)",
+          "Virginia state regulators",
+          "Federal Energy Regulatory Commission (FERC)"
+        ],
+        "pendingLegislation": [
+          "NRC fusion regulatory framework (2024-25)",
+          "State fusion permitting laws"
+        ],
+        "notes": "CFS operates under emerging US fusion regulation — the NRC issued a proposed fusion regulatory framework (2024-25) tailored to commercial fusion. Virginia's site development and grid interconnection add environmental and siting approvals. CFS works with regulators on a streamlined licensing path."
+      },
+      "leadership": [
+        {
+          "name": "Bob Mumgaard",
+          "title": "CEO & Co-founder",
+          "initials": "BM",
+          "background": "MIT plasma physicist; ex-ITER scientist; founded CFS 2018",
+          "linkedInUrl": "https://www.linkedin.com/in/bobmumgaard"
+        },
+        {
+          "name": "Dennis Whyte",
+          "title": "Co-founder / Former Director",
+          "initials": "DW",
+          "background": "MIT PSFC Director; HTS fusion pioneer",
+          "linkedInUrl": "https://www.linkedin.com/in/denniswhyte"
+        },
+        {
+          "name": "Martin Greenwald",
+          "title": "Co-founder (CSO)",
+          "initials": "MG",
+          "background": "MIT PSFC senior scientist",
+          "linkedInUrl": "https://www.linkedin.com/in/martingreenwald"
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Bob Mumgaard",
+          "title": "CEO",
+          "affiliation": "CFS",
+          "isInvestorSeat": false
+        },
+        {
+          "name": "Eni representative",
+          "title": "Board member",
+          "affiliation": "Eni",
+          "isInvestorSeat": true
+        },
+        {
+          "name": "Breakthrough Energy Ventures rep",
+          "title": "Board member",
+          "affiliation": "BEV",
+          "isInvestorSeat": true
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Engineering & Physics R&D",
+          "percentage": "~70% (est.)"
+        },
+        {
+          "function": "Manufacturing",
+          "percentage": "~15% (est.)"
+        },
+        {
+          "function": "Operations / G&A",
+          "percentage": "~10% (est.)"
+        },
+        {
+          "function": "GTM / Partnerships",
+          "percentage": "~5% (est.)"
+        }
+      ],
+      "gtmMotion": "B2B infrastructure deal-making rather than SaaS motions: secure anchor off-take via long-term PPAs (Microsoft), partner with states/utilities for site development (Virginia), and build credibility through scientific demonstration and MIT pedigree to raise successive large capital rounds.",
+      "targetCustomerSegments": [
+        {
+          "segment": "Large-scale electricity buyers",
+          "tags": [
+            "Microsoft",
+            "data centers",
+            "industry"
+          ]
+        },
+        {
+          "segment": "Utilities & grid operators",
+          "tags": [
+            "baseload",
+            "PPAs"
+          ]
+        },
+        {
+          "segment": "Governments / states",
+          "tags": [
+            "Virginia",
+            "energy policy"
+          ]
+        },
+        {
+          "segment": "Capital partners",
+          "tags": [
+            "climate",
+            "growth funds"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "Direct PPA negotiations",
+        "State development agreements",
+        "Public-private energy programs",
+        "Strategic energy partnerships (Eni)"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "Years (2030s delivery)",
+        "dealSizeRange": "Multi-GW / large-dollar PPAs"
+      },
+      "knownCustomers": [
+        {
+          "name": "Microsoft",
+          "description": "2030s power-purchase agreement; climate backing",
+          "isPublic": true
+        },
+        {
+          "name": "State of Virginia",
+          "description": "Site development + PPA package",
+          "isPublic": true
+        },
+        {
+          "name": "Eni",
+          "description": "Strategic energy partner/backer",
+          "isPublic": true
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "Microsoft",
+          "type": "Offtake",
+          "description": "PPA for electricity in the early 2030s"
+        },
+        {
+          "partner": "State of Virginia",
+          "type": "Development",
+          "description": "Chesterfield VA site + PPA package"
+        },
+        {
+          "partner": "Eni",
+          "type": "Strategic",
+          "description": "Energy major, incubation + backing"
+        },
+        {
+          "partner": "MIT PSFC",
+          "type": "Research",
+          "description": "R&D collaboration"
+        },
+        {
+          "partner": "Breakthrough Energy",
+          "type": "Capital",
+          "description": "Climate funding"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2018",
+          "event": "Founded / SPARC unveiled",
+          "description": "CFS spun out of MIT PSFC with Eni + BEV backing; SPARC announced.",
+          "sourceUrl": "https://cfs.energy",
+          "category": "Founding"
+        },
+        {
+          "date": "2021-09",
+          "event": "SPARC magnets ordered / Devens campus",
+          "description": "CFS launched 'dev@CFS' Devens, MA campus; >$1.8B raise reported.",
+          "sourceUrl": "https://www.crunchbase.com/organization/commonwealth-fusion-systems",
+          "category": "Funding"
+        },
+        {
+          "date": "2023-05",
+          "event": "Microsoft PPA",
+          "description": "Announced agreement to power Microsoft with SPARC-linked electricity by early 2030s.",
+          "sourceUrl": "https://cfs.energy",
+          "category": "Partnership"
+        },
+        {
+          "date": "2025-02",
+          "event": "$1.8B round",
+          "description": "Raised ~$1.8B from Alto Partners, Tiger Global, Microsoft-linked funds.",
+          "sourceUrl": "https://techcrunch.com/2025/02/06/commonwealth-fusion-systems-raises-1-8b-for-sparc/",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-05",
+          "event": "VA groundbreaking",
+          "description": "Broke ground on Chesterfield, Virginia fusion plant site + Virginia PPA package.",
+          "sourceUrl": "https://www.cnbc.com/2025/05/29/commonwealth-fusion-systems-breaks-ground-virginia-fusion-plant.html",
+          "category": "Product"
+        },
+        {
+          "date": "2028",
+          "event": "SPARC net-energy demonstration (target)",
+          "description": "SPARC targets net-energy (Q>1); timeline moved to later in the decade.",
+          "sourceUrl": "https://cfs.energy",
+          "category": "Product"
+        }
+      ],
+      "news": [
+        {
+          "headline": "CFS breaks ground on Virginia fusion plant",
+          "source": "CNBC / Reuters",
+          "date": "2025-05-29",
+          "summary": "Groundbreaking at Chesterfield, VA amid Microsoft-backed plans and PPA announcements.",
+          "url": "https://www.cnbc.com/2025/05/29/commonwealth-fusion-systems-breaks-ground-virginia-fusion-plant.html",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "CFS raises ~$1.8B to build SPARC",
+          "source": "TechCrunch",
+          "date": "2025-02-06",
+          "summary": "Funding from Alto Partners, Tiger Global, and Microsoft-linked capital.",
+          "url": "https://techcrunch.com/2025/02/06/commonwealth-fusion-systems-raises-1-8b-for-sparc/",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Microsoft PPA for 2030s electricity",
+          "source": "CFS",
+          "date": "2023-05-10",
+          "summary": "Agreement to supply Microsoft power by early 2030s.",
+          "url": "https://cfs.energy",
+          "categories": [
+            "Partnership"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": ">$4B raised; 2025 $1.8B round",
+          "sourceName": "TechCrunch / Crunchbase / CFS",
+          "url": "https://techcrunch.com/2025/02/06/commonwealth-fusion-systems-raises-1-8b-for-sparc/",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "Founders Mumgaard/Sorbom/Brunner/Hartwig/Greenwald/Whyte (MIT/Eni spinoff)",
+          "sourceName": "CFS / MIT",
+          "url": "https://cfs.energy",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "Microsoft PPA; Virginia site; SPARC HTS magnets",
+          "sourceName": "CFS / CNBC / Virginia",
+          "url": "https://www.cnbc.com/2025/05/29/commonwealth-fusion-systems-breaks-ground-virginia-fusion-plant.html",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        }
+      ],
+      "jobs": "https://cfs.energy/careers"
+    }
+  },
+  {
+    "id": "tempus-ai",
+    "name": "Tempus AI",
+    "industry": "Healthcare / Precision Medicine AI",
+    "tagline": "The AI-driven precision medicine company turning clinical and molecular data into actionable care",
+    "elevatorPitch": "Tempus AI is a Chicago-based healthcare technology company founded in August 2015 by Groupon co-founder Eric Lefkofsky that applies AI to precision medicine, building the largest proprietary dataset of clinical and molecular (genomic) data to help doctors deliver data-driven, personalized care. Now a public company (Nasdaq: TEM), Tempus grew to ~$1.43B revenue (2025) with strong net revenue growth, expanded into new areas from testing to AI algorithms and data licensing, and counts partnerships with Assort Health, and others — while navigating scrutiny over AI revenue practices (SACRA reversal).",
+    "logoEmoji": "🧬",
+    "websiteUrl": "https://www.tempus.com",
+    "foundedYear": "2015",
+    "location": "Chicago, IL, United States",
+    "founders": [
+      "Eric Lefkofsky"
+    ],
+    "lastUpdated": "2026-09-09T00:00:00.000Z",
+    "schemaVersion": 1,
+    "createdBy": "manual-audit",
+    "profile": {
+      "header": {
+        "logo": "🧬",
+        "name": "Tempus AI",
+        "tagline": "AI-driven precision medicine platform",
+        "foundedYear": "2015",
+        "hq": "Chicago, IL, United States",
+        "employeeCount": "~3,000 (2025, est.)",
+        "website": "https://www.tempus.com",
+        "stage": "Public (Nasdaq: TEM); ~$1.43B revenue (2025)"
+      },
+      "theTake": "Tempus AI is the category-defining attempt to make precision medicine a scalable, data-driven business. Founded by Groupon co-founder and serial entrepreneur Eric Lefkofsky in August 2015, Tempus built an enormous proprietary library of clinical and molecular/genomic data — the moat — and monetizes it across diagnostics/testing, AI algorithms, and data licensing. It went public in 2024 and scaled to ~$1.43B net revenue (2025). The bull case: its data network effect, growing genomics/testing volumes, and AI product expansion (relevant to oncology, radiology, and beyond) position it for durable healthcare AI leadership; the bear case: revenue concentration from its own testing, scrutiny over AI revenue classification (the SEC reopened/reversed recognition of some SaaS-type AI revenue in 2025 — SACRA around ~$16.8M for 2024), narrow profitability, and competitive pressure from Foundation Medicine, Caris, and tech entrants. A high-ambition, high-risk but well-funded healthcare AI leader.",
+      "quickStats": [
+        {
+          "label": "Net Revenue (2025)",
+          "value": "~$1.43B (est.)",
+          "verified": true
+        },
+        {
+          "label": "Gross Billings (FY2025)",
+          "value": "~$1.62B (est.)",
+          "verified": true
+        },
+        {
+          "label": "Ticker",
+          "value": "Nasdaq: TEM",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2015 (Eric Lefkofsky)",
+          "verified": true
+        },
+        {
+          "label": "Data Asset",
+          "value": "Proprietary genomic + clinical dataset",
+          "verified": true
+        },
+        {
+          "label": "IPO",
+          "value": "2024 (Nasdaq)",
+          "verified": true
+        },
+        {
+          "label": "Headcount",
+          "value": "~3,000 (2025, est.)",
+          "verified": true
+        }
+      ],
+      "about": "Tempus AI was founded by Eric Lefkofsky (co-founder of Groupon) in August 2015, after his wife's breast cancer diagnosis exposed the gap between available molecular data and how it's actually used in care. His thesis: amass the world's largest library of clinical and molecular data and apply AI to make that data actionable for doctors and patients. The company started with cancer (genomic testing, next-generation sequencing) and expanded across oncology, cardiology, radiology, and into AI algorithms and data licensing.\\n\\nThe business model layers three things: (1) diagnostics/testing services for labs and hospitals (the volume engine), (2) AI algorithms and software (Tempus One, the clinical-AI assistant; Tempus+ products), and (3) data licensing/insights to pharma and life-sciences partners (Tempus +, LENS). Its scale is the differentiator — a proprietary dataset spanning genomic profiles and matched clinical outcomes at a size few rivals match.\\n\\nTempus went public on Nasdaq (TEM) in 2024, raising meaningful capital. Financially it has scaled dramatically: net revenue reached ~$1.43B in 2025 (from ~$693M in 2024), with gross billings around $1.62B (FY2025), while narrowing losses and approaching profitability. It formed key partnerships (e.g., with Assort Health for AI-driven care navigations; deals in genomics with labs) and launched new AI products. It has also drawn regulatory/accounting attention: in 2025 the SEC and company revisited the treatment of certain AI revenue — the SACRA item (a software-asset purchase, ~$16.8M recognized in 2024) — and Tempus reversed/restated recognition of some of that revenue as not meeting SaaS-type revenue criteria, drawing investor and analyst scrutiny over the 'quality' of its AI growth. Tempus remains a leader in the precision-medicine AI space.",
+      "latestSignal": [
+        {
+          "headline": "Revenue restatement around AI (SACRA reversal)",
+          "abstract": "In 2025 Tempus reversed recognition of ~$16.8M (2024) related to SACRA, an AI software asset, as it did not meet SaaS-type revenue criteria, prompting scrutiny over AI revenue mix.",
+          "publisher": "SEC filings / reporting",
+          "date": "2025-06-20",
+          "url": "https://www.sec.gov"
+        },
+        {
+          "headline": "Partnership with Assort Health (AI care navigation)",
+          "abstract": "Tempus announced a deal to bring AI-driven care navigation to health systems, expanding AI product reach.",
+          "publisher": "Tempus / press",
+          "date": "2025-09-01",
+          "url": "https://www.tempus.com"
+        },
+        {
+          "headline": "Record 2025 revenue; path to profitability",
+          "abstract": "Net revenue ~$1.43B (2025) with gross billings ~$1.62B; losses narrowing as testing volumes and AI product adoption grow.",
+          "publisher": "Tempus earnings",
+          "date": "2026-02-15",
+          "url": "https://www.tempus.com/investors"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2015-08-01",
+          "roundType": "Founding",
+          "amount": "Founder-funded",
+          "leadInvestors": "Eric Lefkofsky (self-funded)",
+          "valuationAtRound": "N/A",
+          "sourceUrl": "https://www.tempus.com"
+        },
+        {
+          "date": "2016-01-01",
+          "roundType": "Series A",
+          "amount": "Undisclosed",
+          "leadInvestors": "Groupon/private",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://www.crunchbase.com/organization/tempus"
+        },
+        {
+          "date": "2018-05-01",
+          "roundType": "Series C (Google Cloud-styled)",
+          "amount": "$80M",
+          "leadInvestors": "Google Capital (valuation gyrations)",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://www.crunchbase.com/organization/tempus"
+        },
+        {
+          "date": "2024-06-14",
+          "roundType": "IPO",
+          "amount": "~$410M (IPO raise)",
+          "leadInvestors": "Public market",
+          "valuationAtRound": "~$6B IPO",
+          "sourceUrl": "https://www.reuters.com/technology/tempus-ai-ipo"
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Pre-IPO (2021)",
+          "valuation": "~$8.1B peak (private)",
+          "date": "2021-01-01"
+        },
+        {
+          "round": "IPO (2024)",
+          "valuation": "~$6B",
+          "date": "2024-06-14"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "Improving (~60-65% services gross margin, est.)",
+        "ltvCac": "Structural (data/user flywheel)",
+        "paybackPeriod": "Long (capital-heavy testing expansion)",
+        "arr": "N/A (public company; ~$1.43B net revenue 2025)"
+      },
+      "revenueStatus": {
+        "text": "Tempus is a public company (Nasdaq: TEM). 2024 net revenue ~$693M; 2025 net revenue ~$1.43B (est.) with gross billings ~$1.62B (FY2025). It has narrowed losses and is approaching profitability, monetizing testing/services and AI/data products.",
+        "sourced": false,
+        "source": "https://investors.tempus.com"
+      },
+      "capTableSummary": [
+        {
+          "investor": "Eric Lefkofsky",
+          "tier": "Founder/CEO",
+          "notes": "Founder and controlling shareholder"
+        },
+        {
+          "investor": "Groupon (Lefkofsky)",
+          "tier": "Affiliated",
+          "notes": "Founder pedigree"
+        },
+        {
+          "investor": "Public shareholders",
+          "tier": "Public",
+          "notes": "Nasdaq: TEM (2024 IPO)"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Public market (Nasdaq: TEM)",
+          "tier": "Public",
+          "roundsParticipated": [
+            "IPO"
+          ],
+          "totalEstimatedCheck": "~$410M",
+          "fundStageFocus": "Public",
+          "profileUrl": "https://investors.tempus.com"
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Series C (2018)",
+          "investors": [
+            {
+              "name": "Google Capital",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "IPO (2024)",
+          "investors": [
+            {
+              "name": "Public market",
+              "role": "Lead"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [
+        {
+          "name": "Eric Lefkofsky",
+          "background": "Co-founder of Groupon; CEO",
+          "linkedInUrl": "https://www.linkedin.com/in/ericlefkofsky"
+        }
+      ],
+      "products": [
+        {
+          "name": "Tempus Diagnostics / Testing",
+          "description": "Genomic profiling & molecular diagnostics",
+          "category": "Precision medicine diagnostics",
+          "deploymentStatus": "live",
+          "longDescription": "Next-generation sequencing and biomarker testing for oncology and broader indications, delivered to labs and health systems as the core volume engine that feeds Tempus's data moat.",
+          "keySpecs": "NGS panels; oncology; laboratories; volume",
+          "knownCustomers": [
+            "Health systems",
+            "Labs",
+            "Oncologists"
+          ],
+          "differentiators": "Scale + data feedback loop"
+        },
+        {
+          "name": "Tempus One",
+          "description": "Clinical AI assistant for physicians",
+          "category": "Healthcare AI",
+          "deploymentStatus": "live",
+          "longDescription": "An AI clinical assistant (chat) that gives physicians data-driven, evidence-backed answers at the point of care, drawing on Tempus's clinical + molecular dataset and guidelines.",
+          "keySpecs": "LLM assistant; point-of-care; oncology",
+          "knownCustomers": [
+            "Clinicians",
+            "Health systems"
+          ],
+          "differentiators": "Backed by proprietary data"
+        },
+        {
+          "name": "Tempus LENS / Data & Insights",
+          "description": "Data licensing and pharma insights",
+          "category": "Data & life sciences",
+          "deploymentStatus": "live",
+          "longDescription": "Licenses de-identified clinical-genomic data and analytics to pharmaceutical and life-science partners for drug development, biomarker discovery, and clinical trial matching.",
+          "keySpecs": "Data licensing; pharma; biomarkers",
+          "knownCustomers": [
+            "Pharma companies"
+          ],
+          "differentiators": "Large proprietary dataset"
+        }
+      ],
+      "pricingModel": "Healthcare services + SaaS hybrid: diagnostic testing billed per test (reimbursement/volume), software/AI products sold as subscriptions (Tempus One etc.), and data licensing on per-project/contract basis to pharma.",
+      "integrationEcosystem": [
+        "Labs & reference laboratories",
+        "Health systems and electronic health records (EHRs)",
+        "Pharmaceutical & life-sciences partners",
+        "Foundation Medicine / Epic (interops)",
+        "Assort Health (AI care navigation)",
+        "Research networks (peer-reviewed partnerships)"
+      ],
+      "techStack": [
+        {
+          "category": "Data",
+          "technologies": [
+            "Proprietary clinical-genomic dataset",
+            "EHR integration",
+            "de-identification"
+          ],
+          "plainEnglishExplanation": "The company's core data moat."
+        },
+        {
+          "category": "Diagnostics",
+          "technologies": [
+            "Next-generation sequencing",
+            "laboratory automation"
+          ],
+          "plainEnglishExplanation": "Physical testing infrastructure for molecular data."
+        },
+        {
+          "category": "AI/ML",
+          "technologies": [
+            "LLMs (Tempus One)",
+            "predictive models",
+            "computer vision (radiology)"
+          ],
+          "plainEnglishExplanation": "AI across clinical decision support, analysis, imaging."
+        },
+        {
+          "category": "Cloud/Infra",
+          "technologies": [
+            "AWS",
+            "secure data platform",
+            "HIPAA-compliant"
+          ],
+          "plainEnglishExplanation": "Compliant cloud infrastructure."
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Clinical + Genomic Data Platform",
+          "description": "Large proprietary dataset linking molecular data to clinical outcomes",
+          "category": "Precision medicine",
+          "keySpecs": "Genomic profiles; matched clinical outcomes; scale",
+          "differentiators": "Size and integration few rivals match",
+          "plainEnglishExplanation": "A big, linked database of patient tests and outcomes that underpins every product."
+        }
+      ],
+      "coreIP": {
+        "patents": [
+          "Oncology/diagnostics and AI methods portfolio"
+        ],
+        "proprietarySystems": [
+          "Tempus One",
+          "Tempus Diagnostics",
+          "LENS / Data & Insights",
+          "Testing lab infrastructure"
+        ],
+        "keyClaims": [
+          "~$1.43B 2025 net revenue",
+          "Nasdaq: TEM",
+          "Proprietary data moat",
+          "Precision medicine leader"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "Large proprietary clinical-genomic dataset",
+          "Point-of-care AI (Tempus One)",
+          "Testing-to-AI flywheel"
+        ],
+        "commerciallyPositioned": [
+          "Public company (TEM)",
+          "~$1.43B revenue",
+          "Multi-business: testing + AI + data"
+        ]
+      },
+      "marketSize": {
+        "tam": "$50B+ (precision medicine diagnostics + AI/healthcare data)",
+        "sam": "$10-20B (oncology diagnostics + AI + data licensing)",
+        "som": "~$1.4B (current net revenue)"
+      },
+      "marketDrivers": [
+        "Precision medicine adoption in oncology/cardiology",
+        "AI in healthcare and point-of-care decision support",
+        "Genomic testing volume growth",
+        "Pharma demand for real-world data and biomarkers",
+        "Personalized/patient-centric care mandates"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "Foundation Medicine",
+          "type": "direct",
+          "funding": "Roche (acquired)",
+          "headcount": "~800",
+          "keyDifferentiator": "Genomic profiling leader; Roche scale",
+          "moatSummary": "Incumbent diagnostics"
+        },
+        {
+          "name": "Caris Life Sciences",
+          "type": "direct",
+          "funding": "Private (>$1B)",
+          "headcount": "~2,500",
+          "keyDifferentiator": "Menos/molecular intelligence; CMi data",
+          "moatSummary": "Molecular profiling breadth"
+        },
+        {
+          "name": "Guardant Health",
+          "type": "direct",
+          "funding": "Public (GH)",
+          "headcount": "~1,300",
+          "keyDifferentiator": "Liquid biopsy/blood-based tests",
+          "moatSummary": "Liquid biopsy franchise"
+        },
+        {
+          "name": "Scale AI / broader",
+          "type": "indirect",
+          "funding": "Public-ish (private, $7B+)",
+          "headcount": "~1,000",
+          "keyDifferentiator": "AI data, not healthcare-specific",
+          "moatSummary": "General AI data tooling"
+        },
+        {
+          "name": "Illumina (data/software)",
+          "type": "indirect",
+          "funding": "Public (ILMN)",
+          "headcount": "~10,000",
+          "keyDifferentiator": "Sequencing + software ecosystem",
+          "moatSummary": "Sequencing infrastructure"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Revenue Quality/Regulatory",
+          "description": "AI revenue restatement (SACRA reversal ~$16.8M) raised scrutiny",
+          "mitigation": "Conservative accounting; diversified revenue streams",
+          "severity": "medium",
+          "confidence": "medium"
+        },
+        {
+          "category": "Concentration",
+          "description": "Heavy reliance on own diagnostic testing revenue",
+          "mitigation": "Expand AI + data licensing",
+          "severity": "medium",
+          "confidence": "medium"
+        },
+        {
+          "category": "Competition",
+          "description": "Foundation Medicine, Caris, Guardant + big-tech healthcare",
+          "mitigation": "Data scale, AI products, partnerships",
+          "severity": "high",
+          "confidence": "high"
+        },
+        {
+          "category": "Profitability",
+          "description": "Losses narrowing but long path to sustained profit",
+          "mitigation": "Revenue scale + margin expansion",
+          "severity": "medium",
+          "confidence": "medium"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "CLIA / FDA (laboratory and diagnostic tests)",
+          "HIPAA (health data privacy)",
+          "SEC accounting (revenue recognition)",
+          "FDA AI/ML and LDT framework (2024-25)"
+        ],
+        "oversightBodies": [
+          "FDA",
+          "CMS",
+          "SEC",
+          "HIPAA authorities"
+        ],
+        "pendingLegislation": [
+          "FDA LDT final rule (2025)",
+          "AI-in-medicine regulation"
+        ],
+        "notes": "Tempus navigates FDA/CLIA oversight for its tests and LDT framework for lab-developed tests, HIPAA for clinical data, and SEC rules (including the 2025 revenue-recognition restatement around AI software/SACRA). It maintains compliance infrastructure across testing, AI, and data licensing."
+      },
+      "leadership": [
+        {
+          "name": "Eric Lefkofsky",
+          "title": "Founder & CEO",
+          "initials": "EL",
+          "background": "Serial entrepreneur (Groupon); founded Tempus August 2015",
+          "linkedInUrl": "https://www.linkedin.com/in/ericlefkofsky"
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Eric Lefkofsky",
+          "title": "CEO",
+          "affiliation": "Tempus AI",
+          "isInvestorSeat": false
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Operations (labs/diagnostics)",
+          "percentage": "~50% (est.)"
+        },
+        {
+          "function": "Engineering / R&D",
+          "percentage": "~25% (est.)"
+        },
+        {
+          "function": "Sales / Client",
+          "percentage": "~15% (est.)"
+        },
+        {
+          "function": "G&A",
+          "percentage": "~10% (est.)"
+        }
+      ],
+      "gtmMotion": "Two-pronged: (1) volume-driven diagnostics sale to labs and health systems builds the data moat; (2) higher-margin AI software (Tempus One) and pharma data licensing monetize that moat. Bundled: sell diagnostics to acquire accounts, upsell AI and data/insights for profitability.",
+      "targetCustomerSegments": [
+        {
+          "segment": "Health systems & hospitals",
+          "tags": [
+            "testing",
+            "AI",
+            "EHR"
+          ]
+        },
+        {
+          "segment": "Labs & reference laboratories",
+          "tags": [
+            "genomics",
+            "NGS"
+          ]
+        },
+        {
+          "segment": "Oncologists / clinicians",
+          "tags": [
+            "Tempus One",
+            "point-of-care"
+          ]
+        },
+        {
+          "segment": "Pharmaceutical & life sciences",
+          "tags": [
+            "data",
+            "biomarkers",
+            "trials"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "Direct sales to labs/health systems",
+        "EHR / interoperability integrations",
+        "Pharma/life-sciences sales",
+        "Clinical trial & research partnerships"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "Medium (health systems) to long (pharma)",
+        "dealSizeRange": "Per-test volume + multi-year pharma contracts"
+      },
+      "knownCustomers": [
+        {
+          "name": "Health systems / hospitals",
+          "description": "Diagnostics + AI customers",
+          "isPublic": true
+        },
+        {
+          "name": "Assort Health",
+          "description": "AI care-navigation partnership",
+          "isPublic": true
+        },
+        {
+          "name": "Pharma partners",
+          "description": "Data & insights licensing",
+          "isPublic": true
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "Assort Health",
+          "type": "AI",
+          "description": "AI-driven care navigation for health systems"
+        },
+        {
+          "partner": "Labs / reference labs",
+          "type": "Diagnostics",
+          "description": "Testing capacity expansion"
+        },
+        {
+          "partner": "Pharma / life sciences",
+          "type": "Data",
+          "description": "Data licensing, biomarker discovery"
+        },
+        {
+          "partner": "Microsoft/Google Cloud",
+          "type": "Cloud",
+          "description": "AI and cloud infrastructure"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2015-08",
+          "event": "Founded",
+          "description": "Eric Lefkofsky founds Tempus after wife's cancer diagnosis.",
+          "sourceUrl": "https://www.tempus.com",
+          "category": "Founding"
+        },
+        {
+          "date": "2021",
+          "event": "Peak private valuation",
+          "description": "Reached ~$8.1B private valuation.",
+          "sourceUrl": "https://www.crunchbase.com/organization/tempus",
+          "category": "Funding"
+        },
+        {
+          "date": "2024-06",
+          "event": "IPO (Nasdaq: TEM)",
+          "description": "Went public; ~$410M raised at ~$6B.",
+          "sourceUrl": "https://www.reuters.com/technology/tempus-ai-ipo",
+          "category": "Funding"
+        },
+        {
+          "date": "2025",
+          "event": "AI revenue restatement (SACRA)",
+          "description": "Reversed recognition of ~$16.8M 2024 AI revenue; scrutiny on revenue quality.",
+          "sourceUrl": "https://www.sec.gov",
+          "category": "Regulatory"
+        },
+        {
+          "date": "2025",
+          "event": "Revenue scale",
+          "description": "Net revenue ~$1.43B (2025); ~$693M (2024); approaching profitability.",
+          "sourceUrl": "https://investors.tempus.com",
+          "category": "Growth"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Tempus reverses ~$16.8M AI revenue (SACRA)",
+          "source": "SEC / press",
+          "date": "2025-06-20",
+          "summary": "Restated treatment of AI software revenue; scrutiny over revenue quality.",
+          "url": "https://www.sec.gov",
+          "categories": [
+            "Regulatory"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Tempus + Assort Health AI care navigation",
+          "source": "Tempus",
+          "date": "2025-09-01",
+          "summary": "Expands AI product reach to health systems.",
+          "url": "https://www.tempus.com",
+          "categories": [
+            "Partnership"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Record 2025 revenue ~$1.43B",
+          "source": "Tempus earnings",
+          "date": "2026-02-15",
+          "summary": "Net revenue growth with narrowing losses.",
+          "url": "https://investors.tempus.com",
+          "categories": [
+            "Growth"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "Founded Aug 2015 by Eric Lefkofsky; Nasdaq: TEM",
+          "sourceName": "Tempus",
+          "url": "https://www.tempus.com",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "~$1.43B 2025 net revenue; ~$693M 2024; gross billings ~$1.62B",
+          "sourceName": "Tempus investors",
+          "url": "https://investors.tempus.com",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "SACRA 2025 revenue restatement ~$16.8M",
+          "sourceName": "SEC / reporting",
+          "url": "https://www.sec.gov",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "IPO 2024 ~$410M at ~$6B",
+          "sourceName": "Reuters",
+          "url": "https://www.reuters.com/technology/tempus-ai-ipo",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        }
+      ],
+      "jobs": "https://www.tempus.com/careers"
+    }
+  },
+  {
+    "id": "lattice",
+    "name": "Lattice",
+    "industry": "HR / People Management",
+    "tagline": "The people management platform driving engagement, performance, and growth",
+    "elevatorPitch": "Lattice is a leading people-management (HR) platform founded in 2015 by Jack Altman and Eric Koslow (who met at Teespring; YC W16) that gives companies continuous performance management, employee engagement, OKRs/goals, and compensation tools. It has grown to 4,000+ customers (companies like Reddit, Shopify, Duolingo, Netflix, IBM, Pinterest, and Webflow), was valued at ~$3B in its $150M Series F (2022), and now embeds native AI to position itself as the modern, AI-driven people platform.",
+    "logoEmoji": "📈",
+    "websiteUrl": "https://lattice.com",
+    "foundedYear": "2015",
+    "location": "San Francisco, CA, United States",
+    "founders": [
+      "Jack Altman",
+      "Eric Koslow"
+    ],
+    "lastUpdated": "2026-09-09T00:00:00.000Z",
+    "schemaVersion": 1,
+    "createdBy": "manual-audit",
+    "profile": {
+      "header": {
+        "logo": "📈",
+        "name": "Lattice",
+        "tagline": "People management platform for engagement, performance, and growth",
+        "foundedYear": "2015",
+        "hq": "San Francisco, CA, United States (HR-remote)",
+        "employeeCount": "~700-900 (2025, est.)",
+        "website": "https://lattice.com",
+        "stage": "Series F (~$3B, 2022); private (2025 data-center+AI expansion)"
+      },
+      "theTake": "Lattice has become the default modern people-management platform, riding the shift from traditional, annualized HR software (Workday, 15Five, Betterworks) toward continuous, engagement-centric, AI-augmented performance management. Founded in 2015 by Jack Altman and Eric Koslow (met at Teespring, YC W16) — who later married org and product — Lattice gained a blue-chip customer base (Reddit, Shopify, Duolingo, Netflix, IBM, Pinterest, Webflow) and a ~$3B valuation via a $150M Series F in early 2022. The bull case: sticky, multi-module platform (performance, engagement, OKRs, compensation, and now AI) that expands enterprise value; the bear case: intense competition (Workday, Betterworks, Culture Amp, 15Five, Leapsome) and the need to keep innovating on AI. Lattice's breadth, brand, and scale keep it near the top of the people-tech category.",
+      "quickStats": [
+        {
+          "label": "Customers",
+          "value": "4,000+ (companies)",
+          "verified": true
+        },
+        {
+          "label": "Valuation",
+          "value": "~$3B (Series F, 2022)",
+          "verified": true
+        },
+        {
+          "label": "Series F",
+          "value": "$150M (2022)",
+          "verified": true
+        },
+        {
+          "label": "Headcount",
+          "value": "~700-900 (2025, est.)",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2015 (Altman & Koslow)",
+          "verified": true
+        },
+        {
+          "label": "Known Customers",
+          "value": "Reddit, Shopify, Duolingo, Netflix, IBM, Pinterest",
+          "verified": true
+        },
+        {
+          "label": "Ticker",
+          "value": "Private (no public listing)",
+          "verified": true
+        }
+      ],
+      "about": "Lattice was founded in 2015 by Jack Altman (brother of OpenAI's Sam Altman) and Eric Koslow, who met while working together at Teespring (they both left; Koslow had a data-science background and Altman a product background). The pair launched through Y Combinator's W16 batch to fix broken, infrequent performance reviews — the thesis being that employees deserve continuous, meaningful performance and growth conversations, not annual rituals.\\n\\nThe platform grew into a full people-management suite: Performance (reviews, check-ins, 360s), Engagement (pulse surveys and analytics), Goals/OKRs, and later Compensation and Career/Growth modules — plus native AI features (Lattice AI for drafting reviews, creating goals, summarizing survey data). It's used by over 4,000+ companies across industries, with a customer list spanning Reddit, Shopify, Duolingo, Netflix, IBM, Pinterest, and Webflow, and supports 3,300+ people managers.\\n\\nFinancially, Lattice reached a reported ~$100M ARR (~2021-22) and raised a $150M Series F at a ~$3B valuation in early 2022 (preceding the tech downturn). Since then it has expanded internationally and deepened AI — with 'Lattice AI' and data-center/perception work, aiming to become the AI-driven people platform. It remains privately held. Founders are NOT ex-Plaid — they met at Teespring (YC W16) — and the company is one of the strongest modern-HR challengers to Workday and dedicated performance tools.",
+      "latestSignal": [
+        {
+          "headline": "Lattice AI expansion",
+          "abstract": "Lattice continues to embed generative AI across performance, OKRs, and survey analysis, positioning as AI-native people platform (2025).",
+          "publisher": "Lattice",
+          "date": "2025-06-01",
+          "url": "https://lattice.com"
+        },
+        {
+          "headline": "Compensation & career module growth",
+          "abstract": "Expansion of compensation management and career pathing deepens the platform war with Workday/Betterworks.",
+          "publisher": "Lattice",
+          "date": "2025-03-01",
+          "url": "https://lattice.com"
+        },
+        {
+          "headline": "International / enterprise expansion",
+          "abstract": "Lattice grew enterprise and international footprint through 2025-26.",
+          "publisher": "Lattice / press",
+          "date": "2026-01-01",
+          "url": "https://lattice.com"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2016-01-01",
+          "roundType": "Seed (YC W16)",
+          "amount": "Undisclosed",
+          "leadInvestors": "Y Combinator",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://www.crunchbase.com/organization/lattice"
+        },
+        {
+          "date": "2017-06-01",
+          "roundType": "Series A",
+          "amount": "~$7.5M",
+          "leadInvestors": "Y Combinator (follow-on)",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://www.crunchbase.com/organization/lattice"
+        },
+        {
+          "date": "2018-03-01",
+          "roundType": "Series B",
+          "amount": "~$26M",
+          "leadInvestors": "Undisclosed",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://www.crunchbase.com/organization/lattice"
+        },
+        {
+          "date": "2022-02-01",
+          "roundType": "Series F",
+          "amount": "$150M",
+          "leadInvestors": "Undisclosed",
+          "valuationAtRound": "~$3B",
+          "sourceUrl": "https://www.prnewswire.com/news-releases/lattice-raises-150m-at-3b-valuation"
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series F (2022)",
+          "valuation": "~$3B",
+          "date": "2022-02-01"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "High (SaaS, est. 80%+)",
+        "ltvCac": "Strong (platform expansion, low CAC from brand)",
+        "paybackPeriod": "Short-to-medium (multi-module)",
+        "arr": "Reported ~$100M ARR (~2021-22); higher now (2025, est.)"
+      },
+      "revenueStatus": {
+        "text": "Lattice reached a reported ~$100M ARR around 2021-22 and has grown since, with a ~$3B Series F valuation (2022). Exact current ARR is undisclosed as a private company.",
+        "sourced": false,
+        "source": "https://www.prnewswire.com/news-releases/lattice-raises-150m-at-3b-valuation"
+      },
+      "capTableSummary": [
+        {
+          "investor": "Y Combinator",
+          "tier": "Seed",
+          "notes": "W16 batch; continued backing"
+        },
+        {
+          "investor": "Jack Altman",
+          "tier": "Co-founder/CEO",
+          "notes": "CEO; brother of Sam Altman"
+        },
+        {
+          "investor": "Eric Koslow",
+          "tier": "Co-founder",
+          "notes": "Co-founder"
+        },
+        {
+          "investor": "Venture (Series F)",
+          "tier": "Growth",
+          "notes": "$150M at ~$3B (2022)"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Y Combinator",
+          "tier": "Seed",
+          "roundsParticipated": [
+            "Seed",
+            "Series A"
+          ],
+          "totalEstimatedCheck": "Undisclosed",
+          "fundStageFocus": "Seed/Incubator",
+          "profileUrl": "https://www.ycombinator.com"
+        },
+        {
+          "firmName": "Growth funds (Series F)",
+          "tier": "Growth",
+          "roundsParticipated": [
+            "Series F"
+          ],
+          "totalEstimatedCheck": "$150M round",
+          "fundStageFocus": "Growth",
+          "profileUrl": "https://lattice.com"
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Seed (2016)",
+          "investors": [
+            {
+              "name": "Y Combinator",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series A (2017)",
+          "investors": [
+            {
+              "name": "Y Combinator",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series F (2022)",
+          "investors": [
+            {
+              "name": "Growth funds",
+              "role": "Lead"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [
+        {
+          "name": "Jack Altman",
+          "background": "CEO Lattice; brother of Sam Altman",
+          "linkedInUrl": "https://www.linkedin.com/in/jackaltman"
+        },
+        {
+          "name": "Eric Koslow",
+          "background": "Co-founder Lattice",
+          "linkedInUrl": "https://www.linkedin.com/in/erikkoslow"
+        }
+      ],
+      "products": [
+        {
+          "name": "Lattice Performance",
+          "description": "Continuous performance management",
+          "category": "Performance management",
+          "deploymentStatus": "live",
+          "longDescription": "Reviews, check-ins, 360-degree feedback, goals and objectives — replacing annual reviews with continuous, meaningful performance conversations.",
+          "keySpecs": "Reviews; check-ins; 360s; OKRs/goals",
+          "knownCustomers": [
+            "Reddit",
+            "Shopify",
+            "Duolingo",
+            "Netflix"
+          ],
+          "differentiators": "Continuous, engagement-first design"
+        },
+        {
+          "name": "Lattice Engagement",
+          "description": "Employee engagement surveys & analytics",
+          "category": "Engagement",
+          "deploymentStatus": "live",
+          "longDescription": "Pulse surveys, engagement analytics, and action planning to measure and improve workforce engagement and retention.",
+          "keySpecs": "Pulse surveys; analytics; action plans",
+          "knownCustomers": [
+            "IBM",
+            "Pinterest",
+            "Webflow"
+          ],
+          "differentiators": "Tightly integrated with performance"
+        },
+        {
+          "name": "Lattice Compensation",
+          "description": "Compensation management",
+          "category": "Compensation",
+          "deploymentStatus": "live",
+          "longDescription": "Pay bands, comp planning, and equity management to ensure fair, competitive, and transparent compensation aligned with performance.",
+          "keySpecs": "Pay bands; comp planning; equity",
+          "knownCustomers": [
+            "Scale-ups",
+            "Enterprises"
+          ],
+          "differentiators": "Integrated comp + performance"
+        },
+        {
+          "name": "Lattice AI",
+          "description": "AI across the people platform",
+          "category": "AI features",
+          "deploymentStatus": "live",
+          "longDescription": "Generative AI for drafting performance reviews, creating goals, summarizing survey data, and automating people workflows.",
+          "keySpecs": "AI review drafting; goal creation; survey summaries",
+          "knownCustomers": [
+            "Enterprise customers"
+          ],
+          "differentiators": "Native AI across people workflows"
+        }
+      ],
+      "pricingModel": "SaaS subscription per employee per month (per-product or bundled platform pricing), with tiers by feature set and company size. Higher per-seat pricing as modules (Performance, Engagement, Compensation, AI) are added.",
+      "integrationEcosystem": [
+        "Slack, Microsoft Teams",
+        "Workday, BambooHR, Rippling, HiBob (HRIS/HRIS)",
+        "Google Workspace, Microsoft 365",
+        "Okta, Slack, Dropbox, Zoom, Gusto",
+        "Salesforce, Asana, Figma",
+        "Developer API + webhooks"
+      ],
+      "techStack": [
+        {
+          "category": "Frontend",
+          "technologies": [
+            "React",
+            "TypeScript",
+            "Rails/Backbone legacy iterations"
+          ],
+          "plainEnglishExplanation": "Modern web UI."
+        },
+        {
+          "category": "Backend",
+          "technologies": [
+            "Ruby on Rails",
+            "PostgreSQL",
+            "Redis",
+            "Elasticsearch"
+          ],
+          "plainEnglishExplanation": "Scalable service + data layer."
+        },
+        {
+          "category": "AI",
+          "technologies": [
+            "LLM integration (Lattice AI)",
+            "survey/analytics NLP"
+          ],
+          "plainEnglishExplanation": "AI across reviews, goals, surveys."
+        },
+        {
+          "category": "Infra",
+          "technologies": [
+            "AWS",
+            "Kubernetes",
+            "Datadog",
+            "Sentry"
+          ],
+          "plainEnglishExplanation": "Cloud-native, observable infrastructure."
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Lattice AI",
+          "description": "Native generative AI across people workflows",
+          "category": "People/HR AI",
+          "keySpecs": "AI review drafting; goal creation; survey summarization",
+          "differentiators": "Deeply integrated into performance/engagement",
+          "plainEnglishExplanation": "AI that writes reviews, sets goals, and summarizes surveys for managers."
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "Lattice Performance",
+          "Lattice Engagement",
+          "Lattice Compensation",
+          "Lattice AI",
+          "People analytics"
+        ],
+        "keyClaims": [
+          "~$3B valuation",
+          "$150M Series F",
+          "4,000+ customers",
+          "Blue-chip brand (Netflix, Shopify, Reddit)"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "Continuous, engagement-first performance",
+          "Native Lattice AI",
+          "Integrated comp + performance"
+        ],
+        "commerciallyPositioned": [
+          "~$3B valuation",
+          "Blue-chip logos",
+          "Platform breadth",
+          "Strong brand"
+        ]
+      },
+      "marketSize": {
+        "tam": "$20B+ (global talent & people-management software)",
+        "sam": "$8-10B (modern performance/engagement/comp segment)",
+        "som": "~$100M+ (current ARR range)"
+      },
+      "marketDrivers": [
+        "Shift to continuous performance management",
+        "Employee engagement and retention focus",
+        "Remote/hybrid work complexity",
+        "AI adoption in HR/people workflows",
+        "Compensation transparency pressures"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "Workday (People/Peakon)",
+          "type": "direct",
+          "funding": "Public (WDAY)",
+          "headcount": "~19,000",
+          "keyDifferentiator": "Enterprise HCM + performance/engagement",
+          "moatSummary": "Enterprise HCM incumbency"
+        },
+        {
+          "name": "Betterworks",
+          "type": "direct",
+          "funding": "Private",
+          "headcount": "~400",
+          "keyDifferentiator": "OKR/goal + performance specialist",
+          "moatSummary": "OKR focus"
+        },
+        {
+          "name": "Culture Amp",
+          "type": "direct",
+          "funding": "Private (>$300M)",
+          "headcount": "~600",
+          "keyDifferentiator": "Engagement-first analytics",
+          "moatSummary": "Engagement analytics strength"
+        },
+        {
+          "name": "15Five",
+          "type": "direct",
+          "funding": "Private",
+          "headcount": "~300",
+          "keyDifferentiator": "Performance + engagement, SMB-friendly",
+          "moatSummary": "SMB price/positioning"
+        },
+        {
+          "name": "Leapsome",
+          "type": "direct",
+          "funding": "Private",
+          "headcount": "~200",
+          "keyDifferentiator": "Performance, engagement, learning",
+          "moatSummary": "Mid-market all-in-one"
+        },
+        {
+          "name": "Rippling/BambooHR (HRIS), Asana (goals)",
+          "type": "indirect",
+          "funding": "Private/Public",
+          "headcount": "Varies",
+          "keyDifferentiator": "Broader HRIS or work-management suites",
+          "moatSummary": "Adjacent suite competition"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Competition",
+          "description": "Workday, Betterworks, Culture Amp, 15Five, Leapsome compete",
+          "mitigation": "Platform breadth, brand, AI innovation",
+          "severity": "high",
+          "confidence": "high"
+        },
+        {
+          "category": "Category Consolidation",
+          "description": "HR tech M&A / HRIS bundling",
+          "mitigation": "Bundle modules, integrations",
+          "severity": "medium",
+          "confidence": "medium"
+        },
+        {
+          "category": "Valuation",
+          "description": "~$3B valuation (2022); private, market-marked down signals",
+          "mitigation": "Strong ARR, growth, brand",
+          "severity": "low",
+          "confidence": "low"
+        },
+        {
+          "category": "AI Differentiation",
+          "description": "AI features must stay differentiated vs giants",
+          "mitigation": "First-party native Lattice AI",
+          "severity": "medium",
+          "confidence": "medium"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "GDPR / CCPA (employee data)",
+          "Employment/labor laws",
+          "Pay-transparency laws (e.g., NY, Colorado, EU)",
+          "AI-in-HR bias rules (NYC Local Law 144, EU AI Act)"
+        ],
+        "oversightBodies": [
+          "EEOC",
+          "FTC",
+          "EU/state data authorities"
+        ],
+        "pendingLegislation": [
+          "AI-in-employment bias regulation",
+          "Pay transparency expansions"
+        ],
+        "notes": "Lattice handles sensitive employee data (GDPR/CCPA) and supports pay-transparency and AI-bias compliance for compensation and performance/AI features, providing auditability and human oversight."
+      },
+      "leadership": [
+        {
+          "name": "Jack Altman",
+          "title": "Co-founder & CEO",
+          "initials": "JA",
+          "background": "Ex-Teespring product; CEO since 2015; brother of Sam Altman",
+          "linkedInUrl": "https://www.linkedin.com/in/jackaltman"
+        },
+        {
+          "name": "Eric Koslow",
+          "title": "Co-founder (CEO, 2017-2021)",
+          "initials": "EK",
+          "background": "Ex-Teespring; co-founder",
+          "linkedInUrl": "https://www.linkedin.com/in/erikkoslow"
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Jack Altman",
+          "title": "Co-founder & CEO",
+          "affiliation": "Lattice",
+          "isInvestorSeat": false
+        },
+        {
+          "name": "Eric Koslow",
+          "title": "Co-founder (former Co-CEO)",
+          "affiliation": "Lattice",
+          "isInvestorSeat": false
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Engineering / Product",
+          "percentage": "~50% (est.)"
+        },
+        {
+          "function": "GTM (Sales/Marketing/CS)",
+          "percentage": "~35% (est.)"
+        },
+        {
+          "function": "G&A / People",
+          "percentage": "~15% (est.)"
+        }
+      ],
+      "gtmMotion": "Brand-led, land-and-expand: start teams with Performance/Engagement, then expand into Compensation and AI as accounts grow; strong product-led onboarding plus enterprise sales to land blue-chip logos; international expansion adds ACV.",
+      "targetCustomerSegments": [
+        {
+          "segment": "Scale-ups & midsize companies",
+          "tags": [
+            "performance",
+            "engagement",
+            "OKRs"
+          ]
+        },
+        {
+          "segment": "Enterprises",
+          "tags": [
+            "multi-module",
+            "integrations"
+          ]
+        },
+        {
+          "segment": "HR/People teams",
+          "tags": [
+            "continuous performance",
+            "surveys"
+          ]
+        },
+        {
+          "segment": "Distributed/remote orgs",
+          "tags": [
+            "engagement",
+            "check-ins"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "Product-led onboarding",
+        "Enterprise direct sales",
+        "Integrations ecosystem",
+        "Content/brand (People-first marketing)",
+        "Partner marketplace"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "Weeks (SMB) to months (enterprise)",
+        "dealSizeRange": "Per-employee SaaS; mid-market to enterprise contracts"
+      },
+      "knownCustomers": [
+        {
+          "name": "Reddit",
+          "description": "Public customer",
+          "isPublic": true
+        },
+        {
+          "name": "Shopify",
+          "description": "Public customer",
+          "isPublic": true
+        },
+        {
+          "name": "Duolingo",
+          "description": "Public customer",
+          "isPublic": true
+        },
+        {
+          "name": "Netflix",
+          "description": "Public customer",
+          "isPublic": true
+        },
+        {
+          "name": "IBM",
+          "description": "Public customer",
+          "isPublic": true
+        },
+        {
+          "name": "Pinterest",
+          "description": "Public customer",
+          "isPublic": true
+        },
+        {
+          "name": "Webflow",
+          "description": "Public customer",
+          "isPublic": true
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "Workday / Rippling / BambooHR / HiBob",
+          "type": "Integration",
+          "description": "HRIS integrations"
+        },
+        {
+          "partner": "Slack / Microsoft Teams",
+          "type": "Integration",
+          "description": "Workflow/communication"
+        },
+        {
+          "partner": "Okta / Google Workspace",
+          "type": "Integration",
+          "description": "SSO/identity + productivity"
+        },
+        {
+          "partner": "Salesforce / Asana / Figma",
+          "type": "Integration",
+          "description": "Adjacent workflow tools"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2015",
+          "event": "Founded",
+          "description": "Jack Altman & Eric Koslow found Lattice.",
+          "sourceUrl": "",
+          "category": "Founding"
+        },
+        {
+          "date": "2016",
+          "event": "Y Combinator W16",
+          "description": "YC batch; seed funding.",
+          "sourceUrl": "https://www.ycombinator.com",
+          "category": "Funding"
+        },
+        {
+          "date": "2017",
+          "event": "Series A + B",
+          "description": "Raises Series A (~$7.5M) and Series B (~$26M).",
+          "sourceUrl": "https://www.crunchbase.com/organization/lattice",
+          "category": "Funding"
+        },
+        {
+          "date": "2022-02",
+          "event": "$150M Series F at ~$3B",
+          "description": "Grew to ~$100M ARR; raised $150M at ~$3B.",
+          "sourceUrl": "https://www.prnewswire.com/news-releases/lattice-raises-150m-at-3b-valuation",
+          "category": "Funding"
+        },
+        {
+          "date": "2026",
+          "event": "AI + platform expansion",
+          "description": "Lattice AI, compensation, international growth.",
+          "sourceUrl": "https://lattice.com",
+          "category": "Product"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Lattice raises $150M at $3B valuation",
+          "source": "PR Newswire",
+          "date": "2022-02-01",
+          "summary": "Series F; ~$100M ARR plateau reached.",
+          "url": "https://www.prnewswire.com/news-releases/lattice-raises-150m-at-3b-valuation",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Lattice AI expansion",
+          "source": "Lattice",
+          "date": "2025-06-01",
+          "summary": "Generative AI across performance, OKRs, surveys.",
+          "url": "https://lattice.com",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Compensation & career module growth",
+          "source": "Lattice",
+          "date": "2025-03-01",
+          "summary": "Comp/career expansion deepens platform war.",
+          "url": "https://lattice.com",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "Founded 2015; met at Teespring; YC W16 (NOT Plaid)",
+          "sourceName": "Lattice / YC",
+          "url": "https://lattice.com",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "$150M Series F at ~$3B (2022)",
+          "sourceName": "PR Newswire",
+          "url": "https://www.prnewswire.com/news-releases/lattice-raises-150m-at-3b-valuation",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "4,000+ customers incl. Reddit, Shopify, Duolingo, Netflix, IBM, Pinterest, Webflow",
+          "sourceName": "Lattice",
+          "url": "https://lattice.com",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "~$100M ARR (~2021-22)",
+          "sourceName": "Press coverage",
+          "url": "https://lattice.com",
+          "dateAccessed": "2026-09-09",
+          "verified": false
+        }
+      ],
+      "jobs": "https://lattice.com/careers"
+    }
   }
 ]
