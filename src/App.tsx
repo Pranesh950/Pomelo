@@ -2543,23 +2543,8 @@ export default function App() {
                   <Link to="/api-docs" className="hover:text-black hover:underline">API</Link>
                 </div>
                 <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-4">
-                  <a href="https://launch-list.org/product/startupwiki" target="_blank" rel="noopener noreferrer">
-                    <img src="https://launch-list.org/badges/svg/launch_list_badge_live.svg" alt="Launch List Badge" style={{ height: "50px", width: "auto" }} loading="lazy" />
-                  </a>
                   <a href="https://mossai.org" title="MossAI Tools" target="_blank" rel="noopener noreferrer" className="text-[11px] font-mono text-gray-400 hover:text-black hover:underline flex items-center">
                     MossAI Tools
-                  </a>
-                  <a href="https://acidtools.com/ai/startupwiki" target="_blank" rel="noopener noreferrer">
-                    <img src="https://acidtools.com/assets/images/badge.png" alt="Acid Tools" style={{ height: "54px", width: "auto" }} loading="lazy" />
-                  </a>
-                  <a href="https://toolrain.com/item/startupwiki" target="_blank" rel="noopener noreferrer">
-                    <img src="https://toolrain.com/badges/badge-listed-light.svg" alt="Listed on ToolRain" style={{ height: "60px", width: "auto" }} loading="lazy" />
-                  </a>
-                  <a href="https://goodaitools.com/ai/startupwiki" target="_blank" rel="noopener noreferrer">
-                    <img src="https://goodaitools.com/assets/images/badge.png" alt="Good AI Tools" style={{ height: "54px", width: "auto" }} loading="lazy" />
-                  </a>
-                  <a href="https://aihuntlist.com/tool/startupwiki" target="_blank" rel="noopener noreferrer">
-                    <img src="https://aihuntlist.com/badge-light.svg" alt="Featured on aihuntlist.com" style={{ height: "54px", width: "auto" }} loading="lazy" />
                   </a>
                 </div>
               </div>
