@@ -222425,5 +222425,3610 @@
       ],
       "jobs": "https://lattice.com/careers"
     }
+  },
+  {
+    "id": "cluely",
+    "name": "Cluely",
+    "industry": "AI / Productivity",
+    "schemaVersion": 1,
+    "tagline": "The AI meeting assistant that went viral by promising to 'cheat on everything'",
+    "elevatorPitch": "Cluely is a New York-based AI startup founded by Chungin \"Roy\" Lee and Neel Shanmugam, who built notoriety (and a Columbia University suspension) with Interview Coder, an 'undetectable' AI tool for software-engineering interviews. Rebranded around the tagline 'cheat on everything,' Cluely raised a $5.3M seed (April 2025, Abstract Ventures and Susa Ventures) and a $15M Series A led by Andreessen Horowitz (June 2025, ~$120M post-money) — $20.3M total — on the strength of rage-bait viral marketing. It has since repositioned as an AI meeting assistant and relocated from San Francisco to New York. In March 2026, Lee publicly retracted his claimed $7M ARR as false, disclosing real mid-2025 Stripe figures of ~$5.2M combined ARR.",
+    "logoEmoji": "👀",
+    "websiteUrl": "https://www.cluely.com",
+    "foundedYear": "2024",
+    "location": "New York, NY, United States",
+    "founders": [
+      "Chungin 'Roy' Lee",
+      "Neel Shanmugam"
+    ],
+    "lastUpdated": "2026-09-09T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "👀",
+        "name": "Cluely",
+        "tagline": "Real-time AI assistance for meetings, interviews, and sales calls",
+        "foundedYear": "2024",
+        "hq": "New York, NY, United States",
+        "employeeCount": "~25 (est.)",
+        "website": "https://www.cluely.com",
+        "stage": "Series A (~$120M valuation)"
+      },
+      "theTake": "Cluely is the purest product-marketing experiment of the 2025 AI wave: a Columbia suspension turned into a $15M a16z Series A by openly selling 'cheating' as a feature, then rage-baiting its way to tens of millions of impressions. The product — an undetectable real-time AI overlay for interviews, sales calls, and meetings — is genuinely differentiated in its stealth positioning, but the market pulled the company toward the crowded, honest meeting-notes category, and the credibility bill came due in March 2026 when the CEO admitted his $7M ARR claim was fabricated. What remains is a small, hyper-viral, well-funded team with real (if modest) revenue and an open question: can an influencer-led company convert notoriety into a durable enterprise business before platform detection tools and native Zoom/Teams AI catch up?",
+      "quickStats": [
+        {
+          "label": "Total Funding",
+          "value": "$20.3M",
+          "verified": true
+        },
+        {
+          "label": "Last Round",
+          "value": "$15M Series A (a16z, June 2025)",
+          "verified": true
+        },
+        {
+          "label": "Valuation",
+          "value": "~$120M post-money (June 2025)",
+          "verified": true
+        },
+        {
+          "label": "ARR (verified)",
+          "value": "~$5.2M combined (June 2025, Stripe)",
+          "verified": true
+        },
+        {
+          "label": "ARR (retracted)",
+          "value": "$7M claim retracted March 2026",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2024 (Interview Coder project)",
+          "verified": false
+        },
+        {
+          "label": "HQ",
+          "value": "New York, NY (moved from SF, Nov 2025)",
+          "verified": true
+        }
+      ],
+      "about": "Cluely began as Interview Coder, an 'undetectable' AI assistant for software-engineering interviews built by Chungin \"Roy\" Lee and Neel Shanmugam at Columbia University. In April 2025, Lee was suspended after publicly demonstrating the tool, and the pair dropped out to commercialize it — raising a $5.3M seed from Abstract Ventures and Susa Ventures within days of the suspension going viral. The company relaunched as Cluely with the tagline 'cheat on everything' and a produced launch video, reportedly drawing ~70,000 signups in the first week.\n\nThe June 20, 2025 Series A — $15M led by Andreessen Horowitz (partner Bryan Kim) at a ~$120M post-money valuation, bringing total funding to $20.3M — validated the attention engine. Cluely's strategy was openly rage-bait: provocative stunts, founder-led content, and a hiring philosophy Lee described as 'engineers or influencers.' Lee presented the playbook at TechCrunch Disrupt in October 2025, while conceding that marketing alone cannot sustain a business whose product is still in flux.\n\nBy late 2025 the company had repositioned as an AI meeting assistant (live notes, answers, and follow-up emails during calls) and relocated from San Francisco to New York. In March 2026, Lee retracted the $7M ARR he claimed in July 2025, calling it 'the only blatantly dishonest thing i've said publicly,' and posted real June 2025 Stripe numbers: consumer ARR of $2.7M (run rate $3.8M) and enterprise ARR of $2.5M — roughly $5.2M combined.",
+      "latestSignal": [
+        {
+          "headline": "Cluely CEO Roy Lee admits to publicly lying about revenue numbers last year",
+          "abstract": "The $7M ARR claimed in summer 2025 was retracted as false; real mid-2025 Stripe figures showed ~$5.2M combined ARR.",
+          "publisher": "TechCrunch",
+          "date": "2026-03-05",
+          "url": "https://techcrunch.com/2026/03/05/cluely-ceo-roy-lee-admits-to-publicly-lying-about-revenue-numbers-last-year/"
+        },
+        {
+          "headline": "San Francisco's most controversial startup is moving to New York",
+          "abstract": "Cluely repositioned itself as an AI assistant for meetings and relocated from San Francisco to New York.",
+          "publisher": "SF Standard",
+          "date": "2025-11-20",
+          "url": "https://sfstandard.com/2025/11/20/san-francisco-s-controversial-startup-moving-new-york/"
+        },
+        {
+          "headline": "Cluely, a startup that helps 'cheat on everything,' raises $15M from a16z",
+          "abstract": "The $15M Series A came roughly two months after a $5.3M seed from Abstract Ventures and Susa Ventures.",
+          "publisher": "TechCrunch",
+          "date": "2025-06-20",
+          "url": "https://techcrunch.com/2025/06/20/cluely-a-startup-that-helps-cheat-on-everything-raises-15m-from-a16z/"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2025-04-21",
+          "roundType": "Seed",
+          "amount": "$5.3M",
+          "leadInvestors": "Abstract Ventures and Susa Ventures (co-led)",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Cluely"
+        },
+        {
+          "date": "2025-06-20",
+          "roundType": "Series A",
+          "amount": "$15M",
+          "leadInvestors": "Andreessen Horowitz (Bryan Kim)",
+          "valuationAtRound": "~$120M post-money",
+          "sourceUrl": "https://techcrunch.com/2025/06/20/cluely-a-startup-that-helps-cheat-on-everything-raises-15m-from-a16z/"
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series A",
+          "valuation": "~$120M post-money",
+          "date": "2025-06-20"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "—",
+        "ltvCac": "—",
+        "paybackPeriod": "—",
+        "arr": "~$5.2M combined consumer + enterprise (June 2025, founder-disclosed Stripe data)"
+      },
+      "revenueStatus": {
+        "text": "Founder-disclosed mid-2025 Stripe figures show ~$5.2M combined ARR (consumer ARR $2.7M / run rate $3.8M; enterprise ARR $2.5M). The previously claimed $7M ARR (July 2025) was formally retracted as false on March 5, 2026.",
+        "sourced": true,
+        "source": "https://techcrunch.com/2026/03/05/cluely-ceo-roy-lee-admits-to-publicly-lying-about-revenue-numbers-last-year/"
+      },
+      "capTableSummary": [
+        {
+          "investor": "Andreessen Horowitz",
+          "tier": "Tier 1",
+          "notes": "Led $15M Series A (June 2025)"
+        },
+        {
+          "investor": "Abstract Ventures",
+          "tier": "Tier 1",
+          "notes": "Co-led $5.3M seed (April 2025)"
+        },
+        {
+          "investor": "Susa Ventures",
+          "tier": "Tier 1",
+          "notes": "Co-led $5.3M seed (April 2025)"
+        },
+        {
+          "investor": "Chungin 'Roy' Lee",
+          "tier": "Founder",
+          "notes": "Co-Founder and CEO"
+        },
+        {
+          "investor": "Neel Shanmugam",
+          "tier": "Founder",
+          "notes": "Co-Founder"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Andreessen Horowitz",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series A"
+          ],
+          "totalEstimatedCheck": "Undisclosed (led $15M round)",
+          "fundStageFocus": "Seed to Growth",
+          "profileUrl": "https://a16z.com"
+        },
+        {
+          "firmName": "Abstract Ventures",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Seed"
+          ],
+          "totalEstimatedCheck": "Undisclosed (co-led $5.3M seed)",
+          "fundStageFocus": "Pre-seed and Seed",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "Susa Ventures",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Seed"
+          ],
+          "totalEstimatedCheck": "Undisclosed (co-led $5.3M seed)",
+          "fundStageFocus": "Seed",
+          "profileUrl": ""
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Seed (April 2025)",
+          "investors": [
+            {
+              "name": "Abstract Ventures",
+              "role": "Co-lead"
+            },
+            {
+              "name": "Susa Ventures",
+              "role": "Co-lead"
+            }
+          ]
+        },
+        {
+          "round": "Series A (June 2025)",
+          "investors": [
+            {
+              "name": "Andreessen Horowitz",
+              "role": "Lead"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [],
+      "products": [
+        {
+          "name": "Cluely Meeting Assistant",
+          "description": "Real-time AI assistant that joins meetings invisibly to take notes, surface answers, and draft follow-ups",
+          "category": "software",
+          "deploymentStatus": "live",
+          "longDescription": "Cluely's flagship product after its 2025 repositioning: a desktop overlay that listens to calls and reads on-screen context to generate live meeting notes, suggested answers, and post-meeting follow-up emails. It works across major meeting platforms and is marketed primarily at sales teams and professionals.",
+          "keySpecs": "Real-time overlay, live notes, answer suggestions, follow-up drafting, cross-platform meeting support",
+          "knownCustomers": [
+            "B2B sales teams",
+            "Recruiters",
+            "Professionals"
+          ],
+          "differentiators": "Positions on 'undetectable' real-time assistance rather than post-call transcription bots"
+        },
+        {
+          "name": "Interview Coder",
+          "description": "The original product: undetectable AI assistance for technical (LeetCode-style) interviews",
+          "category": "software",
+          "deploymentStatus": "live",
+          "longDescription": "The tool that started the company — an invisible AI overlay for coding interviews that got its founders suspended from Columbia and became the anchor of the 'cheat on everything' brand. It remains the company's consumer wedge and most-recognized product.",
+          "keySpecs": "Undetectable screen overlay, coding-interview optimization, real-time solution generation",
+          "knownCustomers": [
+            "Tech job seekers"
+          ],
+          "differentiators": "First-mover on 'undetectable AI' positioning; the product literally generated its own press cycle"
+        },
+        {
+          "name": "Enterprise Sales Overlay",
+          "description": "Real-time objection handling and talk-track support for sales calls",
+          "category": "software",
+          "deploymentStatus": "live",
+          "longDescription": "The enterprise wedge that produced ~$2.5M ARR as of mid-2025: real-time support during sales calls, including objection handling, competitor intel, and talk-track nudges, sold to B2B sales organizations.",
+          "keySpecs": "Real-time call intelligence, CRM-adjacent workflows, team administration",
+          "knownCustomers": [
+            "B2B sales organizations"
+          ],
+          "differentiators": "Higher willingness-to-pay segment than consumer cheating tools; stickier workflow integration"
+        }
+      ],
+      "pricingModel": "Freemium consumer subscription with a Pro tier for power users, plus enterprise plans for sales teams (enterprise ARR ~$2.5M as of mid-2025).",
+      "integrationEcosystem": [
+        "Zoom",
+        "Google Meet",
+        "Microsoft Teams",
+        "Sales CRM workflows",
+        "Job-interview platforms (screen-share contexts)"
+      ],
+      "techStack": [
+        {
+          "category": "AI",
+          "technologies": [
+            "Frontier LLMs via API",
+            "Real-time audio transcription",
+            "Screen-context vision models"
+          ],
+          "plainEnglishExplanation": "It listens to the call, watches the screen, and drafts answers instantly."
+        },
+        {
+          "category": "Product",
+          "technologies": [
+            "Desktop overlay app",
+            "Low-latency streaming pipeline",
+            "Cross-platform capture layer"
+          ],
+          "plainEnglishExplanation": "A layer that sits on top of whatever meeting or interview app you're using."
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Undetectable Real-Time Overlay",
+          "description": "Desktop overlay architecture designed to render AI assistance invisibly to screen-sharing and recording systems",
+          "category": "Software",
+          "keySpecs": "Low-latency rendering, screen-share invisibility, multi-platform support",
+          "differentiators": "The defining (and most controversial) technical claim of the brand",
+          "plainEnglishExplanation": "Help that only you can see, in real time, on top of any call."
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "Undetectable overlay runtime",
+          "Real-time meeting-context pipeline (audio + screen + LLM)"
+        ],
+        "keyClaims": [
+          "$20.3M raised across two rounds in two months",
+          "~70,000 signups in the first week of the 'cheat on everything' launch (claimed)",
+          "First mover on 'undetectable AI' positioning"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "Invisible-to-screen-share overlay architecture",
+          "Latency-optimized meeting-context pipeline"
+        ],
+        "commerciallyPositioned": [
+          "$20.3M from a16z, Abstract, and Susa within two months",
+          "Founder-led viral distribution engine with near-zero CAC",
+          "Enterprise sales-overlay wedge with $2.5M ARR"
+        ]
+      },
+      "marketSize": {
+        "tam": "$20B+ (AI productivity and meeting intelligence, 2030 est.)",
+        "sam": "$3-5B (AI meeting assistants and real-time coaching)",
+        "som": "$100-300M (near-term wedge, est.)"
+      },
+      "marketDrivers": [
+        "Normalization of in-call AI assistants across remote work",
+        "Sales teams paying for real-time objection-handling tools",
+        "Remote-first hiring keeping interview volume high",
+        "Founder-led social distribution driving near-zero CAC"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "Otter.ai",
+          "type": "direct",
+          "funding": "Venture-backed ($50M+ raised)",
+          "headcount": "100-250",
+          "keyDifferentiator": "Category leader in AI meeting transcription",
+          "moatSummary": "Large user base and brand recognition in meeting notes"
+        },
+        {
+          "name": "Fireflies.ai",
+          "type": "direct",
+          "funding": "Venture-backed ($19M+ raised)",
+          "headcount": "~100",
+          "keyDifferentiator": "Enterprise meeting intelligence with deep CRM integrations",
+          "moatSummary": "Integration breadth and accessible pricing"
+        },
+        {
+          "name": "Granola",
+          "type": "direct",
+          "funding": "Venture-backed (~$40M+ est.)",
+          "headcount": "~40",
+          "keyDifferentiator": "Design-led meeting notes without a bot joining the call",
+          "moatSummary": "Consumer-grade product love among founders and VCs"
+        },
+        {
+          "name": "Zoom AI Companion / Microsoft Copilot",
+          "type": "indirect",
+          "funding": "Public megacaps",
+          "headcount": "100,000+",
+          "keyDifferentiator": "Native, bundled AI assistance inside the meeting platforms themselves",
+          "moatSummary": "Distribution lock-in; platform-native AI can nullify third-party overlays"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Credibility",
+          "description": "The founder publicly admitted fabricating the $7M ARR claim, damaging trust with investors, press, and enterprise buyers.",
+          "mitigation": "Transparent Stripe dashboards, verifiable enterprise references, and consistent metrics disclosure going forward.",
+          "severity": "high",
+          "confidence": "high"
+        },
+        {
+          "category": "Platform Risk",
+          "description": "Meeting platforms can detect, block, or absorb overlay-based assistants, and native AI companions are shipping free.",
+          "mitigation": "Multi-platform support, workflow depth beyond meetings, and enterprise sales-execution features platforms won't build.",
+          "severity": "high",
+          "confidence": "high"
+        },
+        {
+          "category": "Commoditization",
+          "description": "AI meeting notes are a crowded, low-margin category with dozens of funded competitors.",
+          "mitigation": "Pivot toward sales-execution workflows where willingness to pay and switching costs are higher.",
+          "severity": "medium",
+          "confidence": "high"
+        },
+        {
+          "category": "Policy and Ethics",
+          "description": "Undetectable assistance in interviews and exams violates employer and university policies and invites institutional bans.",
+          "mitigation": "Repositioning toward sanctioned use-cases (meetings, sales) — already underway.",
+          "severity": "medium",
+          "confidence": "moderate"
+        },
+        {
+          "category": "Viral Churn",
+          "description": "Attention-driven acquisition can produce signups without retention; the March 2026 retraction suggests metrics pressure.",
+          "mitigation": "Shift focus from top-of-funnel stunts to enterprise retention economics.",
+          "severity": "medium",
+          "confidence": "moderate"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "FTC Act Section 5 (deceptive-practices exposure)",
+          "State two-party consent statutes (audio capture)",
+          "Computer Fraud and Abuse Act edge cases (unauthorized capture)"
+        ],
+        "oversightBodies": [
+          "FTC",
+          "State attorneys general",
+          "University and employer conduct boards (policy layer)"
+        ],
+        "pendingLegislation": [
+          "AI transparency and disclosure bills targeting deceptive AI use"
+        ],
+        "notes": "No known enforcement actions to date. Interview-assistance use-cases collide with employer and university policies rather than law, while meeting capture touches audio-consent statutes in two-party-consent states. The company's own public retraction underscores the reputational-regulatory overlap."
+      },
+      "leadership": [
+        {
+          "name": "Chungin 'Roy' Lee",
+          "title": "Co-Founder & CEO",
+          "initials": "RL",
+          "background": "Columbia University student suspended in April 2025 after building Interview Coder; became the face of viral 'rage-bait' AI marketing and CEO of Cluely.",
+          "linkedInUrl": "https://www.linkedin.com/in/chungin-lee"
+        },
+        {
+          "name": "Neel Shanmugam",
+          "title": "Co-Founder",
+          "initials": "NS",
+          "background": "Columbia computer-science student who left to co-found Cluely after the Interview Coder suspension; co-leads product and operations.",
+          "linkedInUrl": ""
+        }
+      ],
+      "boardOfDirectors": [],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Engineering",
+          "percentage": "~50% (est.)"
+        },
+        {
+          "function": "Content & Influencer Marketing",
+          "percentage": "~30% (est.)"
+        },
+        {
+          "function": "GTM & Enterprise Sales",
+          "percentage": "~15% (est.)"
+        },
+        {
+          "function": "G&A",
+          "percentage": "~5% (est.)"
+        }
+      ],
+      "gtmMotion": "Founder-led virality: rage-bait stunts and influencer content drive cheap top-of-funnel into a freemium overlay, then an inside-sales motion converts sales teams into enterprise deals. The hiring philosophy is literally 'engineers or influencers' — distribution is treated as a product function.",
+      "targetCustomerSegments": [
+        {
+          "segment": "Tech job seekers",
+          "tags": [
+            "interviews",
+            "coding",
+            "junior-to-senior"
+          ]
+        },
+        {
+          "segment": "B2B sales teams",
+          "tags": [
+            "objection handling",
+            "talk tracks",
+            "SaaS"
+          ]
+        },
+        {
+          "segment": "Recruiters & hiring teams",
+          "tags": [
+            "screening",
+            "notes"
+          ]
+        },
+        {
+          "segment": "Students (historical)",
+          "tags": [
+            "exams",
+            "homework"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "X/TikTok/YouTube founder content",
+        "PR stunts and earned press",
+        "College-campus word of mouth",
+        "Outbound enterprise sales"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "Days (self-serve consumer); 1-3 months (enterprise sales teams)",
+        "dealSizeRange": "$20-40/user/month consumer; $10K-100K+ ACV enterprise (est.)"
+      },
+      "knownCustomers": [
+        {
+          "name": "Self-serve consumer users",
+          "description": "Job seekers and students using Interview Coder and the meeting assistant",
+          "isPublic": false
+        },
+        {
+          "name": "B2B sales teams",
+          "description": "~$2.5M enterprise ARR as of mid-2025 (founder-disclosed)",
+          "isPublic": true
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "Andreessen Horowitz",
+          "type": "Investor",
+          "description": "Led the $15M Series A (June 2025)"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2024",
+          "event": "Interview Coder built at Columbia",
+          "description": "Roy Lee and Neel Shanmugam build an 'undetectable' AI assistant for technical interviews.",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2025-04-21",
+          "event": "Suspension and $5.3M Seed",
+          "description": "Lee is suspended by Columbia; the founders drop out and raise $5.3M from Abstract Ventures and Susa Ventures.",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Cluely",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-06-20",
+          "event": "$15M Series A from a16z",
+          "description": "Andreessen Horowitz leads a $15M Series A at ~$120M post-money, bringing total funding to $20.3M.",
+          "sourceUrl": "https://techcrunch.com/2025/06/20/cluely-a-startup-that-helps-cheat-on-everything-raises-15m-from-a16z/",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-07",
+          "event": "'Cheat on everything' era peaks",
+          "description": "The company claims $7M ARR (later retracted as false) amid viral marketing stunts.",
+          "sourceUrl": "https://techcrunch.com/2026/03/05/cluely-ceo-roy-lee-admits-to-publicly-lying-about-revenue-numbers-last-year/",
+          "category": "News"
+        },
+        {
+          "date": "2025-10",
+          "event": "Disrupt: the rage-bait playbook",
+          "description": "Lee presents the viral-marketing playbook at TechCrunch Disrupt while conceding marketing alone isn't enough.",
+          "sourceUrl": "",
+          "category": "News"
+        },
+        {
+          "date": "2025-11-20",
+          "event": "Move to New York; meeting-assistant pivot",
+          "description": "Cluely relocates from San Francisco and repositions as an AI meeting assistant.",
+          "sourceUrl": "https://sfstandard.com/2025/11/20/san-francisco-s-controversial-startup-moving-new-york/",
+          "category": "News"
+        },
+        {
+          "date": "2026-03-05",
+          "event": "ARR retraction",
+          "description": "Lee retracts the $7M ARR claim and discloses real June 2025 Stripe figures (~$5.2M combined ARR).",
+          "sourceUrl": "https://techcrunch.com/2026/03/05/cluely-ceo-roy-lee-admits-to-publicly-lying-about-revenue-numbers-last-year/",
+          "category": "News"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Cluely CEO Roy Lee admits to publicly lying about revenue numbers last year",
+          "source": "TechCrunch",
+          "date": "2026-03-05",
+          "summary": "The $7M ARR claim was retracted; real mid-2025 Stripe data showed ~$5.2M combined ARR.",
+          "url": "https://techcrunch.com/2026/03/05/cluely-ceo-roy-lee-admits-to-publicly-lying-about-revenue-numbers-last-year/",
+          "categories": [
+            "Financial"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "San Francisco's most controversial startup is moving to New York",
+          "source": "SF Standard",
+          "date": "2025-11-20",
+          "summary": "Cluely repositions as an AI meeting assistant and relocates to New York.",
+          "url": "https://sfstandard.com/2025/11/20/san-francisco-s-controversial-startup-moving-new-york/",
+          "categories": [
+            "Company"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Cluely, a startup that helps 'cheat on everything,' raises $15M from a16z",
+          "source": "TechCrunch",
+          "date": "2025-06-20",
+          "summary": "$15M Series A two months after a $5.3M seed; ~$120M post-money valuation.",
+          "url": "https://techcrunch.com/2025/06/20/cluely-a-startup-that-helps-cheat-on-everything-raises-15m-from-a16z/",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "$15M Series A led by Andreessen Horowitz (June 20, 2025); $5.3M seed from Abstract Ventures and Susa Ventures two months prior",
+          "sourceName": "TechCrunch",
+          "url": "https://techcrunch.com/2025/06/20/cluely-a-startup-that-helps-cheat-on-everything-raises-15m-from-a16z/",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "$7M ARR claim retracted as false on March 5, 2026; real June 2025 Stripe figures: consumer ARR $2.7M (run rate $3.8M), enterprise ARR $2.5M",
+          "sourceName": "TechCrunch",
+          "url": "https://techcrunch.com/2026/03/05/cluely-ceo-roy-lee-admits-to-publicly-lying-about-revenue-numbers-last-year/",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "Total funding $20.3M over two rounds; company founded 2025 (per Wikipedia; Interview Coder dates to late 2024)",
+          "sourceName": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cluely",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "Cluely repositioned as an AI meeting assistant and moved from San Francisco to New York (November 2025)",
+          "sourceName": "SF Standard",
+          "url": "https://sfstandard.com/2025/11/20/san-francisco-s-controversial-startup-moving-new-york/",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "a16z investment announcement and rationale (June 2025)",
+          "sourceName": "Andreessen Horowitz",
+          "url": "https://a16z.com/announcement/investing-in-cluely/",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        }
+      ],
+      "jobs": ""
+    }
+  },
+  {
+    "id": "lightmatter",
+    "name": "Lightmatter",
+    "industry": "AI Infrastructure / Photonics",
+    "schemaVersion": 1,
+    "tagline": "Silicon photonics for AI — photonic interconnects that move data at the speed of light",
+    "elevatorPitch": "Lightmatter is a Boston-based photonic-computing company founded in 2017 as an MIT spinout by Nick Harris, Darius Bunandar, and Thomas Graham. It builds the Passage family of photonic interconnect engines that move data between AI chips with light instead of copper, scaling AI data centers beyond electrical interconnect limits. Lightmatter has raised $850M across six rounds — including a $400M Series D at a $4.4B valuation (October 2024) — and in 2025 unveiled the Passage L200 co-packaged optics engine, the Passage M1000 photonic superchip, and an NVIDIA NVLink Fusion integration.",
+    "logoEmoji": "💡",
+    "websiteUrl": "https://lightmatter.co",
+    "foundedYear": "2017",
+    "location": "Boston, MA, United States",
+    "founders": [
+      "Nick Harris",
+      "Darius Bunandar",
+      "Thomas Graham"
+    ],
+    "lastUpdated": "2026-09-09T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "💡",
+        "name": "Lightmatter",
+        "tagline": "The photonic (super)computer company",
+        "foundedYear": "2017",
+        "hq": "Boston, MA, United States",
+        "employeeCount": "~400-500 (est.)",
+        "website": "https://lightmatter.co",
+        "stage": "Late Stage VC ($4.4B valuation)"
+      },
+      "theTake": "Lightmatter is the best-funded pure play in silicon photonics, betting that copper interconnects — not compute — are AI's next scaling wall. Its Passage engines (3D-stacked photonic chips co-packaged with XPUs) claim an order-of-magnitude bandwidth jump, and its 2025 roadmap — Passage L200 co-packaged optics, the M1000 photonic superchip, and an NVIDIA NVLink Fusion integration — aims at becoming the optical fabric of AI supercomputers. With $850M raised, a $4.4B valuation, Google as a repeat investor, and manufacturing on GlobalFoundries' silicon-photonics process, it has real silicon and real partners. The open questions are hyperscaler adoption timing, whether NVIDIA co-opts co-packaged optics in-house, and execution on 3D-stacking yields — the classic deep-tech gap between demo and deployment.",
+      "quickStats": [
+        {
+          "label": "Latest Valuation",
+          "value": "$4.4B (Oct 2024)",
+          "verified": true
+        },
+        {
+          "label": "Last Round",
+          "value": "$400M Series D (Oct 2024)",
+          "verified": true
+        },
+        {
+          "label": "Total Funding",
+          "value": "$850M across 6 rounds",
+          "verified": true
+        },
+        {
+          "label": "Flagship",
+          "value": "Passage photonic interconnect (L200 / M1000)",
+          "verified": true
+        },
+        {
+          "label": "Key Integration",
+          "value": "NVIDIA NVLink Fusion (2025)",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2017 (MIT spinout)",
+          "verified": true
+        }
+      ],
+      "about": "Lightmatter was founded in 2017 by Nick Harris, Darius Bunandar, and Thomas Graham as a spinout from MIT's photonics research, with a contrarian thesis: as transistors stop scaling, the bottleneck in AI data centers shifts to moving data — and light, not copper, is the answer. The company initially pursued photonic AI compute (the Envise processor and Idiom software), then repositioned around interconnect, where the physics advantage is clearest.\n\nIts Passage platform is a family of 3D-stacked silicon-photonic engines that provide fiber-level bandwidth at chip scale: Passage Guide brings optical links into racks for scale-up compute, Passage L200 (announced April 2025) is described as the fastest co-packaged optics engine for AI systems, and Passage M1000 is a photonic superchip unveiled in April 2025 as the foundation of switchless, wafer-scale AI interconnect. The chips are manufactured on GlobalFoundries' Fotonix silicon-photonics process, and in 2025 Lightmatter announced an integration with NVIDIA's NVLink Fusion architecture.\n\nCapital has followed the roadmap: $850M raised across six rounds, including a $155M Series C-2 at a $1.2B valuation (2023) and a $400M Series D at $4.4B (October 2024) with participation from T. Rowe Price, Fidelity, and existing investors GV, Sutter Hill Ventures, and SIP Global Partners. As of mid-2026 Lightmatter remains private, with secondary-market pricing near its last-round valuation.",
+      "latestSignal": [
+        {
+          "headline": "Lightmatter unveils Passage M1000 Photonic Superchip",
+          "abstract": "3D-stacked photonic superchip positioned as the foundation of AI supercomputer interconnect, 'years ahead of industry projections.'",
+          "publisher": "Silicon Semiconductor",
+          "date": "2025-04-05",
+          "url": "https://siliconsemiconductor.net/article/121528/Lightmatter_unveils_Passage_M1000_Photonic_Superchip"
+        },
+        {
+          "headline": "Lightmatter Announces Passage L200, the fastest co-packaged optics",
+          "abstract": "CEO Nick Harris unveils the L200 co-packaged optics engine at the InterConnect launch event alongside the M1000 roadmap.",
+          "publisher": "Techmeme (event coverage)",
+          "date": "2025-04-01",
+          "url": "https://www.techmeme.com/250401/p16"
+        },
+        {
+          "headline": "Lightmatter Raises $400M Series D; Quadruples Valuation to $4.4B",
+          "abstract": "Series D positions Lightmatter as the photonics leader for next-generation AI data centers and funds mass deployment of Passage chips.",
+          "publisher": "Business Wire",
+          "date": "2024-10-16",
+          "url": "https://www.businesswire.com/news/home/20241016498931/en/Lightmatter-Raises-%24400M-Series-D-Quadruples-Valuation-to-%244.4B-as-Photonics-Leader-for-Next-Gen-AI-Data-Centers"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2021-08-01",
+          "roundType": "Series B",
+          "amount": "$80M",
+          "leadInvestors": "GV and Sutter Hill Ventures",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://microventures.com/microventures-portfolio-company-lightmatters-history-and-milestones"
+        },
+        {
+          "date": "2023-05-31",
+          "roundType": "Series C",
+          "amount": "$154M",
+          "leadInvestors": "SIP Global Partners and Aliya Capital Partners (co-led)",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://www.prweb.com/releases/sip-global-partners-co-leads-154m-series-c-funding-round-for-lightmatter-world-leader-in-photonics-for-ai-computing-805364438.html"
+        },
+        {
+          "date": "2023-11-01",
+          "roundType": "Series C-2",
+          "amount": "$155M",
+          "leadInvestors": "GV",
+          "valuationAtRound": "$1.2B",
+          "sourceUrl": "https://siliconvalleyinvestclub.com/companies/lightmatter/"
+        },
+        {
+          "date": "2024-10-16",
+          "roundType": "Series D",
+          "amount": "$400M",
+          "leadInvestors": "T. Rowe Price (reported), with Fidelity and existing investors (GV, Sutter Hill Ventures, SIP Global Partners)",
+          "valuationAtRound": "$4.4B",
+          "sourceUrl": "https://www.businesswire.com/news/home/20241016498931/en/Lightmatter-Raises-%24400M-Series-D-Quadruples-Valuation-to-%244.4B-as-Photonics-Leader-for-Next-Gen-AI-Data-Centers"
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series C-2",
+          "valuation": "$1.2B",
+          "date": "2023-11-01"
+        },
+        {
+          "round": "Series D",
+          "valuation": "$4.4B",
+          "date": "2024-10-16"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "—",
+        "ltvCac": "—",
+        "paybackPeriod": "—",
+        "arr": "Not disclosed; Passage deployment revenue in early stages"
+      },
+      "revenueStatus": {
+        "text": "Not disclosed. Revenue is expected to come from Passage interconnect engine sales and design-win deployments with AI data-center customers; the company emphasizes shipping products (L200, M1000) over revenue figures.",
+        "sourced": false,
+        "source": ""
+      },
+      "capTableSummary": [
+        {
+          "investor": "Nick Harris",
+          "tier": "Founder",
+          "notes": "Co-Founder and CEO; MIT PhD in photonics"
+        },
+        {
+          "investor": "Darius Bunandar",
+          "tier": "Founder",
+          "notes": "Co-Founder; MIT photonics researcher"
+        },
+        {
+          "investor": "Thomas Graham",
+          "tier": "Founder",
+          "notes": "Co-Founder; leads strategy and operations"
+        },
+        {
+          "investor": "GV (Google Ventures)",
+          "tier": "Tier 1",
+          "notes": "Repeat investor; led Series C-2"
+        },
+        {
+          "investor": "Sutter Hill Ventures",
+          "tier": "Tier 1",
+          "notes": "Multi-round investor"
+        },
+        {
+          "investor": "SIP Global Partners",
+          "tier": "Tier 1",
+          "notes": "Co-led Series C (2023)"
+        },
+        {
+          "investor": "T. Rowe Price",
+          "tier": "Tier 1",
+          "notes": "Growth investor in $400M Series D (reported)"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "GV (Google Ventures)",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series B",
+            "Series C-2",
+            "Series D"
+          ],
+          "totalEstimatedCheck": "$100M+ across rounds (est.)",
+          "fundStageFocus": "Early to Growth",
+          "profileUrl": "https://www.gv.com"
+        },
+        {
+          "firmName": "Sutter Hill Ventures",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series B",
+            "Series D"
+          ],
+          "totalEstimatedCheck": "Undisclosed",
+          "fundStageFocus": "Early to Growth",
+          "profileUrl": "https://www.sutterhillventures.com"
+        },
+        {
+          "firmName": "SIP Global Partners",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series C",
+            "Series D"
+          ],
+          "totalEstimatedCheck": "Undisclosed (co-led $154M Series C)",
+          "fundStageFocus": "Deep Tech / Cross-border",
+          "profileUrl": "https://www.sipglobalpartners.com"
+        },
+        {
+          "firmName": "T. Rowe Price",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series D"
+          ],
+          "totalEstimatedCheck": "Undisclosed (growth allocation in $400M round)",
+          "fundStageFocus": "Growth",
+          "profileUrl": "https://www.troweprice.com"
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Series B (2021)",
+          "investors": [
+            {
+              "name": "GV",
+              "role": "Lead"
+            },
+            {
+              "name": "Sutter Hill Ventures",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series C (May 2023)",
+          "investors": [
+            {
+              "name": "SIP Global Partners",
+              "role": "Co-lead"
+            },
+            {
+              "name": "Aliya Capital Partners",
+              "role": "Co-lead"
+            }
+          ]
+        },
+        {
+          "round": "Series C-2 (November 2023)",
+          "investors": [
+            {
+              "name": "GV",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series D (October 2024)",
+          "investors": [
+            {
+              "name": "T. Rowe Price",
+              "role": "Lead (reported)"
+            },
+            {
+              "name": "Fidelity",
+              "role": "Participant"
+            },
+            {
+              "name": "GV",
+              "role": "Participant"
+            },
+            {
+              "name": "Sutter Hill Ventures",
+              "role": "Participant"
+            },
+            {
+              "name": "SIP Global Partners",
+              "role": "Participant"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [],
+      "products": [
+        {
+          "name": "Passage L200",
+          "description": "Co-packaged optics engine described as the fastest in the industry for AI systems",
+          "category": "hardware",
+          "deploymentStatus": "announced 2025 / early deployment",
+          "longDescription": "Passage L200 integrates Lightmatter's photonic engine directly alongside AI accelerator packages, replacing copper trace runs with optical links. Announced April 2025 at the company's InterConnect event, it targets the power and bandwidth wall of scale-out AI clusters.",
+          "keySpecs": "Co-packaged optics, multi-Tbps optical bandwidth per engine, XPU-adjacent packaging",
+          "knownCustomers": [
+            "AI data-center platforms (undisclosed design partners)"
+          ],
+          "differentiators": "Industry-leading bandwidth density claim; NVLink Fusion ecosystem alignment"
+        },
+        {
+          "name": "Passage M1000",
+          "description": "3D-stacked photonic superchip for AI supercomputer interconnect",
+          "category": "hardware",
+          "deploymentStatus": "announced 2025",
+          "longDescription": "The M1000 stacks photonic engines in 3D to deliver switch-level optical bandwidth in a single package, enabling switchless or lightly-switched AI cluster topologies at wafer scale. Unveiled April 2025 with a roadmap the company claims is 'years ahead of industry projections.'",
+          "keySpecs": "3D-stacked silicon photonics, 100+ Tbps-class optical bandwidth, thousands of optical ports",
+          "knownCustomers": [
+            "Hyperscale AI infrastructure (roadmap)"
+          ],
+          "differentiators": "Most aggressive photonic-integration roadmap in commercial photonics"
+        },
+        {
+          "name": "Passage Guide",
+          "description": "Light engine bringing optical links into racks for scale-up compute",
+          "category": "hardware",
+          "deploymentStatus": "announced",
+          "longDescription": "Guide is Lightmatter's light engine for scale-up domains: connecting accelerators, memory, and switches within a rack optically to cut power and latency versus copper. It anchors the company's scale-up strategy alongside L200/M1000 scale-out products.",
+          "keySpecs": "Rack-scale optical links, wavelength multiplexing, low-power laser integration",
+          "knownCustomers": [
+            "AI infrastructure OEMs"
+          ],
+          "differentiators": "Vertical coverage from in-rack scale-up to data-center scale-out"
+        },
+        {
+          "name": "Envise & Idiom (legacy)",
+          "description": "First-generation photonic AI processor and software stack",
+          "category": "hardware",
+          "deploymentStatus": "legacy",
+          "longDescription": "Lightmatter's original products: Envise, a photonic matrix-vector-multiply processor for neural-network inference, and Idiom, its programming environment. The compute program was deprioritized as the company pivoted to interconnect, where the commercial pull from AI data centers proved stronger.",
+          "keySpecs": "Photonic inference acceleration, Python-native software stack",
+          "knownCustomers": [],
+          "differentiators": "Proved out the photonic-compute thesis before the pivot to interconnect"
+        }
+      ],
+      "pricingModel": "OEM chip and engine sales plus design-win licensing to hyperscalers and server/platform OEMs; custom engagement pricing per program.",
+      "integrationEcosystem": [
+        "NVIDIA NVLink Fusion",
+        "GlobalFoundries Fotonix silicon-photonics process",
+        "Hyperscale AI data centers",
+        "Server and platform OEMs"
+      ],
+      "techStack": [
+        {
+          "category": "Photonics",
+          "technologies": [
+            "3D-stacked silicon photonics",
+            "Co-packaged optics (CPO)",
+            "Wavelength-division multiplexing",
+            "GlobalFoundries Fotonix process"
+          ],
+          "plainEnglishExplanation": "Chips that talk to each other with lasers instead of copper wires."
+        },
+        {
+          "category": "Software & Control",
+          "technologies": [
+            "Photonic circuit control firmware",
+            "Link-layer protocols",
+            "Topology orchestration"
+          ],
+          "plainEnglishExplanation": "The control plane that keeps optical links aligned, calibrated, and managed."
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Passage 3D-Stacked Photonic Engine",
+          "description": "Vertically stacked silicon-photonics engine with fiber I/O for chip-scale optical bandwidth",
+          "category": "Semiconductor",
+          "keySpecs": "3D stacking, fiber attach, multi-Tbps per engine",
+          "differentiators": "Highest-density commercial photonic interconnect roadmap",
+          "plainEnglishExplanation": "A chip that turns data into light and back again, orders of magnitude faster than copper."
+        }
+      ],
+      "coreIP": {
+        "patents": [
+          {
+            "title": "Integrated photonic interconnect architectures (portfolio)",
+            "status": "Granted and pending",
+            "url": ""
+          }
+        ],
+        "proprietarySystems": [
+          "Passage photonic interconnect engines",
+          "3D chip-stacking and fiber-coupling process",
+          "Guide light engine"
+        ],
+        "keyClaims": [
+          "World's fastest photonic engine (company claim)",
+          "Order-of-magnitude bandwidth scaling versus copper interconnect",
+          "$4.4B valuation on $850M raised"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "3D-stacked photonics with fiber I/O at chip scale",
+          "Co-packaged optics purpose-built for AI scale-out"
+        ],
+        "commerciallyPositioned": [
+          "NVIDIA NVLink Fusion ecosystem integration",
+          "$850M raised with Google as repeat strategic investor",
+          "Manufacturing on GlobalFoundries' production-proven Fotonix process"
+        ]
+      },
+      "marketSize": {
+        "tam": "$50B+ (data-center optical interconnect and networking, 2030 est.)",
+        "sam": "$10-20B (co-packaged optics and optical scale-up for AI)",
+        "som": "$1-3B (near-term design wins, est.)"
+      },
+      "marketDrivers": [
+        "AI clusters hitting copper interconnect power and distance limits",
+        "Transistor scaling slowdown shifting gains to packaging and optics",
+        "Hyperscaler appetite for bandwidth-per-watt improvements",
+        "Co-packaged optics inflection on NVIDIA and Broadcom roadmaps"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "NVIDIA (NVLink / CPO roadmap)",
+          "type": "indirect",
+          "funding": "Public ($3T+ market cap)",
+          "headcount": "30,000+",
+          "keyDifferentiator": "Owns the AI compute-plus-interconnect stack it integrates with",
+          "moatSummary": "Platform gravity; can absorb co-packaged optics in-house"
+        },
+        {
+          "name": "Ayar Labs",
+          "type": "direct",
+          "funding": "$155M+ raised",
+          "headcount": "~150",
+          "keyDifferentiator": "Optical I/O chiplets (TeraPHY) and external lasers for in-package optics",
+          "moatSummary": "In-package optical I/O incumbency with defense and semiconductor partners"
+        },
+        {
+          "name": "Celestial AI",
+          "type": "direct",
+          "funding": "$500M+ raised",
+          "headcount": "~150-200",
+          "keyDifferentiator": "Photonic Fabric architecture linking memory and compute optically",
+          "moatSummary": "Deep patent portfolio and hyperscaler partnerships"
+        },
+        {
+          "name": "Broadcom (CPO switches)",
+          "type": "indirect",
+          "funding": "Public (mega-cap)",
+          "headcount": "20,000+",
+          "keyDifferentiator": "Tomahawk co-packaged switch incumbency in merchant silicon",
+          "moatSummary": "Distribution power across every hyperscaler"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Adoption Timing",
+          "description": "Hyperscalers qualify optics cautiously; the co-packaged-optics transition may lag the roadmap by years, delaying revenue inflection.",
+          "mitigation": "Multiple product tiers (L200, M1000, Guide) and NVLink Fusion integration to enter through existing ecosystems.",
+          "severity": "high",
+          "confidence": "medium"
+        },
+        {
+          "category": "Platform Absorption",
+          "description": "NVIDIA can internalize co-packaged optics for its own systems, shrinking the merchant market.",
+          "mitigation": "Partner positioning (NVLink Fusion) and serving non-NVIDIA XPUs where NVIDIA has no incentive.",
+          "severity": "high",
+          "confidence": "medium"
+        },
+        {
+          "category": "Manufacturing Yield",
+          "description": "3D stacking and fiber attach remain low-yield processes; volume economics are unproven at M1000 scale.",
+          "mitigation": "GlobalFoundries partnership and staged product ramps.",
+          "severity": "high",
+          "confidence": "medium"
+        },
+        {
+          "category": "Competition",
+          "description": "Crowded photonics field (Ayar Labs, Celestial AI, Broadcom, Intel) with overlapping IP and shared customers.",
+          "mitigation": "Bandwidth-density leadership claims and multi-round investor depth.",
+          "severity": "medium",
+          "confidence": "medium"
+        },
+        {
+          "category": "Capital Cadence",
+          "description": "Photonics is capital-intensive; the company needs continued large rounds before revenue catches up.",
+          "mitigation": "$850M raised and a $4.4B valuation with secondary-market liquidity for employees.",
+          "severity": "medium",
+          "confidence": "medium"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "U.S. export controls on advanced computing and interconnect technology",
+          "ITAR-adjacent defense-application rules"
+        ],
+        "oversightBodies": [
+          "U.S. Department of Commerce (BIS)",
+          "U.S. Department of State (DDTC, defense applications)"
+        ],
+        "pendingLegislation": [
+          "CHIPS Act program administration and semiconductor supply-chain policy"
+        ],
+        "notes": "Commercial photonic interconnects face standard dual-use export scrutiny. US-based design with GlobalFoundries manufacturing (US/EU fabs) mitigates supply-chain policy risk under current semiconductor industrial policy."
+      },
+      "leadership": [
+        {
+          "name": "Nick Harris",
+          "title": "Co-Founder & CEO",
+          "initials": "NH",
+          "background": "MIT PhD whose photonic-computing research became Lightmatter; founded the company in 2017 and leads product and fundraising.",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Darius Bunandar",
+          "title": "Co-Founder",
+          "initials": "DB",
+          "background": "MIT photonics researcher and co-inventor of the core Lightmatter architecture.",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Thomas Graham",
+          "title": "Co-Founder",
+          "initials": "TG",
+          "background": "Rhodes Scholar and former McKinsey consultant; leads Lightmatter's operations, strategy, and partnerships.",
+          "linkedInUrl": ""
+        }
+      ],
+      "boardOfDirectors": [],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Photonics & IC Engineering",
+          "percentage": "~45% (est.)"
+        },
+        {
+          "function": "Systems & Software",
+          "percentage": "~20% (est.)"
+        },
+        {
+          "function": "Product & Business Development",
+          "percentage": "~15% (est.)"
+        },
+        {
+          "function": "Operations & Manufacturing",
+          "percentage": "~15% (est.)"
+        },
+        {
+          "function": "G&A",
+          "percentage": "~5% (est.)"
+        }
+      ],
+      "gtmMotion": "Design-win model: co-develop Passage integrations with hyperscalers and AI-infrastructure platforms (NVLink Fusion), qualify on GlobalFoundries' photonics process, then convert pilots into multi-year volume contracts for L200 and M1000 engines.",
+      "targetCustomerSegments": [
+        {
+          "segment": "Hyperscale AI cloud providers",
+          "tags": [
+            "scale-out networking",
+            "power efficiency"
+          ]
+        },
+        {
+          "segment": "AI chip and platform OEMs",
+          "tags": [
+            "co-packaged optics",
+            "NVLink Fusion"
+          ]
+        },
+        {
+          "segment": "National labs and HPC centers",
+          "tags": [
+            "supercomputing",
+            "research"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "Direct engineering partnerships",
+        "OEM design wins",
+        "Ecosystem programs (NVLink Fusion)"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "18-36 months (design win to volume deployment)",
+        "dealSizeRange": "$1M-100M+ per program (est.)"
+      },
+      "knownCustomers": [
+        {
+          "name": "Lead hyperscaler/OEM design partners",
+          "description": "Design-partner roster undisclosed; NVIDIA integration announced via NVLink Fusion",
+          "isPublic": false
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "NVIDIA",
+          "type": "Ecosystem",
+          "description": "Passage CPO integration with NVIDIA's NVLink Fusion architecture (2025)"
+        },
+        {
+          "partner": "GlobalFoundries",
+          "type": "Manufacturing",
+          "description": "Passage chips manufactured on GlobalFoundries' Fotonix silicon-photonics platform"
+        },
+        {
+          "partner": "Google (GV)",
+          "type": "Investor",
+          "description": "Repeat strategic investor from Series B through Series D"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2017",
+          "event": "Company founded",
+          "description": "Nick Harris, Darius Bunandar, and Thomas Graham spin Lightmatter out of MIT photonics research.",
+          "sourceUrl": "",
+          "category": "Founding"
+        },
+        {
+          "date": "2021-08",
+          "event": "Series B: $80M",
+          "description": "GV and Sutter Hill Ventures lead an $80M Series B to scale photonic computing development.",
+          "sourceUrl": "https://microventures.com/microventures-portfolio-company-lightmatters-history-and-milestones",
+          "category": "Funding"
+        },
+        {
+          "date": "2023-05-31",
+          "event": "Series C: $154M",
+          "description": "SIP Global Partners and Aliya Capital Partners co-lead a $154M Series C.",
+          "sourceUrl": "https://www.prweb.com/releases/sip-global-partners-co-leads-154m-series-c-funding-round-for-lightmatter-world-leader-in-photonics-for-ai-computing-805364438.html",
+          "category": "Funding"
+        },
+        {
+          "date": "2023-11-01",
+          "event": "Series C-2: $155M at $1.2B",
+          "description": "GV leads a $155M C-2 round valuing Lightmatter at $1.2B.",
+          "sourceUrl": "https://siliconvalleyinvestclub.com/companies/lightmatter/",
+          "category": "Funding"
+        },
+        {
+          "date": "2024-10-16",
+          "event": "Series D: $400M at $4.4B",
+          "description": "Valuation quadruples to $4.4B as the company funds mass deployment of Passage interconnects.",
+          "sourceUrl": "https://www.businesswire.com/news/home/20241016498931/en/Lightmatter-Raises-%24400M-Series-D-Quadruples-Valuation-to-%244.4B-as-Photonics-Leader-for-Next-Gen-AI-Data-Centers",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-04-01",
+          "event": "Passage L200 and M1000 unveiled",
+          "description": "Lightmatter announces the L200 co-packaged optics engine and M1000 photonic superchip at InterConnect 2025.",
+          "sourceUrl": "https://siliconsemiconductor.net/article/121528/Lightmatter_unveils_Passage_M1000_Photonic_Superchip",
+          "category": "Product"
+        },
+        {
+          "date": "2025-05-01",
+          "event": "NVIDIA NVLink Fusion integration",
+          "description": "Passage CPO solutions integrate with NVIDIA's NVLink Fusion architecture for AI infrastructure.",
+          "sourceUrl": "https://lightmatter.co",
+          "category": "Partnership"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Lightmatter unveils Passage M1000 Photonic Superchip",
+          "source": "Silicon Semiconductor",
+          "date": "2025-04-05",
+          "summary": "3D-stacked photonic superchip billed as years ahead of industry projections.",
+          "url": "https://siliconsemiconductor.net/article/121528/Lightmatter_unveils_Passage_M1000_Photonic_Superchip",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Lightmatter Announces Passage L200, the fastest co-packaged optics",
+          "source": "Techmeme (event coverage)",
+          "date": "2025-04-01",
+          "summary": "L200 CPO engine unveiled at InterConnect launch event.",
+          "url": "https://www.techmeme.com/250401/p16",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Lightmatter Raises $400M Series D; Quadruples Valuation to $4.4B",
+          "source": "Business Wire",
+          "date": "2024-10-16",
+          "summary": "Funds mass deployment of Passage chips for next-generation AI data centers.",
+          "url": "https://www.businesswire.com/news/home/20241016498931/en/Lightmatter-Raises-%24400M-Series-D-Quadruples-Valuation-to-%244.4B-as-Photonics-Leader-for-Next-Gen-AI-Data-Centers",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "$400M Series D at $4.4B valuation (October 16, 2024); photonics leader positioning for AI data centers",
+          "sourceName": "Business Wire",
+          "url": "https://www.businesswire.com/news/home/20241016498931/en/Lightmatter-Raises-%24400M-Series-D-Quadruples-Valuation-to-%244.4B-as-Photonics-Leader-for-Next-Gen-AI-Data-Centers",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "$850M raised across 6 rounds; $4.4B valuation as of October 2024",
+          "sourceName": "MicroVentures",
+          "url": "https://microventures.com/microventures-portfolio-company-lightmatters-history-and-milestones",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "SIP Global Partners co-led $154M Series C (May 2023) with Aliya Capital Partners",
+          "sourceName": "PRWeb",
+          "url": "https://www.prweb.com/releases/sip-global-partners-co-leads-154m-series-c-funding-round-for-lightmatter-world-leader-in-photonics-for-ai-computing-805364438.html",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "Series C-2: $155M led by GV at $1.2B valuation; founded 2017 by Nicholas Harris, Darius Bunandar, Thomas Graham (MIT spinout)",
+          "sourceName": "Silicon Valley Invest Club",
+          "url": "https://siliconvalleyinvestclub.com/companies/lightmatter/",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "Passage M1000 photonic superchip unveiled (April 2025); Passage L200 fastest co-packaged optics (April 2025)",
+          "sourceName": "Silicon Semiconductor / Techmeme",
+          "url": "https://siliconsemiconductor.net/article/121528/Lightmatter_unveils_Passage_M1000_Photonic_Superchip",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "Private as of August 2026; secondary shares trading at a small premium to Series D post-money",
+          "sourceName": "PM Insights",
+          "url": "https://www.pminsights.com/companies/lightmatter",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        }
+      ],
+      "jobs": "https://lightmatter.co/careers"
+    }
+  },
+  {
+    "id": "sandboxaq",
+    "name": "SandboxAQ",
+    "industry": "AI / Quantum & Scientific Computing",
+    "schemaVersion": 1,
+    "tagline": "Large Quantitative Models — AI grounded in physics, chemistry, and biology for defense, biotech, and materials",
+    "elevatorPitch": "SandboxAQ, chaired by former Google CEO Eric Schmidt and led by CEO Jack Hidary, spun out of Alphabet in March 2022 to build Large Quantitative Models (LQMs) — AI trained on equations and scientific data rather than internet text. Its platform powers products like Synthesis (synthetic data and cryptographic security, used by the U.S. Navy), AQNav (quantum-assisted magnetic navigation, trialed with the U.S. Air Force and aerospace partners), and Cardiac Diffusion (AI cardiac MRI modeling). Backed by NVIDIA, Google, and Schmidt, it closed a $450M+ Series E at a $5.75B valuation (April 2025) plus a $95M follow-on (July 2025) — $1B+ raised to date — and in June 2026 was awarded a $500M U.S. government program to discover new chipmaking materials.",
+    "logoEmoji": "🔬",
+    "websiteUrl": "https://www.sandboxaq.com",
+    "foundedYear": "2022",
+    "location": "Palo Alto, CA, United States",
+    "founders": [
+      "Jack Hidary"
+    ],
+    "lastUpdated": "2026-09-09T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "🔬",
+        "name": "SandboxAQ",
+        "tagline": "Large Quantitative Models (LQMs) for science and enterprise",
+        "foundedYear": "2022",
+        "hq": "Palo Alto, CA, United States",
+        "employeeCount": "~200 (est.)",
+        "website": "https://www.sandboxaq.com",
+        "stage": "Late Stage VC ($5.75B valuation)"
+      },
+      "theTake": "SandboxAQ is Alphabet's most successful scientific-AI spinout: rather than competing with ChatGPT, it applies AI to equations — navigation, cryptography, chemistry, materials — selling to governments and enterprises where the physics is the moat. The June 2026 $500M U.S. award for chipmaking-materials discovery is the strongest proof yet that the LQM thesis has real government demand, and a $5.75B valuation plus NVIDIA and Google backing gives it runway. The risks are classic deep-tech: long government sales cycles, lumpy revenue concentration, and the brand tax of explaining why 'AQ' is mostly physics-based classical AI with quantum at the edges.",
+      "quickStats": [
+        {
+          "label": "Latest Valuation",
+          "value": "$5.75B (April 2025)",
+          "verified": true
+        },
+        {
+          "label": "Last Round",
+          "value": "$450M+ Series E (April 2025); $95M follow-on (July 2025)",
+          "verified": true
+        },
+        {
+          "label": "Total Funding",
+          "value": "$1B+ (Reuters, 2026)",
+          "verified": true
+        },
+        {
+          "label": "Government Award",
+          "value": "$500M (June 2026)",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2022 (Alphabet spinout)",
+          "verified": true
+        },
+        {
+          "label": "Chairman",
+          "value": "Eric Schmidt (ex-Google CEO)",
+          "verified": true
+        }
+      ],
+      "about": "SandboxAQ started inside Alphabet around 2016 as 'Sandbox,' an AI-and-quantum moonshot, and spun out as an independent company in March 2022 with Eric Schmidt as chairman and Jack Hidary as CEO. Its thesis: the next wave of AI value lies not in language models trained on internet text but in Large Quantitative Models — neural systems trained on equations, simulations, and experimental data from physics, chemistry, and biology.\n\nThe product portfolio makes the thesis concrete. Synthesis generates AI-based synthetic data and manages cryptographic inventory for post-quantum migration — it is used by the U.S. Navy. AQNav pairs quantum magnetometers with AI to read Earth's magnetic crust for GPS-denied navigation, and has been trialed with the U.S. Air Force and aerospace partners including Airbus and Boeing. Cardiac Diffusion applies AI to cardiac MRI for clinical heart modeling. In June 2026, the U.S. government awarded SandboxAQ a $500 million program to discover new chipmaking materials — the clearest signal yet that LQMs have first-tier government demand.\n\nFunding has tracked the milestones: a $300M+ first close at a $5.6B valuation (December 2024, Bloomberg), a $450M+ Series E at $5.75B (April 2025) with participation from Google and NVIDIA, and a $95M follow-on (July 2025) led by Rizvi Traverse, Forge Global, and the Ava Family Office — more than $1B raised in total per Reuters.",
+      "latestSignal": [
+        {
+          "headline": "US awards $500 million to Nvidia-backed SandboxAQ for finding new chipmaking materials",
+          "abstract": "The U.S. government awarded $500M to SandboxAQ for AI-driven discovery of new semiconductor materials; the company was valued at $5.75B in April 2025 and has raised $1B+ to date.",
+          "publisher": "Reuters",
+          "date": "2026-06-17",
+          "url": "https://www.reuters.com/technology/us-awards-500-million-nvidia-backed-sandboxaq-finding-new-chipmaking-materials-2026-06-17/"
+        },
+        {
+          "headline": "SandboxAQ Raises $95 Million to Advance AI Models That Solve Real-World Problems",
+          "abstract": "Follow-on financing led by Rizvi Traverse, Forge Global, and the Ava Family Office, after the $452M primary Series E round.",
+          "publisher": "The Quantum Insider",
+          "date": "2025-07-15",
+          "url": "https://thequantuminsider.com/2025/07/15/sandboxaq-raises-95-million-to-advance-ai-models-that-solve-real-world-problems/"
+        },
+        {
+          "headline": "SandboxAQ Adds $150M From Google, Nvidia And Others",
+          "abstract": "The Series E expanded to $450M+ at a $5.75B valuation, adding Google and NVIDIA to the investor base.",
+          "publisher": "Crunchbase News",
+          "date": "2025-04-04",
+          "url": "https://news.crunchbase.com/venture/sandboxaq-ai-quantum-raise-googl-nvda/"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2023-02-14",
+          "roundType": "Series B",
+          "amount": "$500M+",
+          "leadInvestors": "Eric Schmidt and a syndicate of technology leaders and institutional investors",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://siliconvalleyinvestclub.com/companies/sandboxaq/"
+        },
+        {
+          "date": "2024-12-18",
+          "roundType": "Series E (first close)",
+          "amount": "$300M+",
+          "leadInvestors": "Undisclosed (Fred Alger, T. Rowe Price, and others reported)",
+          "valuationAtRound": "$5.6B",
+          "sourceUrl": "https://www.bloomberg.com/news/articles/2024-12-18/ai-startup-sandboxaq-raises-funds-at-over-5-6-billion-valuation"
+        },
+        {
+          "date": "2025-04-07",
+          "roundType": "Series E (expanded)",
+          "amount": "$450M+",
+          "leadInvestors": "Undisclosed (Google and NVIDIA joined the round)",
+          "valuationAtRound": "$5.75B",
+          "sourceUrl": "https://www.thesaasnews.com/news/sandboxaq-raises-150-million-in-series-e/"
+        },
+        {
+          "date": "2025-07-15",
+          "roundType": "Follow-on",
+          "amount": "$95M",
+          "leadInvestors": "Rizvi Traverse, Forge Global, Ava Family Office",
+          "valuationAtRound": "~$5.75B",
+          "sourceUrl": "https://thequantuminsider.com/2025/07/15/sandboxaq-raises-95-million-to-advance-ai-models-that-solve-real-world-problems/"
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series E (first close)",
+          "valuation": "$5.6B",
+          "date": "2024-12-18"
+        },
+        {
+          "round": "Series E (expanded)",
+          "valuation": "$5.75B",
+          "date": "2025-04-07"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "—",
+        "ltvCac": "—",
+        "paybackPeriod": "—",
+        "arr": "Not disclosed; ~$90M revenue forecast for 2025 per press reports (The Information)"
+      },
+      "revenueStatus": {
+        "text": "Not publicly confirmed. Press reports (The Information) forecast roughly $90M in revenue for 2025, driven by government and enterprise contracts across cryptography, navigation, and life sciences.",
+        "sourced": false,
+        "source": ""
+      },
+      "capTableSummary": [
+        {
+          "investor": "Eric Schmidt",
+          "tier": "Tier 1",
+          "notes": "Chairman and anchor investor; former Google CEO"
+        },
+        {
+          "investor": "Jack Hidary",
+          "tier": "Founder",
+          "notes": "Founder and CEO"
+        },
+        {
+          "investor": "Alphabet",
+          "tier": "Tier 1",
+          "notes": "Origin lab; spinout lineage"
+        },
+        {
+          "investor": "Google",
+          "tier": "Tier 1",
+          "notes": "Joined expanded Series E (April 2025)"
+        },
+        {
+          "investor": "NVIDIA",
+          "tier": "Tier 1",
+          "notes": "Strategic investor; GPU compute partnership"
+        },
+        {
+          "investor": "Rizvi Traverse",
+          "tier": "Tier 2",
+          "notes": "Led $95M follow-on (July 2025)"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Google",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series E"
+          ],
+          "totalEstimatedCheck": "Undisclosed (part of $150M April 2025 tranche)",
+          "fundStageFocus": "Strategic",
+          "profileUrl": "https://about.google"
+        },
+        {
+          "firmName": "NVIDIA",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series E"
+          ],
+          "totalEstimatedCheck": "Undisclosed",
+          "fundStageFocus": "Strategic",
+          "profileUrl": "https://www.nvidia.com"
+        },
+        {
+          "firmName": "Rizvi Traverse",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Follow-on (July 2025)"
+          ],
+          "totalEstimatedCheck": "Undisclosed (co-led $95M)",
+          "fundStageFocus": "Growth / crossover",
+          "profileUrl": ""
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Series B (February 2023)",
+          "investors": [
+            {
+              "name": "Eric Schmidt and syndicate",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series E (December 2024 first close)",
+          "investors": [
+            {
+              "name": "Institutional investors",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series E expansion (April 2025)",
+          "investors": [
+            {
+              "name": "Google",
+              "role": "Participant"
+            },
+            {
+              "name": "NVIDIA",
+              "role": "Participant"
+            }
+          ]
+        },
+        {
+          "round": "Follow-on (July 2025)",
+          "investors": [
+            {
+              "name": "Rizvi Traverse",
+              "role": "Lead"
+            },
+            {
+              "name": "Forge Global",
+              "role": "Lead"
+            },
+            {
+              "name": "Ava Family Office",
+              "role": "Lead"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [],
+      "products": [
+        {
+          "name": "Synthesis",
+          "description": "AI synthetic-data generation and cryptographic security platform",
+          "category": "software",
+          "deploymentStatus": "live",
+          "longDescription": "Synthesis uses physics-grounded generative models to produce synthetic datasets and to inventory, assess, and remediate an organization's cryptography — including post-quantum readiness. It is used by the U.S. Navy and enterprise customers in financial services.",
+          "keySpecs": "Synthetic data generation, cryptographic inventory and agility, post-quantum migration support",
+          "knownCustomers": [
+            "U.S. Navy",
+            "Fortune 500 financial institutions"
+          ],
+          "differentiators": "Physics-based data generation versus purely statistical augmentation"
+        },
+        {
+          "name": "AQNav",
+          "description": "Quantum-assisted magnetic navigation for GPS-denied environments",
+          "category": "hardware",
+          "deploymentStatus": "live (flight trials)",
+          "longDescription": "AQNav combines quantum magnetometers with AI models of Earth's magnetic crust to give aircraft precise positioning where GPS is jammed or denied. It has been trialed with the U.S. Air Force (AFRL) and aerospace partners including Airbus and Boeing.",
+          "keySpecs": "Quantum magnetometer array, magnetic-anomaly AI mapping, airborne deployment",
+          "knownCustomers": [
+            "U.S. Air Force (AFRL)",
+            "Airbus (trials)",
+            "Boeing (trials)"
+          ],
+          "differentiators": "One of the first commercial quantum-sensor navigation systems flying real trials"
+        },
+        {
+          "name": "Cardiac Diffusion",
+          "description": "AI-powered cardiac MRI analysis for clinical heart modeling",
+          "category": "software",
+          "deploymentStatus": "live",
+          "longDescription": "Cardiac Diffusion applies diffusion-model AI to cardiac MRI scans to model heart structure and function, supporting clinical cardiology workflows. Reported to have received FDA 510(k) clearance.",
+          "keySpecs": "Cardiac MRI analysis, diffusion-based modeling, clinical workflow integration",
+          "knownCustomers": [
+            "Hospital cardiology programs"
+          ],
+          "differentiators": "LQM methods applied to regulated clinical imaging"
+        },
+        {
+          "name": "LQM Materials & Chemistry Platform",
+          "description": "AI simulation platform for materials and molecular discovery — basis of the $500M chipmaking award",
+          "category": "software",
+          "deploymentStatus": "awarded / in development",
+          "longDescription": "SandboxAQ's materials program applies LQMs to simulate and discover new materials, including semiconductors. In June 2026 the U.S. government awarded the company a $500 million program for discovering new chipmaking materials, making this the company's largest known engagement.",
+          "keySpecs": "Neural PDE solvers, molecular simulation, spin-aware chemistry models, GPU-scale training",
+          "knownCustomers": [
+            "U.S. Government (chipmaking materials program)"
+          ],
+          "differentiators": "Simulation-first discovery at government scale, backed by NVIDIA compute"
+        }
+      ],
+      "pricingModel": "Enterprise and government contracts plus platform subscriptions; per-program licensing for defense products (AQNav, Synthesis); award-funded development for the materials program.",
+      "integrationEcosystem": [
+        "NVIDIA GPU/CUDA compute stack",
+        "U.S. Department of Defense programs (Navy, Air Force)",
+        "Aerospace partners (Airbus, Boeing trials)",
+        "Hospital imaging systems (cardiac MRI)",
+        "Cloud providers (GCP, AWS)"
+      ],
+      "techStack": [
+        {
+          "category": "AI",
+          "technologies": [
+            "Large Quantitative Models (LQMs)",
+            "Neural PDE solvers",
+            "Generative synthetic-data models",
+            "Quantum-inspired algorithms"
+          ],
+          "plainEnglishExplanation": "Models that learn physics and chemistry equations, not just text."
+        },
+        {
+          "category": "Quantum & Hardware",
+          "technologies": [
+            "Quantum magnetometers (AQNav)",
+            "Quantum simulation tooling",
+            "NVIDIA GPU clusters"
+          ],
+          "plainEnglishExplanation": "Quantum sensors and heavy GPU compute where physics demands it."
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "LQM Engine",
+          "description": "Physics-grounded model family trained on equations, simulations, and experimental data",
+          "category": "AI Platform",
+          "keySpecs": "Multi-domain (chemistry, materials, navigation, crypto), GPU-scale training",
+          "differentiators": "Trained on scientific ground truth rather than internet text",
+          "plainEnglishExplanation": "An AI that knows the laws of physics because it learned the equations."
+        }
+      ],
+      "coreIP": {
+        "patents": [
+          {
+            "title": "Physics-informed neural network and navigation patents (portfolio)",
+            "status": "Granted and pending",
+            "url": ""
+          }
+        ],
+        "proprietarySystems": [
+          "LQM training stack",
+          "AQNav quantum navigation system",
+          "Synthesis cryptographic platform"
+        ],
+        "keyClaims": [
+          "$500M U.S. award for chipmaking-materials discovery (June 2026)",
+          "$5.75B valuation with $1B+ raised",
+          "U.S. Navy and Air Force program wins; Airbus and Boeing trials"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "LQMs trained on equations rather than internet text",
+          "Quantum-sensor navigation in GPS-denied environments"
+        ],
+        "commerciallyPositioned": [
+          "$500M U.S. government award (June 2026)",
+          "Navy and Air Force programs; Airbus/Boeing trials",
+          "NVIDIA and Google strategic backing"
+        ]
+      },
+      "marketSize": {
+        "tam": "$80B+ (AI for materials, cryptography, defense navigation, and life sciences, 2030 est.)",
+        "sam": "$15-25B (LQM platform plus defense and navigation programs)",
+        "som": "$1-2B (near-term, est.)"
+      },
+      "marketDrivers": [
+        "Government demand for AI-accelerated materials discovery and chip sovereignty",
+        "Post-quantum cryptography migration deadlines (NIST standards)",
+        "GPS-denial driving magnetic-navigation investment",
+        "Pharma and chemical industry demand for simulation-first discovery"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "Schrödinger",
+          "type": "indirect",
+          "funding": "Public (~$1.5-2B market cap)",
+          "headcount": "500+",
+          "keyDifferentiator": "Incumbent physics-based drug-discovery software",
+          "moatSummary": "Two decades of validated simulation tooling embedded in pharma workflows"
+        },
+        {
+          "name": "Isomorphic Labs",
+          "type": "indirect",
+          "funding": "$600M raised",
+          "headcount": "~200",
+          "keyDifferentiator": "DeepMind-spun AI drug design built on AlphaFold",
+          "moatSummary": "Alphabet backing and AlphaFold IP"
+        },
+        {
+          "name": "IonQ",
+          "type": "indirect",
+          "funding": "Public (multi-billion market cap)",
+          "headcount": "500+",
+          "keyDifferentiator": "Actual quantum computers for chemistry and optimization",
+          "moatSummary": "Hardware roadmap and national-lab relationships"
+        },
+        {
+          "name": "IBM Quantum / Microsoft Azure Quantum",
+          "type": "indirect",
+          "funding": "Public megacaps",
+          "headcount": "100,000+",
+          "keyDifferentiator": "Full-stack quantum plus classical simulation platforms",
+          "moatSummary": "Research depth and cloud distribution"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Revenue Concentration",
+          "description": "Large government awards ($500M materials program, Navy, Air Force) concentrate revenue in public-sector programs with political and budget timing risk.",
+          "mitigation": "Diversify into enterprise crypto-compliance and life-science subscriptions.",
+          "severity": "high",
+          "confidence": "moderate"
+        },
+        {
+          "category": "Brand Clarity",
+          "description": "The 'AQ' branding invites confusion between classical physics-based AI and actual quantum computing, inviting skepticism.",
+          "mitigation": "Emphasize LQM framing and deliverable products (Navy, FDA pathway) over quantum hype.",
+          "severity": "medium",
+          "confidence": "high"
+        },
+        {
+          "category": "Deep-Tech Sales Cycles",
+          "description": "Government and enterprise validation cycles run 6-24 months, straining cash conversion despite a large war chest.",
+          "mitigation": "$1B+ raised; milestone-based award structures.",
+          "severity": "high",
+          "confidence": "high"
+        },
+        {
+          "category": "Hyperscaler Competition",
+          "description": "Google, IBM, and Microsoft could productize similar simulation AI inside their clouds.",
+          "mitigation": "Neutral positioning and defense-grade deployments hyperscalers can't match.",
+          "severity": "medium",
+          "confidence": "moderate"
+        },
+        {
+          "category": "Execution on the $500M Award",
+          "description": "The chipmaking-materials program carries deliverable milestones; underperformance could constrain future awards.",
+          "mitigation": "Phased program structure and NVIDIA compute partnership.",
+          "severity": "medium",
+          "confidence": "low"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "ITAR / EAR (defense products such as AQNav)",
+          "FDA 510(k) pathway (Cardiac Diffusion)",
+          "Federal Acquisition Regulation (government awards)"
+        ],
+        "oversightBodies": [
+          "U.S. Department of Defense",
+          "FDA",
+          "U.S. Department of Commerce (BIS)"
+        ],
+        "pendingLegislation": [
+          "Export-control updates for quantum and AI technologies",
+          "CHIPS program execution rules"
+        ],
+        "notes": "SandboxAQ's product mix spans defense, health, and cryptography — each with its own regulator. The $500M award embeds federal milestone oversight and keeps the company squarely inside U.S. industrial-policy priorities."
+      },
+      "leadership": [
+        {
+          "name": "Jack Hidary",
+          "title": "Founder & CEO",
+          "initials": "JH",
+          "background": "Serial technology entrepreneur; author of 'Quantum Computing: An Applied Approach'; has led SandboxAQ since its 2022 Alphabet spinout.",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Eric Schmidt",
+          "title": "Chairman",
+          "initials": "ES",
+          "background": "Former Google CEO and Executive Chairman; chairs SandboxAQ and is a major investor.",
+          "linkedInUrl": ""
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Eric Schmidt",
+          "title": "Chairman",
+          "affiliation": "SandboxAQ / former Google",
+          "isInvestorSeat": true
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Research & AI",
+          "percentage": "~40% (est.)"
+        },
+        {
+          "function": "Engineering",
+          "percentage": "~25% (est.)"
+        },
+        {
+          "function": "Government & Business Development",
+          "percentage": "~20% (est.)"
+        },
+        {
+          "function": "G&A",
+          "percentage": "~15% (est.)"
+        }
+      ],
+      "gtmMotion": "Land-and-expand through government and Fortune 500 lighthouse programs (U.S. Navy, Air Force, chipmakers), then productize into platform subscriptions; Schmidt-led credibility and the NVIDIA partnership open doors that pure startups cannot.",
+      "targetCustomerSegments": [
+        {
+          "segment": "U.S. Government / DoD",
+          "tags": [
+            "navigation",
+            "materials",
+            "cryptography"
+          ]
+        },
+        {
+          "segment": "Pharma & Chemicals",
+          "tags": [
+            "simulation",
+            "molecular design"
+          ]
+        },
+        {
+          "segment": "Financial Services",
+          "tags": [
+            "cryptography",
+            "PQC migration"
+          ]
+        },
+        {
+          "segment": "Aerospace",
+          "tags": [
+            "GPS-denied navigation"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "Direct government sales",
+        "Enterprise direct sales",
+        "Strategic partnerships (NVIDIA, Airbus, Boeing)",
+        "Academic collaborations"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "6-24 months (government programs; enterprise pilots)",
+        "dealSizeRange": "$500K-$500M+ (program awards)"
+      },
+      "knownCustomers": [
+        {
+          "name": "U.S. Navy",
+          "description": "Uses Synthesis for cryptographic security and synthetic data",
+          "isPublic": true
+        },
+        {
+          "name": "U.S. Air Force / AFRL",
+          "description": "AQNav magnetic-navigation trials",
+          "isPublic": true
+        },
+        {
+          "name": "U.S. Government (chipmaking materials program)",
+          "description": "$500M award for AI-driven discovery of new semiconductor materials (June 2026)",
+          "isPublic": true
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "NVIDIA",
+          "type": "Strategic",
+          "description": "GPU compute partnership and Series E investment"
+        },
+        {
+          "partner": "Airbus",
+          "type": "Commercial",
+          "description": "AQNav flight trials"
+        },
+        {
+          "partner": "Boeing",
+          "type": "Commercial",
+          "description": "AQNav trials"
+        },
+        {
+          "partner": "U.S. Department of Defense",
+          "type": "Government",
+          "description": "Navy (Synthesis) and Air Force (AQNav) programs; $500M materials award"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2016",
+          "event": "Project starts inside Alphabet",
+          "description": "Sandbox begins as an AI-and-quantum moonshot inside Alphabet's moonshot factory.",
+          "sourceUrl": "",
+          "category": "Founding"
+        },
+        {
+          "date": "2022-03",
+          "event": "Alphabet spinout",
+          "description": "SandboxAQ becomes an independent company with Eric Schmidt as chairman and Jack Hidary as CEO.",
+          "sourceUrl": "",
+          "category": "Founding"
+        },
+        {
+          "date": "2023-02-14",
+          "event": "$500M+ Series B",
+          "description": "Eric Schmidt and a syndicate of technology leaders and institutions fund the first major external round.",
+          "sourceUrl": "https://siliconvalleyinvestclub.com/companies/sandboxaq/",
+          "category": "Funding"
+        },
+        {
+          "date": "2024-12-18",
+          "event": "First close at $5.6B",
+          "description": "SandboxAQ raises $300M+ at a $5.6B valuation (Bloomberg).",
+          "sourceUrl": "https://www.bloomberg.com/news/articles/2024-12-18/ai-startup-sandboxaq-raises-funds-at-over-5-6-billion-valuation",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-04-07",
+          "event": "Series E: $450M+ at $5.75B",
+          "description": "Round expands with Google and NVIDIA joining; TIME100 Most Influential Companies listing follows.",
+          "sourceUrl": "https://www.thesaasnews.com/news/sandboxaq-raises-150-million-in-series-e/",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-07-15",
+          "event": "$95M follow-on",
+          "description": "Rizvi Traverse, Forge Global, and Ava Family Office lead additional financing.",
+          "sourceUrl": "https://thequantuminsider.com/2025/07/15/sandboxaq-raises-95-million-to-advance-ai-models-that-solve-real-world-problems/",
+          "category": "Funding"
+        },
+        {
+          "date": "2026-06-17",
+          "event": "$500M U.S. award for chipmaking materials",
+          "description": "The U.S. government awards SandboxAQ $500M to discover new semiconductor materials with LQMs.",
+          "sourceUrl": "https://www.reuters.com/technology/us-awards-500-million-nvidia-backed-sandboxaq-finding-new-chipmaking-materials-2026-06-17/",
+          "category": "Milestone"
+        }
+      ],
+      "news": [
+        {
+          "headline": "US awards $500 million to Nvidia-backed SandboxAQ for finding new chipmaking materials",
+          "source": "Reuters",
+          "date": "2026-06-17",
+          "summary": "Government program for AI-driven semiconductor materials discovery; $1B+ raised to date.",
+          "url": "https://www.reuters.com/technology/us-awards-500-million-nvidia-backed-sandboxaq-finding-new-chipmaking-materials-2026-06-17/",
+          "categories": [
+            "Government",
+            "Funding"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "SandboxAQ Raises $95 Million to Advance AI Models That Solve Real-World Problems",
+          "source": "The Quantum Insider",
+          "date": "2025-07-15",
+          "summary": "Follow-on led by Rizvi Traverse, Forge Global, and the Ava Family Office.",
+          "url": "https://thequantuminsider.com/2025/07/15/sandboxaq-raises-95-million-to-advance-ai-models-that-solve-real-world-problems/",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "SandboxAQ Adds $150M From Google, Nvidia And Others",
+          "source": "Crunchbase News",
+          "date": "2025-04-04",
+          "summary": "Series E expands to $450M+ at a $5.75B valuation.",
+          "url": "https://news.crunchbase.com/venture/sandboxaq-ai-quantum-raise-googl-nvda/",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "$500M U.S. government award for discovering new chipmaking materials (June 17, 2026); valued at $5.75B in April 2025; $1B+ raised to date",
+          "sourceName": "Reuters",
+          "url": "https://www.reuters.com/technology/us-awards-500-million-nvidia-backed-sandboxaq-finding-new-chipmaking-materials-2026-06-17/",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "$300M+ first close at $5.6B valuation (December 18, 2024); chaired by Eric Schmidt; spun out of Alphabet",
+          "sourceName": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2024-12-18/ai-startup-sandboxaq-raises-funds-at-over-5-6-billion-valuation",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "Series E expanded to $450M+ at $5.75B (April 2025); total raised $950M+ at that point",
+          "sourceName": "The SaaS News",
+          "url": "https://www.thesaasnews.com/news/sandboxaq-raises-150-million-in-series-e/",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "Google and NVIDIA joined the Series E expansion ($150M tranche, April 2025)",
+          "sourceName": "Crunchbase News",
+          "url": "https://news.crunchbase.com/venture/sandboxaq-ai-quantum-raise-googl-nvda/",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "$95M follow-on led by Rizvi Traverse, Forge Global, and Ava Family Office (July 2025)",
+          "sourceName": "The Quantum Insider",
+          "url": "https://thequantuminsider.com/2025/07/15/sandboxaq-raises-95-million-to-advance-ai-models-that-solve-real-world-problems/",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "TIME100 Most Influential Companies (2025); Alphabet spinout; valuation trajectory",
+          "sourceName": "TIME",
+          "url": "https://time.com/collections/time100-companies-2025/7289578/sandboxaq/",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        }
+      ],
+      "jobs": "https://www.sandboxaq.com/careers"
+    }
+  },
+  {
+    "id": "neros",
+    "name": "Neros",
+    "industry": "Aerospace & Defense",
+    "schemaVersion": 1,
+    "tagline": "America's mass-produced FPV drones — from teenage drone racers to a $2.5B defense company",
+    "elevatorPitch": "Neros is an El Segundo-based defense startup founded in 2023 by former professional FPV drone racers Soren Monroe-Anderson and Olaf Hichwa, who met at a 2017 drone-racing competition and later walked into the Pentagon as 20-somethings to sell drones they built themselves. The company designs and mass-produces American FPV strike drones (Archer, ~$2,000/unit, ~20km range) and interceptor drones, was the first to put an FPV drone on the Pentagon's Blue UAS list, won up to $500M in U.S. Army contracts, and supplies Ukraine. Funding scaled from a $35M Series A (March 2025, Vy Capital-led) to a $75M Series B (November 2025, Sequoia-led) to a $250M Series C at a $2.5B valuation (August 2026, Sequoia and American Strategic Technology Fund) — roughly $360M total.",
+    "logoEmoji": "🎯",
+    "websiteUrl": "https://www.neros.tech",
+    "foundedYear": "2023",
+    "location": "El Segundo, CA, United States",
+    "founders": [
+      "Soren Monroe-Anderson",
+      "Olaf Hichwa"
+    ],
+    "lastUpdated": "2026-09-09T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "🎯",
+        "name": "Neros",
+        "tagline": "Mass-produced American FPV drones for modern warfare",
+        "foundedYear": "2023",
+        "hq": "El Segundo, CA, United States",
+        "employeeCount": "~200-300 (est.)",
+        "website": "https://www.neros.tech",
+        "stage": "Late Stage VC ($2.5B valuation)"
+      },
+      "theTake": "Neros is the archetype of post-Ukraine American defense manufacturing: two teenage drone racers who reached the battlefield before the boardroom, building $2,000 FPV strike drones at a pace traditional primes cannot match. The company's trajectory — $35M Series A to $75M Sequoia-led Series B to $250M Series C at $2.5B in 17 months — tracks the Pentagon's own pivot to attritable mass over exquisite platforms, capped by a $500M Army program and first-mover Blue UAS listing. The bear case is real too: Russia sanctioned Neros (a badge of honor in this market), unit economics at 'a million drones a year' are unproven, and Anduril plus a wave of VC-funded drone startups are racing for the same contracts. Sequoia's Shaun Maguire calling them the 'Toyota of defense drones' is the bull thesis in one line — the question is whether mass production at automotive cadence survives contact with the defense procurement cycle.",
+      "quickStats": [
+        {
+          "label": "Latest Valuation",
+          "value": "$2.5B (Aug 2026)",
+          "verified": true
+        },
+        {
+          "label": "Last Round",
+          "value": "$250M Series C (Aug 2026)",
+          "verified": true
+        },
+        {
+          "label": "Total Funding",
+          "value": "~$360M",
+          "verified": true
+        },
+        {
+          "label": "Army Program",
+          "value": "Up to $500M (2026)",
+          "verified": true
+        },
+        {
+          "label": "Flagship Product",
+          "value": "Archer FPV strike drone (~$2K/unit)",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2023 by ex-drone racers",
+          "verified": true
+        },
+        {
+          "label": "Factory",
+          "value": "250,000 sq ft, El Segundo",
+          "verified": true
+        }
+      ],
+      "about": "Neros was founded in 2023 by Soren Monroe-Anderson and Olaf Hichwa, two former professional FPV drone racers who met at a 2017 drone-racing competition in Muncie, Indiana. Monroe-Anderson, around 20 years old at the time, walked into the Pentagon with Hichwa to pitch drones they had built themselves — an approach that matched the lesson of Ukraine's battlefield: cheap, attritable, mass-produced drones were beating exquisite platforms.\n\nThe company designs, manufactures, and sells American-made FPV strike drones and interceptors from a 250,000-square-foot factory in El Segundo, California. Its flagship Archer drone costs roughly $2,000 per unit with a range of about 20km, and in 2025 Neros became the first company to place an FPV drone on the Pentagon's Blue UAS list — letting the Department of War buy and field it without lengthy approvals. In 2026 it won up to $500 million in U.S. Army contracts to field American FPV drones at scale, secured Marine Corps contracts for the Archer Strike platform, and supplies systems to Ukraine, where Russian forces have reportedly deployed Neros drones against their own manufacturers' homeland — a dynamic that led Russia to sanction the company.\n\nCapital scaled with the mission: a $35M Series A (March 2025) led by Vy Capital with Founders Fund, NEO, and Sequoia Capital; a $75M Series B (November 2025) led by Sequoia Capital with Interlagos participation, landing in The New York Times' profile of 'the 20-somethings who raised $121 million to build military drones'; and a $250M Series C (August 2026) led by Sequoia Capital and American Strategic Technology Fund with Interlagos, MANTIS Venture Capital, and Thiel Capital — tripling valuation to $2.5B and funding the ramp toward a million units a year, plus new products including Archer AI (multi-drone control), Marksman, and Bandit (counter-UAS interceptor).",
+      "latestSignal": [
+        {
+          "headline": "Neros Raises $250M Series C at $2.5B Valuation to Scale Autonomous and Interceptor Drone Programs",
+          "abstract": "Sequoia and American Strategic Technology Fund led the round, tripling valuation to $2.5B; new products include Archer AI, Marksman, and Bandit counter-UAS.",
+          "publisher": "Neros (company) / Bloomberg",
+          "date": "2026-08-11",
+          "url": "https://www.neros.tech/articles/neros-raises-250m-series-c-at-2-5b-valuation-to-scale-autonomous-and-interceptor-drone-programs"
+        },
+        {
+          "headline": "Neros Wins Up to $500 Million to Flood the Army with American FPV Drones",
+          "abstract": "The U.S. Army awarded Neros contracts worth up to $500M to field American-made FPV drones at scale.",
+          "publisher": "Rex Shares (drone market coverage)",
+          "date": "2026-07-17",
+          "url": "https://www.rexshares.com/the-drone-market-this-week-neros-500-million-army-deal-helsings-18-billion-valuation-and-counter-drone-at-the-border/"
+        },
+        {
+          "headline": "Neros Closes $75M Series B Fundraise led by Sequoia Capital",
+          "abstract": "Series B followed the company's emergence as a leading supplier of FPV drones to the U.S. Army; total raised capital reached ~$121M at that point.",
+          "publisher": "Neros (company) / NYT",
+          "date": "2025-11-10",
+          "url": "https://www.neros.tech/articles/neros-closes-75m-series-b-fundraise-led-by-sequoia-capital"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2025-03-01",
+          "roundType": "Series A",
+          "amount": "$35M",
+          "leadInvestors": "Vy Capital",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://startupintros.com/orgs/neros-technologies"
+        },
+        {
+          "date": "2025-11-10",
+          "roundType": "Series B",
+          "amount": "$75M",
+          "leadInvestors": "Sequoia Capital",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://www.neros.tech/articles/neros-closes-75m-series-b-fundraise-led-by-sequoia-capital"
+        },
+        {
+          "date": "2026-08-11",
+          "roundType": "Series C",
+          "amount": "$250M",
+          "leadInvestors": "Sequoia Capital and American Strategic Technology Fund",
+          "valuationAtRound": "$2.5B post-money",
+          "sourceUrl": "https://www.bloomberg.com/news/articles/2026-08-11/defense-startup-neros-triples-valuation-to-2-5-billion"
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series C",
+          "valuation": "$2.5B",
+          "date": "2026-08-11"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "—",
+        "ltvCac": "—",
+        "paybackPeriod": "—",
+        "arr": "Not disclosed; defense contract backlog anchored by up to $500M Army program"
+      },
+      "revenueStatus": {
+        "text": "Not disclosed. Revenue is driven by U.S. Army and Marine Corps contract awards (up to $500M Army program in 2026), direct field sales to Ukraine, and production contracts from the Blue UAS-listed Archer platform.",
+        "sourced": false,
+        "source": ""
+      },
+      "capTableSummary": [
+        {
+          "investor": "Sequoia Capital",
+          "tier": "Tier 1",
+          "notes": "Led Series B ($75M) and co-led Series C ($250M); earlier participation in Series A"
+        },
+        {
+          "investor": "American Strategic Technology Fund",
+          "tier": "Tier 1",
+          "notes": "Co-led $250M Series C (August 2026)"
+        },
+        {
+          "investor": "Vy Capital",
+          "tier": "Tier 1",
+          "notes": "Led $35M Series A (March 2025)"
+        },
+        {
+          "investor": "Founders Fund",
+          "tier": "Tier 2",
+          "notes": "Series A participant"
+        },
+        {
+          "investor": "Thiel Capital",
+          "tier": "Tier 2",
+          "notes": "Series C participant"
+        },
+        {
+          "investor": "Soren Monroe-Anderson",
+          "tier": "Founder",
+          "notes": "Co-Founder and CEO"
+        },
+        {
+          "investor": "Olaf Hichwa",
+          "tier": "Founder",
+          "notes": "Co-Founder"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Sequoia Capital",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series A",
+            "Series B",
+            "Series C"
+          ],
+          "totalEstimatedCheck": "$100M+ (est., led Series B and co-led Series C)",
+          "fundStageFocus": "Seed to Growth",
+          "profileUrl": "https://www.sequoiacap.com"
+        },
+        {
+          "firmName": "American Strategic Technology Fund",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series C"
+          ],
+          "totalEstimatedCheck": "Undisclosed (co-led $250M round)",
+          "fundStageFocus": "Strategic / defense-adjacent",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "Vy Capital",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series A"
+          ],
+          "totalEstimatedCheck": "Undisclosed (led $35M Series A)",
+          "fundStageFocus": "Growth",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "Founders Fund",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series A"
+          ],
+          "totalEstimatedCheck": "Undisclosed",
+          "fundStageFocus": "Early to Growth (defense focus)",
+          "profileUrl": "https://foundersfund.com"
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Series A (March 2025)",
+          "investors": [
+            {
+              "name": "Vy Capital",
+              "role": "Lead"
+            },
+            {
+              "name": "Founders Fund",
+              "role": "Participant"
+            },
+            {
+              "name": "NEO",
+              "role": "Participant"
+            },
+            {
+              "name": "Sequoia Capital",
+              "role": "Participant"
+            }
+          ]
+        },
+        {
+          "round": "Series B (November 2025)",
+          "investors": [
+            {
+              "name": "Sequoia Capital",
+              "role": "Lead"
+            },
+            {
+              "name": "Interlagos",
+              "role": "Participant"
+            }
+          ]
+        },
+        {
+          "round": "Series C (August 2026)",
+          "investors": [
+            {
+              "name": "Sequoia Capital",
+              "role": "Co-lead"
+            },
+            {
+              "name": "American Strategic Technology Fund",
+              "role": "Co-lead"
+            },
+            {
+              "name": "Interlagos",
+              "role": "Participant"
+            },
+            {
+              "name": "MANTIS Venture Capital",
+              "role": "Participant"
+            },
+            {
+              "name": "Thiel Capital",
+              "role": "Participant"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [],
+      "products": [
+        {
+          "name": "Archer (FPV Strike Drone)",
+          "description": "American-made FPV strike drone, ~$2,000 per unit, ~20km range",
+          "category": "hardware",
+          "deploymentStatus": "live (mass production)",
+          "longDescription": "Archer is Neros' flagship FPV strike drone — designed for attritable mass rather than exquisite performance. At roughly $2,000 per unit with ~20km range, it is built for the doctrine Ukraine proved: thousands of cheap drones beat a handful of expensive ones. Archer is on the Pentagon's Blue UAS list, making it directly procurable without lengthy waivers.",
+          "keySpecs": "~$2,000/unit, ~20km range, FPV strike, Blue UAS listed, NDAA-compliant American supply chain",
+          "knownCustomers": [
+            "U.S. Army",
+            "U.S. Marine Corps",
+            "Ukraine defense forces"
+          ],
+          "differentiators": "First FPV drone on Blue UAS; mass-producible at automotive cadence"
+        },
+        {
+          "name": "Archer Strike",
+          "description": "Marine Corps-contracted strike variant of the Archer platform",
+          "category": "hardware",
+          "deploymentStatus": "live",
+          "longDescription": "Archer Strike is the strike-optimized variant of the Archer platform, secured under a multi-million Marine Corps contract. It extends the core FPV airframe with payload and mission configurations for U.S. Marine Corps operations.",
+          "keySpecs": "Strike-optimized payload bay, Marine Corps program of record",
+          "knownCustomers": [
+            "U.S. Marine Corps"
+          ],
+          "differentiators": "Service-specific configuration of a mass-producible platform"
+        },
+        {
+          "name": "Archer AI",
+          "description": "Autonomous multi-drone control layer (announced August 2026)",
+          "category": "software",
+          "deploymentStatus": "in development / announced",
+          "longDescription": "Archer AI extends the Archer platform with autonomy — enabling single operators to control multiple drones and execute coordinated missions, moving Neros from remotely-piloted to autonomous swarm operations.",
+          "keySpecs": "Multi-drone operator control, onboard autonomy, coordinated mission execution",
+          "knownCustomers": [
+            "U.S. Army programs"
+          ],
+          "differentiators": "Software layer that multiplies the value of each airframe"
+        },
+        {
+          "name": "Bandit (Counter-UAS Interceptor)",
+          "description": "Interceptor drone designed to defeat enemy FPV and quadcopter threats",
+          "category": "hardware",
+          "deploymentStatus": "announced / early production (2026)",
+          "longDescription": "Bandit is Neros' answer to the drone-vs-drone battlefield: an interceptor designed to hunt and defeat enemy FPV drones and quadcopters, developed with counter-UAS partner CX2. It rounds out a portfolio that spans strike, autonomy, and air defense.",
+          "keySpecs": "Interceptor mission profile, CX2 counter-UAS integration",
+          "knownCustomers": [
+            "U.S. Army"
+          ],
+          "differentiators": "Same mass-production economics applied to counter-drone missions"
+        }
+      ],
+      "pricingModel": "Defense contract sales (unit-based pricing on Archer platforms, program-level awards such as the up-to-$500M Army contract); direct sales to allied forces including Ukraine.",
+      "integrationEcosystem": [
+        "U.S. Army PBAS (Program Blueprint for Autonomous Systems)",
+        "Blue UAS list (DIU)",
+        "Defense Innovation Unit",
+        "CX2 (counter-UAS integration)",
+        "Ukraine defense procurement channels"
+      ],
+      "techStack": [
+        {
+          "category": "Hardware",
+          "technologies": [
+            "FPV quadcopter airframes",
+            "In-house motor and electronics design",
+            "NDAA-compliant supply chain",
+            "High-rate factory automation"
+          ],
+          "plainEnglishExplanation": "Cheap, disposable, mass-producible drones built in America."
+        },
+        {
+          "category": "Software",
+          "technologies": [
+            "Archer AI autonomy stack",
+            "Multi-drone operator control",
+            "Interceptor guidance"
+          ],
+          "plainEnglishExplanation": "Software that lets one operator command many drones."
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "High-Rate American FPV Manufacturing",
+          "description": "Vertically integrated design and 250,000 sq ft production line for attritable drones",
+          "category": "Manufacturing",
+          "keySpecs": "250,000 sq ft El Segundo factory; ramp toward ~1M units/year target",
+          "differentiators": "One of the only American factories producing FPV drones at scale",
+          "plainEnglishExplanation": "A Tesla-style production line, but for $2,000 strike drones."
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "Archer airframe and electronics design",
+          "High-rate production line",
+          "Archer AI autonomy stack"
+        ],
+        "keyClaims": [
+          "First FPV drone on the Pentagon's Blue UAS list",
+          "Up to $500M in U.S. Army contracts",
+          "$2,000/unit cost at scale",
+          "$2.5B valuation, ~$360M raised"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "First-mover Blue UAS listing for FPV strike drones",
+          "Racing-derived airframe engineering with battlefield iteration"
+        ],
+        "commerciallyPositioned": [
+          "Up to $500M Army program",
+          "Marine Corps contracts for Archer Strike",
+          "Active battlefield validation in Ukraine",
+          "Sequoia conviction from Series A through Series C"
+        ]
+      },
+      "marketSize": {
+        "tam": "$40B+ (global military UAS and loitering munitions, 2030 est.)",
+        "sam": "$10-15B (U.S. and allied attritable drone programs)",
+        "som": "$1-2B (near-term Army/Marine Corps programs, est.)"
+      },
+      "marketDrivers": [
+        "Ukraine war proving attritable-mass drone doctrine",
+        "Pentagon shift from exquisite platforms to expendable mass (PBAS, DIU)",
+        "China supply-chain risk driving NDAA-compliant American manufacturing",
+        "Counter-UAS demand as drone-vs-drone warfare expands"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "Anduril Industries",
+          "type": "direct",
+          "funding": "$11.3B+ raised",
+          "headcount": "4,100+",
+          "keyDifferentiator": "Full-stack autonomous defense platforms (Lattice, Fury, drones) with $61B valuation",
+          "moatSummary": "Scale, capital, and multi-domain platform breadth"
+        },
+        {
+          "name": "Skydio",
+          "type": "direct",
+          "funding": "$740M+ raised",
+          "headcount": "~1,000",
+          "keyDifferentiator": "Autonomous American quadcopters (X10) with strong DoD adoption",
+          "moatSummary": "Autonomy software leadership and Blue UAS incumbency"
+        },
+        {
+          "name": " Shield AI",
+          "type": "direct",
+          "funding": "$1B+ raised",
+          "headcount": "~1,000",
+          "keyDifferentiator": "Hivemind autonomy stack and V-BAT aircraft",
+          "moatSummary": "Autonomy IP and multi-service contracts"
+        },
+        {
+          "name": "Chinese FPV manufacturers (DJI ecosystem)",
+          "type": "indirect",
+          "funding": "Private (China)",
+          "headcount": "N/A",
+          "keyDifferentiator": "Cheapest units at massive scale, but NDAA-banned for U.S. defense use",
+          "moatSummary": "Cost leadership excluded from U.S. defense procurement"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Adversary Response",
+          "description": "Russia sanctioned Neros and its drones are being used (and countered) on the battlefield; adversary adaptation is constant.",
+          "mitigation": "Rapid iteration cycles and low unit costs that absorb attrition.",
+          "severity": "high",
+          "confidence": "high"
+        },
+        {
+          "category": "Production Scaling",
+          "description": "Ramping to a million units a year introduces quality-control and supply-chain risk at automotive cadence.",
+          "mitigation": "250,000 sq ft factory investment and vertically integrated design.",
+          "severity": "high",
+          "confidence": "medium"
+        },
+        {
+          "category": "Contract Concentration",
+          "description": "Revenue concentrates in Army and Marine Corps programs subject to political and budget cycles.",
+          "mitigation": "Allied export sales (Ukraine and partners) and product diversification (interceptors, autonomy).",
+          "severity": "high",
+          "confidence": "moderate"
+        },
+        {
+          "category": "Competition",
+          "description": "Anduril, Skydio, and a wave of VC-funded FPV startups are chasing the same contracts with deeper balance sheets.",
+          "mitigation": "Cost leadership at $2K/unit and first-mover procurement status.",
+          "severity": "medium",
+          "confidence": "high"
+        },
+        {
+          "category": "Valuation",
+          "description": "$2.5B valuation on undisclosed revenue embeds rapid contract-execution assumptions.",
+          "mitigation": "Contract backlog and Sequoia's conviction from repeated rounds.",
+          "severity": "medium",
+          "confidence": "medium"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "ITAR (export-controlled defense articles)",
+          "EAR (dual-use components)",
+          "NDAA Section 848 / Blue UAS procurement framework",
+          "Foreign policy: Ukraine Security Assistance Initiative channels"
+        ],
+        "oversightBodies": [
+          "U.S. Department of War (Army, Marine Corps)",
+          "Defense Innovation Unit (DIU)",
+          "U.S. Department of State (DDTC)",
+          "U.S. Treasury OFAC (sanctions exposure)"
+        ],
+        "pendingLegislation": [
+          "FY26 defense authorization provisions on attritable autonomy"
+        ],
+        "notes": "Neros sits inside the most favorable U.S. defense-procurement window in a generation: Blue UAS listing bypasses waiver friction, and NDAA-compliant manufacturing is a hard requirement that excludes Chinese competitors. Its Russian sanctioning restricts no U.S. market access but confirms battlefield relevance."
+      },
+      "leadership": [
+        {
+          "name": "Soren Monroe-Anderson",
+          "title": "Co-Founder & CEO",
+          "initials": "SM",
+          "background": "Former professional FPV drone racer (competing from his teens); co-founded Neros in 2023 after walking into the Pentagon as a 20-year-old to pitch drones he built.",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Olaf Hichwa",
+          "title": "Co-Founder",
+          "initials": "OH",
+          "background": "Former professional FPV drone racer who met Monroe-Anderson at a 2017 drone-racing competition in Muncie, Indiana; co-leads Neros' engineering.",
+          "linkedInUrl": ""
+        }
+      ],
+      "boardOfDirectors": [],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Engineering & Manufacturing",
+          "percentage": "~55% (est.)"
+        },
+        {
+          "function": "Defense Programs & BD",
+          "percentage": "~20% (est.)"
+        },
+        {
+          "function": "Software & Autonomy",
+          "percentage": "~15% (est.)"
+        },
+        {
+          "function": "G&A",
+          "percentage": "~10% (est.)"
+        }
+      ],
+      "gtmMotion": "Battlefield-first sales: prove systems in Ukraine and with U.S. special operations, convert battlefield validation into Blue UAS listing (no-waiver procurement), then scale through program-of-record contracts (Army up-to-$500M, Marine Corps Archer Strike). The company sells cost-per-effect and delivery speed against primes' schedule overruns.",
+      "targetCustomerSegments": [
+        {
+          "segment": "U.S. Army",
+          "tags": [
+            "FPV strike",
+            "attritable mass",
+            "PBAS"
+          ]
+        },
+        {
+          "segment": "U.S. Marine Corps",
+          "tags": [
+            "Archer Strike",
+            "expeditionary"
+          ]
+        },
+        {
+          "segment": "Ukraine and allied forces",
+          "tags": [
+            "direct sales",
+            "battlefield validation"
+          ]
+        },
+        {
+          "segment": "Special operations units",
+          "tags": [
+            "early adopters"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "Direct defense sales",
+        "DIU / Blue UAS procurement",
+        "Ukraine security-assistance channels",
+        "Battlefield-proven reputation"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "6-18 months (program awards); days-to-weeks for allied direct sales",
+        "dealSizeRange": "$1M-$500M (program-level contracts)"
+      },
+      "knownCustomers": [
+        {
+          "name": "U.S. Army",
+          "description": "Up to $500M in contracts (2026) to field American FPV drones",
+          "isPublic": true
+        },
+        {
+          "name": "U.S. Marine Corps",
+          "description": "Multi-million contract for Archer Strike FPV drones",
+          "isPublic": true
+        },
+        {
+          "name": "Ukraine",
+          "description": "Direct FPV drone supply and battlefield deployment",
+          "isPublic": true
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "Sequoia Capital",
+          "type": "Investor",
+          "description": "Led Series B, co-led Series C; partner Shaun Maguire is the public champion"
+        },
+        {
+          "partner": "CX2",
+          "type": "Commercial",
+          "description": "Counter-UAS technology partnership (CX2 c-UAS stack on Neros airframes)"
+        },
+        {
+          "partner": "Defense Innovation Unit",
+          "type": "Government",
+          "description": "Blue UAS listing and procurement pathway"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2017",
+          "event": "Founders meet at drone race",
+          "description": "Soren Monroe-Anderson and Olaf Hichwa meet at a drone-racing competition in Muncie, Indiana.",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Neros",
+          "category": "Founding"
+        },
+        {
+          "date": "2023",
+          "event": "Neros founded",
+          "description": "The two former pro drone racers found Neros to build American mass-produced FPV drones.",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Neros",
+          "category": "Founding"
+        },
+        {
+          "date": "2025-03",
+          "event": "$35M Series A",
+          "description": "Vy Capital leads a $35M Series A with Founders Fund, NEO, and Sequoia Capital participating.",
+          "sourceUrl": "https://startupintros.com/orgs/neros-technologies",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-11-10",
+          "event": "$75M Series B (Sequoia)",
+          "description": "Sequoia Capital leads the Series B as Neros becomes a leading FPV supplier to the U.S. Army; NYT profiles the '20-somethings who raised $121M.'",
+          "sourceUrl": "https://www.neros.tech/articles/neros-closes-75m-series-b-fundraise-led-by-sequoia-capital",
+          "category": "Funding"
+        },
+        {
+          "date": "2026-07",
+          "event": "Up to $500M Army program",
+          "description": "Neros wins up to $500M in U.S. Army contracts to field American FPV drones at scale.",
+          "sourceUrl": "https://www.rexshares.com/the-drone-market-this-week-neros-500-million-army-deal-helsings-18-billion-valuation-and-counter-drone-at-the-border/",
+          "category": "Milestone"
+        },
+        {
+          "date": "2026-08-11",
+          "event": "$250M Series C at $2.5B",
+          "description": "Sequoia and American Strategic Technology Fund lead a $250M round tripling valuation to $2.5B; Archer AI, Marksman, and Bandit announced.",
+          "sourceUrl": "https://www.bloomberg.com/news/articles/2026-08-11/defense-startup-neros-triples-valuation-to-2-5-billion",
+          "category": "Funding"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Defense Firm Neros Triples Valuation to $2.5 Billion",
+          "source": "Bloomberg",
+          "date": "2026-08-11",
+          "summary": "$250M round led by Sequoia and American Strategic Technology Fund triples valuation to $2.5B.",
+          "url": "https://www.bloomberg.com/news/articles/2026-08-11/defense-startup-neros-triples-valuation-to-2-5-billion",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Neros Raises $250M Series C at $2.5B Valuation to Scale Autonomous and Interceptor Drone Programs",
+          "source": "Neros",
+          "date": "2026-08-11",
+          "summary": "Funds accelerate development and production ramps; Archer AI, Marksman, and Bandit announced.",
+          "url": "https://www.neros.tech/articles/neros-raises-250m-series-c-at-2-5b-valuation-to-scale-autonomous-and-interceptor-drone-programs",
+          "categories": [
+            "Funding",
+            "Product"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "The 20-Somethings Who Raised $121 Million to Build Military Drones",
+          "source": "The New York Times",
+          "date": "2025-11-10",
+          "summary": "Profile of the former teenage drone racers who won a coveted Army contract and gained defense-sector popularity.",
+          "url": "https://www.nytimes.com/2025/11/10/business/neros-military-drones.html",
+          "categories": [
+            "Company"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "$250M Series C at $2.5B post-money valuation (August 11, 2026), led by Sequoia and American Strategic Technology Fund; participation from Interlagos, MANTIS Venture Capital, and Thiel Capital",
+          "sourceName": "Bloomberg / dot.LA / Sourcery",
+          "url": "https://www.bloomberg.com/news/articles/2026-08-11/defense-startup-neros-triples-valuation-to-2-5-billion",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "$75M Series B led by Sequoia Capital (November 10, 2025); leading FPV drone supplier to the U.S. Army",
+          "sourceName": "Neros / NYT",
+          "url": "https://www.neros.tech/articles/neros-closes-75m-series-b-fundraise-led-by-sequoia-capital",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "$35M Series A (March 2025) led by Vy Capital; Founders Fund, NEO, and Sequoia Capital participated",
+          "sourceName": "Startup Intros / LinkedIn",
+          "url": "https://startupintros.com/orgs/neros-technologies",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "Founded 2023 by Soren Monroe-Anderson and Olaf Hichwa, who met at a 2017 drone-racing competition in Muncie, Indiana",
+          "sourceName": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Neros",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "Up to $500M in U.S. Army contracts for American FPV drones (July 2026)",
+          "sourceName": "Rex Shares drone-market coverage",
+          "url": "https://www.rexshares.com/the-drone-market-this-week-neros-500-million-army-deal-helsings-18-billion-valuation-and-counter-drone-at-the-border/",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "First company to place an FPV drone on the Blue UAS list; ~$2,000/unit Archer with ~20km range",
+          "sourceName": "Dealroom / Tectonic Defense",
+          "url": "https://app.dealroom.co/news/note/neros-soren-monroe-anderson-on-becoming-the-toyota-of-defense-drones",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        }
+      ],
+      "jobs": "https://www.neros.tech/careers"
+    }
+  },
+  {
+    "id": "radiant-nuclear",
+    "name": "Radiant",
+    "industry": "Energy / Advanced Nuclear",
+    "schemaVersion": 1,
+    "tagline": "Mass-produced portable nuclear microreactors — the SpaceX way",
+    "elevatorPitch": "Radiant is an El Segundo-based advanced nuclear company founded in 2020 by Doug Bernauer, a 12-year SpaceX veteran who started the effort to power Mars colonies and pivoted to portable microreactors on Earth. Its Kaleidos reactor — a ~1.2MWe high-temperature gas microreactor designed to replace diesel generators — is set for the first-ever test of a new U.S. reactor design at Idaho National Laboratory's DOME facility in summer 2026, backed by a first-ever deal with the Defense Innovation Unit and Department of the Air Force for a microreactor on a U.S. military base. Radiant has raised $525M+ — a $165M Series C (May 2025, DCVC-led) and a $300M+ round (December 2025, Draper Associates and Boost VC-led) at a $1.8B+ valuation — with investors including Founders Fund, ARK Venture Fund, Chevron Technology Ventures, and Andreessen Horowitz.",
+    "logoEmoji": "⚛️",
+    "websiteUrl": "https://www.radiantnuclear.com",
+    "foundedYear": "2020",
+    "location": "El Segundo, CA, United States",
+    "founders": [
+      "Doug Bernauer",
+      "Bob Urberger"
+    ],
+    "lastUpdated": "2026-09-09T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "⚛️",
+        "name": "Radiant",
+        "tagline": "Transportable, mass-produced nuclear microreactors",
+        "foundedYear": "2020",
+        "hq": "El Segundo, CA, United States",
+        "employeeCount": "~150-250 (est.)",
+        "website": "https://www.radiantnuclear.com",
+        "stage": "Late Stage VC ($1.8B+ valuation)"
+      },
+      "theTake": "Radiant is the most execution-focused bet in advanced nuclear: while peers chase gigawatt-scale plants with decade timelines, it is shipping a truck-sized 1.2MWe microreactor — first-ever test at INL's DOME facility summer 2026, first-ever microreactor deal for a U.S. military base, first-ever private reactor factory (R-50, Oak Ridge, groundbreaking 2026). The SpaceX DNA shows: iterate fast, build the factory, treat regulatory milestones as schedules not horizons. The risks are the industry's risks wearing a startup badge — HALEU fuel supply depends on government programs, the NRC licensing path for commercial deployment is unproven for microreactors at scale, and the $1.8B valuation prices in flawless execution on a schedule the nuclear industry has never met.",
+      "quickStats": [
+        {
+          "label": "Latest Valuation",
+          "value": "$1.8B+ (Dec 2025)",
+          "verified": true
+        },
+        {
+          "label": "Last Round",
+          "value": "$300M+ (Dec 2025, Draper/Boost-led)",
+          "verified": true
+        },
+        {
+          "label": "Total Funding",
+          "value": "$525M+",
+          "verified": true
+        },
+        {
+          "label": "Reactor",
+          "value": "Kaleidos (~1.2MWe HTGR)",
+          "verified": true
+        },
+        {
+          "label": "First Test",
+          "value": "INL DOME, Summer 2026",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2020 by ex-SpaceX engineer",
+          "verified": true
+        },
+        {
+          "label": "Factory",
+          "value": "R-50, Oak Ridge, TN (2026 groundbreaking)",
+          "verified": true
+        }
+      ],
+      "about": "Radiant was founded in 2020 by Doug Bernauer, a 12-year SpaceX engineer who had been charged with exploring nuclear power for Mars colonization, and Bob Urberger. When SpaceX's Mars program shifted, Bernauer realized the same need — compact, reliable, transportable power — was unsolved on Earth, where diesel generators power military bases, disaster zones, and remote industry. Kaleidos, Radiant's answer, is a high-temperature gas-cooled microreactor of roughly 1.2MWe designed to fit in a shipping-container-sized package, be truck-transportable, and be mass-produced rather than site-built.\n\nThe company has hit a rapid cadence of firsts: selected by the U.S. Department of Energy to conduct the first test of a new reactor design at Idaho National Laboratory's Demonstration of Microreactor Experiments (DOME) facility — the Kaleidos Demonstration Unit (KDU), with startup scheduled for summer 2026; signed the first-ever deal for a mass-manufactured nuclear microreactor on a U.S. military base with the Defense Innovation Unit and the Department of the Air Force; secured Nuclear Safety Design Agreement (NSDA) approval and DOE authorization-review acceptance for its DARK safety analysis; and announced the R-50 factory in Oak Ridge, Tennessee — its first reactor factory — with groundbreaking in early 2026 and first factory-built units targeted around 2028.\n\nCapital followed execution: a $100M+ Series A (2023, Founders Fund-led), a $165M Series C (May 2025, DCVC-led), and a $300M+ round assembled in just a few weeks (December 2025) led by Draper Associates and Boost VC at a $1.8B+ valuation, with Founders Fund, ARK Venture Fund, Chevron Technology Ventures, Andreessen Horowitz, Washington Harbour Partners, Friends & Family Capital, and Align Ventures participating. Radiant also strengthened its leadership with Dr. Rita Baranwal — former Assistant Secretary for Nuclear Energy — as Chief Nuclear Officer.",
+      "latestSignal": [
+        {
+          "headline": "Radiant Raises Over $300 Million in New Funding to Mass-Produce Transportable Nuclear Reactors",
+          "abstract": "Round led by Draper Associates and Boost VC supports R-50 factory groundbreaking and the 2026 first reactor test at INL's DOME facility.",
+          "publisher": "Radiant (company)",
+          "date": "2025-12-17",
+          "url": "https://www.radiantnuclear.com/blog/series-d-announcement/"
+        },
+        {
+          "headline": "Radiant to Build First Portable Nuclear Generator Factory",
+          "abstract": "R-50 factory in Oak Ridge, Tennessee targets first factory-built nuclear generator by 2028.",
+          "publisher": "Radiant (company)",
+          "date": "2025-10-13",
+          "url": "https://www.radiantnuclear.com/news/tennessee-factory"
+        },
+        {
+          "headline": "Radiant closes $165 Million Series C with additional funding",
+          "abstract": "Total funding reached $225M ahead of the first reactor test; DCVC led the round.",
+          "publisher": "Radiant (company)",
+          "date": "2025-05-28",
+          "url": "https://www.radiantnuclear.com/news/series-c-close"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2023-01-01",
+          "roundType": "Series A",
+          "amount": "$100M",
+          "leadInvestors": "Founders Fund",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://forgeglobal.com/radiant_ipo/"
+        },
+        {
+          "date": "2025-02-13",
+          "roundType": "Series C (first tranche)",
+          "amount": "$66M",
+          "leadInvestors": "Undisclosed",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://tracxn.com/d/companies/radiant-nuclear/__5W9TdIg6DP5mG1pG9fNQxrNaDhdDbgP4LMAiOjRQvaw"
+        },
+        {
+          "date": "2025-05-28",
+          "roundType": "Series C (closed)",
+          "amount": "$165M",
+          "leadInvestors": "DCVC",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://www.radiantnuclear.com/news/series-c-close"
+        },
+        {
+          "date": "2025-12-17",
+          "roundType": "Series D",
+          "amount": "$300M+",
+          "leadInvestors": "Draper Associates and Boost VC",
+          "valuationAtRound": "$1.8B+",
+          "sourceUrl": "https://www.radiantnuclear.com/blog/series-d-announcement/"
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series D",
+          "valuation": "$1.8B+",
+          "date": "2025-12-17"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "—",
+        "ltvCac": "—",
+        "paybackPeriod": "—",
+        "arr": "Pre-revenue; first revenue expected from DIU/Air Force microreactor deployment and post-2028 factory deliveries"
+      },
+      "revenueStatus": {
+        "text": "Pre-revenue. The company is executing a pre-commercial milestone path: first chain reaction at INL DOME (summer 2026), first military-base deployment (DIU/Air Force), first factory deliveries (~2028). Revenue will begin with government deployments and early commercial units.",
+        "sourced": false,
+        "source": ""
+      },
+      "capTableSummary": [
+        {
+          "investor": "Doug Bernauer",
+          "tier": "Founder",
+          "notes": "Co-Founder and CEO; 12-year SpaceX veteran"
+        },
+        {
+          "investor": "Bob Urberger",
+          "tier": "Founder",
+          "notes": "Co-Founder; former SpaceX"
+        },
+        {
+          "investor": "Founders Fund",
+          "tier": "Tier 1",
+          "notes": "Led Series A; participated in December 2025 round"
+        },
+        {
+          "investor": "DCVC",
+          "tier": "Tier 1",
+          "notes": "Led $165M Series C; partner Rachel Slaybaugh (ex-DOE ARPA-E) champions the company"
+        },
+        {
+          "investor": "Draper Associates",
+          "tier": "Tier 1",
+          "notes": "Led $300M+ round (December 2025); Tim Draper public advocate"
+        },
+        {
+          "investor": "Boost VC",
+          "tier": "Tier 1",
+          "notes": "Co-led $300M+ round (December 2025)"
+        },
+        {
+          "investor": "Chevron Technology Ventures",
+          "tier": "Tier 2",
+          "notes": "Participated in December 2025 round"
+        },
+        {
+          "investor": "ARK Venture Fund",
+          "tier": "Tier 2",
+          "notes": "Participated in December 2025 round"
+        },
+        {
+          "investor": "Andreessen Horowitz",
+          "tier": "Tier 2",
+          "notes": "Participated; GP David Ulevitch public advocate"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Founders Fund",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series A",
+            "Series D"
+          ],
+          "totalEstimatedCheck": "$100M+ (est.)",
+          "fundStageFocus": "Early to Growth (hard tech)",
+          "profileUrl": "https://foundersfund.com"
+        },
+        {
+          "firmName": "DCVC",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series C"
+          ],
+          "totalEstimatedCheck": "Undisclosed (led $165M round)",
+          "fundStageFocus": "Deep tech / climate",
+          "profileUrl": "https://www.dcvc.com"
+        },
+        {
+          "firmName": "Draper Associates",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series D"
+          ],
+          "totalEstimatedCheck": "Undisclosed (co-led $300M+ round)",
+          "fundStageFocus": "Early to Growth",
+          "profileUrl": "https://www.draper.vc"
+        },
+        {
+          "firmName": "Boost VC",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series D"
+          ],
+          "totalEstimatedCheck": "Undisclosed (co-led $300M+ round)",
+          "fundStageFocus": "Frontier tech",
+          "profileUrl": "https://www.boost.vc"
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Series A (2023)",
+          "investors": [
+            {
+              "name": "Founders Fund",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series C (May 2025)",
+          "investors": [
+            {
+              "name": "DCVC",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series D (December 2025)",
+          "investors": [
+            {
+              "name": "Draper Associates",
+              "role": "Co-lead"
+            },
+            {
+              "name": "Boost VC",
+              "role": "Co-lead"
+            },
+            {
+              "name": "Founders Fund",
+              "role": "Participant"
+            },
+            {
+              "name": "ARK Venture Fund",
+              "role": "Participant"
+            },
+            {
+              "name": "Chevron Technology Ventures",
+              "role": "Participant"
+            },
+            {
+              "name": "Washington Harbour Partners",
+              "role": "Participant"
+            },
+            {
+              "name": "Friends & Family Capital",
+              "role": "Participant"
+            },
+            {
+              "name": "Align Ventures",
+              "role": "Participant"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [],
+      "products": [
+        {
+          "name": "Kaleidos Microreactor",
+          "description": "~1.2MWe transportable high-temperature gas microreactor designed to replace diesel generators",
+          "category": "hardware",
+          "deploymentStatus": "in testing (first chain reaction scheduled summer 2026)",
+          "longDescription": "Kaleidos is Radiant's flagship: a high-temperature gas-cooled microreactor of roughly 1.2 megawatts-electric, designed to be factory-built, truck-transportable, and rapidly deployable for defense bases, disaster response, remote industry, and critical infrastructure. It uses TRISO-style fuel in a design intended to be inherently safe — no meltdowns, walk-away safety — and to operate for years without refueling.",
+          "keySpecs": "~1.2MWe output, high-temperature gas cooling, transportable, factory-mass-produced, years-between-refuel",
+          "knownCustomers": [
+            "U.S. Department of Defense (DIU / Air Force)"
+          ],
+          "differentiators": "First mass-produced (vs. site-built) reactor; first new U.S. reactor design testing at INL's DOME"
+        },
+        {
+          "name": "Kaleidos Demonstration Unit (KDU)",
+          "description": "First demonstration reactor to be tested at Idaho National Laboratory's DOME facility",
+          "category": "infrastructure",
+          "deploymentStatus": "in testing (summer 2026)",
+          "longDescription": "The KDU is the first Kaleidos unit, scheduled to achieve self-sustained chain reaction at INL's Demonstration of Microreactor Experiments (DOME) facility — the first test of a new U.S. reactor design at the facility — designed, built, fueled, and operated by Radiant with INL partners.",
+          "keySpecs": "First-of-a-kind demonstration, DOME facility test, DOE-selected",
+          "knownCustomers": [
+            "U.S. Department of Energy / Idaho National Laboratory"
+          ],
+          "differentiators": "First new U.S. reactor design to test at DOME"
+        },
+        {
+          "name": "R-50 Factory",
+          "description": "First private reactor factory in Oak Ridge, Tennessee for mass-producing microreactors",
+          "category": "infrastructure",
+          "deploymentStatus": "in development (groundbreaking 2026, first units ~2028)",
+          "longDescription": "R-50 is Radiant's purpose-built factory for mass-producing Kaleidos reactors — the nuclear-industry analog of a car plant rather than a construction site. Located in Oak Ridge, Tennessee, it targets first factory-built nuclear generators around 2028 and serial production thereafter.",
+          "keySpecs": "Oak Ridge, TN location; groundbreaking early 2026; first factory-built units ~2028",
+          "knownCustomers": [
+            "Internal production for DoD and commercial customers"
+          ],
+          "differentiators": "First reactor factory built on mass-manufacturing (not construction) economics"
+        }
+      ],
+      "pricingModel": "Hardware sales / lease of reactor units with fuel and service contracts; government program pricing for defense deployments (DIU/Air Force); commercial customers targeted after 2028 factory ramp. Diesel-displacement value proposition versus traditional generators.",
+      "integrationEcosystem": [
+        "Idaho National Laboratory (DOME testing)",
+        "U.S. Department of Energy programs",
+        "Defense Innovation Unit / U.S. Air Force",
+        "Oak Ridge, Tennessee manufacturing ecosystem",
+        "HALEU fuel supply chain (DOE programs)"
+      ],
+      "techStack": [
+        {
+          "category": "Reactor",
+          "technologies": [
+            "High-temperature gas reactor (HTGR) design",
+            "TRISO-style robust fuel",
+            "Passive safety systems",
+            "Compact transportable architecture"
+          ],
+          "plainEnglishExplanation": "A nuclear reactor the size of a shipping container that can't melt down."
+        },
+        {
+          "category": "Manufacturing",
+          "technologies": [
+            "Mass-production assembly line",
+            "Factory QA and licensing integration",
+            "Modular component supply chain"
+          ],
+          "plainEnglishExplanation": "Build reactors like vehicles, not like buildings."
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Kaleidos Reactor Design",
+          "description": "Proprietary microreactor architecture optimized for transportability and mass production",
+          "category": "Nuclear Engineering",
+          "keySpecs": "~1.2MWe, HTGR, transportable, mass-producible",
+          "differentiators": "First reactor designed for factory mass production from day one",
+          "plainEnglishExplanation": "A generator that runs on nuclear fuel instead of diesel — and ships on a truck."
+        }
+      ],
+      "coreIP": {
+        "patents": [
+          {
+            "title": "Microreactor design and manufacturing patents (portfolio)",
+            "status": "Granted and pending",
+            "url": ""
+          }
+        ],
+        "proprietarySystems": [
+          "Kaleidos reactor architecture",
+          "Mass-production manufacturing process",
+          "Transport and deployment logistics"
+        ],
+        "keyClaims": [
+          "First-ever test of a new U.S. reactor design at INL's DOME facility (summer 2026)",
+          "First-ever deal for a mass-manufactured microreactor on a U.S. military base",
+          "$1.8B+ valuation and $525M+ raised",
+          "Ex-SpaceX team applying automotive production logic to nuclear"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "Factory-mass-produced reactor design (vs. site construction)",
+          "Transportable microreactor with passive safety"
+        ],
+        "commerciallyPositioned": [
+          "First-mover military-base deployment (DIU/Air Force)",
+          "$300M+ round raised in weeks on execution milestones",
+          "Oak Ridge factory anchoring domestic manufacturing narrative"
+        ]
+      },
+      "marketSize": {
+        "tam": "$100B+ (global microreactor and distributed nuclear market, 2035 est.)",
+        "sam": "$10-20B (U.S. defense bases, remote industry, disaster response)",
+        "som": "$1-3B (first-generation deployments, est.)"
+      },
+      "marketDrivers": [
+        "AI data-center power demand reviving nuclear investment",
+        "DoD energy-resilience mandates for forward and domestic bases",
+        "Executive orders and DOE programs accelerating advanced-reactor testing",
+        "Diesel-displacement economics and decarbonization of remote power"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "NuScale Power",
+          "type": "indirect",
+          "funding": "Public (~$1-2B market cap)",
+          "headcount": "~500-1,000",
+          "keyDifferentiator": "First NRC-certified SMR design (77MWe modules)",
+          "moatSummary": "Regulatory certification head start, though first project was cancelled"
+        },
+        {
+          "name": "X-energy",
+          "type": "direct",
+          "funding": "$700M+ raised (incl. Amazon-backed round)",
+          "headcount": "~500",
+          "keyDifferentiator": "Xe-100 HTGR and TRISO fuel fabrication at scale",
+          "moatSummary": "Amazon backing and fuel-supply vertical integration"
+        },
+        {
+          "name": "Westinghouse (eVinci)",
+          "type": "direct",
+          "funding": "Public parent (Brookfield/Cameco)",
+          "headcount": "9,000+ (parent)",
+          "keyDifferentiator": "eVinci heat-pipe microreactor with incumbent nuclear-industry credibility",
+          "moatSummary": "Brand, regulatory experience, and global install base"
+        },
+        {
+          "name": "Oklo",
+          "type": "direct",
+          "funding": "Public via SPAC (~$1B+ market cap)",
+          "headcount": "~100-200",
+          "keyDifferentiator": "Aurora fast microreactor with power-purchase business model",
+          "moatSummary": "First-mover public listing and DOE site permits at INL"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Fuel Supply",
+          "description": "Kaleidos requires HALEU fuel, whose domestic supply depends on DOE programs and limited enrichment capacity.",
+          "mitigation": "DOE test fuel for KDU; long-term fuel contracts and federal HALEU availability programs.",
+          "severity": "high",
+          "confidence": "high"
+        },
+        {
+          "category": "Regulatory Path",
+          "description": "Commercial (non-DOE) deployment requires NRC licensing; microreactor frameworks are new and untested at scale.",
+          "mitigation": "NSDA agreement with NRC, DOE authorization path for early deployments, ADVANCE Act streamlining.",
+          "severity": "high",
+          "confidence": "high"
+        },
+        {
+          "category": "First-of-a-Kind Execution",
+          "description": "Achieving first chain reaction on schedule (summer 2026) and factory deliveries (~2028) has never been done by a startup.",
+          "mitigation": "Milestones consistently hit on or ahead of schedule; INL partnership derisks testing.",
+          "severity": "high",
+          "confidence": "medium"
+        },
+        {
+          "category": "Demand Timing",
+          "description": "Commercial demand depends on buyers accepting first-of-a-kind nuclear units; defense demand is real but narrow.",
+          "mitigation": "DIU/Air Force deal creates reference deployment; data-center and remote-industry interest growing.",
+          "severity": "medium",
+          "confidence": "medium"
+        },
+        {
+          "category": "Valuation",
+          "description": "$1.8B+ valuation on a pre-revenue company prices in flawless milestone execution.",
+          "mitigation": "Track record of hitting milestones; strong investor base willing to fund continued execution.",
+          "severity": "medium",
+          "confidence": "medium"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "Atomic Energy Act (NRC licensing)",
+          "National Environmental Policy Act (NEPA) reviews",
+          "DOE authorization framework for federal-site testing",
+          "ADVANCE Act (2024) microreactor streamlining"
+        ],
+        "oversightBodies": [
+          "U.S. Nuclear Regulatory Commission (NRC)",
+          "U.S. Department of Energy",
+          "Idaho National Laboratory",
+          "U.S. Department of Defense (DIU)"
+        ],
+        "pendingLegislation": [
+          "NRC microreactor licensing framework implementation",
+          "HALEU availability program funding"
+        ],
+        "notes": "Radiant's regulatory strategy is a genuine differentiator: DOE/INL authorization covers the 2026 test (federal site, DOE framework), the NSDA with the NRC sets the commercial path, and the ADVANCE Act reduces microreactor licensing burden. HALEU fuel availability remains the binding external constraint."
+      },
+      "leadership": [
+        {
+          "name": "Doug Bernauer",
+          "title": "Founder & CEO",
+          "initials": "DB",
+          "background": "12-year SpaceX veteran who led early efforts to develop nuclear power for Mars missions; founded Radiant in 2020 to bring mass-production economics to microreactors.",
+          "linkedInUrl": "https://www.linkedin.com/in/doug-bernauer"
+        },
+        {
+          "name": "Bob Urberger",
+          "title": "Co-Founder",
+          "initials": "BU",
+          "background": "Former SpaceX colleague of Bernauer; co-founded Radiant to commercialize portable nuclear power.",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Dr. Rita Baranwal",
+          "title": "Chief Nuclear Officer",
+          "initials": "RB",
+          "background": "Former Assistant Secretary for Nuclear Energy at the U.S. Department of Energy; joined Radiant in 2025 as Chief Nuclear Officer.",
+          "linkedInUrl": ""
+        }
+      ],
+      "boardOfDirectors": [],
+      "keyHiresDepartures": {
+        "notableHires": [
+          {
+            "name": "Dr. Rita Baranwal",
+            "title": "Chief Nuclear Officer",
+            "date": "2025",
+            "previousCompany": "U.S. Department of Energy (Assistant Secretary for Nuclear Energy)",
+            "impact": "Adds top-tier federal nuclear regulatory and policy credibility ahead of first reactor test"
+          },
+          {
+            "name": "Dr. Mike Starrett",
+            "title": "Chief Revenue Officer",
+            "date": "2025",
+            "previousCompany": "",
+            "impact": "Builds commercial pipeline ahead of post-2028 factory deliveries"
+          }
+        ],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Nuclear & Mechanical Engineering",
+          "percentage": "~45% (est.)"
+        },
+        {
+          "function": "Manufacturing & Supply Chain",
+          "percentage": "~20% (est.)"
+        },
+        {
+          "function": "Regulatory & Safety",
+          "percentage": "~15% (est.)"
+        },
+        {
+          "function": "Commercial & BD",
+          "percentage": "~10% (est.)"
+        },
+        {
+          "function": "G&A",
+          "percentage": "~10% (est.)"
+        }
+      ],
+      "gtmMotion": "Milestone-first sales: hit public milestones (DOME test, DIU deal, factory groundbreaking) that de-risk the technology, convert them into defense deployments (Air Force base power), then expand to commercial buyers (remote industry, disaster response, data centers) as factory units come online ~2028. The pitch is diesel replacement with nuclear economics and logistics.",
+      "targetCustomerSegments": [
+        {
+          "segment": "U.S. Department of Defense",
+          "tags": [
+            "base power",
+            "resilience",
+            "DIU"
+          ]
+        },
+        {
+          "segment": "Remote industry & mining",
+          "tags": [
+            "diesel displacement",
+            "off-grid"
+          ]
+        },
+        {
+          "segment": "Disaster response & humanitarian",
+          "tags": [
+            "rapid deployment",
+            "transportable"
+          ]
+        },
+        {
+          "segment": "Data centers / critical infrastructure",
+          "tags": [
+            "always-on power",
+            "2028+"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "Direct government sales (DIU, DoD programs)",
+        "DOE/INL partnerships",
+        "Direct commercial sales (post-2028)",
+        "Strategic investors (Chevron Technology Ventures)"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "12-36 months (defense programs); multi-year for commercial first deployments",
+        "dealSizeRange": "$5M-$100M+ per deployment program (est.)"
+      },
+      "knownCustomers": [
+        {
+          "name": "U.S. Department of Defense (DIU / Dept. of the Air Force)",
+          "description": "First-ever deal for a mass-manufactured nuclear microreactor on a U.S. military base",
+          "isPublic": true
+        },
+        {
+          "name": "U.S. Department of Energy / Idaho National Laboratory",
+          "description": "Selected to test the first new U.S. reactor design at the DOME facility (summer 2026)",
+          "isPublic": true
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "Idaho National Laboratory",
+          "type": "Government",
+          "description": "DOME facility testing partnership for the Kaleidos Demonstration Unit"
+        },
+        {
+          "partner": "Defense Innovation Unit / Department of the Air Force",
+          "type": "Government",
+          "description": "First-ever microreactor deployment agreement for a U.S. military base"
+        },
+        {
+          "partner": "Chevron Technology Ventures",
+          "type": "Strategic Investor",
+          "description": "Corporate venture participation in the December 2025 round"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2020",
+          "event": "Company founded",
+          "description": "Doug Bernauer and Bob Urberger found Radiant after Bernauer's 12 years at SpaceX and Mars-nuclear work.",
+          "sourceUrl": "https://siliconvalleyinvestclub.com/companies/radiant/",
+          "category": "Founding"
+        },
+        {
+          "date": "2023-01",
+          "event": "$100M Series A",
+          "description": "Founders Fund leads a $100M Series A to develop the Kaleidos microreactor.",
+          "sourceUrl": "https://forgeglobal.com/radiant_ipo/",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-05-28",
+          "event": "$165M Series C",
+          "description": "DCVC leads the Series C, bringing total funding to $225M ahead of the first reactor test.",
+          "sourceUrl": "https://www.radiantnuclear.com/news/series-c-close",
+          "category": "Funding"
+        },
+        {
+          "date": "2025-10-13",
+          "event": "R-50 factory announced",
+          "description": "Radiant announces its Oak Ridge, Tennessee factory — the first portable nuclear generator factory — targeting first factory-built units by 2028.",
+          "sourceUrl": "https://www.radiantnuclear.com/news/tennessee-factory",
+          "category": "Milestone"
+        },
+        {
+          "date": "2025-12-17",
+          "event": "$300M+ round at $1.8B+",
+          "description": "Draper Associates and Boost VC lead a $300M+ round assembled in weeks; Founders Fund, ARK, Chevron Technology Ventures, and others participate.",
+          "sourceUrl": "https://www.radiantnuclear.com/blog/series-d-announcement/",
+          "category": "Funding"
+        },
+        {
+          "date": "2026",
+          "event": "First chain reaction at INL DOME",
+          "description": "The Kaleidos Demonstration Unit is scheduled to achieve self-sustained chain reaction at INL's DOME facility — the first test of a new U.S. reactor design there.",
+          "sourceUrl": "https://www.radiantnuclear.com/blog/series-d-announcement/",
+          "category": "Milestone"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Radiant Raises Over $300 Million in New Funding to Mass-Produce Transportable Nuclear Reactors",
+          "source": "Radiant",
+          "date": "2025-12-17",
+          "summary": "Draper Associates and Boost VC lead; funds R-50 factory and DOME test schedule.",
+          "url": "https://www.radiantnuclear.com/blog/series-d-announcement/",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Radiant to Build First Portable Nuclear Generator Factory",
+          "source": "Radiant",
+          "date": "2025-10-13",
+          "summary": "Oak Ridge, Tennessee factory targets first factory-built nuclear generator by 2028.",
+          "url": "https://www.radiantnuclear.com/news/tennessee-factory",
+          "categories": [
+            "Manufacturing"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Radiant closes $165 Million Series C with additional funding",
+          "source": "Radiant",
+          "date": "2025-05-28",
+          "summary": "Total funding reaches $225M ahead of the first reactor test.",
+          "url": "https://www.radiantnuclear.com/news/series-c-close",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "$300M+ round (December 17, 2025) led by Draper Associates and Boost VC; participation from Founders Fund, ARK Venture Fund, Chevron Technology Ventures; DOME test summer 2026; DIU/Air Force first-ever base deal",
+          "sourceName": "Radiant (company announcement)",
+          "url": "https://www.radiantnuclear.com/blog/series-d-announcement/",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "$1.8B+ valuation (December 2025); $165M Series C led by DCVC (May 2025); $225M total at that point",
+          "sourceName": "LinkedIn / Silicon Valley Invest Club / Radiant",
+          "url": "https://siliconvalleyinvestclub.com/ru/companies/radiant/tear-sheet.pdf",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "$518M+ total funding; Series C first tranche $66M (February 2025)",
+          "sourceName": "Tracxn",
+          "url": "https://tracxn.com/d/companies/radiant-nuclear/__5W9TdIg6DP5mG1pG9fNQxrNaDhdDbgP4LMAiOjRQvaw",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "Founded 2020 by Doug Bernauer (12-year SpaceX veteran; Mars nuclear program) and Bob Urberger",
+          "sourceName": "Wikipedia / Silicon Valley Invest Club / Marketplace",
+          "url": "https://en.wikipedia.org/wiki/Radiant_Nuclear",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "R-50 factory in Oak Ridge, Tennessee; first factory-built nuclear generator by 2028",
+          "sourceName": "Radiant (company announcement)",
+          "url": "https://www.radiantnuclear.com/news/tennessee-factory",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        },
+        {
+          "claim": "Dr. Rita Baranwal (former Assistant Secretary for Nuclear Energy) joined as Chief Nuclear Officer",
+          "sourceName": "Radiant (company announcement)",
+          "url": "https://www.radiantnuclear.com/blog/series-d-announcement/",
+          "dateAccessed": "2026-09-09",
+          "verified": true
+        }
+      ],
+      "jobs": "https://www.radiantnuclear.com/careers"
+    }
   }
 ]
