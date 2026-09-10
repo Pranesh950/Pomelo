@@ -16,6 +16,35 @@
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
     <meta name="google-site-verification" content="QV1rrtDYm1cqAXdzMJtPuoJOqOx5KQ9HgfmoD7zkb-U" />
     <script src="https://analytics.ahrefs.com/analytics.js" data-key="nDvInQbTz7/aBelKPCw7GA" async></script>
+    <style>
+      /* Revolving badge marquee: all badge markup stays in index.html for the embed verifier. */
+      @keyframes badge-marquee-scroll {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+      }
+      .badge-marquee {
+        overflow: hidden;
+        width: 100%;
+        /* Fade edges so badges dissolve instead of being hard-clipped. */
+        -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+        mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+      }
+      .badge-marquee__track {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        width: max-content;
+        animation: badge-marquee-scroll 45s linear infinite;
+        will-change: transform;
+      }
+      .badge-marquee:hover .badge-marquee__track {
+        animation-play-state: paused;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .badge-marquee__track { animation: none; }
+        .badge-marquee { -webkit-mask-image: none; mask-image: none; }
+      }
+    </style>
   </head>
   <body>
     <noscript>
@@ -26,9 +55,10 @@
       <p><a href="/blog">Read our blog</a> for startup insights and deep dives.</p>
     </noscript>
 <div id="root"></div>
-    <footer aria-label="Featured on VibeCodingList, PublishYourSaaS, Smol Launch, Nick Launches, SaaSCity, Fazier, StartupBase, OpenHunts, Startup Fame, Twelve Tools, DanielLaunches, CurlShip, Findly.tools, DodoDirectory, LaunchPanda, EasyLaunch, EasyDoFollow, AIJustBetter, StartupTrusted, and SaaSBison" style="padding: 24px 16px 16px; text-align: center; opacity: 0.6;">
+    <footer aria-label="Featured on VibeCodingList, PublishYourSaaS, Smol Launch, Nick Launches, SaaSCity, Fazier, StartupBase, OpenHunts, Startup Fame, Twelve Tools, DanielLaunches, CurlShip, Findly.tools, DodoDirectory, LaunchPanda, EasyLaunch, EasyDoFollow, AIJustBetter, StartupTrusted, SaaSBison, Launchpadly, Days Launch, and Sell With Boost" style="padding: 24px 16px 16px; text-align: center; opacity: 0.6;">
       <div style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
-        <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px;">
+        <div class="badge-marquee" aria-hidden="false">
+          <div class="badge-marquee__track" data-badge-track>
           <a href="https://startupwiki.tech/launch" target="_blank" rel="noopener"><img src="https://startupwiki.tech/badges/featured-on-startupwiki.svg" alt="Featured on StartupWiki" width="240" height="56" /></a>
           <a href="https://vibecodinglist.com/projects/startupwiki?utm_source=vcl_badge&utm_medium=builder_site&utm_campaign=listed_badge&utm_content=startupwiki" target="_blank" rel="noopener">
             <img
@@ -77,8 +107,6 @@
               alt="Fazier badge"
             />
           </a>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px;">
           <a href="https://wayfindio.com" target="_blank"><img src="https://wayfindio.com/badge/badge_light.svg" alt="Featured on Wayfindio" width="200" height="54" /></a>
 <a href="https://startupbase.io/products/startupwiki?utm_source=startupbase&utm_medium=badge&utm_campaign=launch-badge-light" target="_blank" rel="noopener noreferrer">
             <img
@@ -236,9 +264,30 @@
               height="54"
             />
           </a>
+          <!-- Launchpadly — StartupWiki (light) -->
+          <a href="https://launchpadly.co/startup/startupwiki?ref=badge" target="_blank" rel="noopener noreferrer" data-launchpadly-badge="startupwiki" data-launchpadly-badge-variant="light">
+            <img src="https://launchpadly.co/embed/badges/startup/startupwiki.svg?variant=light" alt="Launchpadly Startup Directory" width="220" height="48" style="display:block;border:0;" />
+          </a>
+          <a href="https://dayslaunch.com" target="_blank" rel="noopener noreferrer">
+            <img src="https://dayslaunch.com/badages-awards.svg"
+            alt="Featured on Days Launch" style="height: 54px; width: auto;"/>
+          </a>
+          <a href="https://sellwithboost.com" target="_blank" rel="noopener noreferrer">
+            <img src="https://sellwithboost.com/badge/listing.svg" alt="Listed on Sell With boost" style="height: 40px; width: auto;" />
+          </a>
+          </div>
         </div>
       </div>
     </footer>
+    <script>
+      // Duplicate the badge set once so the marquee can translate -50% and loop
+      // seamlessly. The original badges remain in index.html for verification.
+      (function () {
+        var track = document.querySelector('[data-badge-track]');
+        if (!track) return;
+        track.innerHTML += track.innerHTML;
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
