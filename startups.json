@@ -242737,5 +242737,3928 @@
       ],
       "jobs": "https://www.sesame.com/careers"
     }
+  },
+  {
+    "id": "wispr-flow",
+    "name": "Wispr Flow",
+    "industry": "AI (Voice & Human-Computer Interaction)",
+    "tagline": "The voice layer for computing — AI dictation that kills the keyboard",
+    "elevatorPitch": "Wispr Flow is the AI-native voice dictation layer founded 2021 by Stanford dormmates Tanay Kothari and Sahaj Garg that turns natural speech into formatted, corrected text anywhere you type — raising $280M Series B at a $2B valuation in Aug 2026 led by Menlo Ventures to build the keyboard-less future.",
+    "logoEmoji": "🎙️",
+    "websiteUrl": "https://wisprflow.ai",
+    "foundedYear": "2021",
+    "location": "San Francisco, CA, United States",
+    "founders": [
+      "Tanay Kothari",
+      "Sahaj Garg"
+    ],
+    "lastUpdated": "2026-09-10T01:10:50.858Z",
+    "schemaVersion": 1,
+    "profile": {
+      "header": {
+        "logo": "🎙️",
+        "name": "Wispr Flow",
+        "tagline": "AI voice dictation — the voice layer for computing",
+        "foundedYear": "2021",
+        "hq": "San Francisco, CA, United States",
+        "employeeCount": "80–120 (est. 2026)",
+        "website": "https://wisprflow.ai",
+        "stage": "Series B ($2B valuation, Aug 2026)"
+      },
+      "theTake": "Wispr Flow is the closest anyone has come to killing the keyboard: a whisper-accurate, context-aware dictation engine that fixes grammar, formatting and app-aware intent as you speak — not a transcription bot. Founded at Stanford in 2021 by Tanay Kothari (CEO, 4x founder, FeatherX) and Sahaj Garg (CTO, AI labs under Andrew Ng and Stefano Ermon), it 10x'd ARR in 5 months after a $25M round in late 2025 (Hanstein/Notable Capital) then stunned with a $280M Series B at $2B in Aug 2026 led by Menlo Ventures, bringing total to $361M. With Sequoia/Spark/Oculus voice bets nearby, Wispr's edge is raw utility — type by talking in any app — but it must survive OS-level bundling by Apple/Google/Microsoft who own the keyboard it wants to kill.",
+      "quickStats": [
+        {
+          "label": "Latest Valuation",
+          "value": "$2B (Aug 2026)",
+          "verified": true
+        },
+        {
+          "label": "Series B",
+          "value": "$280M (Menlo Ventures)",
+          "verified": true
+        },
+        {
+          "label": "Total Funding",
+          "value": "$361M",
+          "verified": true
+        },
+        {
+          "label": "Prior Round",
+          "value": "$25M (Nov 2025, 10x ARR in 5mo)",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2021 (Stanford)",
+          "verified": true
+        },
+        {
+          "label": "Founders",
+          "value": "Tanay Kothari & Sahaj Garg",
+          "verified": true
+        }
+      ],
+      "about": "Wispr Flow (Wispr AI Inc.) was founded in 2021 in San Francisco by Tanay Kothari (CEO) and Sahaj Garg (CTO) who met in a Stanford freshman dorm on day one. Both worked in Stanford's top AI labs (Andrew Ng, Stefano Ermon) and Kothari previously founded FeatherX (AI personalization). Wispr Flow is an AI voice dictation and voice OS: hold a hotkey and speak naturally — it transcribes with LLM-grade correction (auto-formatting, code, email tone, multilingual), then injects polished text into any app (Gmail, Notion, Slack, Cursor). Unlike meeting bots (Otter/Granola) or voice companions (Sesame), it replaces typing itself. After early stealth and a $25M round (Hanstein/Notable Capital, Stephen Bartlett, Nov 2025) on 10x ARR growth, Wispr announced $280M Series B at $2B in Aug 2026 led by Menlo Ventures with participation from Notable Capital, NEA, Neo, 8VC, MVP Ventures, Acrew, Forerunner and others — total $361M per company post.",
+      "latestSignal": [
+        {
+          "headline": "Wispr Flow Raises $280M Series B at $2B Valuation led by Menlo Ventures",
+          "abstract": "Voice AI dictation startup hits $2B on $280M B bringing total to $361M; Menlo's 'keyboard-less future' thesis.",
+          "publisher": "Wispr Flow Blog / LinkedIn",
+          "date": "2026-08-17",
+          "url": "https://wisprflow.ai/post/series-b"
+        },
+        {
+          "headline": "Wispr Flow valued at $2 billion on investor demand for AI voice-to-text startups",
+          "abstract": "Yahoo/Reuters: $280M B at $2B — AI dictation demand surge.",
+          "publisher": "Yahoo Finance / Reuters",
+          "date": "2026-08-17",
+          "url": "https://finance.yahoo.com/technology/ai/articles/wispr-flow-valued-2-billion-134218985.html"
+        },
+        {
+          "headline": "Raised $25M, 10x'd ARR in 5 months — voice OS with $81 talk",
+          "abstract": "Nov 2025: Tanay Kothari on $25M led by Hanstein/Notable Capital and 10x ARR before $280M B.",
+          "publisher": "LinkedIn (Tanay Kothari)",
+          "date": "2025-11-20",
+          "url": "https://www.linkedin.com/posts/tankots_we-just-raised-another-25m-after-10xing-activity-7397302293429268480-Yf3H"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2021-08",
+          "roundType": "Pre-Seed",
+          "amount": "Undisclosed",
+          "leadInvestors": "Neo, angels",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://tracxn.com/d/companies/wispr-flow/__XTPty9fIPUjngX0uMeYcKZnHJVG4WCoPwSamLLI2QjE",
+          "roundNotes": "Founded 2021; Stanford spinout."
+        },
+        {
+          "date": "2024-12",
+          "roundType": "Seed + Series A",
+          "amount": "~$56M (est., to $81M total)",
+          "leadInvestors": "Notable Capital, Menlo Ventures",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://www.linkedin.com/posts/tankots_we-just-raised-another-25m-after-10xing-activity-7397302293429268480-Yf3H",
+          "roundNotes": "Builds to $81M before Nov 2025 round."
+        },
+        {
+          "date": "2025-11-20",
+          "roundType": "Series A Extension",
+          "amount": "$25M",
+          "leadInvestors": "Hanstein, Notable Capital, Stephen Bartlett",
+          "valuationAtRound": "Undisclosed (~$200-300M est.)",
+          "sourceUrl": "https://www.linkedin.com/posts/tankots_we-just-raised-another-25m-after-10xing-activity-7397302293429268480-Yf3H",
+          "roundNotes": "10x'd ARR in 5 months."
+        },
+        {
+          "date": "2026-08-17",
+          "roundType": "Series B",
+          "amount": "$280M",
+          "leadInvestors": "Menlo Ventures",
+          "valuationAtRound": "$2B",
+          "sourceUrl": "https://wisprflow.ai/post/series-b",
+          "roundNotes": "Brings total to $361M."
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series A Extension",
+          "valuation": "~$250M (est.)",
+          "date": "2025-11-20",
+          "impliedGrowth": "—"
+        },
+        {
+          "round": "Series B",
+          "valuation": "$2B",
+          "date": "2026-08-17",
+          "impliedGrowth": "8x in 9 months"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "— (software 80%+ est.)",
+        "ltvCac": "—",
+        "paybackPeriod": "—",
+        "arr": "Not disclosed; 10x in 5 months to Nov 2025",
+        "burnMultiple": "—",
+        "revenueGrowth": "10x ARR in 5 months (2025)"
+      },
+      "revenueStatus": {
+        "text": "No public ARR. Company reported 10x ARR in 5 months before Nov 2025 $25M round; $361M raised implies high burn for voice-model capex but monetization via $15-30/mo Pro and enterprise.",
+        "sourced": true,
+        "source": "https://www.linkedin.com/posts/tankots_we-just-raised-another-25m-after-10xing-activity-7397302293429268480-Yf3H"
+      },
+      "capTableSummary": [
+        {
+          "investor": "Tanay Kothari",
+          "tier": "Founder",
+          "notes": "Co-founder & CEO; 4x founder, Stanford AI labs",
+          "ownershipEstimate": "—"
+        },
+        {
+          "investor": "Sahaj Garg",
+          "tier": "Founder",
+          "notes": "Co-founder & CTO; Stanford Ng/Ermon labs",
+          "ownershipEstimate": "—"
+        },
+        {
+          "investor": "Menlo Ventures",
+          "tier": "Lead",
+          "notes": "Led $280M Series B at $2B; 'kill the keyboard' thesis",
+          "ownershipEstimate": "—"
+        },
+        {
+          "investor": "Notable Capital",
+          "tier": "Tier 1",
+          "notes": "Led $25M and participated in B (Hans Tung/Chelcie Taylor)",
+          "ownershipEstimate": "—"
+        },
+        {
+          "investor": "NEA",
+          "tier": "Tier 1",
+          "notes": "Participant in B",
+          "ownershipEstimate": "—"
+        },
+        {
+          "investor": "Neo Ventures",
+          "tier": "Tier 1",
+          "notes": "Early backer via Ali Partovi",
+          "ownershipEstimate": "—"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Menlo Ventures",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series B"
+          ],
+          "totalEstimatedCheck": "$80-120M (est., led $280M)",
+          "fundStageFocus": "All stages",
+          "profileUrl": "https://menlovc.com",
+          "firmDescription": "Published 'Why We're Betting Wispr Will Kill the Keyboard' (Jun 2025); Anthology fund for AI.",
+          "notablePortfolio": "Anthropic, Abnormal Security",
+          "investorType": "Venture Capital",
+          "partnerName": "—",
+          "firmWebsite": "https://menlovc.com"
+        },
+        {
+          "firmName": "Notable Capital (ex-GGV)",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series A Extension",
+            "Series B"
+          ],
+          "totalEstimatedCheck": "$20M+ (est.)",
+          "fundStageFocus": "Growth",
+          "profileUrl": "https://notablecap.com",
+          "firmDescription": "Hans Tung & Chelcie Taylor podcast hosts for Wispr story.",
+          "notablePortfolio": "Airbnb, Slack",
+          "investorType": "Venture Capital",
+          "partnerName": "Hans Tung / Chelcie Taylor",
+          "firmWebsite": "https://notablecap.com"
+        },
+        {
+          "firmName": "NEA",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series B"
+          ],
+          "totalEstimatedCheck": "$20M+ (est.)",
+          "fundStageFocus": "All stages",
+          "profileUrl": "https://www.nea.com",
+          "firmDescription": "Participant in $280M B.",
+          "notablePortfolio": "Databricks, Coursera",
+          "investorType": "Venture Capital",
+          "partnerName": "—",
+          "firmWebsite": "https://www.nea.com"
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Pre-Seed/Seed (2021-2023)",
+          "investors": [
+            {
+              "name": "Neo",
+              "role": "Lead"
+            }
+          ],
+          "roundHighlights": "Stanford dorm to voice OS prototype."
+        },
+        {
+          "round": "Series A Extension (Nov 2025)",
+          "investors": [
+            {
+              "name": "Hanstein",
+              "role": "Lead"
+            },
+            {
+              "name": "Notable Capital",
+              "role": "Lead"
+            },
+            {
+              "name": "Stephen Bartlett",
+              "role": "Participant"
+            }
+          ],
+          "roundHighlights": "$25M on 10x ARR in 5mo."
+        },
+        {
+          "round": "Series B (Aug 2026)",
+          "investors": [
+            {
+              "name": "Menlo Ventures",
+              "role": "Lead"
+            },
+            {
+              "name": "Notable Capital",
+              "role": "Participant"
+            },
+            {
+              "name": "NEA",
+              "role": "Participant"
+            }
+          ],
+          "roundHighlights": "$280M at $2B; total $361M."
+        }
+      ],
+      "notableAngels": [
+        {
+          "name": "Stephen Bartlett",
+          "background": "Entrepreneur & investor (Diary of a CEO)",
+          "linkedInUrl": "",
+          "notableInvestments": "Wispr Flow",
+          "investmentFocus": "Consumer & AI",
+          "expertise": "Brand"
+        }
+      ],
+      "products": [
+        {
+          "name": "Wispr Flow (Mac/Windows)",
+          "description": "System-wide AI dictation: hold hotkey, speak naturally, get formatted text injected into any app",
+          "category": "software",
+          "deploymentStatus": "live",
+          "longDescription": "Wispr Flow runs system-wide: press-and-hold, speak with hesitations/filler; its model auto-corrects grammar, formats lists/emails/code, respects app context (Slack vs Notion vs Cursor) and handles 100+ languages. Used by founders, writers and engineers to replace 50-70% of typing.",
+          "keySpecs": "Low-latency (<500ms), auto-formatting, code/email modes, 100+ languages, system-wide injection",
+          "knownCustomers": [
+            "Tech founders",
+            "Engineers",
+            "Writers"
+          ],
+          "differentiators": "LLM-grade correction vs verbatim dictation (Apple/Windows); app-aware formatting; habit replacement.",
+          "plainEnglishExplanation": "Talk anywhere you type — it writes like you would, not like you mumbled."
+        },
+        {
+          "name": "Flow Voice OS (context layer)",
+          "description": "Context engine that learns your terminology, contacts and style",
+          "category": "software",
+          "deploymentStatus": "live",
+          "longDescription": "Learns your names, repos, jargon and tone over time to improve accuracy — Menlo's 'voice OS' thesis.",
+          "keySpecs": "Personal context memory, terminology learning",
+          "knownCustomers": [],
+          "differentiators": "Personalization moat vs commodity transcription.",
+          "plainEnglishExplanation": "The more you talk, the better it knows you."
+        },
+        {
+          "name": "Flow for Teams",
+          "description": "Admin for org rollout with shared vocabularies and compliance",
+          "category": "software",
+          "deploymentStatus": "live",
+          "longDescription": "Team vocabularies, SSO, usage analytics for enterprise voice adoption.",
+          "keySpecs": "SSO, vocabulary, analytics",
+          "knownCustomers": [],
+          "differentiators": "Enterprise dictation control plane.",
+          "plainEnglishExplanation": "Make the whole company type by talking."
+        }
+      ],
+      "platforms": [
+        {
+          "name": "Voice OS Engine",
+          "description": "Speech-to-intent model that corrects and formats before injection",
+          "howItWorks": "Audio → streaming ASR with correction LLM → app-context formatter (email/code) → simulated keystrokes into focused app with personal memory.",
+          "productsItPowers": [
+            "Wispr Flow",
+            "Flow Voice OS"
+          ]
+        }
+      ],
+      "pricingModel": "Freemium: Free (2000 words/mo), Pro $15/mo (unlimited personal), Teams $25/user/mo, Enterprise custom (SSO, vocabularies).",
+      "integrationEcosystem": [
+        {
+          "name": "macOS / Windows (system-wide)",
+          "description": "OS-level text injection into any app",
+          "integrationType": "platform"
+        },
+        {
+          "name": "Gmail / Notion / Slack / Linear / Cursor",
+          "description": "App-aware formatting (email vs code vs chat)",
+          "integrationType": "workflow"
+        },
+        {
+          "name": "100+ languages",
+          "description": "Multilingual dictation",
+          "integrationType": "capability"
+        }
+      ],
+      "techStack": [
+        {
+          "category": "AI",
+          "technologies": [
+            "Streaming ASR with LLM correction",
+            "App-context formatter",
+            "Personalization memory",
+            "Code-aware LM"
+          ],
+          "plainEnglishExplanation": "Transcribes then rewrites like an editor who knows you."
+        },
+        {
+          "category": "Platform",
+          "technologies": [
+            "macOS/Windows native (Swift/C++)",
+            "System injection",
+            "Low-latency streaming"
+          ],
+          "plainEnglishExplanation": "Feels native because it is native."
+        },
+        {
+          "category": "Infra",
+          "technologies": [
+            "Cloud inference + on-device hybrid",
+            "Privacy controls"
+          ],
+          "plainEnglishExplanation": "Fast cloud AI with local fallback."
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Intent-corrected dictation",
+          "description": "LLM that turns disfluent speech into formatted intent-perfect text before injection",
+          "category": "AI",
+          "keySpecs": "Auto punctuation, list/code formatting, filler removal with context",
+          "differentiators": "vs verbatim dictation — Wispr is editor, not recorder.",
+          "plainEnglishExplanation": "You ramble; it writes beautifully."
+        }
+      ],
+      "coreIP": {
+        "patents": [
+          {
+            "title": "Voice dictation correction methods (not public)",
+            "status": "trade secret",
+            "url": ""
+          }
+        ],
+        "proprietarySystems": [
+          "Voice OS Engine",
+          "Personalization memory",
+          "App-context formatter"
+        ],
+        "keyClaims": [
+          "Intent-corrected injection",
+          "Keyboard-less workflow"
+        ],
+        "plainLanguageSummary": "Moat is habit and personal memory — 10x ARR shows users who try it stop typing; defensible only if personalization compounds before OS bundling."
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "Intent correction vs verbatim transcription",
+          "App-aware formatting (code vs email vs chat)"
+        ],
+        "commerciallyPositioned": [
+          "$2B voice-layer thesis (Menlo)",
+          "10x ARR in 5mo before $280M"
+        ],
+        "summarySentence": "Wispr Flow makes typing feel obsolete — one hotkey at a time."
+      },
+      "marketSize": {
+        "tam": "$50B (productivity & dictation, est.)",
+        "sam": "$10B (AI voice input & dictation)",
+        "som": "$2B (prosumer voice productivity)",
+        "marketGrowthRate": "30% CAGR (AI voice)"
+      },
+      "marketDrivers": [
+        {
+          "driver": "AI dictation accuracy cross-over",
+          "impact": "Finally good enough to replace typing for many workflows"
+        },
+        {
+          "driver": "OS vendors bundling voice",
+          "impact": "Both threat and validation for 'voice layer'"
+        },
+        {
+          "driver": "Engineer/writer keyboard fatigue",
+          "impact": "Core early-adopter love"
+        },
+        {
+          "driver": "Remote/async voice habits",
+          "impact": "Speaking vs typing norm shift"
+        }
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "Apple Dictation / Google Voice Typing",
+          "type": "direct",
+          "funding": "Public (Apple/Google)",
+          "headcount": "Large",
+          "keyDifferentiator": "OS-bundled verbatim dictation with broad distribution",
+          "moatSummary": "Free and default; verbatim not intent-corrected",
+          "plainLanguageMoat": "The free default Wispr must be 10x better than."
+        },
+        {
+          "name": "Superwhisper / Superhuman Voice",
+          "type": "direct",
+          "funding": "Bootstrapped / $100M+",
+          "headcount": "Small",
+          "keyDifferentiator": "Mac-native AI dictation competitors",
+          "moatSummary": "Feature parity race; Wispr's scale and funding lead",
+          "plainLanguageMoat": "Direct clones with less capital."
+        },
+        {
+          "name": "Otter.ai / Rev",
+          "type": "indirect",
+          "funding": "$100M+",
+          "headcount": "200+",
+          "keyDifferentiator": "Meeting transcription vs system-wide injection",
+          "moatSummary": "Meeting niche; not typing replacement",
+          "plainLanguageMoat": "Solves different job (meeting vs typing)."
+        },
+        {
+          "name": "Sesame AI / ElevenLabs",
+          "type": "indirect",
+          "funding": "$250M+ / $180M+",
+          "headcount": "50-100",
+          "keyDifferentiator": "Conversational voice model vs dictation layer",
+          "moatSummary": "Voice generation vs voice input",
+          "plainLanguageMoat": "Voice AI cousins competing for the microphone."
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "OS bundling",
+          "description": "Apple and Google could ship LLM-corrected dictation free in next OS, pricing Wispr to zero.",
+          "mitigation": "Ship personal memory and app-context moat OS can’t match quickly; own cross-platform.",
+          "severity": "high",
+          "confidence": "high",
+          "plainLanguageSummary": "The OS could eat you."
+        },
+        {
+          "category": "Voice privacy",
+          "description": "System-wide microphone with injection raises enterprise security review.",
+          "mitigation": "On-device processing option, SOC 2, transparent permissions.",
+          "severity": "medium",
+          "confidence": "medium",
+          "plainLanguageSummary": "Always listening is scary."
+        },
+        {
+          "category": "Expansion beyond dictation",
+          "description": "$2B voice-layer thesis requires expanding from dictation to commands/agents — execution risk.",
+          "mitigation": "Land with indispensible dictation, expand to voice agents once habit locked.",
+          "severity": "medium",
+          "confidence": "medium",
+          "plainLanguageSummary": "Dictation alone may not justify $2B."
+        },
+        {
+          "category": "Valuation execution",
+          "description": "8x jump in 9 months prices in durable 10x growth continuation.",
+          "mitigation": "Prove net retention and enterprise expansion.",
+          "severity": "medium",
+          "confidence": "medium",
+          "plainLanguageSummary": "Lofty price needs lofty growth persistence."
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "GDPR/CCPA (voice data)",
+          "State wiretap laws (audio capture consent)"
+        ],
+        "oversightBodies": [
+          "FTC (voice data)",
+          "EU DPAs"
+        ],
+        "pendingLegislation": [
+          "EU AI Act (voice biometric disclosure)"
+        ],
+        "notes": "Voice dictation does not trigger deepfake rules but voice biometric storage faces GDPR sensitivity.",
+        "overallRisk": "medium"
+      },
+      "leadership": [
+        {
+          "name": "Tanay Kothari",
+          "title": "Co-Founder & CEO",
+          "initials": "TK",
+          "background": "CEO; Stanford alum, 4x founder (FeatherX — AI personalization), worked in Andrew Ng's lab; voice-OS evangelist.",
+          "linkedInUrl": "https://www.linkedin.com/in/tanaykothari",
+          "tenure": "2021–present"
+        },
+        {
+          "name": "Sahaj Garg",
+          "title": "Co-Founder & CTO",
+          "initials": "SG",
+          "background": "CTO; Stanford alum, AI labs under Stefano Ermon and Andrew Ng; builds Voice OS engine.",
+          "linkedInUrl": "",
+          "tenure": "2021–present"
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Tanay Kothari",
+          "title": "Co-Founder & CEO",
+          "affiliation": "Wispr Flow",
+          "isInvestorSeat": false,
+          "tenure": "2021–present"
+        },
+        {
+          "name": "Menlo Ventures Partner",
+          "title": "Board Member",
+          "affiliation": "Menlo Ventures",
+          "isInvestorSeat": true,
+          "tenure": "2026–present"
+        },
+        {
+          "name": "Notable Capital Partner",
+          "title": "Board Member",
+          "affiliation": "Notable Capital",
+          "isInvestorSeat": true,
+          "tenure": "2025–present"
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Engineering & AI Research",
+          "percentage": "60%",
+          "headcount": "~48-72"
+        },
+        {
+          "function": "Product & Design",
+          "percentage": "20%",
+          "headcount": "~16-24"
+        },
+        {
+          "function": "GTM & Marketing",
+          "percentage": "15%",
+          "headcount": "~12-18"
+        },
+        {
+          "function": "G&A",
+          "percentage": "5%",
+          "headcount": "~4-6"
+        }
+      ],
+      "gtmMotion": "Product-led viral: free Mac/Windows app → Pro conversion on habit, Teams expansion via shared vocabularies; founder community word-of-mouth drives enterprise pilots.",
+      "targetCustomerSegments": [
+        {
+          "segment": "Founders, writers & execs",
+          "tags": [
+            "dictation",
+            "speed"
+          ],
+          "segmentSize": "Heavy typists"
+        },
+        {
+          "segment": "Engineers (code dictation)",
+          "tags": [
+            "code mode"
+          ],
+          "segmentSize": "Technical prosumer"
+        },
+        {
+          "segment": "Enterprise knowledge workers",
+          "tags": [
+            "Teams",
+            "vocabularies"
+          ],
+          "segmentSize": "Scale enterprise"
+        }
+      ],
+      "distributionChannels": [
+        {
+          "channel": "Direct (wisprflow.ai) PLG",
+          "efficiency": "very high"
+        },
+        {
+          "channel": "Mac App Store / Windows",
+          "efficiency": "high"
+        },
+        {
+          "channel": "Community & podcast virality",
+          "efficiency": "high"
+        }
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "Self-serve instant; Teams 1-2 months",
+        "dealSizeRange": "$15/mo (Pro) → Teams/Enterprise custom",
+        "winRate": "—"
+      },
+      "knownCustomers": [
+        {
+          "name": "AI founder community",
+          "description": "Widely used among SF founders, writers and engineers (Notable/Menlo portfolio)",
+          "isPublic": false,
+          "useCase": "Dictation replacing 50%+ of typing"
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "Menlo Ventures / Notable / NEA / Neo",
+          "type": "investor",
+          "description": "Capital and AI GTM network",
+          "maturity": "mature"
+        },
+        {
+          "partner": "macOS / Windows",
+          "type": "platform",
+          "description": "OS injection surface",
+          "maturity": "mature"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021",
+          "event": "Founded at Stanford",
+          "description": "Tanay Kothari and Sahaj Garg found Wispr in Stanford dorm.",
+          "sourceUrl": "https://fortune.com/2026/08/17/wispr-2-billion-valuation-dictations-only-the-beginning/",
+          "category": "Founding",
+          "impact": "Inception"
+        },
+        {
+          "date": "2023-2024",
+          "event": "Flow launches — keyboard-less thesis",
+          "description": "Menlo's 'Why We're Betting Wispr Will Kill the Keyboard' frames category.",
+          "sourceUrl": "https://menlovc.com/perspective/why-were-betting-wispr-will-kill-the-keyboard/",
+          "category": "Product",
+          "impact": "Category creation"
+        },
+        {
+          "date": "2025-11-20",
+          "event": "$25M on 10x ARR",
+          "description": "Hanstein/Notable/Stephen Bartlett; 10x ARR in 5mo.",
+          "sourceUrl": "https://www.linkedin.com/posts/tankots_we-just-raised-another-25m-after-10xing-activity-7397302293429268480-Yf3H",
+          "category": "Funding",
+          "impact": "Traction"
+        },
+        {
+          "date": "2026-08-17",
+          "event": "$280M Series B at $2B led by Menlo",
+          "description": "Total $361M; $2B voice-layer bet.",
+          "sourceUrl": "https://wisprflow.ai/post/series-b",
+          "category": "Funding",
+          "impact": "Scale"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Our Series B, and what it means for you — $280M at $2B",
+          "source": "Wispr Flow",
+          "date": "2026-08-17",
+          "summary": "$280M B led by Menlo at $2B; total $361M.",
+          "url": "https://wisprflow.ai/post/series-b",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false,
+          "sentiment": "positive"
+        },
+        {
+          "headline": "Wispr Flow valued at $2 billion on investor demand for AI voice-to-text startups",
+          "source": "Yahoo Finance",
+          "date": "2026-08-17",
+          "summary": "$280M B at $2B demand surge.",
+          "url": "https://finance.yahoo.com/technology/ai/articles/wispr-flow-valued-2-billion-134218985.html",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false,
+          "sentiment": "positive"
+        },
+        {
+          "headline": "A Keyboard-Less Future with Wispr Flow",
+          "source": "Notable Capital",
+          "date": "2026-02-19",
+          "summary": "Founders on building Wispr story.",
+          "url": "https://notablecap.com/blog/a-keyboard-less-future-reinventing-a-150-year-old-interface-with-wispr-flow",
+          "categories": [
+            "Profile"
+          ],
+          "isUnverified": false,
+          "sentiment": "positive"
+        }
+      ],
+      "sources": [
+        {
+          "claim": "$280M Series B at $2B led by Menlo (Aug 2026); total $361M",
+          "sourceName": "Wispr Flow",
+          "url": "https://wisprflow.ai/post/series-b",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "$25M Nov 2025 led by Hanstein/Notable; 10x ARR in 5mo",
+          "sourceName": "LinkedIn (Tanay Kothari)",
+          "url": "https://www.linkedin.com/posts/tankots_we-just-raised-another-25m-after-10xing-activity-7397302293429268480-Yf3H",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "Founded 2021 by Tanay Kothari and Sahaj Garg (Stanford); Menlo/Notable/NEA investors",
+          "sourceName": "Tracxn / Fortune",
+          "url": "https://fortune.com/2026/08/17/wispr-2-billion-valuation-dictations-only-the-beginning/",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "'Why We're Betting Wispr Will Kill the Keyboard' Menlo thesis Jun 2025",
+          "sourceName": "Menlo Ventures",
+          "url": "https://menlovc.com/perspective/why-were-betting-wispr-will-kill-the-keyboard/",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        }
+      ],
+      "jobs": "https://wisprflow.ai/careers"
+    }
+  },
+  {
+    "id": "captions",
+    "name": "Captions",
+    "industry": "Generative AI (Video Creation)",
+    "tagline": "The AI video creation platform — now Mirage, the AI research lab for video",
+    "elevatorPitch": "Captions (lab: Mirage) is the NYC AI video platform founded 2021 by Gaurav Misra (ex-Microsoft) and Dwight Churchill that put a video studio in your pocket — captioning → AI editing → generation. With $60M Series C at $500M (Jul 2024, Index) and $75M growth led by General Catalyst (Mar 2026), total exceeds $175M for 20M creators.",
+    "logoEmoji": "🎬",
+    "websiteUrl": "https://www.captions.ai",
+    "foundedYear": "2021",
+    "location": "New York, NY, United States",
+    "founders": [
+      "Gaurav Misra",
+      "Dwight Churchill"
+    ],
+    "lastUpdated": "2026-09-10T01:10:50.858Z",
+    "schemaVersion": 1,
+    "profile": {
+      "header": {
+        "logo": "🎬",
+        "name": "Captions",
+        "tagline": "AI video creation & editing platform (Mirage lab)",
+        "foundedYear": "2021",
+        "hq": "New York, NY, United States",
+        "employeeCount": "80–150 (est. 2026)",
+        "website": "https://www.captions.ai",
+        "stage": "Growth ($500M valuation + $75M CVF, 2026)"
+      },
+      "theTake": "Captions won the creator pocket studio: Gaurav Misra and Dwight Churchill built NYC-based Mirage (the research lab) and Captions (the app) — from auto-captions for social to AI-eye-contact, dubbing and now generative video. $60M Series C at $500M (Jul 2024, Index with Kleiner/a16z/Sequoia) plus $75M growth in Mar 2026 from General Catalyst Customer Value Fund pushed total past $175M for 20M creators. The bet is lab-owned models (like Hedra/Pika) beats wrapper fate; the trap is CapCut/Adobe bundling AI editing free.",
+      "quickStats": [
+        {
+          "label": "Latest Valuation",
+          "value": "$500M (Jul 2024)",
+          "verified": true
+        },
+        {
+          "label": "Series C",
+          "value": "$60M (Index Ventures)",
+          "verified": true
+        },
+        {
+          "label": "Growth Financing",
+          "value": "$75M (GC CVF, Mar 2026)",
+          "verified": true
+        },
+        {
+          "label": "Total Funding",
+          "value": "$175M+",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2021",
+          "verified": true
+        },
+        {
+          "label": "Users",
+          "value": "20M creators",
+          "verified": true
+        }
+      ],
+      "about": "Captions was founded in 2021 in New York by Gaurav Misra (CEO, ex-Microsoft Design, Snap) and Dwight Churchill (COO). The company builds Captions — a mobile/desktop AI video creation app used by 20M creators for captions, editing, eye contact, dubbing, and generative models — and Mirage, the underlying AI research lab building proprietary video foundation models (mirrored strategy to Pika/Ideogram). It raised early rounds then $60M Series C in Jul 2024 led by Index Ventures at a $500M valuation with Kleiner Perkins, a16z, Sequoia joining (BusinessWire/Pymnts), bringing total then to $100M. In Mar 2026 Mirage raised $75M growth financing from General Catalyst Customer Value Fund to invest $100M in NYC AI video research — total $175M+.",
+      "latestSignal": [
+        {
+          "headline": "Captions Raises Series C to Invest $100M in AI Video Research in NYC",
+          "abstract": "$60M C at $500M led by Index (Kleiner/a16z/Sequoia) to build Mirage lab; total $100M then.",
+          "publisher": "BusinessWire",
+          "date": "2024-07-09",
+          "url": "https://www.businesswire.com/news/home/20240709061123/en/Captions-Raises-Series-C-to-Invest-%24100M-in-Pioneering-AI-Video-Research-in-New-York-City"
+        },
+        {
+          "headline": "Mirage Raises $75M in Growth Financing from General Catalyst",
+          "abstract": "Mar 2026: $75M growth led by GC CVF pushes total past $175M for 20M creators.",
+          "publisher": "LinkedIn (Gaurav Misra) / TechCrunch",
+          "date": "2026-03-24",
+          "url": "https://techcrunch.com/2026/03/24/mirage-raises-75m-to-continue-building-models-for-its-ai-video-editing-app-captions/"
+        },
+        {
+          "headline": "Captions Raises $60 Million for AI-Powered Video Creation",
+          "abstract": "Pymnts: $60M at $500M valuation report.",
+          "publisher": "Pymnts",
+          "date": "2024-07-09",
+          "url": "https://www.pymnts.com/news/investment-tracker/2024/captions-raises-60-million-for-ai-powered-video-creation-platform/"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2022-02",
+          "roundType": "Seed",
+          "amount": "$8M (est.)",
+          "leadInvestors": "Sequoia Capital",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://research.contrary.com/company/captions",
+          "roundNotes": "Early caption-native thesis."
+        },
+        {
+          "date": "2022-02",
+          "roundType": "Series A",
+          "amount": "$35M",
+          "leadInvestors": "Sequoia Capital",
+          "valuationAtRound": "$140–$210M (est.)",
+          "sourceUrl": "https://research.contrary.com/company/captions",
+          "roundNotes": "Contrary estimates; Feb 2022."
+        },
+        {
+          "date": "2024-07-09",
+          "roundType": "Series C",
+          "amount": "$60M",
+          "leadInvestors": "Index Ventures",
+          "valuationAtRound": "$500M",
+          "sourceUrl": "https://www.businesswire.com/news/home/20240709061123/en/Captions-Raises-Series-C-to-Invest-%24100M-in-Pioneering-AI-Video-Research-in-New-York-City",
+          "roundNotes": "Kleiner, a16z, Sequoia joined; total $100M."
+        },
+        {
+          "date": "2026-03-24",
+          "roundType": "Growth Financing",
+          "amount": "$75M",
+          "leadInvestors": "General Catalyst Customer Value Fund",
+          "valuationAtRound": "Undisclosed (>$500M est.)",
+          "sourceUrl": "https://techcrunch.com/2026/03/24/mirage-raises-75m-to-continue-building-models-for-its-ai-video-editing-app-captions/",
+          "roundNotes": "Mirage lab; total $175M+."
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series A",
+          "valuation": "$140–$210M (est.)",
+          "date": "2022-02",
+          "impliedGrowth": "—"
+        },
+        {
+          "round": "Series C",
+          "valuation": "$500M",
+          "date": "2024-07-09",
+          "impliedGrowth": "~2-3x"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "— (creator SaaS 75%+ est.)",
+        "ltvCac": "—",
+        "paybackPeriod": "—",
+        "arr": "Not disclosed; 20M creators implies $30-50M+ ARR est. 2025",
+        "burnMultiple": "—",
+        "revenueGrowth": "—"
+      },
+      "revenueStatus": {
+        "text": "No public ARR. Monetization via $10-20/mo Pro subscriptions (Captions Max) plus enterprise; 20M creators but not MAU vs payers disclosed.",
+        "sourced": false,
+        "source": ""
+      },
+      "capTableSummary": [
+        {
+          "investor": "Gaurav Misra",
+          "tier": "Founder",
+          "notes": "Co-founder & CEO; ex-Microsoft/Snap",
+          "ownershipEstimate": "—"
+        },
+        {
+          "investor": "Dwight Churchill",
+          "tier": "Founder",
+          "notes": "Co-founder & COO",
+          "ownershipEstimate": "—"
+        },
+        {
+          "investor": "Index Ventures",
+          "tier": "Lead",
+          "notes": "Led $60M Series C at $500M",
+          "ownershipEstimate": "—"
+        },
+        {
+          "investor": "Sequoia Capital",
+          "tier": "Lead",
+          "notes": "Early backer; C participant",
+          "ownershipEstimate": "—"
+        },
+        {
+          "investor": "General Catalyst (CVF)",
+          "tier": "Growth",
+          "notes": "Led $75M growth 2026 (Mirage)",
+          "ownershipEstimate": "—"
+        },
+        {
+          "investor": "a16z",
+          "tier": "Tier 1",
+          "notes": "C participant",
+          "ownershipEstimate": "—"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Index Ventures",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series C"
+          ],
+          "totalEstimatedCheck": "$25-35M (est., led $60M)",
+          "fundStageFocus": "All stages",
+          "profileUrl": "https://www.indexventures.com",
+          "firmDescription": "Led $60M C at $500M for Captions.",
+          "notablePortfolio": "Figma, Notion",
+          "investorType": "Venture Capital",
+          "partnerName": "—",
+          "firmWebsite": "https://www.indexventures.com"
+        },
+        {
+          "firmName": "General Catalyst",
+          "tier": "growth",
+          "roundsParticipated": [
+            "Growth Financing"
+          ],
+          "totalEstimatedCheck": "$75M (led growth)",
+          "fundStageFocus": "Growth",
+          "profileUrl": "https://www.generalcatalyst.com",
+          "firmDescription": "CVF growth financing for Mirage models.",
+          "notablePortfolio": "Stripe, Airbnb",
+          "investorType": "Venture Capital",
+          "partnerName": "—",
+          "firmWebsite": "https://www.generalcatalyst.com"
+        },
+        {
+          "firmName": "Sequoia Capital",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Seed",
+            "Series A",
+            "Series C"
+          ],
+          "totalEstimatedCheck": "$20M+ (est.)",
+          "fundStageFocus": "All stages",
+          "profileUrl": "https://www.sequoiacap.com",
+          "firmDescription": "Early and ongoing backer.",
+          "notablePortfolio": "Apple, Stripe",
+          "investorType": "Venture Capital",
+          "partnerName": "—",
+          "firmWebsite": "https://www.sequoiacap.com"
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Seed/Series A (2022)",
+          "investors": [
+            {
+              "name": "Sequoia Capital",
+              "role": "Lead"
+            }
+          ],
+          "roundHighlights": "$35M A at $140-210M; caption-native launch."
+        },
+        {
+          "round": "Series C (Jul 2024)",
+          "investors": [
+            {
+              "name": "Index Ventures",
+              "role": "Lead"
+            },
+            {
+              "name": "Kleiner Perkins",
+              "role": "Participant"
+            },
+            {
+              "name": "a16z",
+              "role": "Participant"
+            },
+            {
+              "name": "Sequoia",
+              "role": "Participant"
+            }
+          ],
+          "roundHighlights": "$60M at $500M; Mirage lab thesis."
+        },
+        {
+          "round": "Growth (Mar 2026)",
+          "investors": [
+            {
+              "name": "General Catalyst CVF",
+              "role": "Lead"
+            }
+          ],
+          "roundHighlights": "$75M growth; total $175M+."
+        }
+      ],
+      "notableAngels": [],
+      "products": [
+        {
+          "name": "Captions (mobile/desktop app)",
+          "description": "AI video creation & editing: auto-captions, AI eye contact, dubbing, teleprompter, generative edit",
+          "category": "software",
+          "deploymentStatus": "live",
+          "longDescription": "Captions offers script-to-video, AI captions in 100+ languages, eye-contact correction, word-level editing, music and now Mirage generative fill — the pocket studio for UGC creators and SMB marketers.",
+          "keySpecs": "Captions in 100+ languages, AI edit, eye contact, dubbing, teleprompter, Mirage gen",
+          "knownCustomers": [
+            "20M creators",
+            "UGC marketers"
+          ],
+          "differentiators": "Creator-friendly mobile-first vs desktop CapCut/Premiere; app-store distribution.",
+          "plainEnglishExplanation": "Shoot on phone, Captions makes it viral-ready with AI."
+        },
+        {
+          "name": "Mirage (research lab & models)",
+          "description": "Proprietary video foundation models behind Captions generative features",
+          "category": "software",
+          "deploymentStatus": "live",
+          "longDescription": "Mirage builds NYC-based video models to escape wrapper risk — similar to Hedra's Character-1 and Pika's engine, but shipped via Captions distribution.",
+          "keySpecs": "Video generation, editing, understanding",
+          "knownCustomers": [
+            "Captions app"
+          ],
+          "differentiators": "Lab-owned models vs wrapper; NYC research bet.",
+          "plainEnglishExplanation": "The brain that powers the magic, built in-house."
+        }
+      ],
+      "platforms": [
+        {
+          "name": "Captions Edit Engine + Mirage Models",
+          "description": "Hybrid on-device + cloud model pipeline for creation to generation",
+          "howItWorks": "Capture → auto-transcribe → AI edit/correction (eye contact, pacing) → Mirage generative fills → export to TikTok/Reels.",
+          "productsItPowers": [
+            "Captions app",
+            "Mirage API (future)"
+          ]
+        }
+      ],
+      "pricingModel": "Freemium: Free (watermark, limited exports), Pro $10/mo, Max $20/mo (AI avatars/gen), Teams custom; credited generative mins.",
+      "integrationEcosystem": [
+        {
+          "name": "iOS / Android + TikTok / Instagram",
+          "description": "Native capture and export to socials",
+          "integrationType": "distribution"
+        },
+        {
+          "name": "Desktop (Mac/Win)",
+          "description": "Desktop editor for longer form",
+          "integrationType": "platform"
+        }
+      ],
+      "techStack": [
+        {
+          "category": "AI",
+          "technologies": [
+            "ASR + multilingual captioning",
+            "Video diffusion/edit models (Mirage)",
+            "Eye-contact/dubbing models"
+          ],
+          "plainEnglishExplanation": "Captions, corrects and generates video with AI."
+        },
+        {
+          "category": "Product",
+          "technologies": [
+            "Mobile-first editor (Swift/Kotlin)",
+            "Cloud render",
+            "Social export"
+          ],
+          "plainEnglishExplanation": "Pro editing that lives on your phone."
+        },
+        {
+          "category": "Infra",
+          "technologies": [
+            "Cloud GPU inference",
+            "Model training (NYC Mirage lab)"
+          ],
+          "plainEnglishExplanation": "NYC-trained video brain running in the cloud."
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Mirage video models",
+          "description": "Proprietary generative video models trained by Mirage lab for editing/generation",
+          "category": "AI",
+          "keySpecs": "In-house vs off-the-shelf",
+          "differentiators": "Defensible lab IP vs wrapper competitors.",
+          "plainEnglishExplanation": "Own brain beats borrowed brain."
+        }
+      ],
+      "coreIP": {
+        "patents": [
+          {
+            "title": "Video editing model methods (not public)",
+            "status": "trade secret",
+            "url": ""
+          }
+        ],
+        "proprietarySystems": [
+          "Mirage video models",
+          "Edit engine",
+          "Captions pipeline"
+        ],
+        "keyClaims": [
+          "20M creator distribution",
+          "Lab-owned generation"
+        ],
+        "plainLanguageSummary": "Moat is creator distribution (App Store) plus lab-owned Mirage models — need to out-ship CapCut's free bundling."
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "Mobile AI studio → generative video",
+          "Mirage NYC lab for video foundation models"
+        ],
+        "commerciallyPositioned": [
+          "20M creator scale ($175M raised)",
+          "NYC AI video research bet"
+        ],
+        "summarySentence": "Captions turned captions into a lab — now it must be a model company before the model companies eat it."
+      },
+      "marketSize": {
+        "tam": "$100B+ (video creation & marketing)",
+        "sam": "$20B (creator AI video/tools)",
+        "som": "$3B (mobile AI video creation)",
+        "marketGrowthRate": "30%+ CAGR"
+      },
+      "marketDrivers": [
+        {
+          "driver": "Short-form creator economy",
+          "impact": "TikTok/Reels drive daily caption/edit need"
+        },
+        {
+          "driver": "AI video generation war",
+          "impact": "Mirage must prove lab thesis vs Pika/Runway/CapCut"
+        },
+        {
+          "driver": "UGC marketing spend shift",
+          "impact": "SMB demand for fast video production"
+        },
+        {
+          "driver": "App Store distribution power",
+          "impact": "Captions' mobile acquisition moat"
+        }
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "CapCut (ByteDance)",
+          "type": "direct",
+          "funding": "ByteDance (~$100B)",
+          "headcount": "Thousands",
+          "keyDifferentiator": "Free viral editor bundled with TikTok; AI features free",
+          "moatSummary": "Free distribution via TikTok; hard to price against",
+          "plainLanguageMoat": "The free giant every Captions user also has."
+        },
+        {
+          "name": "Descript",
+          "type": "direct",
+          "funding": "$100M+ ($550M val)",
+          "headcount": "150+",
+          "keyDifferentiator": "Text-based video/audio editing with AI filler removal",
+          "moatSummary": "Prosumer text-edit paradigm; no viral captions moat",
+          "plainLanguageMoat": "Text-edit pioneer vs Captions' mobile virality."
+        },
+        {
+          "name": "HeyGen / Pika / Runway",
+          "type": "direct",
+          "funding": "$30M-$500M",
+          "headcount": "50-300",
+          "keyDifferentiator": "Avatar/generative video specialists with own models",
+          "moatSummary": "Model-first; CapCut + HeyGen squeeze middle",
+          "plainLanguageMoat": "Pure-play generative video competitors."
+        },
+        {
+          "name": "Adobe Premiere / Express",
+          "type": "indirect",
+          "funding": "Public Adobe",
+          "headcount": "Large",
+          "keyDifferentiator": "Prosumer suite adding Firefly AI",
+          "moatSummary": "Pro suite bundling AI; distribution breadth",
+          "plainLanguageMoat": "The enterprise suite moving downmarket."
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Free bundling",
+          "description": "CapCut ships captions/edit/AI free via TikTok; Adobe/YouTube bundle AI edit free.",
+          "mitigation": "Own proprietary Mirage models and creator habit that CapCut commoditizes.",
+          "severity": "high",
+          "confidence": "high",
+          "plainLanguageSummary": "Competing with free."
+        },
+        {
+          "category": "Lab vs wrapper",
+          "description": "Mirage must ship generation quality matching Hedra/Pika/Runway on $75M not $500M.",
+          "mitigation": "Use distribution advantage to data-flywheel Mirage.",
+          "severity": "medium",
+          "confidence": "medium",
+          "plainLanguageSummary": "Lab ambition on mid-tier capital."
+        },
+        {
+          "category": "Platform dependency",
+          "description": "20M creator distribution is App Store algorithm dependent.",
+          "mitigation": "Expand desktop/web enterprise beyond iOS.",
+          "severity": "medium",
+          "confidence": "medium",
+          "plainLanguageSummary": "One algorithm change away from churn."
+        },
+        {
+          "category": "Creator pricing power",
+          "description": "Creators churn on price; $500M at low ARPU needs scale efficiency.",
+          "mitigation": "Land SMB/enterprise via teams pricing.",
+          "severity": "medium",
+          "confidence": "medium",
+          "plainLanguageSummary": "Creators are price sensitive."
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "Copyright (training data)",
+          "Right of publicity (AI dubbing/avatars)"
+        ],
+        "oversightBodies": [
+          "US Copyright Office"
+        ],
+        "pendingLegislation": [
+          "NO FAKES Act"
+        ],
+        "notes": "Captions' dubbing/eye-contact touches likeness risk but less than Hedra-style generation; training data claims similar to Runway/Ultio.",
+        "overallRisk": "medium"
+      },
+      "leadership": [
+        {
+          "name": "Gaurav Misra",
+          "title": "Co-Founder & CEO",
+          "initials": "GM",
+          "background": "Co-founder & CEO; ex-Microsoft Design (Design lead), Snap (Camera Platform), angel-turned-builder.",
+          "linkedInUrl": "https://www.linkedin.com/in/gamisra1",
+          "tenure": "2021–present"
+        },
+        {
+          "name": "Dwight Churchill",
+          "title": "Co-Founder & COO",
+          "initials": "DC",
+          "background": "Co-founder & COO; early Captions operator.",
+          "linkedInUrl": "",
+          "tenure": "2021–present"
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Gaurav Misra",
+          "title": "Co-Founder & CEO",
+          "affiliation": "Captions",
+          "isInvestorSeat": false,
+          "tenure": "2021–present"
+        },
+        {
+          "name": "Index Ventures Partner",
+          "title": "Board Member",
+          "affiliation": "Index Ventures",
+          "isInvestorSeat": true,
+          "tenure": "2024–present"
+        },
+        {
+          "name": "Sequoia Partner",
+          "title": "Board Member",
+          "affiliation": "Sequoia Capital",
+          "isInvestorSeat": true,
+          "tenure": "2021–present"
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Engineering & AI (Mirage)",
+          "percentage": "55%",
+          "headcount": "~44-82"
+        },
+        {
+          "function": "Product & Design",
+          "percentage": "20%",
+          "headcount": "~16-30"
+        },
+        {
+          "function": "GTM & Creator Ops",
+          "percentage": "15%",
+          "headcount": "~12-22"
+        },
+        {
+          "function": "G&A",
+          "percentage": "10%",
+          "headcount": "~8-15"
+        }
+      ],
+      "gtmMotion": "Consumer viral PLG: App Store discovery → freemium captions/edit → generative upsell to Pro/Max; Mirage models upsell inside app vs pure API.",
+      "targetCustomerSegments": [
+        {
+          "segment": "Creators & influencers",
+          "tags": [
+            "UGC",
+            "TikTok"
+          ],
+          "segmentSize": "20M installed"
+        },
+        {
+          "segment": "SMB marketers",
+          "tags": [
+            "ads",
+            "social"
+          ],
+          "segmentSize": "Growing paid base"
+        },
+        {
+          "segment": "Enterprises (training, comms)",
+          "tags": [
+            "video creation"
+          ],
+          "segmentSize": "Emerging"
+        }
+      ],
+      "distributionChannels": [
+        {
+          "channel": "App Store (iOS top charts)",
+          "efficiency": "very high"
+        },
+        {
+          "channel": "TikTok/Instagram virality",
+          "efficiency": "very high"
+        },
+        {
+          "channel": "Web (captions.ai)",
+          "efficiency": "growing"
+        }
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "Self-serve instant",
+        "dealSizeRange": "$10–20/mo (consumer) → Teams custom",
+        "winRate": "—"
+      },
+      "knownCustomers": [
+        {
+          "name": "20M creators",
+          "description": "Creators using Captions for TikTok/IG/YouTube Shorts",
+          "isPublic": true,
+          "useCase": "Auto-captions & AI video edit"
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "Index / Sequoia / a16z / GC",
+          "type": "investor",
+          "description": "Capital + UGC SaaS playbook",
+          "maturity": "mature"
+        },
+        {
+          "partner": "Apple App Store / Google Play",
+          "type": "platform",
+          "description": "Distribution surface",
+          "maturity": "mature"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2021",
+          "event": "Founded in NYC",
+          "description": "Gaurav Misra and Dwight Churchill found Captions.",
+          "sourceUrl": "https://startupintros.com/orgs/captions",
+          "category": "Founding",
+          "impact": "Inception"
+        },
+        {
+          "date": "2022-02",
+          "event": "Series A ~$35M (est.)",
+          "description": "Sequoia-led early round.",
+          "sourceUrl": "https://research.contrary.com/company/captions",
+          "category": "Funding",
+          "impact": "Build"
+        },
+        {
+          "date": "2024-07-09",
+          "event": "$60M Series C at $500M (Index)",
+          "description": "Announces $100M research push via Mirage lab.",
+          "sourceUrl": "https://www.businesswire.com/news/home/20240709061123/en/Captions-Raises-Series-C-to-Invest-%24100M-in-Pioneering-AI-Video-Research-in-New-York-City",
+          "category": "Funding",
+          "impact": "Lab thesis"
+        },
+        {
+          "date": "2026-03-24",
+          "event": "$75M Growth from GC CVF",
+          "description": "Mirage raises growth; total $175M+ for 20M creators.",
+          "sourceUrl": "https://techcrunch.com/2026/03/24/mirage-raises-75m-to-continue-building-models-for-its-ai-video-editing-app-captions/",
+          "category": "Funding",
+          "impact": "Scale Mirage"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Captions Raises Series C to Invest $100M in AI Video Research in NYC",
+          "source": "BusinessWire",
+          "date": "2024-07-09",
+          "summary": "$60M at $500M led by Index; Mirage lab announced.",
+          "url": "https://www.businesswire.com/news/home/20240709061123/en/Captions-Raises-Series-C-to-Invest-%24100M-in-Pioneering-AI-Video-Research-in-New-York-City",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false,
+          "sentiment": "positive"
+        },
+        {
+          "headline": "Mirage Raises $75M to continue building models for its AI video editing app Captions",
+          "source": "TechCrunch",
+          "date": "2026-03-24",
+          "summary": "$75M growth led by GC CVF; total $175M+.",
+          "url": "https://techcrunch.com/2026/03/24/mirage-raises-75m-to-continue-building-models-for-its-ai-video-editing-app-captions/",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false,
+          "sentiment": "positive"
+        },
+        {
+          "headline": "Captions Raises $60 Million for AI-Powered Video Creation",
+          "source": "Pymnts",
+          "date": "2024-07-09",
+          "summary": "$60M at $500M valuation.",
+          "url": "https://www.pymnts.com/news/investment-tracker/2024/captions-raises-60-million-for-ai-powered-video-creation-platform/",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false,
+          "sentiment": "positive"
+        }
+      ],
+      "sources": [
+        {
+          "claim": "$60M Series C at $500M led by Index Jul 2024; Kleiner/a16z/Sequoia joined; total $100M then",
+          "sourceName": "BusinessWire",
+          "url": "https://www.businesswire.com/news/home/20240709061123/en/Captions-Raises-Series-C-to-Invest-%24100M-in-Pioneering-AI-Video-Research-in-New-York-City",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "$75M growth Mar 2026 led by GC CVF; total $175M+, 20M creators",
+          "sourceName": "TechCrunch",
+          "url": "https://techcrunch.com/2026/03/24/mirage-raises-75m-to-continue-building-models-for-its-ai-video-editing-app-captions/",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "Founded 2021 by Gaurav Misra and Dwight Churchill",
+          "sourceName": "Startup Intros / Contrary Research",
+          "url": "https://startupintros.com/orgs/captions",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "$500M valuation (Jul 2024) + early $35M Series A estimates",
+          "sourceName": "Pymnts / Contrary",
+          "url": "https://www.pymnts.com/news/investment-tracker/2024/captions-raises-60-million-for-ai-powered-video-creation-platform/",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        }
+      ],
+      "jobs": "https://www.captions.ai/careers"
+    }
+  },
+  {
+    "id": "hedra",
+    "name": "Hedra",
+    "industry": "Generative AI (Video Characters)",
+    "tagline": "AI video characters — Character-1 foundation model for lifelike talking video",
+    "elevatorPitch": "Hedra is the character-focused video foundation model startup founded 2023 by ex-Stanford PhD Michael Lingelbach that went from $10M seed (Index) to $32M Series A led by a16z Infrastructure in May 2025 at a triple-digit valuation — building Character-1 to let TikTok creators and enterprises generate expressive, audio-driven video characters.",
+    "logoEmoji": "🎭",
+    "websiteUrl": "https://www.hedra.com",
+    "foundedYear": "2023",
+    "location": "San Francisco, CA, United States",
+    "founders": [
+      "Michael Lingelbach",
+      "Alexander Bergman"
+    ],
+    "lastUpdated": "2026-09-10T01:10:50.858Z",
+    "schemaVersion": 1,
+    "profile": {
+      "header": {
+        "logo": "🎭",
+        "name": "Hedra",
+        "tagline": "Character-1 video foundation model for talking characters",
+        "foundedYear": "2023",
+        "hq": "San Francisco, CA, United States",
+        "employeeCount": "25–40 (est. 2026)",
+        "website": "https://www.hedra.com",
+        "stage": "Series A ($32M, a16z Infra)"
+      },
+      "theTake": "Hedra's wedge is characters who feel alive: Character-1 generates expressive, lips-synced video from a single image + audio, a level of fidelity that went viral across TikTok/IG. Founded 2023 by Michael Lingelbach (ex-Stanford PhD researcher) and Alexander Bergman, it launched with $10M seed in Aug 2024 (Index, Abstract) then $32M Series A in May 2025 led by Andreessen Horowitz Infrastructure (Reuters/Business Insider pitch deck), total $44M per Tracxn. It controversially shut down its own app at 1M users to chase $10M ARR — 'free users are a false signal' — then rebuilt profitably via Together AI's cost savings (60% claim). Hedra must prove model lead vs HeyGen/Synthesia/HeyGen scale before they clone character fidelity.",
+      "quickStats": [
+        {
+          "label": "Series A",
+          "value": "$32M (May 2025, a16z)",
+          "verified": true
+        },
+        {
+          "label": "Seed",
+          "value": "$10M (Aug 2024, Index)",
+          "verified": true
+        },
+        {
+          "label": "Total Funding",
+          "value": "$44M",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2023",
+          "verified": true
+        },
+        {
+          "label": "Milestone",
+          "value": "1M users → $10M ARR pivot",
+          "verified": true
+        },
+        {
+          "label": "Model",
+          "value": "Character-1",
+          "verified": true
+        }
+      ],
+      "about": "Hedra was founded in 2023 in San Francisco by Michael Lingelbach (CEO, PhD researcher) and Alexander Bergman. It builds Hedra Studio and the Character-1 video generation model that powers viral talking-character content across TikTok and Instagram. The company launched publicly Aug 2024 with $10M seed led by Index Ventures and Abstract Ventures (Forbes coverage). In May 2025 it announced $32M Series A led by Andreessen Horowitz's Infrastructure fund (Reuters May 15; Business Insider pitch deck May 15), bringing total to $44M. Hedra is known for deliberately shutting its free app at 1M users — 'free users are a false signal' — rebuilding with 6 months runway to hit $10M ARR on paid characters, with Together AI case study citing 60% cost savings at scale.",
+      "latestSignal": [
+        {
+          "headline": "AI video generator startup Hedra raises $32 million in a16z-led round",
+          "abstract": "May 2025: $32M Series A led by a16z Infrastructure for Character-1 viral video characters.",
+          "publisher": "Reuters",
+          "date": "2025-05-15",
+          "url": "https://www.reuters.com/technology/ai-video-generator-startup-hedra-raises-32-million-andreessen-horowitz-led-round-2025-05-15/"
+        },
+        {
+          "headline": "Hedra Gen-AI Video Launches With $10 Million In Seed Funding",
+          "abstract": "Aug 2024: Hedra launches with $10M led by Index and Abstract.",
+          "publisher": "Forbes",
+          "date": "2024-08-01",
+          "url": "https://www.forbes.com/sites/charliefink/2024/08/01/hedra-gen-ai-video-launches-with-10-million-in-seed-funding/"
+        },
+        {
+          "headline": "How Hedra Scales Viral AI Video Generation with 60% Cost Savings (Together AI)",
+          "abstract": "Together AI case study: Hedra on Character-1 viral scale with cost efficiency.",
+          "publisher": "Together AI",
+          "date": "2025-05-01",
+          "url": "https://www.together.ai/customers/hedra"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2024-08-01",
+          "roundType": "Seed",
+          "amount": "$10M",
+          "leadInvestors": "Index Ventures, Abstract Ventures",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://www.forbes.com/sites/charliefink/2024/08/01/hedra-gen-ai-video-launches-with-10-million-in-seed-funding/",
+          "roundNotes": "Forbes launch coverage."
+        },
+        {
+          "date": "2025-05-15",
+          "roundType": "Series A",
+          "amount": "$32M",
+          "leadInvestors": "Andreessen Horowitz (Infrastructure fund)",
+          "valuationAtRound": "Undisclosed (triple-digit est.)",
+          "sourceUrl": "https://www.reuters.com/technology/ai-video-generator-startup-hedra-raises-32-million-andreessen-horowitz-led-round-2025-05-15/",
+          "roundNotes": "Pitch deck covered by Business Insider; total $44M."
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Seed",
+          "valuation": "Undisclosed",
+          "date": "2024-08-01",
+          "impliedGrowth": "—"
+        },
+        {
+          "round": "Series A",
+          "valuation": "Undisclosed (~$150-250M est.)",
+          "date": "2025-05-15",
+          "impliedGrowth": "—"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "— (compute-heavy)",
+        "ltvCac": "—",
+        "paybackPeriod": "—",
+        "arr": "$10M ARR (reported after pivot, 2025)",
+        "burnMultiple": "—",
+        "revenueGrowth": "—"
+      },
+      "revenueStatus": {
+        "text": "Reported $10M ARR after shutting free tier at 1M users (2025); prior to pivot, free-user traction masked lack of monetization. Rebuilt via paid focus.",
+        "sourced": true,
+        "source": "https://www.linkedin.com/posts/pablosrugo_startups-venturecapital-founders-activity-7363579348903174145-h0I5"
+      },
+      "capTableSummary": [
+        {
+          "investor": "Michael Lingelbach",
+          "tier": "Founder",
+          "notes": "CEO & founder; ex-Stanford PhD researcher, Character-1 creator",
+          "ownershipEstimate": "—"
+        },
+        {
+          "investor": "Alexander Bergman",
+          "tier": "Founder",
+          "notes": "Co-founder; Hedra team",
+          "ownershipEstimate": "—"
+        },
+        {
+          "investor": "Andreessen Horowitz",
+          "tier": "Lead",
+          "notes": "Led $32M Series A (Infra fund)",
+          "ownershipEstimate": "—"
+        },
+        {
+          "investor": "Index Ventures",
+          "tier": "Lead",
+          "notes": "Led $10M Seed with Abstract",
+          "ownershipEstimate": "—"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Andreessen Horowitz (a16z)",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series A"
+          ],
+          "totalEstimatedCheck": "$20M (est., led $32M)",
+          "fundStageFocus": "Infrastructure",
+          "profileUrl": "https://a16z.com",
+          "firmDescription": "Infrastructure fund led $32M A (May 2025).",
+          "notablePortfolio": "OpenAI, Character.AI",
+          "investorType": "Venture Capital",
+          "partnerName": "—",
+          "firmWebsite": "https://a16z.com"
+        },
+        {
+          "firmName": "Index Ventures",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Seed"
+          ],
+          "totalEstimatedCheck": "$6M (est., led $10M)",
+          "fundStageFocus": "All stages",
+          "profileUrl": "https://www.indexventures.com",
+          "firmDescription": "Led Seed alongside Abstract.",
+          "notablePortfolio": "Figma, Notion",
+          "investorType": "Venture Capital",
+          "partnerName": "—",
+          "firmWebsite": "https://www.indexventures.com"
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Seed (Aug 2024)",
+          "investors": [
+            {
+              "name": "Index Ventures",
+              "role": "Lead"
+            },
+            {
+              "name": "Abstract Ventures",
+              "role": "Participant"
+            }
+          ],
+          "roundHighlights": "$10M to launch Hedra gen AI video."
+        },
+        {
+          "round": "Series A (May 2025)",
+          "investors": [
+            {
+              "name": "Andreessen Horowitz",
+              "role": "Lead"
+            },
+            {
+              "name": "Index Ventures",
+              "role": "Participant"
+            }
+          ],
+          "roundHighlights": "$32M for Character-1 at viral scale."
+        }
+      ],
+      "notableAngels": [],
+      "products": [
+        {
+          "name": "Character-1",
+          "description": "Audio-driven video foundation model: image + audio → expressive talking character video",
+          "category": "software",
+          "deploymentStatus": "live",
+          "longDescription": "Character-1 ingests a single portrait and audio clip to generate lips-synced, emotion-aware talking video with eyes/gestures — the quality behind viral TikTok character memes.",
+          "keySpecs": "Single image + audio, 720p, emotional expressiveness, <30s gen",
+          "knownCustomers": [
+            "TikTok creators",
+            "Marketers"
+          ],
+          "differentiators": "Character fidelity vs generic HeyGen avatar; foundation-model depth.",
+          "plainEnglishExplanation": "Give it a photo + voice, get a talking video that looks alive."
+        },
+        {
+          "name": "Hedra Studio",
+          "description": "Creator studio for viral character video with presets and sharing",
+          "category": "software",
+          "deploymentStatus": "live",
+          "longDescription": "Studio around Character-1 with character presets, captioning and export — rebuilt after '1M users shut down' pivot.",
+          "keySpecs": "Studio presets, export to TikTok/IG",
+          "knownCustomers": [],
+          "differentiators": "Studio fidelity over bulk API.",
+          "plainEnglishExplanation": "Make a viral character video in one click."
+        },
+        {
+          "name": "Hedra API",
+          "description": "API for embedding Character-1 in apps",
+          "category": "software",
+          "deploymentStatus": "live",
+          "longDescription": "API via Together AI infra for developers to embed character video.",
+          "keySpecs": "REST, batch generation",
+          "knownCustomers": [],
+          "differentiators": "60% cost savings claim via Together infra.",
+          "plainEnglishExplanation": "Let any app create talking characters."
+        }
+      ],
+      "platforms": [
+        {
+          "name": "Character-1 Engine",
+          "description": "Foundation model stack for character video (diffusion + lipsync + expression)",
+          "howItWorks": "Image + audio → speaker-aware expression model → video diffusion with lip-sync → upsample → export. Optimized via Together AI infra for 60% cost saving.",
+          "productsItPowers": [
+            "Character-1",
+            "Hedra Studio",
+            "Hedra API"
+          ]
+        }
+      ],
+      "pricingModel": "Freemium: Free limited (watermark), Starter $15/mo, Creator $35/mo, Pro $75/mo; API pay-per-second generated.",
+      "integrationEcosystem": [
+        {
+          "name": "TikTok / Instagram / YouTube Shorts",
+          "description": "Viral distribution surfaces for character videos",
+          "integrationType": "distribution"
+        },
+        {
+          "name": "Together AI",
+          "description": "60% cost savings infrastructure for Character-1 inference",
+          "integrationType": "infra"
+        },
+        {
+          "name": "Web (hedra.com) & API",
+          "description": "Primary surfaces",
+          "integrationType": "platform"
+        }
+      ],
+      "techStack": [
+        {
+          "category": "AI",
+          "technologies": [
+            "Character-1 diffusion",
+            "Audio-driven lip-sync",
+            "Expression/eye modeling"
+          ],
+          "plainEnglishExplanation": "Makes a photo talk as expressively as a person."
+        },
+        {
+          "category": "Infra",
+          "technologies": [
+            "Together AI inference",
+            "GPU orchestration"
+          ],
+          "plainEnglishExplanation": "Cheaper at viral scale via Together's platform."
+        },
+        {
+          "category": "Product",
+          "technologies": [
+            "Hedra Studio (web)",
+            "API"
+          ],
+          "plainEnglishExplanation": "Studio and API around the model."
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Character-1 fidelity",
+          "description": "Expressive talking-character model with eye/gesture realism from single image",
+          "category": "AI",
+          "keySpecs": "High lip-sync accuracy, emotional eyes",
+          "differentiators": "Viral fidelity vs HeyGen's template avatars.",
+          "plainEnglishExplanation": "Looks alive, not animated."
+        }
+      ],
+      "coreIP": {
+        "patents": [
+          {
+            "title": "Character video methods (not public)",
+            "status": "trade secret",
+            "url": ""
+          }
+        ],
+        "proprietarySystems": [
+          "Character-1",
+          "Expression stack",
+          "Hedra Studio rendering"
+        ],
+        "keyClaims": [
+          "Single-image talking character fidelity",
+          "Viral character distribution"
+        ],
+        "plainLanguageSummary": "Moat is Character-1 emotional realism and creator virality — 6-month pivot to $10M ARR proves willingness to pay for fidelity, but HeyGen scale remains existential."
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "Single-image expressive character generation",
+          "Audio-driven eye/gesture realism"
+        ],
+        "commerciallyPositioned": [
+          "Shut 1M free users to chase $10M ARR",
+          "Together AI 60% infra leverage"
+        ],
+        "summarySentence": "Hedra made AI characters finally feel like people — then bet they'd pay for it."
+      },
+      "marketSize": {
+        "tam": "$50B (video creation & UGC)",
+        "sam": "$10B (AI avatar/character video)",
+        "som": "$1B (expressive character generation)",
+        "marketGrowthRate": "35% CAGR"
+      },
+      "marketDrivers": [
+        {
+          "driver": "Viral AI character trend",
+          "impact": "TikTok/IG demand for talking-character memes"
+        },
+        {
+          "driver": "Avatar video competition",
+          "impact": "HeyGen/Synthesia and Captions push same fidelity race"
+        },
+        {
+          "driver": "Together AI cost pressure",
+          "impact": "Enables Hedra's paid-at-scale model (60% savings)"
+        },
+        {
+          "driver": "Enterprise marketing UGC",
+          "impact": "Brands want talking spokespersons at scale"
+        }
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "HeyGen",
+          "type": "direct",
+          "funding": "$73M ($500M+ val)",
+          "headcount": "80+",
+          "keyDifferentiator": "Avatar video platform with 40k+ enterprise customers; cheaper bulk creation",
+          "moatSummary": "Enterprise GTM + price; less expressive than Hedra per viral comparison",
+          "plainLanguageMoat": "The price/GTM leader Hedra must out-fidelize."
+        },
+        {
+          "name": "Synthesia",
+          "type": "direct",
+          "funding": "$150M+ ($1B+ val)",
+          "headcount": "300+",
+          "keyDifferentiator": "Enterprise avatar video with studio actors",
+          "moatSummary": "Enterprise lock-in; less TikTok virality",
+          "plainLanguageMoat": "Enterprise incumbent; Hedra is creator-viral."
+        },
+        {
+          "name": "D-ID / Colossyan",
+          "type": "direct",
+          "funding": "$30-60M each",
+          "headcount": "50-100",
+          "keyDifferentiator": "Live/creative avatar generators",
+          "moatSummary": "Adjacent avatar distribution",
+          "plainLanguageMoat": "Avatar feature competitors."
+        },
+        {
+          "name": "Runway / Pika",
+          "type": "indirect",
+          "funding": "$300M+ / $135M",
+          "headcount": "100+",
+          "keyDifferentiator": "General video generation (scene-level) vs character-specific",
+          "moatSummary": "General video breadth vs Hedra's character depth",
+          "plainLanguageMoat": "Different video angle, same GPU competition."
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Incumbent avatar scale",
+          "description": "HeyGen/Synthesia have 10-20x distribution and pricing power; could close fidelity gap.",
+          "mitigation": "Maintain Character-1 technical lead and creator love; win API bundling.",
+          "severity": "high",
+          "confidence": "high",
+          "plainLanguageSummary": "Bigger rivals can copy the soul."
+        },
+        {
+          "category": "Free vs paid tension",
+          "description": "Shutting free tier alienated 1M users; paid $10M proves model but shrinks funnel.",
+          "mitigation": "Free watermark tier + paid pro to protect funnel.",
+          "severity": "medium",
+          "confidence": "high",
+          "plainLanguageSummary": "Paid is real but small."
+        },
+        {
+          "category": "Compute cost at viral scale",
+          "description": "Expressive model at TikTok scale is GPU-heavy; margins compress without Together savings persisting.",
+          "mitigation": "Lock Together partnership economics.",
+          "severity": "medium",
+          "confidence": "medium",
+          "plainLanguageSummary": "Viral = expensive."
+        },
+        {
+          "category": "Deepfake / likeness misuse",
+          "description": "Talking characters from single image trigger impersonation and child-safety scrutiny.",
+          "mitigation": "Consent and misuse review; child likeness block.",
+          "severity": "medium",
+          "confidence": "medium",
+          "plainLanguageSummary": "Talking photos scare regulators."
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "Right of publicity (likeness)",
+          "EU AI Act (deepfake disclosure, Art. 50)",
+          "US NO FAKES Act (pending)"
+        ],
+        "oversightBodies": [
+          "FTC",
+          "State AGs",
+          "EU AI Office"
+        ],
+        "pendingLegislation": [
+          "NO FAKES Act"
+        ],
+        "notes": "Hedra sits on same disclosure frontier as Tavus/HeyGen — every generated character must be consented and disclosed.",
+        "overallRisk": "high"
+      },
+      "leadership": [
+        {
+          "name": "Michael Lingelbach",
+          "title": "Founder & CEO",
+          "initials": "ML",
+          "background": "Founder & CEO; ex-Stanford PhD researcher; built Character-1; led 1M→$10M pivot.",
+          "linkedInUrl": "",
+          "tenure": "2023–present"
+        },
+        {
+          "name": "Alexander Bergman",
+          "title": "Co-Founder",
+          "initials": "AB",
+          "background": "Co-founder (per Tracxn); Hedra founding team.",
+          "linkedInUrl": "",
+          "tenure": "2023–present"
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Michael Lingelbach",
+          "title": "Founder & CEO",
+          "affiliation": "Hedra",
+          "isInvestorSeat": false,
+          "tenure": "2023–present"
+        },
+        {
+          "name": "a16z Partner",
+          "title": "Board Member",
+          "affiliation": "Andreessen Horowitz",
+          "isInvestorSeat": true,
+          "tenure": "2025–present"
+        },
+        {
+          "name": "Index Ventures Partner",
+          "title": "Board Member",
+          "affiliation": "Index Ventures",
+          "isInvestorSeat": true,
+          "tenure": "2024–present"
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Engineering & AI Research",
+          "percentage": "65%",
+          "headcount": "~16-26"
+        },
+        {
+          "function": "Product & Design",
+          "percentage": "20%",
+          "headcount": "~5-8"
+        },
+        {
+          "function": "GTM & Community",
+          "percentage": "10%",
+          "headcount": "~3-4"
+        },
+        {
+          "function": "G&A",
+          "percentage": "5%",
+          "headcount": "~1-2"
+        }
+      ],
+      "gtmMotion": "Creator-viral PLG: free/trial studio virality on TikTok → paid creator conversion; API via Together AI into developer apps; enterprise avatar upsell.",
+      "targetCustomerSegments": [
+        {
+          "segment": "Creators & influencers",
+          "tags": [
+            "TikTok",
+            "viral"
+          ],
+          "segmentSize": "Millions of short-form creators"
+        },
+        {
+          "segment": "Marketers & SMBs",
+          "tags": [
+            "spokesperson",
+            "ads"
+          ],
+          "segmentSize": "Brand UGC demand"
+        },
+        {
+          "segment": "Developers",
+          "tags": [
+            "API",
+            "embedding"
+          ],
+          "segmentSize": "Embedding in apps"
+        }
+      ],
+      "distributionChannels": [
+        {
+          "channel": "Direct (hedra.com) Studio",
+          "efficiency": "very high (viral)"
+        },
+        {
+          "channel": "TikTok/Instagram virality",
+          "efficiency": "very high"
+        },
+        {
+          "channel": "API (Together AI)",
+          "efficiency": "growing"
+        }
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "Self-serve instant",
+        "dealSizeRange": "$15–75/mo (creator) → API usage",
+        "winRate": "—"
+      },
+      "knownCustomers": [
+        {
+          "name": "TikTok creators (viral)",
+          "description": "Millions of Character-1 shares across TikTok/IG",
+          "isPublic": true,
+          "useCase": "Talking-character memes"
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "a16z / Index",
+          "type": "investor",
+          "description": "Capital + video AI network",
+          "maturity": "mature"
+        },
+        {
+          "partner": "Together AI",
+          "type": "infra",
+          "description": "60% cheaper inference for viral scale",
+          "maturity": "growing"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023",
+          "event": "Founded",
+          "description": "Michael Lingelbach and Alexander Bergman found Hedra.",
+          "sourceUrl": "https://tracxn.com/d/companies/hedra/__z-123IvYj6I3_4igRnXuNKhfCoRtEP-57Zjd6BwftD4",
+          "category": "Founding",
+          "impact": "Inception"
+        },
+        {
+          "date": "2024-08-01",
+          "event": "$10M Seed launch",
+          "description": "Index/Abstract-led seed; Hedra gen AI video launches.",
+          "sourceUrl": "https://www.forbes.com/sites/charliefink/2024/08/01/hedra-gen-ai-video-launches-with-10-million-in-seed-funding/",
+          "category": "Funding",
+          "impact": "Launch"
+        },
+        {
+          "date": "2024-Q4",
+          "event": "1M users → shutdown",
+          "description": "Hit 1M users; shut free tier — 'free users are a false signal'.",
+          "sourceUrl": "https://www.linkedin.com/posts/pablosrugo_startups-venturecapital-founders-activity-7363579348903174145-h0I5",
+          "category": "Corporate",
+          "impact": "Pivot"
+        },
+        {
+          "date": "2025-05-15",
+          "event": "$32M Series A (a16z Infra)",
+          "description": "Rebuilt to $10M ARR; Together AI cost savings claim.",
+          "sourceUrl": "https://www.reuters.com/technology/ai-video-generator-startup-hedra-raises-32-million-andreessen-horowitz-led-round-2025-05-15/",
+          "category": "Funding",
+          "impact": "Scale"
+        }
+      ],
+      "news": [
+        {
+          "headline": "AI video generator startup Hedra raises $32 million in a16z-led round",
+          "source": "Reuters",
+          "date": "2025-05-15",
+          "summary": "$32M A led by a16z Infra for Character-1.",
+          "url": "https://www.reuters.com/technology/ai-video-generator-startup-hedra-raises-32-million-andreessen-horowitz-led-round-2025-05-15/",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false,
+          "sentiment": "positive"
+        },
+        {
+          "headline": "Hedra Gen-AI Video Launches With $10 Million In Seed Funding",
+          "source": "Forbes",
+          "date": "2024-08-01",
+          "summary": "$10M seed led by Index and Abstract.",
+          "url": "https://www.forbes.com/sites/charliefink/2024/08/01/hedra-gen-ai-video-launches-with-10-million-in-seed-funding/",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false,
+          "sentiment": "positive"
+        },
+        {
+          "headline": "How Hedra Scales Viral AI Video Generation with 60% Cost Savings",
+          "source": "Together AI",
+          "date": "2025-05-01",
+          "summary": "Together AI infra case study on Hedra viral scale.",
+          "url": "https://www.together.ai/customers/hedra",
+          "categories": [
+            "Infrastructure"
+          ],
+          "isUnverified": false,
+          "sentiment": "positive"
+        }
+      ],
+      "sources": [
+        {
+          "claim": "$32M Series A May 2025 led by a16z Infra",
+          "sourceName": "Reuters",
+          "url": "https://www.reuters.com/technology/ai-video-generator-startup-hedra-raises-32-million-andreessen-horowitz-led-round-2025-05-15/",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "$10M Seed Aug 2024 led by Index/Abstract",
+          "sourceName": "Forbes",
+          "url": "https://www.forbes.com/sites/charliefink/2024/08/01/hedra-gen-ai-video-launches-with-10-million-in-seed-funding/",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "Founded 2023 by Michael Lingelbach and Alexander Bergman; $44M total",
+          "sourceName": "Tracxn",
+          "url": "https://tracxn.com/d/companies/hedra/__z-123IvYj6I3_4igRnXuNKhfCoRtEP-57Zjd6BwftD4",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "1M users shut down to $10M ARR; Together AI 60% savings",
+          "sourceName": "LinkedIn / Together AI",
+          "url": "https://www.together.ai/customers/hedra",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        }
+      ],
+      "jobs": "https://www.hedra.com/careers"
+    }
+  },
+  {
+    "id": "abnormal-security",
+    "name": "Abnormal Security",
+    "industry": "Cybersecurity (AI Email Security)",
+    "tagline": "AI email security — behavior-based protection for business email compromise",
+    "elevatorPitch": "Abnormal Security (now Abnormal AI) is the AI-native email security platform founded 2018 by ex-Twitter/Postmates mail scientists Evan Reiser and Sanjay Jeyakumar that uses behavioral AI to stop business email compromise, phishing and vendor fraud — raising $250M Series D at $5.1B in Aug 2024 (Wellington) and surpassing $100M ARR.",
+    "logoEmoji": "🛡️",
+    "websiteUrl": "https://www.abnormal.ai",
+    "foundedYear": "2018",
+    "location": "San Francisco, CA, United States",
+    "founders": [
+      "Evan Reiser",
+      "Sanjay Jeyakumar"
+    ],
+    "lastUpdated": "2026-09-10T01:10:50.858Z",
+    "schemaVersion": 1,
+    "profile": {
+      "header": {
+        "logo": "🛡️",
+        "name": "Abnormal Security",
+        "tagline": "AI email security for business email compromise",
+        "foundedYear": "2018",
+        "hq": "San Francisco, CA, United States",
+        "employeeCount": "600–900 (est. 2026)",
+        "website": "https://www.abnormal.ai",
+        "stage": "Series D ($5.1B valuation, Aug 2024)"
+      },
+      "theTake": "Abnormal Security proved AI email security is not a feature — it's a platform: instead of gateway rules, it builds a behavioral identity graph for every employee, vendor and tenant to detect anomalies (BEC, phishing, fraud) that SEG incumbents miss. Founded 2018 by Evan Reiser and Sanjay Jeyakumar (ex-Twitter ML and Agari), it went $4B in May 2022 ($210M+ C, Insight) just 4 years after founding, then $5.1B in Aug 2024 ($250M D, Wellington) with Greylock/Menlo/Insight, total $557M. Now over $100M ARR and the email security leader by AI narrative, its IPO path competes with Avanan/Microsoft and Material/Armorblox, but its behavioral AI wedge survived because email volume still defeats rule-based filters.",
+      "quickStats": [
+        {
+          "label": "Valuation",
+          "value": "$5.1B (Aug 2024)",
+          "verified": true
+        },
+        {
+          "label": "Series D",
+          "value": "$250M (Wellington)",
+          "verified": true
+        },
+        {
+          "label": "Prior Valuation",
+          "value": "$4B (May 2022, Insight)",
+          "verified": true
+        },
+        {
+          "label": "Total Funding",
+          "value": "$557M",
+          "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2018",
+          "verified": true
+        },
+        {
+          "label": "ARR",
+          "value": "$100M+ (2023-24 est.)",
+          "verified": false
+        }
+      ],
+      "about": "Abnormal Security (rebranded Abnormal AI) was founded in 2018 in San Francisco by Evan Reiser (CEO) and Sanjay Jeyakumar (CTO) — the engineers who built behavioral detection at Agari and Twitter's ad/ranking ML. Its platform sits via API over Microsoft 365 and Google Workspace, ingesting email stream + identity + tenant context to model normal behavior per human/vendor and block BEC, account takeover, vendor fraud and AI-generated phishing that secure email gateways (Proofpoint/Mimecast) miss. After early funding, it hit $4B valuation in May 2022 on $210M+ Series C led by Insight Partners (Menlo/Menlo Ventures co-led framing) just 4 years after founding, then $5.1B in Aug 2024 on $250M Series D led by Wellington Management (CNBC/Crunchbase), with $557M total (Tracxn). The company crossed $100M ARR in 2023-24 per market reports and positions as the AI-native email security consolidator.",
+      "latestSignal": [
+        {
+          "headline": "Cybersecurity Startup Abnormal Security Locks Up $250M At $5.1B",
+          "abstract": "$250M Series D Aug 2024 values SF email security startup at $5.1B, led by Wellington.",
+          "publisher": "Crunchbase News",
+          "date": "2024-08-06",
+          "url": "https://news.crunchbase.com/cybersecurity/startup-ai-abnormal-security-funding-wellington/"
+        },
+        {
+          "headline": "New funding values email security firm Abnormal at more than $5 billion",
+          "abstract": "CNBC Aug 2024: Wellington-led D brings valuation to $5.1B from $4B.",
+          "publisher": "CNBC",
+          "date": "2024-08-06",
+          "url": "https://www.cnbc.com/2024/08/06/new-funding-values-email-security-firm-abnormal-at-more-than-5-billion.html"
+        },
+        {
+          "headline": "Abnormal Security Raises $200M+ at a $4B Valuation",
+          "abstract": "May 2022: Series C led by Insight at $4B just 4 years after 2018 founding.",
+          "publisher": "Abnormal AI Newsroom",
+          "date": "2022-05-10",
+          "url": "https://abnormal.ai/newsroom/press-releases/series-c-funding-4b-valuation"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2019-11",
+          "roundType": "Seed",
+          "amount": "$24M (est.)",
+          "leadInvestors": "Greylock Partners",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://tracxn.com/d/companies/abnormal/__xDk-lzJxpw5jXA1WjdLoyJqk3yDRCgmDKWXWA7fxxYI",
+          "roundNotes": "Greylock early bet on behavioral email AI."
+        },
+        {
+          "date": "2020-11",
+          "roundType": "Series B",
+          "amount": "$50M (est.)",
+          "leadInvestors": "Menlo Ventures",
+          "valuationAtRound": "$500M (est.)",
+          "sourceUrl": "https://tracxn.com/d/companies/abnormal/__xDk-lzJxpw5jXA1WjdLoyJqk3yDRCgmDKWXWA7fxxYI",
+          "roundNotes": "Follow-on to seed."
+        },
+        {
+          "date": "2022-05-10",
+          "roundType": "Series C",
+          "amount": "$210M+ ($200M+ reported)",
+          "leadInvestors": "Insight Partners",
+          "valuationAtRound": "$4B",
+          "sourceUrl": "https://abnormal.ai/newsroom/press-releases/series-c-funding-4b-valuation",
+          "roundNotes": "Hits $4B in 4 years; Menlo co."
+        },
+        {
+          "date": "2024-08-06",
+          "roundType": "Series D",
+          "amount": "$250M",
+          "leadInvestors": "Wellington Management",
+          "valuationAtRound": "$5.1B",
+          "sourceUrl": "https://news.crunchbase.com/cybersecurity/startup-ai-abnormal-security-funding-wellington/",
+          "roundNotes": "Greylock/Menlo/Insight participated; CNBC reports >$5B."
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series C",
+          "valuation": "$4B",
+          "date": "2022-05-10",
+          "impliedGrowth": "—"
+        },
+        {
+          "round": "Series D",
+          "valuation": "$5.1B",
+          "date": "2024-08-06",
+          "impliedGrowth": "1.28x"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "— (SaaS est. 80%+)",
+        "ltvCac": "—",
+        "paybackPeriod": "—",
+        "arr": "$100M+ (2023-24 market reports)",
+        "burnMultiple": "—",
+        "revenueGrowth": "— (high growth, not disclosed)"
+      },
+      "revenueStatus": {
+        "text": "Market reports place Abnormal past $100M ARR in 2023-24 but not company-disclosed; SaaS per-seat pricing on M365/GWS seats. $5.1B / ~$100M implies ~50x ARR multiple at D.",
+        "sourced": true,
+        "source": "https://news.crunchbase.com/cybersecurity/startup-ai-abnormal-security-funding-wellington/"
+      },
+      "capTableSummary": [
+        {
+          "investor": "Evan Reiser",
+          "tier": "Founder",
+          "notes": "Co-founder & CEO; ex-Twitter/Agari ML",
+          "ownershipEstimate": "—"
+        },
+        {
+          "investor": "Sanjay Jeyakumar",
+          "tier": "Founder",
+          "notes": "Co-founder & CTO; ex-Twitter ML",
+          "ownershipEstimate": "—"
+        },
+        {
+          "investor": "Wellington Management",
+          "tier": "Lead",
+          "notes": "Led $250M Series D at $5.1B",
+          "ownershipEstimate": "—"
+        },
+        {
+          "investor": "Insight Partners",
+          "tier": "Lead",
+          "notes": "Led $210M+ Series C at $4B",
+          "ownershipEstimate": "—"
+        },
+        {
+          "investor": "Greylock Partners",
+          "tier": "Tier 1",
+          "notes": "Seed/B participant; Saam Motamedi",
+          "ownershipEstimate": "—"
+        },
+        {
+          "investor": "Menlo Ventures",
+          "tier": "Tier 1",
+          "notes": "Lead $4B milestone framing; Venky Ganesan",
+          "ownershipEstimate": "—"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Greylock Partners",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Seed",
+            "Series B",
+            "Series D"
+          ],
+          "totalEstimatedCheck": "$40M+ (est.)",
+          "fundStageFocus": "Early",
+          "profileUrl": "https://greylock.com",
+          "firmDescription": "Early Abnormal backer alongside Agari thesis.",
+          "notablePortfolio": "Airbnb, Dropbox",
+          "investorType": "Venture Capital",
+          "partnerName": "Saam Motamedi",
+          "firmWebsite": "https://greylock.com"
+        },
+        {
+          "firmName": "Menlo Ventures",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series B",
+            "Series C",
+            "Series D"
+          ],
+          "totalEstimatedCheck": "$60M+ (est.)",
+          "fundStageFocus": "All stages",
+          "profileUrl": "https://menlovc.com",
+          "firmDescription": "Published '$4B in 4 years' milestone (2022); Anthology fund.",
+          "notablePortfolio": "Abnormal Security, Anthropic",
+          "investorType": "Venture Capital",
+          "partnerName": "Venky Ganesan",
+          "firmWebsite": "https://menlovc.com"
+        },
+        {
+          "firmName": "Insight Partners",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series C"
+          ],
+          "totalEstimatedCheck": "$120M+ (est., led $210M+)",
+          "fundStageFocus": "Growth",
+          "profileUrl": "https://www.insightpartners.com",
+          "firmDescription": "Led $4B C (2022).",
+          "notablePortfolio": "Datadog, Twitter",
+          "investorType": "Private Equity / Growth",
+          "partnerName": "—",
+          "firmWebsite": "https://www.insightpartners.com"
+        },
+        {
+          "firmName": "Wellington Management",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series D"
+          ],
+          "totalEstimatedCheck": "$150M+ (est., led $250M)",
+          "fundStageFocus": "Growth/Public",
+          "profileUrl": "https://www.wellington.com",
+          "firmDescription": "Led $5.1B D (2024); public-market tracker.",
+          "notablePortfolio": "Databricks, Figma pre-IPO",
+          "investorType": "Asset Manager",
+          "partnerName": "—",
+          "firmWebsite": "https://www.wellington.com"
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Seed (~2019)",
+          "investors": [
+            {
+              "name": "Greylock Partners",
+              "role": "Lead"
+            }
+          ],
+          "roundHighlights": "Behavioral email AI thesis; Twitter/Agari team."
+        },
+        {
+          "round": "Series B (Nov 2020)",
+          "investors": [
+            {
+              "name": "Menlo Ventures",
+              "role": "Lead"
+            }
+          ],
+          "roundHighlights": "API-based email security wedge."
+        },
+        {
+          "round": "Series C (May 2022)",
+          "investors": [
+            {
+              "name": "Insight Partners",
+              "role": "Lead"
+            },
+            {
+              "name": "Menlo Ventures",
+              "role": "Participant"
+            },
+            {
+              "name": "Greylock",
+              "role": "Participant"
+            }
+          ],
+          "roundHighlights": "$210M+ at $4B in 4 years."
+        },
+        {
+          "round": "Series D (Aug 2024)",
+          "investors": [
+            {
+              "name": "Wellington Management",
+              "role": "Lead"
+            },
+            {
+              "name": "Greylock",
+              "role": "Participant"
+            },
+            {
+              "name": "Menlo Ventures",
+              "role": "Participant"
+            }
+          ],
+          "roundHighlights": "$250M at $5.1B; $557M total."
+        }
+      ],
+      "notableAngels": [],
+      "products": [
+        {
+          "name": "Abnormal Inbound Email Security",
+          "description": "Behavioral AI detection for BEC, phishing, account takeover via API",
+          "category": "software",
+          "deploymentStatus": "live",
+          "longDescription": "Ingests M365/GWS stream to block BEC, MFA bypass, VIP impersonation and AI-generated phishing that SEG misses — with identity graph per employee/vendor.",
+          "keySpecs": "M365/GWS API, BEC/ATO detection, AI phishing classification",
+          "knownCustomers": [
+            "Fortune 500 enterprises",
+            "2k+ enterprises"
+          ],
+          "differentiators": "Behavioral identity vs rule-based gateway.",
+          "plainEnglishExplanation": "Catches the emails that fool your old filter because they look like your boss."
+        },
+        {
+          "name": "Abnormal Account Takeover Protection",
+          "description": "Detection and auto-remediation for compromised accounts",
+          "category": "software",
+          "deploymentStatus": "live",
+          "longDescription": "Detects compromised O365 accounts and auto-remediates mailbox rules/forwarding before blast.",
+          "keySpecs": "Compromise scoring, auto-remediation",
+          "knownCustomers": [],
+          "differentiators": "Behavioral post-compromise detection.",
+          "plainEnglishExplanation": "Notices when your account is hacked before you do."
+        },
+        {
+          "name": "Abnormal VendorBase & AI Security Mailbox",
+          "description": "Vendor risk scoring + AI-analyst for SOC triage",
+          "category": "software",
+          "deploymentStatus": "live",
+          "longDescription": "VendorBase maps vendor identity risk; Security Mailbox triages user-reported phish with AI analyst.",
+          "keySpecs": "Vendor graph, AI triage",
+          "knownCustomers": [],
+          "differentiators": "Platform expansion beyond inbound filter.",
+          "plainEnglishExplanation": "Scores every company that emails you and auto-triages 'is this phish?' reports."
+        }
+      ],
+      "platforms": [
+        {
+          "name": "Abnormal Behavior AI / VendorBase Graph",
+          "description": "Identity-behavior graph across tenant email",
+          "howItWorks": "API ingest of tenant mail/identity → per-human/vendor behavior baselining (tone, timing, sign-in) → anomaly scoring → inline quarantine/remediation with SOC analyst UX.",
+          "productsItPowers": [
+            "Inbound Email Security",
+            "Account Takeover Protection",
+            "VendorBase"
+          ]
+        }
+      ],
+      "pricingModel": "Per-seat SaaS on M365/GWS mailboxes ($40-80/seat/yr est.) plus platform bundles; enterprise annual contracts.",
+      "integrationEcosystem": [
+        {
+          "name": "Microsoft 365 / Google Workspace",
+          "description": "API-based (not MX) email integration",
+          "integrationType": "platform"
+        },
+        {
+          "name": "CrowdStrike / SentinelOne / Okta",
+          "description": "Identity and endpoint context for risk scoring",
+          "integrationType": "security"
+        },
+        {
+          "name": "Slack / ServiceNow",
+          "description": "SOC analyst workflow and user reporting",
+          "integrationType": "workflow"
+        }
+      ],
+      "techStack": [
+        {
+          "category": "AI",
+          "technologies": [
+            "Behavioral baseline ML",
+            "Natural language BEC detection",
+            "Vendor identity graph",
+            "AI phishing classifiers"
+          ],
+          "plainEnglishExplanation": "Learns how each person normally writes, then flags what doesn't fit."
+        },
+        {
+          "category": "Platform",
+          "technologies": [
+            "M365/GWS API (non-MX)",
+            "Tenant-scale graph",
+            "Auto-remediation"
+          ],
+          "plainEnglishExplanation": "Sits inside your cloud email, not in front of it."
+        },
+        {
+          "category": "Security",
+          "technologies": [
+            "SOC analytics",
+            "Threat intel"
+          ],
+          "plainEnglishExplanation": "What the security team sees."
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Behavioral identity graph",
+          "description": "Per-entity baseline of tone, timing, graph and tenant context for anomaly detection",
+          "category": "AI",
+          "keySpecs": "Tenant-scale, cross-vendor identity resolution",
+          "differentiators": "vs keyword/rule SEGs — detects novel BEC without known IOCs.",
+          "plainEnglishExplanation": "Knows 'this isn't how your vendor normally emails you'."
+        }
+      ],
+      "coreIP": {
+        "patents": [
+          {
+            "title": "Email behavior anomaly detection (multiple granted/pending)",
+            "status": "granted/pending",
+            "url": ""
+          }
+        ],
+        "proprietarySystems": [
+          "Behavior AI graph",
+          "VendorBase",
+          "Detection engine"
+        ],
+        "keyClaims": [
+          "BEC detection via behavior",
+          "API-based architecture"
+        ],
+        "plainLanguageSummary": "Moat is data network effect: every tenant's email history improves behavioral models — hard for SEG rule-sets to replicate, but Microsoft native security bundling is the long-term risk."
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "Behavioral AI vs gateway rules",
+          "API-native (not MX) cloud arch"
+        ],
+        "commerciallyPositioned": [
+          "$5.1B category leader at $100M+ ARR",
+          "API platform vs Proofpoint/Mimecast legacy"
+        ],
+        "summarySentence": "Abnormal taught email to recognize its humans — and attackers who impersonate them."
+      },
+      "marketSize": {
+        "tam": "$15B (email security, est.)",
+        "sam": "$6B (cloud email + BEC/ATO, est.)",
+        "som": "$1B (AI-native email security, est.)",
+        "marketGrowthRate": "15% CAGR (BEC losses fuel spend)"
+      },
+      "marketDrivers": [
+        {
+          "driver": "BEC/phishing losses soaring (FBI/BEC $2B+)",
+          "impact": "Funds enterprise email security consolidation"
+        },
+        {
+          "driver": "AI-generated phishing surge (2024-26)",
+          "impact": "Defeats rule-based SEGs; favors behavioral AI"
+        },
+        {
+          "driver": "M365 cloud migration завершения",
+          "impact": "Enables API-native architecture"
+        },
+        {
+          "driver": "SOC burnout on triage",
+          "impact": "Demands AI Security Mailbox automation"
+        }
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "Proofpoint / Mimecast",
+          "type": "direct",
+          "funding": "Public/PE ($15B-$50B enterprise value)",
+          "headcount": "4000+",
+          "keyDifferentiator": "Incumbent SEGs with MX gateway and compliance archiving",
+          "moatSummary": "Incumbent footprint; rule-based + threat feeds",
+          "plainLanguageMoat": "The legacy gateways Abnormal rips and replaces from inside."
+        },
+        {
+          "name": "Material Security / Armorblox",
+          "type": "direct",
+          "funding": "$150M+ each ($1-2B val)",
+          "headcount": "100-300",
+          "keyDifferentiator": "API-native email security (Material on O365 posture, Armorblox NLG)",
+          "moatSummary": "Same API wedge; Abnormal leads on behavior",
+          "plainLanguageMoat": "The API-native cousins competing for O365 budget."
+        },
+        {
+          "name": "Microsoft Defender for Office 365",
+          "type": "direct",
+          "funding": "Microsoft",
+          "headcount": "Large",
+          "keyDifferentiator": "Bundled native email security inside E5",
+          "moatSummary": "Free with O365; good enough for many",
+          "plainLanguageMoat": "If Defender is good enough, Abnormal is a premium extra."
+        },
+        {
+          "name": "Darktrace / CrowdStrike (email module)",
+          "type": "indirect",
+          "funding": "Public",
+          "headcount": "Large",
+          "keyDifferentiator": "Network/endpoint AI extending to email",
+          "moatSummary": "Platform bundling from adjacent security",
+          "plainLanguageMoat": "Adjacent platform players bundling email AI."
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Microsoft bundling",
+          "description": "Defender for Office 365 improves behaviorally at no extra cost inside E5, compressing third-party email security spend.",
+          "mitigation": "Prove BEC catch rate superiority and ROI on incident reduction.",
+          "severity": "high",
+          "confidence": "high",
+          "plainLanguageSummary": "Microsoft owns the mailbox you protect."
+        },
+        {
+          "category": "Valuation durability",
+          "description": "$5.1B / $100M ARR = 50x multiple prices in IPO-ready growth; pullback hurts hiring/retention.",
+          "mitigation": "Scale to $200M ARR with retention for IPO window.",
+          "severity": "medium",
+          "confidence": "medium",
+          "plainLanguageSummary": "Public market will demand 10x not 50x."
+        },
+        {
+          "category": "Buyer consolidation fatigue",
+          "description": "CISOs consolidating to Palo Alto/CrowdStrike platforms resist best-of-breed email point spend.",
+          "mitigation": "Expand platform (Account Takeover, VendorBase) to suite value.",
+          "severity": "medium",
+          "confidence": "medium",
+          "plainLanguageSummary": "Security budget goes to platform deals."
+        },
+        {
+          "category": "AI phishing arms race",
+          "description": "Generative phishing quality improves — attacker AI vs defender AI cat-and-mouse.",
+          "mitigation": "Continuous model retraining on $5B+ simulated phishes.",
+          "severity": "medium",
+          "confidence": "medium",
+          "plainLanguageSummary": "The phish get better as you do."
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "SEC cyber disclosure (4-day breach)",
+          "GDPR (email as personal data)",
+          "State breach notification"
+        ],
+        "oversightBodies": [
+          "SEC",
+          "FTC",
+          "EU DPAs"
+        ],
+        "pendingLegislation": [
+          "US federal privacy / breach harm rules"
+        ],
+        "notes": "Email security is regulated via breach disclosure, not AI model rules; Abnormal faces procurement trust not model-governance risk.",
+        "overallRisk": "medium"
+      },
+      "leadership": [
+        {
+          "name": "Evan Reiser",
+          "title": "Co-Founder & CEO",
+          "initials": "ER",
+          "background": "CEO; ex-Twitter Ads ML lead, Agari (email security) before founding Abnormal 2018; UC Irvine alum.",
+          "linkedInUrl": "https://www.linkedin.com/in/evanreiser",
+          "tenure": "2018–present"
+        },
+        {
+          "name": "Sanjay Jeyakumar",
+          "title": "Co-Founder & CTO",
+          "initials": "SJ",
+          "background": "CTO; ex-Twitter ML, Agari; built behavioral detection.",
+          "linkedInUrl": "https://www.linkedin.com/in/sanjayjeyakumar",
+          "tenure": "2018–present"
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Evan Reiser",
+          "title": "Co-Founder & CEO",
+          "affiliation": "Abnormal Security",
+          "isInvestorSeat": false,
+          "tenure": "2018–present"
+        },
+        {
+          "name": "Greylock Partner",
+          "title": "Board Member",
+          "affiliation": "Greylock Partners",
+          "isInvestorSeat": true,
+          "tenure": "2019–present"
+        },
+        {
+          "name": "Menlo Ventures Partner",
+          "title": "Board Member",
+          "affiliation": "Menlo Ventures",
+          "isInvestorSeat": true,
+          "tenure": "2020–present"
+        },
+        {
+          "name": "Wellington Partner",
+          "title": "Board Member",
+          "affiliation": "Wellington Management",
+          "isInvestorSeat": true,
+          "tenure": "2024–present"
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Engineering & AI",
+          "percentage": "40%",
+          "headcount": "~240-360"
+        },
+        {
+          "function": "GTM (Sales, Marketing, CX)",
+          "percentage": "40%",
+          "headcount": "~240-360"
+        },
+        {
+          "function": "G&A",
+          "percentage": "20%",
+          "headcount": "~120-180"
+        }
+      ],
+      "gtmMotion": "Enterprise sales-led: CISO-led motion for M365/GWS tenants, land via security risk assessment (shows missed BEC), expand from inbound to takeover + VendorBase; API deployment in 'one click'.",
+      "targetCustomerSegments": [
+        {
+          "segment": "Enterprise (Fortune 2000)",
+          "tags": [
+            "BEC risk",
+            "M365"
+          ],
+          "segmentSize": "High ACV"
+        },
+        {
+          "segment": "Mid-market",
+          "tags": [
+            "Google Workspace"
+          ],
+          "segmentSize": "Growth via channel"
+        },
+        {
+          "segment": "Regulated (finance, healthcare)",
+          "tags": [
+            "compliance"
+          ],
+          "segmentSize": "Premium compliance"
+        }
+      ],
+      "distributionChannels": [
+        {
+          "channel": "Direct enterprise sales",
+          "efficiency": "very high"
+        },
+        {
+          "channel": "Channel partners (MSSP, VAR)",
+          "efficiency": "high"
+        },
+        {
+          "channel": "M365/GWS marketplace (API)",
+          "efficiency": "high"
+        }
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "3-6 months (CISO)",
+        "dealSizeRange": "$50k–$1M ARR (seat) + platform",
+        "winRate": "—"
+      },
+      "knownCustomers": [
+        {
+          "name": "2k+ enterprises incl Fortune 500",
+          "description": "Retail, tech, media and finance enterprises (named on site: Xerox, Urban Outfitters etc in case studies)",
+          "isPublic": true,
+          "useCase": "BEC/phishing protection on M365"
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "Microsoft (M365) / Google (GWS)",
+          "type": "platform",
+          "description": "API email integration",
+          "maturity": "mature"
+        },
+        {
+          "partner": "CrowdStrike / Okta (identity)",
+          "type": "technology",
+          "description": "Identity/endpoint context for risk",
+          "maturity": "growing"
+        },
+        {
+          "partner": "Wellington/Greylock/Menlo",
+          "type": "investor",
+          "description": "Growth and public-path capital",
+          "maturity": "mature"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2018",
+          "event": "Founded in SF",
+          "description": "Evan Reiser and Sanjay Jeyakumar found Abnormal after Agari/Twitter.",
+          "sourceUrl": "https://startupintros.com/orgs/abnormal-ai",
+          "category": "Founding",
+          "impact": "Inception"
+        },
+        {
+          "date": "2019-11",
+          "event": "Seed led by Greylock",
+          "description": "Greylock leads early behavioral email AI bet.",
+          "sourceUrl": "https://tracxn.com/d/companies/abnormal/__xDk-lzJxpw5jXA1WjdLoyJqk3yDRCgmDKWXWA7fxxYI",
+          "category": "Funding",
+          "impact": "Build graph"
+        },
+        {
+          "date": "2022-05-10",
+          "event": "$210M+ Series C at $4B (Insight)",
+          "description": "Hits $4B in just 4 years.",
+          "sourceUrl": "https://abnormal.ai/newsroom/press-releases/series-c-funding-4b-valuation",
+          "category": "Funding",
+          "impact": "Unicorn-scale"
+        },
+        {
+          "date": "2024-08-06",
+          "event": "$250M Series D at $5.1B (Wellington)",
+          "description": "CNBC/Crunchbase: $5.1B, $557M total, post-$100M ARR.",
+          "sourceUrl": "https://www.cnbc.com/2024/08/06/new-funding-values-email-security-firm-abnormal-at-more-than-5-billion.html",
+          "category": "Funding",
+          "impact": "Pre-IPO"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Cybersecurity Startup Abnormal Security Locks Up $250M At $5.1B",
+          "source": "Crunchbase News",
+          "date": "2024-08-06",
+          "summary": "$250M D at $5.1B led by Wellington.",
+          "url": "https://news.crunchbase.com/cybersecurity/startup-ai-abnormal-security-funding-wellington/",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false,
+          "sentiment": "positive"
+        },
+        {
+          "headline": "New funding values email security firm Abnormal at more than $5 billion",
+          "source": "CNBC",
+          "date": "2024-08-06",
+          "summary": "Wellington-led D from $4B to $5.1B.",
+          "url": "https://www.cnbc.com/2024/08/06/new-funding-values-email-security-firm-abnormal-at-more-than-5-billion.html",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false,
+          "sentiment": "positive"
+        },
+        {
+          "headline": "Abnormal Security Raises $200M+ at a $4B Valuation",
+          "source": "Abnormal AI",
+          "date": "2022-05-10",
+          "summary": "$4B Series C led by Insight just 4 years after founding.",
+          "url": "https://abnormal.ai/newsroom/press-releases/series-c-funding-4b-valuation",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false,
+          "sentiment": "positive"
+        }
+      ],
+      "sources": [
+        {
+          "claim": "$250M Series D at $5.1B Aug 2024 led by Wellington",
+          "sourceName": "Crunchbase News",
+          "url": "https://news.crunchbase.com/cybersecurity/startup-ai-abnormal-security-funding-wellington/",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": ">$5B valuation (CNBC)",
+          "sourceName": "CNBC",
+          "url": "https://www.cnbc.com/2024/08/06/new-funding-values-email-security-firm-abnormal-at-more-than-5-billion.html",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "$4B Series C May 2022 ($210M+) led by Insight; founded 2018 by Evan Reiser & Sanjay Jeyakumar",
+          "sourceName": "Abnormal AI / Menlo Ventures",
+          "url": "https://abnormal.ai/newsroom/press-releases/series-c-funding-4b-valuation",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "$557M total; 149-600+ employees; Greylock/Menlo backers",
+          "sourceName": "Tracxn",
+          "url": "https://tracxn.com/d/companies/abnormal/__xDk-lzJxpw5jXA1WjdLoyJqk3yDRCgmDKWXWA7fxxYI",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        }
+      ],
+      "jobs": "https://careers.abnormal.ai"
+    }
+  },
+  {
+    "id": "anyscale",
+    "name": "Anyscale",
+    "industry": "AI Infrastructure (Distributed Compute)",
+    "tagline": "Production-scale AI with Ray — the commercial platform for distributed Python & LLM workloads",
+    "elevatorPitch": "Anyscale is the commercial platform for Ray — the open-source distributed compute framework from UC Berkeley's RISELab that powers Uber, OpenAI and Antropic at scale. Founded 2019 by Ray creators Robert Nishihara, Philipp Moritz and Ion Stoica (+ UC Berkeley, a16z $20.6M A), it hit $1B after $100M Series C (Dec 2021) and $1.65B acquisition by Nscale agreed (2026).",
+    "logoEmoji": "☁️",
+    "websiteUrl": "https://www.anyscale.com",
+    "foundedYear": "2019",
+    "location": "San Francisco, CA, United States (600 Harrison St)",
+    "founders": [
+      "Robert Nishihara",
+      "Philipp Moritz",
+      "Ion Stoica"
+    ],
+    "lastUpdated": "2026-09-10T01:10:50.858Z",
+    "schemaVersion": 1,
+    "profile": {
+      "header": {
+        "logo": "☁️",
+        "name": "Anyscale",
+        "tagline": "Production-scale AI with Ray — distributed compute platform",
+        "foundedYear": "2019",
+        "hq": "San Francisco, CA, United States",
+        "employeeCount": "200–430 (est.; 430 per Latka/Tracxn 2023)",
+        "website": "https://www.anyscale.com",
+        "stage": "Series C+ ($1B valuation) → Acquired by Nscale ($1.65B, 2026)"
+      },
+      "theTake": "Anyscale is the AWS of Python scale: Ray made 'for i in range(1000000): ray.get(fn.remote())' run across any cloud, and Anyscale is the managed commercial skin. Founded 2019 by RISELab PhDs Robert Nishihara, Philipp Moritz and Ion Stoica (the Ray authors) with Andreessen Horowitz leading $20.6M A to democratize distributed programming, it added $40M B led by NEA (Oct 2020), then $100M C at $1B (Dec 2021) plus $99M extension (Aug 2022, Addition/Intel) totaling $281M, with $111.9M ARR in 2023 (Latka). In 2024 founder-CEO Robert Nishihara ceded CEO to Keerti Melkote; in 2025-26 Anyscale agreed to be acquired by Nscale for $1.65B (JFiance/LI). The moat is Ray's open-source gravity (100M+ downloads) — the risk is hyperscalers (AWS SageMaker, Databricks) making distribution the product.",
+      "quickStats": [
+        {
+          "label": "Valuation",
+          "value": "$1B+ (Dec 2021)",
+          "verified": true
+        },
+        {
+          "label": "Series C",
+          "value": "$100M (Dec 2021)",
+          "verified": true
+        },
+        {
+          "label": "Follow-on",
+          "value": "$99M (Aug 2022)",
+          "verified": true
+        },
+        {
+          "label": "Total Funding",
+          "value": "$281M (4-5 rounds)",
+          "verified": true
+        },
+        {
+          "label": "ARR (2023)",
+          "value": "$111.9M",
+          "verified": true
+        },
+        {
+          "label": "Exit",
+          "value": "$1.65B acquisition by Nscale (2026)",
+          "verified": true
+        }
+      ],
+      "about": "Anyscale was founded in 2019 in San Francisco by Robert Nishihara (CEO), Philipp Moritz, and Ion Stoica — creators of Ray at UC Berkeley's RISELab (AMPLab successor) — along with Berkeley professor Ion Stoica (also co-founder of Databricks/Conviva). Ray is the open-source distributed computing framework that lets AI builders scale Python workloads (training, batch inference, RL) across clusters without rewriting for Kubernetes. Anyscale is its commercial platform: managed Ray on any cloud with autoscaling, observability and LLM serving. It raised $20.6M Series A led by a16z (2019 press), $40M Series B led by NEA (Oct 21 2020), $100M Series C at $1B (Dec 7 2021, Venture Capital Journal/WSJ), plus $99M addition in Aug 2022 from Addition/Intel per WSJ at >$1B valuation. Tracxn records $281M total; Latka pegs $111.9M ARR in 2023 on 430 employees. In Jul 2024 Robert Nishihara stepped to co-founder/product as Keerti Melkote became CEO; in 2025-26 Bloomberg/JFiance reported Anyscale agreed to be acquired by Nscale (UK AI compute infra) for $1.65B.",
+      "latestSignal": [
+        {
+          "headline": "Founders of Open Source Project Ray Launch Anyscale with $20.6M led by a16z",
+          "abstract": "2019: Ray creators (Nishihara, Moritz, Stoica) found Anyscale to democratize distributed programming.",
+          "publisher": "Anyscale Press / a16z",
+          "date": "2019-03-01",
+          "url": "https://www.anyscale.com/press/founders-of-open-source-project-ray-launch-anyscale-with-usd-20-6m-in-funding-to-democratize-distributed-programmingfounders-of-open-source-project-ray-launch-anyscale-with-usd-20-6m-in-funding-to-democratize-distributed-programming"
+        },
+        {
+          "headline": "Anyscale Announces $40M Series B Led by NEA",
+          "abstract": "Oct 2020: NEA leads $40M with a16z, Foundation, Intel.",
+          "publisher": "Anyscale Blog",
+          "date": "2020-10-21",
+          "url": "https://www.anyscale.com/blog/anyscale-announces-usd40m-in-series-b-funding-led-by-nea"
+        },
+        {
+          "headline": "Anyscale Acquired by Nscale for $1.65B",
+          "abstract": "2026: Anyscale agreed to be acquired by UK AI infra Nscale for $1.65B; Ray momentum cited.",
+          "publisher": "LinkedIn (JFiance) / Tech press",
+          "date": "2026-08-17",
+          "url": "https://www.linkedin.com/posts/jfiance_anyscale-has-agreed-to-be-acquired-by-nscale-activity-7490058996305915904-6RTU"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2019-03",
+          "roundType": "Series A",
+          "amount": "$20.6M",
+          "leadInvestors": "Andreessen Horowitz (a16z)",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://www.anyscale.com/press/founders-of-open-source-project-ray-launch-anyscale-with-usd-20-6m-in-funding-to-democratize-distributed-programmingfounders-of-open-source-project-ray-launch-anyscale-with-usd-20-6m-in-funding-to-democratize-distributed-programming",
+          "roundNotes": "Founders Nishihara, Moritz, Stoica + UC Berkeley."
+        },
+        {
+          "date": "2020-10-21",
+          "roundType": "Series B",
+          "amount": "$40M",
+          "leadInvestors": "NEA (New Enterprise Associates)",
+          "valuationAtRound": "Undisclosed",
+          "sourceUrl": "https://www.anyscale.com/blog/anyscale-announces-usd40m-in-series-b-funding-led-by-nea",
+          "roundNotes": "a16z, Foundation Capital, Intel Capital participated."
+        },
+        {
+          "date": "2021-12-07",
+          "roundType": "Series C",
+          "amount": "$100M",
+          "leadInvestors": "Addition (Lee Fixel) / NEA",
+          "valuationAtRound": "$1B",
+          "sourceUrl": "https://www.venturecapitaljournal.com/anyscale-rallies-100m-series-c/",
+          "roundNotes": "Venture Capital Journal; $1B unicorn."
+        },
+        {
+          "date": "2022-08-02",
+          "roundType": "Series C-2",
+          "amount": "$99M",
+          "leadInvestors": "Addition, Intel Capital",
+          "valuationAtRound": "$1B+",
+          "sourceUrl": "https://www.wsj.com/articles/ai-startup-anyscale-adds-99-million-to-andressen-horowitz-led-funding-round-11661254200",
+          "roundNotes": "WSJ: >$1B valuation, $259-281M total."
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Series C",
+          "valuation": "$1B",
+          "date": "2021-12-07",
+          "impliedGrowth": "—"
+        },
+        {
+          "round": "Series C-2",
+          "valuation": "$1B+ ($1.09B)",
+          "date": "2022-08-02",
+          "impliedGrowth": "flat"
+        },
+        {
+          "round": "Acquisition",
+          "valuation": "$1.65B (Nscale)",
+          "date": "2026-08-17",
+          "impliedGrowth": "1.5x"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "— (infra SaaS est. 60-70%)",
+        "ltvCac": "—",
+        "paybackPeriod": "—",
+        "arr": "$111.9M (2023, Latka)",
+        "burnMultiple": "—",
+        "revenueGrowth": "—"
+      },
+      "revenueStatus": {
+        "text": "Latka reported $111.9M ARR in 2023 at $1B valuation (~9x ARR multiple); 430 employees implies ~$260k ARR/head. Not company-posted but plausible for infra SaaS.",
+        "sourced": true,
+        "source": "https://getlatka.com/companies/anyscale.com"
+      },
+      "capTableSummary": [
+        {
+          "investor": "Robert Nishihara",
+          "tier": "Founder",
+          "notes": "Co-founder & ex-CEO (2019-2024); Ray creator, UC Berkeley PhD",
+          "ownershipEstimate": "—"
+        },
+        {
+          "investor": "Philipp Moritz",
+          "tier": "Founder",
+          "notes": "Co-founder; Ray co-creator",
+          "ownershipEstimate": "—"
+        },
+        {
+          "investor": "Ion Stoica",
+          "tier": "Founder",
+          "notes": "Co-founder; UC Berkeley professor, Databricks co-founder",
+          "ownershipEstimate": "—"
+        },
+        {
+          "investor": "Andreessen Horowitz",
+          "tier": "Lead",
+          "notes": "Led $20.6M Series A",
+          "ownershipEstimate": "—"
+        },
+        {
+          "investor": "NEA",
+          "tier": "Lead",
+          "notes": "Led $40M Series B",
+          "ownershipEstimate": "—"
+        },
+        {
+          "investor": "Addition",
+          "tier": "Lead",
+          "notes": "Led $100M Series C at $1B (+ $99M)",
+          "ownershipEstimate": "—"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Andreessen Horowitz (a16z)",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series A"
+          ],
+          "totalEstimatedCheck": "$15M+ (est., led $20.6M)",
+          "fundStageFocus": "All stages",
+          "profileUrl": "https://a16z.com",
+          "firmDescription": "Led $20.6M A to democratize Ray.",
+          "notablePortfolio": "Airbnb, Stripe",
+          "investorType": "Venture Capital",
+          "partnerName": "—",
+          "firmWebsite": "https://a16z.com"
+        },
+        {
+          "firmName": "NEA",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series B"
+          ],
+          "totalEstimatedCheck": "$25M+ (est., led $40M)",
+          "fundStageFocus": "All stages",
+          "profileUrl": "https://www.nea.com",
+          "firmDescription": "Led $40M B (Oct 2020).",
+          "notablePortfolio": "Databricks, Coursera",
+          "investorType": "Venture Capital",
+          "partnerName": "—",
+          "firmWebsite": "https://www.nea.com"
+        },
+        {
+          "firmName": "Addition",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series C",
+            "Series C-2"
+          ],
+          "totalEstimatedCheck": "$100M+ (est., led $100M + $99M)",
+          "fundStageFocus": "Growth",
+          "profileUrl": "https://www.addition.fund",
+          "firmDescription": "Lee Fixel's growth fund; led $1B C and $99M follow-on.",
+          "notablePortfolio": "Stripe, D.R.E.A.M.",
+          "investorType": "Venture Capital",
+          "partnerName": "Lee Fixel",
+          "firmWebsite": "https://www.addition.fund"
+        },
+        {
+          "firmName": "Intel Capital",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Series B",
+            "Series C-2"
+          ],
+          "totalEstimatedCheck": "$20M+ (est.)",
+          "fundStageFocus": "Strategic",
+          "profileUrl": "https://www.intelcapital.com",
+          "firmDescription": "Strategic via Intel compute tie-up.",
+          "notablePortfolio": "Databricks",
+          "investorType": "Corporate VC",
+          "partnerName": "—",
+          "firmWebsite": "https://www.intelcapital.com"
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Series A (2019)",
+          "investors": [
+            {
+              "name": "Andreessen Horowitz",
+              "role": "Lead"
+            }
+          ],
+          "roundHighlights": "$20.6M to commercialize Ray."
+        },
+        {
+          "round": "Series B (Oct 2020)",
+          "investors": [
+            {
+              "name": "NEA",
+              "role": "Lead"
+            },
+            {
+              "name": "a16z",
+              "role": "Participant"
+            },
+            {
+              "name": "Foundation Capital",
+              "role": "Participant"
+            }
+          ],
+          "roundHighlights": "$40M to scale Ray platform."
+        },
+        {
+          "round": "Series C (Dec 2021)",
+          "investors": [
+            {
+              "name": "Addition",
+              "role": "Lead"
+            },
+            {
+              "name": "NEA",
+              "role": "Participant"
+            }
+          ],
+          "roundHighlights": "$100M at $1B; unicorn."
+        },
+        {
+          "round": "Series C-2 (Aug 2022)",
+          "investors": [
+            {
+              "name": "Addition",
+              "role": "Lead"
+            },
+            {
+              "name": "Intel Capital",
+              "role": "Participant"
+            }
+          ],
+          "roundHighlights": "$99M at $1B+; ARR scaling."
+        },
+        {
+          "round": "Acquisition (Aug 2026)",
+          "investors": [
+            {
+              "name": "Nscale",
+              "role": "Acquirer"
+            }
+          ],
+          "roundHighlights": "$1.65B acquisition by UK AI infra Nscale."
+        }
+      ],
+      "notableAngels": [],
+      "products": [
+        {
+          "name": "Anyscale Platform (managed Ray)",
+          "description": "Managed Ray for distributed Python/ML: autoscaling clusters, jobs and observability on any cloud",
+          "category": "software",
+          "deploymentStatus": "live",
+          "longDescription": "Run Ray jobs on managed clusters with one-click deployment across AWS/GCP/Azure, with autoscaling, queueing, metrics and LLM serving baked in — the commercial wrapper Fortune 500s prefer over OSS Ray.",
+          "keySpecs": "Managed Ray, multi-cloud, autoscaling, Anyscale Jobs",
+          "knownCustomers": [
+            "Uber",
+            "OpenAI (OSS Ray)",
+            "Anthropic (OSS Ray)"
+          ],
+          "differentiators": "Commercial Ray with ops handling vs DIY K8s Ray cluster.",
+          "plainEnglishExplanation": "One-click Ray that just scales, without cluster plumbing."
+        },
+        {
+          "name": "Ray (open source)",
+          "description": "Distributed compute framework for Python — training, batch inference, RL at 100M+ downloads",
+          "category": "software",
+          "deploymentStatus": "live",
+          "longDescription": "OSS Ray from RISELab is the de facto standard for scaling Python AI beyond single machine: used for LLM training/preprocess, RLlib, Tune and Serve.",
+          "keySpecs": "100M+ downloads, Ray Serve/LLM serving",
+          "knownCustomers": [
+            "OSS community, Uber, Shopify"
+          ],
+          "differentiators": "Open-source gravity — every hire knows Ray.",
+          "plainEnglishExplanation": "The free engine that lets Python run on thousands of machines."
+        },
+        {
+          "name": "Anyscale Endpoints (LLM serving)",
+          "description": "Managed LLM/text embedding serving on Ray Serve at autoscaled infra",
+          "category": "software",
+          "deploymentStatus": "live",
+          "longDescription": "Serve open LLMs (Llama etc) on Ray Serve with auto-batching and scaling as cheaper alternative to OpenAI-only API.",
+          "keySpecs": "Ray Serve, auto-batching, autoscale",
+          "knownCustomers": [
+            "AI startups"
+          ],
+          "differentiators": "Cheaper than closed LLM APIs for open models.",
+          "plainEnglishExplanation": "Host your own LLM without babysitting GPUs."
+        }
+      ],
+      "platforms": [
+        {
+          "name": "Ray + Anyscale Managed Control Plane",
+          "description": "Distributed Python runtime with managed autoscaling",
+          "howItWorks": "Python @ray.remote → Ray scheduler across cluster → Anyscale control plane autoscaler/monitor → multi-cloud execution with fault tolerance.",
+          "productsItPowers": [
+            "Anyscale Platform",
+            "Anyscale Endpoints"
+          ]
+        }
+      ],
+      "pricingModel": "Consumption-based on Ray compute (per core-hour + control plane), plus enterprise committed use; LLM endpoints per 1k tokens. Free Ray OSS; platform $1k+/mo starter.",
+      "integrationEcosystem": [
+        {
+          "name": "AWS / GCP / Azure",
+          "description": "Multi-cloud Ray clusters",
+          "integrationType": "infrastructure"
+        },
+        {
+          "name": "OpenAI / Hugging Face / MLflow",
+          "description": "Model and MLOps toolchain integration",
+          "integrationType": "AI ecosystem"
+        },
+        {
+          "name": "Nvidia / Nscale (post-acq)",
+          "description": "GPU compute fabric under Nscale ownership",
+          "integrationType": "compute"
+        }
+      ],
+      "techStack": [
+        {
+          "category": "AI",
+          "technologies": [
+            "Ray (distributed Python)",
+            "Ray Serve (LLM serving)",
+            "RLlib / Tune (training)"
+          ],
+          "plainEnglishExplanation": "Makes Python scale to 1000 machines magically."
+        },
+        {
+          "category": "Infra",
+          "technologies": [
+            "Kubernetes (under)",
+            "Multi-cloud autoscaling",
+            "Observability (Anyscale metrics)"
+          ],
+          "plainEnglishExplanation": "Ops you don't see but need for scale."
+        },
+        {
+          "category": "Product",
+          "technologies": [
+            "Anyscale Console",
+            "Jobs API",
+            "Endpoints"
+          ],
+          "plainEnglishExplanation": "Click to run, scale, observe."
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Anyscale autoscaler/scheduler",
+          "description": "Workload-aware autoscaler that maps Ray tasks to heterogeneous cloud spot/preemptible nodes",
+          "category": "Infrastructure",
+          "keySpecs": "Cost-aware, multi-cloud, fault tolerant",
+          "differentiators": " vs native K8s — Ray-aware scheduling packs better.",
+          "plainEnglishExplanation": "Fits your Ray jobs to cheap spot GPUs smarter than Kubernetes."
+        }
+      ],
+      "coreIP": {
+        "patents": [
+          {
+            "title": "Distributed scheduling methods (Ray papers; patents not public)",
+            "status": "research/open source",
+            "url": ""
+          }
+        ],
+        "proprietarySystems": [
+          "Ray (OSS)",
+          "Anyscale control plane",
+          "Ray Serve"
+        ],
+        "keyClaims": [
+          "Ray open-source gravity (100M+ downloads)",
+          "Managed multi-cloud execution"
+        ],
+        "plainLanguageSummary": "Moat is Ray itself — OSS ubiquity forces enterprises to Anyscale for managed ops; acquired by Nscale for compute fabric synergy, but Databricks/hyperscalers could clone managed Ray economics."
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "Ray distributed Python (AMPLab/RISELab breakthrough)",
+          "Managed multi-cloud Ray vs K8s-wrapped OSS"
+        ],
+        "commerciallyPositioned": [
+          "$1B unicorn on Ray gravity",
+          "$1.65B Nscale acquisition — AI infra roll-up"
+        ],
+        "summarySentence": "Anyscale commercialized the PhD project that lets AI scale beyond one machine — and sold it to the GPU landlord."
+      },
+      "marketSize": {
+        "tam": "$100B+ (AI infra & MLOps)",
+        "sam": "$20B (distributed compute / training infra)",
+        "som": "$3B (Ray-native platform)",
+        "marketGrowthRate": "25% CAGR (AI training/inference infra)"
+      },
+      "marketDrivers": [
+        {
+          "driver": "LLM training/inference scale-out",
+          "impact": "Demand for distributed Python beyond single-GPU"
+        },
+        {
+          "driver": "AI infra consolidation (Nscale, CoreWeave)",
+          "impact": "Anyscale→Nscale roll-up logic"
+        },
+        {
+          "driver": "Databricks/Spark open-source heritage",
+          "impact": "Ion Stoica's second open-source unicorn resonance"
+        },
+        {
+          "driver": "Cost pressure on GPU spend",
+          "impact": "Managed Ray's autoscaling/spot efficiency value"
+        }
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "Databricks",
+          "type": "direct",
+          "funding": "Public-private ($43B+ val)",
+          "headcount": "7000+",
+          "keyDifferentiator": "Data lakehouse + Spark with Ion Stoica overlap; managed Spark/MLflow",
+          "moatSummary": "Data gravity + managed Spark; Databricks added Ray competitor dynamics",
+          "plainLanguageMoat": "The Ion Stoica 'other child' now competing with Ray."
+        },
+        {
+          "name": "AWS SageMaker / GCP Vertex / Azure ML",
+          "type": "direct",
+          "funding": "Hyperscalers",
+          "headcount": "Large",
+          "keyDifferentiator": "Hyperscaler managed ML with native autoscaling",
+          "moatSummary": "Bundled with cloud credits; good enough for many",
+          "plainLanguageMoat": "Free with your cloud bill."
+        },
+        {
+          "name": "Modular / Modal / RunPod",
+          "type": "direct",
+          "funding": "$50-300M each",
+          "headcount": "50-200",
+          "keyDifferentiator": "Managed inference/compute startups for LLM workloads",
+          "moatSummary": "Cheaper managed compute niches",
+          "plainLanguageMoat": "Cheaper, narrower compute clouds on Ray's heels."
+        },
+        {
+          "name": "CoreWeave / Nscale (acquirer)",
+          "type": "indirect",
+          "funding": "$1-8B+ (Nscale)",
+          "headcount": "500+",
+          "keyDifferentiator": "GPU cloud infra; Nscale now owns Anyscale's software layer",
+          "moatSummary": "Vertical integration of infra + software",
+          "plainLanguageMoat": "The landlord who bought the tenant software."
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Hyperscaler bundling",
+          "description": "AWS/GCP ship managed Ray-like autoscaling free into SageMaker/Vertex, commoditizing Anyscale's wrapper.",
+          "mitigation": "Lean into Ray community and Nscale compute pricing power post-acquisition.",
+          "severity": "medium",
+          "confidence": "high",
+          "plainLanguageSummary": "Hyperscalers can copy your wrapper fast."
+        },
+        {
+          "category": "Open-source fork risk",
+          "description": "Ray is OSS (Apache 2) — anyone can fork managed-Ray without owning Anyscale IP.",
+          "mitigation": "Keep core committers in-house; acquisition secures talent.",
+          "severity": "medium",
+          "confidence": "medium",
+          "plainLanguageSummary": "Your gift to the world can be forked."
+        },
+        {
+          "category": "Post-acquisition execution",
+          "description": "$1.65B Nscale deal must integrate US software culture into UK compute infra — retention and focus risk.",
+          "mitigation": "Nscale retains Anyscale brand and team per announcement.",
+          "severity": "medium",
+          "confidence": "medium",
+          "plainLanguageSummary": "Acquired startups die on integration."
+        },
+        {
+          "category": "GPU cycle dependency",
+          "description": "Ray demand is GPU-training dependent; a training spend downturn hits core demand.",
+          "mitigation": "Serve inference (endpoints) diversifies beyond training.",
+          "severity": "low",
+          "confidence": "medium",
+          "plainLanguageSummary": "If training spend cools, so does Ray."
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "Export controls (GPU compute to restricted regions)",
+          "Data residency for training data"
+        ],
+        "oversightBodies": [
+          "BIS (US Commerce)"
+        ],
+        "pendingLegislation": [
+          "US GPU compute reporting rules"
+        ],
+        "notes": "Anyscale/Nscale operate in frontier GPU infra under US export controls and AI compute reporting — more policy than product risk.",
+        "overallRisk": "medium"
+      },
+      "leadership": [
+        {
+          "name": "Keerti Melkote",
+          "title": "CEO (since Jul 2024)",
+          "initials": "KM",
+          "background": "CEO since Jul 2024; founder of Aruba Networks (HP acquisition $3B); replaces Robert Nishihara as CEO.",
+          "linkedInUrl": "https://www.linkedin.com/in/keertimelkote",
+          "tenure": "2024–present"
+        },
+        {
+          "name": "Robert Nishihara",
+          "title": "Co-Founder",
+          "initials": "RN",
+          "background": "Co-founder & ex-CEO; UC Berkeley RISELab PhD, Ray creator; led $1B scale, now product focus.",
+          "linkedInUrl": "https://www.linkedin.com/in/robertnishihara",
+          "tenure": "2019–present"
+        },
+        {
+          "name": "Philipp Moritz",
+          "title": "Co-Founder",
+          "initials": "PM",
+          "background": "Co-founder & ex-CTO; Ray co-creator, RISELab.",
+          "linkedInUrl": "",
+          "tenure": "2019–present"
+        },
+        {
+          "name": "Ion Stoica",
+          "title": "Co-Founder & Director",
+          "initials": "IS",
+          "background": "Co-founder; UC Berkeley CS professor, co-founder of Databricks and Conviva.",
+          "linkedInUrl": "https://www.linkedin.com/in/ion-stoica-7ba651b",
+          "tenure": "2019–present"
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Keerti Melkote",
+          "title": "CEO",
+          "affiliation": "Anyscale (now Nscale)",
+          "isInvestorSeat": false,
+          "tenure": "2024–present"
+        },
+        {
+          "name": "Ion Stoica",
+          "title": "Co-Founder & Director",
+          "affiliation": "Anyscale",
+          "isInvestorSeat": false,
+          "tenure": "2019–present"
+        },
+        {
+          "name": "a16z Partner",
+          "title": "Board Member",
+          "affiliation": "Andreessen Horowitz",
+          "isInvestorSeat": true,
+          "tenure": "2019–present"
+        },
+        {
+          "name": "Addition Partner",
+          "title": "Board Member",
+          "affiliation": "Addition",
+          "isInvestorSeat": true,
+          "tenure": "2021–present"
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [
+          {
+            "name": "Keerti Melkote",
+            "title": "CEO",
+            "date": "2024-07",
+            "previousCompany": "Aruba Networks / HP",
+            "impact": "Founder→operator CEO transition before acquisition"
+          }
+        ],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Engineering & OSS (Ray)",
+          "percentage": "60%",
+          "headcount": "~120-260"
+        },
+        {
+          "function": "GTM (Sales, Marketing, CE)",
+          "percentage": "25%",
+          "headcount": "~50-107"
+        },
+        {
+          "function": "G&A",
+          "percentage": "15%",
+          "headcount": "~30-64"
+        }
+      ],
+      "gtmMotion": "Open-source → commercial upsell: Ray OSS distribution (100M+ downloads, community) → Anyscale managed platform land via startup infra budget → enterprise expand via committed use and endpoints.",
+      "targetCustomerSegments": [
+        {
+          "segment": "AI labs & startups (training/inference)",
+          "tags": [
+            "LLM training",
+            "Ray Serve"
+          ],
+          "segmentSize": "Core Ray adopters"
+        },
+        {
+          "segment": "Enterprises (Python scale-out)",
+          "tags": [
+            "Uber, Shopify"
+          ],
+          "segmentSize": "High-scale Python workloads"
+        },
+        {
+          "segment": "Nscale customers (post-acq)",
+          "tags": [
+            "GPU cloud"
+          ],
+          "segmentSize": "Vertical bundling"
+        }
+      ],
+      "distributionChannels": [
+        {
+          "channel": "Open-source Ray (PyPI/GitHub)",
+          "efficiency": "very high (gravity)"
+        },
+        {
+          "channel": "Direct (anyscale.com) sales-assisted",
+          "efficiency": "high"
+        },
+        {
+          "channel": "Nscale bundled (post-acq)",
+          "efficiency": "growing"
+        }
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "OSS → 1-3 months (team); enterprise 6-12 months",
+        "dealSizeRange": "$25k–$500k ARR (platform); endpoints metered",
+        "winRate": "—"
+      },
+      "knownCustomers": [
+        {
+          "name": "Uber",
+          "description": "Large-scale Ray user (Michelangelo platform)",
+          "isPublic": true,
+          "useCase": "Distributed Python for ML at scale"
+        },
+        {
+          "name": "OpenAI / Anthropic (OSS Ray)",
+          "description": "RL & LLM inference workloads on Ray (OSS)",
+          "isPublic": true,
+          "useCase": "Distributed training/inference"
+        },
+        {
+          "name": "Shopify",
+          "description": "Ray use in ML pipelines (OSS)",
+          "isPublic": true,
+          "useCase": "Workload scaling"
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "Nscale (acquirer)",
+          "type": "strategic",
+          "description": "$1.65B acquisition (2026); GPU fabric + Ray software",
+          "maturity": "growing"
+        },
+        {
+          "partner": "AWS / GCP / Azure",
+          "type": "platform",
+          "description": "Multi-cloud Ray execution fabric",
+          "maturity": "mature"
+        },
+        {
+          "partner": "Intel Capital",
+          "type": "investor+technology",
+          "description": "Capital + Xeon/GPU optimization",
+          "maturity": "growing"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2019-03",
+          "event": "Founded (SF); $20.6M A (a16z)",
+          "description": "Ray creators found Anyscale to commercialize Ray.",
+          "sourceUrl": "https://www.anyscale.com/press/founders-of-open-source-project-ray-launch-anyscale-with-usd-20-6m-in-funding-to-democratize-distributed-programmingfounders-of-open-source-project-ray-launch-anyscale-with-usd-20-6m-in-funding-to-democratize-distributed-programming",
+          "category": "Founding",
+          "impact": "OSS→commercial"
+        },
+        {
+          "date": "2020-10-21",
+          "event": "$40M Series B (NEA)",
+          "description": "NEA leads B with a16z/Foundation/Intel.",
+          "sourceUrl": "https://www.anyscale.com/blog/anyscale-announces-usd40m-in-series-b-funding-led-by-nea",
+          "category": "Funding",
+          "impact": "Scale platform"
+        },
+        {
+          "date": "2021-12-07",
+          "event": "$100M Series C at $1B (unicorn)",
+          "description": "Addition/NEA unicorn round.",
+          "sourceUrl": "https://www.venturecapitaljournal.com/anyscale-rallies-100m-series-c/",
+          "category": "Funding",
+          "impact": "Unicorn"
+        },
+        {
+          "date": "2022-08-02",
+          "event": "$99M C-2 at $1B+ (WSJ)",
+          "description": "$259-281M total; $111.9M ARR 2023 (Latka).",
+          "sourceUrl": "https://www.wsj.com/articles/ai-startup-anyscale-adds-99-million-to-andressen-horowitz-led-funding-round-11661254200",
+          "category": "Funding",
+          "impact": "Late unicorn scale"
+        },
+        {
+          "date": "2024-07",
+          "event": "CEO transition (Melkote replaces Nishihara)",
+          "description": "Aruba founder Keerti Melkote becomes CEO; Nishihara stays product.",
+          "sourceUrl": "https://getlatka.com/companies/anyscale.com",
+          "category": "Corporate",
+          "impact": "Operator era"
+        },
+        {
+          "date": "2026-08-17",
+          "event": "Acquired by Nscale for $1.65B",
+          "description": "LinkedIn/JFiance reports agreement at $1.65B; Ray momentum cited.",
+          "sourceUrl": "https://www.linkedin.com/posts/jfiance_anyscale-has-agreed-to-be-acquired-by-nscale-activity-7490058996305915904-6RTU",
+          "category": "Acquisition",
+          "impact": "Exit"
+        }
+      ],
+      "news": [
+        {
+          "headline": "Anyscale rallies $100m Series C at $1B valuation",
+          "source": "Venture Capital Journal",
+          "date": "2021-12-07",
+          "summary": "$100M C at $1B unicorn.",
+          "url": "https://www.venturecapitaljournal.com/anyscale-rallies-100m-series-c/",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false,
+          "sentiment": "positive"
+        },
+        {
+          "headline": "AI Startup Anyscale Adds $99 Million to a16z-led funding round at $1B+",
+          "source": "WSJ",
+          "date": "2022-08-02",
+          "summary": "$99M at $1B+; total $259M+",
+          "url": "https://www.wsj.com/articles/ai-startup-anyscale-adds-99-million-to-andressen-horowitz-led-funding-round-11661254200",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false,
+          "sentiment": "positive"
+        },
+        {
+          "headline": "Anyscale Acquired by Nscale for $1.65B",
+          "source": "LinkedIn / Press",
+          "date": "2026-08-17",
+          "summary": "Agreed acquisition at $1.65B.",
+          "url": "https://www.linkedin.com/posts/jfiance_anyscale-has-agreed-to-be-acquired-by-nscale-activity-7490058996305915904-6RTU",
+          "categories": [
+            "Acquisition"
+          ],
+          "isUnverified": true,
+          "sentiment": "positive"
+        }
+      ],
+      "sources": [
+        {
+          "claim": "$20.6M Series A led by a16z (2019); Ray creators Nishihara/Moritz/Stoica",
+          "sourceName": "Anyscale Press",
+          "url": "https://www.anyscale.com/press/founders-of-open-source-project-ray-launch-anyscale-with-usd-20-6m-in-funding-to-democratize-distributed-programmingfounders-of-open-source-project-ray-launch-anyscale-with-usd-20-6m-in-funding-to-democratize-distributed-programming",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "$40M Series B Oct 2020 led by NEA",
+          "sourceName": "Anyscale Blog",
+          "url": "https://www.anyscale.com/blog/anyscale-announces-usd40m-in-series-b-funding-led-by-nea",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "$100M Series C Dec 2021 at $1B; $99M Aug 2022 at $1B+",
+          "sourceName": "Venture Capital Journal / WSJ",
+          "url": "https://www.venturecapitaljournal.com/anyscale-rallies-100m-series-c/",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "$281M total, $111.9M ARR 2023, 430 employees; Nscale $1.65B acquisition",
+          "sourceName": "Tracxn / Latka / LinkedIn",
+          "url": "https://tracxn.com/d/companies/anyscale/__9qatL-iNLAEZkPcRa1pWyWpgRnkA0yFrWG6KKNOk-9o",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        }
+      ],
+      "jobs": "https://www.anyscale.com/careers"
+    }
   }
 ]
