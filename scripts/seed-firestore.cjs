@@ -12,7 +12,7 @@ const db = getFirestore();
 
 const startups = JSON.parse(
   fs.readFileSync(path.join(__dirname, "..", "startups.json"), "utf-8")
-);
+).filter((s) => !(s && (s._meta === true || s.id === "_meta")));
 
 async function seed() {
   let count = 0;

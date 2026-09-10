@@ -40,7 +40,7 @@ if (r.status === 200) {
     const startups = require("../startups.json");
     let count = 0;
     for (const s of startups) {
-      if (!s.id) continue;
+      if (!s.id || s.id === "_meta" || s._meta === true) continue;
       const docData = { fields: {} };
       for (const [k, v] of Object.entries(s)) {
         if (typeof v === "string") docData.fields[k] = { stringValue: v };

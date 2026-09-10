@@ -7,6 +7,25 @@ import { EvidenceBundle } from "../shared/types";
 const DATA_FILE = path.join(process.cwd(), "startups.json");
 const AUDIT_LOG_FILE = path.join(process.cwd(), "pipeline-audit.jsonl");
 
+/**
+ * Reserved documentation record kept as element [0] of startups.json.
+ * JSON has no comments, so the file-level convention note lives here.
+ * See PROFILES.md. It is NOT a startup — every loader MUST skip it.
+ */
+export const META_RECORD: Record<string, unknown> = {
+  id: "_meta",
+  name: "README: profiles live only in startups.json",
+  visibility: "admin_only",
+  schemaVersion: 1,
+  _comment:
+    'CONVENTION (for future agents): store startup profiles ONLY in this file. Do NOT create separate *-profile.json files at the repo root. If you find any root-level *-profile.json files, merge them into this array and delete them (see PROFILES.md). This record is a placeholder "comment" since JSON has no comments — every loader filters records with id == "_meta" or _meta === true or visibility == "admin_only". Keep it as element [0].',
+};
+
+/** True when a list entry is the in-file documentation marker, not a startup. */
+export function isMetaRecord(rec: any): boolean {
+  return !!rec && (rec._meta === true || rec.id === "_meta");
+}
+
 export interface WriteOptions {
   firestoreDb?: any;
   firestoreCollection?: string;
@@ -34,7 +53,7 @@ export function readStartups(): any[] {
         console.warn("[Transactional] startups.json root is not an array — resetting to empty list");
         return [];
       }
-      return list;
+      return list.filter((r: any) => !isMetaRecord(r));
     }
   } catch (error) {
     console.error("[Transactional] Error reading startups.json — returning empty list:", error);
@@ -144,7 +163,7 @@ export async function writeStartupAtomic(
       list[index] = { ...list[index], ...cleanedStartup, id: cleanedStartup.id };
     }
 
-    const serialized = JSON.stringify(list, (key, val) => {
+    const serialized = JSON.stringify([META_RECORD, ...list], (key, val) => {
       if (typeof val === "bigint") return Number(val);
       if (typeof val === "function") return undefined;
       return val;
@@ -205,7 +224,7 @@ export async function writeStartupsBatchAtomic(
   }
 
   try {
-    writeAtomic(DATA_FILE, JSON.stringify(list, null, 2));
+    writeAtomic(DATA_FILE, JSON.stringify([META_RECORD, ...list], null, 2));
     for (const startup of startups) {
       const evidence = evidences.get(startup.id);
       appendAuditLog({

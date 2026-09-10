@@ -563,7 +563,7 @@ console.log(`✓ Prerendered: /startups (${publicStartupsSorted.length} startups
 
 for (const startup of startups) {
   const id = startup.id;
-  if (!id) continue;
+  if (!id || !isPublicStartup(startup)) continue;
 
   const slug = id;
   const name = startup.name || id;
@@ -775,7 +775,7 @@ fs.mkdirSync(apiDir, { recursive: true });
 
 for (const startup of startups) {
   const id = startup.id;
-  if (!id) continue;
+  if (!id || !isPublicStartup(startup)) continue;
   const filePath = path.join(apiDir, `${id}.json`);
   fs.writeFileSync(filePath, JSON.stringify(startup, null, 2));
   console.log(`✓ Generated api/startups/${id}.json`);

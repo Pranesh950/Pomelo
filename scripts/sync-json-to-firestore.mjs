@@ -88,6 +88,8 @@ async function main() {
     if (!Array.isArray(startups)) {
       throw new Error("startups.json is not an array.");
     }
+    // Skip the reserved _meta documentation record (see PROFILES.md)
+    startups = startups.filter((s) => !(s && (s._meta === true || s.id === "_meta")));
     console.log(`[Sync] Loaded ${startups.length} startups from startups.json`);
   } catch (err) {
     console.error("[Sync] Failed to read startups.json:", err.message);

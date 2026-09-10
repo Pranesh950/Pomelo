@@ -6,6 +6,7 @@ import { llmClient } from "../pipelines/providers/llm-client";
 import {
   readStartups,
   writeStartupAtomic,
+  isMetaRecord,
 } from "../pipelines/storage/transactional";
 import { computeQualityScore } from "../pipelines/quality/scorer";
 import { sanitizeStartupProfile } from "../pipelines/schema/sanitizer";
@@ -630,7 +631,8 @@ async function runSync(firestoreDb: any) {
   console.log(`  ${S.bright("SYNC TO FIRESTORE")}`);
   console.log(`${S.sep()}`);
 
-  const local = JSON.parse(fs.readFileSync(DATA_FILE, "utf-8"));
+  const rawList = JSON.parse(fs.readFileSync(DATA_FILE, "utf-8"));
+  const local = Array.isArray(rawList) ? rawList.filter((s: any) => !isMetaRecord(s)) : rawList;
   if (!Array.isArray(local) || local.length === 0) {
     console.log(`  ${S.yellow("No startups in local file")}`);
     return;

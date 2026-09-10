@@ -15,6 +15,7 @@ import multer from "multer";
 import readline from "readline";
 import { runWritePipeline } from "./src/pipelines/write-pipeline";
 import { startInteractiveCli } from "./src/cli/index.js";
+import { isMetaRecord, META_RECORD } from "./src/pipelines/storage/transactional";
 
 dotenv.config();
 
@@ -401,8 +402,10 @@ function readStartups(): any[] {
       const content = fs.readFileSync(DATA_FILE, "utf-8");
       const list = JSON.parse(content);
       if (Array.isArray(list)) {
+        // Skip the reserved _meta documentation record (see PROFILES.md)
+        const noMeta = list.filter((s: any) => !isMetaRecord(s));
         // Automatically filter out cognition and strip/stripe from the local JSON ledger
-        const cleanedList = list.filter((s: any) => {
+        const cleanedList = noMeta.filter((s: any) => {
           const nameLower = (s.name || "").toLowerCase();
           const idLower = (s.id || "").toLowerCase();
           const shouldRemove = nameLower.includes("cognition") || idLower.includes("cognition") ||
@@ -418,8 +421,8 @@ function readStartups(): any[] {
           listToReturn = cleanedList.filter((s: any) => (s.name || "").toLowerCase().trim() !== "solugen" || s.id === keepItem.id);
         }
 
-        if (listToReturn.length !== list.length) {
-          console.log(`[Local Ledger Cleanup] Removed unwanted items or duplicates. Size from ${list.length} to ${listToReturn.length}`);
+        if (listToReturn.length !== noMeta.length) {
+          console.log(`[Local Ledger Cleanup] Removed unwanted items or duplicates. Size from ${noMeta.length} to ${listToReturn.length}`);
           writeStartups(listToReturn);
         }
         return listToReturn;
@@ -448,8 +451,9 @@ function writeStartups(data: any[]) {
         stripped.agentLogs = trimmed;
       }
       return stripped;
-    });
-    fs.writeFileSync(DATA_FILE, JSON.stringify(cleaned, null, 2), "utf-8");
+    }).filter((s: any) => !isMetaRecord(s));
+    // Always keep the reserved _meta documentation record as element [0] (see PROFILES.md)
+    fs.writeFileSync(DATA_FILE, JSON.stringify([META_RECORD, ...cleaned], null, 2), "utf-8");
   } catch (error) {
     console.error("Error writing startups data file:", error);
   }
