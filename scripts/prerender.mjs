@@ -201,6 +201,38 @@ function rebuildHead(html, newMeta) {
 
 let sitemapEntries = [];
 
+// ---------------------------------------------------------------------------
+// Patch the built homepage (dist/index.html) to inject a "Recently added"
+// noscript block with the freshest public profiles. This gives every new page
+// a static <a href> one click from "/" — the strongest internal signal for
+// discovery / indexation — without depending on client-side carousels.
+// ---------------------------------------------------------------------------
+{
+  const RECENT_COUNT = 24;
+  const recentSorted = [...startups]
+    .filter(s => s.id && isPublicStartup(s))
+    .sort((a, b) => new Date(b.lastUpdated).getTime() - new Date(a.lastUpdated).getTime())
+    .slice(0, RECENT_COUNT);
+  if (recentSorted.length > 0) {
+    const recentLinks = recentSorted
+      .map(s => `<a href="/startup/${encodeURIComponent(s.id)}">${escapeHtml(s.name || s.id)}</a>`)
+      .join(', ');
+    const recentNoscript = `<p><strong>Recently added:</strong> ${recentLinks} — <a href="/startups">view all startups →</a></p>`;
+    // The homepage template's noscript already contains a "Browse <a href=\"/startups\">all startups"
+    // line — insert the fresh list immediately before it so both survive refreshes
+    // and the list is automatically rebuilt on every `npm run build`.
+    let homepage = fs.readFileSync(path.join(DIST, 'index.html'), 'utf-8');
+    // Remove any stale "Recently added:" block produced by a previous build
+    homepage = homepage.replace(/\s*<p><strong>Recently added:<\/strong>[\s\S]*?— <a href="\/startups">view all startups[\s\S]*?<\/p>/, '');
+    homepage = homepage.replace(
+      '<p>Browse <a href="/startups">all startups A-Z</a>',
+      `${recentNoscript}\n      <p>Browse <a href="/startups">all startups A-Z</a>`
+    );
+    fs.writeFileSync(path.join(DIST, 'index.html'), homepage);
+    console.log(`✓ Patched homepage noscript with ${recentSorted.length} recently-added links (1 click from /)`);
+  }
+}
+
 // Prerender the /about page
 const aboutDir = path.join(DIST, 'about');
 fs.mkdirSync(aboutDir, { recursive: true });

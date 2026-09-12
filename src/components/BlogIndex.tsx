@@ -47,7 +47,8 @@ export default function BlogIndex() {
             if (Array.isArray(data)) setPosts(data);
           })
           .catch(() => {})
-      );
+      )
+      .finally(() => setLoading(false));
     fetch("/api/launches")
       .then((res) => res.ok ? res.json() : Promise.reject())
       .then((data) => { if (Array.isArray(data)) setLaunches(data); })

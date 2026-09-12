@@ -1598,9 +1598,9 @@ export default function App() {
                     return (
                       <div className="flex flex-wrap justify-center gap-4">
                         {categoryStartups.map((item) => (
-                          <div
+                          <Link
                             key={item.id}
-                            onClick={() => handleProfileNavigation('/startup/' + item.id)}
+                            to={`/startup/${item.id}`}
                             className="shrink-0 w-56 group flex flex-col overflow-hidden rounded-sm border-2 border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-[4px_4px_0_#000] transition-all duration-200"
                           >
                             {item.screenshotImage && (
@@ -1635,7 +1635,7 @@ export default function App() {
                                 )}
                               </div>
                             </div>
-                          </div>
+                          </Link>
                         ))}
                       </div>
                     );
@@ -2003,9 +2003,10 @@ export default function App() {
                     return (
                       <div className="space-y-2 max-w-2xl mx-auto">
                         {noBannerList.map((item) => (
-                          <div
+                          <Link
                             key={item.id}
-                            onClick={() => { handleProfileNavigation('/startup/' + item.id); setShowNoBanner(false); }}
+                            to={`/startup/${item.id}`}
+                            onClick={() => setShowNoBanner(false)}
                             className="rounded-sm border border-[#e0e0d8] bg-white p-3 flex items-center justify-between gap-4 cursor-pointer hover:border-black hover:bg-[#f6f6ef] transition-all"
                           >
                             <div className="flex items-center gap-3 min-w-0">
@@ -2020,7 +2021,7 @@ export default function App() {
                             <span className="shrink-0 text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-sm bg-amber-50 text-amber-700 border border-amber-200">
                               No Banner
                             </span>
-                          </div>
+                          </Link>
                         ))}
                       </div>
                     );
@@ -2057,10 +2058,11 @@ export default function App() {
                         `}</style>
                         <div className="popular-carousel-track flex gap-4 w-max">
                           {[...popularStartups, ...popularStartups].map((item, index) => (
-                            <div
+                            <Link
                               key={item.id + '-' + index}
-                              onClick={() => handleProfileNavigation('/startup/' + item.id)}                            className="shrink-0 w-56 group relative flex flex-col overflow-hidden rounded-sm border-2 border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-[4px_4px_0_#000] transition-all duration-200"
-                          >
+                              to={`/startup/${item.id}`}
+                              className="shrink-0 w-56 group relative flex flex-col overflow-hidden rounded-sm border-2 border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-[4px_4px_0_#000] transition-all duration-200"
+                            >
                               <div className="p-3 flex flex-col gap-1.5">
                                 <h3 className="font-sans text-sm font-bold tracking-tight text-gray-900 group-hover:text-black transition-colors leading-tight">
                                   {item.name}
@@ -2088,7 +2090,7 @@ export default function App() {
                                   )}
                                 </div>
                               </div>
-                            </div>
+                            </Link>
                           ))}
                         </div>
                       </div>
@@ -2225,9 +2227,9 @@ export default function App() {
                   ) : isFilterActive ? (
                     <div className="flex flex-wrap justify-center gap-4 px-4 max-w-5xl mx-auto">
                       {displayItems.map((item: any) => (
-                        <div
+                        <Link
                           key={item.id}
-                          onClick={() => handleProfileNavigation('/startup/' + item.id)}
+                          to={`/startup/${item.id}`}
                           className="shrink-0 w-56 group flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
                         >
                           {item.screenshotImage && (
@@ -2262,7 +2264,7 @@ export default function App() {
                               )}
                             </div>
                           </div>
-                        </div>
+                        </Link>
                       ))}
                     </div>
                   ) : (() => {
@@ -2283,9 +2285,9 @@ export default function App() {
                       `}</style>
                       <div className="carousel-track flex gap-4 w-max">
                         {[...recentStartups, ...recentStartups].map((item, index) => (
-                          <div
+                          <Link
                             key={item.id + '-' + index}
-                            onClick={() => handleProfileNavigation('/startup/' + item.id)}
+                            to={`/startup/${item.id}`}
                             className="shrink-0 w-56 group relative flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
                           >
                             <div className="p-3 flex flex-col gap-1.5">
@@ -2315,7 +2317,7 @@ export default function App() {
                                 )}
                               </div>
                             </div>
-                          </div>
+                          </Link>
                         ))}
                       </div>
                     </div>
@@ -2439,9 +2441,9 @@ export default function App() {
                       `}</style>
                       <div className="ai-carousel-track flex gap-4 w-max">
                         {[...aiStartups, ...aiStartups].map((item, index) => (
-                          <div
+                          <Link
                             key={item.id + '-' + index}
-                            onClick={() => handleProfileNavigation('/startup/' + item.id)}
+                            to={`/startup/${item.id}`}
                             className="shrink-0 w-56 group relative flex flex-col overflow-hidden rounded-sm border border-[#e0e0d8] bg-white cursor-pointer hover:border-black hover:shadow-md transition-all duration-200"
                           >
                             <div className="p-3 flex flex-col gap-1.5">
@@ -2471,7 +2473,7 @@ export default function App() {
                                 )}
                               </div>
                             </div>
-                          </div>
+                          </Link>
                         ))}
                       </div>
                     </div>
