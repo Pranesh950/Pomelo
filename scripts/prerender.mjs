@@ -640,7 +640,7 @@ ${JSON.stringify({
   "url": website,
   "foundingDate": foundedYear,
   "location": location,
-  "industry": industry,
+  "knowsAbout": industry,
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": canonical

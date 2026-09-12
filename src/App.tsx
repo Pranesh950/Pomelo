@@ -1089,12 +1089,12 @@ export default function App() {
         "name": `${selectedStartup.name} - StartupWiki`,
         "description": pitch,
         "url": window.location.href,
-        "about": {
-          "@type": "Organization",
-          "name": selectedStartup.name,
-          "description": pitch,
-          "industry": selectedStartup.industry || undefined,
-        }
+          "about": {
+            "@type": "Organization",
+            "name": selectedStartup.name,
+            "description": pitch,
+            "knowsAbout": selectedStartup.industry || undefined,
+          }
       });
     } else if (location.pathname === '/api-docs') {
       ldScript.textContent = JSON.stringify({
@@ -1281,7 +1281,7 @@ export default function App() {
               Climate
             </Link>
             <span className="hidden sm:inline text-gray-300">|</span>
-            <a href="https://www.linkedin.com/in/startup-wiki-955b53417/" target="_blank" rel="noopener noreferrer" className="hidden sm:inline text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer">
+            <a href="https://www.linkedin.com/in/startup-wiki-955b53417" target="_blank" rel="noopener noreferrer" className="hidden sm:inline text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer">
               LinkedIn
             </a>
             <a href="https://startupwiki.substack.com/" target="_blank" rel="noopener noreferrer" className="hidden sm:inline text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer">
