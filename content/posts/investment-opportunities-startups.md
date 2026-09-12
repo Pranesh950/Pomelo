@@ -1,5 +1,5 @@
 ---
-title: Investment Opportunities in Startups: How to Find and Evaluate Deals
+title: "Investment Opportunities in Startups: How to Find and Evaluate Deals"
 description: A guide to finding investment opportunities in startups and evaluating potential deals.
 publishedDate: 2026-09-06T00:00:00.000Z
 slug: investment-opportunities-startups

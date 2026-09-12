@@ -1,5 +1,5 @@
 ---
-title: Comparing Startups in Fintech: A Guide to Evaluating Digital Finance Companies
+title: "Comparing Startups in Fintech: A Guide to Evaluating Digital Finance Companies"
 description: How to compare and evaluate fintech startups across the digital finance landscape.
 publishedDate: 2026-09-06T00:00:00.000Z
 slug: comparing-startups-fintech

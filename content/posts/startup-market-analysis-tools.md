@@ -1,5 +1,5 @@
 ---
-title: Startup Market Analysis Tools: Technologies for Evaluating Opportunity
+title: "Startup Market Analysis Tools: Technologies for Evaluating Opportunity"
 description: A guide to the best tools for analyzing startup markets and evaluating business opportunities.
 publishedDate: 2026-09-06T00:00:00.000Z
 slug: startup-market-analysis-tools

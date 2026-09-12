@@ -1,5 +1,5 @@
 ---
-title: Where to Research New Startups: A Founder's Guide
+title: "Where to Research New Startups: A Founder's Guide"
 description: Best places and methods for discovering and researching emerging startups.
 publishedDate: 2026-09-06T00:00:00.000Z
 slug: where-to-research-new-startups

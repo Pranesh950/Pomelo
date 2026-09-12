@@ -1,5 +1,5 @@
 ---
-title: Best Resources for Startup Insights: Where to Find Quality Analysis
+title: "Best Resources for Startup Insights: Where to Find Quality Analysis"
 description: Curated resources for startup analysis, market intelligence, and founder wisdom.
 publishedDate: 2026-09-06T00:00:00.000Z
 slug: best-resources-startup-insights

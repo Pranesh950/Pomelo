@@ -1,5 +1,5 @@
 ---
-title: How to Find Startup Data: Sources and Methods for Founders
+title: "How to Find Startup Data: Sources and Methods for Founders"
 description: Practical methods for finding reliable startup data, from public datasets to paid platforms.
 publishedDate: 2026-09-06T00:00:00.000Z
 slug: how-to-find-startup-data
