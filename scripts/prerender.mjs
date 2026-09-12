@@ -614,8 +614,8 @@ for (const startup of startups) {
   const imageTags = banner ? `
     <meta property="og:image" content="${escapeHtml(banner.startsWith('http') ? banner : SITE_URL + '/' + banner.replace(/^\//, ''))}" />
     <meta name="twitter:image" content="${escapeHtml(banner.startsWith('http') ? banner : SITE_URL + '/' + banner.replace(/^\//, ''))}" />` : `
-    <meta property="og:image" content="${SITE_URL}/images/startupwiki-og.png" />
-    <meta name="twitter:image" content="${SITE_URL}/images/startupwiki-og.png" />`;
+    <meta property="og:image" content="${SITE_URL}/badges/featured-on-startupwiki.svg" />
+    <meta name="twitter:image" content="${SITE_URL}/badges/featured-on-startupwiki.svg" />`;
 
   const truncatedDesc = description.length > 155 ? description.substring(0, 152) + '...' : description;
   const truncatedOgDesc = truncatedDesc.length > 155 ? truncatedDesc.substring(0, 152) + '...' : truncatedDesc;
