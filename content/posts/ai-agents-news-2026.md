@@ -22,7 +22,7 @@ The common thread: these aren't wrapper companies. They're building the picks-an
 ### Key numbers:
 - **30+ YC W26 companies** are agent-native or agent-adjacent
 - **$100M+** raised collectively by agent infrastructure startups in H1 2026
-- **5 of the top 10** highest-scored startups on [StartupWiki](https://startupwiki.com) are agent infrastructure companies
+- **5 of the top 10** highest-scored startups on [StartupWiki](https://startupwiki.tech) are agent infrastructure companies
 - Enterprise AI agent deployment grew **3x year-over-year** in 2026
 
 ---
@@ -118,7 +118,8 @@ The parallel to DevOps is exact. First came the apps, then came the monitoring, 
 
 The agent space moves fast. Here's how to keep up:
 
-- **[StartupWiki](https://startupwiki.com):** Browse the [AI & Machine Learning](/category/ai-machine-learning) category for structured profiles on every major agent startup — funding, team, competitive analysis, and more
+- **[StartupWiki](https://startupwiki.tech):** Browse the [AI & Machine Learning](/category/ai-machine-learning) category for structured profiles on every major agent startup — funding, team, competitive analysis, and more
+- **[The StartupWiki launch board](/launch):** New agent tooling ships almost weekly, and much of it debuts here first — a good place to spot infrastructure before it becomes obvious. If you're building an agent product, [submit your launch](/launch/submit) for a week on the board and a permanent do-follow backlink
 - **YC Demo Day coverage:** The W26 and upcoming S26 batches are the best leading indicators of where agents are headed
 - **Twitter/X:** Follow founders building in public — many share agent demos and technical deep-dives daily
 - **GitHub:** Watch repositories like OpenProse for the open-source agent infrastructure layer

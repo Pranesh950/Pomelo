@@ -248,6 +248,8 @@ For more on the Indian ecosystem, check our companion guides:
 - [Top 100 Startups in India](/blog/top-100-startups-in-india) — a comprehensive list across all sectors
 - [Startups in Bangalore](/blog/startups-in-bangalore) — deep dive into India's startup capital
 
+If you're building the next company on this list, the [StartupWiki launch board](/launch) is one of the simplest ways to get early attention for it. A verified launch sits on the board for a full week while the community votes, and the do-follow backlink to your site keeps helping your SEO long after. [Submit your launch](/launch/submit) — it takes a few minutes.
+
 ---
 
 ## Frequently Asked Questions

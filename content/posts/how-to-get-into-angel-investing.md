@@ -66,7 +66,7 @@ You can't invest in great startups if you never see them. Deal flow is the lifeb
 | **Y Combinator / Techstars Demo Days** | High | Seasonal | Catching the next Stripe or Airbnb |
 | **AngelList / Wellfound Syndicates** | Medium-High | High | Passive investing alongside experienced leads |
 | **Personal network** | Varies | Low-Medium | Deals where you have real edge |
-| **Startup directories (like [StartupWiki](https://startupwiki.com))** | Medium-High | High | Researching and discovering companies before anyone else |
+| **Startup directories (like [StartupWiki](https://startupwiki.tech))** | Medium-High | High | Researching and discovering companies before anyone else |
 | **Twitter/X and LinkedIn** | Varies | High | Finding founders building in public |
 | **Republic / Wefunder (Reg CF)** | Low-Medium | Very High | Small checks, accessible to non-accredited |
 
@@ -101,7 +101,7 @@ When a deal lands in your inbox, you have days — sometimes hours — to decide
 
 ### What to look for on StartupWiki:
 
-Every [StartupWiki](https://startupwiki.com) profile includes structured data on funding, team, market size, competitive landscape, and go-to-market strategy — exactly the dimensions you need to evaluate before writing a check. Browse by category — [AI & Machine Learning](/category/ai-machine-learning), [FinTech](/category/fintech), [CleanTech & Climate](/category/cleantech-climate) — to spot trends before they're obvious.
+Every [StartupWiki](https://startupwiki.tech) profile includes structured data on funding, team, market size, competitive landscape, and go-to-market strategy — exactly the dimensions you need to evaluate before writing a check. Browse by category — [AI & Machine Learning](/category/ai-machine-learning), [FinTech](/category/fintech), [CleanTech & Climate](/category/cleantech-climate) — to spot trends before they're obvious. The [launch board](/launch) is worth a look too: it surfaces products at day zero, before they're in anyone's deal memo.
 
 ---
 
@@ -166,7 +166,7 @@ Don't micromanage. Don't demand weekly updates. Don't panic when things go sidew
 
 1. **Check your accreditation status.** If you're accredited, you can access most syndicates and direct deals.
 2. **Open an AngelList account.** Browse syndicates. Read memos. Maybe join one led by an experienced lead you respect.
-3. **Browse [StartupWiki](https://startupwiki.com).** Find 10 companies that interest you. Read their full profiles. For each one, answer: would I invest? Why or why not?
+3. **Browse [StartupWiki](https://startupwiki.tech).** Find 10 companies that interest you. Read their full profiles. For each one, answer: would I invest? Why or why not?
 4. **Follow 20 founders and 10 angels on Twitter/X.** Watch how deals get discussed publicly.
 5. **Set a budget.** Decide how much you're willing to deploy in Year 1. Be conservative.
 6. **Write your first check.** Start small. $5K into a syndicate deal. Learn from the experience.
@@ -178,6 +178,8 @@ Don't micromanage. Don't demand weekly updates. Don't panic when things go sidew
 Angel investing is not a path to quick riches. It's a long game of pattern recognition, relationship building, and patient capital. Most angels don't beat the S&P 500. The ones who do invest consistently, learn relentlessly, and play for the outliers.
 
 The best time to start was five years ago. The second best time is now.
+
+One practical habit to build along the way: watch companies from the moment they launch, not after they've raised. The [StartupWiki launch board](/launch) is a rolling stream of products going live right now, which makes it a good place to spot founders early — and a useful favor to pass along to any company in your portfolio that needs distribution and a do-follow backlink. Point them at [the launch board](/launch/submit).
 
 ---
 

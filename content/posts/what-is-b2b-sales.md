@@ -169,7 +169,8 @@ Whether you're a founder building your first sales motion or someone starting a 
 1. **Sell it yourself first.** Until you've closed 10 deals personally, don't hire a salesperson. You need to understand the objections, the buying process, and what resonates.
 2. **Document everything.** Every call, every email, every objection. This becomes your playbook.
 3. **Hire for slope, not intercept.** A hungry SDR who's improved rapidly in 2 years beats a 10-year veteran who's plateaued.
-4. **Study your competitors' sales motions.** How do they position? What do they charge? The [StartupWiki](https://startupwiki.com) directory has competitive analysis for hundreds of companies across every category.
+4. **Study your competitors' sales motions.** How do they position? What do they charge? The [StartupWiki](https://startupwiki.tech) directory has competitive analysis for hundreds of companies across every category.
+5. **Get in front of buyers early.** Sales starts with being findable, and the [StartupWiki launch board](/launch) is one of the few places that gives a new B2B product both a week of attention and a do-follow backlink that helps it rank. A lot of B2B demand begins with someone searching, finding you, and reaching out — so [submit your launch](/launch/submit) before you start cold outreach.
 
 ### For aspiring sales professionals:
 1. **Start as an SDR/BDR.** It's the entry point and the best education in prospecting and resilience.

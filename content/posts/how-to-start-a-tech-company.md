@@ -73,6 +73,7 @@ Build it fast. Ship it to one real user. Watch them use it. Fix what breaks. Rep
 2. **Content & SEO:** Write about the problem you're solving. Blog posts, Twitter threads, LinkedIn posts. This guide you're reading? It's content marketing for StartupWiki.
 3. **Direct outreach:** Find 50 people on LinkedIn or Twitter who fit your ideal customer profile. Send each a personalized message. Aim for conversations, not sales.
 4. **Product Hunt & Hacker News:** Launch publicly when you have at least 20 happy users who will upvote and comment. A cold launch with zero community support usually flops.
+5. **Launch boards:** A [StartupWiki launch](/launch) runs for a full week instead of a single day, so a slow morning doesn't sink it — and it leaves a do-follow backlink pointing at your site. [Submit your launch](/launch/submit) once you have something real to show.
 
 ### The only metric that matters early:
 **Do users come back?** Not downloads. Not signups. Not "total users." Retention. If people use your product once and never return, nothing else matters.
@@ -164,7 +165,7 @@ Once you have product-market fit — users are sticking around, telling their fr
 
 ### Growth levers that actually work:
 1. **Paid acquisition:** Google Ads, Meta Ads, LinkedIn Ads. Start small ($500-$1K/month), measure everything, scale what has positive ROI.
-2. **Content & SEO:** The [Cybersecurity](/category/cybersecurity) and [FinTech](/category/fintech) categories on StartupWiki show how content compounds over time. Blog posts you write today will still bring traffic in 2028.
+2. **Content & SEO:** The [Cybersecurity](/category/cybersecurity) and [FinTech](/category/fintech) categories on StartupWiki show how content compounds over time. Blog posts you write today will still bring traffic in 2028 — and pages need backlinks to rank, which the [StartupWiki launch board](/launch) hands you in an afternoon.
 3. **Partnerships & integrations:** Partner with complementary products. If you're a project management tool, integrate with Slack and GitHub.
 4. **Referral programs:** Give existing users a reason to bring their friends. Dropbox's referral program gave free storage to both the referrer and the referred user — it drove 3,900% growth.
 
@@ -190,6 +191,8 @@ Starting a tech company is hard. Really hard. Most founders quit within two year
 The best way to learn how to start a tech company is to study the ones that already exist. At [StartupWiki](https://startupwiki.tech), we've built a research directory of hundreds of tech startups across every category — from [AI & Machine Learning](/category/ai-machine-learning) to [CleanTech & Climate](/category/cleantech-climate) to [Aerospace & Defense](/category/aerospace-defense).
 
 Every profile includes funding data, competitive analysis, go-to-market strategy, and more — exactly the kind of research that helps founders understand what's working and what's not.
+
+And when it's your turn: the [StartupWiki launch board](/launch) gives your product a week in front of the community that's already researching startups, plus a permanent do-follow backlink. [Submit your launch](/launch/submit) — it's a few minutes, and it's free.
 
 ---
 

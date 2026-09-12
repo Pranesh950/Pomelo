@@ -249,6 +249,8 @@ Also check out our companion guides:
 - [Top 100 Startups in India](/blog/top-100-startups-in-india) — a broader view of the Indian startup landscape
 - [Best Startups in India](/blog/best-startups-in-india) — our analysis of which Indian startups are truly exceptional
 
+Building in Bangalore? The [StartupWiki launch board](/launch) is a low-effort way to put a new product in front of the ecosystem — launch week in front of the community, plus a do-follow backlink that keeps working for your site afterward. [Submit your launch](/launch/submit) to get on the board.
+
 ---
 
 ## Frequently Asked Questions

@@ -413,6 +413,8 @@ This list is a starting point — not the final word. The Indian startup ecosyst
 
 At [StartupWiki](https://startupwiki.tech), we profile hundreds of startups across every category — from [FinTech](/category/fintech) companies transforming financial access to [AI & Machine Learning](/category/ai-machine-learning) startups building the next wave of intelligence to [CleanTech & Climate](/category/cleantech-climate) ventures building a sustainable future. Each profile includes funding data, competitive analysis, business model breakdowns, and go-to-market strategy — exactly the research that helps investors, founders, and talent understand what's happening in the ecosystem.
 
+If you're building an Indian startup that belongs on a list like this one, the [StartupWiki launch board](/launch) is one of the best places to start getting noticed. A verified launch stays in front of the community for a week, and the do-follow backlink to your site continues to earn you SEO value after it. [Submit your launch](/launch/submit) — it takes minutes and costs nothing.
+
 ---
 
 ## Frequently Asked Questions

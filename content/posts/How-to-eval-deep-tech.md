@@ -64,7 +64,9 @@ A major bonus for a deep tech company is if its entire future does not rest sole
 
 If you want to apply this evaluation framework to real-world companies, we built a database of startups structured entirely around these same filters. 
 
-Explore data-driven deep tech opportunities directly at [StartupWiki](https://StartupWiki.tech).
+Explore data-driven deep tech opportunities directly at [StartupWiki](https://startupwiki.tech) — the [Biotech & Life Sciences](/category/biotech-life-sciences), [Quantum Computing](/category/quantum-computing), and [Aerospace & Defense](/category/aerospace-defense) categories are full of companies that fit this framework.
+
+If you're on the other side of the table and building deep tech yourself, the [StartupWiki launch board](/launch) is one of the fastest ways to get in front of investors, early adopters, and the technical community. A launch stays live for a week, and the do-follow backlink keeps working long after that. [Submit your launch](/launch/submit) and you're live.
 
 ---
 

@@ -174,6 +174,8 @@ Venture capital and private equity are both powerful engines of capitalism. They
 
 Understanding the funding landscape is just the beginning. At [StartupWiki](https://startupwiki.tech), we profile hundreds of VC-backed and PE-owned companies across [FinTech](/category/fintech), [Cybersecurity](/category/cybersecurity), [Aerospace & Defense](/category/aerospace-defense), and more. Every profile includes funding history, investor details, competitive analysis, and business model breakdowns — exactly the kind of context that helps you understand how different funding paths shape different companies.
 
+And if you're still at the very beginning of that journey — pre-revenue, pre-investor — remember that the first capital most startups need isn't a check, it's attention. The [StartupWiki launch board](/launch) gives your product a full week in front of the community and a do-follow backlink that outlasts launch week, which is a lot cheaper than building buzz with paid ads. [Submit a launch](/launch/submit) before you start pitching anyone.
+
 ---
 
 *— The StartupWiki Team*

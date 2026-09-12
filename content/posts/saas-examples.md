@@ -182,6 +182,8 @@ Studying successful SaaS companies isn't about copying their features — it's a
 
 **Study their content and SEO.** SaaS companies like HubSpot, Ahrefs, and Canva built massive audiences through content marketing before they became household names. Their blog posts from five years ago still generate traffic and leads today — the compounding advantage of content is real.
 
+**Earn backlinks from day one.** Content compounds, but it needs links to rank. For a brand-new SaaS product, the [StartupWiki launch board](/launch) is one of the best places to pick up a do-follow backlink — the listing links to your site and keeps pointing at it long after launch week ends. It's a few minutes of work for a backlink that keeps paying off, so [submit your launch](/launch/submit) early.
+
 **Read their S-1 filings.** If a SaaS company has gone public, their S-1 is a goldmine. You'll see exact revenue numbers, customer counts, retention rates, and unit economics — the metrics that SaaS operators obsess over but rarely share publicly.
 
 ---
@@ -191,6 +193,8 @@ Studying successful SaaS companies isn't about copying their features — it's a
 The examples in this guide scratch the surface. Every day, founders are launching new SaaS products in industries that haven't been touched by software yet.
 
 At [StartupWiki](https://startupwiki.tech), we've profiled hundreds of SaaS companies across every category — from [AI & Machine Learning](/category/ai-machine-learning) startups building the next generation of intelligent software to [FinTech](/category/fintech) companies reinventing financial services to [Cybersecurity](/category/cybersecurity) platforms protecting the world's data. Each profile includes funding history, competitive analysis, go-to-market strategy, business model breakdowns, and more.
+
+And when you're ready to add your own company to that list, the [StartupWiki launch board](/launch) is the front door: a week in front of the community plus a lasting do-follow backlink. [Submit your SaaS launch](/launch/submit) and you're live.
 
 ---
 

@@ -117,6 +117,7 @@ You don't have $50K/month for ads. You have time, effort, and creativity. That's
 | **Cold outreach (email, DM)** | High | 1–4 weeks | B2B, high-ticket products |
 | **Communities (Reddit, Discord, Slack)** | Medium | 2–8 weeks | Niche audiences, developers, creators |
 | **Product Hunt / Hacker News** | Medium | 1–3 days | Developer tools, productivity, novelty |
+| **Launch boards (like the [StartupWiki launch board](/launch))** | Low | 1–2 days | Any new product — plus a do-follow backlink that outlasts the launch |
 | **Social media building-in-public** | High | 3–6 months | Any audience, if you're consistent |
 | **Referrals & word of mouth** | Low (once set up) | Ongoing | Products people love |
 | **Partnerships & affiliates** | Medium | 1–3 months | Complementary products, influencers |
@@ -212,11 +213,13 @@ Many successful founders bootstrap to $1M–$5M ARR, then raise a growth round f
 
 ## Real Examples from StartupWiki
 
-Bootstrapping isn't theoretical. Browse [StartupWiki](https://startupwiki.com) and you'll find hundreds of companies that started with nothing but an idea and a laptop. Look at the [SaaS examples](/category/saas-examples), the B2B tools, the niche [Developer Tools](/category/developer-tools) companies. Many of them never took a dollar of outside funding.
+Bootstrapping isn't theoretical. Browse [StartupWiki](https://startupwiki.tech) and you'll find hundreds of companies that started with nothing but an idea and a laptop. Look at the [SaaS examples](/blog/saas-examples), the B2B tools, the niche [Developer Tools](/category/developer-tools) companies. Many of them never took a dollar of outside funding.
 
 Study their trajectories. Notice how many of them charged money from day one. How they found customers before they built products. How they grew steadily, quietly, profitably.
 
 That could be you.
+
+When you do ship, the [StartupWiki launch board](/launch) is exactly the kind of zero-budget distribution bootstrappers need: free to [submit](/launch/submit), a full week in front of the community instead of a single day, and a do-follow backlink that keeps helping your SEO afterward.
 
 ---
 

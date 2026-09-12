@@ -59,6 +59,8 @@ One recurring lesson throughout the book is that many opportunities come from si
 
 The downside of sending an email is incredibly small, but the upside can be enormous.
 
+The same asymmetry applies to distribution. Most founders never tell anyone their product exists — no cold outreach, no launch post, nothing. [Submitting to a launch board](/launch/submit) takes an afternoon and puts your product in front of people who are already looking for something new, plus it leaves a do-follow backlink working for you after launch week is over. The [StartupWiki launch board](/launch) exists for exactly that.
+
 ---
 
 ## Fundraising & Bootstrapping
@@ -104,9 +106,9 @@ Many aspiring founders imagine that problems disappear once a company becomes su
 
 **Pick a Real Problem** → **Build Expertise** → **Create Value** → **Reach Out** → **Gather Feedback** → **Improve & Fundraise** → **Scale**
 
-A lot of my thinking around startups comes from building **StartupWiki**, a startup research platform focused on finding and understanding companies earlier. 
+A lot of my thinking around startups comes from building **StartupWiki**, a startup research platform focused on finding and understanding companies earlier.
 
-Visit [StartupWiki.tech](https://StartupWiki.tech) to learn more.
+Visit [StartupWiki](https://startupwiki.tech) to research hundreds of startups — or, if you've built something, to [launch it on the board](/launch) and get it in front of the community.
 
 ---
 
