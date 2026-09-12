@@ -5689,7 +5689,7 @@ app.get("/api/blog/posts", async (req, res) => {
         description: p.data.description || "",
         publishedDate: p.data.publishedDate || "",
         featuredImage: p.data.featuredImage || "",
-        draft: p.data.draft !== false,
+        draft: p.data.draft === true,
       }));
     published.sort((a, b) => new Date(b.publishedDate).getTime() - new Date(a.publishedDate).getTime());
     res.json(published);

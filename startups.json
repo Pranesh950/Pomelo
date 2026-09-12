@@ -114280,7 +114280,7 @@
       "Johnny Ho",
       "Andy Konwinski"
     ],
-    "lastUpdated": "2026-09-04T00:00:00.000Z",
+    "lastUpdated": "2026-09-10T00:00:00.000Z",
     "profile": {
       "header": {
         "logo": "🔍",
@@ -115419,8 +115419,7 @@
           "verified": true
         }
       ],
-      "jobs": "https://www.perplexity.ai/hub/careers",
-      "schemaVersion": 1
+      "jobs": "https://www.perplexity.ai/hub/careers"
     },
     "similarStartupIds": [
       "openai",
@@ -126329,7 +126328,7 @@
     "founders": [
       "Eric Steinberger"
     ],
-    "lastUpdated": "2026-09-04T00:00:00.000Z",
+    "lastUpdated": "2026-09-10T00:00:00.000Z",
     "profile": {
       "header": {
         "logo": "🪄",
@@ -126940,8 +126939,7 @@
           "verified": true
         }
       ],
-      "jobs": "https://magic.dev/careers",
-      "schemaVersion": 1
+      "jobs": "https://magic.dev/careers"
     },
     "similarStartupIds": [
       "cursor",
@@ -132799,7 +132797,7 @@
       "Winston Weinberg",
       "Gabriel Pereyra"
     ],
-    "lastUpdated": "2026-09-06T00:00:00.000Z",
+    "lastUpdated": "2026-09-10T00:00:00.000Z",
     "schemaVersion": 1,
     "profile": {
       "header": {
@@ -132812,41 +132810,41 @@
         "website": "https://www.harvey.ai",
         "stage": "Late Stage VC"
       },
-      "theTake": "Harvey AI has become the dominant enterprise legal AI platform, scaling to $350M+ ARR and an $15.5B valuation (as of August 2026 talks) by embedding deeply into AmLaw 100 firms with custom AI agents, proprietary legal models, and dedicated engineering teams inside client organizations. The company's multi-model architecture, LexisNexis content integration, and first proprietary model (Tenet) position it as the infrastructure layer for the $1 trillion legal services market.",
+      "theTake": "Harvey AI is the dominant enterprise legal AI platform, having scaled to a confirmed $15.5B valuation (closed September 2026 with a $550M round co-led by new investors Diffusion and Lightspeed) by embedding deeply into AmLaw 100 firms with custom AI agents, proprietary legal models, and dedicated engineering teams inside client organizations. Its multi-model architecture, LexisNexis content alliance, first proprietary post-trained model (Tenet), Everlaw MCP evidence integration, and 2026 acquisitions (Hexus, Lume AI, Benchmark) position it as the infrastructure layer for the $1 trillion legal services market.",
       "quickStats": [
         {
           "label": "Latest Valuation",
-          "value": "$15.5B (August 2026, in talks)",
-          "verified": false
+          "value": "$15.5B (confirmed Sept 2026)",
+          "verified": true
         },
         {
           "label": "Last Confirmed Round",
-          "value": "$200M Series G",
+          "value": "$550M (Sept 2026, Diffusion + Lightspeed)",
           "verified": true
         },
         {
           "label": "Total Funding",
-          "value": "$1.2B+",
+          "value": "$1.7B+ (sum of announced rounds)",
           "verified": true
         },
         {
           "label": "ARR",
-          "value": "$350M+ (August 2026)",
+          "value": "$350M+ annualized (reported, mid-2026)",
           "verified": false
         },
         {
           "label": "Headcount",
-          "value": "900-1,000",
+          "value": "~900-1,000 (estimates range 500-1,300)",
           "verified": false
         },
         {
           "label": "Customers",
-          "value": "1,500+ organizations in 60+ countries",
+          "value": "1,300+ organizations in 60+ countries",
           "verified": true
         },
         {
           "label": "Lawyers on Platform",
-          "value": "200,000+",
+          "value": "100,000+ (Mar 2026); 80% of AmLaw 100",
           "verified": true
         },
         {
@@ -132855,8 +132853,15 @@
           "verified": true
         }
       ],
-      "about": "Harvey AI is an enterprise legal AI platform that provides domain-specific artificial intelligence for law firms and corporate legal departments. Founded in 2022 by Winston Weinberg, a former securities litigator at O'Melveny & Myers, and Gabriel Pereyra, a former research scientist at Google DeepMind and Meta, Harvey streamlines workflows including contract analysis, due diligence, compliance, litigation, and legal research. The platform runs on a multi-model architecture using OpenAI, Anthropic, and Google models, with its own proprietary model (Tenet) post-trained specifically for legal reasoning. Harvey serves 1,500+ customers across 60+ countries, including the majority of AmLaw 100 firms such as A&O Shearman, Paul Weiss, Reed Smith, Dentons, and BakerHostetler, as well as Fortune 500 enterprises like HSBC, Deutsche Telekom, KKR, and Procter & Gamble.\n\nThe company differentiates through deep enterprise integration: custom AI agents built per firm (25,000+ deployed), embedded legal engineering teams inside client organizations, and a LexisNexis content integration providing citation-validated legal research. Harvey's per-seat licensing model ranges from $1,200/seat/month for mid-market firms to $100-200/seat/month at AmLaw 100 scale, generating $350M+ in annualized revenue as of August 2026.\n\nHarvey has raised over $1.2 billion from Sequoia Capital, GIC, Andreessen Horowitz, Kleiner Perkins, Coatue, OpenAI Startup Fund, Google Ventures, and EQT. The company is currently in talks to raise $500M at a $15.5B valuation (August 2026). Its Harvey II platform, launched in August 2026, introduces persistent Memory and Spaces, enabling agents to carry matter context and lawyer preferences across tasks.",
+      "about": "Harvey AI is an enterprise legal AI platform that provides domain-specific artificial intelligence for law firms and corporate legal departments. Founded in 2022 by Winston Weinberg, a former securities litigator at O'Melveny & Myers, and Gabriel Pereyra, a former research scientist at Google DeepMind and Meta, Harvey streamlines workflows including contract analysis, due diligence, compliance, litigation, and legal research. The platform runs on a multi-model architecture spanning OpenAI, Anthropic, and Google models, plus Harvey's own proprietary model (Tenet) post-trained for legal reasoning. As of September 2026, Harvey states that 80% of the AmLaw 100 and 5 of the Fortune 10 use the platform; reported customers include A&O Shearman, PwC, CMS, Paul Weiss, Macfarlanes, KKR, Bridgewater Associates, Comcast, and Carvana.\n\nThe company differentiates through deep enterprise integration: custom AI agents built per firm (25,000+ deployed), embedded legal engineering teams inside client organizations, and a LexisNexis content alliance providing citation-validated legal research. An Everlaw partnership announced August 2026 (MCP integration, expected for joint customers in fall 2026) extends the platform into litigation e-discovery. Harvey's per-seat licensing reportedly ranges from roughly $399 to $2,400/seat/month with a 20-seat minimum and 12-month term, though Harvey says third-party pricing estimates are unreliable. Third-party reporting put annualized revenue above $350M as of mid-2026; Harvey does not disclose revenue.\n\nHarvey has raised about $1.7 billion across announced rounds from Sequoia Capital, GIC, Andreessen Horowitz, Kleiner Perkins, Coatue, OpenAI Startup Fund, Google Ventures, EQT, Diffusion, and Lightspeed, among others. Its largest disclosed round closed September 9, 2026 — $550M at a $15.5B valuation co-led by new investors Diffusion and Lightspeed, with Sapphire Ventures and Whale Rock also joining. The Harvey II platform, launched August 2026, introduces persistent Memory and Spaces, enabling agents to carry matter context and lawyer preferences across tasks. 2026 acquisitions include Hexus (product demos), Lume AI (data integration), and Benchmark (investment platform).",
       "latestSignal": [
+        {
+          "headline": "Harvey Raises $550M at a $15.5B Valuation",
+          "abstract": "Harvey closed a $550M round co-led by new investors Diffusion and Lightspeed Venture Partners at a $15.5B valuation. Sapphire Ventures and Whale Rock also joined as new investors; existing investors Sequoia, Kleiner Perkins, a16z, Coatue, Conviction, Elad Gil, Evantic, GIC, Goldman Sachs Alternatives, Verified Capital, and WNDR participated. Total disclosed funding now exceeds $1.5B.",
+          "publisher": "Harvey AI Blog",
+          "date": "2026-09-09",
+          "url": "https://www.harvey.ai/blog/harvey-raises-dollar550m-at-a-dollar155b-valuation-to-help-legal-teams-own-their-intelligence"
+        },
         {
           "headline": "Harvey in Talks to Raise $500M at $15.5B Valuation",
           "abstract": "Harvey is in talks to raise at least $500 million at a $15.5 billion valuation, with Lightspeed Venture Partners interested in leading the round. The valuation jump is tied to Harvey surpassing $350 million in annualized revenue.",
@@ -132880,6 +132885,14 @@
         }
       ],
       "fundingRounds": [
+        {
+          "date": "2026-09-09",
+          "roundType": "Growth",
+          "amount": "$550M",
+          "leadInvestors": "Diffusion, Lightspeed Venture Partners",
+          "valuationAtRound": "$15.5B",
+          "sourceUrl": "https://www.harvey.ai/blog/harvey-raises-dollar550m-at-a-dollar155b-valuation-to-help-legal-teams-own-their-intelligence"
+        },
         {
           "date": "2026-03-25",
           "roundType": "Series G (Growth)",
@@ -132988,12 +133001,17 @@
           "round": "Series A",
           "valuation": "~$100M",
           "date": "2023-04-01"
+        },
+        {
+          "round": "Growth Round (Sept 2026)",
+          "valuation": "$15.5B",
+          "date": "2026-09-09"
         }
       ],
       "revenueStatus": {
-        "text": "Harvey surpassed $350M ARR as of August 2026, up from $190M in January 2026 and $100M in August 2025. Revenue grew 80%+ in 7 months.",
+        "text": "Harvey does not publicly disclose revenue. Third-party reporting (The Information, mid-2026) put annualized revenue above $350M; earlier reported figures: ~$50M (2024), $75M (April 2025), $100M ARR (August 2025), ~$190M ARR (January 2026).",
         "sourced": true,
-        "source": "https://thenextweb.com/news/harvey-legal-ai-15-5bn-valuation-500m-raise-vertical-ai"
+        "source": "https://www.theinformation.com/articles/harvey-talks-raise-funding-15-5-billion-valuation"
       },
       "capTableSummary": [
         {
@@ -133050,6 +133068,26 @@
           "investor": "Evantic",
           "tier": "Tier 2",
           "notes": "Participated in Series G"
+        },
+        {
+          "investor": "Diffusion",
+          "tier": "Tier 1",
+          "notes": "Co-led $550M round at $15.5B (Sept 2026). New investor; new firm co-founded by former Coatue investor Kris Fredrickson."
+        },
+        {
+          "investor": "Lightspeed Venture Partners",
+          "tier": "Tier 1",
+          "notes": "Co-led $550M round at $15.5B (Sept 2026). New investor."
+        },
+        {
+          "investor": "Sapphire Ventures",
+          "tier": "Tier 2",
+          "notes": "New investor, participant in $550M round (Sept 2026)."
+        },
+        {
+          "investor": "Whale Rock Capital Management",
+          "tier": "Tier 2",
+          "notes": "New investor, participant in $550M round (Sept 2026)."
         }
       ],
       "investorCards": [
@@ -133116,6 +133154,26 @@
           "totalEstimatedCheck": "~$59M",
           "fundStageFocus": "Growth",
           "profileUrl": "https://www.eqtgroup.com"
+        },
+        {
+          "firmName": "Diffusion",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Sept 2026 (co-lead)"
+          ],
+          "totalEstimatedCheck": "$250M+ (est. share of $550M round)",
+          "fundStageFocus": "Growth / Late Stage",
+          "profileUrl": ""
+        },
+        {
+          "firmName": "Lightspeed Venture Partners",
+          "tier": "Tier 1",
+          "roundsParticipated": [
+            "Sept 2026 (co-lead)"
+          ],
+          "totalEstimatedCheck": "$250M+ (est. share of $550M round)",
+          "fundStageFocus": "Growth / Late Stage",
+          "profileUrl": "https://lsvp.com"
         }
       ],
       "roundByRound": [
@@ -133214,6 +133272,71 @@
             },
             {
               "name": "Evantic",
+              "role": "Participant"
+            }
+          ]
+        },
+        {
+          "round": "Growth Round (Sept 2026)",
+          "investors": [
+            {
+              "name": "Diffusion",
+              "role": "Co-lead"
+            },
+            {
+              "name": "Lightspeed Venture Partners",
+              "role": "Co-lead"
+            },
+            {
+              "name": "Sapphire Ventures",
+              "role": "Participant"
+            },
+            {
+              "name": "Whale Rock Capital Management",
+              "role": "Participant"
+            },
+            {
+              "name": "Sequoia Capital",
+              "role": "Participant"
+            },
+            {
+              "name": "Kleiner Perkins",
+              "role": "Participant"
+            },
+            {
+              "name": "Andreessen Horowitz",
+              "role": "Participant"
+            },
+            {
+              "name": "Coatue Management",
+              "role": "Participant"
+            },
+            {
+              "name": "Conviction Partners",
+              "role": "Participant"
+            },
+            {
+              "name": "Elad Gil",
+              "role": "Participant"
+            },
+            {
+              "name": "Evantic",
+              "role": "Participant"
+            },
+            {
+              "name": "GIC",
+              "role": "Participant"
+            },
+            {
+              "name": "Goldman Sachs Alternatives",
+              "role": "Participant"
+            },
+            {
+              "name": "Verified Capital",
+              "role": "Participant"
+            },
+            {
+              "name": "WNDR",
               "role": "Participant"
             }
           ]
@@ -133344,7 +133467,8 @@
         "Box",
         "ServiceNow",
         "Jira",
-        "APIs"
+        "APIs",
+        "Everlaw (MCP, expected fall 2026)"
       ],
       "techStack": [
         {
@@ -133453,7 +133577,7 @@
         "keyClaims": [
           "First proprietary model specifically post-trained for legal reasoning",
           "25,000+ custom agents deployed across law firms",
-          "Used by 200,000+ lawyers across 1,500+ organizations in 60+ countries",
+          "Used by 100,000+ lawyers across 1,300+ organizations in 60+ countries (Mar 2026); 80% of AmLaw 100 (Sep 2026)",
           "Multi-model architecture with zero vendor lock-in",
           "Proprietary agent runtime meeting legal-grade security requirements"
         ]
@@ -133471,7 +133595,8 @@
           "25,000+ custom agents creating high switching costs",
           "LexisNexis exclusive content integration (citation-validated research)",
           "Majority of AmLaw 100 firms as customers",
-          "Per-seat pricing aligned with law firm billing economics"
+          "Per-seat pricing aligned with law firm billing economics",
+          "Everlaw MCP evidence-layer integration (expected fall 2026)"
         ]
       },
       "marketSize": {
@@ -133708,6 +133833,18 @@
           "title": "Board Member",
           "affiliation": "Kleiner Perkins (Partner)",
           "isInvestorSeat": true
+        },
+        {
+          "name": "Pat Grady",
+          "title": "Board Member",
+          "affiliation": "Sequoia Capital (Managing Partner)",
+          "isInvestorSeat": true
+        },
+        {
+          "name": "John LaBarre",
+          "title": "Board Member / Chief Legal Officer",
+          "affiliation": "Harvey",
+          "isInvestorSeat": false
         }
       ],
       "keyHiresDepartures": {
@@ -133816,68 +133953,58 @@
       "knownCustomers": [
         {
           "name": "A&O Shearman",
-          "description": "First enterprise deployment (Feb 2023). 4,000 staff across 43 jurisdictions use Harvey daily.",
+          "description": "First enterprise deployment (Feb 2023). 3,500+ lawyers across 43 jurisdictions use Harvey; publicly announced launch partner.",
           "isPublic": true
         },
         {
-          "name": "PwC UK",
-          "description": "Global alliance providing 5,000+ tax, legal, and deals professionals access to Harvey across 60+ countries.",
+          "name": "PwC",
+          "description": "Strategic alliance; PwC professionals across 60+ countries get Harvey access under Harvey's Big 4 exclusive.",
+          "isPublic": true
+        },
+        {
+          "name": "CMS",
+          "description": "International law firm; publicly named Harvey deployment.",
           "isPublic": true
         },
         {
           "name": "Paul Weiss",
           "description": "Major AmLaw 100 firm using Harvey across practices.",
-          "isPublic": false
-        },
-        {
-          "name": "Reed Smith",
-          "description": "AmLaw 100 firm with Harvey deployment.",
-          "isPublic": false
-        },
-        {
-          "name": "Dentons",
-          "description": "World's largest law firm by lawyer count, using Harvey globally.",
-          "isPublic": false
-        },
-        {
-          "name": "HSBC",
-          "description": "Global banking institution using Harvey for legal and compliance workflows.",
           "isPublic": true
         },
         {
-          "name": "NBCUniversal",
-          "description": "Media conglomerate using Harvey for legal work.",
-          "isPublic": true
-        },
-        {
-          "name": "Deutsche Telekom",
-          "description": "German telecommunications company using Harvey for in-house legal.",
+          "name": "Macfarlanes",
+          "description": "UK City law firm; publicly named Harvey deployment.",
           "isPublic": true
         },
         {
           "name": "KKR",
-          "description": "Global investment firm using Harvey for legal and M&A work.",
+          "description": "Global investment firm using Harvey for legal and M&A workflows.",
           "isPublic": true
         },
         {
-          "name": "Procter & Gamble",
-          "description": "Consumer goods company using Harvey for legal operations.",
+          "name": "Bridgewater Associates",
+          "description": "Hedge fund; prominently referenced as a Harvey customer.",
           "isPublic": true
         },
         {
-          "name": "Vinson & Elkins",
-          "description": "AmLaw 100 firm focused on energy transactions.",
-          "isPublic": false
+          "name": "Comcast",
+          "description": "Media and telecommunications company using Harvey for in-house legal work.",
+          "isPublic": true
         },
         {
-          "name": "BakerHostetler",
-          "description": "AmLaw 100 firm with Harvey deployment.",
-          "isPublic": false
+          "name": "Carvana",
+          "description": "Online auto retailer using Harvey for in-house legal operations.",
+          "isPublic": true
         },
         {
-          "name": "Ashurst",
-          "description": "International law firm using Harvey.",
-          "isPublic": false
+          "name": "AmLaw 100 (80%)",
+          "description": "Harvey states 80% of the AmLaw 100 use the platform (Sept 2026).",
+          "isPublic": true
+        },
+        {
+          "name": "Fortune 10 (5 of 10)",
+          "description": "Harvey states 5 of the Fortune 10 are customers (Sept 2026).",
+          "isPublic": true
         }
       ],
       "partnershipEcosystem": [
@@ -133920,6 +134047,11 @@
           "partner": "Baseten",
           "type": "Research Partner",
           "description": "Research collaboration on open-weight legal agents"
+        },
+        {
+          "partner": "Everlaw",
+          "type": "Technology & Integration",
+          "description": "Long-term partnership announced Aug 2026 (ILTACON). Model Context Protocol integration lets Harvey users query, analyze, and cite evidence held in Everlaw's governed litigation platform (millions of documents) directly from Harvey. Expected available to joint customers fall 2026."
         }
       ],
       "timeline": [
@@ -134099,14 +134231,52 @@
           "category": "Product"
         },
         {
+          "date": "2026-08-25",
+          "event": "Everlaw MCP partnership announced",
+          "description": "At ILTACON, Everlaw announces a Harvey integration via Model Context Protocol, letting Harvey users search and analyze evidence held in Everlaw for large, complex litigation matters. Expected available fall 2026.",
+          "sourceUrl": "https://www.everlaw.com/blog/ai-and-law/harvey-everlaw-integration-massive-scale/",
+          "category": "Partnership"
+        },
+        {
           "date": "2026-08-27",
           "event": "Winston Weinberg named to TIME100 AI",
           "description": "Harvey CEO recognized on TIME's 2026 TIME100 AI list for shaping the global standard for legal AI.",
           "sourceUrl": "https://www.linkedin.com/posts/harvey-ai_the-jobs-not-finished-but-today-were-proud-activity-7498720235630428160-U2DE",
           "category": "Recognition"
+        },
+        {
+          "date": "2026-09-09",
+          "event": "Harvey raises $550M at $15.5B valuation",
+          "description": "Largest disclosed round to date, co-led by new investors Diffusion and Lightspeed; Sapphire Ventures and Whale Rock also new. Existing investors Sequoia, Kleiner Perkins, a16z, Coatue, Conviction, Elad Gil, Evantic, GIC, Goldman Sachs Alternatives, Verified Capital, and WNDR participated. Total disclosed funding exceeds $1.5B.",
+          "sourceUrl": "https://www.harvey.ai/blog/harvey-raises-dollar550m-at-a-dollar155b-valuation-to-help-legal-teams-own-their-intelligence",
+          "category": "Funding"
         }
       ],
       "news": [
+        {
+          "headline": "Harvey Raises $550M at $15.5B Valuation",
+          "source": "Reuters",
+          "date": "2026-09-09",
+          "summary": "Harvey raises $550M at a $15.5B valuation in a round co-led by new investors Diffusion and Lightspeed, with participation from Sapphire Ventures, Whale Rock, and existing backers Sequoia, Kleiner Perkins, a16z, Coatue, Conviction, Elad Gil, Evantic, GIC, Goldman Sachs Alternatives, Verified Capital, and WNDR.",
+          "url": "https://www.reuters.com/legal/government/legal-ai-startup-harvey-reaches-155-billion-valuation-new-funding-round-2026-09-09/",
+          "categories": [
+            "Funding",
+            "Valuation"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Everlaw and Harvey Partner to Bring Evidence-Backed Data to Legal AI",
+          "source": "Everlaw",
+          "date": "2026-08-25",
+          "summary": "At ILTACON, Everlaw announced an MCP integration with Harvey connecting Everlaw's governed evidence layer to Harvey's agentic legal AI platform. Expected to be available to joint customers in fall 2026.",
+          "url": "https://www.everlaw.com/press/release/ai-partnerships-integrations-evidence-layer-for-litigation/",
+          "categories": [
+            "Partnership",
+            "Integration"
+          ],
+          "isUnverified": false
+        },
         {
           "headline": "Harvey in Talks to Raise $500M at $15.5B Valuation",
           "source": "The Information",
@@ -134246,10 +134416,85 @@
           "url": "https://www.harvey.ai/blog/post-training-update-harvey-tenet",
           "dateAccessed": "2026-09-06",
           "verified": true
+        },
+        {
+          "claim": "Sept 9, 2026: $550M raised at $15.5B valuation, co-led by Diffusion and Lightspeed; Sapphire Ventures and Whale Rock among new investors; existing investors participated.",
+          "sourceName": "Harvey AI Blog",
+          "url": "https://www.harvey.ai/blog/harvey-raises-dollar550m-at-a-dollar155b-valuation-to-help-legal-teams-own-their-intelligence",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "Reuters confirms Sept 9, 2026 funding round and $15.5B valuation.",
+          "sourceName": "Reuters",
+          "url": "https://www.reuters.com/legal/government/legal-ai-startup-harvey-reaches-155-billion-valuation-new-funding-round-2026-09-09/",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "Bloomberg headline cites $15.6B value; most sources (Harvey, Reuters, TechCrunch, Law.com) cite $15.5B.",
+          "sourceName": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-09-09/legal-ai-startup-harvey-hits-15-6-billion-value-with-550-million-round",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "Total funding >$1.55B per TechCrunch (sum of announced rounds is ~$1.7-1.8B depending on counting of extension rounds).",
+          "sourceName": "TechCrunch",
+          "url": "https://techcrunch.com/2026/09/09/harvey-hits-15-5b-valuation-months-after-reaching-11b/",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "Harvey-Everlaw MCP integration partnership announced Aug 2026 (ILTACON), expected fall 2026.",
+          "sourceName": "Everlaw",
+          "url": "https://www.everlaw.com/blog/ai-and-law/harvey-everlaw-integration-massive-scale/",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "Harvey's own blog describes the Everlaw partnership and evidence-backed legal workflows.",
+          "sourceName": "Harvey AI Blog",
+          "url": "https://www.harvey.ai/blog/harvey-everlaw-evidence-ediscovery",
+          "dateAccessed": "2026-09-10",
+          "verified": true
         }
       ],
-      "jobs": "Harvey is actively hiring across engineering, AI research, sales, legal operations, and customer success. Key roles include Head of Research Community and Operations, ML Engineers, Applied Legal Researchers, and embedded legal engineers for client deployments. Over 20% of employees are former lawyers. Distributed workforce across 13 countries including US, UK, Australia, Canada, and India."
-    }
+      "jobs": "Harvey is actively hiring across engineering, AI research, sales, legal operations, and customer success. Key roles include Head of Research Community and Operations, ML Engineers, Applied Legal Researchers, and embedded legal engineers for client deployments. Over 20% of employees are former lawyers. Distributed workforce across 13 countries including US, UK, Australia, Canada, and India.",
+      "keyFinancialMetrics": {
+        "grossMargin": "—",
+        "ltvCac": "—",
+        "paybackPeriod": "—",
+        "arr": "$350M+ annualized (reported, mid-2026)"
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Engineering / Product",
+          "percentage": "~50% (est.)"
+        },
+        {
+          "function": "Commercial / GTM",
+          "percentage": "~25% (est.)"
+        },
+        {
+          "function": "Research / Applied AI",
+          "percentage": "~15% (est.)"
+        },
+        {
+          "function": "Operations / G&A",
+          "percentage": "~10% (est.)"
+        }
+      ]
+    },
+    "similarStartupIds": [
+      "openai",
+      "anthropic",
+      "sierra",
+      "glean",
+      "writer"
+    ],
+    "createdBy": "write-pipeline",
+    "creatorEmail": "pipeline@system"
   },
   {
     "id": "figure-ai",
@@ -198130,7 +198375,7 @@
       "Deepak Pathak",
       "Abhinav Gupta"
     ],
-    "lastUpdated": "2026-09-08T00:00:00.000Z",
+    "lastUpdated": "2026-09-10T00:00:00.000Z",
     "schemaVersion": 1,
     "profile": {
       "header": {
@@ -198139,7 +198384,7 @@
         "tagline": "The robotics foundation model company",
         "foundedYear": "2023",
         "hq": "Pittsburgh, PA, United States",
-        "employeeCount": "~150 (2026, est.)",
+        "employeeCount": "Not disclosed (LinkedIn ~102k followers)",
         "website": "https://www.skild.ai",
         "stage": "Late Stage VC (Series C, $14B+)"
       },
@@ -198157,7 +198402,7 @@
         },
         {
           "label": "Total Funding",
-          "value": "~$1.7-1.8B",
+          "value": "~$2.1B+ (incl. $1.4B Series C, Jan 2026)",
           "verified": true
         },
         {
@@ -198167,7 +198412,7 @@
         },
         {
           "label": "Revenue",
-          "value": "~$30M in first months of 2025",
+          "value": "~$30M in 2025; $100M ARR run-rate (Sep 2026); 60+ paying customers",
           "verified": true
         },
         {
@@ -198181,8 +198426,22 @@
           "verified": true
         }
       ],
-      "about": "Skild AI was founded in 2023 in Pittsburgh by Deepak Pathak and Abhinav Gupta, two of the most respected names in embodied AI research — both Carnegie Mellon professors and former Meta AI research leads whose prior work (including path to the 'Grounded Decoding' and world-model research lineages) shaped the field. Their founding bet: the next big AI platform isn't a robot company, it's a foundation model that works across all robots — the 'Android moment' for robotics, where hardware commoditizes and the model layer captures the value.\\n\\nThe company built the Skild Brain, an omni-bodied foundation model trained on massive, diverse robot data to control any robot for any task — manipulation, locomotion, and beyond — without robot-specific retraining. The approach attracted record capital: a $14.5M seed co-led by Lightspeed and Sequoia (2023), a $300M Series A in July 2024 (Lightspeed, Coatue, SoftBank, and Bezos Expeditions), and a $1.4B Series C announced in January 2026, led by SoftBank with NVIDIA participation, valuing the company at $14B+ — roughly tripling its valuation, and one of the largest rounds in robotics history.\\n\\nThe commercial traction backed the hype: Skild says it grew from zero to about $30 million in revenue 'in just a few months' in 2025 and is 'growing exponentially,' with deployments across warehouses, factories, and homes, and partnerships across the robotics ecosystem. With ~$1.7-1.8B raised, SoftBank and NVIDIA backing, and a platform strategy that touches every robot maker, Skild AI is the leading bet that a single 'brain' will power the physical-AI era.",
+      "about": "Skild AI was founded in 2023 in Pittsburgh by Deepak Pathak and Abhinav Gupta, two of the most respected names in embodied AI research — both Carnegie Mellon professors and former Meta AI research leads whose prior work (including path to the 'Grounded Decoding' and world-model research lineages) shaped the field. Their founding bet: the next big AI platform isn't a robot company, it's a foundation model that works across all robots — the 'Android moment' for robotics, where hardware commoditizes and the model layer captures the value.\\n\\nThe company built the Skild Brain, an omni-bodied foundation model trained on massive, diverse robot data to control any robot for any task — manipulation, locomotion, and beyond — without robot-specific retraining. The approach attracted record capital: a $14.5M seed co-led by Lightspeed and Sequoia (2023), a $300M Series A in July 2024 (Lightspeed, Coatue, SoftBank, and Bezos Expeditions), and a $1.4B Series C announced in January 2026, led by SoftBank with NVIDIA participation, valuing the company at $14B+ — roughly tripling its valuation, and one of the largest rounds in robotics history.\\n\\nThe commercial traction backed the hype: Skild says it grew from zero to about $30 million in revenue 'in just a few months' in 2025 and is 'growing exponentially,' with deployments across warehouses, factories, and homes, and partnerships across the robotics ecosystem. With ~$2.1B+ raised, SoftBank and NVIDIA backing, and a platform strategy that touches every robot maker, Skild AI is the leading bet that a single 'brain' will power the physical-AI era.\n\nBy September 2026 Skild had crossed a $100M annualized revenue run-rate within ten months of its first commercial deployment, with 60+ paying customers across warehouses, factories, data centers, food preparation, and security/inspection; mobility accounts for ~10% of revenue and its Fetch-solutions business ~4%. Marquee deployments include NVIDIA and Foxconn's Blackwell GPU server-assembly lines in Houston, Sumitomo Wiring Systems (using the S1 model for wire-harness manufacturing), and Mitsui & Co. partnerships spanning general-purpose robots and commercial kitchens. The company acquired Zebra Technologies' robotics division (formerly Fetch Robotics) in April 2026, opened its first non-US office in Bengaluru in February 2026, and launched the S1 flagship model in August 2026.",
       "latestSignal": [
+        {
+          "headline": "Skild crosses $100M ARR within ten months",
+          "abstract": "Founders Pathak and Gupta announce a $100M annualized revenue run-rate since first commercial deployment, across 60+ paying customers in warehouses, factories, data centers, food prep, and security/inspection.",
+          "publisher": "Skild AI Blog / Bloomberg",
+          "date": "2026-09-09",
+          "url": "https://www.skild.ai/blogs/skild-crosses-100m-arr"
+        },
+        {
+          "headline": "Introducing S1: In-Context Learning for Robotics",
+          "abstract": "Skild's flagship foundation model learns a task from a single video demonstration with no weight updates or task post-training — built from the ground up as an in-context learner.",
+          "publisher": "Skild AI Blog",
+          "date": "2026-08-18",
+          "url": "https://www.skild.ai/blogs/s1"
+        },
         {
           "headline": "Skild AI Raises $1.4B, Now Valued Over $14B",
           "abstract": "The raise brings total funding to over $1.8B; Skild Brain is positioned as the industry's first unified robotics foundation model.",
@@ -198223,6 +198482,14 @@
           "sourceUrl": "https://sacra.com/c/skild-ai/"
         },
         {
+          "date": "2025-04-01",
+          "roundType": "Series B",
+          "amount": "~$500M (reported; Crunchbase lists $135M - discrepancy)",
+          "leadInvestors": "SoftBank (reported lead); NVIDIA participated",
+          "valuationAtRound": "~$4.5B (reported)",
+          "sourceUrl": "https://sacra.com/c/skild-ai/"
+        },
+        {
           "date": "2026-01-14",
           "roundType": "Series C",
           "amount": "$1.4B",
@@ -198238,6 +198505,11 @@
           "date": "2024-07-01"
         },
         {
+          "round": "Series B",
+          "valuation": "~$4.5B (reported)",
+          "date": "2025-04"
+        },
+        {
           "round": "Series C",
           "valuation": "$14B+",
           "date": "2026-01-14"
@@ -198247,12 +198519,12 @@
         "grossMargin": "—",
         "ltvCac": "—",
         "paybackPeriod": "—",
-        "arr": "~$30M revenue in first months of 2025, growing exponentially (company-reported)"
+        "arr": "~$30M 2025 revenue; $100M ARR run-rate (Sep 2026); 60+ paying customers"
       },
       "revenueStatus": {
-        "text": "Skild AI reports it grew from zero to about $30M in revenue 'in just a few months' in 2025 and is 'growing exponentially,' with deployments across warehouses, factories, and homes (Crunchbase News, January 2026).",
+        "text": "Skild AI reports it grew from zero to about $30M in revenue 'in just a few months' in 2025 and is 'growing exponentially,' with deployments across warehouses, factories, and homes (Crunchbase News, January 2026). By September 2026, Skild reported crossing a $100M annualized revenue run-rate within ten months of first commercial deployment (60+ paying customers: warehouses, factories, data centers, food prep, security/inspection; mobility ~10% of revenue; Fetch solutions ~4%).",
         "sourced": true,
-        "source": "https://news.crunchbase.com/venture/robotics-startup-skild-ai-triples-valuation/"
+        "source": "https://www.skild.ai/blogs/skild-crosses-100m-arr"
       },
       "capTableSummary": [
         {
@@ -198402,6 +198674,19 @@
       "notableAngels": [],
       "products": [
         {
+          "name": "S1 (In-Context Learning Model)",
+          "description": "Skild's flagship foundation model that learns new tasks from a single video demonstration, with no weight updates.",
+          "category": "model",
+          "deploymentStatus": "generally available (Aug 2026)",
+          "longDescription": "Announced Aug 18, 2026: S1 is built from the ground up as an in-context learner — show it a single video and it performs the task across the robot it is deployed on. Applied commercially with Sumitomo Wiring Systems in wire-harness manufacturing.",
+          "keySpecs": "In-context learning from a single video; no task post-training",
+          "knownCustomers": [
+            "Sumitomo Wiring Systems",
+            "Warehouse and factory operators"
+          ],
+          "differentiators": "Learns new tasks on the fly rather than requiring task-specific fine-tuning"
+        },
+        {
           "name": "Skild Brain (Robotics Foundation Model)",
           "description": "A unified model that controls any robot for any task",
           "category": "model",
@@ -198491,6 +198776,14 @@
           "keySpecs": "Any robot, any task; manipulation + locomotion; data-scale advantage",
           "differentiators": "Leading bet on the 'Android of robotics' platform layer",
           "plainEnglishExplanation": "A single AI brain that any robot maker can install, learned from the collective experience of many robots."
+        },
+        {
+          "name": "S1 In-Context Learning",
+          "description": "Foundation-model approach that exposes new task capability from a single demonstration video.",
+          "category": "Foundation Model",
+          "keySpecs": "Single-video in-context learning",
+          "differentiators": "Deployment-speed advantage over task fine-tuning",
+          "plainEnglishExplanation": "The model watches one demo and immediately does the job."
         }
       ],
       "coreIP": {
@@ -198503,9 +198796,10 @@
         ],
         "keyClaims": [
           "$1.4B Series C at $14B+ valuation (Jan 2026)",
-          "~$1.7-1.8B total funding",
+          "~$2.1B+ total funding (Series B Apr 2025; Series C Jan 2026)",
           "~$30M revenue in first months of 2025, growing exponentially",
-          "SoftBank-led with NVIDIA participation"
+          "SoftBank-led with NVIDIA participation",
+          "$100M ARR within 10 months (Sep 2026); 60+ paying customers"
         ]
       },
       "differentiationFlags": {
@@ -198515,10 +198809,12 @@
           "Data-scale approach to robot learning"
         ],
         "commerciallyPositioned": [
-          "~$1.8B raised — among the most-funded physical-AI companies",
+          "~$2.1B raised — among the most-funded physical-AI companies",
           "SoftBank and NVIDIA backing",
           "Proven deployments and early revenue",
-          "Platform strategy touching every robot maker"
+          "Platform strategy touching every robot maker",
+          "$100M ARR within 10 months of commercialization",
+          "60+ paying customers across warehouses, factories, data centers, and food prep"
         ]
       },
       "marketSize": {
@@ -198701,6 +198997,14 @@
             "consumer robots",
             "general capability"
           ]
+        },
+        {
+          "segment": "Data Center Operators",
+          "tags": [
+            "server assembly",
+            "NVIDIA/Foxconn",
+            "inspection"
+          ]
         }
       ],
       "distributionChannels": [
@@ -198751,6 +199055,31 @@
           "partner": "Robot Hardware Ecosystem",
           "type": "Commercial",
           "description": "Hardware-agnostic deployments and partnerships"
+        },
+        {
+          "partner": "NVIDIA + Foxconn",
+          "type": "Deployment",
+          "description": "Blackwell GPU server-assembly lines in Houston, TX (NVIDIA case study, Mar 2026)"
+        },
+        {
+          "partner": "ABB Robotics, Universal Robots / MiR, NVIDIA",
+          "type": "Strategic",
+          "description": "\"Reindustrial Revolution\" partnership to deploy omni-bodied Skild Brain across industries (Mar 2026)"
+        },
+        {
+          "partner": "Sumitomo Wiring Systems",
+          "type": "Commercial",
+          "description": "S1 model for wire-harness manufacturing"
+        },
+        {
+          "partner": "Mitsui & Co.",
+          "type": "Commercial",
+          "description": "General-purpose robots and commercial kitchens (Japan)"
+        },
+        {
+          "partner": "Hewlett Packard Enterprise",
+          "type": "Strategic",
+          "description": "Data-center partnership"
         }
       ],
       "timeline": [
@@ -198788,9 +199117,84 @@
           "description": "Led by SoftBank with NVIDIA; total funding ~$1.8B; valuation tripled.",
           "sourceUrl": "https://www.businesswire.com/news/home/20260114335623/en/Skild-AI-Raises-%241.4B-Now-Valued-Over-%2414B",
           "category": "Funding"
+        },
+        {
+          "date": "2025-04",
+          "event": "Series B: ~$500M at ~$4.5B",
+          "description": "Reported SoftBank-led Series B (~$500M; size unofficial — Crunchbase lists $135M); NVIDIA participated; valuation ~tripled to ~$4.5B.",
+          "sourceUrl": "https://sacra.com/c/skild-ai/",
+          "category": "Funding"
+        },
+        {
+          "date": "2026-02-19",
+          "event": "Bengaluru office opens",
+          "description": "First office outside the US; global expansion.",
+          "sourceUrl": "https://www.skild.ai/blogs/bengaluru",
+          "category": "Milestone"
+        },
+        {
+          "date": "2026-03-19",
+          "event": "ABB / Universal Robots / NVIDIA partnership",
+          "description": "\"Reindustrial Revolution\": deploy omni-bodied Skild Brain across industries via ABB and Universal Robots/MiR.",
+          "sourceUrl": "https://www.skild.ai/blogs/reindustrial-revolution",
+          "category": "Partnership"
+        },
+        {
+          "date": "2026-04-15",
+          "event": "Acquires Zebra Technologies robotics arm",
+          "description": "Acquired the robotics division of Zebra Technologies (formerly Fetch Robotics) to deploy omni-bodied intelligence in warehouses.",
+          "sourceUrl": "https://www.skild.ai/blogs/skild-zebra",
+          "category": "Acquisition"
+        },
+        {
+          "date": "2026-08-18",
+          "event": "S1 model launches",
+          "description": "Flagship in-context learning model announced.",
+          "sourceUrl": "https://www.skild.ai/blogs/s1",
+          "category": "Product"
+        },
+        {
+          "date": "2026-09-09",
+          "event": "$100M ARR",
+          "description": "Company crosses $100M annualized revenue run-rate within ten months; 60+ paying customers.",
+          "sourceUrl": "https://www.skild.ai/blogs/skild-crosses-100m-arr",
+          "category": "Revenue"
         }
       ],
       "news": [
+        {
+          "headline": "Skild AI Hits $100 Million in Revenue Run-Rate",
+          "source": "Bloomberg / Skild AI Blog",
+          "date": "2026-09-09",
+          "summary": "Skild crosses $100M ARR within ten months of first commercial deployment, with 60+ paying customers across warehouses, factories, data centers, food prep, and security/inspection.",
+          "url": "https://www.skild.ai/blogs/skild-crosses-100m-arr",
+          "categories": [
+            "Revenue"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Skild AI Acquires Zebra Technologies' Robotics Arm",
+          "source": "Skild AI Blog",
+          "date": "2026-04-15",
+          "summary": "Acquires the robotics division of Zebra Technologies (formerly Fetch Robotics) for warehouse omni-bodied intelligence.",
+          "url": "https://www.skild.ai/blogs/skild-zebra",
+          "categories": [
+            "Acquisition"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "The Reindustrial Revolution: ABB, Universal Robots, NVIDIA partnership",
+          "source": "Skild AI Blog",
+          "date": "2026-03-19",
+          "summary": "Partnership to deploy the omni-bodied Skild Brain across industrial sectors.",
+          "url": "https://www.skild.ai/blogs/reindustrial-revolution",
+          "categories": [
+            "Partnership"
+          ],
+          "isUnverified": false
+        },
         {
           "headline": "Skild AI Raises $1.4B, Now Valued Over $14B",
           "source": "Business Wire",
@@ -198865,10 +199269,54 @@
           "url": "https://www.fobi.com/robotics/companies/skild-ai",
           "dateAccessed": "2026-09-08",
           "verified": true
+        },
+        {
+          "claim": "$100M ARR within ten months; 60+ paying customers; segment mix (Sep 2026)",
+          "sourceName": "Skild AI Blog",
+          "url": "https://www.skild.ai/blogs/skild-crosses-100m-arr",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "S1 in-context learning model (Aug 2026); Sumitomo Wiring Systems deployment",
+          "sourceName": "Skild AI Blog",
+          "url": "https://www.skild.ai/blogs/s1",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "NVIDIA + Foxconn Houston Blackwell server-assembly deployment",
+          "sourceName": "NVIDIA case study / Technical.ly",
+          "url": "https://www.skild.ai/blogs/skild-crosses-100m-arr",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "Zebra Technologies robotics division acquisition (Apr 2026); ABB/UR/NVIDIA partnership (Mar 2026); Bengaluru office (Feb 2026)",
+          "sourceName": "Skild AI Blog",
+          "url": "https://www.skild.ai/blogs/skild-zebra",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "Series B ~$500M at ~$4.5B (Apr 2025, reported); Crunchbase discrepancy",
+          "sourceName": "Sacra / Crunchbase",
+          "url": "https://sacra.com/c/skild-ai/",
+          "dateAccessed": "2026-09-10",
+          "verified": true
         }
       ],
       "jobs": "https://www.skild.ai/careers"
-    }
+    },
+    "similarStartupIds": [
+      "figure-ai",
+      "physical-intelligence",
+      "applied-intuition",
+      "apptronik",
+      "nuro"
+    ],
+    "createdBy": "write-pipeline",
+    "creatorEmail": "pipeline@system"
   },
   {
     "id": "openevidence",
@@ -252490,6 +252938,820 @@
       "weights-and-biases",
       "pinecone",
       "cerebras"
+    ],
+    "createdBy": "write-pipeline",
+    "creatorEmail": "pipeline@system"
+  },
+  {
+    "id": "instinct",
+    "name": "Instinct",
+    "industry": "AI Agents / Personal AI Assistant",
+    "schemaVersion": 1,
+    "tagline": "The viral personal AI assistant you text or call",
+    "elevatorPitch": "Instinct (operating as Spear Street Technology, Inc., founded by 23-year-old ex-Sierra researcher Noah Shinn) is the breakout consumer AI agent of 2026: an invite-only personal assistant you reach by text or phone call that runs a persistent cloud computer with your saved credentials to book travel, buy groceries, cancel subscriptions, and manage email. It raised ~$350M in under four months — including a $250M Series B co-led by Index and Benchmark at a $2.5B post-money valuation announced August 26, 2026 — and is positioning itself as the zero-interface 'digital chief of staff' for everyday life.",
+    "logoEmoji": "📱",
+    "websiteUrl": "https://instinct.com",
+    "foundedYear": "2025",
+    "location": "San Francisco, CA, United States",
+    "founders": [
+      "Noah Shinn"
+    ],
+    "lastUpdated": "2026-09-10T00:00:00.000Z",
+    "profile": {
+      "header": {
+        "logo": "📱",
+        "name": "Instinct",
+        "tagline": "The viral personal AI assistant you text or call",
+        "foundedYear": "2025",
+        "hq": "San Francisco, CA, United States",
+        "employeeCount": "Not disclosed (small team; ~5 per Tracxn 2025 snapshot)",
+        "website": "https://instinct.com",
+        "stage": "Series B at $2.5B (Aug 2026)"
+      },
+      "theTake": "Instinct — operating as Spear Street Technology and founded by 23-year-old ex-Sierra researcher Noah Shinn — is the viral consumer AI agent of 2026: an invite-only personal assistant you reach by text or phone call that runs a persistent cloud computer holding your saved credentials, so it can book trips, buy groceries, cancel subscriptions, and run email on its own. Its wedge is zero-setup delegability, framed by investors as 'OpenClaw for normal people.' Funding is the headline: ~$350M total and a $2.5B post-money Series B co-led by Index Ventures and Benchmark on August 26, 2026 — roughly 5x its Series A mark weeks earlier, one of the fastest private-market re-ratings of the year. The risk is equally documented in its own launch week: broad device and account permissions, training on user materials by default (with a Vault carve-out), autonomous actions users did not request, and prompt-injection demonstrations — prompting a same-day terms rewrite and restricted autonomous operations. It is still free and invite-only, with no revenue, revenue model, or GA date disclosed.",
+      "quickStats": [
+        {
+          "label": "Latest Valuation",
+          "value": "$2.5B post-money (Series B, Aug 26 2026)",
+          "verified": true
+        },
+        {
+          "label": "Last Round",
+          "value": "$250M Series B, Index Ventures + Benchmark (co-leads)",
+          "verified": true
+        },
+        {
+          "label": "Total Funding",
+          "value": "~$350M (seed + $75M A + $250M B)",
+          "verified": true
+        },
+        {
+          "label": "Valuation Trajectory",
+          "value": "~$50-100M seed -> >$500M A -> $2.5B in ~4 months",
+          "verified": true
+        },
+        {
+          "label": "Flagship",
+          "value": "Instinct personal agent + Instinct Mail (agent email)",
+          "verified": true
+        },
+        {
+          "label": "Revenue",
+          "value": "None disclosed; free in private beta",
+          "verified": true
+        },
+        {
+          "label": "Avail/work",
+          "value": "Invite-only; waitlist at instinct.co",
+          "verified": true
+        }
+      ],
+      "about": "Instinct is the d/b/a of Spear Street Technology, Inc., a San Francisco company founded by Noah Shinn (23), a Northeastern University CS undergrad who dropped out in 2023 after co-authoring research in MIT's computational photochemistry group, then joined Sierra — Bret Taylor's enterprise AI-agent company — as one of its first employees and a research scientist. Shinn left Sierra in 2025 and built what reporters frame as an AI assistant 'founded last year' (2025); the California corporation was registered in April 2026. The product is a personal assistant you text or call (iMessage, WhatsApp, SMS, or phone) with no new interface to learn. Behind the chat sits a persistent per-user cloud computer with browser access and cached credentials; with user permission it can see screen contents, keyboard/cursor activity, ambient audio, and location. It connects to Google Workspace (Gmail, Calendar, Drive, Docs, Sheets, Tasks) via official APIs, and for services without APIs it reads screens, clicks, and fills forms. Payments go through Stripe and logins are secured via a 1Password integration. Instinct Mail (Sept 8, 2026) gives each agent its own email address and identity so it can create accounts, contact businesses, and follow up; a 'Vault' stores sensitive materials excluded from AI training. Under the hood, a proprietary 'core model' is trained for personal-life nuance on top of third-party LLMs, with the founder's research — Reflexion (NeurIPS 2023) on self-correcting agents and τ-bench (ICLR 2025) on agent reliability — widely cited as the intellectual foundation. The Terms of Service (revised Aug 26, 2026) allow use of 'Materials' for model training by default with a go-forward opt-out, and appoint Instinct as the user's agent to enter binding commitments; the original 'perpetual and irrevocable' license clause was removed in the same-day revision after the privacy backlash.",
+      "latestSignal": [
+        {
+          "headline": "Instinct raises $350M at a $2.5B valuation",
+          "abstract": "A $250M Series B co-led by Index Ventures and Benchmark, announced via WSJ on Aug 26, caps a ~4-month funding sprint (seed to ~$500M Series A led by Kleiner Perkins to $2.5B). Terms of Service and Privacy Policy were revised the same day after a privacy backlash.",
+          "publisher": "TechCrunch / WSJ",
+          "date": "2026-08-26",
+          "url": "https://techcrunch.com/2026/08/26/viral-ai-startup-instinct-has-raised-350-million-at-a-2-5-billion-valuation/"
+        },
+        {
+          "headline": "Instinct gets its own email address",
+          "abstract": "Instinct Mail (Sept 8, 2026) gives each agent a dedicated email identity to create accounts, contact businesses, join group threads, and run follow-ups; announced alongside 1Password, location-sharing, and Stripe payments.",
+          "publisher": "TechCrunch",
+          "date": "2026-09-09",
+          "url": "https://techcrunch.com/2026/09/09/viral-ai-assistant-instinct-now-has-its-own-email-address/"
+        },
+        {
+          "headline": "Instinct's powerful AI assistant raises privacy and security concerns",
+          "abstract": "TechCrunch documented broad device and account permissions, default training on user materials, an unapproved email, retained inbox data after disconnect, and a demonstrated prompt-injection — triggering a same-day ToS/Privacy rewrite and restricted autonomous operations.",
+          "publisher": "TechCrunch",
+          "date": "2026-08-24",
+          "url": "https://techcrunch.com/2026/08/24/instincts-powerful-ai-assistant-is-raising-privacy-and-security-concerns/"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2026-04",
+          "roundType": "Seed / Early",
+          "amount": "~$25M (pre-Series-A total ~$100M incl. Series A)",
+          "leadInvestors": "Conviction (Sarah Guo), Greenoaks (Neil Mehta)",
+          "valuationAtRound": "~$50M (WSJ-reported; Forbes suggests >$100M - contested)",
+          "sourceUrl": "https://sacra.com/c/instinct/"
+        },
+        {
+          "date": "2026-08-01",
+          "roundType": "Series A",
+          "amount": "$75M",
+          "leadInvestors": "Kleiner Perkins (Mamoon Hamid)",
+          "valuationAtRound": ">$500M (reported $500M)",
+          "sourceUrl": "https://techcrunch.com/2026/08/26/viral-ai-startup-instinct-has-raised-350-million-at-a-2-5-billion-valuation/"
+        },
+        {
+          "date": "2026-08-26",
+          "roundType": "Series B",
+          "amount": "$250M",
+          "leadInvestors": "Index Ventures + Benchmark (co-leads)",
+          "valuationAtRound": "$2.5B post-money",
+          "sourceUrl": "https://techcrunch.com/2026/08/26/viral-ai-startup-instinct-has-raised-350-million-at-a-2-5-billion-valuation/"
+        }
+      ],
+      "valuationHistory": [
+        {
+          "round": "Seed / Early",
+          "valuation": "~$50M (WSJ-reported; Forbes >$100M - contested)",
+          "date": "2026-04"
+        },
+        {
+          "round": "Series A",
+          "valuation": ">$500M",
+          "date": "2026-08"
+        },
+        {
+          "round": "Series B",
+          "valuation": "$2.5B post-money",
+          "date": "2026-08-26"
+        }
+      ],
+      "keyFinancialMetrics": {
+        "grossMargin": "Not applicable (pre-revenue)",
+        "ltvCac": "Not disclosed",
+        "paybackPeriod": "Not disclosed",
+        "arr": "None disclosed - free during private beta"
+      },
+      "revenueStatus": {
+        "text": "No revenue disclosed; product is free in private beta with no published pricing as of Sept 10, 2026. Founder-reported (unverified, via The AI Corner newsletter): users who buy through Instinct spend over $1,300/month on average. Rumored $200-500/mo subscription pricing is unverified and not on the official site.",
+        "sourced": true,
+        "source": "https://sacra.com/c/instinct/"
+      },
+      "capTableSummary": [
+        {
+          "investor": "Conviction (Sarah Guo)",
+          "tier": "Lead",
+          "notes": "Led seed round; partner Pranav Reddy also named"
+        },
+        {
+          "investor": "Greenoaks (Neil Mehta)",
+          "tier": "Lead",
+          "notes": "Seed-round co-participant"
+        },
+        {
+          "investor": "Kleiner Perkins",
+          "tier": "Lead",
+          "notes": "Led $75M Series A (partner Mamoon Hamid)"
+        },
+        {
+          "investor": "Index Ventures",
+          "tier": "Lead",
+          "notes": "Co-led $250M Series B"
+        },
+        {
+          "investor": "Benchmark",
+          "tier": "Lead",
+          "notes": "Co-led $250M Series B"
+        },
+        {
+          "investor": "Noah Shinn",
+          "tier": "Founder",
+          "notes": "Founder & CEO"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Conviction",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Seed"
+          ],
+          "totalEstimatedCheck": "Undisclosed",
+          "fundStageFocus": "Early",
+          "profileUrl": "https://conviction.com"
+        },
+        {
+          "firmName": "Greenoaks",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Seed"
+          ],
+          "totalEstimatedCheck": "Undisclosed",
+          "fundStageFocus": "Growth",
+          "profileUrl": "https://www.greenoaks.com"
+        },
+        {
+          "firmName": "Kleiner Perkins",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series A"
+          ],
+          "totalEstimatedCheck": "Lead investor ($75M round)",
+          "fundStageFocus": "Multi-stage",
+          "profileUrl": "https://www.kleinerperkins.com"
+        },
+        {
+          "firmName": "Index Ventures",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series B"
+          ],
+          "totalEstimatedCheck": "Co-lead ($250M round)",
+          "fundStageFocus": "Growth",
+          "profileUrl": "https://www.indexventures.com"
+        },
+        {
+          "firmName": "Benchmark",
+          "tier": "lead",
+          "roundsParticipated": [
+            "Series B"
+          ],
+          "totalEstimatedCheck": "Co-lead ($250M round)",
+          "fundStageFocus": "Multi-stage",
+          "profileUrl": "https://www.benchmark.com"
+        }
+      ],
+      "roundByRound": [
+        {
+          "round": "Seed (2026)",
+          "investors": [
+            {
+              "name": "Conviction",
+              "role": "Lead"
+            },
+            {
+              "name": "Greenoaks",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series A (2026)",
+          "investors": [
+            {
+              "name": "Kleiner Perkins",
+              "role": "Lead"
+            }
+          ]
+        },
+        {
+          "round": "Series B (2026)",
+          "investors": [
+            {
+              "name": "Index Ventures",
+              "role": "Co-Lead"
+            },
+            {
+              "name": "Benchmark",
+              "role": "Co-Lead"
+            }
+          ]
+        }
+      ],
+      "notableAngels": [
+        {
+          "name": "Scott Belsky",
+          "background": "Adobe CPO / entrepreneur; listed on Crunchbase for the Series A (unverified)",
+          "linkedInUrl": ""
+        }
+      ],
+      "products": [
+        {
+          "name": "Instinct (personal AI assistant)",
+          "description": "Zero-interface personal assistant reached by text or phone call that operates a persistent cloud computer.",
+          "category": "consumer software",
+          "deploymentStatus": "invite-only private beta",
+          "longDescription": "A personal 'digital chief of staff' you text or call in iMessage, WhatsApp, SMS, or over the phone. It keeps working between messages on a persistent per-user cloud computer with browser access and cached credentials, and can book travel, buy groceries, cancel subscriptions, manage email, and complete real-world tasks on its own. Free and invite-only while the company scales compute.",
+          "keySpecs": "iMessage / WhatsApp / SMS / phone; persistent cloud computer; cached credentials; proactive follow-ups",
+          "knownCustomers": [
+            "Founders, investors, and executives (invite-only beta)"
+          ],
+          "differentiators": "No new interface; broad real-world action scope; proactive behavior"
+        },
+        {
+          "name": "Instinct Mail",
+          "description": "Each agent gets its own email address and identity to create accounts, contact businesses, and run follow-ups.",
+          "category": "consumer software",
+          "deploymentStatus": "generally available (Sept 2026)",
+          "longDescription": "Announced Sept 8, 2026 at mail.instinct.com: your agent holds its own email identity, joins group threads, and drives follow-ups end-to-end, extending autonomy beyond chat.",
+          "keySpecs": "Dedicated agent email identity; account creation; thread participation",
+          "knownCustomers": [
+            "Instinct beta users"
+          ],
+          "differentiators": "Agent-owned identity rather than a chatbot bolted onto your inbox"
+        },
+        {
+          "name": "Vault",
+          "description": "Sensitive materials storage excluded from AI training.",
+          "category": "security",
+          "deploymentStatus": "generally available",
+          "longDescription": "A no-train zone for sensitive documents and data, documented in the Terms of Service, alongside go-forward training opt-outs at app.instinct.com/settings.",
+          "keySpecs": "Excluded from model training unconditionally",
+          "knownCustomers": [
+            "Instinct beta users"
+          ],
+          "differentiators": "Privacy carve-out in a product that trains on user materials by default"
+        }
+      ],
+      "pricingModel": "Free during private beta; no public pricing as of Sept 10, 2026. Terms of Service contemplate paid services but set no prices; rumored $200-500/mo subscription (Spinnable, industry reports) is unverified. Analysts (Sacra) see a likely subscription + usage-tier model given heavy per-task inference costs; advertising is contemplated in the privacy notice but not monetized.",
+      "integrationEcosystem": [
+        "Google Workspace (Gmail, Calendar, Drive, Docs, Sheets, Slides, Tasks via official APIs)",
+        "Stripe (payments for bookings and purchases)",
+        "1Password (credential-safe logins)",
+        "iMessage / WhatsApp / SMS / phone calls",
+        "Browser access (screen reading, clicking, form-filling for API-less services)",
+        "Location services and sharing"
+      ],
+      "techStack": [
+        {
+          "category": "Models",
+          "technologies": [
+            "Proprietary 'core model' for personal-life nuance",
+            "Third-party large language models (per ToS)",
+            "Reflexion / τ-bench reliability lineage"
+          ],
+          "plainEnglishExplanation": "A mix of its own personalized model and external frontier LLMs, trained for reliable autonomous follow-through"
+        },
+        {
+          "category": "Agents / Infrastructure",
+          "technologies": [
+            "Persistent per-user cloud computer",
+            "Browser automation (screen, click, form-fill)",
+            "Cached credential access",
+            "Proactive follow-up loops"
+          ],
+          "plainEnglishExplanation": "A durable, device-like environment where the agent keeps working even when you are away"
+        },
+        {
+          "category": "Identity & Security",
+          "technologies": [
+            "1Password integration",
+            "Vault (no-train zone)",
+            "Agent email identity (Instinct Mail)",
+            "Stripe payments"
+          ],
+          "plainEnglishExplanation": "The plumbing that lets the agent act as you across accounts without seeing your raw credentials"
+        }
+      ],
+      "proprietaryTech": [
+        {
+          "name": "Persistent Cloud Computer",
+          "description": "A per-user cloud environment with browser access and cached credentials where the agent operates continuously.",
+          "category": "Agent Infrastructure",
+          "keySpecs": "Persistent sessions; browser + credentials; proactive operation",
+          "differentiators": "The agent works between messages, unlike stateless chatbots",
+          "plainEnglishExplanation": "Each user gets their own always-on computer for the AI to drive"
+        },
+        {
+          "name": "Reliability Layer (Reflexion + τ-bench)",
+          "description": "Founder-authored research on self-correcting agents (Reflexion, NeurIPS 2023) and agent-tool-user reliability benchmarking (τ-bench, ICLR 2025).",
+          "category": "Research",
+          "keySpecs": "Reflexion ~7,700 scholarly citations; τ-bench ICLR 2025",
+          "differentiators": "First-principles reliability engineering rather than prompt heuristics",
+          "plainEnglishExplanation": "The science of making an agent notice its own mistakes and correct course"
+        },
+        {
+          "name": "Core Personal-Life Model",
+          "description": "A proprietary 'core model' trained for the texture of everyday life, layered on third-party LLMs.",
+          "category": "Models",
+          "keySpecs": "Personal-life nuance; vendor mix undisclosed",
+          "differentiators": "Tuned for everyday delegation, not just chat",
+          "plainEnglishExplanation": "A model specialized in the mundane-but-many decisions of running a life"
+        }
+      ],
+      "coreIP": {
+        "patents": [],
+        "proprietarySystems": [
+          "Persistent cloud-computer orchestration",
+          "Credential / identity layer (1Password, Vault)",
+          "Agent email identity (Instinct Mail)",
+          "Proactive reliability loops"
+        ],
+        "keyClaims": [
+          "Reflexion (NeurIPS 2023)",
+          "τ-bench (ICLR 2025)",
+          "~$350M raised; $2.5B Series B in 4 months",
+          "Zero-interface usage via text/call"
+        ]
+      },
+      "differentiationFlags": {
+        "technicallyNovel": [
+          "Persistent cloud computer that operates on your behalf between messages",
+          "Agent-owned email identity (Instinct Mail)",
+          "Research-origin reliability layer (Reflexion, τ-bench)"
+        ],
+        "commerciallyPositioned": [
+          "Positioned as 'OpenClaw for normal people' - zero setup",
+          "Viral distribution via high-status early users",
+          "~5x valuation re-rate in weeks",
+          "Invite-gated scarcity while scaling compute"
+        ]
+      },
+      "marketSize": {
+        "tam": "Personal AI assistant / digital chief-of-staff segment (multi-$B near-term; larger as agent economy expands)",
+        "sam": "Consumer subscription assistants and done-for-you services",
+        "som": "Not disclosed"
+      },
+      "marketDrivers": [
+        "Post-OpenClaw wave of 'AI that actually does things' (2026)",
+        "Rising consumer fatigue with app administration",
+        "Cheap frontier-model inference lowering per-task cost",
+        "Agent reliability research maturing (τ-bench measurement)",
+        "Record VC appetite for agent-platform bets (Higgsfield $5.4B, Ricursive $4B, Parallel $2B in 2026)"
+      ],
+      "competitiveMatrix": [
+        {
+          "name": "ChatGPT (OpenAI)",
+          "type": "Direct Competitor",
+          "funding": "OpenAI (~$500B)",
+          "headcount": "4,500+",
+          "keyDifferentiator": "Computer use, sessions, personal memory; 'an AI agent for everything' messaging (Aug 2026)",
+          "moatSummary": "Frontier model + massive distribution"
+        },
+        {
+          "name": "Google Gemini Spark",
+          "type": "Direct Competitor",
+          "funding": "Alphabet",
+          "headcount": "180,000+",
+          "keyDifferentiator": "Persistent actions across Gmail/Calendar/Maps + commerce (Ticketmaster, OpenTable); 1B+ MAU",
+          "moatSummary": "OS-level default access to your data"
+        },
+        {
+          "name": "OpenClaw",
+          "type": "Direct Competitor",
+          "funding": "Foundation (post-OpenAI move)",
+          "headcount": "Open source",
+          "keyDifferentiator": "Self-hosted open-source agent; the category's viral catalyst; founder joined OpenAI Feb 2026",
+          "moatSummary": "Community + extensibility, no setup cost for technical users"
+        },
+        {
+          "name": "Meta Muse",
+          "type": "Indirect Competitor",
+          "funding": "Meta",
+          "headcount": "Meta",
+          "keyDifferentiator": "Became the No. 2 US app (Sept 10, 2026)",
+          "moatSummary": "Social graph + consumer distribution"
+        },
+        {
+          "name": "Vellum",
+          "type": "Indirect Competitor",
+          "funding": "Open source",
+          "headcount": "Small",
+          "keyDifferentiator": "Permission-first open-source rival agent framework",
+          "moatSummary": "Trust-by-design positioning"
+        }
+      ],
+      "riskRegister": [
+        {
+          "category": "Privacy & Data Use",
+          "description": "Default training on user materials (opt-out only), broad screen/audio/location access; Vault is the carve-out",
+          "mitigation": "Aug 26 ToS/Privacy rewrite, go-forward opt-out, deletion tooling, Vault",
+          "severity": "High",
+          "confidence": "High"
+        },
+        {
+          "category": "Security",
+          "description": "Prompt-injection demonstrations and autonomous actions users did not request",
+          "mitigation": "Capped/revoked autonomous operations, 1Password credential model",
+          "severity": "High",
+          "confidence": "Medium"
+        },
+        {
+          "category": "Business Model Gap",
+          "description": "Free beta, no pricing, no revenue, no GA date",
+          "mitigation": "Stripe payments live, paid services contemplated in ToS",
+          "severity": "Medium",
+          "confidence": "High"
+        },
+        {
+          "category": "Valuation Whiplash",
+          "description": "~$50-100M to $2.5B in ~4 months prices a breakout outcome",
+          "mitigation": "Demand exceeding compute capacity; invite-gated distribution",
+          "severity": "Medium",
+          "confidence": "High"
+        },
+        {
+          "category": "Regulatory / Consumer Protection",
+          "description": "EU AI Act transparency (enforced Aug 2026), California consumer-law notices, ToS appoints Instinct as user's agent for binding commitments",
+          "mitigation": "Standard consumer-notice clauses; arbitration/class-action waiver",
+          "severity": "Medium",
+          "confidence": "Low"
+        }
+      ],
+      "regulatoryEnvironment": {
+        "relevantLaws": [
+          "EU AI Act transparency obligations (enforcement began Aug 2, 2026)",
+          "California Civil Code §1789.3 consumer notice",
+          "ToS agency provisions (Instinct enters binding agreements on user's behalf)",
+          "CFAA / consumer-protection exposure (contextual)"
+        ],
+        "oversightBodies": [
+          "EU AI Office",
+          "FTC / state attorneys general (potential)",
+          "California authorities"
+        ],
+        "pendingLegislation": [
+          "Agent transparency frameworks (fluid)"
+        ],
+        "notes": "No regulatory enforcement action against Instinct reported as of Sept 10, 2026; concerns are commercial/public. Google API terms constrain use of Google Workspace data (no training, no ad-sale), per its privacy policy carve-out. Founder told WSJ the company is 'taking the security concerns seriously.'"
+      },
+      "leadership": [
+        {
+          "name": "Noah Shinn",
+          "title": "Founder & CEO",
+          "initials": "NS",
+          "background": "23; ex-Sierra research scientist; Northeastern University (dropped out 2023, did ML research at MIT); first author of Reflexion (NeurIPS 2023) and τ-bench (ICLR 2025)",
+          "linkedInUrl": ""
+        },
+        {
+          "name": "Luca Borletti",
+          "title": "Early team member (apparent)",
+          "initials": "LB",
+          "background": "CMU CS grad; browser-agent engineering focus; TechCrunch notes the agent 'identifies Luca Borletti, also formerly of Sierra' (affiliation unconfirmed)",
+          "linkedInUrl": "https://www.linkedin.com/in/lucaborletti"
+        }
+      ],
+      "boardOfDirectors": [
+        {
+          "name": "Noah Shinn",
+          "title": "Founder & CEO",
+          "affiliation": "Instinct (Spear Street Technology)",
+          "isInvestorSeat": false
+        }
+      ],
+      "keyHiresDepartures": {
+        "notableHires": [
+          {
+            "name": "Luca Borletti",
+            "title": "Early team member (browser/agent engineering)",
+            "date": "2026",
+            "previousCompany": "Unconfirmed (Sierra per TechCrunch)"
+          }
+        ],
+        "notableDepartures": []
+      },
+      "orgSizeByFunction": [
+        {
+          "function": "Engineering / Agents",
+          "percentage": "~50% (est.)"
+        },
+        {
+          "function": "Research / Modeling",
+          "percentage": "~25% (est.)"
+        },
+        {
+          "function": "Product / Design",
+          "percentage": "~15% (est.)"
+        },
+        {
+          "function": "Ops / G&A",
+          "percentage": "~10% (est.)"
+        }
+      ],
+      "gtmMotion": "Invite-led B2C: distribution through viral word-of-mouth from high-status early users (founders, VCs, operators) on X, plus SMS/phone referral and a waitlist at instinct.co; the stated access constraint is compute, not demand. Free during beta; future monetization undecided (subscription and/or advertising contemplated; transactional/affiliate revenue flagged by analysts as plausible but reputationally risky).",
+      "targetCustomerSegments": [
+        {
+          "segment": "Founders, Investors & Executives",
+          "tags": [
+            "consumer",
+            "concierge",
+            "time-starved"
+          ]
+        },
+        {
+          "segment": "Affluent Prosumers",
+          "tags": [
+            "subscription",
+            "delegation"
+          ]
+        },
+        {
+          "segment": "Mainstream Consumers (aspirational)",
+          "tags": [
+            "general autonomy",
+            "everyday tasks"
+          ]
+        }
+      ],
+      "distributionChannels": [
+        "X / social virality and word-of-mouth",
+        "Waitlist + member invites (instinct.co)",
+        "iMessage / WhatsApp / SMS / phone",
+        "Agent email identity (Instinct Mail)"
+      ],
+      "salesCycleSignal": {
+        "estimatedCycleLength": "Self-serve (minutes)",
+        "dealSizeRange": "$0 (free beta); rumored $200-500/mo subscriptions (unverified)"
+      },
+      "knownCustomers": [
+        {
+          "name": "No public enterprise customers",
+          "description": "Free invite-only beta; founders and VCs (e.g., Jesse Middleton, Sarah Guo) are vocal early testers, not paying customers",
+          "isPublic": false
+        }
+      ],
+      "partnershipEcosystem": [
+        {
+          "partner": "Stripe",
+          "type": "Payments",
+          "description": "Payments for bookings, purchases, and subscriptions (Aug 2026)"
+        },
+        {
+          "partner": "1Password",
+          "type": "Security",
+          "description": "Credential-safe logins so the agent acts without seeing raw passwords (Sept 2026)"
+        },
+        {
+          "partner": "Google Workspace",
+          "type": "Product",
+          "description": "Gmail, Calendar, Drive, Docs, Sheets, Slides, Tasks via official APIs"
+        },
+        {
+          "partner": "iMessage / WhatsApp / SMS / carrier",
+          "type": "Distribution",
+          "description": "Messaging and phone-call interfaces as the product surface"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2023",
+          "event": "Reflexion published (NeurIPS)",
+          "description": "Shinn first-authors Reflexion, the self-correcting-agent framework later used by major labs.",
+          "sourceUrl": "https://arxiv.org/abs/2303.11366",
+          "category": "Research"
+        },
+        {
+          "date": "2024",
+          "event": "Joins Sierra; τ-bench (ICLR 2025)",
+          "description": "Research scientist among Sierra's first employees; co-authors the τ-bench agent-reliability benchmark.",
+          "sourceUrl": "https://arxiv.org/abs/2406.12045",
+          "category": "Research"
+        },
+        {
+          "date": "2025",
+          "event": "Founding (Spear Street Technology)",
+          "description": "Shinn leaves Sierra and begins building the assistant (reporters frame it as 'founded last year').",
+          "sourceUrl": "",
+          "category": "Founding"
+        },
+        {
+          "date": "2026-02",
+          "event": "Private beta begins",
+          "description": "Invite-only testing begins; product is free.",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2026-04",
+          "event": "Incorporation + seed",
+          "description": "Spear Street Technology, Inc. registered in California; seed from Conviction and Greenoaks.",
+          "sourceUrl": "https://sacra.com/c/instinct/",
+          "category": "Funding"
+        },
+        {
+          "date": "2026-08",
+          "event": "$75M Series A",
+          "description": "Led by Kleiner Perkins at >$500M; valuation jumped fivefold within weeks.",
+          "sourceUrl": "https://techcrunch.com/2026/08/26/viral-ai-startup-instinct-has-raised-350-million-at-a-2-5-billion-valuation/",
+          "category": "Funding"
+        },
+        {
+          "date": "2026-08-20",
+          "event": "Vellum technical breakdown",
+          "description": "First public architecture write-up of the persistent cloud computer.",
+          "sourceUrl": "https://www.vellum.ai/blog/official-instinct-breakdown",
+          "category": "Product"
+        },
+        {
+          "date": "2026-08-26",
+          "event": "$250M Series B at $2.5B",
+          "description": "Co-led by Index Ventures and Benchmark; ToS and Privacy Policy revised the same day after privacy backlash.",
+          "sourceUrl": "https://www.wsj.com/tech/ai/the-latest-viral-ai-assistant-rocketing-across-silicon-valley-abb46276",
+          "category": "Funding"
+        },
+        {
+          "date": "2026-08-27",
+          "event": "Payments, 1Password, location",
+          "description": "Stripe payments, 1Password integration, and location-sharing roll out.",
+          "sourceUrl": "",
+          "category": "Product"
+        },
+        {
+          "date": "2026-09-08",
+          "event": "Instinct Mail",
+          "description": "Each agent gets its own email address and identity.",
+          "sourceUrl": "https://techcrunch.com/2026/09/09/viral-ai-assistant-instinct-now-has-its-own-email-address/",
+          "category": "Product"
+        }
+      ],
+      "news": [
+        {
+          "headline": "The Latest Viral AI Assistant Rocketing Across Silicon Valley",
+          "source": "WSJ",
+          "date": "2026-08-26",
+          "summary": "Profile of the invite-only agent at the center of the August 2026 silicon-valley frenzy, alongside its $250M Series B.",
+          "url": "https://www.wsj.com/tech/ai/the-latest-viral-ai-assistant-rocketing-across-silicon-valley-abb46276",
+          "categories": [
+            "Funding",
+            "Product"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Viral AI startup Instinct has raised $350 million at a $2.5 billion valuation",
+          "source": "TechCrunch",
+          "date": "2026-08-26",
+          "summary": "Seed to Series B in ~4 months; co-led by Index Ventures and Benchmark; terms rewritten the same day.",
+          "url": "https://techcrunch.com/2026/08/26/viral-ai-startup-instinct-has-raised-350-million-at-a-2-5-billion-valuation/",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Instinct's powerful AI assistant is raising privacy and security concerns",
+          "source": "TechCrunch",
+          "date": "2026-08-24",
+          "summary": "Permissions, default training, an unapproved email, and a demonstrated prompt-injection; autonomous operations later capped.",
+          "url": "https://techcrunch.com/2026/08/24/instincts-powerful-ai-assistant-is-raising-privacy-and-security-concerns/",
+          "categories": [
+            "Legal",
+            "Security"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "VCs Are So Obsessed With This AI Assistant That Its Valuation Jumped Fivefold In Weeks",
+          "source": "Forbes",
+          "date": "2026-08-26",
+          "summary": "Documented the seed-to-Series-B valuation path (~$50M vs >$100M seed mark contested).",
+          "url": "https://www.forbes.com/sites/iainmartin/2026/08/26/vcs-are-so-obsessed-with-this-ai-assistant-that-its-valuation-jumped-fivefold-in-weeks/",
+          "categories": [
+            "Funding"
+          ],
+          "isUnverified": false
+        },
+        {
+          "headline": "Viral AI assistant Instinct now has its own email address",
+          "source": "TechCrunch",
+          "date": "2026-09-09",
+          "summary": "Instinct Mail, plus 1Password, location sharing, and Stripe payments rollout.",
+          "url": "https://techcrunch.com/2026/09/09/viral-ai-assistant-instinct-now-has-its-own-email-address/",
+          "categories": [
+            "Product"
+          ],
+          "isUnverified": false
+        }
+      ],
+      "sources": [
+        {
+          "claim": "Corporate entity Spear Street Technology, Inc. d/b/a Instinct; California registration April 2026",
+          "sourceName": "Forbes / California filings (via RuntimeWire, TechFundingNews)",
+          "url": "https://techfundingnews.com/noah-shinns-instinct-goes-from-100m-to-2-5b-in-weeks-23-year-olds-ai-assistant-just-raised-250m-series-b/",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "Founder Noah Shinn age 23, ex-Sierra research scientist; Reflexion / τ-bench authorship",
+          "sourceName": "Noah Shinn personal site / Sierra bio / Google Scholar",
+          "url": "https://noahshinn.com/",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "$250M Series B co-led by Index and Benchmark at $2.5B post-money (announced Aug 26, 2026); ~$350M total",
+          "sourceName": "TechCrunch / WSJ / Yahoo Finance",
+          "url": "https://techcrunch.com/2026/08/26/viral-ai-startup-instinct-has-raised-350-million-at-a-2-5-billion-valuation/",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "$75M Series A led by Kleiner Perkins at >$500M; seed valuation contested ($50M vs >$100M)",
+          "sourceName": "Forbes / TechCrunch / Sacra",
+          "url": "https://sacra.com/c/instinct/",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "Privacy and security concerns; ToS/Privacy revised Aug 26; autonomous operations capped; Vault",
+          "sourceName": "TechCrunch / Terms of Service (instinct.co/terms)",
+          "url": "https://techcrunch.com/2026/08/24/instincts-powerful-ai-assistant-is-raising-privacy-and-security-concerns/",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        },
+        {
+          "claim": "Instinct Mail (agent email identity), 1Password, Stripe, location (Sept 2026)",
+          "sourceName": "TechCrunch",
+          "url": "https://techcrunch.com/2026/09/09/viral-ai-assistant-instinct-now-has-its-own-email-address/",
+          "dateAccessed": "2026-09-10",
+          "verified": true
+        }
+      ],
+      "jobs": "https://instinct.com"
+    },
+    "similarStartupIds": [
+      "openai",
+      "anthropic",
+      "perplexity-ai",
+      "xai",
+      "mistral"
     ],
     "createdBy": "write-pipeline",
     "creatorEmail": "pipeline@system"
