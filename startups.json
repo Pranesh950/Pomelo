@@ -253763,7 +253763,7 @@
     "name": "Nori Robotics",
     "industry": "Robotics / Embodied AI",
     "tagline": "American-made bimanual home robot at an appliance price point",
-    "elevatorPitch": "Nori Robotics builds the Nori A3, a wheeled bimanual mobile manipulator that assembles in San Francisco and sells for $1,688 — roughly a tenth of comparable research humanoids. YC S26, founded by Columbia robotics researcher Antonio Sitong Li.",
+    "elevatorPitch": "Nori Robotics builds the Nori A3, a two-armed robot on wheels that is assembled in San Francisco and sells for $1,688 — roughly a tenth of what similar research robots cost. YC S26, founded by Columbia robotics researcher Antonio Sitong Li.",
     "logoEmoji": "🤖",
     "websiteUrl": "https://www.norirobotics.com",
     "foundedYear": "2026",
@@ -253787,16 +253787,11 @@
         "website": "https://www.norirobotics.com",
         "stage": "Seed (Y Combinator S26)"
       },
-      "theTake": "Nori attacks household robotics as an economics problem rather than a capability problem: instead of chasing legs and humanoid form factor, it ships a 19-DoF wheeled bimanual manipulator at $1,688 — appliance pricing, not car pricing. The strategic twist is data: every cheap unit sold is a real-world policy-training node, so the installed base, not the hardware margin, is the moat. What is unproven is capability. Coverage describes the A3 as an early-stage developer platform with early perception/navigation stacks wearing consumer marketing, and the company is 5 people competing against far better-funded wheeled-home-robot efforts.",
+      "theTake": "Nori is betting the home robot problem is about price, not intelligence. Instead of legs and a human-shaped body, it sells a rolling machine with two arms for $1,688 — about the price of a fridge. Every cheap robot sold also collects real-world training data, so the goal is thousands of units in homes rather than profit on each one. The catch: reviewers describe the A3 as a developer kit wearing a consumer pitch, and five people are competing against far better-funded rivals.",
       "quickStats": [
         {
           "label": "Unit Price",
           "value": "$1,688 (Nori A3)",
-          "verified": true
-        },
-        {
-          "label": "Batch",
-          "value": "YC Summer 2026",
           "verified": true
         },
         {
@@ -253806,21 +253801,26 @@
         },
         {
           "label": "Reported Sales",
-          "value": "$440K+",
+          "value": "$440K+ in the first six weeks",
           "verified": false
         },
         {
           "label": "HQ",
-          "value": "San Francisco, CA (assembled in SF)",
+          "value": "San Francisco, CA",
           "verified": true
         },
         {
           "label": "Founded",
           "value": "2026",
           "verified": true
+        },
+        {
+          "label": "Product Line",
+          "value": "A3 for homes, L3 for research",
+          "verified": true
         }
       ],
-      "about": "Nori Robotics manufactures the Nori A3, a sub-$2,000 bimanual mobile manipulator assembled in San Francisco that can clean rooms, restock shelves, and fold clothes out of the box, with software that lets owners teach it new tasks. Hardware: 19 DOF, 55 kg linear lift, 1.5 kg payload per arm across two arms, a microphone array plus speaker for full-duplex speech dialogue, a Raspberry Pi 5 4 GB compute module, and four 720p cameras at up to 30 fps (grippers, head, neck), plus lidar with a 12 m range. Battery life is quoted at 6-8 hours. Nori's stated goal is to solve the robotics data bottleneck by deploying affordable robots widely so the resulting diverse real-world data can train generalist policies — 'every user of Nori makes Nori smarter.' The company reports deploying its first robot and crossing $440K in sales within roughly six weeks of launch, with the first A3 units shipping July 21, 2026 and a limited second batch in fall 2026. The team frames the market as 132.7M US households plus 8.4M employer business locations, where selling to just 0.5% at $1,688 implies a $1.2B US opportunity. A companion research platform, the Nori L3, is produced for universities, startups, and applied robotics groups.",
+      "about": "Founded in 2026 by Columbia robotics researcher Antonio Sitong Li and based in San Francisco, Nori builds a home robot called the A3. It rolls on wheels rather than walking, has two arms that can each lift about 1.5 kg, and includes four cameras, an onboard computer, a speaker and microphone for voice commands, and lidar for sensing. Battery life is quoted at six to eight hours, and the full price is $1,688. Nori says it shipped its first units and passed $440,000 in sales within about six weeks. Owners teach it tasks through a companion app and can share those skills with other users. The longer-term plan is not really about chores: selling affordable robots at scale is how the company gathers the varied real-world data needed to train better general-purpose robots, so each customer helps the next one work better. A second version, the Nori L3, targets universities and robotics researchers.",
       "products": [
         {
           "name": "Nori A3",
@@ -254084,7 +254084,36 @@
           "verified": false
         }
       ],
-      "jobs": "Hiring across robotics/software roles; see the company site for current openings."
+      "jobs": "Hiring across robotics/software roles; see the company site for current openings.",
+      "capTableSummary": [
+        {
+          "investor": "Y Combinator",
+          "tier": "Accelerator",
+          "notes": "S26 batch; primary partner Gustaf Alstromer"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Y Combinator",
+          "tier": "Accelerator",
+          "roundsParticipated": [
+            "Seed (S26 batch)"
+          ],
+          "totalEstimatedCheck": "Batch-standard (undisclosed)",
+          "fundStageFocus": "Pre-seed / seed",
+          "profileUrl": "https://www.ycombinator.com/companies/noril1"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2026",
+          "roundType": "Seed — Y Combinator S26",
+          "amount": "Not disclosed",
+          "leadInvestors": "Y Combinator",
+          "valuationAtRound": "Not disclosed",
+          "sourceUrl": "https://www.ycombinator.com/companies/noril1"
+        }
+      ]
     }
   },
   {
@@ -254092,7 +254121,7 @@
     "name": "Aktoria Robotics",
     "industry": "Robotics / RobOps & Training Data",
     "tagline": "Human as API for robots — the teleoperation layer for robot deployments",
-    "elevatorPitch": "Aktoria Robotics supplies the human layer under today's 'autonomous' robots: low-latency teleop software plus a 24/7 operator network across the US, Mexico, and India, priced at least 50% below in-house operators. YC S26, founded by two CMU ML/robotics researchers.",
+    "elevatorPitch": "Aktoria Robotics supplies the humans behind today's 'autonomous' robots: remote-control software plus a round-the-clock network of trained operators in the US, Mexico and India, priced at least 50% below what it costs a robotics company to hire its own. YC S26, founded by two Carnegie Mellon researchers.",
     "logoEmoji": "🎮",
     "websiteUrl": "https://aktoria.com",
     "foundedYear": "2026",
@@ -254117,26 +254146,21 @@
         "website": "https://aktoria.com",
         "stage": "Seed (Y Combinator S26)"
       },
-      "theTake": "Aktoria sells the unglamorous but currently load-bearing half of robotics: humans. Full autonomy is not here, so every commercial robot deployment needs remote operators, and building an in-house teleop team is slow and expensive. Aktoria productizes that as three bundled layers — low-latency teleop software, a 24/7 Robot Operations Center staffed across three countries, and real-robot training data. The compelling part is the data flywheel: the same operator hours that unblock deployments also generate the demonstration corpora robotics companies need to train VLA policies. The risk is structural — teleoperation is a services business with human labor costs, and as autonomy improves, the value migrates toward the models. Aktoria's own VLA research hire suggests it sees that.",
+      "theTake": "Most 'autonomous' robots in use today still have a person behind them, and Aktoria sells that person as a service. Robotics companies plug in and get fast remote-control software, a 24-hour team of trained operators across three countries, and the training data those operators produce — for at least half the cost of an in-house team. The clever part is that the same hours keeping a robot working also generate the recordings needed to eventually make it work alone. The risk is structural: this is a people business, and as robots improve, the human layer shrinks.",
       "quickStats": [
         {
-          "label": "Batch",
-          "value": "YC Summer 2026",
+          "label": "Remote-Control Latency",
+          "value": "Under 8 ms local, ~30 ms cross-country",
           "verified": true
         },
         {
-          "label": "Teleop Latency",
-          "value": "<8 ms local, ~30 ms cross-country",
+          "label": "Operator Coverage",
+          "value": "24/7 across the US, Mexico and India",
           "verified": true
         },
         {
-          "label": "Operator Network",
-          "value": "24/7 across US, Mexico, India",
-          "verified": true
-        },
-        {
-          "label": "Claimed Price Advantage",
-          "value": "50%+ below in-house operators",
+          "label": "Price vs In-House Team",
+          "value": "50%+ cheaper (company claim)",
           "verified": false
         },
         {
@@ -254145,12 +254169,17 @@
           "verified": true
         },
         {
+          "label": "HQ",
+          "value": "San Francisco, CA",
+          "verified": true
+        },
+        {
           "label": "Founded",
           "value": "2026",
           "verified": true
         }
       ],
-      "about": "Aktoria Robotics builds the teleoperation layer that sits underneath deployed robots. Its stack has three parts. First, low-latency teleoperation software with a stated state-of-the-art latency of under 8 ms locally and roughly 30 ms cross-country (the YC launch cites 40 ms cross-country). Second, a 24-hour Robot Operations Center staffed by trained, in-house human operators distributed across the United States, Mexico, and India. Third, real-robot training data: research-grade data with both off-the-shelf and custom on-demand collection, spanning teleoperated robot episodes, UMI handheld-gripper episodes, stereo-plus-IMU egocentric data, and custom hardware collection to customer specification. The commercial pitch is simple — robotics companies plug in and ship deployments faster, paying at least 50% less than the fully loaded cost of building and staffing an in-house operator team. Founded in 2026 in San Francisco by Jaskaran Singh Walia and Shreenabh Agrawal, both ML and robotics graduate researchers at Carnegie Mellon. The company raised $500K (Y Combinator, July 2026) and is hiring a Robot Learning Researcher focused on VLA and foundation models.",
+      "about": "Aktoria Robotics, founded in 2026 in San Francisco by Carnegie Mellon researchers Jaskaran Singh Walia and Shreenabh Agrawal, sells the human part of robot work. The product has three pieces: remote-control software, which the company says steers a robot from another country with around 30 milliseconds of delay and under 8 milliseconds nearby; an operations centre of trained human operators covering 24 hours a day across the United States, Mexico and India; and training data, meaning recordings of real robots doing real tasks that robot makers use to teach their machines. The pitch is simple — instead of hiring and managing your own remote operators, rent Aktoria's for less than half the cost. The company says it raised $500,000 from Y Combinator in July 2026.",
       "products": [
         {
           "name": "Teleop software",
@@ -254362,7 +254391,36 @@
           "verified": false
         }
       ],
-      "jobs": "Hiring a Robot Learning Researcher (VLA / Foundation Models) in San Francisco, $250K-$500K with 1-2% equity."
+      "jobs": "Hiring a Robot Learning Researcher (VLA / Foundation Models) in San Francisco, $250K-$500K with 1-2% equity.",
+      "capTableSummary": [
+        {
+          "investor": "Y Combinator",
+          "tier": "Accelerator",
+          "notes": "S26 batch; primary partner Diana Hu"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Y Combinator",
+          "tier": "Accelerator",
+          "roundsParticipated": [
+            "Seed (S26 batch)"
+          ],
+          "totalEstimatedCheck": "$500K",
+          "fundStageFocus": "Pre-seed / seed",
+          "profileUrl": "https://www.ycombinator.com/companies/aktoria-robotics"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2026-07",
+          "roundType": "Seed — Y Combinator S26",
+          "amount": "$500K",
+          "leadInvestors": "Y Combinator",
+          "valuationAtRound": "Not disclosed",
+          "sourceUrl": "https://www.ycombinator.com/companies/aktoria-robotics"
+        }
+      ]
     }
   },
   {
@@ -254370,7 +254428,7 @@
     "name": "Isengard Industries",
     "industry": "Aerospace & Defense",
     "tagline": "Mass-produced AI strike systems and Counter-UAS — 'Weapons of Mass Production'",
-    "elevatorPitch": "Isengard Industries builds precision-strike and counter-drone systems designed for allied nations to manufacture on their own soil at a fraction of prime contractor cost. YC S26, founded by the team behind Terminal Autonomy, with $10M revenue and a $350M pipeline.",
+    "elevatorPitch": "Isengard Industries builds precision-guided weapons and anti-drone systems designed to be made by allied countries on their own soil, at a fraction of what traditional defence contractors charge. YC S26, founded by the team behind Terminal Autonomy, reporting $10M in revenue and a $350M pipeline.",
     "logoEmoji": "🛡️",
     "websiteUrl": "https://isengardindustries.com",
     "foundedYear": "2026",
@@ -254395,26 +254453,21 @@
         "website": "https://isengardindustries.com",
         "stage": "Seed (Y Combinator S26)"
       },
-      "theTake": "Isengard's thesis is that the drone war in Ukraine proved munitions are now consumables, so the winning position is production capacity rather than exquisite platforms. It sells sovereign manufacturing — allied nations building precision-strike and counter-drone systems by the thousand on their own soil — which aligns with European rearmament politics and avoids competing head-on with primes on their own terms. The team is the strongest signal: CEO Francisco Serra-Martins already scaled Terminal Autonomy to $60M revenue with US Army, NATO, and Ukrainian customers, and reportedly has $10M revenue and a $350M pipeline at Isengard. The gap between thesis and proof is wide, though: $500K of disclosed funding, an unknown share of that pipeline actually converting, and a direct competitor set crowded with well-capitalized defense tech.",
+      "theTake": "Isengard's argument is that drones have become consumable ammunition, so the winning position is factory capacity rather than fancier hardware. It sells allied nations the ability to build precision-strike weapons and anti-drone interceptors inside their own borders, which fits European rearmament politics and avoids competing head-on with the big defence contractors. The strongest signal is the team: chief executive Francisco Serra-Martins already grew Terminal Autonomy to $60M in revenue selling to the US Army, NATO and Ukraine. The gap between story and proof is wide, though — only $500,000 of disclosed funding, and a sales pipeline is not signed orders.",
       "quickStats": [
-        {
-          "label": "Batch",
-          "value": "YC Summer 2026",
-          "verified": true
-        },
         {
           "label": "Reported Revenue",
           "value": "$10M",
           "verified": false
         },
         {
-          "label": "Reported Pipeline",
+          "label": "Reported Sales Pipeline",
           "value": "$350M",
           "verified": false
         },
         {
           "label": "Disclosed Funding",
-          "value": "$500K (2 rounds)",
+          "value": "$500K across two rounds",
           "verified": true
         },
         {
@@ -254423,12 +254476,17 @@
           "verified": true
         },
         {
+          "label": "HQ",
+          "value": "San Francisco, CA",
+          "verified": true
+        },
+        {
           "label": "Founded",
           "value": "2026",
           "verified": true
         }
       ],
-      "about": "Isengard Industries builds AI-guided precision munitions, loitering munitions, combat UAVs, and counter-UAS interceptors, and explicitly frames itself as 'not another drone company.' Its pitch is sovereign production: the means for allied nations to manufacture precision-strike and counter-drone systems by the thousand, on their own soil, at a fraction of what prime contractors charge — a strategy the company calls 'Weapons of Mass Production' and 'the Arsenal of Democracy, rebuilt for the drone age.' The product line spans six strike systems from short-range anti-tank munitions up to the XQ 770 unmanned combat aircraft, with production capabilities in the United States and Poland. Founded in 2026 and headquartered in San Francisco with 30 employees, Isengard reports $10M in revenue and a $350M pipeline spanning the US Army, Ukraine, and allied governments. CEO Francisco Serra-Martins previously co-founded Terminal Autonomy, scaling it to $60M in revenue with customers including the US Army, NATO, and the Ukrainian armed forces; co-founder James Tennant is a former Australian Army officer who ran the Balmoral defense investment bank and is completing a PhD on economic warfare and hybrid threats. The company raised $500K across two rounds, the latest a seed round on August 4, 2026.",
+      "about": "Isengard Industries makes AI-guided precision weapons, loitering drones, combat aircraft and systems that shoot down other drones. Its pitch is unusual for a weapons company: rather than selling finished hardware, it sells the ability to manufacture — the designs, factories and processes for allied nations to build thousands of these systems on their own soil for far less than traditional contractors charge. It spans six strike systems, from short-range anti-tank weapons up to the XQ 770 combat drone, with production in the United States and Poland. Founded in 2026 and based in San Francisco with 30 employees, Isengard says it has $10M in revenue and a $350M sales pipeline across the US Army, Ukraine and allied governments. Chief executive Francisco Serra-Martins previously co-founded Terminal Autonomy and grew it to $60M in revenue; co-founder James Tennant is a former Australian Army officer who ran a defence-focused investment bank. The company has raised $500,000 across two rounds, most recently in August 2026.",
       "fundingRounds": [
         {
           "date": "2026-08-04",
@@ -254781,7 +254839,7 @@
     "name": "Pacific",
     "industry": "AI Infrastructure / Data Centers",
     "tagline": "AI factories from unused power — factory-produced micro data centers",
-    "elevatorPitch": "Pacific mass-produces modular micro data centers ('pods') that deploy in days onto stalled infrastructure projects sitting on unused power interconnects, turning them into revenue-generating AI factories. YC S26, London, with $95M in hosted-compute LOIs.",
+    "elevatorPitch": "Pacific factory-builds small modular data centres and drops them onto construction sites that already have power but no tenant — turning stalled projects into working AI computing in days. YC S26, based in London, reporting $95M in letters of intent.",
     "logoEmoji": "🛰️",
     "websiteUrl": "https://pacific.space",
     "foundedYear": "2026",
@@ -254805,21 +254863,16 @@
         "website": "https://pacific.space",
         "stage": "Seed (Y Combinator S26)"
       },
-      "theTake": "Pacific's insight is that the data center bottleneck has moved from chips to construction: projects slip because electricians and trades are scarce, not because GPUs are. Instead of racing hyperscalers to build greenfield campuses, it builds pods in factories and drops them onto sites that already have power interconnects but stalled construction — monetizing idle capacity that lenders are already bleeding on. Two things make this more than a niche: the pod is designed to be repossessed and redeployed, which shifts financing from risky construction debt (11-15%) to equipment-style debt (~5-6%), and on-prem pods address CMMC/CUI workloads that cannot go to hyperscale. The tension is the size of the claims — $122M in LOIs is not contracted revenue, the diamond-wafer cooling assertion is undemonstrated at scale, and a six-person team is promising factories, vertical supply-chain integration, and eventually compute in space.",
+      "theTake": "The data centre bottleneck has moved from chips to construction: projects slip because electricians are scarce, not because GPUs are. Pacific builds small data centres in a factory and drops them onto sites that already have power connections but stalled construction, so idle capacity earns money instead of costing interest. Two things make it more than a niche: a pod can be repossessed and moved, so lenders finance it like equipment at roughly 5-6% instead of construction debt at 11-15%; and on-site pods suit defence buyers who cannot use large cloud providers. The tension is in the numbers — $122M of letters of intent is not signed business.",
       "quickStats": [
         {
-          "label": "Batch",
-          "value": "YC Summer 2026",
-          "verified": true
-        },
-        {
-          "label": "Reported LOIs",
-          "value": "$95M hosted compute + $27M direct pod sales",
+          "label": "Reported Letters of Intent",
+          "value": "$95M hosted computing + $27M pod sales",
           "verified": false
         },
         {
-          "label": "First Clusters",
-          "value": "Two clusters live in Missouri",
+          "label": "Live Clusters",
+          "value": "Two in Missouri",
           "verified": false
         },
         {
@@ -254836,9 +254889,14 @@
           "label": "Founded",
           "value": "2026",
           "verified": true
+        },
+        {
+          "label": "Deployment Model",
+          "value": "Factory-built pods installed on sites that already have power",
+          "verified": true
         }
       ],
-      "about": "Pacific mass-produces modular micro data centers — 'pods' — that deploy in days on stalled or delayed infrastructure projects which already hold unused power interconnects. The company's framing of the problem: data centers wait years for power while delayed construction sites worldwide sit on unused interconnects, with stalled projects costing roughly $1B per week in the US alone in interest on trillions of dollars of debt. Pacific's pods deploy onto those sites and start generating revenue for their owners within days. The pods use diamond wafers in the cooling system, which the company says lets them run anywhere on earth, including a desert. Pacific sells two ways: hosted compute (short- and long-term contracts below market rate, for GPU hours, tokens, or training capacity) and managed on-prem modular pods for workloads that must stay on-premises, including defense, CUI, and CMMC compliance, where it says it is already working with large aerospace companies. It is standing up its first modular factory — potentially funded by the state of Missouri — and vertically integrates components that currently carry multi-year lead times: transformers, switchgear, and power distribution. Financially, the pods are structured like aircraft rather than real estate: debt at roughly 5-6% instead of 11-15%, because a pod leaves the factory fully functional, earns the moment it is connected to power, and can be repossessed and redeployed. Pacific reports $95M in letters of intent for hosted compute and a further $27M for direct pod sales, with its first two clusters going live in Missouri and a modular factory to follow. Founded 2026, based in London, six employees, led by founder/CEO Harper Dammann Smith.",
+      "about": "Pacific builds small data centres in a factory — it calls them pods — and installs them on construction sites that already have a power connection but no working computing. The problem is that new data centres wait years for electricity while delayed building projects sit on unused power and pay interest on debt, which Pacific estimates costs about $1 billion a week in the United States alone. Its pods are built indoors and installed on site within days, using diamond wafers in the cooling system so they can run almost anywhere, including desert conditions. Pacific sells computing on short and long contracts below market rates, and also sells on-site pods directly to customers whose data cannot leave their premises, such as defence contractors facing US compliance rules. Because a pod works when it leaves the factory and can be repossessed, lenders treat it like equipment rather than property, which cuts borrowing costs sharply. Pacific reports $95M in letters of intent for hosted computing and $27M more for pod sales, with its first two clusters going live in Missouri. Founded in 2026 in London by chief executive Harper Dammann Smith, with six employees.",
       "revenueStatus": {
         "text": "Pre-revenue stage per public materials, but reports $95M in letters of intent for hosted compute and $27M for direct pod sales, with first two clusters claimed live in Missouri. LOIs are not contracted revenue.",
         "sourced": false,
@@ -255041,7 +255099,36 @@
           "verified": true
         }
       ],
-      "jobs": "Hiring data center engineers and electrical engineers."
+      "jobs": "Hiring data center engineers and electrical engineers.",
+      "capTableSummary": [
+        {
+          "investor": "Y Combinator",
+          "tier": "Accelerator",
+          "notes": "S26 batch; primary partner Brad Flora"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Y Combinator",
+          "tier": "Accelerator",
+          "roundsParticipated": [
+            "Seed (S26 batch)"
+          ],
+          "totalEstimatedCheck": "Batch-standard (undisclosed)",
+          "fundStageFocus": "Pre-seed / seed",
+          "profileUrl": "https://www.ycombinator.com/companies/pacific"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2026",
+          "roundType": "Seed — Y Combinator S26",
+          "amount": "Not disclosed",
+          "leadInvestors": "Y Combinator",
+          "valuationAtRound": "Not disclosed",
+          "sourceUrl": "https://www.ycombinator.com/companies/pacific"
+        }
+      ]
     }
   },
   {
@@ -255049,7 +255136,7 @@
     "name": "Hop Aero",
     "industry": "Aerospace & Defense",
     "tagline": "Rocket cargo delivery to contested environments",
-    "elevatorPitch": "Hop Aero is building Rook, an autonomous hypersonic cargo rocket that delivers 250 kg up to 750 km in roughly 15 minutes, launching from a standard 40-foot shipping container and landing on unprepared surfaces. YC S26, backed by a $1.25M Air Force contract.",
+    "elevatorPitch": "Hop Aero is building Rook, an unmanned rocket that delivers 250 kg of cargo up to 750 km in about 15 minutes, launching from a shipping container and landing on rough ground. YC S26, backed by a $1.25M US Air Force contract.",
     "logoEmoji": "🚀",
     "websiteUrl": "https://hopaero.com",
     "foundedYear": "2024",
@@ -255074,40 +255161,40 @@
         "website": "https://hopaero.com",
         "stage": "Seed (Y Combinator S26)"
       },
-      "theTake": "Hop Aero is making a bet on point-to-point rocket cargo — a capability that has been theorized for years and only intermittently funded. Its discipline is in scope: Rook is not a general-purpose launch vehicle but a 250 kg, 750 km delivery vehicle for the specific case where conventional logistics fail, whether that is a contested Pacific island chain or a factory line down $2M/hour. Launching from a shipping container with no runway and landing on unprepared ground is the differentiating constraint, since it removes the infrastructure that makes air freight fragile in austere environments. The credibility gap is straightforward: Rook has not flown, and the only confirmed government money is a $1.25M research contract expiring in October 2026 — a contract award, not a purchase order. The founders' integration and test pedigree (SpaceX, Virgin Orbit, Masten, SpinLaunch) is the strongest argument that they can close it.",
+      "theTake": "Hop Aero is betting on rocket delivery — an idea theorised for years and only intermittently funded. Its discipline is scope: Rook is not a general-purpose rocket but a 250 kg delivery vehicle for the narrow case where normal logistics fail, whether that is a contested island chain or a factory line losing $2M an hour to a missing part. Launching from a shipping container and landing on unprepared ground removes the runways that make air freight fragile in remote places. The credibility gap is blunt: Rook has not flown, and the only confirmed government money expires in October 2026. The founders' test experience at SpaceX and Virgin Orbit is the strongest argument they can close it.",
       "quickStats": [
         {
-          "label": "Batch",
-          "value": "YC Summer 2026",
-          "verified": true
-        },
-        {
           "label": "Payload",
-          "value": "250 kg (550 lbs)",
+          "value": "250 kg (550 lb)",
           "verified": true
         },
         {
-          "label": "Range",
-          "value": "Up to 750 km in ~15 minutes",
+          "label": "Delivery Range",
+          "value": "Up to 750 km in about 15 minutes",
           "verified": true
         },
         {
-          "label": "Government Funding",
-          "value": "$1.25M Air Force SBIR (expires Oct 2026)",
+          "label": "Air Force Contract",
+          "value": "$1.25M, expires October 2026",
           "verified": true
         },
         {
           "label": "Total Raised",
-          "value": "$500K",
+          "value": "~$500K",
           "verified": false
         },
         {
           "label": "Team Size",
           "value": "6",
           "verified": true
+        },
+        {
+          "label": "Founded",
+          "value": "2024",
+          "verified": true
         }
       ],
-      "about": "Hop Aero is building rocket cargo vehicles that deliver to contested environments hundreds of miles away in minutes, flying point-to-point into austere locations at hypersonic speeds. Its flagship vehicle, Rook, is an autonomous rocket that carries 250 kg of cargo up to 750 km — the company's illustrative example is Okinawa to Taiwan in 15 minutes. Rook launches from a standard 40-foot shipping container, flies through space, re-enters at hypersonic speed, and lands on unprepared surfaces, which allows launch and landing anywhere on the planet without runway infrastructure. Hop Aero positions two use cases: military logistics, including delivering swarms of autonomous unmanned systems to a battlefield ('a fully-autonomous 21st century D-Day effect'), and commercial high-urgency freight for manufacturing, automotive, aerospace, offshore oil, and pharma, where downtime can cost up to $2M per hour. The company was founded in 2024 and is based in Orange County, California, with six employees. It won a $1.25M Direct-to-Phase-II SBIR from AFRL in September 2025 for a program it calls 'Rapid Operations Over Kilometers' — the source of the ROOK name — and has completed a first tethered test at the Oklahoma spaceport on a small-scale prototype, hot-fired an engine and igniter built with in-house 'hopOS' tooling, and demonstrated drone deployment from its rocket cargo vehicle. Co-founders Matija Milenovic (CEO) and Jacob Balaj (CTO) bring a combined decade-plus of launch integration and test experience across SpaceX, Virgin Orbit, Masten Space Systems, SpinLaunch, and Destinus.",
+      "about": "Hop Aero is building an unmanned rocket called Rook that carries 250 kg of cargo up to 750 km in roughly 15 minutes — the company's illustration is Okinawa to Taiwan in a quarter of an hour. Rook launches from a standard 40-foot shipping container, flies through space, re-enters at many times the speed of sound and lands on unprepared ground, so it needs no runway or launch pad. Hop Aero sees two markets: military logistics, including delivering swarms of small drones straight to a battlefield, and commercial emergency freight for factories, carmakers, aerospace firms, offshore oil rigs and pharmaceutical companies, where a delay can cost up to $2M an hour. The company was founded in 2024 and is based in Orange County, California, with six employees. It won a $1.25M US Air Force research contract in September 2025, has run a first tethered test at the Oklahoma spaceport, has test-fired its engine, and has demonstrated releasing a drone from the vehicle. It has raised about $500,000 from investors including Y Combinator, Lunar Ventures, Outsized Ventures and Silicon Roundabout Ventures. Chief executive Matija Milenovic previously founded a satellite propulsion company and scaled Ukrainian drone production; chief technology officer Jacob Balaj worked at SpaceX, Virgin Orbit, Masten Space Systems and SpinLaunch.",
       "fundingRounds": [
         {
           "date": "2025-09",
@@ -255470,7 +255557,7 @@
     "name": "machine0",
     "industry": "Developer Tools / AI Infrastructure",
     "tagline": "AWS for Agents — cloud computers for AI agents",
-    "elevatorPitch": "machine0 is a CLI for agent compute: 'machine0 new mybox' gives an AI agent a full cloud VM with a static IP and HTTPS endpoint, billed by the minute from $0.013/hr up to 60 vCPU / 240 GB and 8xH100s. Agents drive it themselves via CLI or MCP. YC S26, solo founder, 2x YC.",
+    "elevatorPitch": "machine0 is a command line that gives an AI agent its own cloud computer, billed by the minute from $0.013 an hour up to 60 processor cores, 240 GB of memory and eight H100 chips. Agents set up and manage their own machines. YC S26, solo founder, second time at YC.",
     "logoEmoji": "🖥️",
     "websiteUrl": "https://machine0.io",
     "foundedYear": "2026",
@@ -255494,26 +255581,21 @@
         "website": "https://machine0.io",
         "stage": "Seed (Y Combinator S26)"
       },
-      "theTake": "machine0's bet is that agent workloads have crossed from ephemeral to always-on. A coding agent grinding on a hard feature runs 6-8 hours; auto-research agents run for days; some agents run 24/7. That breaks the laptop as a runtime — on resources (a few parallel agents saturate RAM and CPU), security (a prompt injection with '--yolo' on a personal machine is a credential exfiltration risk), availability (close the lid and the agent dies mid-task), and isolation (no clean line between the whole laptop and the minimum an agent needs). machine0 sells the obvious fix: every agent gets its own VM, self-served by the agent through a CLI or MCP server. The wedge is developer experience — profiles that bundle MCP connections, credentials, prompts, and env vars at creation, plus snapshot/clone for fleet stamping. The open questions are whether per-agent VM sprawl becomes a durable category or a feature of the hyperscalers, and how much of a solo-founder company can hold against them. The founder's background is unusually relevant: he personally owned DevOps, infra, and security at Upflow because they were too high-stakes to delegate.",
+      "theTake": "machine0's bet is that agents have stopped being short-lived scripts and started running for hours or days. A laptop is the wrong place for that: a few agents at once exhaust its memory and processor, closing the lid kills a job mid-task, and giving an agent full access to your machine means one malicious instruction hidden in a web page could leak your passwords. machine0's fix is to give every agent its own cloud computer that it creates itself, with only the access you choose. The open question is whether per-agent machines become a real category or just a feature the big clouds add.",
       "quickStats": [
         {
-          "label": "Batch",
-          "value": "YC Summer 2026",
+          "label": "Entry Price",
+          "value": "$0.013 per hour (1 core, 1 GB)",
           "verified": true
         },
         {
-          "label": "Entry Price",
-          "value": "$0.013/hr (1 vCPU / 1 GB)",
-          "verified": false
+          "label": "Largest Machine",
+          "value": "60 cores, 240 GB memory, 8x H100",
+          "verified": true
         },
         {
-          "label": "Max Config",
-          "value": "60 vCPU / 240 GB + 8xH100s",
-          "verified": false
-        },
-        {
-          "label": "Uptime Claim",
-          "value": "99.99% while on",
+          "label": "Uptime Target",
+          "value": "99.99% while running",
           "verified": false
         },
         {
@@ -255522,12 +255604,17 @@
           "verified": true
         },
         {
+          "label": "HQ",
+          "value": "San Francisco, CA",
+          "verified": true
+        },
+        {
           "label": "Founded",
           "value": "2026",
           "verified": true
         }
       ],
-      "about": "machine0 provides cloud computers for AI agents. The interface is a CLI that both humans and agents can use without reading documentation: 'machine0 new mybox' creates an SSH-ready VM with a static IP and an HTTPS endpoint that stays always-on (company claim: 99.99% uptime) until switched off. Machines are billed by the minute, from $0.013/hr for 1 vCPU / 1 GB up to 60 vCPU / 240 GB, with GPUs from RTX 4000 Ada through 8xH100s. Beyond compute, machine0 supplies Profiles — bundles of MCP connections, credentials, prompts, and environment variables injected at VM creation — so each agent gets exactly the capabilities and nothing else. Agents are intended to be self-serving: hand the CLI or MCP server to Claude, Codex, or OpenCode and the agent manages its own fleet, spinning up a box for a build, snapshotting it, and tearing it down. Other primitives include suspend and resume (pause an idle machine, stop paying, resume where it left off) and snapshot and clone (configure one machine perfectly, then stamp out ten identical agents). NixOS is a first-class target for declarative, reproducible machines. Named use cases are compute for an agent, hosting agents 24/7, orchestrator-and-worker agent swarms, and long-running auto-research on GPUs. Founded in 2026 in San Francisco by solo founder Barnaby Malet, who was previously cofounder/CTO/CPO of Upflow (YC W20) and before that built consumer payments at Hike Messenger.",
+      "about": "machine0 gives AI agents their own cloud computers. The command is designed to be simple enough that an agent can use it without instructions: one line creates a machine you can log into, with a fixed address and a secure web endpoint, that keeps running until you switch it off. Customers pay by the minute, starting at about 1.3 cents an hour for a small machine with one processor core and 1 GB of memory, scaling to 60 cores, 240 GB of memory and eight H100 chips for AI workloads. Machines can be paused when idle, copied once set up correctly, and are built on NixOS for reproducible setups. A feature called Profiles bundles the passwords, prompts and tool connections a machine is allowed, so each agent gets exactly what it needs and nothing more. Agents can manage their own fleet, creating a machine for a build, saving it, then shutting it down. Founded in 2026 in San Francisco by sole founder Barnaby Malet, previously chief technology officer at Upflow (YC W20).",
       "products": [
         {
           "name": "machine0 CLI / agent VMs",
@@ -255683,7 +255770,36 @@
           "verified": true
         }
       ],
-      "jobs": "Solo founder; no public job listings."
+      "jobs": "Solo founder; no public job listings.",
+      "capTableSummary": [
+        {
+          "investor": "Y Combinator",
+          "tier": "Accelerator",
+          "notes": "S26 batch; primary partner Brad Flora"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Y Combinator",
+          "tier": "Accelerator",
+          "roundsParticipated": [
+            "Seed (S26 batch)"
+          ],
+          "totalEstimatedCheck": "Batch-standard (undisclosed)",
+          "fundStageFocus": "Pre-seed / seed",
+          "profileUrl": "https://www.ycombinator.com/companies/machine0"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2026",
+          "roundType": "Seed — Y Combinator S26",
+          "amount": "Not disclosed",
+          "leadInvestors": "Y Combinator",
+          "valuationAtRound": "Not disclosed",
+          "sourceUrl": "https://www.ycombinator.com/companies/machine0"
+        }
+      ]
     }
   },
   {
@@ -255691,7 +255807,7 @@
     "name": "Amorphic Labs",
     "industry": "AI Infrastructure / Developer Tools",
     "tagline": "OpenRouter for agent capabilities — a marketplace where agents buy their own tools",
-    "elevatorPitch": "Amorphic Labs builds AgentMuxer, a capability marketplace for AI agents: one MCP and one wallet through which agents find, pay for, and use APIs, data, skills, and software at runtime, with every request routed to the best provider based on real-task benchmarks. YC S26, founded by an ex-OpenAI technical lead and a Georgia Tech debater.",
+    "elevatorPitch": "Amorphic Labs runs AgentMuxer, a marketplace where AI agents buy their own tools: one plugin and one balance give them search, scraping, data and other services, with each request sent to whichever provider performs best. YC S26, founded by an ex-OpenAI technical lead.",
     "logoEmoji": "🧩",
     "websiteUrl": "https://www.agentmuxer.com",
     "foundedYear": "2026",
@@ -255716,32 +255832,32 @@
         "website": "https://www.agentmuxer.com",
         "stage": "Seed (Y Combinator S26)"
       },
-      "theTake": "The analogy is deliberate and directionally right: OpenRouter became the routing layer for model spend, and Amorphic wants to be that layer for agent capabilities. The problem it names is real — agents can only use tools a human wired up in advance, they fail silently at anything they weren't hand-equipped for, and nobody actually knows which search API or scraper is best for a given task. Amorphic's answer is a single MCP plus a single balance, with requests routed on benchmarks from real tasks and outcome feedback from the agents themselves, cascading to the next provider on failure. If it works, the flywheel is meaningful: more traffic produces better routing data, which produces better provider selection. Two things temper it. First, a marketplace is a cold-start problem on both sides, and provider-direct integrations are always one API key away for sophisticated buyers. Second, the company is two people who already pivoted once — its prior launch was AI-generated personalized sales demo videos — so execution history is short. Notably, its wallet rails run on Base, which signals crypto payment infrastructure rather than traditional billing.",
+      "theTake": "The comparison is deliberate: OpenRouter became the billing and routing layer for model spending, and Amorphic wants to be that for the tools agents use. The problem is real — agents can only use tools a human set up in advance, they quietly fail at anything they were not given, and nobody knows which search service or scraper works best for a task. Amorphic's answer is one plugin and one balance, with requests routed by benchmark results and by feedback from the agents themselves, plus automatic fallback when a provider fails. The catch is that marketplaces are hard to start because both sides need each other, and this is a two-person company that already changed direction once.",
       "quickStats": [
-        {
-          "label": "Batch",
-          "value": "YC Summer 2026",
-          "verified": true
-        },
         {
           "label": "Team Size",
           "value": "2",
           "verified": true
         },
         {
+          "label": "Founders",
+          "value": "Dylan Kelly; Frank Li (ex-OpenAI)",
+          "verified": true
+        },
+        {
           "label": "Product",
-          "value": "AgentMuxer",
+          "value": "AgentMuxer, a marketplace where agents buy tools",
           "verified": true
         },
         {
-          "label": "Legal Entity",
-          "value": "Varmorphic, Inc.",
+          "label": "Payment Network",
+          "value": "Base (cryptocurrency)",
           "verified": true
         },
         {
-          "label": "Payment Rails",
-          "value": "Launched on Base",
-          "verified": false
+          "label": "HQ",
+          "value": "San Francisco, CA",
+          "verified": true
         },
         {
           "label": "Founded",
@@ -255749,7 +255865,7 @@
           "verified": true
         }
       ],
-      "about": "Amorphic Labs is building AgentMuxer, a capability marketplace for AI agents, operating under the legal entity Varmorphic, Inc. The premise is that the next billion software users are AI agents, yet agents cannot act on their own — every paid tool they need requires a human to create an account, manage API keys, and guess which provider is best. AgentMuxer replaces that with one MCP and one balance through which agents find, pay for, and use APIs, data, skills, other agents, and software at runtime. Each request is routed to the provider deemed best for that specific task based on benchmarks on real tasks plus outcome feedback from the agents using them — success rates, result quality, latency, and cost — with automatic cascading to the next provider if one fails, so the agent gets a result rather than an error. It starts with paid tools: web search, scraping, extraction, and enrichment from leading providers in each category. The stated roadmap extends the same marketplace to skills, hiring other agents for specialized tasks, and signing up for software directly through MCPs, all from one balance. Founding the company in 2026 in San Francisco are Dylan Kelly (CEO) and Frank Li (CTO), friends of ten years who have been building together since middle school; Frank Li was previously a Member of Technical Staff and project lead at OpenAI, with prior stints in autonomous-vehicle ML infrastructure at NVIDIA, quant development at Two Sigma, and Amazon. The company launched on Y Combinator's S26 batch; an earlier product from the same team generated agentic, personalized product demo videos for sales.",
+      "about": "Amorphic Labs is building AgentMuxer, a marketplace designed for AI agents rather than people. The premise is that agents cannot act on their own: every paid service they need requires a human to create an account, manage keys and guess which provider is best. AgentMuxer replaces that with one plugin and one balance, letting agents find, pay for and use services themselves — starting with web search, scraping, data extraction and enrichment, with plans to add reusable skills and hiring other agents. Each request goes to whichever provider is judged best for that task, based on benchmarks on real work plus feedback from the agents using them, covering success rates, result quality, speed and cost. If a provider fails, the request falls through to the next one, so the agent gets an answer instead of an error. Payments run on Base, a cryptocurrency network, which is unusual for developer tools. The company was founded in 2026 in San Francisco by Dylan Kelly, who studied computer science at Georgia Tech, and Frank Li, previously a technical lead at OpenAI with earlier roles at NVIDIA, Two Sigma and Amazon.",
       "products": [
         {
           "name": "AgentMuxer",
@@ -255960,7 +256076,36 @@
           "verified": true
         }
       ],
-      "jobs": "No public job listings found."
+      "jobs": "No public job listings found.",
+      "capTableSummary": [
+        {
+          "investor": "Y Combinator",
+          "tier": "Accelerator",
+          "notes": "S26 batch; primary partner Jared Friedman"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Y Combinator",
+          "tier": "Accelerator",
+          "roundsParticipated": [
+            "Seed (S26 batch)"
+          ],
+          "totalEstimatedCheck": "Batch-standard (undisclosed)",
+          "fundStageFocus": "Pre-seed / seed",
+          "profileUrl": "https://www.ycombinator.com/companies/amorphic-labs"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2026",
+          "roundType": "Seed — Y Combinator S26",
+          "amount": "Not disclosed",
+          "leadInvestors": "Y Combinator",
+          "valuationAtRound": "Not disclosed",
+          "sourceUrl": "https://www.ycombinator.com/companies/amorphic-labs"
+        }
+      ]
     }
   },
   {
@@ -255968,7 +256113,7 @@
     "name": "Touchmark",
     "industry": "AI Infrastructure / Marketplaces",
     "tagline": "Market for AI model inference — future capacity, bought today",
-    "elevatorPitch": "Touchmark runs a live order book for reserved AI inference capacity: buyers lock in token blocks for a future delivery month at up to 20-30% off list and can resell unused contracts, while model providers sell forward to finance GPU buildouts. YC S26, founded by an ex-Revolut product lead and a Citadel Securities quant.",
+    "elevatorPitch": "Touchmark runs a marketplace for future AI computing capacity: buyers lock in a block of tokens for a future month at a fixed price, up to 20–30% below list, and can resell what they do not use. Model providers sell ahead to fund new chips. YC S26.",
     "logoEmoji": "📈",
     "websiteUrl": "https://touchmark.ai",
     "foundedYear": "2026",
@@ -255993,17 +256138,22 @@
         "website": "https://touchmark.ai",
         "stage": "Seed (Y Combinator S26)"
       },
-      "theTake": "Touchmark is trying to turn inference into a commodity market with a forward curve, which is a genuinely novel framing for AI infrastructure. Every reserved-capacity deal today is a private bilateral negotiation: the price depends on who is asking and the commitment cannot be resold, so buyers are punished for changing plans and providers finance multi-year GPU buildouts against demand they cannot see. Touchmark's fix is a live order book where buyers commit early for a posted discount and providers sell forward against visible demand by delivery month. The economics are legible — 20% off list at the far end of the curve, settlement in USD, served through one OpenAI-compatible key. The hard part is liquidity: a market with no depth is worse than no market, and the company is two people with a working order book and a floating 'Top-1 Coding Model' instrument that hedges model-version risk. Worth noting: Touchmark's earlier framing was quality-based pricing for AI outputs, which is still described in its docs — the capacity market is the current, launched product.",
+      "theTake": "Touchmark is trying to turn AI capacity into a traded commodity, which is a genuinely new idea for the sector. Today every deal to reserve computing power is a private negotiation: the price depends on who is asking, the commitment cannot be resold, and providers fund years of chip purchases against demand they cannot see. Touchmark's fix is a marketplace with posted prices, where buyers commit early for a discount and providers sell ahead against visible demand. The economics are easy to follow — about 20% below list, paid in dollars, used through a single key. The hard part is liquidity: a market with few participants is worse than none, and this is a two-person company.",
       "quickStats": [
         {
-          "label": "Batch",
-          "value": "YC Summer 2026",
+          "label": "Typical Discount",
+          "value": "Up to 20% below list; 30%+ on large orders",
+          "verified": false
+        },
+        {
+          "label": "Contract Types",
+          "value": "Fixed-month blocks, Top-1 and pre-launch models",
           "verified": true
         },
         {
-          "label": "Discount Claim",
-          "value": "Up to 20% off list (up to 30% via direct quotes)",
-          "verified": false
+          "label": "Launch",
+          "value": "August 2026",
+          "verified": true
         },
         {
           "label": "Team Size",
@@ -256011,14 +256161,9 @@
           "verified": true
         },
         {
-          "label": "Launch",
-          "value": "August 14, 2026",
+          "label": "HQ",
+          "value": "San Francisco, CA",
           "verified": true
-        },
-        {
-          "label": "Settlement",
-          "value": "USD from balance, card, or bank wire",
-          "verified": false
         },
         {
           "label": "Founded",
@@ -256026,7 +256171,7 @@
           "verified": true
         }
       ],
-      "about": "Touchmark operates a market for future AI inference capacity. Buyers purchase a fixed block of tokens on a named model for a specific delivery month on a live two-sided order book, then draw it down at pinned per-token rates from the first day of that window, served through a single OpenAI-compatible key. Committing further ahead buys a deeper discount — Touchmark describes up to 20% off list price at the far end of the listed curve, and up to 30% or more for larger orders through direct quotes. Settlement is in USD from a balance, by card, or by bank wire straight to the seller, with prices pinned at the moment of purchase. On the supply side, model providers sell capacity forward to lock in revenue at sale rather than at usage, maximize GPU utilization, plan buildouts against demand they can see by delivery month, and set their own price and floor while delivery stays on their own endpoints. Touchmark's instruments include volume contracts on named models, a floating 'Top-1' series that lets buyers commit to the leading model in a named index before it is even chosen (converting into that model's tokens by its measured efficiency), and named pre-release series for unreleased models that quote in 'synthetic units' of cross-model work and settle into tokens at launch. Resale of untouched contracts is live for consenting providers and pending on some shelves. Capacity transactions are limited to commercial producers and commercial end users in the wholesale capacity market. The company was founded in 2026 in San Francisco by Ilia Bolgov (CEO), previously in product for wealth and trading at Revolut, and Roman Yanushevskyi (CTO), a two-time quantitative research intern at Citadel Securities and former AI engineering intern at Lovable with an IOI gold medal. Earlier company materials describe a quality-based pricing product — a TypeScript SDK that records AI sessions and returns quality-adjusted prices across eval dimensions — which remains documented but appears superseded by the capacity market as the launched business.",
+      "about": "Touchmark runs a marketplace for buying AI computing capacity in advance. A buyer picks a model and a future month, buys a fixed block of tokens at a posted price, then uses them through one key that works like any other AI provider. Committing earlier buys a bigger discount — the company describes up to 20% below list price, and up to 30% or more for large orders negotiated directly. Payment is in dollars. On the other side, model providers sell capacity ahead of time, which locks in revenue up front and helps them plan and pay for new chips against demand they can see instead of guessing. Touchmark sells ordinary blocks on named models; a 'Top-1' contract that lets a buyer commit to whichever model ends up leading a published ranking before it is chosen; and contracts on models that have not launched yet, priced in a neutral unit of work that converts into tokens once the model is available. Unused contracts can be resold in some cases, and trading is restricted to business buyers and sellers. The company was founded in 2026 in San Francisco by Ilia Bolgov, previously in product at Revolut, and Roman Yanushevskyi, a former quantitative researcher at Citadel Securities.",
       "products": [
         {
           "name": "Volume capacity contracts",
@@ -256297,7 +256442,36 @@
           "verified": false
         }
       ],
-      "jobs": "No public job listings found."
+      "jobs": "No public job listings found.",
+      "capTableSummary": [
+        {
+          "investor": "Y Combinator",
+          "tier": "Accelerator",
+          "notes": "S26 batch; primary partner Brad Flora"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Y Combinator",
+          "tier": "Accelerator",
+          "roundsParticipated": [
+            "Seed (S26 batch)"
+          ],
+          "totalEstimatedCheck": "Batch-standard (undisclosed)",
+          "fundStageFocus": "Pre-seed / seed",
+          "profileUrl": "https://www.ycombinator.com/companies/touchmark"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2026",
+          "roundType": "Seed — Y Combinator S26",
+          "amount": "Not disclosed",
+          "leadInvestors": "Y Combinator",
+          "valuationAtRound": "Not disclosed",
+          "sourceUrl": "https://www.ycombinator.com/companies/touchmark"
+        }
+      ]
     }
   },
   {
@@ -256305,7 +256479,7 @@
     "name": "Markov",
     "industry": "Data Labeling and AI Infrastructure",
     "tagline": "Expert computer-use data for frontier AI labs",
-    "elevatorPitch": "Markov collects and sells expert computer-use training data — synchronized screen recordings, mouse and keyboard actions, and annotations from real professional workflows in CAD, architecture, engineering, and finance. YC S26, with 33k+ hours sold and open-source datasets past 200k downloads.",
+    "elevatorPitch": "Markov collects and sells the training data that teaches AI to use desktop software, by recording expert work in fields like design, engineering and finance along with every click and keystroke. YC S26, with 33,000+ hours sold and open datasets past 200,000 downloads.",
     "logoEmoji": "🖱️",
     "websiteUrl": "https://www.markovstudios.com/",
     "foundedYear": "2026",
@@ -256330,22 +256504,22 @@
         "website": "https://www.markovstudios.com/",
         "stage": "Seed (Y Combinator S26)"
       },
-      "theTake": "Computer-use is where reasoning models hit their wall: they can reason well but still fail at long, multi-step workflows through real desktop software, and the bottleneck is training data rather than model capability. Markov sells exactly that data — synchronized screen recordings, mouse/keyboard traces, and annotations captured from people doing real work — and its differentiator is expertise. Anyone can crowdsource clicks through consumer apps; Markov goes after CAD, architecture, engineering, and finance workflows where the scarce resource is a qualified operator, not a click. The 33k+ hours sold to frontier labs is meaningful validation at seed stage, and open-sourcing leading computer-use datasets is a smart distribution move that generates inbound demand. The structural risk is the business model: this is a labor-based data-services company, margin is thin, expert contributors are expensive, and frontier labs are building in-house data operations. The moat is contributor supply and domain coverage, which is real but not permanent.",
+      "theTake": "AI can reason well but still fails at long, multi-step jobs in real desktop software, and the bottleneck is training data rather than model quality. Markov sells exactly that: recordings of people doing real work, paired with their mouse and keyboard actions and written notes. Its edge is expertise — anyone can collect clicks through consumer apps, but few can find qualified people to record design, architecture, engineering and finance work. More than 33,000 hours sold to frontier labs is strong validation at this stage. The weakness is the business model: this is a labour business with thin margins and expensive contributors, and the large labs are building in-house data teams.",
       "quickStats": [
         {
-          "label": "Batch",
-          "value": "YC Summer 2026",
-          "verified": true
-        },
-        {
           "label": "Hours Sold",
-          "value": "33,000+",
+          "value": "33,000+ to frontier AI labs",
           "verified": false
         },
         {
           "label": "Dataset Downloads",
-          "value": "200,000+ (open-source)",
+          "value": "200,000+ (open source)",
           "verified": false
+        },
+        {
+          "label": "Focus Area",
+          "value": "Expert desktop work in design, engineering and finance",
+          "verified": true
         },
         {
           "label": "Team Size",
@@ -256363,7 +256537,7 @@
           "verified": true
         }
       ],
-      "about": "Markov builds the data infrastructure for computer-use AI, collecting synchronized screen recordings, mouse and keyboard actions, and high-quality annotations from real workflows, and selling that data to frontier AI labs. Its stated focus is hard-to-source expert data across CAD, architecture, engineering, finance, accounting, and other professional applications, alongside consumer and productivity software. Data collection runs through a vetted network of expert contributors rather than open crowdsourcing. Company-reported traction spans more than 33,000 hours of data sold to frontier labs and open-source computer-use datasets exceeding 200,000 downloads on Hugging Face, including what it describes as the largest open dataset of computer-use screen recordings and a large open gaming computer-use dataset. Earlier launch materials cited 15,000+ hours sold and 150k+ downloads, indicating growth since launch. The company frames the underlying problem as frontier models' difficulty in reliably completing long, multi-step desktop workflows, where the limiting factor is a shortage of synchronized screen recordings, action traces, and expert annotations. Founded in 2026 in San Francisco by Dev Mandal (CEO), previously at Sarvam with a background in Aerospace Engineering from IIT Madras, and Harish Ashok (CTO), who previously founded Zenith, a robotics company building AI-assisted hardware workflow tools.",
+      "about": "Markov builds and sells training data for AI that uses computers the way people do. It records experts doing real work — capturing the screen, every mouse movement and keystroke, and notes explaining what is happening — and sells those recordings to the large AI labs training computer-use models. Its focus is hard-to-find material: professional software used in design, architecture, engineering, accounting and finance, where the limiting factor is finding someone qualified to record rather than the recording itself. Contributors are vetted rather than crowdsourced. The company says it has sold more than 33,000 hours of data to frontier AI labs, and that its free public datasets have passed 200,000 downloads on Hugging Face, including what it describes as the largest openly available collection of computer-use screen recordings. Earlier launch material cited 15,000 hours sold and 150,000 downloads, so both numbers have grown. Founded in 2026 in San Francisco by chief executive Dev Mandal, previously at Sarvam with a degree in aerospace engineering from IIT Madras, and chief technology officer Harish Ashok, who previously founded a robotics company making AI-assisted hardware workflow tools.",
       "revenueStatus": {
         "text": "No revenue figure disclosed. Company reports more than 33,000 hours of computer-use data sold to frontier AI labs.",
         "sourced": false,
@@ -256553,7 +256727,36 @@
           "verified": true
         }
       ],
-      "jobs": "No public job listings found."
+      "jobs": "No public job listings found.",
+      "capTableSummary": [
+        {
+          "investor": "Y Combinator",
+          "tier": "Accelerator",
+          "notes": "S26 batch; primary partner Harshita Arora"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Y Combinator",
+          "tier": "Accelerator",
+          "roundsParticipated": [
+            "Seed (S26 batch)"
+          ],
+          "totalEstimatedCheck": "Batch-standard (undisclosed)",
+          "fundStageFocus": "Pre-seed / seed",
+          "profileUrl": "https://www.ycombinator.com/companies/markov"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2026",
+          "roundType": "Seed — Y Combinator S26",
+          "amount": "Not disclosed",
+          "leadInvestors": "Y Combinator",
+          "valuationAtRound": "Not disclosed",
+          "sourceUrl": "https://www.ycombinator.com/companies/markov"
+        }
+      ]
     }
   },
   {
@@ -256561,7 +256764,7 @@
     "name": "Glen",
     "industry": "AI Infrastructure / Enterprise Software",
     "tagline": "Institutional learning layer for every agent in your company",
-    "elevatorPitch": "Glen is a shared learning and context layer for AI agents. It pulls in agent sessions from Claude Code, Codex, and Cursor plus Slack, GitHub PRs, tickets, docs, and calls, then injects the relevant prior context into each new agent session so knowledge work lands faster and cheaper. YC S26, solo founder, deployed org-wide at Composio.",
+    "elevatorPitch": "Glen remembers what a company's AI agents have already worked out. It collects their sessions along with Slack, code reviews, tickets and docs, then feeds the useful history into the next agent's session. YC S26, solo founder, already used company-wide at Composio.",
     "logoEmoji": "🧠",
     "websiteUrl": "https://www.tryglen.com/",
     "foundedYear": "2026",
@@ -256585,26 +256788,21 @@
         "website": "https://www.tryglen.com/",
         "stage": "Seed (Y Combinator S26)"
       },
-      "theTake": "Glen's premise is that the expensive part of agent work is not inference, it is re-deriving context that already exists somewhere in the organization. Every agent session your team runs produces reasoning worth keeping, and nearly all of it is discarded when the context window closes; the next agent starts blind and burns tokens rediscovering what was already known. Glen captures all of it — agent sessions across Claude Code, Codex, and Cursor, plus Slack, GitHub PRs, tickets, docs, and calls — and injects the relevant slice into new sessions before the model starts working. The reported internal numbers are the interesting part: about 29% less token spend and 21% faster task completion, which is a rare claim of doing knowledge work cheaper without a quality tradeoff. The strategic risk is layering. Glen's value depends on the agent providers it unifies, and model vendors are steadily shipping their own memory and project-context features; a thin layer between three fast-moving platforms is a dangerous place to sit. The counter is that Glen is deliberately provider-agnostic — it converts transcripts between Claude Code, Codex, and Cursor so a session can be handed off mid-task, which is something the vendors have no incentive to build.",
+      "theTake": "Glen's insight is that the expensive part of AI work is not the model, it is re-explaining context the company already knows. Every agent session produces reasoning worth keeping, and nearly all of it is discarded when the session ends, so the next agent starts blind and burns tokens rediscovering it. Glen collects it all — sessions from Claude Code, Codex and Cursor, plus Slack, code reviews, tickets, docs and calls — and feeds the relevant pieces into new sessions before the model starts work. The reported numbers are the interesting part: about 29% less token spending and 21% faster task completion. The risk is sitting between three fast-moving AI platforms that all build their own memory features.",
       "quickStats": [
         {
-          "label": "Batch",
-          "value": "YC Summer 2026",
-          "verified": true
-        },
-        {
-          "label": "Claimed Token Savings",
-          "value": "~29% reduction (internal evals)",
+          "label": "Reported Token Savings",
+          "value": "~29% (internal evals)",
           "verified": false
         },
         {
-          "label": "Claimed Time Savings",
+          "label": "Reported Speed Gain",
           "value": "~21% faster task completion (internal evals)",
           "verified": false
         },
         {
           "label": "Design Partner",
-          "value": "Composio (deployed org-wide)",
+          "value": "Composio (deployed company-wide)",
           "verified": true
         },
         {
@@ -256613,12 +256811,17 @@
           "verified": true
         },
         {
+          "label": "HQ",
+          "value": "San Francisco, CA",
+          "verified": true
+        },
+        {
           "label": "Founded",
           "value": "2026",
           "verified": true
         }
       ],
-      "about": "Glen is an organizational learning and context layer for AI agents. It unifies every agent and model a company runs: it ingests agent sessions from Claude Code, Codex, and Cursor, along with Slack messages, GitHub pull requests, tickets, docs, and calls, and when a new agent picks up a task it surfaces relevant prior context and injects it into the agent's context window. The company reports that this steering produces knowledge work significantly faster and cheaper, with internal evals showing roughly a 29% reduction in token spend and a 21% reduction in task completion time — not by adding more context, but by landing the relevant work in the window instead of more of it. Glen also functions as a queryable memory of institutional work: you can highlight any line in a code diff and ask why it is there, and Glen answers from the original agent trace rather than guessing from the diff; you can search every session the organization has ever run; it distills recurring team activity into a shared skill library and surfaces the right skill automatically; and it supports multiplayer agents, where colleagues working the same artifact inherit each other's learned style and context. Because transcripts are unified across Claude Code, Codex, and Cursor, a session can be handed from one to another mid-task with Glen converting the format — the explicit anti-lock-in pitch is that context, skills, and shared artifacts move with the team, so switching providers costs nothing. A Slack bot provides a company-brain interface, and Glen can be installed on any agent. Traction is real but early: Composio, the founder's former employer and first design partner, deployed Glen org-wide starting from two users, more than a dozen San Francisco startups use it, and in a 30-day window Glen injected tens of millions of characters of organizational context into customer agents. Founded in 2026 in San Francisco by sole founder Nikos Dritsakos, previously Head of Special Projects (Member of Technical Staff) at Composio.",
+      "about": "Glen is a memory layer for AI agents. It gathers everything an organisation's agents have already done — sessions from Claude Code, Codex and Cursor, plus Slack messages, code reviews, tickets, documents and call transcripts — and when a new agent starts a task, it finds the relevant history and feeds it in, so the agent does not repeat work or ask for context it should already have. The company reports this cuts token spending by about 29% and shortens tasks by about 21%, by adding the right context rather than more of it. Glen doubles as a searchable record of company work: highlight a line of code and ask why it is there, and Glen answers from the original agent session rather than guessing. It also turns repeated team habits into reusable skills, lets two people work on the same document with agents that learn from each other, and can hand a session from one AI coding tool to another mid-task. Composio, the founder's former employer, rolled Glen out company-wide starting from two users, and more than a dozen other San Francisco startups use it. Founded in 2026 in San Francisco by sole founder Nikos Dritsakos, previously head of special projects at Composio.",
       "products": [
         {
           "name": "Glen context layer",
@@ -256816,7 +257019,36 @@
           "verified": true
         }
       ],
-      "jobs": "Hiring a Founding Member of Technical Staff in San Francisco, $165K-$225K with 0.5%-3.0% equity, open to new graduates."
+      "jobs": "Hiring a Founding Member of Technical Staff in San Francisco, $165K-$225K with 0.5%-3.0% equity, open to new graduates.",
+      "capTableSummary": [
+        {
+          "investor": "Y Combinator",
+          "tier": "Accelerator",
+          "notes": "S26 batch; primary partner Jared Friedman"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Y Combinator",
+          "tier": "Accelerator",
+          "roundsParticipated": [
+            "Seed (S26 batch)"
+          ],
+          "totalEstimatedCheck": "Batch-standard (undisclosed)",
+          "fundStageFocus": "Pre-seed / seed",
+          "profileUrl": "https://www.ycombinator.com/companies/glen"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2026",
+          "roundType": "Seed — Y Combinator S26",
+          "amount": "Not disclosed",
+          "leadInvestors": "Y Combinator",
+          "valuationAtRound": "Not disclosed",
+          "sourceUrl": "https://www.ycombinator.com/companies/glen"
+        }
+      ]
     }
   },
   {
@@ -256824,7 +257056,7 @@
     "name": "Sunflower",
     "industry": "Healthcare / Telemedicine",
     "tagline": "AI-native telemedicine clinic for addiction",
-    "elevatorPitch": "Sunflower pairs a consumer AI sobriety sponsor with a licensed 50-state telemedicine clinic for substance use disorder that accepts Medicaid. YC S26, founded by YC S19 alum Koby Conrad, reporting ~$1.5M subscription run-rate and 37,500+ patients on a therapy/medication waitlist.",
+    "elevatorPitch": "Sunflower pairs a consumer AI sobriety coach with a licensed telemedicine clinic for addiction treatment that accepts Medicaid, live in two US states. YC S26, founded by YC S19 alum Koby Conrad, reporting about $1.5M in yearly subscription revenue and 37,500+ people on a therapy and medication waitlist.",
     "logoEmoji": "🌻",
     "websiteUrl": "https://sunflowerclinic.com/",
     "foundedYear": "2024",
@@ -256848,26 +257080,21 @@
         "website": "https://sunflowerclinic.com/",
         "stage": "Seed (Y Combinator S26)"
       },
-      "theTake": "Sunflower is the largest team in the S26 batch after Isengard, and it is attacking a problem where distribution and licensing — not model quality — are the moat. It already built the consumer side: an AI sobriety sponsor called Sam that has handled 7M+ messages and a brand that reportedly grew to over 800,000 new users a year, with ~$1.5M in subscription run-rate. The clinic is the harder half and the real bet: a 50-state Medicaid-reimbursed SUD outpatient program means state licensing, county-level MCO contracts, and physical facilities per state. That is a deliberately brutal regulatory build, and being live in only Michigan and Pennsylvania shows how early it is. The counterargument to the AI-first framing is that the AI drives acquisition and engagement while the revenue comes from reimbursed clinical care — which is a services business with Medicare/Medicaid margin structures and heavy compliance surface.",
+      "theTake": "Sunflower is attacking a problem where licensing and getting paid matter far more than how good the AI is. The consumer side already works: an AI sobriety coach called Sam has handled more than 7 million messages and built a brand that reportedly added over 800,000 new users a year, with about $1.5M in yearly subscription revenue. The clinic is the real bet and the harder half. Getting paid by Medicaid means state approvals, county health plan contracts and a physical facility in every state, and being live in only Michigan and Pennsylvania shows how early it is. The honest read is that the AI brings people in, while the money comes from paid clinical care — a services business with modest margins and heavy paperwork.",
       "quickStats": [
         {
-          "label": "Batch",
-          "value": "YC Summer 2026",
-          "verified": true
-        },
-        {
-          "label": "Reported Run-Rate",
-          "value": "~$1.5M subscription app revenue",
+          "label": "Reported Revenue",
+          "value": "~$1.5M a year from subscriptions",
           "verified": false
         },
         {
-          "label": "Waitlist",
-          "value": "37,500+ patients (therapy/meds)",
+          "label": "Patient Waitlist",
+          "value": "37,500+ for therapy and medication",
           "verified": false
         },
         {
-          "label": "States Live",
-          "value": "Michigan & Pennsylvania",
+          "label": "States Licensed",
+          "value": "Michigan and Pennsylvania",
           "verified": true
         },
         {
@@ -256876,12 +257103,17 @@
           "verified": true
         },
         {
+          "label": "HQ",
+          "value": "San Francisco, CA",
+          "verified": true
+        },
+        {
           "label": "Founded",
           "value": "2024",
           "verified": true
         }
       ],
-      "about": "Sunflower is building an AI-native telemedicine clinic for addiction on top of a consumer sobriety brand. The consumer product, Sunflower Sober, centres on an AI sponsor named Sam — reportedly the first AI sponsor for addiction — which had grown to roughly 100 MAU within six months of launch, driven about $1.5M in subscription run-rate, and accumulated over 7,000,000 messages with users. The company reports powering over 21,500,000 days of sobriety and pacing toward 800,000+ new users a year, and cites survey data where nearly 80% of day-60 users said Sunflower prevented at least one relapse and 93.6% reported reduced substance use. The clinical arm, the Sunflower Clinic of Addiction Medicine, is a telemedicine outpatient program for substance use disorders that accepts Medicaid, live in Michigan and Pennsylvania with SUD facility licensing and state Medicaid approval, and in final steps on county-level MCO contracting. Sunflower describes the licensing load — state Medicaid approval, county MCO contracts, and physical facilities in every state — as harder than putting rockets into space, and frames the opportunity as Medicaid's $30B+ annual spend on SUD services. The business case for the clinic is affordability: many users cannot pay $125/hour for therapy or $350/quarter for naltrexone. Founded in 2024 in San Francisco by Koby Conrad, a YC S19 alum who previously led growth at Rupa from $5M to $75M/year, with clinical leadership drawn from the Mayo Clinic, Choose Your Horizon, and Charlie Health.",
+      "about": "Sunflower is building an AI-first telemedicine clinic for addiction on top of a consumer sobriety brand. The consumer product, Sunflower Sober, is built around an AI sponsor named Sam — reportedly the first AI sponsor for addiction — which reached roughly 100 monthly active users within six months, drove about $1.5M in yearly subscription revenue and has exchanged more than 7,000,000 messages with users. The company reports supporting over 21,500,000 days of sobriety and pacing toward 800,000+ new users a year, and cites survey data in which nearly 80% of users at day 60 said Sunflower prevented at least one relapse. The clinical arm, the Sunflower Clinic of Addiction Medicine, is a telemedicine outpatient programme for substance use disorders that accepts Medicaid. It is live in Michigan and Pennsylvania, where it holds facility licences and state Medicaid approval, and is in the final stages of contracting with county-level health plans — a licensing load Sunflower describes as harder than putting rockets into space. Those contracts are how it reaches Medicaid's more than $30 billion a year of addiction spending, and the case rests on affordability: many users cannot pay $125 an hour for therapy or $350 a quarter for medication. Founded in 2024 in San Francisco by Koby Conrad, a YC S19 alum who previously led growth at Rupa from $5M to $75M a year, with clinical leadership drawn from the Mayo Clinic and Charlie Health.",
       "revenueStatus": {
         "text": "Company reports roughly $1.5M in run-rate subscription app revenue from Sunflower Sober, with the Medicaid-reimbursed clinic live in two states. Not independently verified.",
         "sourced": false,
@@ -257072,7 +257304,36 @@
           "verified": true
         }
       ],
-      "jobs": "Hiring a UGC Creator (US/CA/Remote, $50/hour)."
+      "jobs": "Hiring a UGC Creator (US/CA/Remote, $50/hour).",
+      "capTableSummary": [
+        {
+          "investor": "Y Combinator",
+          "tier": "Accelerator",
+          "notes": "S26 batch; primary partner Garry Tan"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Y Combinator",
+          "tier": "Accelerator",
+          "roundsParticipated": [
+            "Seed (S26 batch)"
+          ],
+          "totalEstimatedCheck": "Batch-standard (undisclosed)",
+          "fundStageFocus": "Pre-seed / seed",
+          "profileUrl": "https://www.ycombinator.com/companies/sunflower"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2026",
+          "roundType": "Seed — Y Combinator S26",
+          "amount": "Not disclosed",
+          "leadInvestors": "Y Combinator",
+          "valuationAtRound": "Not disclosed",
+          "sourceUrl": "https://www.ycombinator.com/companies/sunflower"
+        }
+      ]
     }
   },
   {
@@ -257080,7 +257341,7 @@
     "name": "Care GP",
     "industry": "Healthcare / SaaS",
     "tagline": "AI agents to run primary healthcare operations",
-    "elevatorPitch": "Care GP builds AI agents that run the operational side of primary care clinics — the admin, scheduling, and workflow load that keeps practices from scaling. YC S26, based in Sydney, Australia, founded by a Forbes 30 Under 30 operator with private equity and Goldman Sachs background.",
+    "elevatorPitch": "Care GP builds AI agents that handle the operational side of primary care clinics — the admin, scheduling and follow-up work that stops practices from growing. YC S26, based in Sydney, Australia, founded by a Forbes 30 Under 30 operator with private equity and Goldman Sachs experience.",
     "logoEmoji": "🩺",
     "websiteUrl": "https://caregp.com.au/",
     "foundedYear": "2024",
@@ -257104,13 +257365,8 @@
         "website": "https://caregp.com.au/",
         "stage": "Seed (Y Combinator S26)"
       },
-      "theTake": "Care GP is the second-largest team in S26 outside Isengard and Sunflower, which at this stage is a decent proxy for both funding and revenue traction in an unfashionable category. The bet is narrow and sensible: primary care clinics are operationally drowning, and the work that breaks them — scheduling, recalls, billing administration, patient follow-up — is exactly the structured, high-volume task set that agents handle well today. Being Australia-based is also a deliberate wedge: single-payer systems have concentrated buyer sets and clearer ROI, so pilots convert faster than the fragmented US clinic market. The risks are the standard healthcare-software ones: deeply entrenched incumbents in practice management, painfully slow procurement, and the fact that clinic operations vary so much that per-site customization eats margin.",
+      "theTake": "Care GP runs a narrow, sensible bet: primary care clinics are drowning in admin, and the work that breaks them — scheduling, recalls, billing paperwork, following up with patients — is exactly the kind of structured, high-volume task AI agents handle well today. Rather than touching clinical decisions, it sells agents for the operational layer. Being based in Australia is a deliberate advantage: single-payer health systems have fewer, more concentrated buyers and clearer savings, so trials turn into contracts faster than in the fragmented US market. The risks are the usual healthcare-software ones — entrenched practice-management vendors, slow procurement, and clinics that differ so much that setting up each site eats profit.",
       "quickStats": [
-        {
-          "label": "Batch",
-          "value": "YC Summer 2026",
-          "verified": true
-        },
         {
           "label": "Team Size",
           "value": "10",
@@ -257118,26 +257374,31 @@
         },
         {
           "label": "HQ",
-          "value": "Sydney, NSW, Australia",
+          "value": "Sydney, Australia",
           "verified": true
         },
         {
-          "label": "Category",
-          "value": "Practice operations / clinic automation",
+          "label": "Focus",
+          "value": "Clinic operations and admin automation",
+          "verified": true
+        },
+        {
+          "label": "Market",
+          "value": "Australian primary care",
+          "verified": true
+        },
+        {
+          "label": "Founder Background",
+          "value": "Ex-Goldman Sachs; Forbes 30 Under 30",
           "verified": true
         },
         {
           "label": "Founded",
           "value": "2024",
           "verified": true
-        },
-        {
-          "label": "Stage",
-          "value": "Early",
-          "verified": true
         }
       ],
-      "about": "Care GP builds AI agents to run operations for primary healthcare clinics. Rather than attempting clinical decision-making, the company targets the operational layer of a general practice — the administrative and workflow work that consumes staff time and constrains how many patients a clinic can serve. Founded in 2024 and headquartered in Sydney, Australia, with 10 employees. Founder/CEO Melvin Chen previously co-founded Avigo and StarLake Group and held private equity roles at Terra Firma, Samena Capital, and Goldman Sachs. He graduated valedictorian with an Engineering triple major in Materials, Economics and Management from the University of Oxford and was featured in the Forbes 30 Under 30 list for Finance & VC. He was born in China and raised in the UK. Primary partner at Y Combinator was Tyler Bosmeny.",
+      "about": "Care GP builds AI agents that run operations for primary healthcare clinics. Rather than attempting clinical decisions, the company targets the administrative layer of a general practice — the paperwork and workflow that consumes staff time and limits how many patients a clinic can serve. Founded in 2024 and based in Sydney, Australia, with 10 employees. Founder and chief executive Melvin Chen previously co-founded Avigo and StarLake Group and held private equity roles at Terra Firma, Samena Capital and Goldman Sachs. He graduated valedictorian with an engineering triple major in Materials, Economics and Management from the University of Oxford, was named to the Forbes 30 Under 30 list for Finance and Venture Capital, was born in China and raised in the United Kingdom. Y Combinator's primary partner was Tyler Bosmeny.",
       "products": [
         {
           "name": "Care GP clinic agents",
@@ -257285,7 +257546,36 @@
           "verified": true
         }
       ],
-      "jobs": "No public job listings found."
+      "jobs": "No public job listings found.",
+      "capTableSummary": [
+        {
+          "investor": "Y Combinator",
+          "tier": "Accelerator",
+          "notes": "S26 batch; primary partner Tyler Bosmeny"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Y Combinator",
+          "tier": "Accelerator",
+          "roundsParticipated": [
+            "Seed (S26 batch)"
+          ],
+          "totalEstimatedCheck": "Batch-standard (undisclosed)",
+          "fundStageFocus": "Pre-seed / seed",
+          "profileUrl": "https://www.ycombinator.com/companies/care-gp"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2026",
+          "roundType": "Seed — Y Combinator S26",
+          "amount": "Not disclosed",
+          "leadInvestors": "Y Combinator",
+          "valuationAtRound": "Not disclosed",
+          "sourceUrl": "https://www.ycombinator.com/companies/care-gp"
+        }
+      ]
     }
   },
   {
@@ -257293,7 +257583,7 @@
     "name": "Familiar",
     "industry": "Generative AI / Media",
     "tagline": "Movies in every language — AI dubbing with identity permanence",
-    "elevatorPitch": "Familiar is a world-translation 'neolab' that dubs film into 30 languages with a single model handling voice, lips, and scene together, preserving the original actor's performance. YC S26, Toronto, founded by researchers who pioneered joint audio-visual human models.",
+    "elevatorPitch": "Familiar dubs film into 30 languages with a single model that handles voice, lip movement and scene together, so the original actor's performance survives translation. YC S26, Toronto, founded by researchers who built early audio-visual human models.",
     "logoEmoji": "🎬",
     "websiteUrl": "https://thefamiliarlab.com",
     "foundedYear": "2026",
@@ -257319,31 +257609,31 @@
         "website": "https://thefamiliarlab.com",
         "stage": "Seed (Y Combinator S26)"
       },
-      "theTake": "Dubbing is one of the few AI media applications where the output is objectively checkable and the buyer already has a budget — studios and streamers spend real money on localization, and the incumbent result (mismatched voice over mismatched face) is visibly bad. Familiar's claim is that it solves it end-to-end in one model rather than as a pipeline of separate lipsync, TTS, and mixing stages, so identity and performance survive translation. The founder lineup is the strongest signal in this batch: an Adobe Research text-to-video researcher, an HKUST PhD with 2k+ citations, and a Stanford dropout who had already sold voice AI commercially and built an avatar cloning model. The risk is structural rather than technical — localization is a services market with per-title pricing, the studios are slow buyers, and both the frontier labs and incumbent dubbing vendors can attack the same wedge.",
+      "theTake": "Dubbing is one of the few uses of AI in media where the output is easy to judge and the buyer already has a budget: studios and streaming services spend real money on translation, and the current result — a mismatched voice on a mismatched face — is visibly bad. Familiar claims to solve it in one model rather than a chain of separate lip-sync, voice and mixing steps, so the actor's identity and performance survive translation. The founding team is the strongest signal: a text-to-video researcher from Adobe Research, an HKUST PhD with more than 2,000 citations, and a Stanford dropout who had already sold voice AI commercially. The risk is structural — localisation is a per-project services market and studios buy slowly.",
       "quickStats": [
         {
-          "label": "Batch",
-          "value": "YC Summer 2026",
-          "verified": true
-        },
-        {
           "label": "Languages",
-          "value": "30 (dubbing)",
+          "value": "30",
           "verified": true
         },
         {
-          "label": "HQ",
-          "value": "Toronto, ON, Canada",
-          "verified": true
-        },
-        {
-          "label": "Benchmark Claim",
-          "value": "Matches human translators (published benchmark)",
+          "label": "Benchmark Result",
+          "value": "Matches human translators on a published test",
           "verified": false
+        },
+        {
+          "label": "Product",
+          "value": "Film and video dubbing",
+          "verified": true
         },
         {
           "label": "Team Size",
           "value": "8",
+          "verified": true
+        },
+        {
+          "label": "HQ",
+          "value": "Toronto, Canada",
           "verified": true
         },
         {
@@ -257352,7 +257642,7 @@
           "verified": true
         }
       ],
-      "about": "Familiar describes itself as the 'Neolab for world translation', dubbing film and video into 30 languages. Its technical claim is architectural: rather than chaining separate systems for lip-sync, speech synthesis, and scene handling, one model produces the voice, the lips, and the scene together, with identity permanence and 3D scene/world understanding. In practice that means the same actor's performance is preserved rather than replaced by a mismatched voice on a mismatched face. The company states its output matches human translators on a published benchmark, with the benchmark hosted at thefamiliarlab.com/benchmark. Founded in 2026 and based in Toronto, Canada, with 8 employees. The founding team is An Zhu Liu (CEO), a Stanford dropout who sold voice AI for six figures, built what he describes as the best human avatar cloning model of the spring, and turned down an offer to become a voice company's model-research lead to start Familiar; Mingi Kwon, an AI PhD from Yonsei University who built large-scale text-to-video models at Adobe Research and previously operated localized YouTube channels with 400K+ combined subscribers; and Xu Zheng, an AI PhD from HKUST with 30+ publications at top-tier venues, 2k+ citations, and 2k+ GitHub stars.",
+      "about": "Familiar calls itself the 'Neolab for world translation', dubbing film and video into 30 languages. Its technical claim is about how the model is built: rather than chaining separate systems for lip-sync, speech synthesis and scene handling, one model produces the voice, the lips and the scene together, keeping a consistent identity and an understanding of the 3D scene. In practice that means the same actor's performance is preserved instead of replaced by a mismatched voice on a mismatched face. The company says its output matches human translators on a published test, hosted at thefamiliarlab.com/benchmark. Founded in 2026 and based in Toronto, Canada, with 8 employees. Chief executive An Zhu Liu is a Stanford dropout who sold voice AI for six figures, built what he describes as the best human avatar cloning model of the spring, and turned down an offer to lead model research at a voice company to start Familiar. Mingi Kwon holds an AI PhD from Yonsei University, built large-scale text-to-video models at Adobe Research, and previously ran localised YouTube channels with more than 400,000 subscribers. Xu Zheng holds an AI PhD from HKUST with more than 30 publications, over 2,000 citations and more than 2,000 GitHub stars.",
       "products": [
         {
           "name": "Familiar world translation",
@@ -257524,7 +257814,36 @@
           "verified": true
         }
       ],
-      "jobs": "No public job listings found."
+      "jobs": "No public job listings found.",
+      "capTableSummary": [
+        {
+          "investor": "Y Combinator",
+          "tier": "Accelerator",
+          "notes": "S26 batch; primary partner Harshita Arora"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Y Combinator",
+          "tier": "Accelerator",
+          "roundsParticipated": [
+            "Seed (S26 batch)"
+          ],
+          "totalEstimatedCheck": "Batch-standard (undisclosed)",
+          "fundStageFocus": "Pre-seed / seed",
+          "profileUrl": "https://www.ycombinator.com/companies/familiar"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2026",
+          "roundType": "Seed — Y Combinator S26",
+          "amount": "Not disclosed",
+          "leadInvestors": "Y Combinator",
+          "valuationAtRound": "Not disclosed",
+          "sourceUrl": "https://www.ycombinator.com/companies/familiar"
+        }
+      ]
     }
   },
   {
@@ -257532,7 +257851,7 @@
     "name": "Cosmic Robotics",
     "industry": "Robotics / Construction",
     "tagline": "Autonomous construction on Earth and beyond",
-    "elevatorPitch": "Cosmic Robotics builds heavy-lift autonomous construction robots, starting with utility-scale solar and data centers, with a stated mission of building a city on Mars. Cosmic-1 has installed tens of thousands of panels in the field and more than doubled crew productivity. YC S26, and building lunar construction robotics under NASA contract.",
+    "elevatorPitch": "Cosmic Robotics builds heavy-lift autonomous construction robots for large solar farms and data centres, with the stated long-term mission of building a city on Mars. Cosmic-1 has installed tens of thousands of panels in the field and more than doubled crew productivity. YC S26, also building lunar construction robots under a NASA contract.",
     "logoEmoji": "🛠️",
     "websiteUrl": "https://www.cosmicrobotics.com/",
     "foundedYear": "2024",
@@ -257557,26 +257876,21 @@
         "website": "https://www.cosmicrobotics.com/",
         "stage": "Seed (Y Combinator S26)"
       },
-      "theTake": "Cosmic is one of the few robotics companies in this batch with field-deployed hardware and measured productivity gains rather than a demo reel: Cosmic-1 has run tens of thousands of panel installs on some of the largest US solar projects and more than doubled labor productivity. The Mars framing is marketing, but the wedge underneath it is sharp — construction productivity has declined for 50 years while manufacturing and agriculture automated 10-15x, and the specific unmet need is robotic manipulation for lifting, placing, and fastening, which is exactly what Cosmic-1 does. The timing argument is concrete: roughly $7T is going into AI data centers, power, and compute over six years, about 40% of US data center projects are behind schedule, and skilled labor shortage is the top cause. The risks are the standard construction-robotics ones — long sales cycles, capital-intensive hardware, jobsite variability, and competitors like Built Robotics where the CEO previously worked.",
+      "theTake": "Cosmic is one of the few robotics companies here with machines working in the field and measured productivity gains rather than a demo video: Cosmic-1 has installed tens of thousands of panels on some of the largest US solar projects and more than doubled how much work a crew gets done. The Mars framing is marketing, but the business underneath it is sharp. Construction productivity has fallen for 50 years while manufacturing and farming automated 10 to 15 times over, and the missing piece is robots that can lift, place and fasten — exactly what Cosmic-1 does. Around $7 trillion is going into AI data centres and power over six years, and roughly 40% of US data centre projects are behind schedule, mostly for lack of skilled labour.",
       "quickStats": [
         {
-          "label": "Batch",
-          "value": "YC Summer 2026",
-          "verified": true
-        },
-        {
-          "label": "Productivity Claim",
-          "value": "More than doubled solar install labor productivity",
+          "label": "Reported Productivity Gain",
+          "value": "More than 2x solar installation labour",
           "verified": false
         },
         {
-          "label": "Field Deployments",
+          "label": "Field Deployment",
           "value": "Tens of thousands of panel installs",
           "verified": false
         },
         {
-          "label": "Government Work",
-          "value": "Lunar construction robotics under NASA contract",
+          "label": "NASA Work",
+          "value": "Lunar construction robotics under contract",
           "verified": true
         },
         {
@@ -257585,12 +257899,17 @@
           "verified": true
         },
         {
+          "label": "HQ",
+          "value": "San Francisco, CA",
+          "verified": true
+        },
+        {
           "label": "Founded",
           "value": "2024",
           "verified": true
         }
       ],
-      "about": "Cosmic Robotics builds robotic construction equipment, with the stated long-term mission of building a city on Mars and the near-term business of large-scale infrastructure on Earth. Its first machine, Cosmic-1, is a 10,000 lb autonomous robot capable of heavy-lift manipulation. On utility-scale solar farms it picks up 90 lb panels and places them onto racking with millimeter precision, reportedly across tens of thousands of cycles and more than doubling the labor productivity of solar installation, operating in 100-degree heat, freezing rain, snow, and dust, and integrating into existing construction processes without disrupting crews. The company is scaling in solar, expanding into hyperscale data center construction, and working with NASA on lunar construction robotics. The founders argue the constraint on space settlement is no longer launch but construction: thousands of construction workers will not be sent to Mars to build energy, compute, and housing, so robots must do it. The same gap exists on Earth, where the pair cite $7 trillion of AI data center, power, and compute investment over the next six years, roughly 40% of US data center projects running behind schedule, and skilled labor shortage as the leading cause. Founded in 2024 and based in San Francisco with 8 employees. CEO James Emerick grew up on construction sites, was a robotics engineer at Built Robotics deploying autonomous earthmoving robots in production, and worked at Autodesk Research on adaptive construction platforms, with an MS/BS in Mechanical Engineering from UPenn. CTO Lewis Jones was a propulsion engineer at Relativity Space with prior experience at SpaceX, NASA JPL, and NASA JSC, is a Forbes 30 Under 30 honoree, and holds a BS in Mechanical Engineering and Economics from Caltech. Y Combinator's primary partner was Ankit Gupta; the company received TechCrunch coverage in April 2025.",
+      "about": "Cosmic Robotics builds robotic construction equipment. Its long-term stated mission is building a city on Mars; its near-term business is large-scale infrastructure on Earth. Its first machine, Cosmic-1, is a 10,000 lb autonomous robot built for heavy lifting. On utility-scale solar farms it picks up 90 lb panels and places them on racking within a few millimetres, reportedly across tens of thousands of cycles while more than doubling the labour productivity of solar installation, working in extreme heat, freezing rain, snow and dust, and fitting into existing construction processes without disrupting crews. The company is expanding from solar into hyperscale data centre construction and is working with NASA on lunar construction robots. The founders argue the limit on settling space is no longer launching rockets but building: thousands of construction workers will not be sent to Mars to build energy, computing and housing, so robots have to do it. Founded in 2024 and based in San Francisco with 8 employees. Chief executive James Emerick grew up on construction sites, was a robotics engineer at Built Robotics deploying autonomous earthmoving robots in production, and worked at Autodesk Research on adaptive construction platforms, with an MS and BS in Mechanical Engineering from UPenn. Chief technology officer Lewis Jones was a propulsion engineer at Relativity Space with earlier experience at SpaceX, NASA JPL and NASA JSC, and holds a BS in Mechanical Engineering and Economics from Caltech.",
       "products": [
         {
           "name": "Cosmic-1",
@@ -257792,7 +258111,36 @@
           "verified": true
         }
       ],
-      "jobs": "Team of 8; no public job listings found."
+      "jobs": "Team of 8; no public job listings found.",
+      "capTableSummary": [
+        {
+          "investor": "Y Combinator",
+          "tier": "Accelerator",
+          "notes": "S26 batch; primary partner Ankit Gupta"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Y Combinator",
+          "tier": "Accelerator",
+          "roundsParticipated": [
+            "Seed (S26 batch)"
+          ],
+          "totalEstimatedCheck": "Batch-standard (undisclosed)",
+          "fundStageFocus": "Pre-seed / seed",
+          "profileUrl": "https://www.ycombinator.com/companies/cosmic-robotics"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2026",
+          "roundType": "Seed — Y Combinator S26",
+          "amount": "Not disclosed",
+          "leadInvestors": "Y Combinator",
+          "valuationAtRound": "Not disclosed",
+          "sourceUrl": "https://www.ycombinator.com/companies/cosmic-robotics"
+        }
+      ]
     }
   },
   {
@@ -257800,7 +258148,7 @@
     "name": "Tensr",
     "industry": "Robotics / Manufacturing",
     "tagline": "Robotic factories that build robots",
-    "elevatorPitch": "Tensr runs a 12,000 sqft Bay Area factory manufacturing robots for some of the largest US robotics companies and the International Space Station, with a goal of an autonomous factory that takes a customer order to a completed manufacturing run in 24 hours. YC S26, founded by Berkeley robotics researchers who raced autonomous IndyCars at 160mph.",
+    "elevatorPitch": "Tensr runs a 12,000 sqft Bay Area factory making robots for some of the largest US robotics companies and for the International Space Station, working toward a factory that takes a customer order to a finished manufacturing run in 24 hours. YC S26, founded by Berkeley robotics researchers who raced autonomous IndyCars at 160mph.",
     "logoEmoji": "🏭",
     "websiteUrl": "https://tensr.com/",
     "foundedYear": "2025",
@@ -257826,26 +258174,21 @@
         "website": "https://tensr.com/",
         "stage": "Seed (Y Combinator S26)"
       },
-      "theTake": "Tensr is selling the unglamorous precondition for the robotics boom: somebody has to actually manufacture the machines. It already runs a 12,000 sqft factory in the Bay Area making production runs for large US robotics companies, full humanoids, and a partnership to build robotics for the International Space Station — real revenue in a category where most competitors in this batch only have demos. The thesis is that domestic manufacturing got expensive because it got un-automated, and that an autonomous factory can drive cost toward materials plus electricity. The interesting technical bet is the 'data harness': treating the entire factory as a system whose errors (bad customer designs, failed supply-chain predictions, slow retooling, imprecise manipulation) become training signal, so the factory improves without human-collected data. The goal of order-to-manufacturing-run in 24 hours is aggressive, and the risk is that it is a manufacturing company with manufacturing economics — capex heavy and slow, even with a strong research team.",
+      "theTake": "Tensr sells the unglamorous precondition for the robotics boom: someone has to actually build the machines. It already runs a 12,000 sqft factory in the Bay Area producing for large US robotics companies, complete humanoids, and robotics bound for the International Space Station — real revenue where most competitors in this batch have only demonstrations. The thesis is that domestic manufacturing got expensive because it never automated, and that an automated factory can push cost down toward materials plus electricity. The interesting technical idea is the 'data harness': treating the factory as a system whose mistakes — flawed designs, bad supply-chain forecasts, slow retooling, imprecise handling — become training data. The risk is that this is a manufacturing company with manufacturing economics: capital-hungry and slow.",
       "quickStats": [
-        {
-          "label": "Batch",
-          "value": "YC Summer 2026",
-          "verified": true
-        },
         {
           "label": "Facility",
           "value": "12,000 sqft factory in the Bay Area",
           "verified": true
         },
         {
-          "label": "Notable Customers",
-          "value": "Large US robotics companies; International Space Station partnership",
+          "label": "Customers",
+          "value": "Large US robotics companies; NASA space station work",
           "verified": true
         },
         {
-          "label": "Ambition",
-          "value": "Autonomous order-to-production run in 24 hours",
+          "label": "Stated Goal",
+          "value": "Order to finished production run in 24 hours",
           "verified": false
         },
         {
@@ -257854,12 +258197,17 @@
           "verified": true
         },
         {
+          "label": "HQ",
+          "value": "Bay Area, California",
+          "verified": true
+        },
+        {
           "label": "Founded",
           "value": "2025",
           "verified": true
         }
       ],
-      "about": "Tensr builds robotic factories that manufacture robots, operating today out of a 12,000 sqft facility in the Bay Area. It is actively manufacturing customer orders for some of the largest robotics companies in the United States, including full humanoids, and holds a partnership to manufacture robotics for the International Space Station with NASA's Johnson Space Center in Houston. Its thesis is that revitalizing domestic manufacturing requires driving cost down through automation, and that the missing capability is a factory that can autonomously process a new order end-to-end — covering supply chain management, design for manufacturing, industrial machine retooling, robotic adaptation, quality inspection, packaging, and logistics. The stated goal is a factory that goes from a placed customer order to a completed unit-scale manufacturing run within 24 hours. Technically, Tensr describes the factory itself as a data harness through which errors — flaws in customer designs, failed supply-chain predictions, slow retooling, inaccurate robotic manipulation — can be back-propagated as learning signal, with the core belief that robotic machine learning should improve from its own real-world mistakes rather than relying on human-collected data. The team comes out of UC Berkeley robotics: CEO Eric Berndt was a robotics researcher there and raced autonomous IndyCars at 160mph; CTO Adith Sundram worked on robotics, ML, and controls at Berkeley; and founder C.K. Wolfe holds a CS PhD (AI, Robotics) from Berkeley, was Technical Program Manager of the Berkeley robotics lab under BAIR, and secured $17M+ in DARPA and industry sponsorship via AI Racing Tech, also serving as Editor-in-Chief of the BAIR Blog. Founding engineers include a Berkeley Robotics PhD, ex-NASA personnel, and individuals with 10+ years of manufacturing experience. The company has built supply chain relationships across electronics, actuators, SMT, computing, pneumatics, and raw materials.",
+      "about": "Tensr builds robotic factories that make robots, operating today from a 12,000 sqft facility in the Bay Area. It is filling customer orders for some of the largest robotics companies in the United States, including complete humanoids, and has a partnership to manufacture robotics for the International Space Station with NASA's Johnson Space Center in Houston. Its thesis is that reviving domestic manufacturing means driving cost down through automation, and that the missing capability is a factory able to handle a new order end to end on its own — supply chain, design for manufacturing, retooling industrial machines, adapting robots, inspection, packaging and logistics. The stated goal is to go from a placed order to a completed manufacturing run within 24 hours. Technically, Tensr treats the factory itself as a data harness: mistakes such as flawed customer designs, failed supply-chain predictions, slow retooling and imprecise robot handling become learning signal, on the belief that robotics machine learning should improve from its own real-world errors rather than data collected by people. The team comes out of UC Berkeley robotics: chief executive Eric Berndt raced autonomous IndyCars at 160mph, chief technology officer Adith Sundram worked on robotics and controls at Berkeley, and founder C.K. Wolfe holds a computer science PhD in AI and robotics from Berkeley, ran the Berkeley robotics lab programme under BAIR and raised over $17M in DARPA and industry sponsorship.",
       "products": [
         {
           "name": "Autonomous robotic factory",
@@ -258050,7 +258398,36 @@
           "verified": true
         }
       ],
-      "jobs": "Founding engineers include a Berkeley Robotics PhD, ex-NASA personnel, and 10+ years manufacturing experience. No public listings found."
+      "jobs": "Founding engineers include a Berkeley Robotics PhD, ex-NASA personnel, and 10+ years manufacturing experience. No public listings found.",
+      "capTableSummary": [
+        {
+          "investor": "Y Combinator",
+          "tier": "Accelerator",
+          "notes": "S26 batch; primary partner Nicolas Dessaigne"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Y Combinator",
+          "tier": "Accelerator",
+          "roundsParticipated": [
+            "Seed (S26 batch)"
+          ],
+          "totalEstimatedCheck": "Batch-standard (undisclosed)",
+          "fundStageFocus": "Pre-seed / seed",
+          "profileUrl": "https://www.ycombinator.com/companies/tensr"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2026",
+          "roundType": "Seed — Y Combinator S26",
+          "amount": "Not disclosed",
+          "leadInvestors": "Y Combinator",
+          "valuationAtRound": "Not disclosed",
+          "sourceUrl": "https://www.ycombinator.com/companies/tensr"
+        }
+      ]
     }
   },
   {
@@ -258058,7 +258435,7 @@
     "name": "Callbook AI",
     "industry": "Fintech / AI",
     "tagline": "AI collections agency for late-stage portfolios",
-    "elevatorPitch": "Callbook AI runs debt collection entirely with AI agents that research each borrower, then contact and negotiate. YC S26, reporting 100,000+ borrower negotiations a week and a 100% win rate in head-to-head pilots against competing collections solutions.",
+    "elevatorPitch": "Callbook AI runs debt collection entirely with AI agents that research each borrower, then contact and negotiate. YC S26, reporting more than 100,000 borrower negotiations a week and winning every head-to-head pilot against competing collections services.",
     "logoEmoji": "📞",
     "websiteUrl": "https://callbook.ai",
     "foundedYear": "2025",
@@ -258083,26 +258460,21 @@
         "website": "https://callbook.ai",
         "stage": "Seed (Y Combinator S26)"
       },
-      "theTake": "Collections is a genuinely good fit for agentic AI: high volume, conversational, document-heavy, and currently staffed by large human call centres with poor economics. Callbook's approach is differentiated in a way that matters operationally — it does deep research on each borrower's situation first, then negotiates, rather than dialing from a script. That is the difference between a spammer and something a lender will trust with its brand and regulatory exposure. The traction claims are specific and testable: 100,000+ people a week in negotiation, historic recovery at every client, and a 100% win rate across head-to-head pilots. The catch is that collections is one of the most heavily regulated consumer-finance activities in the US, with FDCPA, state licensing, and CFPB scrutiny attached. An AI-operated agency has to prove it can handle dispute handling, harassment rules, and disclosure requirements as reliably as it handles a negotiation, and the reputational bar for lenders is high.",
+      "theTake": "Collections is a good fit for AI agents: high volume, conversational, paper-heavy, and currently staffed by large human call centres with poor economics. Callbook's approach differs in a way that matters in practice — it researches each borrower's situation first, then negotiates, instead of dialling from a script. That is the difference between a nuisance caller and something a lender will trust with its brand and its legal exposure. The traction claims are specific: more than 100,000 people a week in negotiation and a perfect record in head-to-head pilots. The catch is regulation — collections is one of the most tightly policed consumer finance activities in the United States.",
       "quickStats": [
-        {
-          "label": "Batch",
-          "value": "YC Summer 2026",
-          "verified": true
-        },
         {
           "label": "Weekly Volume",
           "value": "100,000+ borrowers in negotiation",
           "verified": false
         },
         {
-          "label": "Pilot Record",
-          "value": "100% win rate in head-to-head pilots",
+          "label": "Pilot Results",
+          "value": "Won 100% of head-to-head pilots",
           "verified": false
         },
         {
-          "label": "Category",
-          "value": "AI-operated collections agency",
+          "label": "Business",
+          "value": "AI-operated debt collections agency",
           "verified": true
         },
         {
@@ -258111,12 +258483,17 @@
           "verified": true
         },
         {
+          "label": "HQ",
+          "value": "San Francisco, CA",
+          "verified": true
+        },
+        {
           "label": "Founded",
           "value": "2025",
           "verified": true
         }
       ],
-      "about": "Callbook AI is a debt collections agency operated by AI. It collects on late-stage portfolios by finding borrowers, contacting them, and negotiating repayment. The company's stated method is to begin with deep research to locate and understand each individual borrower's situation before negotiating, which it claims makes it consistently outperform competing collections solutions. Reported traction includes negotiating with more than 100,000 people every week, delivering its best recorded recovery at every company it has worked with, and winning 100% of head-to-head pilots against competing solutions. Founded in 2025 and headquartered in San Francisco with 7 employees. CEO Diego Avellaneda is an applied ML researcher with two peer-reviewed publications on deep learning and embedded systems (TinyML on-device indoor tracking; low-cost embedded sensing in Elsevier), a Master's in IoT applying TinyML to real-time truck telemetry, and 6+ years in embedded ML. He was previously a Senior Software Engineer at CI&T, where he built Audi's e-commerce car-purchasing platform, and is a second-time founder. Daniel Martinez, founder and product lead, was previously CPO at Treble (YC S19) and has 5+ years leading B2B products. Y Combinator's primary partner was Jon Xu.",
+      "about": "Callbook AI is a debt collection agency run by AI. It collects on late-stage portfolios by locating borrowers, contacting them and negotiating repayment. The company's stated method is to research and understand each borrower's situation in depth before negotiating, which it says makes it consistently beat competing collections services. Reported results include negotiating with more than 100,000 people every week, delivering its best recorded recovery at every company it has worked with, and winning 100% of head-to-head pilots against competing services. Founded in 2025 and based in San Francisco with 7 employees. Chief executive Diego Avellaneda is an applied machine learning researcher with two peer-reviewed papers on deep learning and embedded systems — on-device indoor tracking, and low-cost embedded sensing — a master's in IoT applying machine learning to real-time truck telemetry, and more than six years in embedded machine learning. He was previously a senior software engineer at CI&T, where he built Audi's online car-purchasing platform, and is a second-time founder. Daniel Martinez, founder and product lead, was previously chief product officer at Treble (YC S19). Y Combinator's primary partner was Jon Xu.",
       "products": [
         {
           "name": "AI collections agency",
@@ -258281,7 +258658,36 @@
           "verified": true
         }
       ],
-      "jobs": "No public job listings found."
+      "jobs": "No public job listings found.",
+      "capTableSummary": [
+        {
+          "investor": "Y Combinator",
+          "tier": "Accelerator",
+          "notes": "S26 batch; primary partner Jon Xu"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Y Combinator",
+          "tier": "Accelerator",
+          "roundsParticipated": [
+            "Seed (S26 batch)"
+          ],
+          "totalEstimatedCheck": "Batch-standard (undisclosed)",
+          "fundStageFocus": "Pre-seed / seed",
+          "profileUrl": "https://www.ycombinator.com/companies/callbook-ai"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2026",
+          "roundType": "Seed — Y Combinator S26",
+          "amount": "Not disclosed",
+          "leadInvestors": "Y Combinator",
+          "valuationAtRound": "Not disclosed",
+          "sourceUrl": "https://www.ycombinator.com/companies/callbook-ai"
+        }
+      ]
     }
   },
   {
@@ -258289,7 +258695,7 @@
     "name": "Torus",
     "industry": "Construction & Energy / Enterprise Software",
     "tagline": "Legora for physical engineering firms",
-    "elevatorPitch": "Torus gives engineering firms agentic tools that generate complete engineering packages and complex diagrams for infrastructure projects, compressing months of design into days. YC S26, working with multiple Fortune 500 companies on data centers and critical energy installations.",
+    "elevatorPitch": "Torus gives engineering firms AI tools that generate complete engineering packages and complex diagrams for infrastructure projects, turning months of design into days. YC S26, working with several Fortune 500 companies on data centres and critical energy installations.",
     "logoEmoji": "⚙️",
     "websiteUrl": "https://www.usetorus.com",
     "foundedYear": "2026",
@@ -258314,26 +258720,21 @@
         "website": "https://www.usetorus.com",
         "stage": "Seed (Y Combinator S26)"
       },
-      "theTake": "Torus is applying the vertical-AI-for-professionals playbook to physical engineering, which is a smarter target than it first appears. Infrastructure projects burn months or years on engineering before anything gets built, and every week of schedule compression on a billion-dollar project is worth millions — so the ROI math is unusually clean for enterprise software. The 'Legora for X' framing signals the template: pick a document- and artifact-heavy professional workflow, wrap agents around it, and price against the labor it replaces. The founder pairing is deliberately complementary, with Marcus Lima having previously built and operated physical infrastructure (Heimdal, YC S21, $12M+ raised from Sam Altman and Marc Benioff) and Rahul Thayil having built intelligence over messy real-world data at Orion. The hard parts are that the buyers are conservative EPCs and utilities, established engineering software vendors own the workflow, and correctness requirements are absolute — an AI-generated diagram with a subtle error in a power plant design is not a minor bug.",
+      "theTake": "Torus applies the 'AI for professionals' playbook to physical engineering, which is a smarter target than it first looks. Infrastructure projects spend months or years on engineering before anything gets built, and every week saved on a billion-dollar project is worth millions, so the return on the software is unusually easy to argue for. The 'Legora for X' framing signals the template: pick a document- and drawing-heavy professional workflow, wrap AI agents around it, and charge against the labour it replaces. The hard parts are that the buyers are cautious engineering and utility firms, established vendors own the workflow, and the accuracy bar is absolute — a diagram with a subtle error in a power plant design is not a small bug.",
       "quickStats": [
         {
-          "label": "Batch",
-          "value": "YC Summer 2026",
-          "verified": true
-        },
-        {
-          "label": "Customer Type",
+          "label": "Customers",
           "value": "Multiple Fortune 500 companies",
           "verified": false
         },
         {
-          "label": "Claimed Impact",
-          "value": "Months-long engineering timelines cut to days",
+          "label": "Reported Impact",
+          "value": "Months of engineering compressed into days",
           "verified": false
         },
         {
-          "label": "Forward Deployments",
-          "value": "Kansas City, Tulsa, Houston",
+          "label": "On-Site Coverage",
+          "value": "Kansas City, Tulsa and Houston",
           "verified": true
         },
         {
@@ -258342,12 +258743,17 @@
           "verified": true
         },
         {
+          "label": "HQ",
+          "value": "San Francisco, CA",
+          "verified": true
+        },
+        {
           "label": "Founded",
           "value": "2026",
           "verified": true
         }
       ],
-      "about": "Torus builds agentic engineering tools for capital project engineering firms, positioning itself as 'Legora for physical engineering firms'. Its customers — engineering firms and project owners — use Torus to generate complete engineering packages and artifacts, including complex engineering diagrams across multiple disciplines, with the aim of dramatically cutting engineering cost and timelines. The company's framing of the opportunity is that infrastructure projects spend months or years on engineering alone, and that every week of schedule compression on a billion-dollar infrastructure project is worth millions. Torus reports working with multiple Fortune 500 companies and major EPCs and infrastructure owners across the US on critical infrastructure including data centers and critical energy installations. The team works in person in San Francisco and forward-deploys to customer sites in Kansas City, Tulsa, and Houston. Founded in 2026 by Marcus Lima (CEO) and Rahul Thayil (CTO), friends for 13 years who lived together for five. Lima previously founded Heimdal (YC S21), a direct air carbon capture company that raised $12M+ including from Sam Altman and Marc Benioff and built the world's largest carbon capture plant of its kind, giving him years of direct experience working with EPCs; he studied at Oxford and Cambridge. Thayil previously founded Orion, an AI threat intelligence and response automation company that raised $4M+, and has spent 10+ years building real-time anomaly detection over messy physical data. Y Combinator's primary partner was Gustaf Alstromer.",
+      "about": "Torus builds AI engineering tools for the firms that design capital projects, and describes itself as 'Legora for physical engineering firms'. Its customers — engineering firms and project owners — use Torus to generate complete engineering packages, including complex diagrams across several disciplines, with the aim of sharply cutting engineering cost and time. The company's framing is that infrastructure projects spend months or years on engineering alone, and that every week of schedule compression on a billion-dollar project is worth millions. Torus reports working with multiple Fortune 500 companies, major engineering contractors and infrastructure owners across the United States on critical infrastructure including data centres and energy installations. The team works in person in San Francisco and travels to customer sites in Kansas City, Tulsa and Houston. Founded in 2026 by Marcus Lima (chief executive) and Rahul Thayil (chief technology officer), friends for 13 years who lived together for five. Lima previously founded Heimdal (YC S21), a direct air carbon capture company that raised more than $12M, including from Sam Altman and Marc Benioff, and built the largest carbon capture plant of its kind, giving him years of direct experience working with engineering contractors. Thayil previously founded Orion, an AI threat intelligence company that raised more than $4M, and has spent more than 10 years building real-time anomaly detection over messy physical data.",
       "products": [
         {
           "name": "Torus engineering agents",
@@ -258512,7 +258918,36 @@
           "verified": true
         }
       ],
-      "jobs": "Hiring founding engineers: AI Engineer ($150K-$250K, 0.25%-0.50%), Electrical Engineer and Physical Infrastructure Engineer ($100K-$200K, 0.25%-0.50%), plus a GTM role."
+      "jobs": "Hiring founding engineers: AI Engineer ($150K-$250K, 0.25%-0.50%), Electrical Engineer and Physical Infrastructure Engineer ($100K-$200K, 0.25%-0.50%), plus a GTM role.",
+      "capTableSummary": [
+        {
+          "investor": "Y Combinator",
+          "tier": "Accelerator",
+          "notes": "S26 batch; primary partner Gustaf Alstromer"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Y Combinator",
+          "tier": "Accelerator",
+          "roundsParticipated": [
+            "Seed (S26 batch)"
+          ],
+          "totalEstimatedCheck": "Batch-standard (undisclosed)",
+          "fundStageFocus": "Pre-seed / seed",
+          "profileUrl": "https://www.ycombinator.com/companies/torus"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2026",
+          "roundType": "Seed — Y Combinator S26",
+          "amount": "Not disclosed",
+          "leadInvestors": "Y Combinator",
+          "valuationAtRound": "Not disclosed",
+          "sourceUrl": "https://www.ycombinator.com/companies/torus"
+        }
+      ]
     }
   },
   {
@@ -258520,7 +258955,7 @@
     "name": "Baud",
     "industry": "AI Infrastructure / Semiconductor",
     "tagline": "AI chips for ultra-fast training and inference",
-    "elevatorPitch": "Baud is building AI silicon around a new arithmetic representation that eliminates multiplication from both forward and backward passes and compresses weights more than 10x. Validated on Global Foundries 12nm, on schedule for tape-out, with a training and inference service already live on FPGA emulation. YC S26.",
+    "elevatorPitch": "Baud is building AI chips around a new way of representing numbers that removes multiplication from both training and inference and shrinks model weights more than 10x. Validated at Global Foundries on 12nm and on schedule to be manufactured, with a training and inference service already running on FPGA emulation. YC S26.",
     "logoEmoji": "🔲",
     "websiteUrl": "https://baudlabs.ai",
     "foundedYear": "2026",
@@ -258545,26 +258980,21 @@
         "website": "https://baudlabs.ai",
         "stage": "Seed (Y Combinator S26)"
       },
-      "theTake": "Baud is the highest-variance, highest-ceiling company in this set. Its claim is not a faster matrix multiplier but a different arithmetic representation of neural networks that contains no multiplications in either the forward or backward pass, plus more than 10x weight compression without loss of capability. If that holds, the consequences are large: cores become dramatically smaller and simpler than GPU tensor cores or TPU systolic arrays, so more compute and SRAM fits per die and more weights move per unit of memory bandwidth. The team pairing is unusually credible for a three-person company — an ex-NVIDIA ASIC architect with four tape-outs and a Peloton ML lead who shipped deep learning into 100,000+ devices. The critical constraint is honest and self-disclosed: because the representation must be trained into the model, this is not a drop-in replacement for existing weights, so adoption requires customers who are training from a base model in Baud's format. That is a much harder sell than inference acceleration, which explains why Baud targets training rather than only serving. Chip startups fail on capital and time to volume, and a 12nm validated design with a scheduled tape-out is still a long way from production silicon at a competitive process node.",
+      "theTake": "Baud is the highest-risk, highest-ceiling company in this set. Its claim is not a faster chip but a different mathematical representation of neural networks that involves no multiplication at all, plus more than 10x smaller model weights without losing capability. If that holds, the consequences are large: chip cores become far smaller and simpler than GPU tensor cores or the arrays inside Google's TPUs, so more computing and memory fits on each chip. The constraint is honest and self-disclosed: because the representation has to be trained into the model, this is not a drop-in replacement, so customers must be training a base model in Baud's format — a much harder sale than pure inference acceleration. Chip startups also fail on money and time.",
       "quickStats": [
         {
-          "label": "Batch",
-          "value": "YC Summer 2026",
-          "verified": true
-        },
-        {
-          "label": "Process Node",
+          "label": "Chip Process",
           "value": "Global Foundries 12nm (validated)",
           "verified": true
         },
         {
-          "label": "Claimed Compression",
-          "value": "10x+ weight compression, no loss",
+          "label": "Weight Compression",
+          "value": "10x+ with no loss of capability",
           "verified": false
         },
         {
-          "label": "Key Claim",
-          "value": "No multiplications in forward or backward pass",
+          "label": "Core Claim",
+          "value": "No multiplication in training or inference",
           "verified": false
         },
         {
@@ -258573,12 +259003,17 @@
           "verified": true
         },
         {
+          "label": "HQ",
+          "value": "San Francisco, CA",
+          "verified": true
+        },
+        {
           "label": "Founded",
           "value": "2026",
           "verified": true
         }
       ],
-      "about": "Baud is building AI hardware from first principles for training, fine-tuning, and deploying frontier models, claiming orders of magnitude better performance than incumbents. Its core technical proposition is a new arithmetic representation of neural networks that contains no multiplications: the silicon is architected specifically for that representation, eliminating multiplier circuits entirely in both training and inference. Baud reports that this also compresses weights by more than 10x without loss of intelligence. Because cores need no multiplier circuits, they are drastically smaller and simpler than GPU tensor cores or the processing elements in TPU systolic arrays, which allows more compute and SRAM per die and more weight movement for the same memory bandwidth — making the chip faster, less power hungry, and simpler to build. The stated constraint is that models must be trained in this representation, or begin from a base model already in it, which is why Baud targets training rather than acting purely as an inference accelerator. Baud contrasts itself with Cerebras, Groq, Etched, D-Matrix and roughly 50 other chip startups by arguing they attack only the silicon side and must run existing model weights. Progress: the first chip is validated on the Global Foundries 12nm process and on schedule for tape-out by the end of 2026, and the training and inference service is already live on a cluster of FPGAs emulating the architecture. Using FPGA emulation, Baud developed a compiler and distributed training stack that converts any PyTorch-exportable model to its format with bit-exact results in most cases, including GLM, Qwen, Gemma, DeepSeek, Flux, and Wan. A design partner program offers reserved capacity on the first cluster. Founded in 2026 in San Francisco with 3 employees. CEO Sarang Zambare is a multi-time founder with 4 patents and 7+ years in deep learning and AI hardware, who was ML lead for Peloton Guide from concept to 100,000+ devices shipped and a founding ML engineer at Peloton and at Caper (acquired by Instacart); he is also a certified pilot. Chief Hardware Architect Eric Taylor is an ASIC architect with over a decade of experience including four tape-outs, two major IP releases, two patents, and a publication, with prior roles at NVIDIA, Freescale/NXP, Arteris IP, and Enfabrica. Y Combinator's primary partner was Diana Hu.",
+      "about": "Baud is building AI hardware for training, fine-tuning and running frontier models, claiming large gains over existing chips. Its core idea is a new way of representing numbers in neural networks that involves no multiplication: chip designs drop multiplier circuits from both training and inference, and model weights shrink more than 10x without losing capability. Because the cores need no multipliers they are far smaller and simpler than GPU tensor cores or the processing elements inside TPU-style chips, so more computing power and fast memory fits on each piece of silicon, and more weights move for the same memory bandwidth. The stated catch is that models must be trained in this representation, or start from a base model already using it, which is why Baud targets training rather than acting purely as an inference accelerator, unlike Cerebras, Groq, Etched and D-Matrix, which it argues address only the silicon and still run existing weights. The first chip is validated on the Global Foundries 12nm process and on schedule to be manufactured by the end of 2026, and the training and inference service is already live on a cluster of FPGAs emulating the design. Founded in 2026 in San Francisco with 3 employees. Chief executive Sarang Zambare previously led machine learning for Peloton Guide from concept to more than 100,000 devices shipped; chief hardware architect Eric Taylor has more than a decade of chip design experience including four manufactured designs and two patents, with previous roles at NVIDIA and Enfabrica.",
       "products": [
         {
           "name": "Baud AI chip",
@@ -258769,7 +259204,36 @@
           "verified": true
         }
       ],
-      "jobs": "No public job listings found."
+      "jobs": "No public job listings found.",
+      "capTableSummary": [
+        {
+          "investor": "Y Combinator",
+          "tier": "Accelerator",
+          "notes": "S26 batch; primary partner Diana Hu"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Y Combinator",
+          "tier": "Accelerator",
+          "roundsParticipated": [
+            "Seed (S26 batch)"
+          ],
+          "totalEstimatedCheck": "Batch-standard (undisclosed)",
+          "fundStageFocus": "Pre-seed / seed",
+          "profileUrl": "https://www.ycombinator.com/companies/baud"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2026",
+          "roundType": "Seed — Y Combinator S26",
+          "amount": "Not disclosed",
+          "leadInvestors": "Y Combinator",
+          "valuationAtRound": "Not disclosed",
+          "sourceUrl": "https://www.ycombinator.com/companies/baud"
+        }
+      ]
     }
   },
   {
@@ -258777,7 +259241,7 @@
     "name": "WonderTx",
     "industry": "Biotech / AI Drug Discovery",
     "tagline": "Extrapolative AI to unlock first-in-class drugs",
-    "elevatorPitch": "WonderTx uses extrapolative models to find oral alternatives to injectable drugs like insulin and Ozempic, operating where validated human biology exists but no training data does. Founded by the co-founder of Atomwise, which raised $220M+ and signed $5B+ in pharma partnerships.",
+    "elevatorPitch": "WonderTx uses AI models that reason beyond their training data to find pill versions of injectable drugs such as insulin and Ozempic, working on biology already proven in humans. Founded by the co-founder of Atomwise, which raised over $220M and signed more than $5B in pharma deals.",
     "logoEmoji": "💊",
     "websiteUrl": "https://wondertx.ai/",
     "foundedYear": "2026",
@@ -258801,27 +259265,27 @@
         "website": "https://wondertx.ai/",
         "stage": "Seed (Y Combinator S26)"
       },
-      "theTake": "WonderTx reframes drug discovery risk rather than claiming better molecules. Its target is biology already validated in humans — insulin and Ozempic work, they just require injection — so the drug-discovery risk that kills most programs is largely removed, and what remains is the chemistry problem of finding a tractable oral starting point. The company's argument that this is a zero-shot problem is technically interesting: these targets have no training data, so interpolative LLM approaches fail by construction, and the company builds extrapolative models instead. Whether that framing is marketing or mechanism is the whole question, but the validation claim is unusually specific — binders selected with zero training data on four biologically and structurally diverse targets, confirmed experimentally from primary screen hits through crystallographic structures. The founder is the strongest credential here by a wide margin: Abraham Heifets co-founded Atomwise, the first company to deploy deep learning for structure-based drug design, which raised $220M+, hired 100 people, and signed over $5B in total partnership value with Sanofi, Bayer, and Eli Lilly. The caution is inherent to the sector — AI-native biotech has a long history of impressive platforms and disappointing clinical outcomes, and a 3-person team is a long way from owning a molecule through trials.",
+      "theTake": "WonderTx reframes the risk in drug discovery rather than claiming better molecules. It targets biology already proven to work in humans — insulin and Ozempic do work, they just have to be injected — so the risk that kills most drug programmes is mostly removed, leaving the chemistry problem of finding a pill that works. Its argument that this is a zero-shot problem is interesting: with no training data for these targets, models that interpolate from what they have seen cannot solve it by construction. Whether that is marketing or real engineering is the whole question, but the evidence is specific: it selected molecules with zero training data on four different targets, confirmed in the lab through to crystal structures. The founder co-founded Atomwise, which raised over $220M.",
       "quickStats": [
         {
-          "label": "Batch",
-          "value": "YC Summer 2026",
-          "verified": true
-        },
-        {
           "label": "Focus",
-          "value": "Oral alternatives to injectable drugs (insulin, Ozempic class)",
+          "value": "Pill alternatives to injectable drugs (insulin, Ozempic class)",
           "verified": true
         },
         {
-          "label": "Claimed TAM",
-          "value": "$200B of treatable disease with validated human biology but no pill",
+          "label": "Reported Market",
+          "value": "$200B of validated biology with no oral option",
           "verified": false
         },
         {
-          "label": "Validation",
-          "value": "Binders found with zero training data on 4 diverse targets, experimentally confirmed",
+          "label": "Platform Validation",
+          "value": "Molecules found with zero training data on 4 targets",
           "verified": false
+        },
+        {
+          "label": "Founder",
+          "value": "Co-founded Atomwise, which raised $220M+",
+          "verified": true
         },
         {
           "label": "Team Size",
@@ -258829,12 +259293,12 @@
           "verified": true
         },
         {
-          "label": "Founder Credential",
-          "value": "Co-founder of Atomwise ($220M+ raised, $5B+ deal value)",
+          "label": "HQ",
+          "value": "San Francisco, CA",
           "verified": true
         }
       ],
-      "about": "WonderTx is an AI-native biotech working on replacing needles with pills: it discovers new molecules that can be taken orally in place of injectable drugs such as insulin and Ozempic. The company's strategic insight is that because these oral candidates operate on biology already shown to be effective in people — rather than merely in animal models of disease — it avoids what has historically been the single biggest risk in drug discovery. It estimates $200B of treatable disease with validated human biology lacks a pill because discovery programs have no tractable chemical starting point. WonderTx characterises this as a zero-shot inference problem, since these targets have no training data, making off-the-shelf LLMs and other interpolative AI approaches insufficient; instead it builds its own extrapolative frontier models intended to reason beyond their training data. The company reports repeated validation of its platform on both internal and partner programs, including successfully selecting binders on four biologically and structurally diverse targets where it had zero training data, with experimental confirmation ranging from primary screen hits to crystallographic structures. Its longer-term vision is a 'lights-out wonder drug factory' where AI runs the entire design-make-test loop, linking superhuman judgment to robotic throughput rather than adding human labor. The company notes it has already compressed compound selection timelines 10x by replacing manual processes with agentic execution, and points to a looming Big Pharma patent cliff aligning the ecosystem behind new assets. Founded in 2026 and based in San Francisco with 3 employees. Founder and CEO Abraham Heifets previously co-founded Atomwise, the first company to deploy deep learning for structure-based drug design — which raised over $220M, hired 100 people, signed more than $5B in total partnership value with companies including Sanofi, Bayer, and Eli Lilly, and ran the largest AI-driven drug discovery experiment to date with 600+ researchers across 30 countries. He holds a PhD from the University of Toronto, is an inventor on 15 patents and applications, and previously worked at IBM Research and on AI for Cornell's world-champion robotic soccer team. The team also includes Saulo, who worked on the synthesizability problem in generative chemistry AI and wrote structural biology software still in use as a standard toolkit (KVFinder, qFit3, STCRDab), and Cam, who co-founded Xbox and Xbox Live at Microsoft and has served as CEO, CTO, COO, and CPO across AI, biotech, healthcare, and consumer tech. Y Combinator's primary partner was Pete Koomen.",
+      "about": "WonderTx is an AI-native biotech company working on replacing needles with pills: it discovers new molecules that can be taken orally in place of injectable drugs such as insulin and Ozempic. Its insight is that these oral candidates act on biology already shown to work in people, rather than only in animal models, which sidesteps the single biggest risk in drug discovery. It estimates that $200B of treatable disease with proven human biology has no pill because discovery programmes have no workable chemical starting point, and calls this a zero-shot problem: with no training data for these targets, models that work by interpolation are not enough, so it builds its own models intended to reason beyond their training data. It reports validating the platform in internal and partner programmes, including selecting molecules on four biologically and structurally different targets with zero training data, confirmed experimentally from first screen results through to crystal structures. Its longer-term vision is a 'lights-out wonder drug factory' where AI runs the entire design-make-test loop, pairing expert judgement with robotic throughput instead of adding people. Founded in 2026 and based in San Francisco with 3 employees. Founder and chief executive Abraham Heifets previously co-founded Atomwise, the first company to apply deep learning to structure-based drug design, which raised over $220M and signed more than $5B in partnership value with Sanofi, Bayer and Eli Lilly.",
       "products": [
         {
           "name": "Extrapolative drug discovery platform",
@@ -259022,7 +259486,36 @@
           "verified": true
         }
       ],
-      "jobs": "No public job listings found."
+      "jobs": "No public job listings found.",
+      "capTableSummary": [
+        {
+          "investor": "Y Combinator",
+          "tier": "Accelerator",
+          "notes": "S26 batch; primary partner Pete Koomen"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Y Combinator",
+          "tier": "Accelerator",
+          "roundsParticipated": [
+            "Seed (S26 batch)"
+          ],
+          "totalEstimatedCheck": "Batch-standard (undisclosed)",
+          "fundStageFocus": "Pre-seed / seed",
+          "profileUrl": "https://www.ycombinator.com/companies/wondertx"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2026",
+          "roundType": "Seed — Y Combinator S26",
+          "amount": "Not disclosed",
+          "leadInvestors": "Y Combinator",
+          "valuationAtRound": "Not disclosed",
+          "sourceUrl": "https://www.ycombinator.com/companies/wondertx"
+        }
+      ]
     }
   },
   {
@@ -259030,7 +259523,7 @@
     "name": "Traceforce",
     "industry": "Cybersecurity / AI Security",
     "tagline": "CrowdStrike for AI agents — endpoint visibility and control over AI use",
-    "elevatorPitch": "Traceforce installs on the endpoint to inventory every AI app, MCP, and skill on company devices, then blocks unsafe agent actions in real time — a layer security gateways structurally cannot see. YC S26, already deployed on 3,000+ devices with 40+ pilots worth $3M+ in ARR.",
+    "elevatorPitch": "Traceforce installs software on employee laptops to inventory every AI app, connector and skill a company has, then blocks unsafe AI actions in real time — a view that network security gateways cannot get. YC S26, already on 3,000+ devices with 40+ pilots representing $3M+ in yearly subscription revenue.",
     "logoEmoji": "🔐",
     "websiteUrl": "https://www.traceforce.ai",
     "foundedYear": "2025",
@@ -259055,26 +259548,21 @@
         "website": "https://www.traceforce.ai",
         "stage": "Seed (Y Combinator S26)"
       },
-      "theTake": "Traceforce has the best traction-to-team-size ratio in this set: two people, 3,000+ devices deployed across six enterprise customers, and 40+ pilots representing $3M+ in ARR. It also has the sharpest technical argument. Gateway and proxy-based security cannot see what an AI coding agent does on a laptop before it touches the network, and it cannot see how an agent is wired into company data through MCPs and skills that nobody tracks. Moving to the endpoint is the only way to inventory shadow AI and block an action at the moment it happens. The origin story is credible because it is lived — at their previous company, an AI coding agent scraped what looked like database credentials and pushed them to a public GitHub repo. The founder pairing brings ransomware-protection engineering leadership from Clumio (acquired by Commvault) and RAG database systems from LinkedIn. Two risks stand out: endpoint security is the most crowded, most entrenched category in security, and two founders cannot cover enterprise deployment at scale for long. The other is that they validated the problem with 50+ CISOs, which proves demand but not that these buyers will pick a two-person vendor over CrowdStrike.",
+      "theTake": "Traceforce has the best traction-to-team-size ratio in this set: two people, more than 3,000 devices in use across six enterprise customers, and over 40 pilots representing $3M+ in yearly revenue. It also has the sharpest technical argument. Security tools that sit on the network cannot see what an AI coding agent does on a laptop before it touches the network, and cannot see how an agent is wired into company data through connectors and skills nobody tracks. Moving the software onto the device is the only way to find shadow AI and block an action as it happens. The origin story is lived rather than imagined: at their previous company, an AI coding agent scraped what looked like database credentials and pushed them to a public GitHub repository. Two risks stand out — endpoint security is the most crowded part of security, and two founders cannot cover enterprise deployment for long.",
       "quickStats": [
-        {
-          "label": "Batch",
-          "value": "YC Summer 2026",
-          "verified": true
-        },
         {
           "label": "Deployed Devices",
           "value": "3,000+ across 6 enterprise customers",
           "verified": false
         },
         {
-          "label": "Pipeline",
-          "value": "40+ active pilots worth $3M+ ARR",
+          "label": "Pilot Pipeline",
+          "value": "40+ pilots worth $3M+ a year",
           "verified": false
         },
         {
           "label": "Open Source",
-          "value": "mcp-xray for MCP vulnerability detection",
+          "value": "mcp-xray, which detects risky AI connectors",
           "verified": true
         },
         {
@@ -259083,12 +259571,17 @@
           "verified": true
         },
         {
+          "label": "HQ",
+          "value": "San Francisco, CA",
+          "verified": true
+        },
+        {
           "label": "Founded",
           "value": "2025",
           "verified": true
         }
       ],
-      "about": "Traceforce is building security for AI-agent usage inside companies, positioned as 'CrowdStrike for AI Agents'. The problem it addresses is that tools such as ChatGPT, Claude, Cursor, and Claude Code are now installed on employee devices and wired into company data through MCPs and skills that no one inventories, while the tools security teams already own — gateways, proxies, enterprise APIs — never see the risky activity because it happens on the device before reaching the network. Traceforce installs on the endpoint, giving security teams a full inventory of every AI app, MCP, and skill running across devices within about 30 minutes of a sub-five-minute install, visibility into how each agent connects to data sources, and real-time warning or blocking of unsafe actions, such as uploading a client list to a chatbot, before they occur. It also ships mcp-xray, an open-source tool that dynamically detects vulnerable MCPs. The company's origin story is a real incident: at their previous company an AI coding agent running on a developer's laptop scraped what appeared to be database credentials and pushed them to a public GitHub repository, requiring weeks to investigate and remediate. The team validated the problem with more than 50 CISOs and CIOs before writing code. Reported traction: 3,000+ employee devices secured across six medium-sized enterprises, 40+ active pilots (including multiple Fortune 500 enterprises), and $3M+ in ARR represented by those pilots. Founded in 2025 in San Francisco with 2 employees. CEO Xia Hua was previously Director of Engineering at Clumio, managing all flagship ransomware protection products, and holds a PhD in Applied Mathematics from MIT. CTO Varun Wadhwa was previously a Senior Software Engineer at LinkedIn leading high-performance database systems for RAG, a Staff Software Engineer at Clumio leading distributed data infrastructure and backup, and earlier built distributed payments systems at Microsoft; he holds a BS in EECS from UC Berkeley. Clumio was acquired by Commvault in 2024. Y Combinator's primary partner was Brad Flora.",
+      "about": "Traceforce builds security for how employees use AI inside companies, and positions itself as 'CrowdStrike for AI agents'. The problem is that tools such as ChatGPT, Claude, Cursor and Claude Code are now installed on employee laptops and wired into company data through connectors and skills nobody keeps track of, while the tools security teams already own — network gateways, proxies, enterprise controls — never see the risky activity, because it happens on the device before it reaches the network. Traceforce installs on the device itself, giving security teams a full inventory of every AI app, connector and skill across their machines within about 30 minutes, visibility into how each agent connects to data sources, and real-time blocking of unsafe actions such as uploading a client list to a chatbot. It also publishes mcp-xray, an open-source tool that detects vulnerable connectors. The origin story is a real incident: at their previous company, an AI coding agent on a developer's laptop scraped what appeared to be database credentials and pushed them to a public GitHub repository, which took weeks to investigate. The team validated the problem with more than 50 security executives before writing code. Reported results: more than 3,000 employee devices secured across six medium-sized enterprises, more than 40 active pilots including several Fortune 500 companies, and $3M+ in yearly subscription revenue represented by those pilots. Founded in 2025 in San Francisco with 2 employees. Chief executive Xia Hua was previously director of engineering at Clumio and holds a PhD in applied mathematics from MIT; chief technology officer Varun Wadhwa led database systems for AI retrieval at LinkedIn and distributed data infrastructure at Clumio.",
       "revenueStatus": {
         "text": "Company reports 40+ active pilots representing $3M+ in ARR, with 3,000+ devices deployed across six enterprise customers. Pilots are not contracted ARR.",
         "sourced": false,
@@ -259274,7 +259767,36 @@
           "verified": true
         }
       ],
-      "jobs": "No public job listings found."
+      "jobs": "No public job listings found.",
+      "capTableSummary": [
+        {
+          "investor": "Y Combinator",
+          "tier": "Accelerator",
+          "notes": "S26 batch; primary partner Brad Flora"
+        }
+      ],
+      "investorCards": [
+        {
+          "firmName": "Y Combinator",
+          "tier": "Accelerator",
+          "roundsParticipated": [
+            "Seed (S26 batch)"
+          ],
+          "totalEstimatedCheck": "Batch-standard (undisclosed)",
+          "fundStageFocus": "Pre-seed / seed",
+          "profileUrl": "https://www.ycombinator.com/companies/traceforce"
+        }
+      ],
+      "fundingRounds": [
+        {
+          "date": "2026",
+          "roundType": "Seed — Y Combinator S26",
+          "amount": "Not disclosed",
+          "leadInvestors": "Y Combinator",
+          "valuationAtRound": "Not disclosed",
+          "sourceUrl": "https://www.ycombinator.com/companies/traceforce"
+        }
+      ]
     }
   }
 ]

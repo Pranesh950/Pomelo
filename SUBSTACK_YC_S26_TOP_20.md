@@ -12,7 +12,7 @@ Others are using AI to rethink industries that traditional software never fully 
 
 Together, the batch points to a broader shift: AI is triggering a restructuring of industries like robotics, bio, fintech, defense and manufacturing — and the founders who move first on the physical layer are the ones to watch.
 
-Let's get into the list of the 20 YC startups with the highest chance to change the world. *(This list is not a ranking — 1 is not necessarily better than 20.)*
+Let's get into the list of the 20 YC startups with the highest chance to change the world. *(This list is not a ranking — 1 is not necessarily better than 20. And to state the obvious: Y Combinator is an investor in all 20.)*
 
 ---
 

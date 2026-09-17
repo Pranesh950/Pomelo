@@ -78,29 +78,29 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
     );
   };
 
-  const isSeedCompany = (headerData.stage || "").toLowerCase().includes("seed");
+  // Values that literally announce themselves as approximations, rather than relying on the
+  // loose "est" substring match that also fires on "latest", "largest", "interest", etc.
+  const ESTIMATE_VALUE_RE = /\best\.|\bestimate|\bapprox|\bcalculation|\bprojection/i;
 
-  const renderSourceBadge = (val: string, confirmed?: boolean) => {
-    // If the data has been researched and confirmed, don't render any badge
-    if (confirmed) return null;
-
+  const renderSourceBadge = (val: string, verified?: boolean) => {
     const lower = (val || "").toLowerCase();
-    if (lower.includes("est") || lower.includes("approx") || lower.includes("estimate") || lower.includes("calculation") || lower.includes("projection")) {
+    if (ESTIMATE_VALUE_RE.test(val || "")) {
       return (
         <span className="text-[9px] font-mono font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200/50 px-1.5 py-0.5 rounded mt-1.5 inline-block">
           Estimate
         </span>
       );
     }
-    if (lower.includes("unknown") || lower.includes("n/a") || lower.includes("undisclosed") || lower.includes("none") || lower === "") {
+    if (lower.includes("unknown") || lower.includes("n/a") || lower.includes("undisclosed") || lower.includes("not disclosed") || lower.includes("none") || lower.trim() === "") {
       return (
         <span className="text-[9px] font-mono font-bold uppercase tracking-wider bg-gray-100 text-gray-500 border border-gray-200/50 px-1.5 py-0.5 rounded mt-1.5 inline-block">
           Unknown
         </span>
       );
     }
-    // Seed-stage companies are too small to have verified data — show Estimate instead
-    if (isSeedCompany) {
+    // The badge reflects the entry's own verified flag: a fact we sourced vs. a figure the
+    // company reports. Stage is not a proxy for this — a pre-seed headcount or batch is still a fact.
+    if (!verified) {
       return (
         <span className="text-[9px] font-mono font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200/50 px-1.5 py-0.5 rounded mt-1.5 inline-block">
           Estimate
@@ -603,26 +603,31 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
 
   const firstLetter = startup.name ? startup.name.charAt(0).toUpperCase() : "S";
 
+  // Treat placeholders as "no valuation" so we never print a card reading "Not disclosed".
+  const isPlaceholderValue = (v?: string) =>
+    !v || /^(unknown|undisclosed|not disclosed|n\/?a|none|tbd|-+)$/i.test(String(v).trim());
+
   function deriveValuation(): string {
     const vh = profile?.valuationHistory;
     if (vh && vh.length > 0) {
       const last = vh[vh.length - 1];
-      if (last.valuation) return last.valuation;
+      if (!isPlaceholderValue(last.valuation)) return last.valuation;
     }
     const fr = profile?.fundingRounds;
     if (fr && fr.length > 0) {
       const latest = fr[fr.length - 1];
-      if (latest.valuationAtRound) return latest.valuationAtRound;
+      if (!isPlaceholderValue(latest.valuationAtRound)) return latest.valuationAtRound;
     }
     return "";
   }
 
   function ensureValuationCard(cards: { label: string; value: string; verified: boolean; context: string }[]) {
     const hasValuation = cards.some(c => c.label.toUpperCase() === "VALUATION");
-    if (!hasValuation) {
-      cards[cards.length - 1] = { label: "VALUATION", value: deriveValuation() || "Unknown", context: "", verified: false };
-    }
-    return cards;
+    // Only ever add a valuation card — never overwrite a real stat to make room for one.
+    if (hasValuation || cards.length >= 6) return cards;
+    const valuation = deriveValuation();
+    if (!valuation) return cards;
+    return [...cards, { label: "VALUATION", value: valuation, context: "", verified: false }];
   }
 
   const statsList = (profile?.quickStats && profile.quickStats.length > 0)
@@ -945,7 +950,7 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
                           next[idx] = { ...next[idx], verified: e.target.checked };
                           setEditedQuickStats(next);
                         }} className="w-3 h-3" />
-                        {isSeedCompany ? "Estimate" : "Verified"}
+                        Verified
                       </label>
                     </div>
                   </div>
@@ -965,7 +970,7 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
                       </span>
                     )}
                     <div className="flex items-center gap-1 mt-1">
-                      {renderSourceBadge(stat.value + " " + ((stat as any).context || ""), (stat as any).confirmed)}
+                      {renderSourceBadge(stat.value + " " + ((stat as any).context || ""), (stat as any).verified)}
                       {renderSourceIndicator(stat.label + " " + stat.value)}
                     </div>
                   </div>
