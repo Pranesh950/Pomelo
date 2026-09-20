@@ -1281,14 +1281,8 @@ export default function App() {
               Climate
             </Link>
             <span className="hidden sm:inline text-gray-300">|</span>
-            <a href="https://www.linkedin.com/in/startup-wiki-955b53417" target="_blank" rel="noopener noreferrer" className="hidden sm:inline text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer">
-              LinkedIn
-            </a>
             <a href="https://startupwiki.substack.com/" target="_blank" rel="noopener noreferrer" className="hidden sm:inline text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer">
               Substack
-            </a>
-            <a href="https://medium.com/@beelings.app" target="_blank" rel="noopener noreferrer" className="hidden sm:inline text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer">
-              Medium
             </a>
           </div>
 
@@ -2544,12 +2538,7 @@ export default function App() {
                   <Link to="/blog" className="hover:text-black hover:underline">Blog</Link>
                   <Link to="/api-docs" className="hover:text-black hover:underline">API</Link>
                 </div>
-                <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-4">
-                  <a href="https://mossai.org" title="MossAI Tools" target="_blank" rel="noopener noreferrer" className="text-[11px] font-mono text-gray-400 hover:text-black hover:underline flex items-center">
-                    MossAI Tools
-                  </a>
                 </div>
-              </div>
           </div>
         </footer>
       )}
