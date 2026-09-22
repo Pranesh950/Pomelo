@@ -1,5 +1,6 @@
-import { Link } from "react-router-dom";
-import { Check, KeyRound } from "lucide-react";
+import { useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Check, KeyRound, Loader2 } from "lucide-react";
 import { User } from "firebase/auth";
 
 export const SIGNUP_KEY = "d8f5ba373f651964ebc7facdb6bea0000df41b40f09c79dc";
@@ -10,8 +11,11 @@ const PRIMARY_BUTTON =
 
 interface LoginPageProps {
   onSignIn: () => void;
+  // Where the visitor was heading before auth — carried onto the sign-up link so
+  // switching between log in and sign up never loses the destination.
+  returnPath?: string;
 }
-export function LoginPage({ onSignIn }: LoginPageProps) {
+export function LoginPage({ onSignIn, returnPath = "/" }: LoginPageProps) {
   return (
     <div className="py-12 md:py-20 max-w-sm mx-auto px-4 text-center">
       <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-sm bg-[#f6f6ef] border border-[#e0e0d8]">
@@ -39,6 +43,7 @@ export function LoginPage({ onSignIn }: LoginPageProps) {
 
       <Link
         to={SIGNUP_URL}
+        state={{ from: returnPath }}
         className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-sm border border-[#cfcfc5] bg-white px-5 py-3 text-xs font-mono font-bold uppercase tracking-wider text-gray-600 shadow-[2px_2px_0_#e5e5dc] transition-all hover:-translate-y-0.5 hover:border-black hover:text-black active:translate-y-px active:shadow-none cursor-pointer"
       >
         Sign up
@@ -50,9 +55,37 @@ export function LoginPage({ onSignIn }: LoginPageProps) {
 interface SignupPageProps {
   onSignIn: () => void;
   currentUser: User | null;
+  returnPath?: string;
 }
 
-export function SignupPage({ onSignIn, currentUser }: SignupPageProps) {
+export function SignupPage({ onSignIn, currentUser, returnPath = "/" }: SignupPageProps) {
+  const navigate = useNavigate();
+
+  // Signing up on the way somewhere (e.g. the launch submission form) should drop
+  // the visitor straight there instead of parking them on a welcome screen.
+  useEffect(() => {
+    if (currentUser && returnPath && returnPath !== "/") {
+      navigate(returnPath, { replace: true });
+    }
+  }, [currentUser, returnPath, navigate]);
+
+  // ── Account created mid-flow — continue on to where they were headed ────
+  if (currentUser && returnPath !== "/") {
+    return (
+      <div className="py-12 md:py-20 max-w-sm mx-auto px-4 text-center">
+        <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-sm bg-black text-white">
+          <Loader2 className="h-5 w-5 animate-spin" />
+        </div>
+        <h1 className="font-sans text-2xl font-black tracking-tight text-black leading-none">
+          You&apos;re all set
+        </h1>
+        <p className="mt-3 text-xs font-sans text-gray-500 leading-relaxed">
+          Taking you to your submission…
+        </p>
+      </div>
+    );
+  }
+
   // ── Account created — done, straight to the content ──────────────────────
   if (currentUser) {
     return (
@@ -99,7 +132,7 @@ export function SignupPage({ onSignIn, currentUser }: SignupPageProps) {
 
       <p className="mt-6 text-xs font-sans text-gray-500">
         Already have an account?{" "}
-        <Link to="/login" className="font-bold text-black hover:underline">
+        <Link to="/login" state={{ from: returnPath }} className="font-bold text-black hover:underline">
           Log in
         </Link>
       </p>

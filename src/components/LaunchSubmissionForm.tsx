@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { Check, ChevronDown, ChevronLeft, ChevronRight, ImagePlus, Link2, Loader2, RefreshCw, Rocket, ShieldCheck, Sparkles, Upload, X } from "lucide-react";
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
@@ -83,6 +83,30 @@ function withHttps(value: string): string {
   return `https://${trimmed}`;
 }
 
+// The homepage "Submit your own startup" entry collects a website URL before it
+// sends the visitor through auth. Park it here so the form opens pre-filled, then
+// drop it once the form has mounted so a stale URL cannot leak into a later
+// submission. The read is deliberately non-destructive: React (in StrictMode)
+// invokes a state initializer twice, and clearing on read would let the second
+// pass hand back an empty URL.
+export const LAUNCH_DRAFT_URL_KEY = "startupwiki:launchDraftUrl";
+
+function readDraftUrl(): string {
+  try {
+    return sessionStorage.getItem(LAUNCH_DRAFT_URL_KEY) || "";
+  } catch {
+    return "";
+  }
+}
+
+function clearDraftUrl() {
+  try {
+    sessionStorage.removeItem(LAUNCH_DRAFT_URL_KEY);
+  } catch {
+    // Storage can be blocked entirely — nothing to clear in that case.
+  }
+}
+
 function fileToDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -129,7 +153,7 @@ const STEPS = [
 ];
 
 export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, onSubmitted }: LaunchSubmissionFormProps) {
-  const [form, setForm] = useState(emptyForm);
+  const [form, setForm] = useState(() => ({ ...emptyForm, websiteUrl: readDraftUrl() }));
   const [step, setStep] = useState(0);
   const [gallery, setGallery] = useState<string[]>([]);
   const [mainImageIndex, setMainImageIndex] = useState(0);
@@ -145,6 +169,9 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
   const [badgeTheme, setBadgeTheme] = useState<BadgeTheme>("dark");
   const [badgeSize, setBadgeSize] = useState<BadgeSize>("standard");
   const [copied, setCopied] = useState<"embed" | "prompt" | null>(null);
+
+  // Consume the homepage draft once the form has mounted (see readDraftUrl).
+  useEffect(() => { clearDraftUrl(); }, []);
 
   const setField = (key: keyof typeof emptyForm, value: string) => setForm((prev) => ({ ...prev, [key]: value }));
 
@@ -369,7 +396,7 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
       <nav className="mb-7 flex items-center gap-1.5 text-[10px] font-mono text-gray-400" aria-label="Breadcrumb"><Link to="/" className="hover:text-black hover:underline">Home</Link><span>›</span><Link to="/launch" className="hover:text-black hover:underline">Launch</Link><span>›</span><span className="font-semibold text-black">Submit</span></nav>
       <header className="flex flex-col justify-between gap-6 border-b border-[#dcdcd3] pb-8 sm:flex-row sm:items-end"><div className="max-w-2xl"><p className="mb-3 flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-gray-500"><span className="flex h-6 w-6 items-center justify-center rounded-sm border border-[#d0d0c7] bg-white text-black shadow-[2px_2px_0_#e5e5dc]"><Rocket className="h-3.5 w-3.5" /></span> StartupWiki launch board</p><h1 className="font-sans text-3xl font-black tracking-[-0.045em] text-black sm:text-4xl">Submit your launch</h1><p className="mt-3 text-sm leading-relaxed text-gray-500">Add your product to the board. Once the Featured on StartupWiki button is verified on your website, your launch stays live for one week while the community discovers and votes on it.</p></div><button onClick={onClose} className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-sm border border-[#cfcfc5] bg-white px-3 py-2 text-[10px] font-mono font-bold uppercase tracking-wider text-gray-600 shadow-[2px_2px_0_#e5e5dc] transition-all hover:-translate-y-0.5 hover:border-black hover:text-black"><ChevronLeft className="h-3.5 w-3.5" /> Back to board</button></header>
       <div className="pt-8">
-          {!currentUser ? <div className="flex flex-col items-center justify-center gap-2 py-20 sm:flex-row"><Link to={SIGNUP_URL} className="inline-flex w-full items-center justify-center rounded-sm bg-black px-6 py-3 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-[3px_3px_0_#cfcfc5] transition-all hover:-translate-y-0.5 hover:bg-gray-800 active:translate-y-0.5 active:shadow-none sm:w-auto">Sign up</Link><button onClick={onSignIn} className="inline-flex w-full items-center justify-center rounded-sm border border-[#cfcfc5] bg-white px-6 py-3 text-xs font-mono font-bold uppercase tracking-wider text-gray-600 shadow-[3px_3px_0_#e5e5dc] transition-all hover:-translate-y-0.5 hover:border-black hover:text-black active:translate-y-0.5 active:shadow-none sm:w-auto">Log in</button></div> : <form onSubmit={submit} className="space-y-6">
+          {!currentUser ? <div className="flex flex-col items-center justify-center gap-2 py-20 sm:flex-row"><Link to={SIGNUP_URL} state={{ from: "/launch/submit" }} className="inline-flex w-full items-center justify-center rounded-sm bg-black px-6 py-3 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-[3px_3px_0_#cfcfc5] transition-all hover:-translate-y-0.5 hover:bg-gray-800 active:translate-y-0.5 active:shadow-none sm:w-auto">Sign up</Link><button onClick={onSignIn} className="inline-flex w-full items-center justify-center rounded-sm border border-[#cfcfc5] bg-white px-6 py-3 text-xs font-mono font-bold uppercase tracking-wider text-gray-600 shadow-[3px_3px_0_#e5e5dc] transition-all hover:-translate-y-0.5 hover:border-black hover:text-black active:translate-y-0.5 active:shadow-none sm:w-auto">Log in</button></div> : <form onSubmit={submit} className="space-y-6">
             {error && <div className="rounded-sm border border-red-200 bg-red-50 p-3 text-xs font-mono text-red-700">{error}</div>}
             {stepHeader}
             <motion.div key={step} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.15 }}>

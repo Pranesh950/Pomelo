@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo, type FormEvent } from "react";
 import { useParams, useNavigate, useLocation, useSearchParams, Link } from "react-router-dom";
 import { Search, ArrowUp, Sparkles, BookOpen, Clock, AlertCircle, RefreshCw, HelpCircle, AlertTriangle, Flame, Star, ImageIcon, Building2, Rocket, ExternalLink, Plus, Edit3, Trash2, Github, Linkedin, Twitter, ChevronDown, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
@@ -8,7 +8,7 @@ import ApiDocs from "./components/ApiDocs";
 import BlogIndex from "./components/BlogIndex";
 import BlogPost from "./components/BlogPost";
 import LaunchPage, { LaunchSpotlight } from "./components/LaunchPage";
-import LaunchSubmissionForm from "./components/LaunchSubmissionForm";
+import LaunchSubmissionForm, { LAUNCH_DRAFT_URL_KEY } from "./components/LaunchSubmissionForm";
 import SubmissionForm from "./components/SubmissionForm";
 import LiveStreamView from "./components/LiveStreamView";
 import { LoginPage, SignupPage, SIGNUP_KEY, SIGNUP_URL } from "./components/AuthPages";
@@ -300,6 +300,8 @@ export default function App() {
 
   const [selectedStartupId, setSelectedStartupId] = useState<string | null>(null);
   const [isSubmitOpen, setIsSubmitOpen] = useState(false);
+  // Homepage "submit your own startup" entry collects the URL before auth.
+  const [launchUrlInput, setLaunchUrlInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -531,13 +533,36 @@ export default function App() {
   // users can be sent back there after a successful sign-in.
   const authReturnPath = () => {
     const from = (location.state as { from?: string } | null)?.from;
-    return from && from !== "/login" ? from : "/";
+    if (!from || from === "/login" || from.startsWith("/signup")) return "/";
+    // Anyone who starts in the launch flow — the board or the submission form —
+    // ends up in the submission form, never dumped back on the homepage.
+    if (from === "/launch" || from.startsWith("/launch/submit")) return "/launch/submit";
+    return from;
   };
 
   // Navigate to the login page while remembering the page the user came from
   // (e.g. /launch/submit), so auth doesn't strand them on /login.
   const goToLogin = () => {
     navigate("/login", { state: { from: location.pathname + location.search } });
+  };
+
+  // Homepage entry: stash the URL the visitor typed, then walk them through auth
+  // (or straight to the form when already signed in). The launch form picks the
+  // URL up as its initial website value.
+  const startLaunchSubmission = (event: FormEvent) => {
+    event.preventDefault();
+    const url = launchUrlInput.trim();
+    if (!url) return;
+    try {
+      sessionStorage.setItem(LAUNCH_DRAFT_URL_KEY, url);
+    } catch {
+      // Session storage can be blocked — the form still opens, just unfilled.
+    }
+    if (currentUser) {
+      navigate("/launch/submit");
+    } else {
+      navigate("/login", { state: { from: "/launch/submit" } });
+    }
   };
 
   const handleSignIn = async () => {
@@ -561,7 +586,8 @@ export default function App() {
             }
           }
           await signOut(auth).catch(() => {});
-          navigate(SIGNUP_URL, { replace: true });
+          // Keep the destination so the signup page can send them on to it.
+          navigate(SIGNUP_URL, { replace: true, state: location.state });
           return;
         }
         // Legitimate signup: the popup just created the account, so keep the
@@ -1309,7 +1335,7 @@ export default function App() {
               </div>
             ) : (
               <button
-                onClick={() => navigate('/login')}
+                onClick={goToLogin}
                 className="hover:underline cursor-pointer font-bold uppercase tracking-wider text-[10px] text-gray-700"
               >
                 login
@@ -1325,14 +1351,14 @@ export default function App() {
         {/* Left column: main content (directory) */}
         <div className={streamingTempIds.length > 0 ? "flex-1 min-w-0" : ""}>
           {location.pathname === '/login' ? (
-            <LoginPage onSignIn={handleSignIn} />
+            <LoginPage onSignIn={handleSignIn} returnPath={authReturnPath()} />
           ) : location.pathname === '/signup' && location.search === `?key=${SIGNUP_KEY}` ? (
-            <SignupPage onSignIn={handleSignIn} currentUser={currentUser} />
+            <SignupPage onSignIn={handleSignIn} currentUser={currentUser} returnPath={authReturnPath()} />
           ) : isLaunchSubmitRoute ? (
             <LaunchSubmissionForm
               currentUser={currentUser}
               onClose={() => navigate('/launch')}
-              onSignIn={() => navigate('/login')}
+              onSignIn={goToLogin}
               onSubmitted={(launch) => {
                 setLaunches((prev) => [launch, ...prev]);
                 navigate('/launch');
@@ -1703,20 +1729,37 @@ export default function App() {
               </div>
               )}
 
-              {/* Submit Startup Button — hidden during search and category pages */}
+              {/* Submit-your-own-startup entry — replaces the old suggest button; hidden during search and category pages */}
               {!isFilterActive && !showCategory && (
-                <div className="mt-8 flex justify-center text-center gap-3">
-                  <button
-                    onClick={() => {
-                      setPrefilledSubName("");
-                      setIsSubmitOpen(true);
-                    }}
-                    className="group flex items-center justify-center rounded-sm border-2 border-[#e0e0d8] bg-white px-6 py-2.5 text-xs font-mono font-bold tracking-wider text-black hover:border-black hover:bg-[#f6f6ef] hover:shadow-[3px_3px_0_#000] active:scale-[0.98] transition-all cursor-pointer"
-                    id="submit-startup-outline-btn"
+                <form onSubmit={startLaunchSubmission} className="mx-auto mt-8 w-full max-w-xl px-4 text-center">
+                  <label
+                    htmlFor="submit-startup-url-input"
+                    className="text-[10px] font-mono font-bold uppercase tracking-widest text-gray-500"
                   >
-                    <span>+ Suggest Startup</span>
-                  </button>
-                </div>
+                    Submit your own startup
+                  </label>
+                  <div className="mt-2 flex items-center rounded-full border-2 border-[#e0e0d8] bg-white pl-4 pr-1.5 transition-all focus-within:border-black focus-within:shadow-[2px_2px_0_#000]">
+                    <Rocket className="h-4 w-4 shrink-0 text-gray-400" />
+                    <input
+                      type="text"
+                      id="submit-startup-url-input"
+                      value={launchUrlInput}
+                      onChange={(e) => setLaunchUrlInput(e.target.value)}
+                      placeholder="https://yourstartup.com"
+                      className="w-full bg-transparent py-3 pl-3 text-sm text-gray-950 outline-none"
+                    />
+                    <button
+                      type="submit"
+                      disabled={!launchUrlInput.trim()}
+                      className="shrink-0 rounded-full bg-black px-4 py-2 text-[10px] font-mono font-bold uppercase tracking-wider text-white transition-all hover:bg-gray-800 active:scale-95 disabled:cursor-not-allowed disabled:bg-gray-300"
+                    >
+                      Submit
+                    </button>
+                  </div>
+                  <p className="mt-2 text-[10px] font-mono text-gray-400">
+                    Get your product on the launch board — a full week in front of the community.
+                  </p>
+                </form>
               )}
 
               {/* Admin Tabs: Directory / Approvals — hidden during search and category pages */}
@@ -2550,7 +2593,7 @@ export default function App() {
             // Pre-fill startup name if they typed in search query
             prefilledName={prefilledSubName}
             currentUser={currentUser}
-            onSignIn={() => navigate('/login')}
+            onSignIn={goToLogin}
             onClose={() => setIsSubmitOpen(false)}
             onSubmitSuccess={handleCreateSuccess}
             onStreamStart={(tempId) => setStreamingTempIds(prev => [...prev, tempId])}
