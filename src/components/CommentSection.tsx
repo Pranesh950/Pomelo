@@ -60,8 +60,10 @@ export default function CommentSection({ launchId, isLoggedIn, userEmail }: Comm
     } catch {}
   };
 
+  // Spacing belongs to the card that hosts the section: LaunchCard places the
+  // toggle inside its own footer row, so no top margin is baked in here.
   return (
-    <div className="mt-3">
+    <div>
       <button
         type="button"
         onClick={() => setExpanded(!expanded)}

@@ -255,22 +255,45 @@ function launchErrMsg(error: unknown): string {
   }
 }
 
+// Service-account credentials for the launch endpoints. Local dev keeps them in
+// firebase-service-account.json; on Vercel that file is gitignored and never
+// deployed, so the same JSON has to arrive through FIREBASE_SERVICE_ACCOUNT_JSON
+// (raw or base64) — the convention scripts/sync-json-to-firestore.mjs already
+// uses. Returns null when nothing is configured so callers fall back to the
+// local JSON file instead of hanging ~10s on credential discovery.
+function loadServiceAccount(): any | null {
+  try {
+    const saPath = path.join(process.cwd(), "firebase-service-account.json");
+    if (fs.existsSync(saPath)) return JSON.parse(fs.readFileSync(saPath, "utf-8"));
+  } catch { /* unreadable file — fall through to the env var */ }
+  const envJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+  if (envJson && envJson.trim()) {
+    try {
+      return JSON.parse(envJson);
+    } catch {
+      try {
+        return JSON.parse(Buffer.from(envJson, "base64").toString("utf-8"));
+      } catch {
+        console.warn("[Launches] FIREBASE_SERVICE_ACCOUNT_JSON is neither valid JSON nor base64-encoded JSON.");
+      }
+    }
+  }
+  return null;
+}
+
 async function getFirestoreDb(): Promise<any | null> {
   try {
-    // On serverless (Vercel) the service-account file is gitignored and never
-    // deployed, so attempting Firestore there hangs ~10s on credential
-    // discovery before failing. Skip it entirely and fall back to the local
-    // JSON file so endpoints respond instantly.
-    const saPath = path.join(process.cwd(), "firebase-service-account.json");
-    const hasCredentials = fs.existsSync(saPath) || !!process.env.GOOGLE_APPLICATION_CREDENTIALS;
-    if (!hasCredentials) return null;
+    // Without credentials, attempting Firestore on serverless hangs on
+    // credential discovery before failing — skip it and write to the local
+    // JSON fallback so endpoints respond instantly.
+    const serviceAccount = loadServiceAccount();
+    if (!serviceAccount && !process.env.GOOGLE_APPLICATION_CREDENTIALS) return null;
     const { getApps, initializeApp, cert } = await import("firebase-admin/app");
     if (getApps().length === 0) {
-      if (fs.existsSync(saPath)) {
-        const sa = JSON.parse(fs.readFileSync(saPath, "utf-8"));
-        initializeApp({ credential: cert(sa) });
+      if (serviceAccount) {
+        initializeApp({ credential: cert(serviceAccount) });
       } else {
-        initializeApp({ projectId: "startupwiki-bf552" });
+        initializeApp({ projectId: process.env.FIREBASE_PROJECT_ID || "startupwiki-bf552" });
       }
     }
     const { getFirestore } = await import("firebase-admin/firestore");
@@ -352,12 +375,11 @@ export async function verifyUser(req: any, res: any): Promise<any | null> {
   try {
     const { getApps, initializeApp, cert, getApp } = await import("firebase-admin/app");
     if (getApps().length === 0) {
-      const saPath = path.join(process.cwd(), "firebase-service-account.json");
-      if (fs.existsSync(saPath)) {
-        const sa = JSON.parse(fs.readFileSync(saPath, "utf-8"));
-        initializeApp({ credential: cert(sa) });
+      const serviceAccount = loadServiceAccount();
+      if (serviceAccount) {
+        initializeApp({ credential: cert(serviceAccount) });
       } else {
-        initializeApp({ projectId: "startupwiki-bf552" });
+        initializeApp({ projectId: process.env.FIREBASE_PROJECT_ID || "startupwiki-bf552" });
       }
     }
     const { getAuth } = await import("firebase-admin/auth");
