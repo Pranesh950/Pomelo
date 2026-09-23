@@ -2524,7 +2524,21 @@ async function writeLaunch(record: any): Promise<void> {
   fs.writeFileSync(file, JSON.stringify(next, null, 2), "utf-8");
 }
 
-app.get("/api/launches", async (_req, res) => {
+app.get("/api/launches", async (req, res) => {
+  // One launch by id (its own page) versus the whole board list.
+  const singleId = typeof req.query?.id === "string" ? req.query.id.trim() : "";
+  if (singleId) {
+    try {
+      const launch = (await readLaunches()).find((item: any) => item.id === singleId && item.verifiedAt);
+      if (!launch) return res.status(404).json({ error: "That launch could not be found. It may have been removed." });
+      const { submitterEmail, createdBy, ...publicLaunch } = launch;
+      res.set("Cache-Control", "public, max-age=300, s-maxage=300");
+      return res.json(publicLaunch);
+    } catch (error) {
+      console.error("[Launches] Failed to load launch:", error);
+      return res.status(500).json({ error: "That launch could not be loaded right now." });
+    }
+  }
   try {
     const now = Date.now();
     const launches = (await readLaunches())

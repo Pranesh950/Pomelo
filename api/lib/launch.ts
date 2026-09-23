@@ -433,6 +433,35 @@ export async function handleListLaunches(_req: any, res: any): Promise<void> {
   }
 }
 
+// Single launch, for its own page. Unlike the board list this ships the whole
+// gallery, because that page is where a submitter's screenshots belong — but
+// never the submitter's email or uid. Expired launches stay reachable so a
+// shared link keeps working after the week is up; the page says so itself.
+export async function handleGetLaunch(req: any, res: any): Promise<void> {
+  const id = typeof req.query?.id === "string" ? req.query.id.trim() : "";
+  if (!id || id.length > 128) {
+    res.status(400).json({ error: "A launch id is required." });
+    return;
+  }
+  try {
+    const launch = (await readLaunches()).find((item: any) => item.id === id && item.verifiedAt);
+    if (!launch) {
+      res.status(404).json({ error: "That launch could not be found. It may have been removed." });
+      return;
+    }
+    const { submitterEmail, createdBy, ...publicLaunch } = launch;
+    if (typeof res.set === "function") {
+      res.set("Cache-Control", "public, max-age=300, s-maxage=300");
+    } else if (typeof res.setHeader === "function") {
+      res.setHeader("Cache-Control", "public, max-age=300, s-maxage=300");
+    }
+    res.json(publicLaunch);
+  } catch (error: any) {
+    console.error("[Launches] Failed to load launch:", error);
+    res.status(500).json({ error: "That launch could not be loaded right now." });
+  }
+}
+
 export async function handleVerifyLaunch(req: any, res: any): Promise<void> {
   const body = await readJsonBody(req);
   const websiteUrl = normalizeLaunchUrl(body?.websiteUrl);
