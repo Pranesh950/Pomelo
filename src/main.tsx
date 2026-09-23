@@ -20,6 +20,7 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/startups" element={<App />} />
         <Route path="/launch" element={<App />} />
         <Route path="/launch/submit" element={<App />} />
+        <Route path="/launch/:launchId" element={<App />} />
         <Route path="/login" element={<App />} />
         <Route path="/signup" element={<App />} />
         <Route path="/admin" element={<AdminDashboard />} />

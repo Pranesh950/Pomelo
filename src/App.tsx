@@ -8,11 +8,17 @@ import ApiDocs from "./components/ApiDocs";
 import BlogIndex from "./components/BlogIndex";
 import BlogPost from "./components/BlogPost";
 import LaunchPage, { LaunchSpotlight } from "./components/LaunchPage";
+import LaunchDetailPage from "./components/LaunchDetailPage";
 import LaunchSubmissionForm, { LAUNCH_DRAFT_URL_KEY } from "./components/LaunchSubmissionForm";
 import SubmissionForm from "./components/SubmissionForm";
 import LiveStreamView from "./components/LiveStreamView";
 import { LoginPage, SignupPage, SIGNUP_KEY, SIGNUP_URL } from "./components/AuthPages";
 import fallbackStartups from "../startups.json";
+// Homepage FAQ copy. The same file feeds the FAQPage JSON-LD that prerender.mjs
+// injects into the served HTML, so the questions an assistant reads are exactly
+// the questions rendered here.
+import HOME_FAQ from "./home-faq.json";
+import HOME_ORGANIZATION from "./home-schema.json";
 
 import { auth, db, googleProvider, adminFetch } from "./firebase";
 import { deleteUser, getAdditionalUserInfo, onAuthStateChanged, signInWithPopup, signOut, User } from "firebase/auth";
@@ -251,9 +257,12 @@ const CATEGORY_CONTENT: Record<string, { intro: string; editorial: string; faq?:
 
 export default function App() {
   const location = useLocation();
-  const { id: urlStartupId, slug: categorySlug } = useParams();
+  const { id: urlStartupId, slug: categorySlug, launchId: urlLaunchId } = useParams();
   const isLaunchRoute = location.pathname === '/launch';
   const isLaunchSubmitRoute = location.pathname === '/launch/submit';
+  // A launch's own page (/launch/:launchId) — distinct param name so it can't be
+  // mistaken for a directory startup id.
+  const isLaunchDetailRoute = !!urlLaunchId && location.pathname.startsWith('/launch/');
   const isCategoryRoute = location.pathname.startsWith('/category/');
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -1102,8 +1111,11 @@ export default function App() {
     }
 
     // JSON-LD structured data
-    const existingLd = document.querySelector('script[type="application/ld+json"]');
-    if (existingLd) existingLd.remove();
+    // Every block this effect owns gets rebuilt below, including the ones the
+    // prerender step wrote into the served HTML (the Organization and FAQPage
+    // blocks on "/") — leaving those behind would duplicate the schema once a
+    // later run of this effect removed only the first one.
+    document.querySelectorAll('script[type="application/ld+json"]').forEach((el) => el.remove());
 
     const ldScript = document.createElement('script');
     ldScript.type = 'application/ld+json';
@@ -1180,6 +1192,31 @@ export default function App() {
             { "@type": "ListItem", "position": 2, "name": catName, "item": window.location.href }
           ]
         }
+      });
+    } else if (location.pathname === '/') {
+      // Home carries the same Organization + FAQPage blocks the prerender step
+      // writes into the served HTML, so a renderer that executes JavaScript
+      // (Googlebot and most answer engines do) reads the same schema as a plain
+      // fetch. The FAQPage answers mirror the FAQ section rendered below.
+      ldScript.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          HOME_ORGANIZATION,
+          {
+            "@type": "FAQPage",
+            "mainEntity": HOME_FAQ.map((item) => ({
+              "@type": "Question",
+              name: item.q,
+              acceptedAnswer: { "@type": "Answer", text: item.a },
+            })),
+          },
+          {
+            "@type": "WebSite",
+            "name": "StartupWiki",
+            "description": "AI-Powered Startup Research Directory",
+            "url": window.location.origin + "/",
+          },
+        ],
       });
     } else {
       ldScript.textContent = JSON.stringify({
@@ -1277,7 +1314,7 @@ export default function App() {
                 setSelectedStartupId(null);
                         }}
               className={`text-xs font-mono cursor-pointer transition-colors ${
-                (isLaunchRoute || isLaunchSubmitRoute) ? 'text-black font-bold' : 'text-gray-500 hover:text-black hover:underline'
+                (isLaunchRoute || isLaunchSubmitRoute || isLaunchDetailRoute) ? 'text-black font-bold' : 'text-gray-500 hover:text-black hover:underline'
               }`}
             >
               Launch
@@ -1366,6 +1403,8 @@ export default function App() {
             />
           ) : isLaunchRoute ? (
             <LaunchPage launches={launches} />
+          ) : isLaunchDetailRoute ? (
+            <LaunchDetailPage launchId={urlLaunchId!} launches={launches} />
           ) : showApiDocs ? (
             <ApiDocs />
           ) : showAbout ? (
@@ -2537,7 +2576,7 @@ export default function App() {
       )}
 
       {/* Blog posts teaser — homepage only */}
-      {!showAbout && !showApiDocs && !showBlog && !isLaunchRoute && !isLaunchSubmitRoute &&  recentBlogPosts.length > 0 && (
+      {!showAbout && !showApiDocs && !showBlog && !isLaunchRoute && !isLaunchSubmitRoute && !isLaunchDetailRoute &&  recentBlogPosts.length > 0 && (
         <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
           <div className="mx-auto max-w-4xl px-4">
             <div className="flex items-center justify-between mb-6">
@@ -2571,8 +2610,25 @@ export default function App() {
         </div>
       )}
 
+      {/* Homepage FAQ — visible copy for the FAQPage schema prerendered into"/". */}
+      {location.pathname === '/' && HOME_FAQ.length > 0 && (
+        <section className="w-full mt-16 border-t border-[#e0e0d8] pt-12" aria-labelledby="home-faq-heading">
+          <div className="mx-auto max-w-3xl px-4">
+            <h2 id="home-faq-heading" className="font-sans text-xl font-bold text-black mb-4">Frequently asked questions</h2>
+            <div className="space-y-3">
+              {HOME_FAQ.map((item) => (
+                <div key={item.q} className="rounded-sm border border-[#e0e0d8] bg-white p-4">
+                  <h3 className="font-sans font-bold text-sm text-black mb-1">{item.q}</h3>
+                  <p className="text-xs text-gray-700 leading-relaxed font-sans">{item.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Site Footer */}
-      {!showAbout && !showApiDocs && !showBlog && !isLaunchSubmitRoute && (
+      {!showAbout && !showApiDocs && !showBlog && !isLaunchSubmitRoute && !isLaunchDetailRoute && (
         <footer className="w-full mt-16 pt-12 pb-8 border-t border-[#e0e0d8]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col items-center gap-6">

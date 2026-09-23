@@ -5620,12 +5620,25 @@ Output ONLY valid JSON with this exact structure:
 
 // --- SEO ROUTES ---
 const SITE_URL = process.env.SITE_URL || "https://startupwiki.tech";
+// robots.txt has one source of truth: public/robots.txt, where the AI crawler
+// groups are named explicitly. This route and the build step only substitute the
+// Sitemap line for the current origin, so dev and production agree.
+const ROBOTS_SOURCE = path.join(process.cwd(), "public", "robots.txt");
+function buildRobotsTxt(): string {
+  let body: string;
+  try {
+    body = fs.readFileSync(ROBOTS_SOURCE, "utf-8").trimEnd();
+  } catch {
+    body = "User-agent: *\nAllow: /";
+  }
+  const sitemapLine = `Sitemap: ${SITE_URL}/sitemap.xml`;
+  body = /^Sitemap:/im.test(body) ? body.replace(/^Sitemap:.*$/im, sitemapLine) : `${body}\n${sitemapLine}`;
+  return `${body}\n`;
+}
+
 app.get("/robots.txt", (req, res) => {
   res.setHeader("Cache-Control", "public, max-age=86400, s-maxage=86400");
-  res.type("text/plain").send(`User-agent: *
-Allow: /
-Sitemap: ${SITE_URL}/sitemap.xml
-`);
+  res.type("text/plain").send(buildRobotsTxt());
 });
 
 app.get("/sitemap.xml", (req, res) => {

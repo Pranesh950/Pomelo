@@ -1,0 +1,35 @@
+# StartupWiki
+
+> StartupWiki is a public research directory of startup profiles: funding history, financial metrics, competitors, leadership, technology and dated sources for each company, plus a weekly launch board for newly shipped products.
+
+One page per company. Every profile is researched, cited and dated, so claims can be traced back to a source. Reading is free and so is the JSON API — no key, no account. The links below are the pages worth reading first; the complete URL inventory is in the sitemap.
+
+## Start here
+
+- [Home](https://startupwiki.tech/): the directory, browsable by category and search.
+- [All startups A-Z](https://startupwiki.tech/startups): every public profile in one list.
+- [API docs](https://startupwiki.tech/api-docs): free JSON endpoints for profiles, categories and search. No API key required.
+- [Launch board](https://startupwiki.tech/launch): products launched in the past week, ranked by community upvotes. Each launch links to its own page.
+- [Blog](https://startupwiki.tech/blog): research write-ups, sector explainers and how guides.
+- [About](https://startupwiki.tech/about): what the directory covers, how profiles are researched, and how to get a company added or corrected.
+
+## Categories
+
+- [AI & Machine Learning](https://startupwiki.tech/category/ai-machine-learning)
+- [Cloud & Infrastructure](https://startupwiki.tech/category/cloud-infrastructure)
+- [Developer Tools](https://startupwiki.tech/category/developer-tools)
+- [Biotech & Life Sciences](https://startupwiki.tech/category/biotech-life-sciences)
+- [Aerospace & Defense](https://startupwiki.tech/category/aerospace-defense)
+- [Robotics & Automation](https://startupwiki.tech/category/robotics-automation)
+- [FinTech](https://startupwiki.tech/category/fintech)
+- [Cybersecurity](https://startupwiki.tech/category/cybersecurity)
+- [HR & Productivity](https://startupwiki.tech/category/hr-productivity)
+- [Creative & Design Tools](https://startupwiki.tech/category/creative-design-tools)
+- [CleanTech & Climate](https://startupwiki.tech/category/cleantech-climate)
+- [Quantum Computing](https://startupwiki.tech/category/quantum-computing)
+
+## Notes
+
+- Profile URLs take the form https://startupwiki.tech/startup/<company-slug>.
+- Launches live at https://startupwiki.tech/launch/<launch-id> for one week of ranking, then remain readable.
+- Every URL above is also listed in https://startupwiki.tech/sitemap.xml.

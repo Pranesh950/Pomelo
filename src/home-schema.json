@@ -1,0 +1,11 @@
+{
+  "@type": "Organization",
+  "name": "StartupWiki",
+  "alternateName": "StartupWiki.tech",
+  "url": "https://startupwiki.tech/",
+  "logo": "https://startupwiki.tech/badges/featured-on-startupwiki.svg",
+  "description": "Community-driven, AI-researched startup directory with sourced funding, financial, competitive and team data.",
+  "sameAs": [
+    "https://startupwiki.substack.com"
+  ]
+}

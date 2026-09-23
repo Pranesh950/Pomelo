@@ -233,6 +233,56 @@ let sitemapEntries = [];
   }
 }
 
+// ---------------------------------------------------------------------------
+// Homepage structured data: the Organization block (who the site is) and a
+// FAQPage block (the questions the homepage answers). Both have to be in the
+// served HTML — an assistant fetching "/" receives no JavaScript, so anything
+// the SPA injects at runtime is invisible to it.
+//
+// Both blocks come from files the app itself reads — src/home-faq.json for the
+// questions and src/home-schema.json for the Organization — so what an assistant
+// reads here cannot drift from what the page renders and injects on hydration.
+// ---------------------------------------------------------------------------
+{
+  const homepagePath = path.join(DIST, 'index.html');
+  const HOME_FAQ = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src', 'home-faq.json'), 'utf-8'));
+  const HOME_ORGANIZATION = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src', 'home-schema.json'), 'utf-8'));
+
+  const organization = {
+    '@context': 'https://schema.org',
+    ...HOME_ORGANIZATION,
+  };
+
+  const faqPage = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: HOME_FAQ.map(item => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  };
+
+  let homepage = fs.readFileSync(homepagePath, 'utf-8');
+
+  const ldBlocks = [
+    `    <script type="application/ld+json">\n${JSON.stringify(organization, null, 2)}\n    </script>`,
+    `    <script type="application/ld+json">\n${JSON.stringify(faqPage, null, 2)}\n    </script>`,
+  ].join('\n');
+  homepage = homepage.replace('</head>', `${ldBlocks}\n  </head>`);
+
+  // Same questions and answers as plain HTML for readers without JavaScript, so
+  // the schema describes content that is genuinely on the page for everyone.
+  const faqNoscript = [
+    '    <h2>Frequently asked questions</h2>',
+    ...HOME_FAQ.map(item => `    <h3>${escapeHtml(item.q)}</h3>\n    <p>${escapeHtml(item.a)}</p>`),
+  ].join('\n');
+  homepage = homepage.replace('</noscript>', `${faqNoscript}\n  </noscript>`);
+
+  fs.writeFileSync(homepagePath, homepage);
+  console.log(`✓ Injected homepage Organization + FAQPage schema (${HOME_FAQ.length} questions)`);
+}
+
 // Prerender the /about page
 const aboutDir = path.join(DIST, 'about');
 fs.mkdirSync(aboutDir, { recursive: true });
@@ -793,13 +843,23 @@ ${allSitemapEntries.map(e => `  <url>
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemap);
 console.log(`✓ Generated sitemap.xml with ${allSitemapEntries.length + 5} URLs`);
 
-// Generate robots.txt
-const robots = `User-agent: *
-Allow: /
-Sitemap: ${SITE_URL}/sitemap.xml
-`;
-fs.writeFileSync(path.join(DIST, 'robots.txt'), robots);
-console.log('✓ Generated robots.txt');
+// Generate robots.txt.
+// The rules live in public/robots.txt — that is where the AI crawler groups
+// (GPTBot, ClaudeBot, PerplexityBot, Google-Extended) are written down — and
+// this step is what ships them: copy that file, rewrite only the Sitemap line
+// to match SITE_URL. A fresh template here would silently drop those groups
+// from every deployed build.
+const robotsSource = path.join(process.cwd(), 'public', 'robots.txt');
+let robotsBody = fs.existsSync(robotsSource)
+  ? fs.readFileSync(robotsSource, 'utf-8').trimEnd()
+  : 'User-agent: *\nAllow: /';
+const sitemapLine = `Sitemap: ${SITE_URL}/sitemap.xml`;
+robotsBody = /^Sitemap:/im.test(robotsBody)
+  ? robotsBody.replace(/^Sitemap:.*$/im, sitemapLine)
+  : `${robotsBody}\n${sitemapLine}`;
+fs.writeFileSync(path.join(DIST, 'robots.txt'), `${robotsBody}\n`);
+const robotGroups = (robotsBody.match(/^User-agent:/gim) || []).length;
+console.log(`✓ Generated robots.txt from public/robots.txt (${robotGroups} user-agent groups)`);
 
 // Generate individual API JSON files (no full directory listing)
 const apiDir = path.join(DIST, 'api', 'startups');
