@@ -18,16 +18,20 @@ const MAX_LAUNCH_TEXT = 300;
 const MAX_LAUNCH_GALLERY = 5;
 const AHREFS_API_KEY = process.env.AHREFS_API_KEY || "bn5xBy3GY1LaaNpOJFEQPNDotyBh-w_zyGBTBUIO";
 
-// Vercel functions run on a read-only filesystem (except /tmp), so any file
-// writes must go to the OS temp dir there. Never throw at module scope — a
-// crash here takes down every launch endpoint.
+// Vercel functions run on a read-only filesystem (except /tmp), so the local
+// JSON fallback has to go to the OS temp dir there. Never throw at module
+// scope — a crash here takes down every launch endpoint.
 const IS_SERVERLESS = !!process.env.VERCEL;
 const DATA_DIR = IS_SERVERLESS ? os.tmpdir() : process.cwd();
-const UPLOADS_DIR = path.join(DATA_DIR, "uploads");
 const LAUNCHES_FILE = path.join(DATA_DIR, "launches.json");
-try {
-  if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR, { recursive: true });
-} catch { /* read-only FS — uploads fall back to external URLs only */ }
+
+// Submitted images are stored inline in the launch document: this deployment
+// has no object storage, so Firestore *is* the image store. Firestore caps a
+// document at 1 MiB, and the browser downscales to these budgets before
+// submitting (see src/launch-images.ts — keep the two in step).
+export const MAX_INLINE_IMAGE_CHARS = 140_000; // per image, base64 characters
+const MAX_LAUNCH_IMAGE_CHARS = 700_000; // logo + gallery, all images together
+const MAX_IMAGE_URL_CHARS = 2_048;
 
 /**
  * Follow redirects on an image URL and return the final URL.
@@ -227,22 +231,15 @@ export function findLaunchSafetyIssue(values: unknown[]): string | null {
   return null;
 }
 
-function saveDataUrlAsFile(dataUrl: string): string | null {
-  if (!dataUrl || !dataUrl.startsWith("data:image")) return null;
-  const match = dataUrl.match(/^data:image\/(png|jpeg|jpg|gif|webp);base64,(.+)$/);
-  if (!match) return null;
-  const ext = match[1] === "jpeg" ? "jpg" : match[1];
-  const base64Data = match[2];
-  const filename = `img_${Date.now()}_${Math.random().toString(36).substring(2, 8)}.${ext}`;
-  const filePath = path.join(UPLOADS_DIR, filename);
-  fs.writeFileSync(filePath, Buffer.from(base64Data, "base64"));
-  return `/uploads/${filename}`;
-}
-
-function launchImageReference(value: unknown): string | null {
-  if (typeof value !== "string" || value.length > 5_000_000) return null;
-  if (value.startsWith("data:image/")) return saveDataUrlAsFile(value);
-  if (/^https?:\/\//i.test(value)) return value;
+// A submitted image is either an inline data URL (an uploaded file, already
+// downscaled by the browser) or an absolute https URL (a logo or screenshot the
+// submitter's site already hosts). Anything else — most importantly a relative
+// path like the old `/uploads/...` references — is dropped: those URLs exist
+// only on a dev machine and rendered as broken images in production.
+export function launchImageReference(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  if (value.startsWith("data:image/")) return value.length <= MAX_INLINE_IMAGE_CHARS ? value : null;
+  if (/^https?:\/\//i.test(value)) return value.length <= MAX_IMAGE_URL_CHARS ? value : null;
   return null;
 }
 
@@ -279,6 +276,14 @@ function loadServiceAccount(): any | null {
     }
   }
   return null;
+}
+
+// True when a write actually survives a cold start: either Firestore is
+// reachable, or we are running somewhere with a real disk (local dev). On
+// serverless without credentials the only fallback is /tmp, which is per
+// instance — that is the path that used to swallow submissions.
+function hasDurableLaunchStorage(): boolean {
+  return !!loadServiceAccount() || !!process.env.GOOGLE_APPLICATION_CREDENTIALS || !IS_SERVERLESS;
 }
 
 async function getFirestoreDb(): Promise<any | null> {
@@ -334,7 +339,10 @@ async function writeLaunch(record: any): Promise<void> {
       await firestoreDb.collection(LAUNCH_COLLECTION).doc(record.id).set(record);
       return;
     } catch (error) {
-      console.warn("[Launches] Firestore write failed, using local fallback:", launchErrMsg(error));
+      console.warn("[Launches] Firestore write failed:", launchErrMsg(error));
+      // Reject the submission rather than "succeeding" into /tmp and losing the
+      // launch the moment a different instance answers the next request.
+      if (IS_SERVERLESS) throw error;
     }
   }
   try {
@@ -403,8 +411,13 @@ export async function handleListLaunches(_req: any, res: any): Promise<void> {
       .sort((a: any, b: any) => (Number(b.votes) || 0) - (Number(a.votes) || 0) || new Date(b.launchDate).getTime() - new Date(a.launchDate).getTime())
       // Public board: never expose submitter emails or internal user IDs.
       .map((launch: any) => {
-        const { submitterEmail, createdBy, ...publicLaunch } = launch;
-        return publicLaunch;
+        const { submitterEmail, createdBy, gallery, mainImageIndex, ...publicLaunch } = launch;
+        // The board renders one image per launch. Now that images are inline,
+        // ship only that one — the rest of the gallery stays in Firestore
+        // instead of riding along on every board request.
+        const images: string[] = Array.isArray(gallery) ? gallery : [];
+        const mainImage = images[Number(mainImageIndex) || 0] || images[0];
+        return { ...publicLaunch, gallery: mainImage ? [mainImage] : [], mainImageIndex: 0 };
       });
     // Vercel's function response has no Express-style res.set(); use whatever
     // header API the runtime provides so this works both locally and on Vercel.
@@ -467,6 +480,13 @@ export async function handleSubmitLaunch(req: any, res: any): Promise<void> {
     res.status(403).json({ error: "Verify your email before submitting a launch." });
     return;
   }
+  // Refuse work we cannot store. Accepting a launch that only lives in /tmp is
+  // how submissions used to look saved and then vanish.
+  if (!hasDurableLaunchStorage()) {
+    console.error("[Launches] Rejecting submission: no durable launch storage configured.");
+    res.status(503).json({ error: "The launch board can't store submissions right now. Set FIREBASE_SERVICE_ACCOUNT_JSON (or GOOGLE_APPLICATION_CREDENTIALS) on this deployment and redeploy." });
+    return;
+  }
   const body = await readJsonBody(req);
   const websiteUrl = normalizeLaunchUrl(body.websiteUrl);
   const name = typeof body.productName === "string" ? body.productName.trim() : "";
@@ -515,6 +535,13 @@ export async function handleSubmitLaunch(req: any, res: any): Promise<void> {
     const logoUrl = launchImageReference(body.logoUrl);
     const galleryInput = Array.isArray(body.gallery) ? body.gallery.slice(0, MAX_LAUNCH_GALLERY) : [];
     const gallery = galleryInput.map(launchImageReference).filter((value: string | null): value is string => !!value);
+    // Inline images live inside the document, so refuse anything that would
+    // push it past Firestore's 1 MiB limit rather than losing the write.
+    const imageChars = (logoUrl?.length || 0) + gallery.reduce((total, image) => total + image.length, 0);
+    if (imageChars > MAX_LAUNCH_IMAGE_CHARS) {
+      res.status(400).json({ error: "Those images are too large to store. Remove a screenshot or upload smaller files, then try again." });
+      return;
+    }
     const mainImageIndex = Math.max(0, Math.min(Number(body.mainImageIndex) || 0, gallery.length - 1));
     const launchDate = new Date().toISOString();
     const launch: any = {
@@ -524,7 +551,15 @@ export async function handleSubmitLaunch(req: any, res: any): Promise<void> {
       launchDate, launchUntil: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
       verifiedAt: new Date().toISOString(), createdBy: user.uid, submitterEmail: user.email || undefined, votes: 0,
     };
-    await writeLaunch(launch);
+    try {
+      await writeLaunch(launch);
+    } catch (error: any) {
+      // Storage is the one failure we can name precisely, and the one the
+      // submitter must know about: nothing was saved.
+      console.error("[Launches] Failed to store launch:", error);
+      res.status(500).json({ error: "Your launch could not be saved, so it was not published. Please try again in a minute." });
+      return;
+    }
     res.status(201).json(launch);
   } catch (error: any) {
     console.error("[Launches] Failed to publish launch:", error);

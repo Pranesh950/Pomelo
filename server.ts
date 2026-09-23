@@ -2481,10 +2481,17 @@ function parseLaunchJson(value: string): any {
   return JSON.parse(cleaned);
 }
 
+// Mirrors api/lib/launch.ts: submitted images are stored inline in the launch
+// document (base64 data URL) or as an absolute URL the submitter's site hosts.
+// Relative paths such as the old `/uploads/...` references are rejected — they
+// only exist on a dev machine and served broken images in production.
+const MAX_INLINE_IMAGE_CHARS = 140_000;
+const MAX_LAUNCH_IMAGE_CHARS = 700_000;
+
 function launchImageReference(value: unknown): string | null {
-  if (typeof value !== "string" || value.length > 5_000_000) return null;
-  if (value.startsWith("data:image/")) return saveDataUrlAsFile(value);
-  if (/^https?:\/\//i.test(value)) return value;
+  if (typeof value !== "string") return null;
+  if (value.startsWith("data:image/")) return value.length <= MAX_INLINE_IMAGE_CHARS ? value : null;
+  if (/^https?:\/\//i.test(value)) return value.length <= 2_048 ? value : null;
   return null;
 }
 
@@ -2523,10 +2530,14 @@ app.get("/api/launches", async (_req, res) => {
     const launches = (await readLaunches())
       .filter((launch: any) => launch.verifiedAt && new Date(launch.launchUntil).getTime() > now)
       .sort((a: any, b: any) => (Number(b.votes) || 0) - (Number(a.votes) || 0) || new Date(b.launchDate).getTime() - new Date(a.launchDate).getTime())
-      // Public board: never expose submitter emails or internal user IDs.
+      // Public board: never expose submitter emails or internal user IDs, and
+      // ship only the image the board renders (the gallery can hold five
+      // inline images now, which would bloat every board response).
       .map((launch: any) => {
-        const { submitterEmail, createdBy, ...publicLaunch } = launch;
-        return publicLaunch;
+        const { submitterEmail, createdBy, gallery, mainImageIndex, ...publicLaunch } = launch;
+        const images: string[] = Array.isArray(gallery) ? gallery : [];
+        const mainImage = images[Number(mainImageIndex) || 0] || images[0];
+        return { ...publicLaunch, gallery: mainImage ? [mainImage] : [], mainImageIndex: 0 };
       });
     res.set("Cache-Control", "public, max-age=600, s-maxage=600");
     res.json(launches);
@@ -2593,15 +2604,22 @@ app.post("/api/launches/capture", async (req, res) => {
       return res.json({ imageUrl, source: "website metadata" });
     }
 
+    // Browser-rendered fallback, dev only (Playwright is not available inside
+    // the serverless functions). It returns an inline data URL like every other
+    // submitted image: a `/uploads/...` path would be dropped at submit time now
+    // that images are stored inside the launch document.
     try {
       const { chromium } = await import("playwright");
       const browser = await chromium.launch({ headless: true });
-      const screenshotPage = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+      const screenshotPage = await browser.newPage({ viewport: { width: 1280, height: 800 } });
       await screenshotPage.goto(websiteUrl, { waitUntil: "domcontentloaded", timeout: 10000 });
-      const filename = `launch_${Date.now()}_${Math.random().toString(36).slice(2, 8)}.png`;
-      await screenshotPage.screenshot({ path: path.join(UPLOADS_DIR, filename), fullPage: false });
+      const shot = await screenshotPage.screenshot({ type: "jpeg", quality: 55, fullPage: false });
       await browser.close();
-      return res.json({ imageUrl: `/uploads/${filename}`, source: "website capture" });
+      const dataUrl = `data:image/jpeg;base64,${shot.toString("base64")}`;
+      if (dataUrl.length > MAX_INLINE_IMAGE_CHARS) {
+        return res.status(422).json({ error: "The captured preview is too large to store. Upload a screenshot instead." });
+      }
+      return res.json({ imageUrl: dataUrl, source: "website capture" });
     } catch (captureError: any) {
       console.warn("[Launches] Browser capture unavailable:", captureError.message);
     }
@@ -2669,6 +2687,10 @@ app.post("/api/launches", requireAuthenticatedUser, async (req: any, res) => {
     const logoUrl = launchImageReference(body.logoUrl);
     const galleryInput = Array.isArray(body.gallery) ? body.gallery.slice(0, MAX_LAUNCH_GALLERY) : [];
     const gallery = galleryInput.map(launchImageReference).filter((value: string | null): value is string => !!value);
+    // Inline images live inside the document, so refuse anything that would
+    // push it past Firestore's 1 MiB limit rather than losing the write.
+    const imageChars = (logoUrl?.length || 0) + gallery.reduce((total, image) => total + image.length, 0);
+    if (imageChars > MAX_LAUNCH_IMAGE_CHARS) return res.status(400).json({ error: "Those images are too large to store. Remove a screenshot or upload smaller files, then try again." });
     // gallery images are optional
     const mainImageIndex = Math.max(0, Math.min(Number(body.mainImageIndex) || 0, gallery.length - 1));
     const launchDate = new Date().toISOString();

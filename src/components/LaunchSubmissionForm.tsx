@@ -6,6 +6,7 @@ import { SIGNUP_URL } from "./AuthPages";
 import { User } from "firebase/auth";
 import { LaunchRecord } from "../types";
 import { auth } from "../firebase";
+import { prepareGalleryImage, prepareLogo } from "../launch-images";
 
 interface LaunchSubmissionFormProps {
   currentUser: User | null;
@@ -107,14 +108,6 @@ function clearDraftUrl() {
   }
 }
 
-function fileToDataUrl(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result));
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
 
 // POST to a launch API and parse the response defensively. If the server (or the
 // hosting platform) ever answers with a plain-text/HTML page instead of JSON — a
@@ -220,16 +213,29 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
   const logoUpload = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
-    setField("logoUrl", await fileToDataUrl(file));
-    setLogoFileChosen(true);
+    setError("");
+    try {
+      setField("logoUrl", await prepareLogo(file));
+      setLogoFileChosen(true);
+    } catch (err: any) {
+      setError(err.message || "That logo could not be processed.");
+    } finally {
+      event.target.value = "";
+    }
   };
 
   const galleryUpload = async (event: ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.target.files || []).slice(0, MAX_GALLERY - gallery.length);
     if (!files.length) return;
-    const urls = await Promise.all(files.map(fileToDataUrl));
-    setGallery((prev) => [...prev, ...urls].slice(0, MAX_GALLERY));
-    event.target.value = "";
+    setError("");
+    try {
+      const urls = await Promise.all(files.map(prepareGalleryImage));
+      setGallery((prev) => [...prev, ...urls].slice(0, MAX_GALLERY));
+    } catch (err: any) {
+      setError(err.message || "That image could not be processed.");
+    } finally {
+      event.target.value = "";
+    }
   };
 
   const autofill = async () => {
@@ -429,7 +435,7 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
             {step === 2 && (
               <section className="space-y-6">
                 <div>
-                  <FieldLabel>Product logo<span className="ml-1 font-normal text-gray-400">optional · PNG, JPG, or WebP · optimized automatically</span></FieldLabel>
+                  <FieldLabel>Product logo<span className="ml-1 font-normal text-gray-400">optional · PNG, JPG, or WebP · resized for the board automatically</span></FieldLabel>
                   <div className="flex items-center gap-3 rounded-sm border border-[#e0e0d8] bg-white p-3">
                     <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-[#e0e0d8] bg-[#f6f6ef] shadow-[1px_1px_0_#e5e5dc] transition-transform duration-150 hover:-translate-y-0.5">{form.logoUrl ? <img src={form.logoUrl} alt="Product logo" className="h-full w-full object-cover" /> : <ImagePlus className="h-5 w-5 text-gray-300" />}</div>
                     <div className="min-w-0 flex-1">
@@ -442,7 +448,7 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
                   <p className="mt-1.5 text-[10px] text-gray-400">Uploading a file replaces the automatically detected icon.</p>
                 </div>
                 <div>
-                  <FieldLabel>Listing images<span className="ml-1 font-normal text-gray-400">recommended · JPG, PNG, or WebP · optimized automatically</span></FieldLabel>
+                  <FieldLabel>Listing images<span className="ml-1 font-normal text-gray-400">recommended · JPG, PNG, or WebP · resized for the board automatically</span></FieldLabel>
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{gallery.map((image, index) => <div key={`${image}-${index}`} className={`group relative overflow-hidden rounded-sm border bg-white ${index === mainImageIndex ? "border-black" : "border-[#e0e0d8]"}`}><img src={image} alt={`Listing image ${index + 1}`} className="aspect-[4/3] w-full object-cover" /><button type="button" onClick={() => { setGallery((prev) => prev.filter((_, imageIndex) => imageIndex !== index)); setMainImageIndex((prev) => Math.max(0, Math.min(prev, gallery.length - 2))); }} className="absolute right-1.5 top-1.5 rounded-sm bg-black/75 p-1 text-white opacity-0 transition-opacity group-hover:opacity-100"><X className="h-3 w-3" /></button><button type="button" onClick={() => setMainImageIndex(index)} className="absolute bottom-1.5 left-1.5 rounded-sm bg-white/90 px-1.5 py-1 text-[8px] font-mono font-bold uppercase tracking-wider text-black">{index === mainImageIndex ? "Main image" : "Make main"}</button></div>)}{gallery.length < MAX_GALLERY && <label className="flex aspect-[4/3] cursor-pointer flex-col items-center justify-center rounded-sm border border-dashed border-[#cfcfc5] bg-white text-gray-400 transition-all duration-150 hover:-translate-y-0.5 hover:border-black hover:bg-[#fafaf5] hover:text-black active:translate-y-0"><ImagePlus className="h-5 w-5" /><span className="mt-2 text-[9px] font-mono font-bold uppercase tracking-wider">Add screenshots</span><input type="file" multiple accept="image/png,image/jpeg,image/webp" onChange={galleryUpload} className="hidden" /></label>}</div>
                   <div className="mt-2 flex items-center justify-between text-[10px] text-gray-400"><span>{MAX_GALLERY - gallery.length} slots remaining</span><button type="button" onClick={captureWebsite} disabled={captureLoading} className="inline-flex items-center gap-1 font-mono font-bold uppercase tracking-wider text-gray-500 hover:text-black disabled:opacity-50"><RefreshCw className="h-3 w-3" /> {captureLoading ? "Capturing..." : "Capture the website again"}</button></div>
                   <p className="mt-1 text-[10px] text-gray-400">Choose the main image or use the arrows to reorder uploads.</p>
