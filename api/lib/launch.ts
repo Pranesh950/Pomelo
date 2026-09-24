@@ -265,11 +265,14 @@ function loadServiceAccount(): any | null {
   } catch { /* unreadable file — fall through to the env var */ }
   const envJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
   if (envJson && envJson.trim()) {
+    // A value that parses to a string is JSON wrapped in extra quotes (or
+    // base64 of that) — unwrap it instead of handing a string to cert().
+    const unwrap = (parsed: any) => (typeof parsed === "string" ? JSON.parse(parsed) : parsed);
     try {
-      return JSON.parse(envJson);
+      return unwrap(JSON.parse(envJson));
     } catch {
       try {
-        return JSON.parse(Buffer.from(envJson, "base64").toString("utf-8"));
+        return unwrap(JSON.parse(Buffer.from(envJson, "base64").toString("utf-8")));
       } catch {
         console.warn("[Launches] FIREBASE_SERVICE_ACCOUNT_JSON is neither valid JSON nor base64-encoded JSON.");
       }

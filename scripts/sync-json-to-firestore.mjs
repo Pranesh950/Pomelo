@@ -30,16 +30,19 @@ function loadServiceAccount() {
   // Fallback: env variable (Vercel / CI)
   const envJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
   if (envJson) {
+    // A parse that yields a string is JSON wrapped in extra quotes (or base64
+    // of that) — unwrap it instead of treating the string as the credentials.
+    const unwrap = (parsed) => (typeof parsed === "string" ? JSON.parse(parsed) : parsed);
     try {
       // Try raw JSON first
-      const parsed = JSON.parse(envJson);
+      const parsed = unwrap(JSON.parse(envJson));
       console.log("[Sync] Using FIREBASE_SERVICE_ACCOUNT_JSON env var (raw JSON).");
       return parsed;
     } catch {
       // Try base64-decoded
       try {
         const decoded = Buffer.from(envJson, "base64").toString("utf-8");
-        const parsed = JSON.parse(decoded);
+        const parsed = unwrap(JSON.parse(decoded));
         console.log("[Sync] Using FIREBASE_SERVICE_ACCOUNT_JSON env var (base64).");
         return parsed;
       } catch {
