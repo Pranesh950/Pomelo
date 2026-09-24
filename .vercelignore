@@ -1,0 +1,6 @@
+.env*
+!.env.example
+firebase-service-account*.json
+.vercel
+.git
+node_modules

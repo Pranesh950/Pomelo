@@ -12,6 +12,7 @@ import { clearPipelineState } from "./providers/llm-client";
 interface PipelineContext {
   tempId?: string;
   firestoreDb?: any;
+  
   onProgress?: (event: ProgressEvent) => void;
 }
 
