@@ -2753,6 +2753,29 @@ app.post("/api/launches", requireAuthenticatedUser, async (req: any, res) => {
   }
 });
 
+// Admin-only: remove a launch from the board (mirrors handleDeleteLaunch in
+// api/lib/launch.ts — requireAdmin enforces the same admin email).
+app.delete("/api/launches", requireAdmin, async (req: any, res) => {
+  const id = typeof req.query?.id === "string" ? req.query.id.trim() : "";
+  if (!id || id.length > 128) return res.status(400).json({ error: "A launch id is required." });
+  try {
+    if (firestoreDb) {
+      await firestoreDb.collection(LAUNCH_COLLECTION).doc(id).delete();
+    }
+    const file = path.join(process.cwd(), "launches.json");
+    if (fs.existsSync(file)) {
+      const records = JSON.parse(fs.readFileSync(file, "utf-8"));
+      if (Array.isArray(records)) {
+        fs.writeFileSync(file, JSON.stringify(records.filter((record: any) => record.id !== id), null, 2), "utf-8");
+      }
+    }
+    res.status(204).end();
+  } catch (error: any) {
+    console.error("[Launches] Failed to delete launch:", error);
+    res.status(500).json({ error: "The launch could not be deleted right now. Please try again." });
+  }
+});
+
 // 1. List all startups from Firestore
 app.get("/api/startups", async (req, res) => {
   res.set("Cache-Control", "public, max-age=60, stale-while-revalidate=30");

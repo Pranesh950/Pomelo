@@ -671,6 +671,54 @@ export async function handleSubmitLaunch(req: any, res: any): Promise<void> {
   }
 }
 
+// Deleting a launch is admin-only: the caller's verified token email must match
+// this address. The same address gates the delete button in LaunchPage.tsx and
+// the requireAdmin middleware in server.ts.
+const LAUNCH_ADMIN_EMAIL = "pranesh.shivaraj.k@gmail.com";
+
+async function deleteLaunchRecord(id: string): Promise<void> {
+  const firestoreDb = await getFirestoreDb();
+  if (firestoreDb) {
+    try {
+      await firestoreDb.collection(LAUNCH_COLLECTION).doc(id).delete();
+      return;
+    } catch (error) {
+      console.warn("[Launches] Firestore delete failed:", launchErrMsg(error));
+      if (IS_SERVERLESS) throw error;
+    }
+  } else if (IS_SERVERLESS) {
+    throw new Error("Firestore is unavailable; cannot delete the launch.");
+  }
+  try {
+    const records = await readLaunches();
+    fs.writeFileSync(LAUNCHES_FILE, JSON.stringify(records.filter((item: any) => item.id !== id), null, 2), "utf-8");
+  } catch (error) {
+    console.warn("[Launches] Local delete failed:", launchErrMsg(error));
+    throw error;
+  }
+}
+
+export async function handleDeleteLaunch(req: any, res: any): Promise<void> {
+  const user = await verifyUser(req, res);
+  if (!user) return;
+  if (String(user.email || "").toLowerCase().trim() !== LAUNCH_ADMIN_EMAIL) {
+    res.status(403).json({ error: "Unauthorized: admin access required" });
+    return;
+  }
+  const id = typeof req.query?.id === "string" ? req.query.id.trim() : "";
+  if (!id || id.length > 128) {
+    res.status(400).json({ error: "A launch id is required." });
+    return;
+  }
+  try {
+    await deleteLaunchRecord(id);
+    res.status(204).end();
+  } catch (error: any) {
+    console.error("[Launches] Failed to delete launch:", error);
+    res.status(500).json({ error: "The launch could not be deleted right now. Please try again." });
+  }
+}
+
 // First <meta ...> whose `name`/`property` equals `value` — returns the raw
 // `content` attribute (cheerio's .attr() equivalent — no entity decoding).
 function getMetaContent(html: string, attr: "name" | "property", value: string): string {

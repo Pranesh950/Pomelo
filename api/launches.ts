@@ -1,4 +1,4 @@
-import { handleGetLaunch, handleListLaunches, handleSearchLaunches, handleSubmitLaunch } from "./lib/launch.js";
+import { handleDeleteLaunch, handleGetLaunch, handleListLaunches, handleSearchLaunches, handleSubmitLaunch } from "./lib/launch.js";
 
 export default async function handler(req: any, res: any) {
   if (req.method === "GET") {
@@ -14,6 +14,10 @@ export default async function handler(req: any, res: any) {
   }
   if (req.method === "POST") {
     return handleSubmitLaunch(req, res);
+  }
+  // Admin-only (checked inside): removes a launch from the board.
+  if (req.method === "DELETE") {
+    return handleDeleteLaunch(req, res);
   }
   return res.status(405).json({ error: "Method not allowed" });
 }

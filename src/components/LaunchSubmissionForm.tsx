@@ -1,4 +1,4 @@
-import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { Check, ChevronDown, ChevronLeft, ChevronRight, ImagePlus, Link2, Loader2, RefreshCw, Rocket, ShieldCheck, Sparkles, Upload, X } from "lucide-react";
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
@@ -7,6 +7,8 @@ import { User } from "firebase/auth";
 import { LaunchRecord } from "../types";
 import { auth } from "../firebase";
 import { prepareGalleryImage, prepareLogo } from "../launch-images";
+import { LAUNCH_VOTES_KEY, useLaunchVotes } from "../launch-votes";
+import VoteButton from "./VoteButton";
 
 interface LaunchSubmissionFormProps {
   currentUser: User | null;
@@ -145,6 +147,10 @@ const STEPS = [
   { title: "Add the badge and launch", hint: "Verify the Featured on StartupWiki button, then go live." },
 ];
 
+// Pre-form gate stages, in order: create an account, back one launch on the
+// board with an upvote, and only then start the form.
+type GateStage = "account" | "upvote" | "form";
+
 export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, onSubmitted }: LaunchSubmissionFormProps) {
   const [form, setForm] = useState(() => ({ ...emptyForm, websiteUrl: readDraftUrl() }));
   const [step, setStep] = useState(0);
@@ -162,6 +168,56 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
   const [badgeTheme, setBadgeTheme] = useState<BadgeTheme>("dark");
   const [badgeSize, setBadgeSize] = useState<BadgeSize>("standard");
   const [copied, setCopied] = useState<"embed" | "prompt" | null>(null);
+
+  // ── Pre-form gate ──────────────────────────────────────────────────────
+  // The form stays locked until the visitor has an account and has upvoted one
+  // other launch on the board. A vote from an earlier visit counts too, so
+  // returning submitters are not forced to vote again.
+  const hadPriorVote = useMemo(() => {
+    try {
+      const stored = JSON.parse(localStorage.getItem(LAUNCH_VOTES_KEY) || "{}");
+      return Object.values((stored?.voted || {}) as Record<string, boolean>).some(Boolean);
+    } catch {
+      return false;
+    }
+  }, []);
+  const [gateStage, setGateStage] = useState<GateStage>(() => (!currentUser ? "account" : hadPriorVote ? "form" : "upvote"));
+  const [gateLaunches, setGateLaunches] = useState<LaunchRecord[] | null>(null);
+  const [upvoteJustHappened, setUpvoteJustHappened] = useState(false);
+  const { votes: gateVoteCounts, voted: gateVoted, vote: castVote } = useLaunchVotes();
+  const hasUpvoted = Object.values(gateVoted).some(Boolean);
+
+  // Signed out → the account step; signed in → the upvote step unless this
+  // browser already carries a vote.
+  useEffect(() => {
+    if (!currentUser) setGateStage("account");
+    else setGateStage((prev) => (prev === "account" ? (hadPriorVote ? "form" : "upvote") : prev));
+  }, [currentUser, hadPriorVote]);
+
+  // Board rows for the upvote step — the board itself is what gets backed.
+  useEffect(() => {
+    if (gateStage !== "upvote") return;
+    let cancelled = false;
+    fetch("/api/launches")
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data: LaunchRecord[]) => { if (!cancelled) setGateLaunches(Array.isArray(data) ? data : []); })
+      .catch(() => { if (!cancelled) setGateLaunches([]); });
+    return () => { cancelled = true; };
+  }, [gateStage]);
+
+  // "Keeps moving into the form": the first fresh upvote carries on by itself;
+  // the Continue button is there for anyone who wants a beat.
+  useEffect(() => {
+    if (gateStage !== "upvote" || !upvoteJustHappened) return;
+    const timer = window.setTimeout(() => setGateStage("form"), 1400);
+    return () => window.clearTimeout(timer);
+  }, [gateStage, upvoteJustHappened]);
+
+  const gateVote = (key: string) => {
+    if (gateVoted[key]) return;
+    castVote(key);
+    setUpvoteJustHappened(true);
+  };
 
   // Consume the homepage draft once the form has mounted (see readDraftUrl).
   useEffect(() => { clearDraftUrl(); }, []);
@@ -345,6 +401,68 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
     }
   };
 
+  const gateSteps = (
+    <div className="mb-6 flex flex-wrap items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-wider">
+      <span className={`rounded-sm px-2 py-1 ${gateStage === "account" ? "bg-black text-white" : "border border-[#e0e0d8] bg-white text-gray-400"}`}>1 · Account</span>
+      <span className="text-gray-300">→</span>
+      <span className={`rounded-sm px-2 py-1 ${gateStage === "upvote" ? "bg-black text-white" : "border border-[#e0e0d8] bg-white text-gray-400"}`}>2 · Upvote a launch</span>
+      <span className="text-gray-300">→</span>
+      <span className={`rounded-sm px-2 py-1 ${gateStage === "form" ? "bg-black text-white" : "border border-[#e0e0d8] bg-white text-gray-400"}`}>3 · The form</span>
+    </div>
+  );
+
+  const accountGate = (
+    <section className="py-10 text-center sm:py-14">
+      {gateSteps}
+      <h2 className="font-sans text-2xl font-black tracking-tight text-black">First, create your account</h2>
+      <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-gray-500">Submitting is open to members. Create a free account (or log in if you have one) — then back one launch on the board, and the form opens up.</p>
+      <div className="mt-8 flex flex-col items-center justify-center gap-2 sm:flex-row">
+        <Link to={SIGNUP_URL} state={{ from: "/launch/submit" }} className="inline-flex w-full items-center justify-center rounded-sm bg-black px-6 py-3 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-[3px_3px_0_#cfcfc5] transition-all hover:-translate-y-0.5 hover:bg-gray-800 active:translate-y-0.5 active:shadow-none sm:w-auto">Create account</Link>
+        <button onClick={onSignIn} className="inline-flex w-full items-center justify-center rounded-sm border border-[#cfcfc5] bg-white px-6 py-3 text-xs font-mono font-bold uppercase tracking-wider text-gray-600 shadow-[3px_3px_0_#e5e5dc] transition-all hover:-translate-y-0.5 hover:border-black hover:text-black active:translate-y-0.5 active:shadow-none sm:w-auto">Log in</button>
+      </div>
+    </section>
+  );
+
+  const upvoteGate = (
+    <section className="py-10 sm:py-14">
+      {gateSteps}
+      <div className="rounded-sm border border-[#d8c9a8] bg-[#f1eadb] p-5">
+        <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#8a641f]">Step 2 — back someone else&apos;s launch</p>
+        <h2 className="mt-2 font-sans text-2xl font-black tracking-tight text-black">Upvote one launch to continue</h2>
+        <p className="mt-2 max-w-xl text-xs leading-relaxed text-[#665d4d]">Launches on this board get discovered because makers back each other. Upvote one product below and the submission form opens up.</p>
+      </div>
+      <div className="mt-5 space-y-3">
+        {gateLaunches === null ? (
+          <p className="flex items-center gap-2 text-xs text-gray-500"><Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading the board…</p>
+        ) : gateLaunches.length === 0 ? (
+          <div className="rounded-sm border border-[#e0e0d8] bg-white p-6 text-center shadow-[2px_2px_0_#e5e5dc]">
+            <p className="text-xs text-gray-500">The board is empty right now, so there is nothing to upvote — go ahead and submit.</p>
+            <button type="button" onClick={() => setGateStage("form")} className="mt-4 inline-flex items-center gap-1.5 rounded-sm bg-black px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-[3px_3px_0_#cfcfc5] transition-all hover:-translate-y-0.5 hover:bg-gray-800 active:translate-y-[2px] active:shadow-none">Continue to the form <ChevronRight className="h-3.5 w-3.5" /></button>
+          </div>
+        ) : (
+          gateLaunches.slice(0, 6).map((launch) => {
+            const key = `launch-${launch.id}`;
+            return (
+              <div key={key} className="flex items-center gap-3 rounded-sm border border-[#e0e0d8] bg-white p-3 shadow-[2px_2px_0_#e5e5dc]">
+                <div className="min-w-0 flex-1">
+                  <h3 className="truncate font-sans text-[15px] font-bold tracking-tight text-black">{launch.name}</h3>
+                  <p className="mt-0.5 line-clamp-1 text-xs leading-relaxed text-gray-600">{launch.tagline || launch.about}</p>
+                </div>
+                <VoteButton label={launch.name} count={(launch.votes || 0) + (gateVoteCounts[key] || 0)} hasVoted={!!gateVoted[key]} onVote={() => gateVote(key)} />
+              </div>
+            );
+          })
+        )}
+      </div>
+      {gateLaunches !== null && gateLaunches.length > 0 && (hasUpvoted || upvoteJustHappened) && (
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-emerald-300 bg-emerald-50 p-4">
+          <p className="text-xs font-semibold text-emerald-800">{upvoteJustHappened ? "Nice — opening the form…" : "You already backed a launch from this browser. Continue whenever you are ready."}</p>
+          <button type="button" onClick={() => setGateStage("form")} className="inline-flex items-center gap-1.5 rounded-sm bg-black px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-[3px_3px_0_#cfcfc5] transition-all hover:-translate-y-0.5 hover:bg-gray-800 active:translate-y-[2px] active:shadow-none">Continue to the form <ChevronRight className="h-3.5 w-3.5" /></button>
+        </div>
+      )}
+    </section>
+  );
+
   const stepHeader = (
     <div className="mb-6">
       <div className="flex items-center gap-1.5">
@@ -402,7 +520,7 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
       <nav className="mb-7 flex items-center gap-1.5 text-[10px] font-mono text-gray-400" aria-label="Breadcrumb"><Link to="/" className="hover:text-black hover:underline">Home</Link><span>›</span><Link to="/launch" className="hover:text-black hover:underline">Launch</Link><span>›</span><span className="font-semibold text-black">Submit</span></nav>
       <header className="flex flex-col justify-between gap-6 border-b border-[#dcdcd3] pb-8 sm:flex-row sm:items-end"><div className="max-w-2xl"><p className="mb-3 flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-gray-500"><span className="flex h-6 w-6 items-center justify-center rounded-sm border border-[#d0d0c7] bg-white text-black shadow-[2px_2px_0_#e5e5dc]"><Rocket className="h-3.5 w-3.5" /></span> StartupWiki launch board</p><h1 className="font-sans text-3xl font-black tracking-[-0.045em] text-black sm:text-4xl">Submit your launch</h1><p className="mt-3 text-sm leading-relaxed text-gray-500">Add your product to the board. Once the Featured on StartupWiki button is verified on your website, your launch stays live for one week while the community discovers and votes on it.</p></div><button onClick={onClose} className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-sm border border-[#cfcfc5] bg-white px-3 py-2 text-[10px] font-mono font-bold uppercase tracking-wider text-gray-600 shadow-[2px_2px_0_#e5e5dc] transition-all hover:-translate-y-0.5 hover:border-black hover:text-black"><ChevronLeft className="h-3.5 w-3.5" /> Back to board</button></header>
       <div className="pt-8">
-          {!currentUser ? <div className="flex flex-col items-center justify-center gap-2 py-20 sm:flex-row"><Link to={SIGNUP_URL} state={{ from: "/launch/submit" }} className="inline-flex w-full items-center justify-center rounded-sm bg-black px-6 py-3 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-[3px_3px_0_#cfcfc5] transition-all hover:-translate-y-0.5 hover:bg-gray-800 active:translate-y-0.5 active:shadow-none sm:w-auto">Sign up</Link><button onClick={onSignIn} className="inline-flex w-full items-center justify-center rounded-sm border border-[#cfcfc5] bg-white px-6 py-3 text-xs font-mono font-bold uppercase tracking-wider text-gray-600 shadow-[3px_3px_0_#e5e5dc] transition-all hover:-translate-y-0.5 hover:border-black hover:text-black active:translate-y-0.5 active:shadow-none sm:w-auto">Log in</button></div> : <form onSubmit={submit} className="space-y-6">
+          {gateStage === "account" ? accountGate : gateStage === "upvote" ? upvoteGate : <form onSubmit={submit} className="space-y-6">
             {error && <div className="rounded-sm border border-red-200 bg-red-50 p-3 text-xs font-mono text-red-700">{error}</div>}
             {stepHeader}
             <motion.div key={step} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.15 }}>
