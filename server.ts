@@ -2525,6 +2525,36 @@ async function writeLaunch(record: any): Promise<void> {
 }
 
 app.get("/api/launches", async (req, res) => {
+  // Archive search (mirrors handleSearchLaunches in api/lib/launch.ts): unlike
+  // the board list it keeps launches whose one-week window is over, so past
+  // projects can be found again after they drop off the leaderboard.
+  const searchQuery = typeof req.query?.q === "string" ? req.query.q.trim().toLowerCase().slice(0, 100) : "";
+  if (searchQuery) {
+    try {
+      const matches = (await readLaunches())
+        .filter((launch: any) => {
+          if (!launch.verifiedAt) return false;
+          const haystack = [launch.name, launch.tagline, launch.category, launch.about]
+            .filter((value: any) => typeof value === "string")
+            .join(" ")
+            .toLowerCase();
+          return haystack.includes(searchQuery);
+        })
+        .sort((a: any, b: any) => new Date(b.launchDate).getTime() - new Date(a.launchDate).getTime())
+        .slice(0, 24)
+        .map((launch: any) => {
+          const { submitterEmail, createdBy, gallery, mainImageIndex, ...publicLaunch } = launch;
+          const images: string[] = Array.isArray(gallery) ? gallery : [];
+          const mainImage = images[Number(mainImageIndex) || 0] || images[0];
+          return { ...publicLaunch, gallery: mainImage ? [mainImage] : [], mainImageIndex: 0 };
+        });
+      res.set("Cache-Control", "public, max-age=300, s-maxage=300");
+      return res.json(matches);
+    } catch (error) {
+      console.error("[Launches] Failed to search launches:", error);
+      return res.status(500).json({ error: "Failed to search launches" });
+    }
+  }
   // One launch by id (its own page) versus the whole board list.
   const singleId = typeof req.query?.id === "string" ? req.query.id.trim() : "";
   if (singleId) {

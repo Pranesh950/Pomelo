@@ -1,4 +1,7 @@
-import { db } from "../../server.js";
+// Firestore access goes through the shared helper in api/lib/launch.ts —
+// importing `db` from server.js had no matching export (build break) and would
+// have pulled the whole Express bundle into this function.
+import { getFirestoreDb } from "../lib/launch.js";
 
 const COMMENTS_COLLECTION = "launch_comments";
 
@@ -8,19 +11,27 @@ export default async function handler(req: any, res: any) {
     return res.status(400).json({ error: "launchId is required" });
   }
 
+  const db = await getFirestoreDb();
+  if (!db) {
+    return res.status(503).json({ error: "Comments are not available right now." });
+  }
+
   if (req.method === "GET") {
     try {
+      // Sorted in memory instead of .orderBy("createdAt"): a where filter plus
+      // an orderBy on a different field needs a composite index in Firestore,
+      // which this project does not have (the query failed with
+      // FAILED_PRECONDITION). Comment volume per launch is small, so a
+      // single-field query plus a client-side sort is fine.
       const snapshot = await db
         .collection(COMMENTS_COLLECTION)
         .where("launchId", "==", launchId)
-        .orderBy("createdAt", "desc")
-        .limit(50)
         .get();
 
-      const comments = snapshot.docs.map((doc: any) => ({
-        id: doc.id,
-        ...doc.data(),
-      }));
+      const comments = snapshot.docs
+        .map((doc: any) => ({ id: doc.id, ...doc.data() }))
+        .sort((a: any, b: any) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")))
+        .slice(0, 50);
 
       return res.json(comments);
     } catch (err: any) {

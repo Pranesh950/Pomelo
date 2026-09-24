@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { motion } from "motion/react";
-import { ArrowRight, Clock, ExternalLink, Mail, Plus, Rocket, Trophy } from "lucide-react";
+import { ArrowRight, Clock, ExternalLink, Loader2, Mail, Plus, Rocket, Search, Trophy } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { LaunchRecord } from "../types";
 import { auth } from "../firebase";
@@ -28,27 +28,33 @@ interface LaunchPageProps {
   launches: LaunchRecord[];
 }
 
+// One launch → the card shape shared by the board and the archive search. The
+// card itself opens the launch's own page; the website is a separate, explicit
+// link so the two destinations cannot be confused.
+function toProduct(launch: LaunchRecord): LaunchProduct {
+  const gallery = launch.gallery || [];
+  return {
+    id: `launch-${launch.id}`,
+    name: launch.name,
+    pitch: launch.tagline || launch.about,
+    logo: launch.logoUrl || undefined,
+    image: gallery[launch.mainImageIndex] || gallery[0] || undefined,
+    category: launch.category,
+    maker: "Independent maker",
+    websiteUrl: launch.websiteUrl,
+    launchDate: launch.launchDate,
+    launchUntil: launch.launchUntil,
+    votes: launch.votes || 0,
+    internalHref: `/launch/${launch.id}`,
+  };
+}
+
 // The board only ever shows launches that were actually submitted and are still
 // within their one-week window — never directory companies backfilled as filler.
 function toProducts(launches: LaunchRecord[]): LaunchProduct[] {
   return launches
     .filter((launch) => timeOf(launch.launchUntil) > Date.now())
-    .map((launch) => ({
-      id: `launch-${launch.id}`,
-      name: launch.name,
-      pitch: launch.tagline || launch.about,
-      logo: launch.logoUrl || undefined,
-      image: launch.gallery[launch.mainImageIndex] || launch.gallery[0] || undefined,
-      category: launch.category,
-      maker: "Independent maker",
-      websiteUrl: launch.websiteUrl,
-      launchDate: launch.launchDate,
-      launchUntil: launch.launchUntil,
-      votes: launch.votes || 0,
-      // The card itself opens the launch's own page; the website is a separate,
-      // explicit link so the two destinations cannot be confused.
-      internalHref: `/launch/${launch.id}`,
-    }));
+    .map(toProduct);
 }
 
 // Board cards are square, so a square-ish logo reads better than a cropped
@@ -264,6 +270,103 @@ export function LaunchSpotlight({ launches }: { launches: LaunchRecord[] }) {
   );
 }
 
+// Below the board: search over every verified launch, not just the active
+// week. A launch drops off the leaderboard when its seven-day window ends but
+// its own page stays up — this is how people find those past projects again.
+function LaunchArchiveSearch() {
+  const [query, setQuery] = useState("");
+  const [results, setResults] = useState<LaunchProduct[]>([]);
+  const [searching, setSearching] = useState(false);
+  const [searched, setSearched] = useState(false);
+
+  useEffect(() => {
+    const term = query.trim();
+    if (term.length < 2) {
+      setResults([]);
+      setSearching(false);
+      setSearched(false);
+      return;
+    }
+    const controller = new AbortController();
+    setSearching(true);
+    const timer = window.setTimeout(() => {
+      fetch(`/api/launches?q=${encodeURIComponent(term)}`, { signal: controller.signal })
+        .then((res) => (res.ok ? res.json() : []))
+        .then((data: LaunchRecord[]) => {
+          if (controller.signal.aborted) return;
+          setResults(Array.isArray(data) ? data.map(toProduct) : []);
+          setSearched(true);
+          setSearching(false);
+        })
+        .catch(() => {
+          if (controller.signal.aborted) return;
+          setResults([]);
+          setSearched(true);
+          setSearching(false);
+        });
+    }, 250);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [query]);
+
+  return (
+    <section className="pt-12" aria-labelledby="launch-archive-heading">
+      <div className="mb-5 border-b border-[#e0e0d8] pb-4">
+        <h2 id="launch-archive-heading" className="font-sans text-xl font-bold tracking-tight text-black">Find a past launch</h2>
+        <p className="mt-1.5 text-xs text-gray-500">A launch leaves the leaderboard when its week ends, but its page stays up. Search every product that has launched on StartupWiki.</p>
+      </div>
+      <div className="relative">
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+        <input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search by name, tagline, or category…"
+          aria-label="Search launches"
+          className="w-full rounded-sm border border-[#e0e0d8] bg-white py-3 pl-10 pr-3.5 text-sm text-black placeholder:text-gray-400 shadow-[2px_2px_0_#e5e5dc] outline-none transition-all focus:border-black focus:shadow-[3px_3px_0_#dcdcd3]"
+        />
+      </div>
+      <div className="mt-4">
+        {searching ? (
+          <p className="flex items-center gap-2 text-xs text-gray-500"><Loader2 className="h-3.5 w-3.5 animate-spin" /> Searching launches…</p>
+        ) : searched && results.length === 0 ? (
+          <p className="text-xs text-gray-500">No launches match “{query.trim()}”. Try a product name, a category, or a word from the tagline.</p>
+        ) : results.length > 0 ? (
+          <ul className="space-y-3">
+            {results.map((product) => {
+              const left = daysLeft(product.launchUntil);
+              return (
+                <li key={product.id}>
+                  <ProductLink product={product} className="group flex items-center gap-3 rounded-sm border border-[#e0e0d8] bg-white p-3 shadow-[2px_2px_0_#e5e5dc] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#cfcfc5] hover:shadow-[3px_3px_0_#dcdcd3]">
+                    <ProductImage product={product} />
+                    <div className="min-w-0 flex-1">
+                      <h3 className="truncate font-sans text-[15px] font-bold tracking-tight text-black group-hover:underline">{product.name}</h3>
+                      <p className="mt-0.5 line-clamp-1 text-xs leading-relaxed text-gray-600">{product.pitch}</p>
+                      <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10px] font-mono tracking-wide text-gray-500">
+                        <span className="max-w-[190px] truncate font-semibold text-gray-700">{product.category}</span>
+                        <span aria-hidden="true" className="h-3 w-px bg-[#dcdcd3]" />
+                        <span>{dateLabel(product.launchDate)}</span>
+                        <span aria-hidden="true" className="h-3 w-px bg-[#dcdcd3]" />
+                        {left === null
+                          ? <span className="uppercase tracking-wider">Week ended</span>
+                          : <span className="uppercase tracking-wider text-emerald-700">Live on the board</span>}
+                      </div>
+                    </div>
+                  </ProductLink>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className="text-xs text-gray-500">Type at least two characters — the search covers active launches and every past launch.</p>
+        )}
+      </div>
+    </section>
+  );
+}
+
 export default function LaunchPage({ launches }: LaunchPageProps) {
   const navigate = useNavigate();
   const [sort, setSort] = useState<"ranked" | "newest">("ranked");
@@ -300,6 +403,7 @@ export default function LaunchPage({ launches }: LaunchPageProps) {
           </div>
         )}
       </section>
+      <LaunchArchiveSearch />
       <SubstackPromoCard />
       <div className="mt-12 border-t border-[#e0e0d8] pt-8">
         <div className="text-center"><Link to="/" className="text-[11px] font-mono font-bold uppercase tracking-wider text-gray-400 hover:text-black hover:underline">← Back to directory</Link></div>

@@ -1,8 +1,12 @@
-import { handleGetLaunch, handleListLaunches, handleSubmitLaunch } from "./lib/launch.js";
+import { handleGetLaunch, handleListLaunches, handleSearchLaunches, handleSubmitLaunch } from "./lib/launch.js";
 
 export default async function handler(req: any, res: any) {
   if (req.method === "GET") {
-    // The board fetches the whole list; a launch page asks for one by id.
+    // The board fetches the whole list; the archive search below the board
+    // asks by query; a launch page asks for one by id.
+    if (typeof req.query?.q === "string" && req.query.q.trim()) {
+      return handleSearchLaunches(req, res);
+    }
     if (typeof req.query?.id === "string" && req.query.id.trim()) {
       return handleGetLaunch(req, res);
     }

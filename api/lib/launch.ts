@@ -286,7 +286,13 @@ function hasDurableLaunchStorage(): boolean {
   return !!loadServiceAccount() || !!process.env.GOOGLE_APPLICATION_CREDENTIALS || !IS_SERVERLESS;
 }
 
-async function getFirestoreDb(): Promise<any | null> {
+// Firestore's settings() may be called only once per instance — every later
+// call throws "Firestore has already been initialized". Calling it on each
+// request used to make this function return null from the second request on a
+// warm instance onward, which silently dropped every later write into /tmp.
+const configuredDatabases = new WeakSet<any>();
+
+export async function getFirestoreDb(): Promise<any | null> {
   try {
     // Without credentials, attempting Firestore on serverless hangs on
     // credential discovery before failing — skip it and write to the local
@@ -303,7 +309,15 @@ async function getFirestoreDb(): Promise<any | null> {
     }
     const { getFirestore } = await import("firebase-admin/firestore");
     const db = getFirestore();
-    db.settings({ ignoreUndefinedProperties: true });
+    if (!configuredDatabases.has(db)) {
+      try {
+        db.settings({ ignoreUndefinedProperties: true });
+      } catch {
+        // Already initialized with settings we can no longer change — the
+        // instance is still usable, so keep going instead of falling back.
+      }
+      configuredDatabases.add(db);
+    }
     return db;
   } catch (error) {
     console.warn("[Launches] Firestore unavailable:", launchErrMsg(error));
@@ -344,6 +358,11 @@ async function writeLaunch(record: any): Promise<void> {
       // launch the moment a different instance answers the next request.
       if (IS_SERVERLESS) throw error;
     }
+  } else if (IS_SERVERLESS) {
+    // Same rule when Firestore is unreachable at all: on serverless the only
+    // fallback is per-instance /tmp storage that vanishes on the next cold
+    // start. Refuse loudly instead of pretending the launch was saved.
+    throw new Error("Firestore is unavailable; refusing to store the launch in ephemeral storage.");
   }
   try {
     const records = await readLaunches();
@@ -358,7 +377,24 @@ async function writeLaunch(record: any): Promise<void> {
 // Vercel pre-parses JSON bodies into req.body; this also reads the stream for
 // local testing where the handler is wrapped in a plain http server.
 export async function readJsonBody(req: any): Promise<any> {
-  if (req.body && typeof req.body === "object") return req.body;
+  const body = req.body;
+  // Depending on the runtime, a pre-parsed body may be an object, a Buffer or
+  // a raw string — only the object case can be returned as-is.
+  if (Buffer.isBuffer(body)) {
+    try {
+      return body.length ? JSON.parse(body.toString("utf-8")) : {};
+    } catch {
+      return {};
+    }
+  }
+  if (typeof body === "string") {
+    try {
+      return body ? JSON.parse(body) : {};
+    } catch {
+      return {};
+    }
+  }
+  if (body && typeof body === "object") return body;
   return new Promise((resolve) => {
     let data = "";
     req.on("data", (chunk: Buffer) => { data += chunk; });
@@ -403,22 +439,23 @@ export async function verifyUser(req: any, res: any): Promise<any | null> {
   }
 }
 
+// Public board shape: never expose submitter emails or internal user IDs. The
+// board renders one image per launch, so ship only that one — the rest of the
+// gallery stays in Firestore instead of riding along on every board request.
+function toPublicBoardLaunch(launch: any): any {
+  const { submitterEmail, createdBy, gallery, mainImageIndex, ...publicLaunch } = launch;
+  const images: string[] = Array.isArray(gallery) ? gallery : [];
+  const mainImage = images[Number(mainImageIndex) || 0] || images[0];
+  return { ...publicLaunch, gallery: mainImage ? [mainImage] : [], mainImageIndex: 0 };
+}
+
 export async function handleListLaunches(_req: any, res: any): Promise<void> {
   try {
     const now = Date.now();
     const launches = (await readLaunches())
       .filter((launch: any) => launch.verifiedAt && new Date(launch.launchUntil).getTime() > now)
       .sort((a: any, b: any) => (Number(b.votes) || 0) - (Number(a.votes) || 0) || new Date(b.launchDate).getTime() - new Date(a.launchDate).getTime())
-      // Public board: never expose submitter emails or internal user IDs.
-      .map((launch: any) => {
-        const { submitterEmail, createdBy, gallery, mainImageIndex, ...publicLaunch } = launch;
-        // The board renders one image per launch. Now that images are inline,
-        // ship only that one — the rest of the gallery stays in Firestore
-        // instead of riding along on every board request.
-        const images: string[] = Array.isArray(gallery) ? gallery : [];
-        const mainImage = images[Number(mainImageIndex) || 0] || images[0];
-        return { ...publicLaunch, gallery: mainImage ? [mainImage] : [], mainImageIndex: 0 };
-      });
+      .map(toPublicBoardLaunch);
     // Vercel's function response has no Express-style res.set(); use whatever
     // header API the runtime provides so this works both locally and on Vercel.
     if (typeof res.set === "function") {
@@ -430,6 +467,41 @@ export async function handleListLaunches(_req: any, res: any): Promise<void> {
   } catch (error: any) {
     console.error("[Launches] Failed to list launches:", error);
     res.status(500).json({ error: "Failed to load launches" });
+  }
+}
+
+// Archive search for the board. Unlike the list above this deliberately keeps
+// launches whose one-week window is over: they drop off the leaderboard but
+// their own pages stay up, and this is how people find those past projects
+// again. Only verified launches, public fields only, newest first.
+export async function handleSearchLaunches(req: any, res: any): Promise<void> {
+  const query = (typeof req.query?.q === "string" ? req.query.q : "").trim().toLowerCase().slice(0, 100);
+  if (!query) {
+    res.json([]);
+    return;
+  }
+  try {
+    const matches = (await readLaunches())
+      .filter((launch: any) => {
+        if (!launch.verifiedAt) return false;
+        const haystack = [launch.name, launch.tagline, launch.category, launch.about]
+          .filter((value: any) => typeof value === "string")
+          .join(" ")
+          .toLowerCase();
+        return haystack.includes(query);
+      })
+      .sort((a: any, b: any) => new Date(b.launchDate).getTime() - new Date(a.launchDate).getTime())
+      .slice(0, 24)
+      .map(toPublicBoardLaunch);
+    if (typeof res.set === "function") {
+      res.set("Cache-Control", "public, max-age=300, s-maxage=300");
+    } else if (typeof res.setHeader === "function") {
+      res.setHeader("Cache-Control", "public, max-age=300, s-maxage=300");
+    }
+    res.json(matches);
+  } catch (error: any) {
+    console.error("[Launches] Failed to search launches:", error);
+    res.status(500).json({ error: "Failed to search launches" });
   }
 }
 
