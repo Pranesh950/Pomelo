@@ -175,41 +175,13 @@ function LaunchCard({ product, rank, count, hasVoted, onVote, onDelete }: { prod
   );
 }
 
-function dayLabel(value?: string) {
-  if (!value) return "Earlier";
-  const d = new Date(value);
-  if (Number.isNaN(d.getTime())) return "Earlier";
-  const now = new Date();
-  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-  const startOfDay = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-  const days = Math.round((startOfToday - startOfDay) / 86_400_000);
-  if (days <= 0) return "Today";
-  if (days === 1) return "Yesterday";
-  return d.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
-}
-
-// Board list with editorial day stamps (TODAY / YESTERDAY / …) so the stack
-// reads like a feed. Ranks stay global across the whole board.
+// Board list — a flat ranked stack. Ranks stay global across the whole board.
 function RankedProducts({ products, votes, voted, vote, onDelete }: { products: LaunchProduct[]; votes: Record<string, number>; voted: Record<string, boolean>; vote: (id: string) => void; onDelete: (id: string) => void }) {
-  let lastDay = "";
   return (
     <div className="space-y-4">
-      {products.map((product, index) => {
-        const day = dayLabel(product.launchDate);
-        const showStamp = day !== lastDay;
-        lastDay = day;
-        return (
-          <div key={product.id} className={showStamp ? "pt-1" : undefined}>
-            {showStamp && (
-              <div className="mb-3 flex items-center gap-3">
-                <span className="rounded-sm bg-black px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-widest text-white">{day}</span>
-                <span aria-hidden="true" className="h-px flex-1 bg-[#e0e0d8]" />
-              </div>
-            )}
-            <LaunchCard product={product} rank={index + 1} count={product.votes + (votes[product.id] || 0)} hasVoted={!!voted[product.id]} onVote={() => vote(product.id)} onDelete={onDelete} />
-          </div>
-        );
-      })}
+      {products.map((product, index) => (
+        <div key={product.id}><LaunchCard product={product} rank={index + 1} count={product.votes + (votes[product.id] || 0)} hasVoted={!!voted[product.id]} onVote={() => vote(product.id)} onDelete={onDelete} /></div>
+      ))}
     </div>
   );
 }
