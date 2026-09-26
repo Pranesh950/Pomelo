@@ -339,6 +339,85 @@ const apiLimiter = rateLimit({
 app.use("/api/", apiLimiter);
 app.use("/uploads", express.static(UPLOADS_DIR));
 
+// --- AGENT-READABLE SERVING (Markdown twins + discovery files) ---------------
+// scripts/prerender.mjs writes a Markdown twin beside every page — the same
+// path with a `.md` suffix — holding the headings and the body copy and none
+// of the navigation or the footer. Three ways to reach it:
+//   1. the literal `<path>.md` URL (also served by express.static),
+//   2. the page's own URL with `Accept: text/markdown` (content negotiation),
+//   3. `/.md` for the homepage twin.
+// The well-known discovery files and the OpenAPI document are served
+// explicitly because express.static skips dotfiles.
+const DIST_PATH = path.join(process.cwd(), "dist");
+const PUBLIC_PATH = path.join(process.cwd(), "public");
+
+function acceptsMarkdownHeader(header?: string): boolean {
+  if (!header) return false;
+  let mdQ = -1;
+  let htmlQ = -1;
+  for (const part of header.split(",")) {
+    const [type, ...params] = part.trim().split(";");
+    const qParam = params.map((p) => p.trim()).find((p) => p.toLowerCase().startsWith("q="));
+    const quality = qParam ? parseFloat(qParam.slice(2)) : 1;
+    if (Number.isNaN(quality)) continue;
+    const t = type.trim().toLowerCase();
+    if (t === "text/markdown" || t === "text/x-markdown") mdQ = Math.max(mdQ, quality);
+    else if (t === "text/html" || t === "application/xhtml+xml") htmlQ = Math.max(htmlQ, quality);
+  }
+  // Wildcards never trigger Markdown: plain curl (Accept: */*) and browsers
+  // (text/html,…) want the page itself.
+  return mdQ > 0 && mdQ >= htmlQ;
+}
+
+function sendMarkdownTwin(res: ExpressResponse, relFile: string): boolean {
+  if (relFile.includes("..")) return false;
+  for (const dir of [DIST_PATH, PUBLIC_PATH]) {
+    const full = path.join(dir, relFile);
+    if (fs.existsSync(full) && fs.statSync(full).isFile()) {
+      res.setHeader("Content-Type", "text/markdown; charset=utf-8");
+      res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
+      res.sendFile(full);
+      return true;
+    }
+  }
+  return false;
+}
+
+app.use((req, res, next) => {
+  if (req.method !== "GET" && req.method !== "HEAD") return next();
+  const pathname = req.path;
+
+  // Discovery files (express.static ignores dotfiles).
+  if (pathname === "/.well-known/api-catalog" || pathname === "/.well-known/mcp.json" || pathname === "/openapi.json") {
+    const rel = pathname.replace(/^\//, "");
+    for (const dir of [DIST_PATH, PUBLIC_PATH]) {
+      const full = path.join(dir, rel);
+      if (fs.existsSync(full)) return res.sendFile(full);
+    }
+    return next();
+  }
+
+  // Homepage Markdown twin: /index.md, plus the /.md alias.
+  if (pathname === "/.md" || pathname === "/index.md") {
+    if (sendMarkdownTwin(res, pathname === "/.md" ? ".md" : "index.md")) return;
+    if (pathname === "/.md" && sendMarkdownTwin(res, "index.md")) return;
+    return next();
+  }
+
+  // Literal twin path for any other page.
+  if (pathname.endsWith(".md")) {
+    if (sendMarkdownTwin(res, pathname.replace(/^\//, ""))) return;
+    return next();
+  }
+
+  // Content negotiation on the page's own route.
+  if (acceptsMarkdownHeader(req.headers.accept)) {
+    const rel = (pathname === "/" ? "index" : pathname.replace(/\/$/, "").replace(/^\//, "")) + ".md";
+    if (sendMarkdownTwin(res, rel)) return;
+  }
+  return next();
+});
+
 const DATA_FILE = path.join(process.cwd(), "startups.json");
 
 function saveDataUrlAsFile(dataUrl: string): string | null {

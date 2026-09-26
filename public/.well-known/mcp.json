@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "startupwiki": {
+      "url": "https://startupwiki.tech/api/mcp",
+      "transport": "streamable-http",
+      "description": "Read-only access to the StartupWiki startup directory: profiles, funding history, competitors, leadership and sources. No authentication required; tools/list answers without a key."
+    }
+  },
+  "name": "startupwiki",
+  "description": "Read-only access to the StartupWiki startup directory: profiles, funding history, competitors, leadership and sources. No authentication required.",
+  "url": "https://startupwiki.tech/api/mcp",
+  "transport": { "type": "streamable-http" }
+}
