@@ -21,6 +21,14 @@ const CATEGORIES = ["AI & Machine Learning", "Developer Tools", "Design & Creati
 const MARKETING_CATEGORIES = ["None - this isn't a marketing tool", "Email marketing", "Social media marketing", "SEO & content", "Analytics & attribution", "Ads & paid acquisition"];
 const MAX_GALLERY = 5;
 
+// The pre-form gate asks each submitter to back two other launches before the
+// form opens, and the six launches it shows are drawn at random from the whole
+// board — deliberately ignoring stored vote counts and launch dates so every
+// product gets an equal shot at being seen. The draw is fixed while the gate
+// stays open, so the list never re-shuffles mid-vote.
+const GATE_UPVOTES_REQUIRED = 2;
+const GATE_LAUNCHES_SHOWN = 6;
+
 // The badge embed every submitter must place on their site. This is deliberately a
 // do-follow backlink to StartupWiki: the rel carries only "noopener" (never
 // nofollow/ugc) and the anchor points at our /launch board, wrapping the badge image.
@@ -110,6 +118,28 @@ function clearDraftUrl() {
   }
 }
 
+// The gate's current upvote record, read straight from localStorage so it is
+// fresh even before the vote-hook state has hydrated.
+function readVotedMap(): Record<string, boolean> {
+  try {
+    const stored = JSON.parse(localStorage.getItem(LAUNCH_VOTES_KEY) || "{}");
+    return (stored?.voted || {}) as Record<string, boolean>;
+  } catch {
+    return {};
+  }
+}
+
+// Fisher–Yates over a copy, then take the first n — an unbiased sample that
+// never looks at vote counts or launch dates.
+function randomSample<T>(items: T[], count: number): T[] {
+  const pool = [...items];
+  for (let i = pool.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, count);
+}
+
 
 // POST to a launch API and parse the response defensively. If the server (or the
 // hosting platform) ever answers with a plain-text/HTML page instead of JSON — a
@@ -147,8 +177,8 @@ const STEPS = [
   { title: "Add the badge and launch", hint: "Verify the Featured on StartupWiki button, then go live." },
 ];
 
-// Pre-form gate stages, in order: create an account, back one launch on the
-// board with an upvote, and only then start the form.
+// Pre-form gate stages, in order: create an account, back two launches on the
+// board with upvotes, and only then start the form.
 type GateStage = "account" | "upvote" | "form";
 
 export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, onSubmitted }: LaunchSubmissionFormProps) {
@@ -170,48 +200,55 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
   const [copied, setCopied] = useState<"embed" | "prompt" | null>(null);
 
   // ── Pre-form gate ──────────────────────────────────────────────────────
-  // The form stays locked until the visitor has an account and has upvoted one
-  // other launch on the board. A vote from an earlier visit counts too, so
+  // The form stays locked until the visitor has an account and has upvoted two
+  // other launches on the board. Votes from an earlier visit count too, so
   // returning submitters are not forced to vote again.
-  const hadPriorVote = useMemo(() => {
-    try {
-      const stored = JSON.parse(localStorage.getItem(LAUNCH_VOTES_KEY) || "{}");
-      return Object.values((stored?.voted || {}) as Record<string, boolean>).some(Boolean);
-    } catch {
-      return false;
-    }
-  }, []);
-  const [gateStage, setGateStage] = useState<GateStage>(() => (!currentUser ? "account" : hadPriorVote ? "form" : "upvote"));
+  const priorUpvotes = useMemo(() => Object.values(readVotedMap()).filter(Boolean).length, []);
+  const [gateStage, setGateStage] = useState<GateStage>(() => (!currentUser ? "account" : priorUpvotes >= GATE_UPVOTES_REQUIRED ? "form" : "upvote"));
   const [gateLaunches, setGateLaunches] = useState<LaunchRecord[] | null>(null);
+  const [gateSample, setGateSample] = useState<LaunchRecord[]>([]);
   const [upvoteJustHappened, setUpvoteJustHappened] = useState(false);
   const { votes: gateVoteCounts, voted: gateVoted, vote: castVote } = useLaunchVotes();
-  const hasUpvoted = Object.values(gateVoted).some(Boolean);
+  const upvoteCount = Object.values(gateVoted).filter(Boolean).length;
+  const gateQuotaMet = upvoteCount >= GATE_UPVOTES_REQUIRED;
+  // The quota is still reachable while the draw has enough unvoted launches
+  // left; once it is not (a tiny board, everything already backed), the gate
+  // lets the submitter through rather than trapping them.
+  const gateQuotaReachable = gateQuotaMet || upvoteCount + gateSample.filter((launch) => !gateVoted[`launch-${launch.id}`]).length >= GATE_UPVOTES_REQUIRED;
 
   // Signed out → the account step; signed in → the upvote step unless this
-  // browser already carries a vote.
+  // browser has already backed enough launches.
   useEffect(() => {
     if (!currentUser) setGateStage("account");
-    else setGateStage((prev) => (prev === "account" ? (hadPriorVote ? "form" : "upvote") : prev));
-  }, [currentUser, hadPriorVote]);
+    else setGateStage((prev) => (prev === "account" ? (priorUpvotes >= GATE_UPVOTES_REQUIRED ? "form" : "upvote") : prev));
+  }, [currentUser, priorUpvotes]);
 
-  // Board rows for the upvote step — the board itself is what gets backed.
+  // Board rows for the upvote step. Six are drawn at random from every launch
+  // this browser has not already upvoted — no vote counts, no dates — so the
+  // embedded leaderboard gives each product the same chance of appearing.
   useEffect(() => {
     if (gateStage !== "upvote") return;
     let cancelled = false;
     fetch("/api/launches")
       .then((res) => (res.ok ? res.json() : []))
-      .then((data: LaunchRecord[]) => { if (!cancelled) setGateLaunches(Array.isArray(data) ? data : []); })
+      .then((data: LaunchRecord[]) => {
+        if (cancelled) return;
+        const list = Array.isArray(data) ? data : [];
+        setGateLaunches(list);
+        const votedMap = readVotedMap();
+        setGateSample(randomSample(list.filter((launch) => !votedMap[`launch-${launch.id}`]), GATE_LAUNCHES_SHOWN));
+      })
       .catch(() => { if (!cancelled) setGateLaunches([]); });
     return () => { cancelled = true; };
   }, [gateStage]);
 
-  // "Keeps moving into the form": the first fresh upvote carries on by itself;
-  // the Continue button is there for anyone who wants a beat.
+  // "Keeps moving into the form": the upvote that completes the quota carries
+  // on by itself; the Continue button is there for anyone who wants a beat.
   useEffect(() => {
-    if (gateStage !== "upvote" || !upvoteJustHappened) return;
+    if (gateStage !== "upvote" || !upvoteJustHappened || !gateQuotaMet) return;
     const timer = window.setTimeout(() => setGateStage("form"), 1400);
     return () => window.clearTimeout(timer);
-  }, [gateStage, upvoteJustHappened]);
+  }, [gateStage, upvoteJustHappened, gateQuotaMet]);
 
   const gateVote = (key: string) => {
     if (gateVoted[key]) return;
@@ -405,7 +442,7 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
     <div className="mb-6 flex flex-wrap items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-wider">
       <span className={`rounded-sm px-2 py-1 ${gateStage === "account" ? "bg-black text-white" : "border border-[#e0e0d8] bg-white text-gray-400"}`}>1 · Account</span>
       <span className="text-gray-300">→</span>
-      <span className={`rounded-sm px-2 py-1 ${gateStage === "upvote" ? "bg-black text-white" : "border border-[#e0e0d8] bg-white text-gray-400"}`}>2 · Upvote a launch</span>
+      <span className={`rounded-sm px-2 py-1 ${gateStage === "upvote" ? "bg-black text-white" : "border border-[#e0e0d8] bg-white text-gray-400"}`}>2 · Upvote 2 launches</span>
       <span className="text-gray-300">→</span>
       <span className={`rounded-sm px-2 py-1 ${gateStage === "form" ? "bg-black text-white" : "border border-[#e0e0d8] bg-white text-gray-400"}`}>3 · The form</span>
     </div>
@@ -415,7 +452,7 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
     <section className="py-10 text-center sm:py-14">
       {gateSteps}
       <h2 className="font-sans text-2xl font-black tracking-tight text-black">First, create your account</h2>
-      <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-gray-500">Submitting is open to members. Create a free account (or log in if you have one) — then back one launch on the board, and the form opens up.</p>
+      <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-gray-500">Submitting is open to members. Create a free account (or log in if you have one) — then back two launches on the board, and the form opens up.</p>
       <div className="mt-8 flex flex-col items-center justify-center gap-2 sm:flex-row">
         <Link to={SIGNUP_URL} state={{ from: "/launch/submit" }} className="inline-flex w-full items-center justify-center rounded-sm bg-black px-6 py-3 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-[3px_3px_0_#cfcfc5] transition-all hover:-translate-y-0.5 hover:bg-gray-800 active:translate-y-0.5 active:shadow-none sm:w-auto">Create account</Link>
         <button onClick={onSignIn} className="inline-flex w-full items-center justify-center rounded-sm border border-[#cfcfc5] bg-white px-6 py-3 text-xs font-mono font-bold uppercase tracking-wider text-gray-600 shadow-[3px_3px_0_#e5e5dc] transition-all hover:-translate-y-0.5 hover:border-black hover:text-black active:translate-y-0.5 active:shadow-none sm:w-auto">Log in</button>
@@ -427,9 +464,10 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
     <section className="py-10 sm:py-14">
       {gateSteps}
       <div className="rounded-sm border border-[#d8c9a8] bg-[#f1eadb] p-5">
-        <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#8a641f]">Step 2 — back someone else&apos;s launch</p>
-        <h2 className="mt-2 font-sans text-2xl font-black tracking-tight text-black">Upvote one launch to continue</h2>
-        <p className="mt-2 max-w-xl text-xs leading-relaxed text-[#665d4d]">Launches on this board get discovered because makers back each other. Upvote one product below and the submission form opens up.</p>
+        <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#8a641f]">Step 2 — back other makers&apos; launches</p>
+        <h2 className="mt-2 font-sans text-2xl font-black tracking-tight text-black">Upvote two launches to continue</h2>
+        <p className="mt-2 max-w-xl text-xs leading-relaxed text-[#665d4d]">Launches on this board get discovered because makers back each other. Upvote two products below and the submission form opens up. The six launches in this draw are picked at random from the whole board — no rankings, no dates — so every launch gets a fair shot.</p>
+        <p className="mt-3 inline-flex items-center gap-1.5 rounded-sm border border-[#d8c9a8] bg-white px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider text-[#8a641f]">{Math.min(upvoteCount, GATE_UPVOTES_REQUIRED)} of {GATE_UPVOTES_REQUIRED} upvotes</p>
       </div>
       <div className="mt-5 space-y-3">
         {gateLaunches === null ? (
@@ -439,8 +477,13 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
             <p className="text-xs text-gray-500">The board is empty right now, so there is nothing to upvote — go ahead and submit.</p>
             <button type="button" onClick={() => setGateStage("form")} className="mt-4 inline-flex items-center gap-1.5 rounded-sm bg-black px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-[3px_3px_0_#cfcfc5] transition-all hover:-translate-y-0.5 hover:bg-gray-800 active:translate-y-[2px] active:shadow-none">Continue to the form <ChevronRight className="h-3.5 w-3.5" /></button>
           </div>
+        ) : gateSample.length === 0 ? (
+          <div className="rounded-sm border border-[#e0e0d8] bg-white p-6 text-center shadow-[2px_2px_0_#e5e5dc]">
+            <p className="text-xs text-gray-500">You have already backed every launch in this draw — nothing new to upvote, so go ahead and submit.</p>
+            <button type="button" onClick={() => setGateStage("form")} className="mt-4 inline-flex items-center gap-1.5 rounded-sm bg-black px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-[3px_3px_0_#cfcfc5] transition-all hover:-translate-y-0.5 hover:bg-gray-800 active:translate-y-[2px] active:shadow-none">Continue to the form <ChevronRight className="h-3.5 w-3.5" /></button>
+          </div>
         ) : (
-          gateLaunches.slice(0, 6).map((launch) => {
+          gateSample.map((launch) => {
             const key = `launch-${launch.id}`;
             return (
               <div key={key} className="flex items-center gap-3 rounded-sm border border-[#e0e0d8] bg-white p-3 shadow-[2px_2px_0_#e5e5dc]">
@@ -454,9 +497,9 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
           })
         )}
       </div>
-      {gateLaunches !== null && gateLaunches.length > 0 && (hasUpvoted || upvoteJustHappened) && (
+      {gateLaunches !== null && gateLaunches.length > 0 && (gateQuotaMet || !gateQuotaReachable) && (
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-emerald-300 bg-emerald-50 p-4">
-          <p className="text-xs font-semibold text-emerald-800">{upvoteJustHappened ? "Nice — opening the form…" : "You already backed a launch from this browser. Continue whenever you are ready."}</p>
+          <p className="text-xs font-semibold text-emerald-800">{gateQuotaMet ? (upvoteJustHappened ? "Nice — opening the form…" : "You already backed two launches from this browser. Continue whenever you are ready.") : "There are not enough fresh launches in this draw to reach two upvotes — continue to the form."}</p>
           <button type="button" onClick={() => setGateStage("form")} className="inline-flex items-center gap-1.5 rounded-sm bg-black px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-[3px_3px_0_#cfcfc5] transition-all hover:-translate-y-0.5 hover:bg-gray-800 active:translate-y-[2px] active:shadow-none">Continue to the form <ChevronRight className="h-3.5 w-3.5" /></button>
         </div>
       )}
