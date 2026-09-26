@@ -105,7 +105,7 @@ export default function LaunchDetailPage({ launchId, launches }: LaunchDetailPag
               </div>
               <div className="flex shrink-0 items-center gap-3">
                 <VoteButton label={launch.name} count={count} hasVoted={hasVoted} onVote={() => vote(voteKey)} large />
-                <a href={launch.websiteUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-sm bg-black px-4 py-3 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-[3px_3px_0_#cfcfc5] transition-all duration-150 hover:-translate-y-0.5 hover:bg-gray-800 hover:shadow-[5px_5px_0_#dcdcd3] active:translate-y-[2px] active:shadow-none">
+                <a href={launch.websiteUrl} target="_blank" rel="nofollow noopener noreferrer" className="inline-flex items-center gap-2 rounded-sm bg-black px-4 py-3 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-[3px_3px_0_#cfcfc5] transition-all duration-150 hover:-translate-y-0.5 hover:bg-gray-800 hover:shadow-[5px_5px_0_#dcdcd3] active:translate-y-[2px] active:shadow-none">
                   Visit site <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
@@ -124,7 +124,7 @@ export default function LaunchDetailPage({ launchId, launches }: LaunchDetailPag
               </h2>
               <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {orderedGallery.map((image, index) => (
-                  <a key={`${image.slice(-24)}-${index}`} href={image} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-sm border border-[#e0e0d8] bg-white shadow-[2px_2px_0_#e5e5dc] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#cfcfc5] hover:shadow-[4px_4px_0_#e5e5dc]">
+                  <a key={`${image.slice(-24)}-${index}`} href={image} target="_blank" rel="nofollow noopener noreferrer" className="group block overflow-hidden rounded-sm border border-[#e0e0d8] bg-white shadow-[2px_2px_0_#e5e5dc] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#cfcfc5] hover:shadow-[4px_4px_0_#e5e5dc]">
                     <img src={image} alt={`${launch.name} screenshot ${index + 1}`} className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
                   </a>
                 ))}
@@ -142,7 +142,7 @@ export default function LaunchDetailPage({ launchId, launches }: LaunchDetailPag
           <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-[#e0e0d8] pt-6">
             <Link to="/launch" className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-gray-400 hover:text-black hover:underline"><ArrowLeft className="h-3 w-3" /> Back to the board</Link>
             {loading && <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-gray-400"><Loader2 className="h-3 w-3 animate-spin" /> Loading details</span>}
-            <a href={launch.websiteUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[11px] font-mono font-bold uppercase tracking-wider text-gray-400 hover:text-black hover:underline">Website <ExternalLink className="h-3 w-3" /></a>
+            <a href={launch.websiteUrl} target="_blank" rel="nofollow noopener noreferrer" className="inline-flex items-center gap-1 text-[11px] font-mono font-bold uppercase tracking-wider text-gray-400 hover:text-black hover:underline">Website <ExternalLink className="h-3 w-3" /></a>
           </div>
         </>
       )}

@@ -76,7 +76,7 @@ export default function BlogIndex() {
                 key={launch.id}
                 href={launch.websiteUrl}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="nofollow noopener noreferrer"
                 className="group flex items-start gap-3 border border-[#e0e0d8] rounded-sm p-3 hover:border-black transition-all"
               >
                 <div className="shrink-0 w-10 h-10 rounded-sm bg-[#f6f6ef] border-2 border-black flex items-center justify-center overflow-hidden">

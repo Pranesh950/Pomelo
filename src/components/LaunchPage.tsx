@@ -105,7 +105,7 @@ function ProductImage({ product, large = false, compact = false, prefer = "logo"
 
 function ProductLink({ product, children, className }: { product: LaunchProduct; children: ReactNode; className?: string }) {
   if (product.internalHref) return <Link to={product.internalHref} className={className}>{children}</Link>;
-  return <a href={product.websiteUrl || "/launch"} target={product.websiteUrl ? "_blank" : undefined} rel={product.websiteUrl ? "noopener noreferrer" : undefined} className={className}>{children}</a>;
+  return <a href={product.websiteUrl || "/launch"} target={product.websiteUrl ? "_blank" : undefined} rel={product.websiteUrl ? "nofollow noopener noreferrer" : undefined} className={className}>{children}</a>;
 }
 
 // Rank medals replace the old full-height number + emoji strip: a compact
@@ -168,7 +168,7 @@ function LaunchCard({ product, rank, count, hasVoted, onVote, onDelete }: { prod
         <div className="flex shrink-0 items-center gap-3">
           <div className="sm:hidden"><VoteButton label={product.name} count={count} hasVoted={hasVoted} onVote={onVote} /></div>
           {onDelete && isAdmin && <button type="button" onClick={() => onDelete(realLaunchId)} className="inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider text-red-500 transition-colors hover:text-red-700 hover:underline"><Trash2 className="h-3 w-3" /> Delete</button>}
-          <a href={product.websiteUrl || "/launch"} target={product.websiteUrl ? "_blank" : undefined} rel={product.websiteUrl ? "noopener noreferrer" : undefined} className="inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider text-gray-400 hover:text-black hover:underline">Visit site <ExternalLink className="h-3 w-3" /></a>
+          <a href={product.websiteUrl || "/launch"} target={product.websiteUrl ? "_blank" : undefined} rel={product.websiteUrl ? "nofollow noopener noreferrer" : undefined} className="inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider text-gray-400 hover:text-black hover:underline">Visit site <ExternalLink className="h-3 w-3" /></a>
         </div>
       </div>
     </article>
@@ -296,7 +296,7 @@ export function LaunchSpotlight({ launches }: { launches: LaunchRecord[] }) {
               </ProductLink>
               <div className="flex shrink-0 items-center gap-2.5 pr-3 sm:pr-4">
                 {isAdmin && <button type="button" onClick={() => deleteSubmission(product.id.replace("launch-", ""))} aria-label={`Delete ${product.name}`} className="text-red-400 transition-colors hover:text-red-700"><Trash2 className="h-3.5 w-3.5" /></button>}
-                <a href={product.websiteUrl || "/launch"} target={product.websiteUrl ? "_blank" : undefined} rel={product.websiteUrl ? "noopener noreferrer" : undefined} aria-label={`Visit ${product.name} website`} className="text-gray-400 transition-colors hover:text-black"><ExternalLink className="h-3.5 w-3.5" /></a>
+                <a href={product.websiteUrl || "/launch"} target={product.websiteUrl ? "_blank" : undefined} rel={product.websiteUrl ? "nofollow noopener noreferrer" : undefined} aria-label={`Visit ${product.name} website`} className="text-gray-400 transition-colors hover:text-black"><ExternalLink className="h-3.5 w-3.5" /></a>
                 <VoteButton label={product.name} count={product.votes + (votes[product.id] || 0)} hasVoted={!!voted[product.id]} onVote={() => vote(product.id)} />
               </div>
             </li>

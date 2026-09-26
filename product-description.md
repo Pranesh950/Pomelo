@@ -10,7 +10,7 @@
 
 ## 100-Word Description
 
-StartupWiki is a community-driven, AI-powered research directory of global startup ventures. Browse in-depth profiles of private companies across AI, Biotech, FinTech, Cybersecurity, CleanTech, and more — each compiled by a multi-agent AI system that researches, verifies, and synthesizes data from the open web. Every profile includes financial metrics, funding history, competitive analysis, SWOT breakdowns, and editorial spotlights. Suggest any startup and our editors will generate a comprehensive article. The launch platform lets indie makers submit new products to a verified, community-voted leaderboard — giving every launch a full week of visibility in front of thousands of monthly visitors.
+**StartupWiki: AI-researched startup profiles you can actually trust.**
 
 ---
 
