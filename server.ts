@@ -17,6 +17,7 @@ import { runWritePipeline } from "./src/pipelines/write-pipeline";
 import { startInteractiveCli } from "./src/cli/index.js";
 import { isMetaRecord, META_RECORD } from "./src/pipelines/storage/transactional";
 import { isBoardLaunch, rankLaunches } from "./src/launch-ranking";
+import mcpHandler from "./api/mcp";
 
 dotenv.config();
 
@@ -417,6 +418,10 @@ app.use((req, res, next) => {
   }
   return next();
 });
+
+// MCP endpoint advertised at /.well-known/mcp.json — same handler Vercel
+// serves as the /api/mcp function, so dev and production agree.
+app.post("/api/mcp", (req, res) => mcpHandler(req, res));
 
 const DATA_FILE = path.join(process.cwd(), "startups.json");
 

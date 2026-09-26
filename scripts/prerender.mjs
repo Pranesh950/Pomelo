@@ -261,6 +261,39 @@ function writeTwin(route, markdown) {
   }
 }
 
+// Unescape the HTML entities escapeHtml produced (single pass, no double-unescape).
+function unescapeHtml(s) {
+  const entities = { amp: '&', lt: '<', gt: '>', quot: '"', '#039': "'" };
+  return s.replace(/&(amp|lt|gt|quot|#039);/g, (m, k) => entities[k]);
+}
+
+// Convert one of the simple copy fragments built below (h1/h2/h3/p/ul/li/strong)
+// into Markdown. The Markdown twin keeps the headings and the body copy of the
+// fragment; the navigation and the footer are never part of the fragment.
+function htmlFragmentToMarkdown(fragment) {
+  return fragment
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const out = line
+        .replace(/<h1>(.*?)<\/h1>/, '# $1')
+        .replace(/<h2>(.*?)<\/h2>/, '## $1')
+        .replace(/<h3>(.*?)<\/h3>/, '### $1')
+        .replace(/<\/?ul>/g, '')
+        .replace(/<br><small>(.*?)<\/small>/, ' — $1')
+        .replace(/<li><strong>(.*?):<\/strong>(.*?)<\/li>/, '- **$1:**$2')
+        .replace(/<li><strong>(.*?)<\/strong>(.*?)<\/li>/, '- **$1**$2')
+        .replace(/<li>(.*?)<\/li>/, '- $1')
+        .replace(/<p><strong>(.*?)<\/strong><\/p>/, '**$1**')
+        .replace(/<p>(.*?)<\/p>/, '$1')
+        .replace(/<[^>]+>/g, '');
+      return unescapeHtml(out);
+    })
+    .filter(Boolean)
+    .join('\n\n');
+}
+
 let sitemapEntries = [];
 
 // ---------------------------------------------------------------------------
@@ -886,17 +919,18 @@ ${JSON.stringify({
   // Strip all existing meta tags, title, and link canonical from the template head
   let html = rebuildHead(template, metaTags);
 
-  // Build rich noscript content with real profile data for crawlers
+  // Server-rendered copy with the real profile data — untruncated, so the
+  // text a crawler or assistant quotes is in the first response in full.
   const p = startup.profile || {};
   const h = p.header || {};
-  const theTake = (p.theTake || '').substring(0, 500);
-  const about = (p.about || '').substring(0, 800);
-  const fundingRounds = (p.fundingRounds || []).slice(0, 5);
-  const leadership = (p.leadership || []).slice(0, 4);
-  const competitors = (p.competitiveMatrix || []).slice(0, 4);
-  const timeline = (p.timeline || []).slice(-5).reverse();
-  const news = (p.news || []).slice(0, 3);
-  const quickStats = (p.quickStats || []).slice(0, 6);
+  const theTake = p.theTake || '';
+  const about = p.about || '';
+  const fundingRounds = p.fundingRounds || [];
+  const leadership = p.leadership || [];
+  const competitors = p.competitiveMatrix || [];
+  const timeline = (p.timeline || []).slice().reverse();
+  const news = p.news || [];
+  const quickStats = p.quickStats || [];
 
   // Build funding round HTML
   const fundingHtml = fundingRounds.length > 0
@@ -905,12 +939,12 @@ ${JSON.stringify({
 
   // Build leadership HTML
   const leadershipHtml = leadership.length > 0
-    ? `\n        <h3>Key People</h3>\n        <ul>\n${leadership.map(l => `          <li><strong>${escapeHtml(l.name || '')}</strong>${l.role ? ' — ' + escapeHtml(l.role) : ''}${l.bioSnippet ? '<br><small>' + escapeHtml(l.bioSnippet.substring(0, 150)) + '</small>' : ''}</li>`).join('\n')}\n        </ul>`
+    ? `\n        <h3>Key People</h3>\n        <ul>\n${leadership.map(l => `          <li><strong>${escapeHtml(l.name || '')}</strong>${l.role ? ' — ' + escapeHtml(l.role) : ''}${l.bioSnippet ? '<br><small>' + escapeHtml(l.bioSnippet) + '</small>' : ''}</li>`).join('\n')}\n        </ul>`
     : '';
 
   // Build competitors HTML
   const competitorsHtml = competitors.length > 0
-    ? `\n        <h3>Key Competitors</h3>\n        <ul>\n${competitors.map(c => `          <li><strong>${escapeHtml(c.name || '')}</strong> — ${escapeHtml((c.description || '').substring(0, 200))}</li>`).join('\n')}\n        </ul>`
+    ? `\n        <h3>Key Competitors</h3>\n        <ul>\n${competitors.map(c => `          <li><strong>${escapeHtml(c.name || '')}</strong> — ${escapeHtml(c.description || '')}</li>`).join('\n')}\n        </ul>`
     : '';
 
   // Build timeline HTML
@@ -920,7 +954,7 @@ ${JSON.stringify({
 
   // Build news HTML
   const newsHtml = news.length > 0
-    ? `\n        <h3>Recent News</h3>\n        <ul>\n${news.map(n => `          <li><strong>${escapeHtml(n.headline || '')}</strong>${n.publisher ? ' — ' + escapeHtml(n.publisher) : ''}${n.date ? ' (' + escapeHtml(n.date) + ')' : ''}<br><small>${escapeHtml((n.abstract || '').substring(0, 250))}</small></li>`).join('\n')}\n        </ul>`
+    ? `\n        <h3>Recent News</h3>\n        <ul>\n${news.map(n => `          <li><strong>${escapeHtml(n.headline || '')}</strong>${n.publisher ? ' — ' + escapeHtml(n.publisher) : ''}${n.date ? ' (' + escapeHtml(n.date) + ')' : ''}${n.abstract ? '<br><small>' + escapeHtml(n.abstract) + '</small>' : ''}</li>`).join('\n')}\n        </ul>`
     : '';
 
   // Build quick stats HTML
@@ -965,14 +999,17 @@ ${JSON.stringify({
   if (h.website || website) detailsParts.push(`Website: ${escapeHtml(h.website || website)}`);
   const detailsLine = detailsParts.length > 0 ? `<p>${detailsParts.join(' | ')}</p>` : '';
 
-  const noscriptContent = `
-  <noscript>
-    <h2>${escapeHtml(name)} — Startup Profile</h2>
+  // Body copy as real HTML in the first response (no <noscript>): the React
+  // app replaces #root on hydration. The Markdown twin takes only the body
+  // copy — Similar/Category/Browse links are navigation and stay out of it.
+  const bodyHtml = `
+    <h1>${escapeHtml(name)} — Startup Profile</h1>
     <p><strong>${escapeHtml(startup.tagline || h.tagline || description)}</strong></p>
-${detailsParts.length > 0 ? '    ' + detailsLine + '\n' : ''}${about ? '    <h2>About</h2>\n    <p>' + escapeHtml(about).replace(/\n\n/g, '</p><p>') + '</p>\n' : ''}${theTake && !about ? '    <p>' + escapeHtml(theTake) + '</p>\n' : ''}${quickStatsHtml}${fundingHtml}${leadershipHtml}${competitorsHtml}${timelineHtml}${newsHtml}${similarStartupHtml}${sameIndustryHtml}${categoryLinkHtml}    <p><strong>Browse:</strong> <a href="${SITE_URL}/">Home</a> | <a href="${SITE_URL}/blog">Blog</a> | <a href="${SITE_URL}/about">About</a> | <a href="${SITE_URL}/startups">All Startups A-Z</a>${categorySlug ? ' | <a href="' + escapeHtml(SITE_URL + '/category/' + categorySlug) + '">' + escapeHtml(industry) + ' Startups</a>' : ''} | <a href="${escapeHtml(canonical)}">View full profile on StartupWiki</a></p>
-  </noscript>
+${detailsParts.length > 0 ? '    ' + detailsLine + '\n' : ''}${about ? '    <h2>About</h2>\n    <p>' + escapeHtml(about).replace(/\n\n/g, '</p><p>') + '</p>\n' : ''}${theTake ? '    <h2>The Take</h2>\n    <p>' + escapeHtml(theTake).replace(/\n\n/g, '</p><p>') + '</p>\n' : ''}${quickStatsHtml}${fundingHtml}${leadershipHtml}${competitorsHtml}${timelineHtml}${newsHtml}`;
+  const navHtml = `${similarStartupHtml}${sameIndustryHtml}${categoryLinkHtml}    <p><strong>Browse:</strong> <a href="${SITE_URL}/">Home</a> | <a href="${SITE_URL}/blog">Blog</a> | <a href="${SITE_URL}/about">About</a> | <a href="${SITE_URL}/startups">All Startups A-Z</a>${categorySlug ? ' | <a href="' + escapeHtml(SITE_URL + '/category/' + categorySlug) + '">' + escapeHtml(industry) + ' Startups</a>' : ''} | <a href="${escapeHtml(canonical)}">View full profile on StartupWiki</a></p>
 `;
-  html = html.replace('<div id="root"></div>', noscriptContent + '  <div id="root"></div>');
+  html = injectSsr(html, `${bodyHtml}\n${navHtml}`);
+  writeTwin(`/startup/${slug}`, htmlFragmentToMarkdown(bodyHtml));
 
   // Write to dist/startup/[slug]/index.html
   const outDir = path.join(DIST, 'startup', slug);

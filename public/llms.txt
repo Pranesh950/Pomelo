@@ -28,6 +28,13 @@ One page per company. Every profile is researched, cited and dated, so claims ca
 - [CleanTech & Climate](https://startupwiki.tech/category/cleantech-climate)
 - [Quantum Computing](https://startupwiki.tech/category/quantum-computing)
 
+## Machine-readable
+
+- [openapi.json](https://startupwiki.tech/openapi.json): OpenAPI description of the free JSON API.
+- [.well-known/api-catalog](https://startupwiki.tech/.well-known/api-catalog): link set pointing at the OpenAPI document.
+- [.well-known/mcp.json](https://startupwiki.tech/.well-known/mcp.json): MCP server descriptor for https://startupwiki.tech/api/mcp — read-only directory tools, no authentication.
+- Every page has a Markdown twin at the same path with a `.md` suffix (this page: https://startupwiki.tech/.md), and page routes honour `Accept: text/markdown`.
+
 ## Notes
 
 - Profile URLs take the form https://startupwiki.tech/startup/<company-slug>.
