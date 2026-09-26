@@ -1,6 +1,6 @@
 ---
 title: "How to Bootstrap a Business: The Ultimate Guide for 2026"
-description: "Learn how to bootstrap a business from scratch — finding an idea, building with no money, acquiring customers, and scaling to profitability without outside funding. Real examples and frameworks included."
+description: "How to bootstrap a business with no outside funding: finding an idea, building cheaply, winning customers, and reaching profitability. Real examples."
 publishedDate: 2026-07-28T00:00:00.000Z
 slug: how-to-bootstrap-a-business
 featuredImage: ""
@@ -219,7 +219,7 @@ Study their trajectories. Notice how many of them charged money from day one. Ho
 
 That could be you.
 
-When you do ship, the [StartupWiki launch board](/launch) is exactly the kind of zero-budget distribution bootstrappers need: free to [submit](/launch/submit), a full week in front of the community instead of a single day, and a do-follow backlink that keeps helping your SEO afterward.
+When you do ship, the [StartupWiki launch board](/launch) is exactly the kind of zero-budget distribution bootstrappers need: free to [submit](/launch/submit), a permanent listing in front of the community instead of a single day, and a do-follow backlink that keeps helping your SEO afterward.
 
 ---
 

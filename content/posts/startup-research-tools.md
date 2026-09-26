@@ -1,13 +1,11 @@
 ---
 title: Startup Research Tools Every Founder Should Know
-description: A comprehensive guide to the best tools for researching startups, from databases to market analysis platforms.
+description: "Startup research tools every founder should know: free databases, market-analysis platforms, and the paid tools worth the money in 2026."
 publishedDate: 2026-09-06T00:00:00.000Z
 slug: startup-research-tools
 featuredImage: ""
 draft: false
 ---
-
-# Startup Research Tools Every Founder Should Know
 
 Finding the right startup research tools is essential for founders who need to validate ideas, analyze competitors, and identify market opportunities.
 

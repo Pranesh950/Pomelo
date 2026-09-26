@@ -1,6 +1,6 @@
 ---
 title: "How to Publish on Product Hunt: The Complete 2026 Guide"
-description: "Learn how to publish on Product Hunt the right way — from preparing a winning product page to choosing launch day, building an audience, and driving upvotes. Includes a step-by-step checklist and what to do after launch day."
+description: "How to publish on Product Hunt the right way: build a winning page, pick your launch day, grow an audience, drive upvotes, and win after launch day."
 publishedDate: 2026-09-05T00:00:00.000Z
 slug: how-to-publish-on-product-hunt
 featuredImage: ""
@@ -189,12 +189,12 @@ That's exactly what the [StartupWiki launch board](/launch) is for. It's our com
 
 - **10k+ monthly visits** — real people browsing the directory every month
 - **Top launches get featured in the StartupWiki blog** — extra visibility beyond the board itself
-- **The leaderboard runs all week long**, not just for 24 hours
-- **You keep a backlink even after your week ends** — the SEO value doesn't expire
+- **The leaderboard runs continuously**, not just for 24 hours
+- **You keep a permanent backlink** — the SEO value doesn't expire
 
 Submitting takes a few minutes: [add your product to the StartupWiki launch board](/launch), verify the featured button on your site, and you're live alongside the community's other launches.
 
-The makers who win launch week treat Product Hunt and StartupWiki as two legs of the same sprint — not either/or. Hunt for the spike, launch on StartupWiki for the sustained week, and keep the backlinks from both forever.
+The makers who win launch week treat Product Hunt and StartupWiki as two legs of the same sprint — not either/or. Hunt for the spike, launch on StartupWiki for lasting visibility, and keep the backlinks from both forever.
 
 ---
 

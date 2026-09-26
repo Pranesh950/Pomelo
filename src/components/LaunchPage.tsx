@@ -5,6 +5,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { LaunchRecord } from "../types";
 import { adminFetch, auth } from "../firebase";
 import { dateLabel, daysLeft, daysLeftLabel, timeOf } from "../launch-format";
+import { isBoardLaunch, rankLaunches } from "../launch-ranking";
 import { useLaunchVotes } from "../launch-votes";
 import CommentSection from "./CommentSection";
 import VoteButton from "./VoteButton";
@@ -73,12 +74,11 @@ function toProduct(launch: LaunchRecord): LaunchProduct {
   };
 }
 
-// The board only ever shows launches that were actually submitted and are still
-// within their one-week window — never directory companies backfilled as filler.
+// The board shows every verified launch for good — a product never ages off
+// when its featured week ends. Only badge verification gates membership, so
+// directory companies backfilled as filler still never appear.
 function toProducts(launches: LaunchRecord[]): LaunchProduct[] {
-  return launches
-    .filter((launch) => timeOf(launch.launchUntil) > Date.now())
-    .map(toProduct);
+  return launches.filter(isBoardLaunch).map(toProduct);
 }
 
 // Board cards are square, so a square-ish logo reads better than a cropped
@@ -224,7 +224,7 @@ export function LaunchLeaderboard({ launches }: { launches: LaunchRecord[] }) {
   const products: LaunchProduct[] = useMemo(() => toProducts(visible), [visible]);
   const { votes, voted, vote } = useLaunchVotes();
   const top: LaunchProduct[] = useMemo(
-    () => [...products].sort((a, b) => (b.votes + (votes[b.id] || 0)) - (a.votes + (votes[a.id] || 0)) || timeOf(b.launchDate) - timeOf(a.launchDate)).slice(0, 5),
+    () => rankLaunches(products, votes).slice(0, 5),
     [products, votes]
   );
   if (top.length === 0) return null;
@@ -250,7 +250,7 @@ export function LaunchLeaderboard({ launches }: { launches: LaunchRecord[] }) {
 }
 
 // The homepage's embedded launch leaderboard: one compact widget with the
-// week's top five in rank order. It used to be a single giant featured card,
+// top five in rank order. It used to be a single giant featured card,
 // but the board is a leaderboard, so it reads as one here too. A row opens the
 // launch's own page (full gallery, comments and website link live there); the
 // icon next to the vote opens the website directly, and the admin account gets
@@ -261,7 +261,7 @@ export function LaunchSpotlight({ launches }: { launches: LaunchRecord[] }) {
   const { votes, voted, vote } = useLaunchVotes();
   const isAdmin = auth.currentUser?.email?.toLowerCase().trim() === LAUNCH_ADMIN_EMAIL;
   const top = useMemo(
-    () => [...products].sort((a, b) => (b.votes + (votes[b.id] || 0)) - (a.votes + (votes[a.id] || 0)) || timeOf(b.launchDate) - timeOf(a.launchDate)).slice(0, 5),
+    () => rankLaunches(products, votes).slice(0, 5),
     [products, votes]
   );
   if (top.length === 0) return null;
@@ -273,7 +273,7 @@ export function LaunchSpotlight({ launches }: { launches: LaunchRecord[] }) {
           <div>
             <p className="mb-2 flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-gray-500"><Rocket className="h-4 w-4 text-black" /> Launch board</p>
             <h2 id="launch-spotlight-heading" className="font-sans text-2xl font-black tracking-tight text-black">What&apos;s launching now</h2>
-            <p className="mt-1.5 text-xs text-gray-500">This week&apos;s verified launches, ranked live by community upvotes.</p>
+            <p className="mt-1.5 text-xs text-gray-500">Verified launches ranked live by community upvotes — newest gets a decaying boost.</p>
           </div>
           <Link to="/launch" className="hidden shrink-0 items-center gap-1.5 rounded-sm border border-[#cfcfc5] bg-white px-3 py-2 text-[10px] font-mono font-bold uppercase tracking-wider text-gray-600 shadow-[2px_2px_0_#e5e5dc] transition-all hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#dcdcd3] hover:border-black hover:text-black active:translate-y-[2px] active:shadow-none sm:inline-flex">See all launches <ArrowRight className="h-3 w-3" /></Link>
         </div>
@@ -310,9 +310,7 @@ export function LaunchSpotlight({ launches }: { launches: LaunchRecord[] }) {
   );
 }
 
-// Below the board: search over every verified launch, not just the active
-// week. A launch drops off the leaderboard when its seven-day window ends but
-// its own page stays up — this is how people find those past projects again.
+// Below the board: search over every verified launch on the board.
 function LaunchArchiveSearch() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<LaunchProduct[]>([]);
@@ -355,7 +353,7 @@ function LaunchArchiveSearch() {
     <section className="pt-12" aria-labelledby="launch-archive-heading">
       <div className="mb-5 border-b border-[#e0e0d8] pb-4">
         <h2 id="launch-archive-heading" className="font-sans text-xl font-bold tracking-tight text-black">Find a past launch</h2>
-        <p className="mt-1.5 text-xs text-gray-500">A launch leaves the leaderboard when its week ends, but its page stays up. Search every product that has launched on StartupWiki.</p>
+        <p className="mt-1.5 text-xs text-gray-500">Search every product that has launched on StartupWiki.</p>
       </div>
       <div className="relative">
         <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
@@ -388,10 +386,10 @@ function LaunchArchiveSearch() {
                         <span className="max-w-[190px] truncate font-semibold text-gray-700">{product.category}</span>
                         <span aria-hidden="true" className="h-3 w-px bg-[#dcdcd3]" />
                         <span>{dateLabel(product.launchDate)}</span>
-                        <span aria-hidden="true" className="h-3 w-px bg-[#dcdcd3]" />
-                        {left === null
-                          ? <span className="uppercase tracking-wider">Week ended</span>
-                          : <span className="uppercase tracking-wider text-emerald-700">Live on the board</span>}
+                        {left !== null && <>
+                          <span aria-hidden="true" className="h-3 w-px bg-[#dcdcd3]" />
+                          <span className="uppercase tracking-wider text-emerald-700">New this week</span>
+                        </>}
                       </div>
                     </div>
                   </ProductLink>
@@ -413,7 +411,7 @@ export default function LaunchPage({ launches }: LaunchPageProps) {
   const { visible, deleteSubmission } = useLaunchDeletion(launches);
   const products = useMemo(() => toProducts(visible), [visible]);
   const { votes, voted, vote } = useLaunchVotes();
-  const displayedProducts = useMemo(() => sort === "newest" ? [...products].sort((a, b) => timeOf(b.launchDate) - timeOf(a.launchDate)) : [...products].sort((a, b) => (b.votes + (votes[b.id] || 0)) - (a.votes + (votes[a.id] || 0)) || timeOf(b.launchDate) - timeOf(a.launchDate)), [products, sort, votes]);
+  const displayedProducts = useMemo(() => sort === "newest" ? [...products].sort((a, b) => timeOf(b.launchDate) - timeOf(a.launchDate)) : rankLaunches(products, votes), [products, sort, votes]);
 
   return (
     <motion.div className="mx-auto w-full max-w-5xl px-4 py-10 md:py-16" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
@@ -422,13 +420,13 @@ export default function LaunchPage({ launches }: LaunchPageProps) {
           promise all live in the sentence below, so repeating them as a strip of
           chips above the board only added noise. */}
       <header className="pb-8">
-        <div className="flex flex-col justify-between gap-7 md:flex-row md:items-end"><div className="max-w-2xl"><h1 className="font-sans text-4xl font-black tracking-[-0.045em] text-black sm:text-5xl">New products, <span className="bg-[linear-gradient(transparent_58%,#ffd43b_58%,#ffd43b_94%,transparent_94%)]">freshly shipped.</span></h1><p className="mt-4 max-w-xl text-sm leading-relaxed text-gray-500">Every launch gets a full week on the leaderboard in front of 10k+ monthly visits. Top products are featured in the StartupWiki blog, and you keep your backlink even after the week ends.</p></div><button onClick={() => navigate('/launch/submit')} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-sm bg-black px-4 py-3 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-[3px_3px_0_#cfcfc5] transition-all duration-150 hover:-translate-y-0.5 hover:bg-gray-800 hover:shadow-[5px_5px_0_#dcdcd3] active:translate-y-[2px] active:shadow-none"><Plus className="h-3.5 w-3.5" /> Submit a launch</button></div>
+        <div className="flex flex-col justify-between gap-7 md:flex-row md:items-end"><div className="max-w-2xl"><h1 className="font-sans text-4xl font-black tracking-[-0.045em] text-black sm:text-5xl">New products, <span className="bg-[linear-gradient(transparent_58%,#ffd43b_58%,#ffd43b_94%,transparent_94%)]">freshly shipped.</span></h1><p className="mt-4 max-w-xl text-sm leading-relaxed text-gray-500">Every launch is featured on the board in front of 10k+ monthly visits and stays there for good — ranked by community upvotes, with a boost for the freshly shipped. Top products are featured in the StartupWiki blog, and you keep your backlink.</p></div><button onClick={() => navigate('/launch/submit')} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-sm bg-black px-4 py-3 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-[3px_3px_0_#cfcfc5] transition-all duration-150 hover:-translate-y-0.5 hover:bg-gray-800 hover:shadow-[5px_5px_0_#dcdcd3] active:translate-y-[2px] active:shadow-none"><Plus className="h-3.5 w-3.5" /> Submit a launch</button></div>
       </header>
       <section className="pt-9" aria-labelledby="active-launches-heading">
         <div className="mb-5 flex flex-col justify-between gap-4 border-b border-[#e0e0d8] pb-4 sm:flex-row sm:items-end">
           <div>
-            <h2 id="active-launches-heading" className="font-sans text-xl font-bold tracking-tight text-black">Active launches</h2>
-            <p className="mt-1.5 text-xs text-gray-500">Every launch here passed badge verification. One upvote per product per browser.</p>
+            <h2 id="active-launches-heading" className="font-sans text-xl font-bold tracking-tight text-black">The launch board</h2>
+            <p className="mt-1.5 text-xs text-gray-500">Every launch here passed badge verification and stays on the board, ranked by upvotes with a boost for the newly shipped. One upvote per product per browser.</p>
           </div>
           <div className="flex items-center gap-1 self-start rounded-sm border border-[#e0e0d8] bg-white p-1 shadow-[2px_2px_0_#e5e5dc] sm:self-auto">
             <button onClick={() => setSort("ranked")} className={`rounded-sm px-3 py-1.5 text-[10px] font-mono font-bold uppercase tracking-wider transition-all active:translate-y-px ${sort === "ranked" ? "bg-black text-white shadow-[1px_1px_0_#dcdcd3]" : "text-gray-500 hover:text-black"}`}>Top ranked</button>
@@ -439,7 +437,7 @@ export default function LaunchPage({ launches }: LaunchPageProps) {
           <div className="rounded-sm border border-[#e0e0d8] bg-white p-10 text-center shadow-[3px_3px_0_#e5e5dc] sm:p-14">
             <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-sm border border-[#e6c45c] bg-[#ffd43b] text-black shadow-[3px_3px_0_#e6c45c]"><Rocket className="h-5 w-5" /></span>
             <h2 className="mt-5 font-sans text-xl font-bold text-black">No launches live right now</h2>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-gray-500">The board is empty this week. Be the first: embed the Featured on StartupWiki button, verify it, and your product holds the top slot for seven days.</p>
+            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-gray-500">Nothing has launched yet. Be the first: embed the Featured on StartupWiki button, verify it, and your product takes the top slot.</p>
             <button onClick={() => navigate('/launch/submit')} className="mt-6 inline-flex items-center gap-2 rounded-sm bg-black px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-[3px_3px_0_#cfcfc5] transition-all hover:-translate-y-0.5 hover:bg-gray-800 hover:shadow-[5px_5px_0_#cfcfc5] active:translate-y-[2px] active:shadow-none"><Plus className="h-3.5 w-3.5" /> Submit a launch</button>
           </div>
         )}

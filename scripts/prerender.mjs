@@ -417,8 +417,19 @@ ${JSON.stringify({
   headline: data.title,
   description: data.description,
   datePublished: data.publishedDate,
-  image: data.featuredImage,
+  dateModified: data.publishedDate,
+  image: data.featuredImage
+    ? (data.featuredImage.startsWith('http') ? data.featuredImage : SITE_URL + '/' + data.featuredImage.replace(/^\//, ''))
+    : undefined,
   url: canonical,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+  author: { '@type': 'Organization', name: 'StartupWiki', url: SITE_URL },
+  publisher: {
+    '@type': 'Organization',
+    name: 'StartupWiki',
+    url: SITE_URL,
+    logo: { '@type': 'ImageObject', url: `${SITE_URL}/badges/featured-on-startupwiki.svg` },
+  },
 }, null, 2)}
     </script>
   `.trim();

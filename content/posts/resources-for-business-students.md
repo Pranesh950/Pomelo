@@ -1,13 +1,11 @@
 ---
-title: "Resources for Business Students: Tools and Platforms for Launching Ventures"
-description: A curated list of resources business students can use to research startups, build ventures, and prepare for careers.
+title: "Resources for Business Students"
+description: "Resources for business students: tools and platforms to research startups, build real ventures, and prepare for a career in the startup world."
 publishedDate: 2026-09-06T00:00:00.000Z
 slug: resources-for-business-students
 featuredImage: ""
 draft: false
 ---
-
-# Resources for Business Students: Tools and Platforms for Launching Ventures
 
 Business students today have access to more startup-focused resources than ever before. Here are the most valuable tools and platforms for learning, research, and venture preparation.
 

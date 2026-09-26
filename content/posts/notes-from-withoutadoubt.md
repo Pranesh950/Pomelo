@@ -1,6 +1,6 @@
 ---
-title: "Lessons from 'Without a Doubt': Finding Ideas, Fundraising, and Scaling"
-description: "Condensed notes on building startup expertise, effective networking, fundraising feedback loops, and hiring the right team."
+title: "Lessons from 'Without a Doubt': A Startup Guide"
+description: "Lessons from 'Without a Doubt': finding startup ideas, building expertise, fundraising feedback loops, hiring, and scaling a company."
 publishedDate: 2026-06-19T00:00:00.000Z
 slug: "lessons-from-without-a-doubt-startup-guide"
 featuredImage: ""

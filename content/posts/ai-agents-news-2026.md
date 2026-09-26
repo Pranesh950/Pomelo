@@ -1,6 +1,6 @@
 ---
-title: "AI Agents News 2026: The Biggest Stories, Trends, and Breakthroughs"
-description: "The latest AI agents news in 2026 — from autonomous coding agents and agentic infrastructure to enterprise adoption and the startups shaping the next wave. Stay current with the most important AI agent developments."
+title: "AI Agents News 2026: Top Trends and Breakthroughs"
+description: "AI agents news 2026: autonomous coding agents, agentic infrastructure, enterprise adoption, funding, and the startups driving the next wave."
 publishedDate: 2026-07-28T00:00:00.000Z
 slug: ai-agents-news-2026
 featuredImage: ""

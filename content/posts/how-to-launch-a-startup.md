@@ -1,6 +1,6 @@
 ---
 title: "How to Launch a Startup: The Complete Go-to-Market Guide"
-description: "Learn how to launch a startup that actually gets noticed — from positioning and pre-launch preparation to choosing launch channels, executing launch week, and measuring what matters."
+description: "How to launch a startup that gets noticed: positioning, pre-launch audience, launch channels, launch week execution, and the metrics that matter."
 publishedDate: 2026-09-05T00:00:00.000Z
 slug: how-to-launch-a-startup
 featuredImage: ""
@@ -87,7 +87,7 @@ You don't launch on one channel — you orchestrate several in the same window. 
 | **Reddit / niche communities** | Deep, qualified interest | Products with an obvious subreddit |
 | **Press / newsletters** | Reach beyond your network | Products with a clear hook |
 
-The pro move: **run multiple channels in the same week**. Product Hunt gives you the spike on day one; a launch board keeps you visible for a full week; newsletters and communities extend the story. Each channel compounds the others — people who see you three places are far more likely to convert than people who see you once.
+The pro move: **run multiple channels in the same week**. Product Hunt gives you the spike on day one; a launch board keeps you visible for good; newsletters and communities extend the story. Each channel compounds the others — people who see you three places are far more likely to convert than people who see you once.
 
 ---
 
@@ -112,7 +112,7 @@ Launch day is not a 24-hour sprint anymore — it's a 7-day campaign. Here's how
 
 The spike fades, but the campaign shouldn't:
 
-- **Keep launching on secondary channels** — a launch board that runs all week, niche community posts, follow-up social threads
+- **Keep launching on secondary channels** — a launch board that keeps ranking you, niche community posts, follow-up social threads
 - **Send a mid-week update** to your list: what's happening, who's using it, what you've learned
 - **Turn engagement into conversations** — every commenter who asks a real question is a lead
 - **Collect and share early wins** — a customer story, a nice review, a screenshot of the leaderboard
@@ -147,14 +147,14 @@ A launch that drives 50,000 visitors and zero activated users failed. A launch t
 
 The best startup launches in 2026 don't rely on a single platform — they run on multiple boards at once, stacking audiences, backlinks, and social proof. That's exactly what the [StartupWiki launch board](/launch) is for.
 
-Built for independent makers and ambitious startups, the board gives you a home alongside other real launches for a full week:
+Built for independent makers and ambitious startups, the board gives you a permanent home alongside other real launches — not a listing that vanishes after a day:
 
 - **10k+ monthly visits** from people actively browsing startup profiles and new products
 - **Top launches get featured in the StartupWiki blog** — visibility that outlives launch week
-- **The leaderboard runs all week long**, giving you sustained attention instead of a 24-hour spike
-- **You keep a backlink even after the week ends** — the SEO value doesn't expire
+- **Launches stay on the board for good**, ranked by community upvotes with a boost while they're new
+- **You keep a permanent backlink** — the SEO value never expires
 
-Submitting is fast: [add your product to the StartupWiki launch board](/launch), verify the featured button on your site, and you're live. It's the same ritual you already follow for Product Hunt — just with a full week of visibility and a lasting backlink.
+Submitting is fast: [add your product to the StartupWiki launch board](/launch), verify the featured button on your site, and you're live. It's the same ritual you already follow for Product Hunt — just with a permanent listing, ongoing upvotes, and a lasting backlink.
 
 The founders who launch well treat the whole week as one coordinated campaign: spike on Product Hunt, sustain on StartupWiki, amplify everywhere else — and keep the links and the social proof from all of it forever.
 

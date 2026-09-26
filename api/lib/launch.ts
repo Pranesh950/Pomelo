@@ -11,6 +11,9 @@ import path from "path";
 import fs from "fs";
 import os from "os";
 import crypto from "crypto";
+// Dependency-free pure module (no npm imports), so it does not drag the
+// Express bundle into the standalone function — see the note above.
+import { isBoardLaunch, rankLaunches } from "../../src/launch-ranking";
 
 const LAUNCH_COLLECTION = "launches";
 const LAUNCH_BADGE_URL = "https://startupwiki.tech/badges/featured-on-startupwiki.svg";
@@ -454,11 +457,9 @@ function toPublicBoardLaunch(launch: any): any {
 
 export async function handleListLaunches(_req: any, res: any): Promise<void> {
   try {
-    const now = Date.now();
-    const launches = (await readLaunches())
-      .filter((launch: any) => launch.verifiedAt && new Date(launch.launchUntil).getTime() > now)
-      .sort((a: any, b: any) => (Number(b.votes) || 0) - (Number(a.votes) || 0) || new Date(b.launchDate).getTime() - new Date(a.launchDate).getTime())
-      .map(toPublicBoardLaunch);
+    // Every verified launch stays on the board; ranking gives upvotes priority
+    // and a decaying freshness edge to newer launches (see src/launch-ranking.ts).
+    const launches = rankLaunches((await readLaunches()).filter(isBoardLaunch)).map(toPublicBoardLaunch);
     // Vercel's function response has no Express-style res.set(); use whatever
     // header API the runtime provides so this works both locally and on Vercel.
     if (typeof res.set === "function") {
@@ -473,10 +474,9 @@ export async function handleListLaunches(_req: any, res: any): Promise<void> {
   }
 }
 
-// Archive search for the board. Unlike the list above this deliberately keeps
-// launches whose one-week window is over: they drop off the leaderboard but
-// their own pages stay up, and this is how people find those past projects
-// again. Only verified launches, public fields only, newest first.
+// Archive search for the board. Kept separate from the list above: this matches
+// launches by text instead of returning the whole board. Only verified
+// launches, public fields only, newest first.
 export async function handleSearchLaunches(req: any, res: any): Promise<void> {
   const query = (typeof req.query?.q === "string" ? req.query.q : "").trim().toLowerCase().slice(0, 100);
   if (!query) {

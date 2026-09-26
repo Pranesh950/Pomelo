@@ -1,6 +1,6 @@
 ---
-title: "Top 100 Startups in India: The Most Innovative Companies to Watch in 2026"
-description: "Discover the top 100 startups in India across fintech, SaaS, e-commerce, AI, healthtech, and more. From unicorns like CRED and Razorpay to rising stars — explore India's startup ecosystem."
+title: "Top 100 Startups in India in 2026"
+description: "Top 100 startups in India in 2026: the most innovative companies across fintech, SaaS, e-commerce, AI, and healthtech, with sector breakdowns."
 publishedDate: 2026-07-20T00:00:00.000Z
 slug: top-100-startups-in-india
 featuredImage: ""

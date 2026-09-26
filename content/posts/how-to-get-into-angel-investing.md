@@ -1,6 +1,6 @@
 ---
 title: "How to Get Into Angel Investing: The Complete 2026 Guide"
-description: "A step-by-step guide to becoming an angel investor — from minimum capital requirements and deal flow to evaluating startups and building your portfolio. Learn how to get into angel investing with real frameworks."
+description: "How to get into angel investing: minimum capital, finding deal flow, evaluating startups, and building a portfolio — with frameworks that work in 2026."
 publishedDate: 2026-07-28T00:00:00.000Z
 slug: how-to-get-into-angel-investing
 featuredImage: ""

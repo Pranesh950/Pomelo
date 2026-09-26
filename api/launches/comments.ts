@@ -6,7 +6,10 @@ import { getFirestoreDb } from "../lib/launch.js";
 const COMMENTS_COLLECTION = "launch_comments";
 
 export default async function handler(req: any, res: any) {
-  const { launchId } = req.query;
+  // POST sends the launch id in the JSON body while GET/DELETE put it on the
+  // query string, so accept it from either place. Only reading req.query here
+  // made every comment POST fail with "launchId is required".
+  const launchId = req.query?.launchId || req.body?.launchId;
   if (!launchId) {
     return res.status(400).json({ error: "launchId is required" });
   }

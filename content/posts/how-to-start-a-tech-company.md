@@ -1,6 +1,6 @@
 ---
 title: "How to Start a Tech Company: The Complete 2026 Guide"
-description: "A step-by-step guide to starting a tech company — from validating your idea and choosing a tech stack to raising funding and scaling. Learn from real startup examples."
+description: "How to start a tech company: validate your idea, choose a stack, launch, raise funding, and scale — with frameworks and real startup examples."
 publishedDate: 2026-07-19T00:00:00.000Z
 slug: how-to-start-a-tech-company
 featuredImage: ""
@@ -73,7 +73,7 @@ Build it fast. Ship it to one real user. Watch them use it. Fix what breaks. Rep
 2. **Content & SEO:** Write about the problem you're solving. Blog posts, Twitter threads, LinkedIn posts. This guide you're reading? It's content marketing for StartupWiki.
 3. **Direct outreach:** Find 50 people on LinkedIn or Twitter who fit your ideal customer profile. Send each a personalized message. Aim for conversations, not sales.
 4. **Product Hunt & Hacker News:** Launch publicly when you have at least 20 happy users who will upvote and comment. A cold launch with zero community support usually flops.
-5. **Launch boards:** A [StartupWiki launch](/launch) runs for a full week instead of a single day, so a slow morning doesn't sink it — and it leaves a do-follow backlink pointing at your site. [Submit your launch](/launch/submit) once you have something real to show.
+5. **Launch boards:** A [StartupWiki launch](/launch) stays on the board instead of vanishing after a single day, so a slow morning doesn't sink it — and it leaves a do-follow backlink pointing at your site. [Submit your launch](/launch/submit) once you have something real to show.
 
 ### The only metric that matters early:
 **Do users come back?** Not downloads. Not signups. Not "total users." Retention. If people use your product once and never return, nothing else matters.

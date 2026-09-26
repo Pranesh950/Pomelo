@@ -1,6 +1,6 @@
 ---
 title: "What Is B2B Sales? The Complete Guide for 2026"
-description: "What is B2B sales and how does it work? A comprehensive guide covering the B2B sales process, strategies, roles, metrics, and how AI is transforming business-to-business selling in 2026."
+description: "What is B2B sales? The B2B sales process, strategies, roles, and metrics — plus how AI is transforming business-to-business selling in 2026."
 publishedDate: 2026-07-28T00:00:00.000Z
 slug: what-is-b2b-sales
 featuredImage: ""

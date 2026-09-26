@@ -1,6 +1,6 @@
 ---
 title: "How to Evaluate Deep Tech Startups"
-description: "A simple framework investors use to filter real breakthroughs from science fiction."
+description: "How to evaluate deep tech startups: a practical framework investors use to judge whether hard-tech breakthroughs can become real businesses."
 publishedDate: 2026-06-18T00:00:00.000Z
 slug: "how-to-evaluate-deep-tech-startups"
 featuredImage: ""

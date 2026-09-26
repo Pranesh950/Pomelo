@@ -1,6 +1,6 @@
 ---
-title: "Startups in Bangalore: India's Silicon Valley and the Companies Shaping It"
-description: "Explore the startups in Bangalore (Bengaluru) — India's startup capital. From unicorn founders to VC hotspots, sector breakdowns, and practical resources for founders building in Bangalore."
+title: "Startups in Bangalore: India's Silicon Valley"
+description: "Startups in Bangalore: India's startup capital, its unicorns, the sectors and VC firms driving it, and practical advice for founders building there."
 publishedDate: 2026-07-19T00:00:00.000Z
 slug: startups-in-bangalore
 featuredImage: ""

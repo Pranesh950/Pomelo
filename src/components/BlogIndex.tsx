@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Calendar, ArrowRight, Rocket } from "lucide-react";
+import { rankLaunches } from "../launch-ranking";
 
 interface BlogPostMeta {
   slug: string;
@@ -55,10 +56,7 @@ export default function BlogIndex() {
       .catch(() => {});
   }, []);
 
-  const activeLaunches = launches
-    .filter(l => l.verifiedAt && new Date(l.launchUntil).getTime() > Date.now())
-    .sort((a, b) => (b.votes || 0) - (a.votes || 0))
-    .slice(0, 3);
+  const activeLaunches = rankLaunches<LaunchRecord>(launches.filter((l) => l.verifiedAt)).slice(0, 3);
 
   return (
     <div className="py-12 md:py-20 max-w-4xl mx-auto px-4">

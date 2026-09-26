@@ -1,6 +1,6 @@
 ---
 title: Welcome to the StartupWiki Blog
-description: Introducing our new blog — a space for founder interviews, startup deep dives, and ecosystem insights.
+description: "Welcome to the StartupWiki Blog: founder interviews, startup deep dives, and ecosystem insights from the team building the startup directory."
 publishedDate: 2026-06-18T00:00:00.000Z
 slug: welcome-to-startupwiki-blog
 featuredImage: ""
@@ -18,7 +18,7 @@ Welcome to the **StartupWiki Blog**. This is where we'll share:
 
 ### For makers
 
-If you're building something, the [StartupWiki launch board](/launch) is where it belongs. Every verified launch gets a full week in front of the community — and a lasting do-follow backlink to your site. [Submit your launch](/launch/submit) when you're ready.
+If you're building something, the [StartupWiki launch board](/launch) is where it belongs. Every verified launch stays on the board in front of the community — with a lasting do-follow backlink to your site. [Submit your launch](/launch/submit) when you're ready.
 
 ### Built with Markdown
 

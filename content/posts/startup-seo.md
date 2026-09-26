@@ -1,6 +1,6 @@
 ---
 title: "Startup SEO: The Complete 2026 Guide for Early-Stage Startups"
-description: "Learn startup SEO from scratch — keyword research when you have zero authority, content strategy, technical basics, and backlinks for new domains. A practical guide to getting organic traffic as an early-stage startup."
+description: "Startup SEO from scratch: keyword research when you have zero authority, content that compounds, technical basics, and backlinks for new domains."
 publishedDate: 2026-09-05T08:00:00.000Z
 slug: startup-seo
 featuredImage: ""
@@ -143,10 +143,10 @@ Backlinks are the bottleneck for every new startup — and one of the smartest w
 
 That's the idea behind the [StartupWiki launch board](/launch). It's a community-powered board for independent makers and ambitious startups, and a listing gives you exactly what an early-stage site needs:
 
-- **A do-follow backlink that stays even after your week on the board ends** — real, lasting link equity for your domain
+- **A do-follow backlink that stays for good** — real, lasting link equity for your domain
 - **10k+ monthly visits** from people actively browsing startup profiles — referral traffic plus link equity
 - **Top launches get featured in the StartupWiki blog** — and a link from a ranked, authority page is worth more than a dozen from invisible ones
-- **A full week on the leaderboard** — not a 24-hour flash, so the exposure has time to compound
+- **A permanent spot on the leaderboard** — not a 24-hour flash, so the exposure has time to compound
 
 The mechanics are simple: [submit your product to the StartupWiki launch board](/launch), verify the featured button on your site, and you're live. It's the same do-follow-directory play that PR agencies charge thousands for — you just do it yourself in an afternoon.
 

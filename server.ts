@@ -16,6 +16,7 @@ import readline from "readline";
 import { runWritePipeline } from "./src/pipelines/write-pipeline";
 import { startInteractiveCli } from "./src/cli/index.js";
 import { isMetaRecord, META_RECORD } from "./src/pipelines/storage/transactional";
+import { isBoardLaunch, rankLaunches } from "./src/launch-ranking";
 
 dotenv.config();
 
@@ -2525,9 +2526,8 @@ async function writeLaunch(record: any): Promise<void> {
 }
 
 app.get("/api/launches", async (req, res) => {
-  // Archive search (mirrors handleSearchLaunches in api/lib/launch.ts): unlike
-  // the board list it keeps launches whose one-week window is over, so past
-  // projects can be found again after they drop off the leaderboard.
+  // Archive search (mirrors handleSearchLaunches in api/lib/launch.ts): matches
+  // launches by text instead of returning the whole board.
   const searchQuery = typeof req.query?.q === "string" ? req.query.q.trim().toLowerCase().slice(0, 100) : "";
   if (searchQuery) {
     try {
@@ -2570,10 +2570,9 @@ app.get("/api/launches", async (req, res) => {
     }
   }
   try {
-    const now = Date.now();
-    const launches = (await readLaunches())
-      .filter((launch: any) => launch.verifiedAt && new Date(launch.launchUntil).getTime() > now)
-      .sort((a: any, b: any) => (Number(b.votes) || 0) - (Number(a.votes) || 0) || new Date(b.launchDate).getTime() - new Date(a.launchDate).getTime())
+    // Every verified launch stays on the board; ranking gives upvotes priority
+    // and a decaying freshness edge to newer launches (see src/launch-ranking.ts).
+    const launches = rankLaunches((await readLaunches()).filter(isBoardLaunch))
       // Public board: never expose submitter emails or internal user IDs, and
       // ship only the image the board renders (the gallery can hold five
       // inline images now, which would bloat every board response).

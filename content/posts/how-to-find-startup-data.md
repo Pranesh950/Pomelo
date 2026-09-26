@@ -1,13 +1,11 @@
 ---
 title: "How to Find Startup Data: Sources and Methods for Founders"
-description: Practical methods for finding reliable startup data, from public datasets to paid platforms.
+description: "How to find startup data: government datasets, public APIs, and paid platforms — practical sources and methods for market sizing and due diligence."
 publishedDate: 2026-09-06T00:00:00.000Z
 slug: how-to-find-startup-data
 featuredImage: ""
 draft: false
 ---
-
-# How to Find Startup Data: Sources and Methods for Founders
 
 Every founder needs reliable startup data at some point — whether for market sizing, competitor analysis, or due diligence. Here are the most effective methods for finding quality data in 2026.
 

@@ -12,6 +12,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { Startup } from "../types";
 import { auth, db, handleFirestoreError, OperationType, adminFetch } from "../firebase";
 import { doc, deleteDoc, setDoc } from "firebase/firestore";
+import { isEmptyOrPlaceholder } from "../pipelines/schema/sanitizer";
 
 interface StartupArticleProps {
   startup: Startup;
@@ -659,6 +660,54 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
 
   const sourcesList = (profile?.sources && profile.sources.length > 0) ? profile.sources : null;
 
+  // A profile part is only worth rendering when it actually carries content —
+  // the sanitizer's placeholder defaults ("Unknown", "Not disclosed", "—",
+  // "No … available", empty arrays/objects) write nothing meaningful to the
+  // page. These flags drive whole-tab and per-section visibility.
+  const hasContent = (value: unknown): boolean => !isEmptyOrPlaceholder(value);
+
+  // Drop the tiles that hold no value; the whole grid disappears when nothing
+  // survives. Editing keeps a full blank grid so entries can still be added.
+  const visibleStats = statsList.filter((stat) => hasContent(stat.value));
+
+  const takeText = [profile?.theTake, profile?.about, startup.elevatorPitch, startup.tagline]
+    .find((value) => hasContent(value)) || "";
+
+  const timelineHasContent = hasContent(profile?.timeline);
+  const newsHasContent = !!newsList;
+  const marketGtmHasContent =
+    hasContent(profile?.gtmMotion) ||
+    hasContent(profile?.targetCustomerSegments) ||
+    hasContent(profile?.distributionChannels) ||
+    hasContent(profile?.salesCycleSignal) ||
+    hasContent(profile?.knownCustomers);
+
+  const financialMetrics = [
+    { label: "GROSS MARGIN", key: "grossMargin", sourceKey: "gross margin" },
+    { label: "LTV/CAC", key: "ltvCac", sourceKey: "ltv/cac" },
+    { label: "PAYBACK", key: "paybackPeriod", sourceKey: "payback" },
+    { label: "ARR", key: "arr", sourceKey: "arr" },
+  ].filter((metric) => isEditing || hasContent((profile?.keyFinancialMetrics as any)?.[metric.key]));
+
+  // Each tab lists the profile keys it owns (used by the admin scanner) plus a
+  // flag for whether anything it renders will actually show up. A tab whose
+  // flag is false is dropped entirely.
+  const profileTabs = [
+    { key: "overview", label: "Overview", profileKeys: ["theTake", "about", "quickStats", "latestSignal"], hasContent: !!takeText || !!signalList },
+    { key: "financials", label: "Financials", profileKeys: ["fundingRounds", "valuationHistory", "keyFinancialMetrics", "revenueStatus", "capTableSummary"], hasContent: hasContent(profile?.fundingRounds) || hasContent(profile?.valuationHistory) || hasContent(profile?.keyFinancialMetrics) || hasContent(profile?.revenueStatus?.text) },
+    { key: "investors", label: "Investors", profileKeys: ["investorCards", "roundByRound", "notableAngels"], hasContent: hasContent(profile?.investorCards) || hasContent(profile?.roundByRound) || hasContent(profile?.notableAngels) },
+    { key: "products-tech", label: "Products & Tech", profileKeys: ["products", "pricingModel", "integrationEcosystem", "techStack", "proprietaryTech", "coreIP", "differentiationFlags"], hasContent: hasContent(profile?.differentiationFlags) || hasContent(profile?.products) || hasContent(profile?.platforms) || hasContent(profile?.techStack) || hasContent(profile?.coreIP) || hasContent(profile?.pricingModel) || hasContent(profile?.integrationEcosystem) },
+    { key: "market", label: "Market & Risks", profileKeys: ["marketDrivers", "competitiveMatrix", "riskRegister", "regulatoryEnvironment", "gtmMotion", "targetCustomerSegments", "distributionChannels", "salesCycleSignal", "knownCustomers", "partnershipEcosystem"], hasContent: hasContent(profile?.marketDrivers) || hasContent(profile?.competitiveMatrix) || hasContent(profile?.riskRegister) || marketGtmHasContent },
+    { key: "team", label: "Team", profileKeys: ["leadership", "boardOfDirectors", "keyHiresDepartures", "orgSizeByFunction"], hasContent: hasContent(profile?.leadership) || hasContent(profile?.boardOfDirectors) || hasContent(profile?.orgSizeByFunction) },
+    { key: "timeline-news", label: "Timeline & News", profileKeys: ["timeline", "news"], hasContent: timelineHasContent || newsHasContent },
+    { key: "sources", label: "Sources", profileKeys: ["sources"], hasContent: hasContent(profile?.sources) },
+  ];
+  // Empty tabs stay hidden for readers; editors see them all so they can fill a
+  // section in without dropping to the raw JSON view.
+  const visibleTabs = isEditing ? profileTabs : profileTabs.filter((tab) => tab.hasContent);
+  // Keep the reader on a tab that is actually rendered; fall back to the first.
+  const shownTab = visibleTabs.some((tab) => tab.key === activeTab) ? activeTab : (visibleTabs[0]?.key ?? activeTab);
+
   const executeDelete = async () => {
     setConfirmDelete(false);
     onDelete(startup.id);
@@ -917,9 +966,9 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
         )}
       </section>
 
-      <section className="mb-6" id="section-quick-stats">
+      {(isEditing || visibleStats.length > 0) && <section className="mb-6" id="section-quick-stats">
         <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-6 gap-2">
-          {(isEditing ? (editedQuickStats.length >= 6 ? editedQuickStats.slice(0, 6) : [...editedQuickStats, ...Array(6 - editedQuickStats.length).fill({ label: "", value: "", verified: false })] ) : statsList).map((stat, idx) => (
+          {(isEditing ? (editedQuickStats.length >= 6 ? editedQuickStats.slice(0, 6) : [...editedQuickStats, ...Array(6 - editedQuickStats.length).fill({ label: "", value: "", verified: false })] ) : visibleStats).map((stat, idx) => (
             <div
               key={idx}
               className="bg-white border-2 border-gray-200/40 rounded-sm p-2 flex flex-col justify-between hover:shadow-[2px_2px_0_#000] transition-shadow group"
@@ -979,24 +1028,15 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
             </div>
           ))}
         </div>
-      </section>
+      </section>}
 
       <div className="border-b border-[#e0e0d8] pb-1 mt-6 mb-8 flex flex-wrap gap-x-6 gap-y-2 text-xs font-mono" id="tabs-navigation">
-        {[
-          { key: "overview", label: "Overview", profileKeys: ["theTake", "about", "quickStats", "latestSignal"] },
-          { key: "financials", label: "Financials", profileKeys: ["fundingRounds", "valuationHistory", "keyFinancialMetrics", "revenueStatus", "capTableSummary"] },
-          { key: "investors", label: "Investors", profileKeys: ["investorCards", "roundByRound", "notableAngels"] },
-          { key: "products-tech", label: "Products & Tech", profileKeys: ["products", "pricingModel", "integrationEcosystem", "techStack", "proprietaryTech", "coreIP", "differentiationFlags"] },
-          { key: "market", label: "Market & Risks", profileKeys: ["marketDrivers", "competitiveMatrix", "riskRegister", "regulatoryEnvironment", "gtmMotion", "targetCustomerSegments", "distributionChannels", "salesCycleSignal", "knownCustomers", "partnershipEcosystem"] },
-          { key: "team", label: "Team", profileKeys: ["leadership", "boardOfDirectors", "keyHiresDepartures", "orgSizeByFunction"] },
-          { key: "timeline-news", label: "Timeline & News", profileKeys: ["timeline", "news"] },
-          { key: "sources", label: "Sources", profileKeys: ["sources"] },
-        ].map((tab) => (
+        {visibleTabs.map((tab) => (
           <div key={tab.key} className="flex items-center gap-1">
             <button
               onClick={() => setActiveTab(tab.key as any)}
               className={`pb-1 font-bold uppercase tracking-wider transition-colors focus:outline-none cursor-pointer border-b-2 ${
-                activeTab === tab.key
+                shownTab === tab.key
                   ? "border-black text-black shadow-[0_2px_0_#000]"
                   : "border-transparent text-gray-400 hover:text-[#1a1a1a]"
               }`}
@@ -1040,15 +1080,16 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
 
       <AnimatePresence mode="wait">
         <motion.div
-          key={activeTab}
+          key={shownTab}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.2 }}
           className="min-h-[400px]"
         >
-           {activeTab === "overview" && (
+           {shownTab === "overview" && (
              <div className="space-y-8 text-left" id="tab-overview-content">
+                {(isEditing || !!takeText) && (
                 <section id="sub-the-take">
                   <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
                     <Award className="h-3.5 w-3.5 text-blue-500" />
@@ -1069,7 +1110,7 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
                     <>
                       <div className="border-l-[3px] border-[#378ADD] pl-6 my-4">
                         <p className="text-sm font-sans italic font-medium leading-[1.6] text-gray-800">
-                          {(profile?.theTake || profile?.about || startup.elevatorPitch || startup.tagline || "").replace(/^(.+?[.!?])\s.*$/s, '$1')}
+                          {takeText.replace(/^(.+?[.!?])\s.*$/s, '$1')}
                         </p>
                       </div>
                       {profile?.about && (
@@ -1084,6 +1125,7 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
                     </>
                   )}
                  </section>
+                )}
 
                {signalList && signalList.length > 0 && (
                 <>
@@ -1118,8 +1160,9 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
 
              </div>
           )}
-          {activeTab === "financials" && (
+          {shownTab === "financials" && (
             <div className="space-y-8 text-left" id="tab-financials-content">
+              {(isEditing || hasContent(profile?.fundingRounds)) && (
               <section id="sub-funding-rounds">
                 <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
                   <DollarSign className="h-3.5 w-3.5 text-emerald-500" />
@@ -1178,8 +1221,9 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
                   <p className="text-xs text-gray-400 italic">No funding round data available.</p>
                 )}
               </section>
+              )}
 
-              {profile?.keyFinancialMetrics && (profile.keyFinancialMetrics.grossMargin || profile.keyFinancialMetrics.ltvCac) && (
+              {(isEditing || hasContent(profile?.keyFinancialMetrics)) && (
                 <>
                   <hr className="w-full border-t border-gray-200/50" />
                   <section id="sub-financial-metrics">
@@ -1188,42 +1232,17 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
                       Key Financial Metrics
                     </h3>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                      <div className="bg-white border border-gray-200/50 rounded-lg p-3.5 group">
-                        <span className="text-[10px] font-mono font-bold text-gray-450 block">GROSS MARGIN</span>
-                        {isEditing ? (
-                          <input type="text" value={(editedKeyFinancialMetrics as any)?.grossMargin || ""} onChange={(e) => setEditedKeyFinancialMetrics((prev: any) => ({ ...prev, grossMargin: e.target.value }))} className="text-[20px] font-semibold text-gray-950 block mt-1 w-full bg-transparent border-b border-dashed border-gray-300 focus:border-black focus:outline-none font-sans" />
-                        ) : (
-                          <span className="text-[20px] font-semibold text-gray-950 block mt-1">{profile.keyFinancialMetrics.grossMargin}</span>
-                        )}
-                        {!isEditing && renderSourceIndicator("gross margin")}
-                      </div>
-                      <div className="bg-white border border-gray-200/50 rounded-lg p-3.5 group">
-                        <span className="text-[10px] font-mono font-bold text-gray-450 block">LTV/CAC</span>
-                        {isEditing ? (
-                          <input type="text" value={(editedKeyFinancialMetrics as any)?.ltvCac || ""} onChange={(e) => setEditedKeyFinancialMetrics((prev: any) => ({ ...prev, ltvCac: e.target.value }))} className="text-[20px] font-semibold text-gray-950 block mt-1 w-full bg-transparent border-b border-dashed border-gray-300 focus:border-black focus:outline-none font-sans" />
-                        ) : (
-                          <span className="text-[20px] font-semibold text-gray-950 block mt-1">{profile.keyFinancialMetrics.ltvCac}</span>
-                        )}
-                        {!isEditing && renderSourceIndicator("ltv/cac")}
-                      </div>
-                      <div className="bg-white border border-gray-200/50 rounded-lg p-3.5 group">
-                        <span className="text-[10px] font-mono font-bold text-gray-450 block">PAYBACK</span>
-                        {isEditing ? (
-                          <input type="text" value={(editedKeyFinancialMetrics as any)?.paybackPeriod || ""} onChange={(e) => setEditedKeyFinancialMetrics((prev: any) => ({ ...prev, paybackPeriod: e.target.value }))} className="text-[20px] font-semibold text-gray-950 block mt-1 w-full bg-transparent border-b border-dashed border-gray-300 focus:border-black focus:outline-none font-sans" />
-                        ) : (
-                          <span className="text-[20px] font-semibold text-gray-950 block mt-1">{profile.keyFinancialMetrics.paybackPeriod}</span>
-                        )}
-                        {!isEditing && renderSourceIndicator("payback")}
-                      </div>
-                      <div className="bg-white border border-gray-200/50 rounded-lg p-3.5 group">
-                        <span className="text-[10px] font-mono font-bold text-gray-450 block">ARR</span>
-                        {isEditing ? (
-                          <input type="text" value={(editedKeyFinancialMetrics as any)?.arr || ""} onChange={(e) => setEditedKeyFinancialMetrics((prev: any) => ({ ...prev, arr: e.target.value }))} className="text-[20px] font-semibold text-gray-950 block mt-1 w-full bg-transparent border-b border-dashed border-gray-300 focus:border-black focus:outline-none font-sans" />
-                        ) : (
-                          <span className="text-[20px] font-semibold text-gray-950 block mt-1">{profile.keyFinancialMetrics.arr}</span>
-                        )}
-                        {!isEditing && renderSourceIndicator("arr")}
-                      </div>
+                      {financialMetrics.map((metric) => (
+                        <div key={metric.key} className="bg-white border border-gray-200/50 rounded-lg p-3.5 group">
+                          <span className="text-[10px] font-mono font-bold text-gray-450 block">{metric.label}</span>
+                          {isEditing ? (
+                            <input type="text" value={(editedKeyFinancialMetrics as any)?.[metric.key] || ""} onChange={(e) => setEditedKeyFinancialMetrics((prev: any) => ({ ...prev, [metric.key]: e.target.value }))} className="text-[20px] font-semibold text-gray-950 block mt-1 w-full bg-transparent border-b border-dashed border-gray-300 focus:border-black focus:outline-none font-sans" />
+                          ) : (
+                            <span className="text-[20px] font-semibold text-gray-950 block mt-1">{(profile.keyFinancialMetrics as any)?.[metric.key]}</span>
+                          )}
+                          {!isEditing && renderSourceIndicator(metric.sourceKey)}
+                        </div>
+                      ))}
                     </div>
                   </section>
                 </>
@@ -1231,7 +1250,7 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
 
 
 
-              {profile?.revenueStatus?.text && (
+              {(isEditing || hasContent(profile?.revenueStatus?.text)) && (
                 <>
                   <hr className="w-full border-t border-gray-200/50" />
                   <section id="sub-revenue-status">
@@ -1303,8 +1322,9 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
             </div>
           )}
 
-          {activeTab === "investors" && (
+          {shownTab === "investors" && (
             <div className="space-y-8 text-left" id="tab-investors-content">
+              {(isEditing || hasContent(profile?.investorCards)) && (
               <section id="sub-investors">
                 <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
                   <Banknote className="h-3.5 w-3.5 text-blue-500" />
@@ -1339,6 +1359,7 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
                   <p className="text-xs text-gray-400 italic">No investor card data available.</p>
                 )}
               </section>
+              )}
 
               {profile?.roundByRound && profile.roundByRound.length > 0 && (
                 <>
@@ -1397,7 +1418,7 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
               )}
             </div>
           )}
-          {activeTab === "products-tech" && (
+          {shownTab === "products-tech" && (
             <div className="space-y-8 text-left" id="tab-products-tech-content">
 
               {profile?.differentiationFlags?.summarySentence && (
@@ -1613,7 +1634,7 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
                 </>
               )}
 
-              {(profile?.pricingModel || (profile?.integrationEcosystem && profile.integrationEcosystem.length > 0)) && (
+              {(isEditing || hasContent(profile?.pricingModel) || hasContent(profile?.integrationEcosystem)) && (
                 <>
                   <hr className="w-full border-t border-gray-200/50" />
                   <section id="sub-pricing-integrations">
@@ -1622,7 +1643,7 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
                       Pricing & Integrations
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {(profile?.pricingModel || isEditing) && (
+                      {(isEditing || hasContent(profile?.pricingModel)) && (
                         <div className="bg-white border border-gray-200/40 rounded-lg p-4">
                           <span className="text-[10px] font-mono font-bold text-emerald-600 block mb-1">
                             <DollarSign className="h-3 w-3 inline mr-0.5" />
@@ -1659,7 +1680,7 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
               )}
             </div>
           )}
-          {activeTab === "market" && (
+          {shownTab === "market" && (
             <div className="space-y-8 text-left" id="tab-market-content">
 
 
@@ -1760,13 +1781,15 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
                 </>
               )}
 
+                {(isEditing || marketGtmHasContent) && (
+                  <>
                 <hr className="w-full border-t border-gray-200/50" />
                 <section id="sub-gtm">
                   <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
                     <Target className="h-3.5 w-3.5 text-rose-500" />
                     Go-To-Market Strategy
                   </h3>
-                  {(profile?.gtmMotion || isEditing) && (
+                  {(isEditing || hasContent(profile?.gtmMotion)) && (
                     <div className="bg-white border border-gray-200/40 rounded-lg p-4 mb-4">
                       {isEditing ? (
                         <textarea value={editedGtmMotion} onChange={(e) => setEditedGtmMotion(e.target.value)} rows={4} className="w-full text-sm text-gray-700 leading-relaxed bg-white border border-[#e0e0d8] rounded-sm px-3 py-2 focus:border-black focus:outline-none font-sans" />
@@ -1837,11 +1860,14 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
                     </>
                   )}
                 </section>
+                  </>
+                )}
               </div>
             )}
 
-            {activeTab === "team" && (
+            {shownTab === "team" && (
             <div className="space-y-8 text-left" id="tab-team-content">
+              {(isEditing || hasContent(profile?.leadership)) && (
               <section id="sub-leadership">
                 <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
                   <Users className="h-3.5 w-3.5 text-indigo-500" />
@@ -1872,6 +1898,7 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
                   <p className="text-xs text-gray-400 italic">No leadership data available.</p>
                 )}
               </section>
+              )}
 
               {profile?.boardOfDirectors && profile.boardOfDirectors.length > 0 && (
                 <>
@@ -1925,8 +1952,9 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
 
 
 
-          {activeTab === "timeline-news" && (
+          {shownTab === "timeline-news" && (
             <div className="space-y-8 text-left" id="tab-timeline-news-content">
+              {(isEditing || timelineHasContent) && (
               <section id="sub-timeline">
                 <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-6 flex items-center gap-1.5">
                   <Calendar className="h-3.5 w-3.5 text-[#1A62A9]" />
@@ -1956,9 +1984,11 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
                   <p className="text-xs text-gray-400 italic">No timeline data available.</p>
                 )}
               </section>
+              )}
 
-              <hr className="w-full border-t border-gray-200/50" />
+              {(isEditing || (timelineHasContent && newsHasContent)) && <hr className="w-full border-t border-gray-200/50" />}
 
+              {(isEditing || newsHasContent) && (
               <section id="sub-news">
                 <h3 className="text-[11px] font-bold tracking-[0.08em] uppercase text-gray-400 mb-4 flex items-center gap-1.5">
                   <Newspaper className="h-3.5 w-3.5 text-[#1A62A9]" />
@@ -1992,9 +2022,10 @@ export default function StartupArticle({ startup, similarStartups, onBack, onDel
                   <p className="text-xs text-gray-400 italic">No news data available.</p>
                 )}
               </section>
+              )}
             </div>
           )}
-          {activeTab === "sources" && (
+          {shownTab === "sources" && (
             <div className="space-y-6 text-left" id="tab-sources-content">
               <div className="mb-4 bg-white border border-[#e0e0d8] rounded-sm p-4 text-xs text-[#1a1a1a] leading-relaxed font-sans shadow-none space-y-2">
                 <span className="font-bold uppercase tracking-wider block mb-1 text-black">Fact-Check Sources & Verification References</span>
