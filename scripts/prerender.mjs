@@ -199,6 +199,68 @@ function rebuildHead(html, newMeta) {
   return h;
 }
 
+// --- Server-rendered copy + Markdown twins -----------------------------------
+// The copy of every page is emitted twice at build time:
+//   * as real HTML inside <div id="root"> — the text to quote is then already
+//     in the first response, so a fetch without a JavaScript engine sees the
+//     copy rather than an empty container (the React app replaces #root on
+//     hydration);
+//   * as a Markdown twin at the same path with a `.md` suffix, holding the
+//     headings and the body copy and none of the navigation or the footer.
+// A content block is {h1|h2|h3, text}, {p, text} or {ul, [{label, text, href?}]};
+// renderBlocksHtml/renderBlocksMd keep the two representations in sync.
+function renderBlocksHtml(blocks) {
+  return blocks.map((b) => {
+    if (b.h1) return `      <h1>${escapeHtml(b.h1)}</h1>`;
+    if (b.h2) return `      <h2>${escapeHtml(b.h2)}</h2>`;
+    if (b.h3) return `      <h3>${escapeHtml(b.h3)}</h3>`;
+    if (b.p) return `      <p>${escapeHtml(b.p).replace(/\n\n/g, '</p>\n      <p>')}</p>`;
+    if (b.ul) {
+      return `      <ul>\n${b.ul.map((it) => {
+        const label = it.href
+          ? `<a href="${escapeHtml(it.href)}">${escapeHtml(it.label)}</a>`
+          : `<strong>${escapeHtml(it.label)}</strong>`;
+        return `        <li>${label}${it.text ? ' — ' + escapeHtml(it.text) : ''}</li>`;
+      }).join('\n')}\n      </ul>`;
+    }
+    return '';
+  }).filter(Boolean).join('\n');
+}
+
+function renderBlocksMd(blocks) {
+  return blocks.map((b) => {
+    if (b.h1) return `# ${b.h1}`;
+    if (b.h2) return `## ${b.h2}`;
+    if (b.h3) return `### ${b.h3}`;
+    if (b.p) return b.p;
+    if (b.ul) {
+      return b.ul.map((it) => {
+        const label = it.href ? `[${it.label}](${it.href})` : `**${it.label}**`;
+        return `- ${label}${it.text ? ` — ${it.text}` : ''}`;
+      }).join('\n');
+    }
+    return '';
+  }).filter(Boolean).join('\n\n');
+}
+
+// Replace the SSR marker region of a page template with this page's copy.
+function injectSsr(html, innerHtml) {
+  const block = `      <div id="ssr-content">\n${innerHtml}\n      </div>`;
+  return html.replace(/<!-- SSR:START -->[\s\S]*?<!-- SSR:END -->/, `<!-- SSR:START -->\n${block}\n      <!-- SSR:END -->`);
+}
+
+// Write the Markdown twin beside a page: '/' -> dist/.md and dist/index.md,
+// '/about' -> dist/about.md, '/startup/<id>' -> dist/startup/<id>.md, …
+function writeTwin(route, markdown) {
+  const body = markdown.endsWith('\n') ? markdown : markdown + '\n';
+  const targets = route === '/' ? ['.md', 'index.md'] : [route.replace(/^\//, '') + '.md'];
+  for (const t of targets) {
+    const full = path.join(DIST, t);
+    fs.mkdirSync(path.dirname(full), { recursive: true });
+    fs.writeFileSync(full, body);
+  }
+}
+
 let sitemapEntries = [];
 
 // ---------------------------------------------------------------------------
@@ -271,16 +333,51 @@ let sitemapEntries = [];
   ].join('\n');
   homepage = homepage.replace('</head>', `${ldBlocks}\n  </head>`);
 
-  // Same questions and answers as plain HTML for readers without JavaScript, so
-  // the schema describes content that is genuinely on the page for everyone.
-  const faqNoscript = [
+  // Same questions and answers as plain HTML inside the server-rendered copy
+  // (the SSR block in index.html), so the first response already carries them
+  // and the schema describes content that is genuinely on the page.
+  const faqSsr = [
     '    <h2>Frequently asked questions</h2>',
     ...HOME_FAQ.map(item => `    <h3>${escapeHtml(item.q)}</h3>\n    <p>${escapeHtml(item.a)}</p>`),
   ].join('\n');
-  homepage = homepage.replace('</noscript>', `${faqNoscript}\n  </noscript>`);
+  homepage = homepage.replace(
+    '      </div>\n      <!-- SSR:END -->',
+    `${faqSsr}\n      </div>\n      <!-- SSR:END -->`
+  );
 
   fs.writeFileSync(homepagePath, homepage);
   console.log(`✓ Injected homepage Organization + FAQPage schema (${HOME_FAQ.length} questions)`);
+}
+
+// ---------------------------------------------------------------------------
+// Homepage Markdown twin: at /.md and /index.md — the headings and the body
+// copy of the homepage and none of the navigation or the footer.
+// ---------------------------------------------------------------------------
+{
+  const HOME_FAQ = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src', 'home-faq.json'), 'utf-8'));
+  const RECENT_COUNT = 24;
+  const recentSorted = [...startups]
+    .filter(s => s.id && isPublicStartup(s))
+    .sort((a, b) => new Date(b.lastUpdated).getTime() - new Date(a.lastUpdated).getTime())
+    .slice(0, RECENT_COUNT);
+
+  const homeBlocks = [
+    { h1: 'StartupWiki - AI-Powered Startup Research Directory' },
+    { p: 'StartupWiki is a community-driven AI-powered research directory of global startup ventures. Explore in-depth profiles of AI, Biotech, CleanTech, FinTech, Cybersecurity, and other deep-tech startups with funding data, financial metrics, competitive analysis, and team insights.' },
+    { h2: 'Categories' },
+    { ul: RECOGNIZED_CATEGORIES.map(cat => ({ label: cat, href: `${SITE_URL}/category/${CATEGORY_SLUGS[cat]}` })) },
+    ...(recentSorted.length > 0
+      ? [{ h2: 'Recently added' }, { ul: recentSorted.map(s => ({
+          label: s.name || s.id,
+          text: (s.tagline || '').substring(0, 100),
+          href: `${SITE_URL}/startup/${encodeURIComponent(s.id)}`,
+        })) }]
+      : []),
+    { h2: 'Frequently asked questions' },
+    ...HOME_FAQ.flatMap(item => [{ h3: item.q }, { p: item.a }]),
+  ];
+  writeTwin('/', renderBlocksMd(homeBlocks));
+  console.log(`✓ Markdown twin: /.md and /index.md (${HOME_FAQ.length} FAQ questions)`);
 }
 
 // Prerender the /about page
@@ -299,9 +396,41 @@ const aboutMeta = `
     <meta name="twitter:description" content="Learn about the StartupWiki project." />
     <meta name="robots" content="index, follow" />
 `.trim();
+// Body copy mirrored from the About view in src/App.tsx — same sentences the
+// SPA renders, so the first response and the page agree on every quote.
+const ABOUT_BLOCKS = [
+  { h1: 'About StartupWiki' },
+  { h2: 'What is StartupWiki?' },
+  { p: "StartupWiki is a community-driven research directory of global startup ventures. It's a living encyclopedia that uses a multi-agent AI system to research, verify, and compile detailed profiles of private companies — from early-stage startups to growth-stage scale-ups." },
+  { p: 'Unlike traditional databases that rely on manual curation or paid API feeds, StartupWiki combines crowdsourced suggestions with automated AI-powered research to create comprehensive, fact-checked profiles that include financial analysis, competitive positioning, SWOT analysis, and editorial spotlights.' },
+  { h2: 'Use Cases' },
+  { h3: 'Investor Research' },
+  { p: 'Quickly evaluate startups with AI-generated financial models, unit economics, VC bull/bear debates, and market size analysis — all grounded in real web search data.' },
+  { h3: 'Competitive Intelligence' },
+  { p: 'Discover emerging companies across categories like AI, Biotech, CleanTech, FinTech, and more. Each profile includes competitor mappings and differentiation analysis.' },
+  { h3: 'Market Mapping' },
+  { p: 'Browse the directory by category to understand which sectors are active, which startups are hiring, and where venture capital is flowing.' },
+  { h3: 'Community Knowledge' },
+  { p: 'Anyone can suggest a startup for profiling. Submissions enter a review queue, are approved by editors, and are automatically researched and compiled into the directory.' },
+  { h2: 'How It Works' },
+  { h3: '1. Suggest a Startup' },
+  { p: 'Submit the name, industry, and optional pitch for any private startup. Your suggestion enters a moderation queue for editorial review.' },
+  { h3: '2. Editorial Approval' },
+  { p: 'Editors review the suggestion to ensure it meets the directory guidelines (private companies only, meaningful information provided).' },
+  { h3: '3. Multi-Agent Research' },
+  { p: 'Once approved, an autonomous AI pipeline fires off — SEC pre-clearance, deep web research, financial sandboxing, VC debate simulations, and editorial synthesis — all visible in real-time via live streaming.' },
+  { h3: '4. Profile Published' },
+  { p: 'The completed profile — featuring financial metrics, SWOT, competitive analysis, editorial spotlight, and sourcing — is added to the public directory for everyone to explore.' },
+  { h2: 'Technology' },
+  { p: 'StartupWiki uses a multi-agent AI system orchestrated through a Node.js/Express server. Each agent performs a specialized role: SEC pre-clearance, factual research and verification, financial modeling, VC bull/bear debate, and editorial compilation. All research is grounded in live web search results and industry benchmarks.' },
+  { p: 'The frontend is built with React, TypeScript, and Tailwind CSS. Live streaming of the generation process uses Server-Sent Events (SSE) for real-time updates.' },
+];
+
 let aboutHtml = rebuildHead(template, aboutMeta);
+aboutHtml = injectSsr(aboutHtml, renderBlocksHtml(ABOUT_BLOCKS));
 fs.writeFileSync(path.join(aboutDir, 'index.html'), aboutHtml);
-console.log('✓ Prerendered: /about');
+writeTwin('/about', renderBlocksMd(ABOUT_BLOCKS));
+console.log('✓ Prerendered: /about (+ /about.md twin)');
 
 
 // Prerender the /api-docs page
@@ -320,9 +449,50 @@ const apiDocsMeta = `
     <meta name="twitter:description" content="Free and open API for StartupWiki." />
     <meta name="robots" content="index, follow" />
 `.trim();
+// Body copy mirrored from src/components/ApiDocs.tsx — same sentences the SPA
+// renders, so the first response and the page agree on every quote.
+const APIDOCS_BLOCKS = [
+  { h1: 'StartupWiki API' },
+  { p: 'The StartupWiki API gives you programmatic access to our directory of AI-researched startup profiles. It completely free — no API key required, no sign-up, no rate limit charges. Just fetch and go.' },
+  { h2: 'Who should use this?' },
+  { h3: 'Investors & Analysts' },
+  { p: 'Pull structured data on private companies — funding rounds, financial metrics, leadership, competitive positioning — without paying for expensive databases.' },
+  { h3: 'Researchers & Journalists' },
+  { p: 'Access AI-researched startup profiles for market analysis, industry reports, or data journalism. Each profile includes sourced claims and verification badges.' },
+  { h3: 'Developers & Hobbyists' },
+  { p: 'Build apps, dashboards, or visualizations on top of our directory. The API returns clean JSON — use it however you like.' },
+  { h2: 'Endpoints' },
+  { h3: 'GET /api/startups/{id}' },
+  { p: 'Returns the full profile for a single startup, including all sections: header, theTake, financials, investors, products, market, team, timeline, news, sources, and more.' },
+  { h2: 'Rate Limits & Fair Use' },
+  { ul: [
+    { label: 'Limit', text: '60 requests per minute per IP address' },
+    { label: 'Headers', text: 'Every response includes X-RateLimit-Limit, X-RateLimit-Remaining, and X-RateLimit-Reset' },
+    { label: '429', text: 'If you exceed the rate limit, the API returns a 429 response with a Retry-After header.' },
+    { label: 'Caching', text: 'Responses are cached for 5 minutes. Data is refreshed with each site deployment. Cache-Control: public, max-age=300' },
+  ] },
+  { p: "This API runs on a free infrastructure. The rate limit protects it from abuse. If you need a higher limit for a legitimate project, reach out — we're happy to work something out." },
+  { h2: 'Usage Guidelines' },
+  { ul: [
+    { label: 'Do', text: 'Use the data for research, apps, dashboards, and analysis.' },
+    { label: 'Do', text: 'Cache responses on your end to reduce redundant requests.' },
+    { label: 'Do', text: 'You must attribute StartupWiki as the source and include a link to https://startupwiki.tech when displaying the data publicly.' },
+    { label: 'Do not', text: 'Do not scrape at high frequency — the rate limit is enforced.' },
+    { label: 'Do not', text: 'Do not re-sell the API or the data as a paid service.' },
+  ] },
+  { h2: 'Data Freshness' },
+  { p: 'Startup profiles are generated by an AI pipeline and updated when new information is available. The API reflects the state of the directory at the time of the last deployment. Startup profiles are sourced from public registries, indexed news media, and official company disclosures. AI-generated estimates are clearly labeled.' },
+  { h2: 'Need Help?' },
+  { p: 'Found a bug? Want a feature? Have questions about the data? Open an issue on our GitHub repository or reach out directly. This is a community project — contributions and feedback are welcome.' },
+  { h2: 'Disclaimer' },
+  { p: 'The content provided through this API is for informational and research purposes only. It does not constitute financial advice, investment recommendation, or solicitation. Always verify critical information independently before making any decisions.' },
+];
+
 let apiDocsHtml = rebuildHead(template, apiDocsMeta);
+apiDocsHtml = injectSsr(apiDocsHtml, renderBlocksHtml(APIDOCS_BLOCKS));
 fs.writeFileSync(path.join(apiDocsDir, 'index.html'), apiDocsHtml);
-console.log('✓ Prerendered: /api-docs');
+writeTwin('/api-docs', renderBlocksMd(APIDOCS_BLOCKS));
+console.log('✓ Prerendered: /api-docs (+ /api-docs.md twin)');
 
 // Prerender the public launch board. Launch listings are loaded client-side,
 // but this gives direct visitors and crawlers a stable page shell and metadata.
@@ -436,22 +606,21 @@ ${JSON.stringify({
 
       let htmlTemplate = rebuildHead(template, metaTags);
 
-      // Inject noscript content for blog posts with full article HTML
+      // Full article copy in the first response — no truncation, no <noscript>.
       const pubDateStr = data.publishedDate ? new Date(data.publishedDate).toISOString().split('T')[0] : '';
-      // Strip the blog post HTML to a reasonable length for noscript (first ~3000 chars)
-      const blogContentSnippet = escapeHtml(html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().substring(0, 3000));
-      const blogNoscript = `
-  <noscript>
-    <h2>${escapeHtml(data.title || slug)} — StartupWiki Blog</h2>
-    <p><em>${escapeHtml(data.description || '')}</em></p>
-    <p>Published: ${escapeHtml(pubDateStr)}</p>
-    <hr>
-    ${blogContentSnippet}
-    <hr>
-    <p><strong>Browse:</strong> <a href="${SITE_URL}/">Home</a> | <a href="${SITE_URL}/blog">All Posts</a> | <a href="${escapeHtml(canonical)}">Read full article on StartupWiki</a></p>
-  </noscript>
-`;
-      htmlTemplate = htmlTemplate.replace('<div id="root"></div>', blogNoscript + '  <div id="root"></div>');
+      const blogBlocks = [
+        { h1: `${data.title || slug} — StartupWiki Blog` },
+        ...(data.description ? [{ p: data.description }] : []),
+        ...(pubDateStr ? [{ p: `Published: ${pubDateStr}` }] : []),
+      ];
+      const blogNavHtml = `      <p><strong>Browse:</strong> <a href="${SITE_URL}/">Home</a> | <a href="${SITE_URL}/blog">All Posts</a> | <a href="${escapeHtml(canonical)}">Read full article on StartupWiki</a></p>`;
+      htmlTemplate = injectSsr(
+        htmlTemplate,
+        `${renderBlocksHtml(blogBlocks)}\n${blogNavHtml}\n      <article>\n${html}\n      </article>`
+      );
+      // Markdown twin: the headings and body copy — the raw Markdown body,
+      // no navigation and no footer.
+      writeTwin(`/blog/${slug}`, `${renderBlocksMd(blogBlocks)}\n\n${content.trim()}\n`);
 
       const outDir = path.join(DIST, 'blog', slug);
       fs.mkdirSync(outDir, { recursive: true });
@@ -499,9 +668,19 @@ ${JSON.stringify({
     <meta name="twitter:description" content="StartupWiki Blog — insights, deep dives, and updates from the team." />
   `.trim();
   let blogHtml = rebuildHead(template, blogMeta);
-  blogHtml = blogHtml.replace('</head>', blogMeta + '\n</head>');
+  const blogIndexBlocks = [
+    { h1: 'Blog' },
+    { p: 'Insights, deep dives, and updates from the StartupWiki team.' },
+    { ul: blogIndexData.map(post => ({
+        label: post.title || post.slug,
+        text: post.description || '',
+        href: `${SITE_URL}/blog/${post.slug}`,
+      })) },
+  ];
+  blogHtml = injectSsr(blogHtml, renderBlocksHtml(blogIndexBlocks));
   fs.writeFileSync(path.join(blogDir, 'index.html'), blogHtml);
-  console.log('✓ Prerendered: /blog');
+  writeTwin('/blog', renderBlocksMd(blogIndexBlocks));
+  console.log('✓ Prerendered: /blog (+ /blog.md twin)');
 
   // Generate blog-posts.json for SPA fallback
   fs.writeFileSync(path.join(DIST, 'blog-posts.json'), JSON.stringify(blogIndexData, null, 2));
@@ -580,20 +759,20 @@ ${listItems}
 
   let html = rebuildHead(template, metaTags);
 
-  // Inject noscript content for category pages
-  const catNoscript = `
-  <noscript>
-    <h2>${escapeHtml(catName)} Startups Directory</h2>
-    <p>${escapeHtml(description)}</p>
-    <p>All ${filteredStartups.length} ${escapeHtml(catName.toLowerCase())} startups: ${filteredStartups.map(s => {
-      const sname = escapeHtml(s.name || '');
-      const sslug = encodeURIComponent(s.id);
-      return `<a href="${SITE_URL}/startup/${sslug}">${sname}</a>`;
-    }).join(', ')}</p>
-    <p><a href="${escapeHtml(canonical)}">Browse all ${filteredStartups.length} ${escapeHtml(catName.toLowerCase())} startups on StartupWiki</a></p>
-  </noscript>
-`;
-  html = html.replace('<div id="root"></div>', catNoscript + '  <div id="root"></div>');
+  // Server-rendered copy + Markdown twin for the category listing.
+  const catBlocks = [
+    { h1: `${catName} Startups Directory` },
+    { p: description },
+    { h2: `All ${filteredStartups.length} ${catName.toLowerCase()} startups` },
+    { ul: filteredStartups.map(s => ({
+        label: s.name || s.id,
+        text: (s.tagline || s.elevatorPitch || '').substring(0, 100),
+        href: `${SITE_URL}/startup/${encodeURIComponent(s.id)}`,
+      })) },
+  ];
+  const catNavHtml = `      <p><a href="${escapeHtml(canonical)}">Browse all ${filteredStartups.length} ${escapeHtml(catName.toLowerCase())} startups on StartupWiki</a></p>`;
+  html = injectSsr(html, `${renderBlocksHtml(catBlocks)}\n${catNavHtml}`);
+  writeTwin(`/category/${slug}`, renderBlocksMd(catBlocks));
 
   const outDir = path.join(DIST, 'category', slug);
   fs.mkdirSync(outDir, { recursive: true });
@@ -621,13 +800,6 @@ const startupsHubCanonical = `${SITE_URL}/startups`;
 const startupsHubTitle = 'All Startups A-Z - StartupWiki Directory';
 const startupsHubDescription = `Complete A-Z directory of all ${publicStartupsSorted.length} startups on StartupWiki with AI-researched profiles, funding data and competitive analysis.`;
 
-const startupsHubListHtml = publicStartupsSorted.map(s => {
-  const sname = escapeHtml(s.name || s.id || '');
-  const sslug = encodeURIComponent(s.id);
-  const tag = s.tagline ? ' — ' + escapeHtml(s.tagline.substring(0, 100)) : '';
-  return `      <li><a href="${SITE_URL}/startup/${sslug}">${sname}</a>${tag}</li>`;
-}).join('\n');
-
 const startupsHubMeta = `
     <title>${escapeHtml(startupsHubTitle)}</title>
     <meta name="description" content="${escapeHtml(startupsHubDescription)}" />
@@ -640,19 +812,20 @@ const startupsHubMeta = `
   `.trim();
 
 let startupsHubHtml = rebuildHead(template, startupsHubMeta);
-const startupsHubNoscript = `
-  <noscript>
-    <h2>All Startups A-Z</h2>
-    <p>${escapeHtml(startupsHubDescription)}</p>
-    <ul>
-${startupsHubListHtml}
-    </ul>
-    <p><strong>Browse:</strong> <a href="${SITE_URL}/">Home</a> | <a href="${SITE_URL}/blog">Blog</a></p>
-  </noscript>
-`;
-startupsHubHtml = startupsHubHtml.replace('<div id="root"></div>', startupsHubNoscript + '  <div id="root"></div>');
+const startupsHubBlocks = [
+  { h1: 'All Startups A-Z' },
+  { p: startupsHubDescription },
+  { ul: publicStartupsSorted.map(s => ({
+      label: s.name || s.id,
+      text: (s.tagline || '').substring(0, 100),
+      href: `${SITE_URL}/startup/${encodeURIComponent(s.id)}`,
+    })) },
+];
+const startupsHubNavHtml = `      <p><strong>Browse:</strong> <a href="${SITE_URL}/">Home</a> | <a href="${SITE_URL}/blog">Blog</a></p>`;
+startupsHubHtml = injectSsr(startupsHubHtml, `${renderBlocksHtml(startupsHubBlocks)}\n${startupsHubNavHtml}`);
 fs.writeFileSync(path.join(startupsHubDir, 'index.html'), startupsHubHtml);
-console.log(`✓ Prerendered: /startups (${publicStartupsSorted.length} startups)`);
+writeTwin('/startups', renderBlocksMd(startupsHubBlocks));
+console.log(`✓ Prerendered: /startups (${publicStartupsSorted.length} startups) (+ /startups.md twin)`);
 
 for (const startup of startups) {
   const id = startup.id;
