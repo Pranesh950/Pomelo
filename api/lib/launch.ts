@@ -13,7 +13,7 @@ import os from "os";
 import crypto from "crypto";
 // Dependency-free pure module (no npm imports), so it does not drag the
 // Express bundle into the standalone function — see the note above.
-import { isBoardLaunch, rankLaunches } from "../../src/launch-ranking";
+import { isBoardLaunch, rankLaunches } from "../../src/launch-ranking.js";
 
 const LAUNCH_COLLECTION = "launches";
 const LAUNCH_BADGE_URL = "https://startupwiki.tech/badges/featured-on-startupwiki.svg";
