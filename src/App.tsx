@@ -38,13 +38,12 @@ function processStartupsList(rawList: Startup[], currentUserEmail?: string): Sta
     return true;
   });
 
-  // 1. Remove cognition and strip
+  // 1. Remove strip (cognition re-instated as public in Sept 2026)
   filtered = filtered.filter((s) => {
     const nameLower = (s.name || "").toLowerCase();
     const idLower = (s.id || "").toLowerCase();
-    const isCognition = nameLower.includes("cognition") || idLower.includes("cognition");
     const isStrip = nameLower.includes("strip") || idLower.includes("strip");
-    return !isCognition && !isStrip;
+    return !isStrip;
   });
 
   // 2. Deduplicate by id (keep first occurrence)
@@ -703,12 +702,11 @@ export default function App() {
 
     const cleanup = async () => {
       // Find unwanted entries that were created by the current user so they can be deleted safely
-      const cognitionOwned = startups.filter(s => (s.name.toLowerCase().includes("cognition") || s.id.toLowerCase().includes("cognition")) && s.createdBy === currentUser.uid);
       const stripOwned = startups.filter(s => (s.name.toLowerCase().includes("strip") || s.id.toLowerCase().includes("strip")) && s.createdBy === currentUser.uid);
       const solugenItems = startups.filter(s => s.name.toLowerCase().trim() === "solugen");
 
-      // 1. Delete Cognition & Strip(pe) created by current user
-      for (const item of [...cognitionOwned, ...stripOwned]) {
+      // 1. Delete Strip(pe) created by current user (cognition re-instated as public in Sept 2026)
+      for (const item of [...stripOwned]) {
         console.log(`[Auto Cleanup] Deleting owned unwanted database item: ${item.name} (${item.id})`);
         try {
           await deleteDoc(doc(db, "startups", item.id));

@@ -72,7 +72,8 @@ const startups = [...firestoreStartups, ...additionalLocal]
   .filter(s => {
     const n = (s.name || '').toLowerCase();
     const i = (s.id || '').toLowerCase();
-    return !n.includes('cognition') && !i.includes('cognition') && !n.includes('strip') && !i.includes('strip');
+    // cognition re-instated as public in Sept 2026
+    return !n.includes('strip') && !i.includes('strip');
   });
 
 console.log(`[Prerender] Total startups: ${startups.length} (${firestoreStartups.length} from Firestore, ${additionalLocal.length} from local JSON)`);

@@ -13,15 +13,15 @@ export const SIMILAR_COUNT = 5;
 /**
  * Public-visibility filter — MUST stay in sync with the prerender's exclusion
  * chain. Startups hidden from the public site (admin_only, or the
- * "cognition"/"strip" removals) must never be linked to, and pages for them
- * are never generated.
+ * "strip" removals) must never be linked to, and pages for them
+ * are never generated. ("cognition" was re-instated as public in Sept 2026.)
  */
 export function isPublicStartup(s) {
   if (!s || !s.id) return false;
   if (s.visibility === "admin_only") return false;
   const n = (s.name || "").toLowerCase();
   const i = (s.id || "").toLowerCase();
-  return !n.includes("cognition") && !i.includes("cognition") && !n.includes("strip") && !i.includes("strip");
+  return !n.includes("strip") && !i.includes("strip");
 }
 
 // Mirrors CATEGORY_KEYWORDS in src/App.tsx — keep both in sync.
