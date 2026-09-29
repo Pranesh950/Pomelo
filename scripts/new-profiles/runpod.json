@@ -1,0 +1,700 @@
+{
+  "id": "runpod",
+  "name": "Runpod",
+  "industry": "Cloud Infrastructure / GPU Compute",
+  "schemaVersion": 1,
+  "tagline": "Rent the GPU you need, by the second",
+  "elevatorPitch": "Runpod is a developer-first cloud for renting GPUs, built for people who want to train or run AI models without a procurement cycle. It grew from about $100M in annualised revenue in early 2025 to roughly $240M by mid-2026, serves more than a million developers, and raised $100M at a $1B valuation in June 2026 — turning down buyout offers above $500M to stay independent. The company is asset-light, renting capacity instead of owning data centres.",
+  "logoEmoji": "🖥️",
+  "websiteUrl": "https://www.runpod.io",
+  "foundedYear": "2022",
+  "location": "Mount Laurel, NJ, United States",
+  "founders": [
+    "Zhen Lu"
+  ],
+  "lastUpdated": "2026-09-29T00:00:00.000Z",
+  "profileQuality": 0.93,
+  "profile": {
+    "header": {
+      "logo": "🖥️",
+      "name": "Runpod",
+      "tagline": "Rent the GPU you need, by the second",
+      "foundedYear": "2022",
+      "hq": "Mount Laurel, NJ, United States (remote-first, with a distributed team)",
+      "employeeCount": "About 100–200 (rapidly growing; exact figure not disclosed)",
+      "website": "https://www.runpod.io",
+      "stage": "Growth-stage private — $100M round at a $1B valuation led by Summit Partners (June 2026); about $122M raised in total"
+    },
+    "theTake": "Runpod caught the AI compute crunch in exactly the right way. Instead of building data centres, it aggregates GPU capacity — from its own data-centre partners in 'Secure Cloud' and from vetted independent hosts in a cheaper 'Community Cloud' — and sells it to developers by the second. That asset-light model let it grow fast without the billions of dollars of capital that rivals like CoreWeave have spent on hardware.\n\nThe numbers show how sharp the shortage has been. Runpod's annualised revenue roughly doubled from about $120M in January 2026 to around $240M by mid-2026, and it now serves more than a million developers. Summit Partners led a $100M round at a $1B valuation in June 2026 — ten times the roughly $100M valuation from its 2024 seed round — and Runpod says it turned down buyout offers worth more than $500M to stay independent.\n\nWhat makes Runpod different from most GPU resellers is breadth. Much of the market narrowed to inference (running finished models), but Runpod wants to be the place a developer experiments, fine-tunes, trains and then scales, with ready-made templates and short on-ramps. It also rents AMD hardware alongside NVIDIA, which can be cheaper and easier to get when supply is tight.\n\nThe risk is structural. Runpod does not own the hardware underneath it, so its margins depend on a supply market it does not control, and its edge is software and developer goodwill rather than silicon. If GPUs become plentiful, the pricing power of resellers fades, and the hyperscalers and chipmakers are moving into the same space. Runpod's bet is that developer experience can be a durable moat even in a business where it does not own the factory.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "2022; launched out of the open-source AI community",
+        "verified": true
+      },
+      {
+        "label": "Valuation",
+        "value": "$1B after a $100M round led by Summit Partners (June 2026)",
+        "verified": true
+      },
+      {
+        "label": "Revenue",
+        "value": "About $120M annualised in Jan 2026, roughly $240M by mid-2026",
+        "verified": true
+      },
+      {
+        "label": "Total raised",
+        "value": "About $122M, including a $20M seed round in 2024",
+        "verified": true
+      },
+      {
+        "label": "Developers",
+        "value": "More than 1 million build on the platform",
+        "verified": true
+      },
+      {
+        "label": "Footprint",
+        "value": "30+ GPU types across 31 global regions",
+        "verified": true
+      }
+    ],
+    "about": "Runpod is a cloud platform where developers rent GPUs by the second. Instead of signing a cloud contract or buying hardware, a developer signs up, picks a GPU, and starts running containers for training, fine-tuning or serving AI models. The platform is designed to be quick: most users run their first job within an hour, there is no minimum commitment, and ready-made templates cover popular tools like ComfyUI, vLLM and Whisper.\n\nIt sells two flavours of capacity. Community Cloud aggregates spare capacity from vetted independent hosts at low prices, while Secure Cloud uses enterprise-grade data centres and carries compliance certifications such as SOC 2 and HIPAA for larger customers. Runpod also offers serverless endpoints that scale from zero and Instant Clusters that provision multi-node, multi-GPU systems in minutes for bigger training jobs.\n\nRunpod grew out of the open-source AI community rather than enterprise sales, and that shows in its design: per-second billing, no egress fees, templates for the tools hobbyists and researchers actually use, and an emphasis on not making developers fight the infrastructure. Founder and CEO Zhen Lu frames the goal as being the single place to take an idea from first test to live traffic.\n\nThe company monetises usage, including a marketplace called RunPod Hub where developers publish applications and share compute revenue. It says it turned down acquisition offers above $500M because it believes independent scale is the better path — a bet that the compute shortage lasts long enough for the software layer to become the durable advantage.",
+    "latestSignal": [
+      {
+        "headline": "Runpod raises $100M at a $1B valuation",
+        "abstract": "Summit Partners, a growth investor that rarely backs young AI firms, led the round. Runpod said it rejected buyout offers exceeding $500M. The valuation was ten times its 2024 seed round.",
+        "publisher": "The Next Web",
+        "date": "2026-06-24",
+        "url": "https://thenextweb.com/news/runpod-100m-summit-partners-1bn-valuation"
+      },
+      {
+        "headline": "Runpod doubles annualised revenue to about $240M",
+        "abstract": "The Information reported Runpod roughly doubled annualised revenue from about $120M to around $240M in five months, with more than one million developers on the platform.",
+        "publisher": "The Information (via The Next Web)",
+        "date": "2026-06",
+        "url": "https://thenextweb.com/news/runpod-100m-summit-partners-1bn-valuation"
+      },
+      {
+        "headline": "Runpod crossed $120M in annualised revenue",
+        "abstract": "Sacra estimates Runpod hit $120M in annualised revenue in January 2026, driven by usage-based GPU and serverless spend across Secure and Community Cloud.",
+        "publisher": "Sacra",
+        "date": "2026-04-19",
+        "url": "https://sacra.com/c/runpod/"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2022-2024",
+        "roundType": "Pre-seed and early funding",
+        "amount": "About $2M",
+        "leadInvestors": "AI Grant and individual investors",
+        "valuationAtRound": "Not disclosed",
+        "sourceUrl": ""
+      },
+      {
+        "date": "2024-05",
+        "roundType": "Seed",
+        "amount": "$20M",
+        "leadInvestors": "Intel Capital and Dell Technologies Capital (co-leads)",
+        "valuationAtRound": "About $100M",
+        "sourceUrl": "https://sacra.com/c/runpod/"
+      },
+      {
+        "date": "2026-06-24",
+        "roundType": "Growth round (Series A)",
+        "amount": "$100M",
+        "leadInvestors": "Summit Partners",
+        "valuationAtRound": "$1B",
+        "sourceUrl": "https://thenextweb.com/news/runpod-100m-summit-partners-1bn-valuation"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Seed",
+        "valuation": "About $100M",
+        "date": "2024-05"
+      },
+      {
+        "round": "Growth round",
+        "valuation": "$1B",
+        "date": "2026-06"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Mid-60s to high-70s percent, similar to other data-heavy infrastructure businesses",
+      "ltvCac": "Not disclosed; community-led acquisition keeps acquisition costs low",
+      "paybackPeriod": "Not disclosed",
+      "arr": "About $120M annualised (Jan 2026); roughly $240M by mid-2026"
+    },
+    "revenueStatus": {
+      "text": "Runpod's revenue is usage-based. Sacra estimates about $120M annualised revenue in January 2026, and The Information reported that figure roughly doubled to around $240M by mid-2026. The company is near breakeven, reinvesting in growth.",
+      "sourced": true,
+      "source": "https://sacra.com/c/runpod/"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Summit Partners",
+        "tier": "Tier 1",
+        "notes": "Led the $100M growth round at a $1B valuation in June 2026"
+      },
+      {
+        "investor": "Intel Capital",
+        "tier": "Tier 2",
+        "notes": "Co-led the 2024 seed round"
+      },
+      {
+        "investor": "Dell Technologies Capital",
+        "tier": "Tier 2",
+        "notes": "Co-led the 2024 seed round"
+      },
+      {
+        "investor": "AI Grant and angels",
+        "tier": "Early",
+        "notes": "Backed the company before its seed round"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Summit Partners",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Growth round"
+        ],
+        "totalEstimatedCheck": "Lead",
+        "fundStageFocus": "Growth-stage, often profitable businesses",
+        "profileUrl": "https://www.summitpartners.com/"
+      },
+      {
+        "firmName": "Intel Capital",
+        "tier": "Tier 2",
+        "roundsParticipated": [
+          "Seed"
+        ],
+        "totalEstimatedCheck": "Co-lead",
+        "fundStageFocus": "Corporate venture",
+        "profileUrl": ""
+      },
+      {
+        "firmName": "Dell Technologies Capital",
+        "tier": "Tier 2",
+        "roundsParticipated": [
+          "Seed"
+        ],
+        "totalEstimatedCheck": "Co-lead",
+        "fundStageFocus": "Corporate venture",
+        "profileUrl": ""
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Seed (May 2024)",
+        "investors": [
+          {
+            "name": "Intel Capital and Dell Technologies Capital",
+            "role": "Co-leads"
+          },
+          {
+            "name": "Nat Friedman",
+            "role": "Angel"
+          },
+          {
+            "name": "Amjad Masad",
+            "role": "Angel"
+          }
+        ]
+      },
+      {
+        "round": "Growth round (Jun 2026)",
+        "investors": [
+          {
+            "name": "Summit Partners",
+            "role": "Lead"
+          }
+        ]
+      }
+    ],
+    "notableAngels": [
+      {
+        "name": "Julien Chaumond",
+        "background": "Hugging Face co-founder and CTO; seed investor",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Nat Friedman",
+        "background": "Former GitHub CEO and prolific AI investor; seed investor",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Amjad Masad",
+        "background": "Replit co-founder and CEO; seed investor",
+        "linkedInUrl": ""
+      }
+    ],
+    "products": [
+      {
+        "name": "GPU Pods",
+        "description": "On-demand GPU instances that behave like normal cloud servers, from cheap community hardware to enterprise-grade data-centre capacity.",
+        "category": "Cloud compute",
+        "deploymentStatus": "live",
+        "longDescription": "Developers pick a GPU type, storage and network configuration, then connect over SSH, Jupyter or VS Code to run containers. Pods span Community Cloud (low-cost aggregated capacity) and Secure Cloud (compliant data-centre capacity).",
+        "keySpecs": "30+ GPU types across 31 regions; per-second billing; no minimum commitment",
+        "knownCustomers": [
+          "Individual developers, startups and enterprise ML teams"
+        ],
+        "differentiators": "Instant access instead of a procurement cycle, at prices below mainstream cloud GPU rates"
+      },
+      {
+        "name": "Serverless Endpoints",
+        "description": "Auto-scaling endpoints for AI models that scale from zero workers and charge only for compute used.",
+        "category": "Serverless inference",
+        "deploymentStatus": "live",
+        "longDescription": "Developers package model logic in a Python handler, push a container and receive REST endpoints that scale with demand. FlashBoot pre-loads popular models to keep cold starts under two seconds.",
+        "keySpecs": "Cold starts under two seconds with FlashBoot; scales from zero",
+        "differentiators": "No idle costs — a direct answer to the cost of always-on GPU instances"
+      },
+      {
+        "name": "Instant Clusters",
+        "description": "Multi-node GPU clusters with high-speed networking, deployable in minutes for distributed training.",
+        "category": "Cloud compute",
+        "deploymentStatus": "live",
+        "longDescription": "Lets customers provision clusters of up to 64 H100-class GPUs across several nodes quickly, targeting teams that need serious training capacity without a long contract.",
+        "keySpecs": "Up to 64 H100s across multiple nodes; InfiniBand networking",
+        "differentiators": "Cluster-scale capacity with the same self-serve, fast-start experience"
+      },
+      {
+        "name": "RunPod Hub",
+        "description": "A marketplace where developers publish AI applications and share in the compute revenue they generate.",
+        "category": "Marketplace",
+        "deploymentStatus": "live",
+        "longDescription": "Moves Runpod up-stack from raw infrastructure into application distribution, giving creators a reason to bring their users to the platform.",
+        "keySpecs": "Revenue sharing of up to 7% of compute spend",
+        "differentiators": "Aligns community developers with the platform's success"
+      }
+    ],
+    "pricingModel": "Usage-based, per second, with no minimum commitment and no egress fees. Community Cloud offers low-cost consumer-grade GPUs; Secure Cloud and bare-metal reservations serve enterprise workloads. Serverless endpoints bill only while models execute, and Hub creators share up to 7% of compute spend.",
+    "integrationEcosystem": [
+      "ComfyUI, vLLM, Whisper and other popular AI frameworks via templates",
+      "Jupyter, VS Code and SSH workflows",
+      "Docker containers and standard Python tooling",
+      "Model Context Protocol integrations into AI-first editors",
+      "NVIDIA and AMD GPU hardware"
+    ],
+    "techStack": [
+      {
+        "category": "Orchestration and scheduling",
+        "technologies": [
+          "GPU fleet scheduling across 31 regions",
+          "Community Cloud host network",
+          "Secure Cloud data-centre partnerships"
+        ],
+        "plainEnglishExplanation": "The software that finds available GPUs around the world and serves them to developers instantly."
+      },
+      {
+        "category": "Developer experience",
+        "technologies": [
+          "FlashBoot cold-start optimisation",
+          "Serverless autoscaling",
+          "One-click deployment templates"
+        ],
+        "plainEnglishExplanation": "The features that make starting on Runpod fast — pre-loaded models and templates mean developers do not have to configure anything."
+      },
+      {
+        "category": "Hardware",
+        "technologies": [
+          "NVIDIA GPUs",
+          "AMD GPUs",
+          "High-speed InfiniBand networking"
+        ],
+        "plainEnglishExplanation": "Runpod rents both NVIDIA and AMD chips, which helps when NVIDIA supply is tight and gives customers a cheaper option."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "FlashBoot and serverless infrastructure",
+        "description": "Pre-loading and autoscaling technology that keeps model cold starts under two seconds.",
+        "category": "Infrastructure",
+        "plainEnglishExplanation": "Tricks that make a model start responding almost immediately instead of after a long delay — important for products where users are waiting."
+      },
+      {
+        "name": "Federated GPU marketplace",
+        "description": "A network of vetted independent hosts plus direct data-centre partnerships, with scheduling that spans both.",
+        "category": "Infrastructure",
+        "plainEnglishExplanation": "Capacity assembled from many sources instead of owned data centres, which keeps costs down and speeds up expansion."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "GPU scheduling and orchestration platform",
+        "FlashBoot cold-start technology",
+        "RunPod Hub marketplace"
+      ],
+      "keyClaims": [
+        "About $240M annualised revenue by mid-2026, roughly double January's figure",
+        "More than 1 million developers",
+        "20 billion+ serverless inference requests handled"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Sub-two-second cold starts for serverless AI models",
+        "Dual NVIDIA/AMD GPU offering",
+        "Asset-light aggregated capacity model"
+      ],
+      "commerciallyPositioned": [
+        "Cheapest and fastest on-ramp to serious GPU compute",
+        "Community-led growth with high developer retention",
+        "Full training-to-inference workflow on one platform"
+      ]
+    },
+    "marketSize": {
+      "tam": "Global cloud infrastructure and AI compute — hundreds of billions of dollars annually",
+      "sam": "Rented GPU compute for AI training, fine-tuning and inference — tens of billions and growing fast",
+      "som": "About $240M annualised revenue today, with room to grow as more open-model workloads move to rented capacity"
+    },
+    "marketDrivers": [
+      "Persistent GPU shortage making on-demand compute valuable",
+      "Companies adopting open models to control costs, which needs flexible GPU capacity",
+      "AI video, agent and training workloads expanding compute demand",
+      "Preference among developers for self-serve infrastructure over enterprise contracts"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "CoreWeave",
+        "type": "direct",
+        "funding": "Public / billions raised",
+        "headcount": "Thousands",
+        "keyDifferentiator": "Owns large data centres and holds multi-billion-dollar contracts",
+        "moatSummary": "Scale and owned hardware, but far less developer-friendly and self-serve"
+      },
+      {
+        "name": "Lambda",
+        "type": "direct",
+        "funding": "Late-stage / public",
+        "headcount": "Hundreds",
+        "keyDifferentiator": "Combines hardware sales with reserved cloud capacity",
+        "moatSummary": "Strong enterprise and reserved-capacity business"
+      },
+      {
+        "name": "Vast.ai and other marketplaces",
+        "type": "direct",
+        "funding": "Venture-backed",
+        "headcount": "Small",
+        "keyDifferentiator": "Large peer-to-peer GPU marketplace with aggressive pricing",
+        "moatSummary": "Price competition, but less consistent service quality"
+      },
+      {
+        "name": "Modal and Replicate",
+        "type": "indirect",
+        "funding": "Venture-backed",
+        "headcount": "Small",
+        "keyDifferentiator": "Serverless inference optimised for developer experience",
+        "moatSummary": "Strong DX in narrow serverless workloads; Runpod spans training and inference"
+      },
+      {
+        "name": "Hyperscalers (AWS, Google, Microsoft)",
+        "type": "indirect",
+        "funding": "Public companies",
+        "headcount": "Hundreds of thousands",
+        "keyDifferentiator": "Bundled cloud relationships and consolidated billing",
+        "moatSummary": "Enormous reach, but slower and more expensive for ad-hoc GPU use"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "No owned hardware",
+        "description": "Runpod rents capacity rather than owning data centres, so margins depend on a supply market and host partners it does not control.",
+        "mitigation": "Diversified host network and data-centre partners across 31 regions; asset-light model keeps fixed costs low",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "GPU price normalisation",
+        "description": "If GPU supply catches up with demand, the pricing power of compute resellers falls and margins compress.",
+        "mitigation": "Shift differentiation to developer experience, serverless features and marketplace revenue",
+        "severity": "High",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Hyperscaler and chipmaker competition",
+        "description": "AWS, Google and Microsoft are expanding GPU offerings, and chipmakers are funding competing clouds.",
+        "mitigation": "Speed, price and simplicity for developers; dual NVIDIA/AMD supply",
+        "severity": "Medium",
+        "confidence": "High"
+      },
+      {
+        "category": "Regulatory fragmentation",
+        "description": "Differing data-residency and AI governance rules across 31 regions could fragment a single global platform.",
+        "mitigation": "Regional deployments and compliance certifications such as SOC 2 and HIPAA",
+        "severity": "Medium",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Valuation expectations",
+        "description": "A tenfold valuation jump in two years assumes the compute crunch persists and growth continues.",
+        "mitigation": "Strong retention — about 85% of developers who deploy return — and revenue already roughly doubling every six months",
+        "severity": "Medium",
+        "confidence": "Medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "Data residency and privacy rules that vary by region",
+        "EU AI Act obligations for AI infrastructure providers",
+        "Export controls on advanced GPU hardware",
+        "SOC 2 and HIPAA compliance for enterprise workloads"
+      ],
+      "oversightBodies": [
+        "US Department of Commerce (export controls)",
+        "EU regulators",
+        "Regional data protection authorities"
+      ],
+      "pendingLegislation": [
+        "Emerging AI infrastructure governance and data-residency rules in the EU and Asia"
+      ],
+      "notes": "Because Runpod operates across 31 regions it must navigate a patchwork of data-residency and AI governance rules, which is both a cost and, for sovereign AI customers, a reason to choose an independent provider."
+    },
+    "leadership": [
+      {
+        "name": "Zhen Lu",
+        "title": "Founder & CEO",
+        "initials": "ZL",
+        "background": "Founded Runpod in 2022 and led its growth from an open-source community project to a $1B cloud platform; has publicly argued the market over-focused on inference",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Michael Medici",
+        "title": "Board member (Managing Director, Summit Partners)",
+        "initials": "MM",
+        "background": "Joined Runpod's board with the June 2026 growth round",
+        "linkedInUrl": ""
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Zhen Lu",
+        "title": "CEO & Founder",
+        "affiliation": "Runpod",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "Michael Medici",
+        "title": "Board member",
+        "affiliation": "Summit Partners",
+        "isInvestorSeat": true
+      },
+      {
+        "name": "Intel Capital representative",
+        "title": "Board member",
+        "affiliation": "Intel Capital",
+        "isInvestorSeat": true
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering & Infrastructure",
+        "percentage": "About 50%"
+      },
+      {
+        "function": "Developer Relations & Community",
+        "percentage": "About 15%"
+      },
+      {
+        "function": "Go-to-Market & Enterprise Sales",
+        "percentage": "About 20%"
+      },
+      {
+        "function": "Operations, Support & Finance",
+        "percentage": "About 15%"
+      }
+    ],
+    "gtmMotion": "Community-led, self-serve growth seeded through open-source and hobbyist communities, Reddit launches and competition sponsorships, converting into usage-based revenue. Enterprise go-to-market is a growing layer, supported by compliance certifications and angel investors connected to the developer ecosystem.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Individual developers and researchers",
+        "tags": [
+          "Self-serve",
+          "Low cost",
+          "Templates"
+        ]
+      },
+      {
+        "segment": "AI startups and model builders",
+        "tags": [
+          "Training",
+          "Fine-tuning",
+          "Scale"
+        ]
+      },
+      {
+        "segment": "Enterprise ML teams",
+        "tags": [
+          "Secure Cloud",
+          "Compliance",
+          "Reserved capacity"
+        ]
+      },
+      {
+        "segment": "Open-source and creative AI communities",
+        "tags": [
+          "ComfyUI",
+          "Community",
+          "Marketplace"
+        ]
+      }
+    ],
+    "distributionChannels": [
+      "Self-serve web sign-up and API",
+      "Open-source and community ecosystem",
+      "Reddit and social launches",
+      "Developer relations, templates and competition sponsorships",
+      "Enterprise sales"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Minutes for self-serve; weeks to months for enterprise contracts",
+      "dealSizeRange": "From a few dollars a month to multimillion-dollar annual enterprise spend"
+    },
+    "knownCustomers": [
+      {
+        "name": "Deep Cogito",
+        "description": "Trained its Cogito v1 open models entirely on Runpod in 75 days with a small team",
+        "isPublic": true
+      },
+      {
+        "name": "More than 1 million developers",
+        "description": "Broad developer base across training, fine-tuning and inference workloads",
+        "isPublic": true
+      },
+      {
+        "name": "Hugging Face community",
+        "description": "Hugging Face's CTO publicly praised Runpod as one of the few firms that understands open-source developers",
+        "isPublic": true
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Summit Partners",
+        "type": "Lead investor",
+        "description": "Led the $100M growth round at a $1B valuation"
+      },
+      {
+        "partner": "Intel Capital and Dell Technologies Capital",
+        "type": "Investors",
+        "description": "Co-led the 2024 seed round"
+      },
+      {
+        "partner": "NVIDIA and AMD",
+        "type": "Hardware",
+        "description": "Runpod rents both vendors' GPUs, which helps when NVIDIA supply is tight"
+      },
+      {
+        "partner": "Data-centre and host partners",
+        "type": "Supply",
+        "description": "Secure Cloud data centres and vetted Community Cloud hosts provide capacity"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2022",
+        "event": "Founded",
+        "description": "Runpod launches as a developer-focused GPU cloud emerging from the open-source AI community",
+        "category": "Founding",
+        "sourceUrl": null
+      },
+      {
+        "date": "2024-05",
+        "event": "$20M seed round",
+        "description": "Co-led by Intel Capital and Dell Technologies Capital at a reported ~$100M valuation",
+        "category": "Funding",
+        "sourceUrl": null
+      },
+      {
+        "date": "2025-03",
+        "event": "Instant Clusters launch",
+        "description": "Opens multi-node, 16-64 GPU training clusters to self-serve customers",
+        "category": "Product",
+        "sourceUrl": null
+      },
+      {
+        "date": "2026-01",
+        "event": "$120M annualised revenue",
+        "description": "Crosses $120M ARR with 500,000+ developers on the platform",
+        "sourceUrl": "https://sacra.com/c/runpod/",
+        "category": "Revenue"
+      },
+      {
+        "date": "2026-06-24",
+        "event": "$100M at a $1B valuation",
+        "description": "Summit Partners leads a growth round; Runpod says it turned down buyout offers above $500M",
+        "sourceUrl": "https://thenextweb.com/news/runpod-100m-summit-partners-1bn-valuation",
+        "category": "Funding"
+      },
+      {
+        "date": "2026-06",
+        "event": "Revenue roughly doubles",
+        "description": "Annualised revenue reaches about $240M and developer count passes one million",
+        "sourceUrl": "https://thenextweb.com/news/runpod-100m-summit-partners-1bn-valuation",
+        "category": "Revenue"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Runpod hits $1bn valuation as the AI compute crunch bites",
+        "source": "The Next Web",
+        "date": "2026-06-24",
+        "summary": "Runpod raised $100M led by Summit Partners at a $1B valuation, a tenfold jump in under two years, and turned down buyout offers above $500M.",
+        "url": "https://thenextweb.com/news/runpod-100m-summit-partners-1bn-valuation",
+        "categories": [
+          "Funding"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "RunPod hits $120M ARR four years after launching",
+        "source": "Sacra",
+        "date": "2026-04-19",
+        "summary": "Runpod reached $120M in annualised revenue in January 2026 on usage-based GPU and serverless spend, with mid-60s to high-70s gross margins.",
+        "url": "https://sacra.com/c/runpod/",
+        "categories": [
+          "Revenue"
+        ],
+        "isUnverified": true
+      }
+    ],
+    "sources": [
+      {
+        "claim": "$100M round at a $1B valuation led by Summit Partners; rejected buyout offers above $500M; revenue doubled to ~$240M",
+        "sourceName": "The Next Web",
+        "url": "https://thenextweb.com/news/runpod-100m-summit-partners-1bn-valuation",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "$120M annualised revenue in January 2026; seed round and gross margins",
+        "sourceName": "Sacra",
+        "url": "https://sacra.com/c/runpod/",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "About $122M total raised including a $20M seed round co-led by Intel Capital and Dell Technologies Capital",
+        "sourceName": "Tracxn / Sacra",
+        "url": "https://sacra.com/c/runpod/",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      }
+    ],
+    "jobs": "https://www.runpod.io/careers"
+  },
+  "similarStartupIds": [
+    "coreweave",
+    "modal",
+    "replicate",
+    "together-ai",
+    "fal"
+  ]
+}

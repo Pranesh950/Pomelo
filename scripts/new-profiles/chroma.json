@@ -1,0 +1,610 @@
+{
+  "id": "chroma",
+  "name": "Chroma",
+  "industry": "AI Infrastructure / Databases",
+  "schemaVersion": 1,
+  "tagline": "The open-source embeddings database that became the default memory layer for AI applications",
+  "elevatorPitch": "Chroma is the open-source database built for AI's defining data type: embeddings. Launched in late 2022 from San Francisco, it became the quickest way for a developer to give an AI app memory — 'pip install chromadb' and you have vector search — and it rode that simplicity to becoming one of the most-embedded names in the RAG era. Founded by Jeff Huber and Anton Troynikov, Chroma raised an $18M seed at a $75M valuation in April 2023 led by Astasia Myers (then at Quiet Capital), and has since expanded from a local developer database into cloud infrastructure and shared 'knowledge' systems for AI agents.",
+  "logoEmoji": "🧬",
+  "websiteUrl": "https://www.trychroma.com",
+  "foundedYear": "2022",
+  "location": "San Francisco, CA, United States",
+  "founders": [
+    "Jeff Huber",
+    "Anton Troynikov"
+  ],
+  "lastUpdated": "2026-09-29T00:00:00.000Z",
+  "profileQuality": 0.85,
+  "profile": {
+    "header": {
+      "logo": "🧬",
+      "name": "Chroma",
+      "tagline": "The open-source embeddings database for AI applications",
+      "foundedYear": "2022",
+      "hq": "San Francisco, CA, United States",
+      "employeeCount": "Seed-stage team (est. small, under 30)",
+      "website": "https://www.trychroma.com",
+      "stage": "Seed ($18M at $75M valuation, April 2023)"
+    },
+    "theTake": "Chroma is the story of picking exactly the right abstraction at exactly the right moment. When ChatGPT detonated in late 2022, every developer building on LLMs hit the same problem: models don't remember anything. The fix is embeddings — vectors that let software find similar meaning instead of matching keywords — and Chroma shipped the simplest possible home for them. While enterprise vector databases (Pinecone, Weaviate, Qdrant, Milvus) courted platform teams, Chroma's pitch was a five-line Python snippet. It became the default in tutorials, the reference implementation in LangChain, and the first database many AI developers ever touched.\n\nThe money followed fast: $18M at a $75M valuation in April 2023, an unusually large seed led by Astasia Myers at Quiet Capital, in a market momentarily convinced vector databases were the picks-and-shovels of the AI gold rush. Then came the sector's reality check. As frontier models grew context windows and vector search became a feature inside Postgres, Redis, MongoDB and every cloud warehouse, 'standalone vector database' stopped being an automatic category. Chroma's answer has been to move up the stack — from local DB to cloud infrastructure to what it calls shared knowledge systems for agents: not just storing embeddings but managing what an AI system knows, retrievals, and how that knowledge is shared across agents and users.\n\nWhere Chroma genuinely stands out is distribution-through-simplicity. It is plausibly the most-installed dedicated vector store in the world by sheer developer count — exactly the kind of bottom-up footprint that turns into enterprise pipeline, as Pinecone and Supabase have both shown. The open question, four years in, is conversion: the company remains seed-stage on paper, and it must convert a huge free-user funnel into durable revenue against incumbents adding vector search for free. Its second-act bet — being the memory and knowledge layer for agents, not just a similarity-search box — is a credible answer, because agents that act autonomously need managed, permissioned, shared memory far more than chatbots ever did.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "2022 by Jeff Huber and Anton Troynikov",
+        "verified": true
+      },
+      {
+        "label": "Total raised",
+        "value": "$18M seed (April 2023)",
+        "verified": true
+      },
+      {
+        "label": "Valuation",
+        "value": "$75M at seed (April 2023)",
+        "verified": true
+      },
+      {
+        "label": "Lead investor",
+        "value": "Astasia Myers (Quiet Capital at the time; later Felicis)",
+        "verified": true
+      },
+      {
+        "label": "Core product",
+        "value": "Open-source embeddings/vector database (chromadb); Chroma Cloud",
+        "verified": true
+      },
+      {
+        "label": "Distribution",
+        "value": "Default vector store in much of the RAG tutorial ecosystem; deep LangChain/integration footprint",
+        "verified": true
+      }
+    ],
+    "about": "Chroma builds databases for AI's native data type: embeddings. An embedding is a long list of numbers that captures the meaning of a piece of text, an image or audio — items with similar meaning end up close together in vector space. Store your documents as embeddings and an AI application can retrieve whatever is semantically relevant to a user's question. That retrieval pattern (RAG — retrieval-augmented generation) became the dominant way to give LLMs private, current knowledge, and Chroma became one of its default tools.\n\nThe company was founded in San Francisco in 2022 by Jeff Huber, a second-time founder and YC alum (previously co-founder of 3D-scanning startup Standard Cyborg), and Anton Troynikov, with a background in computer vision. They launched the open-source project in late 2022, weeks before ChatGPT turned 'give the model my documents' into the most-asked question in software. Chroma's design choices — pip-installable, runnable in-process with zero infrastructure, batteries-included embeddings — made it the path of least resistance, and it spread through tutorials, courses and frameworks (LangChain, LlamaIndex) as the example database.\n\nIn April 2023 the company raised an $18M seed at a $75M valuation led by Astasia Myers (then at Quiet Capital, previously an early vector-DB investor at Redpoint), a bet on developer-first adoption in the AI infrastructure wave. Since then Chroma has expanded beyond the local database: hosted Chroma Cloud for production deployments, performance work for billion-scale retrieval, and a product thesis it summarizes as 'modern search for AI' and shared knowledge systems — managing not just vectors, but what agents know and who is allowed to know it.\n\nChroma remains open source at its core, with the company monetizing cloud hosting and, going forward, the knowledge-management layer that production agent systems increasingly need.",
+    "latestSignal": [
+      {
+        "headline": "Chroma frames the 2025-26 stack around 'context engineering'",
+        "abstract": "Founder Jeff Huber's public thesis has shifted from raw vector search to the full context problem: how agents retrieve, retain and share knowledge. Chroma positions its database and cloud as the substrate for that layer.",
+        "publisher": "AI Engineer / podcast appearances",
+        "date": "2025-09-25",
+        "url": "https://ai.engineer/speakers/jeff-huber"
+      },
+      {
+        "headline": "Vector database market consolidates; Chroma stays the developer default",
+        "abstract": "Comparison coverage in 2026 keeps Chroma in the top tier alongside Pinecone, Weaviate and Qdrant — with Chroma distinguished by open-source simplicity and developer-first adoption rather than enterprise platform breadth.",
+        "publisher": "ValueAddVC",
+        "date": "2026-06-26",
+        "url": "https://valueaddvc.com/blog/vector-databases-in-2026-pinecone-vs-weaviate-vs-chroma-which-to-pick-and-why"
+      },
+      {
+        "headline": "Founder AMA on RAG production patterns",
+        "abstract": "Huber answered community questions on production RAG, positioning Chroma against the 'vector DB is dead' narrative by emphasizing managed, shared knowledge for agent systems.",
+        "publisher": "Reddit r/Rag",
+        "date": "2025-09-25",
+        "url": "https://www.reddit.com/r/Rag/comments/1nnnobo/ama_925_with_jeff_huber_chroma_founder/"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2023-04-06",
+        "roundType": "Seed",
+        "amount": "$18M",
+        "leadInvestors": "Astasia Myers (Quiet Capital)",
+        "valuationAtRound": "$75M",
+        "sourceUrl": "https://www.businessinsider.com/vector-database-startup-chroma-raises-seed-funding-generative-artificial-intelligence-2023-4"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Seed",
+        "valuation": "$75M",
+        "date": "2023-04"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Not disclosed",
+      "ltvCac": "Not disclosed",
+      "paybackPeriod": "Not disclosed",
+      "arr": "Not disclosed"
+    },
+    "revenueStatus": {
+      "text": "Chroma does not publish revenue. The business model is open-core: the chromadb library is free (Apache-2.0), and revenue comes from Chroma Cloud — managed hosting for production deployments — plus enterprise arrangements. Tracxn still classifies Chroma as a seed-stage company as of 2026, and no later funding round has been publicly announced.",
+      "sourced": true,
+      "source": "https://tracxn.com/d/companies/chroma/___k1EtntXfl_CMdmjA7xWbN6THr5wloskfbxPmzESNxU"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Quiet Capital (Astasia Myers)",
+        "tier": "Tier 1 — lead",
+        "notes": "Led the $18M seed at $75M; Myers had previously covered the vector-DB category at Redpoint"
+      },
+      {
+        "investor": "Madrona Venture Group",
+        "tier": "Tier 2",
+        "notes": "Early participant; partner Vivek Ramaswami hosted Chroma's early public conversations on vector search"
+      },
+      {
+        "investor": "Golden Angel investors",
+        "tier": "Angel",
+        "notes": "Reported angels from the AI/data ecosystem participated in the seed"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Quiet Capital",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Seed"
+        ],
+        "totalEstimatedCheck": "Lead investor ($18M round)",
+        "fundStageFocus": "Stealthy early-stage fund; deep tech and AI",
+        "profileUrl": ""
+      },
+      {
+        "firmName": "Madrona Venture Group",
+        "tier": "Tier 2",
+        "roundsParticipated": [
+          "Seed"
+        ],
+        "totalEstimatedCheck": "Participant",
+        "fundStageFocus": "Pacific-NW early-stage, data/AI infrastructure",
+        "profileUrl": "https://www.madrona.com/"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Seed (April 2023)",
+        "investors": [
+          {
+            "name": "Quiet Capital (Astasia Myers)",
+            "role": "Lead"
+          },
+          {
+            "name": "Madrona Venture Group",
+            "role": "Participant"
+          },
+          {
+            "name": "Angel investors",
+            "role": "Participant"
+          }
+        ]
+      }
+    ],
+    "notableAngels": [
+      {
+        "name": "Reported angels from the AI/data infrastructure community",
+        "background": "Participated in the 2023 seed per funding coverage",
+        "linkedInUrl": ""
+      }
+    ],
+    "products": [
+      {
+        "name": "Chroma (chromadb)",
+        "description": "The open-source embeddings database: pip-installable, in-process by default, designed to be the simplest way to add memory to an LLM application.",
+        "category": "Open-source database",
+        "deploymentStatus": "live",
+        "longDescription": "Chroma stores documents and their embeddings and returns semantically similar results in milliseconds. Its original differentiator was zero-friction developer experience — no cluster to run, no schema ceremony — which made it the standard example in RAG tutorials and the bundled vector store in early LangChain versions. Now a full-featured vector database with filtering, metadata, and multi-modal embeddings.",
+        "keySpecs": "Python + JavaScript SDKs; in-process or client-server; metadata filtering; Apache-2.0",
+        "differentiators": "Extreme simplicity; open source; default-adjacent status in the RAG ecosystem"
+      },
+      {
+        "name": "Chroma Cloud",
+        "description": "Managed, hosted Chroma for production workloads — from prototypes to billions of embeddings.",
+        "category": "Cloud service",
+        "deploymentStatus": "live",
+        "longDescription": "The commercial surface: serverless-style hosting with the same API as the open-source library, so teams move from notebook to production without rewriting retrieval code. This is where Chroma's revenue concentrates.",
+        "keySpecs": "Managed infrastructure; scale to billions of vectors; same API as OSS"
+      },
+      {
+        "name": "Shared knowledge systems (agent memory)",
+        "description": "Chroma's second-act product direction: managing what AI agents know — retrieval, permissions, and knowledge shared across agents and users.",
+        "category": "Agent infrastructure",
+        "deploymentStatus": "in development / expanding",
+        "longDescription": "As software shifts from chatbots to autonomous agents, Chroma is extending the database into a managed knowledge layer: who wrote what, what the agent is allowed to see, how knowledge is shared and refreshed. Framed publicly by Jeff Huber as 'modern search for AI' evolving into context engineering infrastructure.",
+        "keySpecs": "Permissioned retrieval; multi-agent knowledge sharing; context management"
+      }
+    ],
+    "pricingModel": "Open source (Apache-2.0) free; Chroma Cloud usage-based (storage + queries, tiered); enterprise arrangements for larger deployments. No public price list detail disclosed in sources reviewed.",
+    "integrationEcosystem": [
+      "LangChain",
+      "LlamaIndex",
+      "OpenAI embeddings",
+      "Sentence-Transformers",
+      "Cohere",
+      "Ollama",
+      "Google Gemini embeddings",
+      "Hugging Face ecosystem"
+    ],
+    "techStack": [
+      {
+        "category": "Storage engine",
+        "technologies": [
+          "HNSW vector index",
+          "Pluggable embedding functions",
+          "SQLite-backed local persistence"
+        ],
+        "plainEnglishExplanation": "Chroma indexes vectors so 'find me things with similar meaning' returns in milliseconds, and it keeps everything in a simple local database until you need more."
+      },
+      {
+        "category": "Interfaces",
+        "technologies": [
+          "Python SDK",
+          "JavaScript/TypeScript SDK",
+          "Client-server mode"
+        ],
+        "plainEnglishExplanation": "Five lines of code to get started locally; a URL swap to move to the hosted cloud."
+      },
+      {
+        "category": "Cloud",
+        "technologies": [
+          "Managed Chroma Cloud",
+          "Serverless-style scaling"
+        ],
+        "plainEnglishExplanation": "Production hosting so teams don't run their own retrieval infrastructure."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Chroma storage/query engine",
+        "description": "Vector indexing and metadata filtering tuned for developer simplicity first, scale second.",
+        "category": "Database engine"
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "chromadb engine (open source, Apache-2.0)",
+        "Chroma Cloud control plane"
+      ],
+      "keyClaims": [
+        "Among the most-adopted dedicated vector stores by developer count",
+        "$18M seed at $75M valuation in the 2023 AI-infrastructure wave",
+        "Pivot to agent knowledge/knowledge-systems layer ongoing"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "In-process, zero-infra vector database design (developer-experience-first)",
+        "Moving from similarity search to permissioned shared knowledge for agents"
+      ],
+      "commerciallyPositioned": [
+        "Bottom-up distribution via tutorials and frameworks",
+        "Open-core conversion through Chroma Cloud"
+      ]
+    },
+    "marketSize": {
+      "tam": "Database and data-infrastructure market — ~$100B+ globally",
+      "sam": "AI retrieval infrastructure (vector search, RAG tooling, agent memory) — several billions and compounding",
+      "som": "Developer-to-midmarket teams standardizing retrieval for AI apps and agents"
+    },
+    "marketDrivers": [
+      "RAG as the default architecture for enterprise LLM apps",
+      "Agent systems needing persistent, permissioned memory",
+      "Multimodal embeddings (text, image, audio) expanding use cases",
+      "Developer-first adoption loops in AI infrastructure"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Pinecone",
+        "type": "direct",
+        "funding": "$138M+ raised (Series B 2023)",
+        "headcount": "~100-200",
+        "keyDifferentiator": "Fully managed, enterprise-grade vector platform with serverless tier",
+        "moatSummary": "First-mover brand, managed scale, enterprise logos"
+      },
+      {
+        "name": "Weaviate",
+        "type": "direct",
+        "funding": "$67M+ (Series B 2023)",
+        "headcount": "~100+",
+        "keyDifferentiator": "Open-source vector database with rich module ecosystem",
+        "moatSummary": "OSS community plus enterprise cloud"
+      },
+      {
+        "name": "Qdrant / Milvus (Zilliz)",
+        "type": "direct",
+        "funding": "$28M+ / $113M+",
+        "headcount": "~100s",
+        "keyDifferentiator": "Rust performance (Qdrant) and GPU-scale OSS (Milvus)",
+        "moatSummary": "Performance engineering and scale deployments"
+      },
+      {
+        "name": "pgvector / Postgres ecosystem",
+        "type": "indirect",
+        "funding": "OSS + cloud vendors",
+        "headcount": "N/A",
+        "keyDifferentiator": "Vector search inside the database teams already run",
+        "moatSummary": "Default-ism: good-enough vectors without a new system"
+      },
+      {
+        "name": "Cloud vendors (Vertex AI Vector Search, Azure AI Search)",
+        "type": "indirect",
+        "funding": "Platform giants",
+        "headcount": "N/A",
+        "keyDifferentiator": "Vector search bundled into cloud AI platforms",
+        "moatSummary": "Cloud agreements and bundling"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Commoditization",
+        "description": "Vector search became a checkbox feature in Postgres, Redis, MongoDB and cloud warehouses, undercutting standalone DBs.",
+        "mitigation": "Developer-experience lead, OSS trust, and moving up to agent knowledge management",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "Funding/runway",
+        "description": "Still publicly seed-stage; rivals have raised growth rounds while Chroma's next round is undisclosed.",
+        "mitigation": "Lean team; cloud revenue; the category's renewed relevance via agents",
+        "severity": "Medium",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Competition",
+        "description": "Pinecone, Weaviate, Qdrant and Zilliz compete for the same workloads with more enterprise field presence.",
+        "mitigation": "Bottom-up adoption funnel and simplicity as wedge",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "Model-layer shifts",
+        "description": "Longer context windows and agentic retrieval patterns could reduce naive embedding-store usage.",
+        "mitigation": "Positioning as the knowledge/context layer rather than a similarity-search utility",
+        "severity": "Medium",
+        "confidence": "Medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "GDPR/CCPA data-handling obligations for stored content",
+        "EU AI Act obligations flow through to customers' AI systems"
+      ],
+      "oversightBodies": [
+        "Data protection authorities in operating regions"
+      ],
+      "pendingLegislation": [
+        "Evolving rules on AI training/retrieval data provenance"
+      ],
+      "notes": "As infrastructure, Chroma inherits its customers' compliance needs; cloud hosting and permissioning features are the relevant surfaces."
+    },
+    "leadership": [
+      {
+        "name": "Jeff Huber",
+        "title": "Co-founder & CEO",
+        "initials": "JH",
+        "background": "Second-time founder; YC alum; previously co-founded Standard Cyborg (3D scanning/computer vision); prominent voice on retrieval and 'context engineering'",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Anton Troynikov",
+        "title": "Co-founder",
+        "initials": "AT",
+        "background": "Background in computer vision; co-founded Chroma in 2022",
+        "linkedInUrl": ""
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Jeff Huber",
+        "title": "Board member",
+        "affiliation": "Chroma",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "Lead investor representative",
+        "title": "Board member",
+        "affiliation": "Quiet Capital",
+        "isInvestorSeat": true
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering",
+        "percentage": "~75%"
+      },
+      {
+        "function": "Developer relations & community",
+        "percentage": "~15%"
+      },
+      {
+        "function": "Operations",
+        "percentage": "~10%"
+      }
+    ],
+    "gtmMotion": "Bottom-up developer adoption: free OSS library spreads through tutorials, frameworks and courses; teams that go to production upgrade to Chroma Cloud; the knowledge-systems/agent-memory layer is the emerging enterprise wedge.",
+    "targetCustomerSegments": [
+      {
+        "segment": "AI application developers (startups)",
+        "tags": [
+          "Self-serve",
+          "OSS",
+          "Cloud"
+        ]
+      },
+      {
+        "segment": "Enterprise teams building RAG over internal knowledge",
+        "tags": [
+          "Cloud",
+          "Permissions",
+          "Scale"
+        ]
+      },
+      {
+        "segment": "Agent platform builders",
+        "tags": [
+          "Shared knowledge",
+          "Memory"
+        ]
+      }
+    ],
+    "distributionChannels": [
+      "PyPI/npm and GitHub",
+      "Framework integrations (LangChain, LlamaIndex)",
+      "Tutorial/course ecosystem",
+      "Community (Discord), AMAs, conferences (AI Engineer)"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Self-serve for cloud; short enterprise cycles for retrieval infrastructure",
+      "dealSizeRange": "Usage-based cloud spend; custom for larger deployments"
+    },
+    "knownCustomers": [
+      {
+        "name": "Broad OSS developer adoption",
+        "description": "Tens of thousands of AI applications use chromadb as their local/prototype retrieval store (per ecosystem footprint); specific named logos not broadly published",
+        "isPublic": false
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "LangChain / LlamaIndex",
+        "type": "Framework integrations",
+        "description": "Chroma ships as a first-class vector store option in the leading RAG frameworks"
+      },
+      {
+        "partner": "Quiet Capital, Madrona",
+        "type": "Investors",
+        "description": "Seed backers (2023)"
+      },
+      {
+        "partner": "Embedding providers (OpenAI, Cohere, Google, Hugging Face, Ollama)",
+        "type": "Technology integrations",
+        "description": "Pluggable embedding functions across the major model vendors"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2022",
+        "event": "Chroma founded",
+        "description": "Jeff Huber and Anton Troynikov start Chroma in San Francisco; open-source embeddings database launches",
+        "category": "Founding",
+        "sourceUrl": null
+      },
+      {
+        "date": "2022-11",
+        "event": "Ride the RAG wave",
+        "description": "ChatGPT's launch turns retrieval-augmented generation into the default LLM pattern; Chroma's simplicity makes it the tutorial default",
+        "category": "Product",
+        "sourceUrl": null
+      },
+      {
+        "date": "2023-04-06",
+        "event": "$18M seed at $75M valuation",
+        "description": "Astasia Myers leads from Quiet Capital; one of the largest AI-infrastructure seeds of the wave",
+        "sourceUrl": "https://www.businessinsider.com/vector-database-startup-chroma-raises-seed-funding-generative-artificial-intelligence-2023-4",
+        "category": "Funding"
+      },
+      {
+        "date": "2023",
+        "event": "Framework standardization",
+        "description": "Chroma ships as a default/bundled vector store in LangChain's early versions and spreads through the RAG course ecosystem",
+        "category": "Product",
+        "sourceUrl": null
+      },
+      {
+        "date": "2024",
+        "event": "Chroma Cloud and scale work",
+        "description": "Managed cloud matures; performance targets move toward billion-scale retrieval; thesis expands to 'modern search for AI'",
+        "category": "Product",
+        "sourceUrl": null
+      },
+      {
+        "date": "2025",
+        "event": "Agent memory pivot",
+        "description": "Chroma positions as the shared-knowledge/context layer for AI agents amid 'vector DB is dead' discourse",
+        "sourceUrl": "https://ai.engineer/speakers/jeff-huber",
+        "category": "Product"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Vector database Chroma raises $18M at a $75M valuation",
+        "source": "Business Insider",
+        "date": "2023-04-06",
+        "summary": "Seed led by Astasia Myers (Quiet Capital); Chroma's technology described as key plumbing for generative AI retrieval.",
+        "url": "https://www.businessinsider.com/vector-database-startup-chroma-raises-seed-funding-generative-artificial-intelligence-2023-4",
+        "categories": [
+          "Funding"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "Pinecone vs Weaviate vs Chroma (2026): which to pick and why",
+        "source": "ValueAddVC",
+        "date": "2026-06-26",
+        "summary": "Market comparison keeps Chroma in the top tier, distinguished by open-source simplicity and developer-first adoption.",
+        "url": "https://valueaddvc.com/blog/vector-databases-in-2026-pinecone-vs-weaviate-vs-chroma-which-to-pick-and-why",
+        "categories": [
+          "Analysis"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "Chroma's Jeff Huber on vector databases and getting AI into production",
+        "source": "Madrona (Funded & Founded podcast)",
+        "date": "2023-09-05",
+        "summary": "Founding-era interview on why embeddings databases became the bottleneck for shipping AI products.",
+        "url": "https://www.madrona.com/chromas-jeff-huber-on-vector-databases-and-getting-ai-into-production/",
+        "categories": [
+          "Company"
+        ],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "$18M seed at $75M valuation, April 2023, led by Astasia Myers (Quiet Capital)",
+        "sourceName": "Business Insider",
+        "url": "https://www.businessinsider.com/vector-database-startup-chroma-raises-seed-funding-generative-artificial-intelligence-2023-4",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "Founded 2022 by Anton Troynikov and Jeff Huber; San Francisco; seed-stage classification as of 2026",
+        "sourceName": "Tracxn",
+        "url": "https://tracxn.com/d/companies/chroma/___k1EtntXfl_CMdmjA7xWbN6THr5wloskfbxPmzESNxU",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "Jeff Huber co-founder/CEO; second-time founder, YC alum, ex-Standard Cyborg; Chroma expanded from local DB into cloud infrastructure and shared knowledge systems",
+        "sourceName": "AI Engineer speaker page / Reddit AMA",
+        "url": "https://ai.engineer/speakers/jeff-huber",
+        "dateAccessed": "2026-09-29",
+        "verified": false
+      },
+      {
+        "claim": "Madrona relationship (Vivek Ramaswami) and early positioning on vector databases for production AI",
+        "sourceName": "Madrona",
+        "url": "https://www.madrona.com/chromas-jeff-huber-on-vector-databases-and-getting-ai-into-production/",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "Seed round context (announced with ~$18M; sector peers' rounds cited for comparison)",
+        "sourceName": "Sourcery (Molly O'Shea)",
+        "url": "https://www.sourcery.vc/p/sourcery-43-47",
+        "dateAccessed": "2026-09-29",
+        "verified": false
+      },
+      {
+        "claim": "2026 market positioning vs Pinecone/Weaviate/Qdrant/Zilliz",
+        "sourceName": "ValueAddVC",
+        "url": "https://valueaddvc.com/blog/vector-databases-in-2026-pinecone-vs-weaviate-vs-chroma-which-to-pick-and-why",
+        "dateAccessed": "2026-09-29",
+        "verified": false
+      }
+    ],
+    "jobs": "https://www.trychroma.com/careers"
+  },
+  "similarStartupIds": [
+    "pinecone",
+    "together-ai",
+    "modal",
+    "openai",
+    "langchain"
+  ]
+}

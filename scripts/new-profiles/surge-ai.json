@@ -1,0 +1,514 @@
+{
+  "id": "surge-ai",
+  "name": "Surge AI",
+  "industry": "AI Infrastructure / Data Labelling & Evaluation",
+  "schemaVersion": 1,
+  "tagline": "The human data behind the frontier AI models",
+  "elevatorPitch": "Surge AI supplies the human data that trains and evaluates frontier AI models: labelling, ranking and preference data, red-teaming, and expert evaluation for labs including OpenAI, Google and Anthropic. Founded in 2020 and completely bootstrapped, it crossed $1 billion in revenue in under four years with fewer than 100 people — the fastest company in history to reach that mark without venture capital — and reported $1.2 billion of 2024 revenue, more than venture-backed rival Scale AI.",
+  "logoEmoji": "📊",
+  "websiteUrl": "https://surgehq.ai",
+  "foundedYear": "2020",
+  "location": "San Francisco, CA, United States",
+  "founders": [
+    "Edwin Chen"
+  ],
+  "lastUpdated": "2026-09-27T00:00:00.000Z",
+  "profileQuality": 0.95,
+  "profile": {
+    "header": {
+      "logo": "📊",
+      "name": "Surge AI",
+      "tagline": "The human data behind the frontier AI models",
+      "foundedYear": "2020",
+      "hq": "San Francisco, CA, United States",
+      "employeeCount": "~100–130 full-time (founder cites under 100 at the $1B revenue mark)",
+      "website": "https://surgehq.ai",
+      "stage": "Bootstrapped and profitable; reportedly preparing a first outside raise of up to $1B at a $15B+ valuation (2025)"
+    },
+    "theTake": "Surge AI is the most profitable company in AI that nobody had heard of until 2025. Edwin Chen — a machine-learning engineer out of Google, Meta and Twitter — founded it in 2020 to do the unglamorous work of AI: paying and managing skilled humans to label data, rank model outputs, red-team systems and evaluate answers in expert domains. Every frontier model depends on this work; Surge just did it better and quietly took the market.\n\nThe numbers are the story. The company passed $1 billion in revenue in under four years with fewer than 100 employees, completely bootstrapped — what Lenny Rachitsky called the fastest company in history to the mark. Forbes put 2024 revenue at $1.2 billion, ahead of Scale AI's reported $870 million, and third-party estimates put 2025 revenue around $1.4 billion. No board, no venture dilution; Chen owns the company.\n\nTwo market shifts worked in Surge's favour. First, model quality stopped being about raw data volume and started being about high-quality human feedback and expert evaluation — Surge's core business. Second, in June 2025 Meta paid $14.3 billion for 49% of rival Scale AI and took its CEO, and labs that had treated Scale as neutral infrastructure suddenly needed alternatives. Surge was the obvious one.\n\nThe risks are concentration and opacity. Revenue depends on a handful of frontier labs whose internal strategies can change overnight, the workforces behind 'human data' raise well-documented labour and ethical questions, and the company reports nothing publicly — almost every number here is third-party reporting. In 2025 Reuters reported it hired advisors to raise as much as $1 billion in its first outside capital, at a reported $15B+ valuation; later reports floated figures up to $25 billion. If that round closes, it converts a bootstrapped oddity into a fully-priced AI infrastructure giant.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "2020, by Edwin Chen (ex-Google, Meta, Twitter ML)",
+        "verified": true
+      },
+      {
+        "label": "Funding",
+        "value": "$0 venture capital — fully bootstrapped and founder-owned",
+        "verified": true
+      },
+      {
+        "label": "Revenue",
+        "value": "$1.2B in 2024 (Forbes); $1B+ in under 4 years; est. ~$1.4B in 2025",
+        "verified": true
+      },
+      {
+        "label": "Headcount",
+        "value": "Under 100 employees at the $1B revenue mark; ~130 later (est.)",
+        "verified": true
+      },
+      {
+        "label": "Customers",
+        "value": "Frontier AI labs — Google, OpenAI and Anthropic among them (reported)",
+        "verified": false
+      },
+      {
+        "label": "Potential first raise",
+        "value": "Up to $1B at a reported $15B+ valuation (advisors hired July 2025)",
+        "verified": true
+      }
+    ],
+    "about": "Surge AI does the human work behind artificial intelligence. Its network of workers and domain experts labels and annotates data, ranks and compares model outputs, writes preference data for reinforcement learning from human feedback (RLHF), red-teams systems for safety failures, and evaluates model answers in specialist fields like law, medicine and coding. For the handful of companies training frontier models, this work is not optional — a model is only as good as the human feedback it learns from.\n\nThe company was founded in 2020 by Edwin Chen, who had built machine-learning systems at Google, Meta and Twitter and believed the industry's data pipelines — typically run through crowdsourced gig platforms — produced sloppy work. Surge's model is different: carefully managed, well-paid workforces and expert evaluators, run as a service. It was profitable early and never needed investors.\n\nBy 2024 the quiet approach had produced an unusual outcome: more revenue than Scale AI, the venture-backed category leader, from a fraction of the staff. When Meta bought 49% of Scale in mid-2025 and took its CEO with it, labs looking for a neutral data partner had fewer places to turn — and Surge, still independent, was suddenly one of the most strategically important companies in AI.",
+    "latestSignal": [
+      {
+        "headline": "Surge AI's Edwin Chen on AI's future and building with no VC money",
+        "abstract": "In a widely-shared interview, Chen describes hitting $1B in revenue in under four years with 60–70 people at the time, completely bootstrapped — 'the fastest company in history to $1B'.",
+        "publisher": "Lenny's Newsletter",
+        "date": "2025-12",
+        "url": "https://www.lennysnewsletter.com/p/surge-ai-edwin-chen"
+      },
+      {
+        "headline": "Scale AI's bigger rival Surge AI seeks up to $1B capital raise",
+        "abstract": "Reuters reported Surge hired advisors for its first-ever capital raise of up to $1 billion, signalling a shift from pure bootstrap to scaling against well-funded competitors.",
+        "publisher": "Reuters",
+        "date": "2025-07-01",
+        "url": "https://www.reuters.com/business/scale-ais-bigger-rival-surge-ai-seeks-up-1-billion-capital-raise-sources-say-2025-07-01/"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2025-07",
+        "roundType": "First outside round (in preparation)",
+        "amount": "Up to $1B sought (reported)",
+        "leadInvestors": "Not disclosed",
+        "valuationAtRound": "$15B+ (reported); later reports up to $25B (unverified)",
+        "sourceUrl": "https://www.reuters.com/business/scale-ais-bigger-rival-surge-ai-seeks-up-1-billion-capital-raise-sources-say-2025-07-01/"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Bootstrap (pre-2025)",
+        "valuation": "No external valuation — founder-owned",
+        "date": "2020–2025"
+      },
+      {
+        "round": "Reported first raise",
+        "valuation": "$15B+ (reported); up to $25B floated in later reports",
+        "date": "2025–2026"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Not disclosed; services-heavy model usually implies lower gross margins than software, offset by extreme headcount leverage",
+      "ltvCac": "Not disclosed — effectively no marketing spend",
+      "paybackPeriod": "Not applicable (no external sales motion disclosed)",
+      "arr": "$1.2B revenue in 2024 (Forbes); est. ~$1.4B in 2025 (third-party)"
+    },
+    "revenueStatus": {
+      "text": "$1.2B revenue in 2024 per Forbes; passed $1B in under four years per founder interviews; third-party estimates put 2025 around $1.4B. Profitable and bootstrapped.",
+      "sourced": true,
+      "source": "https://www.forbes.com/profile/edwin-chen/"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Edwin Chen",
+        "tier": "Founder / majority owner",
+        "notes": "Bootstrapped with no venture capital; ownership concentrated with the founder"
+      }
+    ],
+    "investorCards": [],
+    "roundByRound": [],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "Data labelling & annotation",
+        "description": "Large-scale, quality-controlled labelling of text, image, audio, video and code data for model training.",
+        "category": "Data services",
+        "deploymentStatus": "live",
+        "longDescription": "Managed workforces label and structure training data at scale, with multi-layer quality review instead of crowdsourced piecework. Used for pretraining corpora cleanup, supervised fine-tuning data and domain-specific datasets.",
+        "differentiators": "Quality-first workforce management rather than gig-platform crowdsourcing"
+      },
+      {
+        "name": "RLHF & preference data",
+        "description": "Human preference ranking and comparison data used to align and sharpen model behaviour.",
+        "category": "AI training",
+        "deploymentStatus": "live",
+        "longDescription": "Human evaluators compare model responses, supply preferred alternatives, and write demonstration data — the feedback loop behind reinforcement learning from human feedback that turns a raw model into a usable assistant."
+      },
+      {
+        "name": "Expert evaluation & red-teaming",
+        "description": "Specialist evaluation and adversarial testing of models by domain experts (law, medicine, coding, sciences) and safety teams.",
+        "category": "AI safety & evaluation",
+        "deploymentStatus": "live",
+        "longDescription": "Frontier labs need to know how models perform in expert domains and where they fail dangerously. Surge fields credentialed evaluators and red-teamers to grade answers and probe for safety failures — increasingly the highest-value part of the business as labs race on quality and safety."
+      }
+    ],
+    "pricingModel": "Custom enterprise contracts and managed-service engagements; priced per project, per hour or per data unit depending on the work. No self-serve product.",
+    "integrationEcosystem": [
+      "Frontier model labs' internal training pipelines",
+      "Custom data pipelines and secure delivery environments",
+      "Model evaluation harnesses"
+    ],
+    "techStack": [
+      {
+        "category": "Workforce platform",
+        "technologies": [
+          "Custom labelling and evaluation tooling",
+          "Quality-control and consensus systems"
+        ],
+        "plainEnglishExplanation": "Software for managing who does which task, checking their work against other workers, and measuring quality — the real product behind the service."
+      },
+      {
+        "category": "Security",
+        "technologies": [
+          "Secure delivery environments for pre-release model work"
+        ],
+        "plainEnglishExplanation": "Labs share unreleased models and data, so engagements run inside locked-down environments."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Managed expert workforce network",
+        "description": "Recruited, trained and quality-managed pools of workers and domain experts.",
+        "category": "Operations",
+        "plainEnglishExplanation": "A vetted, trained human network that produces reliable feedback data — hard to replicate because it is built on people and process, not just software."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Workforce management and quality-assurance platform",
+        "Evaluation rubrics and data-generation playbooks per domain"
+      ],
+      "keyClaims": [
+        "Fastest company in history to $1B revenue without venture capital (founder-stated)",
+        "More 2024 revenue than Scale AI with a fraction of the staff",
+        "Data partner to multiple frontier labs (reported)"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Quality-managed expert evaluation versus crowdsourced piecework",
+        "Red-teaming and expert-domain evaluation as first-class products"
+      ],
+      "commerciallyPositioned": [
+        "Neutral, independent data partner after Meta took a stake in Scale AI",
+        "Bootstrapped cost structure and founder control"
+      ]
+    },
+    "marketSize": {
+      "tam": "AI data services — third-party estimates put the market around $3.8B in 2024, growing toward ~$17B by 2030 (Contrary Research)",
+      "sam": "Frontier-lab data, RLHF and evaluation spend — effectively Surge's current core market",
+      "som": "Multi-billion annual revenue achievable; company already at $1B+ scale"
+    },
+    "marketDrivers": [
+      "Frontier model competition shifting from data quantity to data quality",
+      "RLHF and evaluation demand growing with every model generation",
+      "Enterprise AI adoption requiring domain-expert evaluation",
+      "Post-Meta/Scale demand for neutral data partners"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Scale AI",
+        "type": "direct",
+        "funding": "$14.3B Meta investment at $29B (June 2025)",
+        "headcount": "~1,000",
+        "keyDifferentiator": "Government and enterprise data business; now part-owned by Meta",
+        "moatSummary": "Scale and government contracts, but perceived neutrality weakened after Meta deal"
+      },
+      {
+        "name": "Mercor",
+        "type": "direct",
+        "funding": "$1B+ raised at multi-billion valuation",
+        "headcount": "~100s",
+        "keyDifferentiator": "Expert-matching marketplace for AI labs, strong with domain experts",
+        "moatSummary": "Expert network flywheel and speed"
+      },
+      {
+        "name": "Handshake / Prolific / invisible-tech networks",
+        "type": "indirect",
+        "funding": "Varies",
+        "headcount": "—",
+        "keyDifferentiator": "Crowdsourced worker marketplaces",
+        "moatSummary": "Large worker pools, lower quality control"
+      },
+      {
+        "name": "In-house lab data teams",
+        "type": "indirect",
+        "funding": "N/A",
+        "headcount": "N/A",
+        "keyDifferentiator": "Labs insourcing sensitive data work",
+        "moatSummary": "Control and secrecy"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Customer concentration",
+        "description": "Revenue depends on a small number of frontier labs whose internal strategies can change quickly.",
+        "mitigation": "Multi-lab relationships; expansion into evaluation and red-teaming",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "Opacity",
+        "description": "The company publishes almost nothing; outside numbers are third-party estimates and may be wrong.",
+        "mitigation": "None — inherent to the company's culture",
+        "severity": "Medium",
+        "confidence": "High"
+      },
+      {
+        "category": "Labour & ethics",
+        "description": "AI data workforces face scrutiny over pay, conditions and psychological exposure (e.g. content moderation harms).",
+        "mitigation": "Premium, managed workforce model; still exposed to industry-wide criticism",
+        "severity": "Medium",
+        "confidence": "High"
+      },
+      {
+        "category": "Competition",
+        "description": "Well-funded rivals (Scale with Meta's backing, Mercor) and insourcing at labs.",
+        "mitigation": "Quality reputation, independence and bootstrapped cost base",
+        "severity": "Medium",
+        "confidence": "High"
+      },
+      {
+        "category": "Technology shift",
+        "description": "If synthetic data and automated evaluation replace human feedback, the core business shrinks.",
+        "mitigation": "Human evaluation remains the anchor for frontier quality and safety; company reportedly expanding into evaluation",
+        "severity": "Medium",
+        "confidence": "Medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "EU AI Act — training-data governance and transparency duties flow down to data suppliers",
+        "US export controls on advanced AI (affects which models evaluators may handle)"
+      ],
+      "oversightBodies": [
+        "FTC (labour and consumer practices)",
+        "European Commission (AI Act)"
+      ],
+      "pendingLegislation": [
+        "State-level AI training-data provenance rules (proposed)"
+      ],
+      "notes": "As a behind-the-scenes supplier, Surge inherits compliance obligations from its lab customers rather than facing direct model regulation."
+    },
+    "leadership": [
+      {
+        "name": "Edwin Chen",
+        "title": "Founder & CEO",
+        "initials": "EC",
+        "background": "Machine-learning engineer at Google, Meta and Twitter before founding Surge in 2020; Forbes profiled him after the company crossed $1B revenue",
+        "linkedInUrl": ""
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Edwin Chen",
+        "title": "Sole known director",
+        "affiliation": "Surge AI",
+        "isInvestorSeat": false
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Operations & Workforce Management",
+        "percentage": "~60%"
+      },
+      {
+        "function": "Engineering",
+        "percentage": "~25%"
+      },
+      {
+        "function": "Sales & Client Service",
+        "percentage": "~15%"
+      }
+    ],
+    "gtmMotion": "Founder-led enterprise sales to frontier AI labs and large AI teams; no marketing spend, growth almost entirely through reputation and referral inside a very small customer universe.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Frontier AI labs",
+        "tags": [
+          "RLHF",
+          "Pretraining data",
+          "Safety evaluation"
+        ]
+      },
+      {
+        "segment": "Large AI teams at platform companies",
+        "tags": [
+          "Model quality",
+          "Domain evaluation"
+        ]
+      },
+      {
+        "segment": "Enterprise AI adopters (emerging)",
+        "tags": [
+          "Custom evaluation"
+        ]
+      }
+    ],
+    "distributionChannels": [
+      "Direct relationships with lab research and data teams",
+      "Industry reputation and founder network"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Months — enterprise-style engagements with deep security review",
+      "dealSizeRange": "Seven- to nine-figure annual contracts (implied by revenue scale)"
+    },
+    "knownCustomers": [
+      {
+        "name": "Google",
+        "description": "Reported data and evaluation customer",
+        "isPublic": false
+      },
+      {
+        "name": "OpenAI",
+        "description": "Reported customer — data work reportedly supporting ChatGPT and successors",
+        "isPublic": false
+      },
+      {
+        "name": "Anthropic",
+        "description": "Reported customer",
+        "isPublic": false
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Frontier AI labs",
+        "type": "Customer / strategic partner",
+        "description": "Long-running data and evaluation engagements with multiple labs"
+      },
+      {
+        "partner": "Global expert and worker networks",
+        "type": "Supply",
+        "description": "Managed pools of vetted annotators and credentialed domain experts"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2020",
+        "event": "Founded",
+        "description": "Edwin Chen leaves big-tech ML roles to found Surge AI",
+        "category": "Founding",
+        "sourceUrl": null
+      },
+      {
+        "date": "2024",
+        "event": "$1.2B revenue",
+        "description": "Forbes reports 2024 revenue above Scale AI's reported $870M — from a fraction of the staff, with no VC funding",
+        "sourceUrl": "https://www.forbes.com/profile/edwin-chen/",
+        "category": "Revenue"
+      },
+      {
+        "date": "2025-06",
+        "event": "Meta buys 49% of Scale AI",
+        "description": "The leading rival loses perceived neutrality; demand shifts toward independent providers like Surge",
+        "category": "Market",
+        "sourceUrl": null
+      },
+      {
+        "date": "2025-07-01",
+        "event": "First capital raise in preparation",
+        "description": "Reuters reports Surge hired advisors to raise up to $1B at a reported $15B+ valuation",
+        "sourceUrl": "https://www.reuters.com/business/scale-ais-bigger-rival-surge-ai-seeks-up-1-billion-capital-raise-sources-say-2025-07-01/",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-12",
+        "event": "Founder goes public",
+        "description": "Edwin Chen's Lenny's Newsletter interview details the bootstrapped path to $1B revenue in under four years",
+        "sourceUrl": "https://www.lennysnewsletter.com/p/surge-ai-edwin-chen",
+        "category": "Press"
+      }
+    ],
+    "news": [
+      {
+        "headline": "The fastest company in history to $1B — with no VC money",
+        "source": "Lenny's Newsletter",
+        "date": "2025-12-07",
+        "summary": "Edwin Chen describes reaching $1B revenue in under four years with fewer than 100 employees, completely bootstrapped.",
+        "url": "https://www.lennysnewsletter.com/p/surge-ai-edwin-chen",
+        "categories": [
+          "Profile"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "Surge AI quietly hit $1B without outside money",
+        "source": "Yahoo Finance / Forbes",
+        "date": "2025-07-19",
+        "summary": "Coverage of Surge's scale — data labelling for Google, OpenAI and others — as the Meta–Scale deal reshapes the market.",
+        "url": "https://finance.yahoo.com/news/surge-ai-quietly-hit-1b-150057861.html",
+        "categories": [
+          "Market"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "Surge AI seeks up to $1B in first capital raise",
+        "source": "Reuters",
+        "date": "2025-07-01",
+        "summary": "Advisors hired for a raise of up to $1 billion at a reported $15B+ valuation — the company's first outside capital after five years of bootstrap growth.",
+        "url": "https://www.reuters.com/business/scale-ais-bigger-rival-surge-ai-seeks-up-1-billion-capital-raise-sources-say-2025-07-01/",
+        "categories": [
+          "Funding"
+        ],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "$1.2B 2024 revenue; serves Google, OpenAI and others",
+        "sourceName": "Forbes",
+        "url": "https://www.forbes.com/profile/edwin-chen/",
+        "dateAccessed": "2026-09-27",
+        "verified": true
+      },
+      {
+        "claim": "$1B revenue in under 4 years with under 100 people, fully bootstrapped",
+        "sourceName": "Lenny's Newsletter",
+        "url": "https://www.lennysnewsletter.com/p/surge-ai-edwin-chen",
+        "dateAccessed": "2026-09-27",
+        "verified": true
+      },
+      {
+        "claim": "Hired advisors to raise up to $1B in first outside capital",
+        "sourceName": "Reuters",
+        "url": "https://www.reuters.com/business/scale-ais-bigger-rival-surge-ai-seeks-up-1-billion-capital-raise-sources-say-2025-07-01/",
+        "dateAccessed": "2026-09-27",
+        "verified": true
+      },
+      {
+        "claim": "2025 revenue est. ~1.4B; possible valuation $20–25B",
+        "sourceName": "Latka / Wikipedia (third-party estimates)",
+        "url": "https://getlatka.com/companies/surgehq.ai",
+        "dateAccessed": "2026-09-27",
+        "verified": false
+      },
+      {
+        "claim": "Data labelling market $3.8B (2024) → $17.1B (2030 projection)",
+        "sourceName": "Contrary Research",
+        "url": "https://research.contrary.com/company/surge-ai",
+        "dateAccessed": "2026-09-27",
+        "verified": true
+      },
+      {
+        "claim": "Surge revenue surpassed Scale AI's reported $870M in 2024",
+        "sourceName": "Equidam analysis",
+        "url": "https://www.equidam.com/ai-valuation-scale-ai-vs-surge-ai/",
+        "dateAccessed": "2026-09-27",
+        "verified": false
+      }
+    ],
+    "jobs": "https://surgehq.ai/careers"
+  },
+  "similarStartupIds": [
+    "scale-ai",
+    "mercor",
+    "anthropic",
+    "openai"
+  ]
+}

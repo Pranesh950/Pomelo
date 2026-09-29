@@ -9,7 +9,11 @@
   "websiteUrl": "https://www.convex.dev",
   "foundedYear": "2021",
   "location": "San Francisco, CA",
-  "founders": ["Jamie Turner", "Sujay Jayakar", "James Cowling"],
+  "founders": [
+    "Jamie Turner",
+    "Sujay Jayakar",
+    "James Cowling"
+  ],
   "lastUpdated": "2026-09-26T00:00:00.000Z",
   "profile": {
     "header": {
@@ -24,14 +28,46 @@
     },
     "theTake": "Convex bet that teams would trade the comfort of Postgres for a backend that keeps data consistent automatically — and for years lost that bet in every sales call. Agentic engineering flipped the conversation. When code is written by Claude or Cursor rather than a human, the argument \"learn our system and you'll love it\" stops working, but \"hallucinated field names become build errors instead of production incidents\" becomes the whole pitch. Convex was built for exactly that world: transactions are ACID, sync and caching are automatic, and its sandboxed Components give agents a unit of the system small enough to reason about completely without breaking invariants they can't see.\n\nThe commercial story is following the technical one. The team grew customers, projects, and revenue more than 10x in the nine months before November 2025, reached nearly 10,000 paying teams by April 2026, and raised $57M from Insight Partners eight months after its Series A — with dozens of companies already on Enterprise plans and European hosting live for EU data residency. Startups building on Convex have gone from hackathon teams to tens of thousands of dollars in monthly recurring revenue.\n\nThe honest risks are the ones the CEO names publicly: people ask what happens if Convex shuts down or jacks up prices once switching costs are high. The company's answers — an open-source, self-hostable edition and reaching positive cash flow so it \"controls its own destiny\" — are reasonable but unproven, and Convex still competes against the gravitational pull of Postgres, whose ecosystem every other backend tool builds on. The bet is that agents, which don't have Postgres loyalty, keep choosing whichever backend scores highest on their evals.",
     "quickStats": [
-      { "label": "Founded", "value": "2021 by ex-Dropbox engineers", "verified": true },
-      { "label": "Headquarters", "value": "San Francisco, CA", "verified": true },
-      { "label": "Total funding", "value": "$111M+ across 4 rounds", "verified": true },
-      { "label": "Latest round", "value": "$57M Series B led by Insight Partners (Aug 2026)", "verified": true },
-      { "label": "Paying teams", "value": "~10,000 (April 2026)", "verified": true },
-      { "label": "Instances running", "value": "Millions in production", "verified": true },
-      { "label": "Team size", "value": "~40-50 people", "verified": true },
-      { "label": "Core language", "value": "TypeScript end to end", "verified": true }
+      {
+        "label": "Founded",
+        "value": "2021 by ex-Dropbox engineers",
+        "verified": true
+      },
+      {
+        "label": "Headquarters",
+        "value": "San Francisco, CA",
+        "verified": true
+      },
+      {
+        "label": "Total funding",
+        "value": "$111M+ across 4 rounds",
+        "verified": true
+      },
+      {
+        "label": "Latest round",
+        "value": "$57M Series B led by Insight Partners (Aug 2026)",
+        "verified": true
+      },
+      {
+        "label": "Paying teams",
+        "value": "~10,000 (April 2026)",
+        "verified": true
+      },
+      {
+        "label": "Instances running",
+        "value": "Millions in production",
+        "verified": true
+      },
+      {
+        "label": "Team size",
+        "value": "~40-50 people",
+        "verified": true
+      },
+      {
+        "label": "Core language",
+        "value": "TypeScript end to end",
+        "verified": true
+      }
     ],
     "about": "Convex started with a frustration familiar to anyone who has built a modern web app: keeping a UI in sync with a database is a pile of hand-rolled plumbing — cache invalidation, websockets, optimistic updates, retry logic — that breaks quietly and eats weeks. Jamie Turner, Sujay Jayakar, and James Cowling, all early Dropbox engineering alumni, had lived through the hyperscale version of this problem and concluded the fix wasn't a better ORM but a different architecture: a backend where the database itself is reactive. When data changes, every affected query re-runs automatically and every subscribed client updates. No cache to invalidate, no sync layer to build.\n\nThe product today is a full backend platform rather than just a database: serverless TypeScript functions instead of hand-written API routes, scheduled jobs and crons, workflow orchestration, full-text and vector search, file storage, and real-time data sync to clients. Developers describe it as the fastest path from idea to a working full-stack app with genuinely no infrastructure code. Convex Components extend the model into prebuilt, sandboxed mini-backends — authentication, payments, AI file streaming, Rate limiting — that drop into a project behind explicit interfaces.\n\nThe company ran a different race for its first four years: win developers one at a time on developer experience. Then AI coding tools arrived and changed the buyer. Convex's 2026 positioning is explicit about this: software is now written by developers and their agents together, and both need a backend where correctness is the default. Because everything is TypeScript end to end, an agent hallucinating a field name is a compile error, not a 3am page. Components give agents a context-window-sized unit of system they can fully understand. The pitch to enterprises is the same guarantees expressed as risk reduction: data stays consistent even when nobody reads every line of code before it ships.\n\nBy 2026 the numbers backed the story up: 10x customer and revenue growth in nine months, nearly 10,000 paying teams, millions of instances in production, dozens of Enterprise customers (including Reducto, Conduit, doxy.me, Orchid, and Town), and a $57M Series B led by Insight Partners with participation from Etna Labs, Spark Capital, a16z, and Justin Kan. The company hosts an annual conference, Abstract, on craft and abstraction in the agentic era, and publishes its thinking at news.convex.dev.",
     "latestSignal": [
@@ -93,9 +129,21 @@
       }
     ],
     "valuationHistory": [
-      { "round": "Series A (2022)", "valuation": "$128M (reported by Forbes)", "date": "2022-04" },
-      { "round": "Series A extension (2025)", "valuation": "Not publicly disclosed", "date": "2025-11" },
-      { "round": "Series B (2026)", "valuation": "Not publicly disclosed", "date": "2026-08" }
+      {
+        "round": "Series A (2022)",
+        "valuation": "$128M (reported by Forbes)",
+        "date": "2022-04"
+      },
+      {
+        "round": "Series A extension (2025)",
+        "valuation": "Not publicly disclosed",
+        "date": "2025-11"
+      },
+      {
+        "round": "Series B (2026)",
+        "valuation": "Not publicly disclosed",
+        "date": "2026-08"
+      }
     ],
     "keyFinancialMetrics": {
       "grossMargin": "Not publicly disclosed",
@@ -109,18 +157,44 @@
       "source": "https://news.convex.dev/convex-raises-24m/"
     },
     "capTableSummary": [
-      { "investor": "Andreessen Horowitz", "tier": "Tier 1", "notes": "Led the 2022 Series A and returned for the 2025 extension and 2026 Series B; earliest institutional backer" },
-      { "investor": "Insight Partners", "tier": "Tier 1", "notes": "Led the $57M Series B (2026)" },
-      { "investor": "Spark Capital", "tier": "Tier 1", "notes": "Co-led the 2025 $24M round; participated in Series B" },
-      { "investor": "Etna Labs", "tier": "Tier 2", "notes": "Series B participant" },
-      { "investor": "Neo Ventures / Alumni Ventures / Upscalers", "tier": "Tier 3", "notes": "2025 extension participants" },
-      { "investor": "Angels (Adam D'Angelo, Drew Houston, Theo Browne, Justin Kan)", "tier": "Tier 2", "notes": "Notable individual investors across 2025-2026 rounds" }
+      {
+        "investor": "Andreessen Horowitz",
+        "tier": "Tier 1",
+        "notes": "Led the 2022 Series A and returned for the 2025 extension and 2026 Series B; earliest institutional backer"
+      },
+      {
+        "investor": "Insight Partners",
+        "tier": "Tier 1",
+        "notes": "Led the $57M Series B (2026)"
+      },
+      {
+        "investor": "Spark Capital",
+        "tier": "Tier 1",
+        "notes": "Co-led the 2025 $24M round; participated in Series B"
+      },
+      {
+        "investor": "Etna Labs",
+        "tier": "Tier 2",
+        "notes": "Series B participant"
+      },
+      {
+        "investor": "Neo Ventures / Alumni Ventures / Upscalers",
+        "tier": "Tier 3",
+        "notes": "2025 extension participants"
+      },
+      {
+        "investor": "Angels (Adam D'Angelo, Drew Houston, Theo Browne, Justin Kan)",
+        "tier": "Tier 2",
+        "notes": "Notable individual investors across 2025-2026 rounds"
+      }
     ],
     "investorCards": [
       {
         "firmName": "Insight Partners",
         "tier": "Tier 1",
-        "roundsParticipated": ["Series B (2026, lead)"],
+        "roundsParticipated": [
+          "Series B (2026, lead)"
+        ],
         "totalEstimatedCheck": "$57M (lead)",
         "fundStageFocus": "ScaleUp software, dev tools",
         "profileUrl": "https://www.insightpartners.com",
@@ -130,7 +204,11 @@
       {
         "firmName": "Andreessen Horowitz",
         "tier": "Tier 1",
-        "roundsParticipated": ["Series A (2022, lead)", "Series A extension (2025)", "Series B (2026)"],
+        "roundsParticipated": [
+          "Series A (2022, lead)",
+          "Series A extension (2025)",
+          "Series B (2026)"
+        ],
         "totalEstimatedCheck": "Largest cumulative institutional investor",
         "fundStageFocus": "Seed through growth, infrastructure software",
         "profileUrl": "https://a16z.com",
@@ -141,7 +219,10 @@
       {
         "firmName": "Spark Capital",
         "tier": "Tier 1",
-        "roundsParticipated": ["Series A extension (2025, co-lead)", "Series B (2026)"],
+        "roundsParticipated": [
+          "Series A extension (2025, co-lead)",
+          "Series B (2026)"
+        ],
         "totalEstimatedCheck": "Co-lead of the $24M round",
         "fundStageFocus": "Early and growth-stage technology",
         "profileUrl": "https://sparkcapital.com",
@@ -153,35 +234,84 @@
       {
         "round": "Series A (April 2022)",
         "investors": [
-          { "name": "Andreessen Horowitz", "role": "Lead" },
-          { "name": "Y Combinator / other early backers", "role": "Participants" }
+          {
+            "name": "Andreessen Horowitz",
+            "role": "Lead"
+          },
+          {
+            "name": "Y Combinator / other early backers",
+            "role": "Participants"
+          }
         ]
       },
       {
         "round": "Series A extension (November 2025)",
         "investors": [
-          { "name": "a16z", "role": "Lead" },
-          { "name": "Spark Capital", "role": "Co-lead" },
-          { "name": "Neo Ventures, Alumni Ventures, Upscalers", "role": "Participants" },
-          { "name": "Adam D'Angelo, Drew Houston, Theo Browne", "role": "Angels" }
+          {
+            "name": "a16z",
+            "role": "Lead"
+          },
+          {
+            "name": "Spark Capital",
+            "role": "Co-lead"
+          },
+          {
+            "name": "Neo Ventures, Alumni Ventures, Upscalers",
+            "role": "Participants"
+          },
+          {
+            "name": "Adam D'Angelo, Drew Houston, Theo Browne",
+            "role": "Angels"
+          }
         ]
       },
       {
         "round": "Series B (August 2026)",
         "investors": [
-          { "name": "Insight Partners", "role": "Lead" },
-          { "name": "Etna Labs", "role": "Participant" },
-          { "name": "Spark Capital", "role": "Participant" },
-          { "name": "a16z", "role": "Participant" },
-          { "name": "Justin Kan", "role": "Angel" }
+          {
+            "name": "Insight Partners",
+            "role": "Lead"
+          },
+          {
+            "name": "Etna Labs",
+            "role": "Participant"
+          },
+          {
+            "name": "Spark Capital",
+            "role": "Participant"
+          },
+          {
+            "name": "a16z",
+            "role": "Participant"
+          },
+          {
+            "name": "Justin Kan",
+            "role": "Angel"
+          }
         ]
       }
     ],
     "notableAngels": [
-      { "name": "Adam D'Angelo", "background": "Quora co-founder and CEO; early Facebook CTO", "linkedInUrl": "" },
-      { "name": "Drew Houston", "background": "Dropbox co-founder and CEO", "linkedInUrl": "" },
-      { "name": "Theo Browne", "background": "Developer-influencer and investor; ex-Twitch", "linkedInUrl": "" },
-      { "name": "Justin Kan", "background": "Twitch co-founder; serial founder and investor", "linkedInUrl": "" }
+      {
+        "name": "Adam D'Angelo",
+        "background": "Quora co-founder and CEO; early Facebook CTO",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Drew Houston",
+        "background": "Dropbox co-founder and CEO",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Theo Browne",
+        "background": "Developer-influencer and investor; ex-Twitch",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Justin Kan",
+        "background": "Twitch co-founder; serial founder and investor",
+        "linkedInUrl": ""
+      }
     ],
     "products": [
       {
@@ -191,7 +321,9 @@
         "deploymentStatus": "Generally Available",
         "longDescription": "The core of the platform: documents with relational-style relationships, ACID transactions, and automatic subscription-driven updates. Frontends subscribe to query results and stay live without websockets or cache-invalidation code.",
         "keySpecs": "ACID transactions, automatic reactive query invalidation, document model with joins",
-        "knownCustomers": ["Nearly 10,000 paying teams"],
+        "knownCustomers": [
+          "Nearly 10,000 paying teams"
+        ],
         "differentiators": "Consistency without glue code; no separate sync layer"
       },
       {
@@ -201,7 +333,9 @@
         "deploymentStatus": "Generally Available",
         "longDescription": "Backend logic lives in typed functions co-located with the schema. Queries are deterministic and cached; mutations are transactional; actions handle side effects like calling external APIs or LLMs.",
         "keySpecs": "TypeScript, deterministic queries, transactional mutations, sandboxed actions",
-        "knownCustomers": ["All Convex customers"],
+        "knownCustomers": [
+          "All Convex customers"
+        ],
         "differentiators": "End-to-end type safety makes agent-written code fail at build time, not runtime"
       },
       {
@@ -211,7 +345,9 @@
         "deploymentStatus": "Generally Available",
         "longDescription": "Each component has its own schema, functions, and data, isolated behind an interface an agent can reason about completely. The company describes a component as 'a context-window-sized unit of the system.'",
         "keySpecs": "Sandboxed isolation, own schema and API, marketplace planned",
-        "knownCustomers": ["Developers embedding auth (Better Auth), payments (RevenueCat sync), AI file streaming"],
+        "knownCustomers": [
+          "Developers embedding auth (Better Auth), payments (RevenueCat sync), AI file streaming"
+        ],
         "differentiators": "Composability without cross-boundary breakage; agent-friendly boundaries"
       },
       {
@@ -221,7 +357,9 @@
         "deploymentStatus": "Generally Available",
         "longDescription": "One-off and recurring scheduled functions, transactionally-consistent workflow orchestration with retry semantics, and hybrid text/vector search indexes directly on database tables.",
         "keySpecs": "Cron scheduling, durable workflows, hybrid full-text + vector search",
-        "knownCustomers": ["Teams building AI apps with RAG pipelines"],
+        "knownCustomers": [
+          "Teams building AI apps with RAG pipelines"
+        ],
         "differentiators": "No external queue, scheduler, or search service to integrate"
       },
       {
@@ -231,7 +369,9 @@
         "deploymentStatus": "Generally Available",
         "longDescription": "Store and serve files directly from the backend with metadata in the database; includes an AI component for streaming files to LLM providers.",
         "keySpecs": "Blob storage, metadata integration, AI file streaming component",
-        "knownCustomers": ["App builders on Convex"],
+        "knownCustomers": [
+          "App builders on Convex"
+        ],
         "differentiators": "Storage lives next to data and functions rather than in a separate cloud bucket workflow"
       },
       {
@@ -241,7 +381,13 @@
         "deploymentStatus": "Generally Available",
         "longDescription": "Business Plan at $2,500/month minimum (month-to-month) and custom Enterprise agreements with precommit discounts, SLAs, fine-grained deployment access policies, and SIEM-compatible audit logging. Includes zero-downtime migration of existing projects to dedicated deployments.",
         "keySpecs": "$2,500/month Business minimum; dedicated deployments; SSO; SLAs",
-        "knownCustomers": ["Conduit", "doxy.me", "Orchid", "Reducto", "Town"],
+        "knownCustomers": [
+          "Conduit",
+          "doxy.me",
+          "Orchid",
+          "Reducto",
+          "Town"
+        ],
         "differentiators": "Enterprise governance without leaving the serverless model"
       }
     ],
@@ -262,17 +408,31 @@
     "techStack": [
       {
         "category": "Core platform",
-        "technologies": ["Rust", "TypeScript", "Custom reactive database engine", "Treap-based data structures for subscriptions"],
+        "technologies": [
+          "Rust",
+          "TypeScript",
+          "Custom reactive database engine",
+          "Treap-based data structures for subscriptions"
+        ],
         "plainEnglishExplanation": "Convex runs its own database engine rather than reselling Postgres, tuned for instant consistency updates"
       },
       {
         "category": "Data & sync",
-        "technologies": ["ACID transactions", "Reactive query subscriptions", "Automatic caching", "Deterministic function model"],
+        "technologies": [
+          "ACID transactions",
+          "Reactive query subscriptions",
+          "Automatic caching",
+          "Deterministic function model"
+        ],
         "plainEnglishExplanation": "Data changes push themselves to every connected client without manual sync code"
       },
       {
         "category": "Delivery",
-        "technologies": ["Serverless functions", "Scale-to-zero deployments", "EU and US hosting regions"],
+        "technologies": [
+          "Serverless functions",
+          "Scale-to-zero deployments",
+          "EU and US hosting regions"
+        ],
         "plainEnglishExplanation": "Apps deploy from the CLI or Git without servers to configure"
       }
     ],
@@ -341,79 +501,323 @@
       "Enterprise appetite for consistency guarantees without dedicated DevOps"
     ],
     "competitiveMatrix": [
-      { "name": "Supabase", "type": "Direct Competitor", "funding": "$216M+", "headcount": "several hundred", "keyDifferentiator": "Postgres-based BaaS with auth/storage/realtime", "moatSummary": "Postgres familiarity and open-source community; lacks Convex's reactive consistency model" },
-      { "name": "Firebase (Google)", "type": "Direct Competitor", "funding": "Alphabet-backed", "headcount": "Large (Google)", "keyDifferentiator": "Google's mobile-first BaaS with Firestore", "moatSummary": "Massive distribution; NoSQL model and vendor lock-in concerns" },
-      { "name": "Vercel + Neon", "type": "Indirect Competitor", "funding": "$1B+ (Vercel)", "headcount": "Hundreds", "keyDifferentiator": "Frontend cloud paired with serverless Postgres", "moatSummary": "Frontend ecosystem gravity; split data/function model" },
-      { "name": "AWS Amplify / AppSync", "type": "Indirect Competitor", "funding": "Amazon", "headcount": "Huge (AWS)", "keyDifferentiator": "Hyperscaler BaaS with GraphQL subscriptions", "moatSummary": "Cloud incumbency and compliance reach; complexity remains" },
-      { "name": "PocketBase / Appwrite", "type": "Indirect Competitor", "funding": "Seed-stage / open source", "headcount": "Small", "keyDifferentiator": "Self-hostable open-source BaaS", "moatSummary": "Community goodwill; far smaller scale and enterprise readiness" }
+      {
+        "name": "Supabase",
+        "type": "direct",
+        "funding": "$216M+",
+        "headcount": "several hundred",
+        "keyDifferentiator": "Postgres-based BaaS with auth/storage/realtime",
+        "moatSummary": "Postgres familiarity and open-source community; lacks Convex's reactive consistency model"
+      },
+      {
+        "name": "Firebase (Google)",
+        "type": "direct",
+        "funding": "Alphabet-backed",
+        "headcount": "Large (Google)",
+        "keyDifferentiator": "Google's mobile-first BaaS with Firestore",
+        "moatSummary": "Massive distribution; NoSQL model and vendor lock-in concerns"
+      },
+      {
+        "name": "Vercel + Neon",
+        "type": "indirect",
+        "funding": "$1B+ (Vercel)",
+        "headcount": "Hundreds",
+        "keyDifferentiator": "Frontend cloud paired with serverless Postgres",
+        "moatSummary": "Frontend ecosystem gravity; split data/function model"
+      },
+      {
+        "name": "AWS Amplify / AppSync",
+        "type": "indirect",
+        "funding": "Amazon",
+        "headcount": "Huge (AWS)",
+        "keyDifferentiator": "Hyperscaler BaaS with GraphQL subscriptions",
+        "moatSummary": "Cloud incumbency and compliance reach; complexity remains"
+      },
+      {
+        "name": "PocketBase / Appwrite",
+        "type": "indirect",
+        "funding": "Seed-stage / open source",
+        "headcount": "Small",
+        "keyDifferentiator": "Self-hostable open-source BaaS",
+        "moatSummary": "Community goodwill; far smaller scale and enterprise readiness"
+      }
     ],
     "riskRegister": [
-      { "category": "Platform Longevity", "description": "Customers explicitly ask what happens if Convex shuts down or gets acquired — a bet-the-app decision on a 40-person startup.", "mitigation": "Open-source self-hostable edition planned; push toward positive cash flow to control its own destiny", "severity": "High", "confidence": "High" },
-      { "category": "Incumbent Gravity", "description": "Postgres loyalty remains deep; most alternative backends wrap it, and agentic choices could still favor the largest ecosystem.", "mitigation": "Agent evals as the new purchasing criterion; end-to-end TypeScript safety as differentiator", "severity": "Medium", "confidence": "Medium" },
-      { "category": "Pricing Trust", "description": "High switching costs create fear of future price exploitation.", "mitigation": "Public commitment to fair pricing and recent bill-lowering changes to egress and search pricing", "severity": "Medium", "confidence": "High" },
-      { "category": "Execution", "description": "Scaling from ~40 people to serve enterprise demand and multi-region growth strains a small team.", "mitigation": "Series B capital explicitly for hiring across engineering and go-to-market", "severity": "Medium", "confidence": "High" }
+      {
+        "category": "Platform Longevity",
+        "description": "Customers explicitly ask what happens if Convex shuts down or gets acquired — a bet-the-app decision on a 40-person startup.",
+        "mitigation": "Open-source self-hostable edition planned; push toward positive cash flow to control its own destiny",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "Incumbent Gravity",
+        "description": "Postgres loyalty remains deep; most alternative backends wrap it, and agentic choices could still favor the largest ecosystem.",
+        "mitigation": "Agent evals as the new purchasing criterion; end-to-end TypeScript safety as differentiator",
+        "severity": "Medium",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Pricing Trust",
+        "description": "High switching costs create fear of future price exploitation.",
+        "mitigation": "Public commitment to fair pricing and recent bill-lowering changes to egress and search pricing",
+        "severity": "Medium",
+        "confidence": "High"
+      },
+      {
+        "category": "Execution",
+        "description": "Scaling from ~40 people to serve enterprise demand and multi-region growth strains a small team.",
+        "mitigation": "Series B capital explicitly for hiring across engineering and go-to-market",
+        "severity": "Medium",
+        "confidence": "High"
+      }
     ],
     "regulatoryEnvironment": {
-      "relevantLaws": ["GDPR (EU data residency offered)", "SOC 2 expectations for enterprise buyers", "HIPAA-adjacent requirements for health customers"],
-      "oversightBodies": ["EU data protection authorities", "US state privacy regulators (CCPA/CPRA)"],
-      "pendingLegislation": ["Evolving EU AI Act obligations relevant to AI-built software"],
+      "relevantLaws": [
+        "GDPR (EU data residency offered)",
+        "SOC 2 expectations for enterprise buyers",
+        "HIPAA-adjacent requirements for health customers"
+      ],
+      "oversightBodies": [
+        "EU data protection authorities",
+        "US state privacy regulators (CCPA/CPRA)"
+      ],
+      "pendingLegislation": [
+        "Evolving EU AI Act obligations relevant to AI-built software"
+      ],
       "notes": "Compliance features (SSO, audit logs, compliance reports, EU hosting) arrived with the Enterprise launch; the company markets data residency and procurement support to larger organizations."
     },
     "leadership": [
-      { "name": "Jamie Turner", "title": "Co-Founder & CEO", "initials": "JT", "background": "Early Dropbox engineering; scaled backend infrastructure at Dropbox", "linkedInUrl": "" },
-      { "name": "James Cowling", "title": "Co-Founder & CTO", "initials": "JC", "background": "Dropbox infrastructure alumnus; PhD in distributed systems; runs engineering on the reactive database", "linkedInUrl": "" }
+      {
+        "name": "Jamie Turner",
+        "title": "Co-Founder & CEO",
+        "initials": "JT",
+        "background": "Early Dropbox engineering; scaled backend infrastructure at Dropbox",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "James Cowling",
+        "title": "Co-Founder & CTO",
+        "initials": "JC",
+        "background": "Dropbox infrastructure alumnus; PhD in distributed systems; runs engineering on the reactive database",
+        "linkedInUrl": ""
+      }
     ],
     "boardOfDirectors": [
-      { "name": "Jamie Turner", "title": "Co-Founder & CEO", "affiliation": "Convex", "isInvestorSeat": false },
-      { "name": "a16z board partner", "title": "Investor Director", "affiliation": "Andreessen Horowitz", "isInvestorSeat": true },
-      { "name": "Insight Partners director", "title": "Investor Director", "affiliation": "Insight Partners", "isInvestorSeat": true }
+      {
+        "name": "Jamie Turner",
+        "title": "Co-Founder & CEO",
+        "affiliation": "Convex",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "a16z board partner",
+        "title": "Investor Director",
+        "affiliation": "Andreessen Horowitz",
+        "isInvestorSeat": true
+      },
+      {
+        "name": "Insight Partners director",
+        "title": "Investor Director",
+        "affiliation": "Insight Partners",
+        "isInvestorSeat": true
+      }
     ],
     "keyHiresDepartures": {
       "notableHires": [
-        { "name": "Enterprise go-to-market leadership", "title": "GTM & Enterprise sales buildout", "date": "2026", "previousCompany": "Various" }
+        {
+          "name": "Enterprise go-to-market leadership",
+          "title": "GTM & Enterprise sales buildout",
+          "date": "2026",
+          "previousCompany": "Various"
+        }
       ],
       "notableDepartures": [
-        { "name": "Sujay Jayakar", "title": "Co-Founder & Chief Scientist", "date": "2025", "previousCompany": "Convex (now listed at Anthropic on LinkedIn)" }
+        {
+          "name": "Sujay Jayakar",
+          "title": "Co-Founder & Chief Scientist",
+          "date": "2025",
+          "previousCompany": "Convex (now listed at Anthropic on LinkedIn)"
+        }
       ]
     },
     "orgSizeByFunction": [
-      { "function": "Engineering", "percentage": "~60%" },
-      { "function": "Developer Experience & Community", "percentage": "~15%" },
-      { "function": "Go-to-Market", "percentage": "~15%" },
-      { "function": "Operations & Support", "percentage": "~10%" }
+      {
+        "function": "Engineering",
+        "percentage": "~60%"
+      },
+      {
+        "function": "Developer Experience & Community",
+        "percentage": "~15%"
+      },
+      {
+        "function": "Go-to-Market",
+        "percentage": "~15%"
+      },
+      {
+        "function": "Operations & Support",
+        "percentage": "~10%"
+      }
     ],
     "gtmMotion": "Product-led, community-driven bottom-up adoption: free tier → Starter → Pro → Enterprise. Convex invests heavily in docs, templates, YouTube content, and its Convex Explained interactive docs; developer advocacy and word of mouth drive adoption. Enterprise (launched April 2026) adds a direct-sales motion with solutions engineering and 30-minute call-to-contract demos. Agents are treated as a distribution channel — documentation is written so LLMs can read it and recommend Convex.",
     "targetCustomerSegments": [
-      { "segment": "Indie hackers and startups", "tags": ["Free tier", "Fast MVPs", "TypeScript"] },
-      { "segment": "AI-native startups", "tags": ["Agents", "LLM apps", "Real-time"] },
-      { "segment": "Growing SaaS companies", "tags": ["Pro plan", "Scaling apps", "Real-time sync"] },
-      { "segment": "Enterprises", "tags": ["Enterprise plan", "SSO", "Compliance", "Dedicated infrastructure"] }
+      {
+        "segment": "Indie hackers and startups",
+        "tags": [
+          "Free tier",
+          "Fast MVPs",
+          "TypeScript"
+        ]
+      },
+      {
+        "segment": "AI-native startups",
+        "tags": [
+          "Agents",
+          "LLM apps",
+          "Real-time"
+        ]
+      },
+      {
+        "segment": "Growing SaaS companies",
+        "tags": [
+          "Pro plan",
+          "Scaling apps",
+          "Real-time sync"
+        ]
+      },
+      {
+        "segment": "Enterprises",
+        "tags": [
+          "Enterprise plan",
+          "SSO",
+          "Compliance",
+          "Dedicated infrastructure"
+        ]
+      }
     ],
-    "distributionChannels": ["convex.dev website and docs", "Developer community (Discord, Twitter/X, YouTube)", "Template and component gallery", "Newsletter and conference (Abstract)", "Agent/LLM distribution via readable docs", "Word of mouth from startups scaling on the platform"],
-    "salesCycleSignal": { "estimatedCycleLength": "Self-serve instant; Enterprise ~2-6 weeks", "dealSizeRange": "$0 (free) to $30K+/year (Business plan $2,500/mo minimum) to custom enterprise contracts" },
+    "distributionChannels": [
+      "convex.dev website and docs",
+      "Developer community (Discord, Twitter/X, YouTube)",
+      "Template and component gallery",
+      "Newsletter and conference (Abstract)",
+      "Agent/LLM distribution via readable docs",
+      "Word of mouth from startups scaling on the platform"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Self-serve instant; Enterprise ~2-6 weeks",
+      "dealSizeRange": "$0 (free) to $30K+/year (Business plan $2,500/mo minimum) to custom enterprise contracts"
+    },
     "knownCustomers": [
-      { "name": "Reducto", "description": "Document-parsing AI startup; founder cites simplified state management for humans and agents", "isPublic": true },
-      { "name": "Conduit", "description": "Enterprise-plan customer", "isPublic": true },
-      { "name": "doxy.me", "description": "Telehealth platform on Convex Enterprise", "isPublic": true },
-      { "name": "Orchid", "description": "Enterprise-plan customer", "isPublic": true },
-      { "name": "Town", "description": "Enterprise-plan customer", "isPublic": true }
+      {
+        "name": "Reducto",
+        "description": "Document-parsing AI startup; founder cites simplified state management for humans and agents",
+        "isPublic": true
+      },
+      {
+        "name": "Conduit",
+        "description": "Enterprise-plan customer",
+        "isPublic": true
+      },
+      {
+        "name": "doxy.me",
+        "description": "Telehealth platform on Convex Enterprise",
+        "isPublic": true
+      },
+      {
+        "name": "Orchid",
+        "description": "Enterprise-plan customer",
+        "isPublic": true
+      },
+      {
+        "name": "Town",
+        "description": "Enterprise-plan customer",
+        "isPublic": true
+      }
     ],
     "partnershipEcosystem": [
-      { "partner": "Andreessen Horowitz (a16z)", "type": "Investor / Strategic", "description": "Lead Series A investor; strategic alignment around agentic software infrastructure" },
-      { "partner": "Insight Partners", "type": "Investor", "description": "Led $57M Series B with ScaleUp operational support" },
-      { "partner": "OpenAI / Anthropic / LLM providers", "type": "Ecosystem", "description": "Agent integrations and AI SDK patterns; Convex components stream files to LLM providers" },
-      { "partner": "Vercel", "type": "Ecosystem", "description": "Popular deployment pairing for Next.js + Convex stacks" },
-      { "partner": "Better Auth / Clerk / Resend", "type": "Component & Integration Partners", "description": "Auth and email building blocks consumed via Convex Components" }
+      {
+        "partner": "Andreessen Horowitz (a16z)",
+        "type": "Investor / Strategic",
+        "description": "Lead Series A investor; strategic alignment around agentic software infrastructure"
+      },
+      {
+        "partner": "Insight Partners",
+        "type": "Investor",
+        "description": "Led $57M Series B with ScaleUp operational support"
+      },
+      {
+        "partner": "OpenAI / Anthropic / LLM providers",
+        "type": "Ecosystem",
+        "description": "Agent integrations and AI SDK patterns; Convex components stream files to LLM providers"
+      },
+      {
+        "partner": "Vercel",
+        "type": "Ecosystem",
+        "description": "Popular deployment pairing for Next.js + Convex stacks"
+      },
+      {
+        "partner": "Better Auth / Clerk / Resend",
+        "type": "Component & Integration Partners",
+        "description": "Auth and email building blocks consumed via Convex Components"
+      }
     ],
     "timeline": [
-      { "date": "2021", "event": "Founded", "description": "Jamie Turner, Sujay Jayakar, and James Cowling start Convex after years building Dropbox's sync infrastructure", "sourceUrl": "", "category": "Founding" },
-      { "date": "2022-04", "event": "Series A", "description": "$26M led by Andreessen Horowitz at a reported $128M valuation", "sourceUrl": "https://www.forbes.com/sites/kenrickcai/2022/04/27/convex-series-a-26-million-developers-dump-databases/", "category": "Funding" },
-      { "date": "2022-12", "event": "Self-serve plans launch", "description": "Free, Starter, and Pro plans launched December 2022; pricing held nearly unchanged for 3+ years", "sourceUrl": "https://news.convex.dev/enterprise-launch/", "category": "Product" },
-      { "date": "2024-2025", "event": "Open source push", "description": "Convex open-sources its backend; community growth accelerates among indie developers and AI app builders", "sourceUrl": "", "category": "Product" },
-      { "date": "2025-11-12", "event": "$24M extension", "description": "a16z-led, Spark co-led round after 10x revenue/customer growth in nine months", "sourceUrl": "https://news.convex.dev/convex-raises-24m/", "category": "Funding" },
-      { "date": "2026-04-02", "event": "Enterprise launch", "description": "Dedicated deployments, SSO, audit logging; nearly 10,000 paying teams announced", "sourceUrl": "https://news.convex.dev/enterprise-launch/", "category": "Product" },
-      { "date": "2026-08-04", "event": "$57M Series B", "description": "Insight Partners leads; total funding $111M+; millions of instances in production", "sourceUrl": "https://news.convex.dev/convex-raises-57m/", "category": "Funding" },
-      { "date": "2026-09", "event": "Abstract conference", "description": "One-day SF conference on craft and abstraction in the agentic era", "sourceUrl": "https://news.convex.dev/convex-raises-57m/", "category": "Community" }
+      {
+        "date": "2021",
+        "event": "Founded",
+        "description": "Jamie Turner, Sujay Jayakar, and James Cowling start Convex after years building Dropbox's sync infrastructure",
+        "sourceUrl": "",
+        "category": "Founding"
+      },
+      {
+        "date": "2022-04",
+        "event": "Series A",
+        "description": "$26M led by Andreessen Horowitz at a reported $128M valuation",
+        "sourceUrl": "https://www.forbes.com/sites/kenrickcai/2022/04/27/convex-series-a-26-million-developers-dump-databases/",
+        "category": "Funding"
+      },
+      {
+        "date": "2022-12",
+        "event": "Self-serve plans launch",
+        "description": "Free, Starter, and Pro plans launched December 2022; pricing held nearly unchanged for 3+ years",
+        "sourceUrl": "https://news.convex.dev/enterprise-launch/",
+        "category": "Product"
+      },
+      {
+        "date": "2024",
+        "event": "Open source push",
+        "description": "Convex open-sources its backend; community growth accelerates among indie developers and AI app builders",
+        "sourceUrl": "",
+        "category": "Product"
+      },
+      {
+        "date": "2025-11-12",
+        "event": "$24M extension",
+        "description": "a16z-led, Spark co-led round after 10x revenue/customer growth in nine months",
+        "sourceUrl": "https://news.convex.dev/convex-raises-24m/",
+        "category": "Funding"
+      },
+      {
+        "date": "2026-04-02",
+        "event": "Enterprise launch",
+        "description": "Dedicated deployments, SSO, audit logging; nearly 10,000 paying teams announced",
+        "sourceUrl": "https://news.convex.dev/enterprise-launch/",
+        "category": "Product"
+      },
+      {
+        "date": "2026-08-04",
+        "event": "$57M Series B",
+        "description": "Insight Partners leads; total funding $111M+; millions of instances in production",
+        "sourceUrl": "https://news.convex.dev/convex-raises-57m/",
+        "category": "Funding"
+      },
+      {
+        "date": "2026-09",
+        "event": "Abstract conference",
+        "description": "One-day SF conference on craft and abstraction in the agentic era",
+        "sourceUrl": "https://news.convex.dev/convex-raises-57m/",
+        "category": "Community"
+      }
     ],
     "news": [
       {
@@ -422,7 +826,9 @@
         "date": "2026-08-04",
         "summary": "Total funding reaches $111M+ as the company doubles down on being the backend for agent-written software.",
         "url": "https://news.convex.dev/convex-raises-57m/",
-        "categories": ["Funding"],
+        "categories": [
+          "Funding"
+        ],
         "isUnverified": false
       },
       {
@@ -431,7 +837,9 @@
         "date": "2026-04-02",
         "summary": "Business ($2,500/mo) and Enterprise tiers add SSO, audit logs, SLAs, and compliance reports for migrating bigger companies.",
         "url": "https://news.convex.dev/enterprise-launch/",
-        "categories": ["Product"],
+        "categories": [
+          "Product"
+        ],
         "isUnverified": false
       },
       {
@@ -440,19 +848,64 @@
         "date": "2025-11-12",
         "summary": "a16z and Spark Capital co-lead a round after 10x growth in nine months; roadmap includes open-source self-hosting, OLAP, and local-first sync.",
         "url": "https://news.convex.dev/convex-raises-24m/",
-        "categories": ["Funding"],
+        "categories": [
+          "Funding"
+        ],
         "isUnverified": false
       }
     ],
     "sources": [
-      { "claim": "$57M Series B led by Insight Partners; totals $111M+", "sourceName": "Convex News", "url": "https://news.convex.dev/convex-raises-57m/", "dateAccessed": "2026-09-26", "verified": true },
-      { "claim": "$24M round led by a16z, co-led by Spark; 10x growth in 9 months", "sourceName": "Convex News", "url": "https://news.convex.dev/convex-raises-24m/", "dateAccessed": "2026-09-26", "verified": true },
-      { "claim": "~10,000 paying teams; Enterprise plans; Business $2,500/mo", "sourceName": "Convex News", "url": "https://news.convex.dev/enterprise-launch/", "dateAccessed": "2026-09-26", "verified": true },
-      { "claim": "$26M Series A (2022) at $128M valuation", "sourceName": "Forbes / Komo directory", "url": "https://www.forbes.com/sites/kenrickcai/2022/04/27/convex-series-a-26-million-developers-dump-databases/", "dateAccessed": "2026-09-26", "verified": true },
-      { "claim": "Founders and Dropbox background", "sourceName": "LinkedIn / localfirst.fm podcast", "url": "https://www.localfirst.fm/23/transcript", "dateAccessed": "2026-09-26", "verified": true },
-      { "claim": "Team size ~41-50", "sourceName": "PitchBook / LinkedIn", "url": "https://pitchbook.com/profiles/company/484728-40", "dateAccessed": "2026-09-26", "verified": true }
+      {
+        "claim": "$57M Series B led by Insight Partners; totals $111M+",
+        "sourceName": "Convex News",
+        "url": "https://news.convex.dev/convex-raises-57m/",
+        "dateAccessed": "2026-09-26",
+        "verified": true
+      },
+      {
+        "claim": "$24M round led by a16z, co-led by Spark; 10x growth in 9 months",
+        "sourceName": "Convex News",
+        "url": "https://news.convex.dev/convex-raises-24m/",
+        "dateAccessed": "2026-09-26",
+        "verified": true
+      },
+      {
+        "claim": "~10,000 paying teams; Enterprise plans; Business $2,500/mo",
+        "sourceName": "Convex News",
+        "url": "https://news.convex.dev/enterprise-launch/",
+        "dateAccessed": "2026-09-26",
+        "verified": true
+      },
+      {
+        "claim": "$26M Series A (2022) at $128M valuation",
+        "sourceName": "Forbes / Komo directory",
+        "url": "https://www.forbes.com/sites/kenrickcai/2022/04/27/convex-series-a-26-million-developers-dump-databases/",
+        "dateAccessed": "2026-09-26",
+        "verified": true
+      },
+      {
+        "claim": "Founders and Dropbox background",
+        "sourceName": "LinkedIn / localfirst.fm podcast",
+        "url": "https://www.localfirst.fm/23/transcript",
+        "dateAccessed": "2026-09-26",
+        "verified": true
+      },
+      {
+        "claim": "Team size ~41-50",
+        "sourceName": "PitchBook / LinkedIn",
+        "url": "https://pitchbook.com/profiles/company/484728-40",
+        "dateAccessed": "2026-09-26",
+        "verified": true
+      }
     ],
     "jobs": "https://www.convex.dev/jobs"
   },
-  "similarStartupIds": ["supabase", "vercel", "resend", "modal", "neon", "clerk"]
+  "similarStartupIds": [
+    "supabase",
+    "vercel",
+    "resend",
+    "modal",
+    "neon",
+    "clerk"
+  ]
 }

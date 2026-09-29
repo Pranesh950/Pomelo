@@ -1,0 +1,669 @@
+{
+  "id": "charm",
+  "name": "Charm",
+  "industry": "Developer Tools / Open-Source Terminal Software",
+  "schemaVersion": 1,
+  "tagline": "We make the command line glamorous — the team behind Bubble Tea, Lip Gloss, Glow and the Crush AI coding agent",
+  "elevatorPitch": "Charm (Charmbracelet) builds the most beloved open-source tooling for the terminal: the Bubble Tea TUI framework, the Lip Gloss styling library, the Glow markdown reader, the Gum script enhancer, and — since 2025 — Crush, a terminal-native AI coding agent. Founded in 2019 by Christian Rocha, the company spent years as a friends-and-open-source project before raising $6M led by Google's Gradient Ventures in November 2023. Its libraries now claim over 150,000 combined GitHub stars and run inside tools at AWS, NVIDIA, Microsoft Azure and thousands of other products, with Crush bringing AI agents into the terminal that developers already live in.",
+  "logoEmoji": "✨",
+  "websiteUrl": "https://charm.land",
+  "foundedYear": "2019",
+  "location": "Distributed / United States",
+  "founders": [
+    "Christian Rocha"
+  ],
+  "lastUpdated": "2026-09-29T00:00:00.000Z",
+  "profileQuality": 0.88,
+  "profile": {
+    "header": {
+      "logo": "✨",
+      "name": "Charm",
+      "tagline": "We make the command line glamorous — makers of Bubble Tea, Lip Gloss, Glow and Crush",
+      "foundedYear": "2019",
+      "hq": "Distributed team, United States",
+      "employeeCount": "Small team (est. under 20), built around open-source contributors",
+      "website": "https://charm.land",
+      "stage": "Seed ($6M led by Gradient, November 2023); total funding ~$6M"
+    },
+    "theTake": "Charm is proof that taste can be a business model. While most developer-tool startups chase IDEs and web dashboards, Charm spent five years making the humble terminal beautiful — and in doing so became the standard library of command-line aesthetics. Its Bubble Tea framework (Elm-architecture TUIs in Go) and Lip Gloss styling engine power thousands of CLI tools, with adoption at AWS, NVIDIA and Microsoft Azure. The combined open-source footprint passed 150,000 GitHub stars.\n\nThe 2023 funding round — $6M led by Gradient, Google's AI-focused venture fund — was as famous for the internet's reaction as for the amount. Hacker News could not figure out how a collection of terminal libraries would ever monetize, and Charm leaned into that tension, promising 'ethical monetization' and sustainable open-source development. The bet: own the interface layer of the terminal, then monetize services around it — Charm Cloud's SSH-based encrypted backend, and now AI.\n\nThat AI bet arrived in July 2025 with Crush, a terminal-native coding agent. Crush began as an independent project by Kosovan developer Kujtim Hoxha, built on Charm's own stack; Rocha flew to Prishtina, hired him, and brought the project home. In a market crowded with Claude Code, Codex CLI and Cursor, Crush is differentiated precisely by Charm's identity: glamorous, model-agnostic (bring your own LLM), LSP-aware, MCP-capable, and at home in any terminal. It quickly gathered tens of thousands of stars and became the company's flagship.\n\nThe honest risks: monetization remains early and unproven; the seed round is four years old with no disclosed next round; and AI coding agents are the most competitive category in software. But Charm's moat is unusually cultural — it is the brand developers reach for when they want their tools to feel good — and in a post-AI market where every CLI is suddenly an agent frontend, owning terminal UX is a better place to sit than it looked in 2023.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "2019 by Christian Rocha",
+        "verified": true
+      },
+      {
+        "label": "Total raised",
+        "value": "~$6M (Series A led by Gradient, November 2023)",
+        "verified": true
+      },
+      {
+        "label": "Flagship libraries",
+        "value": "Bubble Tea, Lip Gloss, Glow, Gum, VHS, Wish, Soft Serve, UV (Ultraviolet)",
+        "verified": true
+      },
+      {
+        "label": "Open-source reach",
+        "value": "150,000+ combined GitHub stars; 4,000+ apps built on Bubble Tea",
+        "verified": true
+      },
+      {
+        "label": "AI product",
+        "value": "Crush — terminal AI coding agent (joined Charm July 2025)",
+        "verified": true
+      },
+      {
+        "label": "Notable adopters",
+        "value": "AWS, NVIDIA, Microsoft Azure (using Charm libraries in their tools)",
+        "verified": true
+      }
+    ],
+    "about": "Charm — legally Charmbracelet, Inc. — builds open-source software that makes the command line modern, beautiful and fun. Its core libraries define how thousands of terminal applications look and behave: Bubble Tea is the Go framework for building interactive TUIs based on the Elm architecture; Lip Gloss is the styling and layout engine behind most of them; Glamour renders Markdown in the terminal; Glow is the Markdown reader; Gum adds interactive UI to shell scripts; VHS records terminal GIFs from code; and Wish/Soft Serve provide SSH-based app hosting and a self-hostable Git server with a TUI.\n\nThe company started in 2019 as a group of friends with consumer-tech backgrounds (Apple, Last.fm, TweetDeck, Zenly, The Huffington Post) who wanted to bring modern product thinking to a platform that had barely changed in 30 years. For its first four years Charm was mostly a beloved side-project-turned-company; in November 2023 it raised $6M led by Gradient (Google's AI-focused fund) with Cavalry Ventures, Fuel Capital, Firestreak Partners and founders of Supabase, Foursquare, Fleetsmith and Honeycomb participating.\n\nIn 2025 Charm made its AI move. Kujtim Hoxha — an independent developer in Prishtina, Kosovo — built a terminal AI coding agent on top of the Charm stack; Charm brought him and the project in-house, relaunching it as Crush in July 2025. Crush is a glamorous, model-agnostic coding agent with LSP integration and MCP support, positioned as the open alternative to Claude Code and OpenAI's Codex CLI. The company is also developing Ultraviolet (UV), a next-generation terminal UI toolkit with advanced compositing and faster rendering.\n\nCharm's backend services (Charm Cloud) use SSH as the API protocol — key-based identity, no passwords, end-to-end encryption, self-hostable — reflecting the company's user-centric, privacy-first ethos.",
+    "latestSignal": [
+      {
+        "headline": "Crush reaches ~12,000 GitHub stars within weeks of launch",
+        "abstract": "Charm's terminal AI coding agent, formed around Kujtim Hoxha's OpenCode project, became one of the fastest-growing terminal tools of 2025, winning developers who want a model-agnostic alternative to Claude Code.",
+        "publisher": "Tessl",
+        "date": "2025-09-12",
+        "url": "https://tessl.io/blog/does-developer-delight-matter-in-a-cli-the-case-of-charm-s-crush"
+      },
+      {
+        "headline": "Crush keeps expanding: model coverage and ecosystem integrations grow through 2026",
+        "abstract": "Crush now supports multi-model switching, LSP integration and MCP servers, with integrations documented by DeepSeek and comparisons across every major AI CLI; Charm Hyper launched as the companion model-access layer.",
+        "publisher": "DeepSeek / Terminal Trove",
+        "date": "2026-08-19",
+        "url": "https://api-docs.deepseek.com/quick_start/agent_integrations/crush/"
+      },
+      {
+        "headline": "XDA: 'I moved to Crush from Claude Code'",
+        "abstract": "Mainstream developer coverage of Crush as a daily-driver AI coding agent, crediting Charm's design culture for its appeal.",
+        "publisher": "XDA Developers",
+        "date": "2026-06-09",
+        "url": "https://www.xda-developers.com/moved-to-crush-from-claude-code/"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2023-11-02",
+        "roundType": "Series A",
+        "amount": "$6M",
+        "leadInvestors": "Gradient (Google's AI-focused venture fund)",
+        "valuationAtRound": null,
+        "sourceUrl": "https://charm.land/blog/the-next-generation/"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series A",
+        "valuation": "Not disclosed",
+        "date": "2023-11"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Not disclosed",
+      "ltvCac": "Not disclosed",
+      "paybackPeriod": "Not disclosed",
+      "arr": "Not disclosed; early monetization via Charm Cloud services and Crush-related offerings"
+    },
+    "revenueStatus": {
+      "text": "Charm has not disclosed revenue. At the 2023 raise the commercial surface was Charm Cloud — encrypted, SSH-based storage and identity services behind tools like Glow and Skate — with the company explicitly promising 'sustainable open source software development and ethical monetization'. The AI era adds Crush-related commercial potential, but the libraries themselves remain free.",
+      "sourced": true,
+      "source": "https://charm.land/blog/the-next-generation/"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Gradient (Google)",
+        "tier": "Tier 1 — lead",
+        "notes": "Google's AI-focused fund; led the $6M round (partner Darian Shirazi championed the deal)"
+      },
+      {
+        "investor": "Cavalry Ventures",
+        "tier": "Tier 2",
+        "notes": "Existing investor; participated"
+      },
+      {
+        "investor": "Fuel Capital",
+        "tier": "Tier 2",
+        "notes": "Participated"
+      },
+      {
+        "investor": "Firestreak Partners",
+        "tier": "Tier 2",
+        "notes": "Participated"
+      },
+      {
+        "investor": "Founder angels (Supabase, Foursquare, Fleetsmith, Honeycomb)",
+        "tier": "Angel",
+        "notes": "Operators from developer-infrastructure companies joined the round"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Gradient Ventures",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series A"
+        ],
+        "totalEstimatedCheck": "Lead investor ($6M round)",
+        "fundStageFocus": "Google's AI-focused early-stage fund",
+        "profileUrl": "https://gradient.com/"
+      },
+      {
+        "firmName": "Cavalry Ventures",
+        "tier": "Tier 2",
+        "roundsParticipated": [
+          "Series A"
+        ],
+        "totalEstimatedCheck": "Participant",
+        "fundStageFocus": "European early-stage deep tech",
+        "profileUrl": "https://cavalry.vc/"
+      },
+      {
+        "firmName": "Fuel Capital",
+        "tier": "Tier 2",
+        "roundsParticipated": [
+          "Series A"
+        ],
+        "totalEstimatedCheck": "Participant",
+        "fundStageFocus": "Pre-seed/seed consumer and infra",
+        "profileUrl": "https://fuelcapital.com/"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Series A (November 2023)",
+        "investors": [
+          {
+            "name": "Gradient (Google)",
+            "role": "Lead"
+          },
+          {
+            "name": "Cavalry Ventures",
+            "role": "Participant"
+          },
+          {
+            "name": "Fuel Capital",
+            "role": "Participant"
+          },
+          {
+            "name": "Firestreak Partners",
+            "role": "Participant"
+          },
+          {
+            "name": "Founder angels",
+            "role": "Participant"
+          }
+        ]
+      }
+    ],
+    "notableAngels": [
+      {
+        "name": "Founders of Supabase, Foursquare, Fleetsmith (acq. Apple), Honeycomb",
+        "background": "Operator angels from developer-infrastructure companies",
+        "linkedInUrl": ""
+      }
+    ],
+    "products": [
+      {
+        "name": "Bubble Tea",
+        "description": "The Go framework for building terminal user interfaces, based on the Elm architecture (Model-Update-View).",
+        "category": "Open-source library",
+        "deploymentStatus": "live",
+        "longDescription": "Charm's foundational project: a stateful, functional-programming-inspired way to build reactive TUIs in Go without manual rendering. Powers 4,000+ apps and is used in tools at AWS, NVIDIA and Microsoft Azure. Over 20,000+ stars in its own right (of Charm's 150,000+ combined).",
+        "keySpecs": "Elm architecture; pure Go; cross-platform; massive ecosystem of 'Bubbles' components"
+      },
+      {
+        "name": "Lip Gloss",
+        "description": "Style and layout toolkit for terminal applications — the 'CSS of the CLI'.",
+        "category": "Open-source library",
+        "deploymentStatus": "live",
+        "longDescription": "The layout engine used by nearly every Bubble Tea TUI plus thousands of general-purpose CLI tools (4,800+ at 2023). Defines color, borders, alignment and composition for terminal output.",
+        "keySpecs": "Declarative styling; layout primitives; composable with Bubble Tea"
+      },
+      {
+        "name": "Glow & Glamour",
+        "description": "Terminal Markdown reader (Glow) and the Markdown styling engine behind it (Glamour).",
+        "category": "Open-source tooling",
+        "deploymentStatus": "live",
+        "longDescription": "Glow renders READMEs, docs and prose beautifully in the terminal — including Charm's own blog posts, which ship as 'read this in your terminal with Glow' Markdown. Glamour separates structure from style for terminal Markdown, the company's founding insight about HTML/CSS-like separation of concerns.",
+        "keySpecs": "Markdown rendering; style separation; SSH-hosted reading lists via Charm Cloud"
+      },
+      {
+        "name": "Crush",
+        "description": "Glamorous, model-agnostic AI coding agent for the terminal — LSP-aware, MCP-capable, works in your favorite shell.",
+        "category": "AI coding agent",
+        "deploymentStatus": "live",
+        "longDescription": "Charm's flagship AI product, formed in July 2025 around Kujtim Hoxha's OpenCode project. Crush runs in any terminal, works with the LLM of your choice, integrates LSP for code intelligence and MCP for tools, and is FSL-licensed. It reached ~12,000 stars within weeks and became a recognized alternative to Claude Code and Codex CLI. Companion offering 'Charm Hyper' provides model access for Crush-compatible setups.",
+        "keySpecs": "Multi-model switching; LSP integration; MCP servers; session management; FSL license",
+        "differentiators": "Terminal-native polish; bring-your-own-model openness; Charm design culture",
+        "knownCustomers": [
+          "Open-source developer community",
+          "Developers seeking alternatives to Claude Code / Codex CLI"
+        ]
+      },
+      {
+        "name": "Gum, VHS, Wish & Soft Serve, Skate, UV (Ultraviolet)",
+        "description": "The wider Charm family: shell-script UI (Gum), scripted terminal GIFs (VHS), SSH app hosting (Wish), self-hosted Git server with TUI (Soft Serve), encrypted KV storage (Skate), and the next-gen TUI toolkit (UV).",
+        "category": "Open-source tooling",
+        "deploymentStatus": "live",
+        "longDescription": "Charm ships a portfolio of small, polished tools that each extend the terminal platform. Gum brings interactive UI to shell scripts and became its fastest-growing project at launch; VHS lets teams script screencasts for READMEs; Wish streams TUIs over SSH; Soft Serve is a self-hostable Git server with a first-class TUI; UV (Ultraviolet) is the next-generation toolkit bringing advanced compositing and fast rendering for the AI era.",
+        "keySpecs": "Single binaries; POSIX-friendly; self-hostable; open source"
+      }
+    ],
+    "pricingModel": "Libraries and most tools are free open source. Charm Cloud offers encrypted SSH-based services (storage, identity) with free tiers; commercial/enterprise monetization remains early — the company has publicly emphasized 'ethical monetization' rather than aggressive paywalls. Crush is FSL-licensed with Charm Hyper as a commercial model-access companion.",
+    "integrationEcosystem": [
+      "Go ecosystem (go.mod adoption)",
+      "GitHub (READMEs, actions)",
+      "Homebrew / package managers",
+      "LSP (Crush)",
+      "MCP (Crush)",
+      "Major LLM providers via BYO-model (Crush)",
+      "Charm Cloud SSH services"
+    ],
+    "techStack": [
+      {
+        "category": "Core language",
+        "technologies": [
+          "Go"
+        ],
+        "plainEnglishExplanation": "Everything Charm ships is Go — fast, single-binary, cross-platform, and easy for other developers to embed."
+      },
+      {
+        "category": "UI architecture",
+        "technologies": [
+          "Elm architecture (Model-Update-View)",
+          "Lip Gloss layout engine",
+          "UV compositing"
+        ],
+        "plainEnglishExplanation": "Borrowed from functional programming: predictable state means TUIs that don't flicker or glitch."
+      },
+      {
+        "category": "Networking & identity",
+        "technologies": [
+          "SSH as API protocol",
+          "SSH-key identity",
+          "End-to-end encryption"
+        ],
+        "plainEnglishExplanation": "Instead of passwords and accounts, Charm services authenticate with your existing SSH keys."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Bubble Tea + Lip Gloss + UV stack",
+        "description": "The de-facto standard stack for Go TUIs, refined over five years.",
+        "category": "UI framework"
+      },
+      {
+        "name": "SSH-based service platform (Wish/Charm Cloud)",
+        "description": "Passwordless, encrypted, self-hostable backend services for CLI tools.",
+        "category": "Infrastructure"
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Bubble Tea/Lip Gloss/UV terminal UI stack",
+        "Charm Cloud SSH service infrastructure",
+        "Crush agent codebase (FSL)"
+      ],
+      "keyClaims": [
+        "150,000+ combined GitHub stars across projects",
+        "4,000+ apps built on Bubble Tea",
+        "Crush ~12,000 stars within weeks of July 2025 launch"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Elm-architecture TUI framework that made terminal apps stateful and reliable",
+        "SSH-as-API service model with key-based identity"
+      ],
+      "commerciallyPositioned": [
+        "Cultural brand leadership in terminal aesthetics",
+        "Crush as the design-forward, open alternative in AI coding CLIs"
+      ]
+    },
+    "marketSize": {
+      "tam": "Global developer tools and CLI/terminal software — tens of billions",
+      "sam": "Terminal-native developer tooling and AI coding agents in the CLI — low billions and growing fast",
+      "som": "Go developers building CLIs/TUIs plus developers adopting terminal AI agents"
+    },
+    "marketDrivers": [
+      "AI coding agents moving into the terminal (Claude Code, Codex CLI, Crush)",
+      "Developer appetite for fast, local, scriptable tools vs web dashboards",
+      "Go's dominance in cloud infrastructure driving TUI adoption",
+      "Open-source culture rewarding polished, free tooling"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Warp",
+        "type": "direct",
+        "funding": "$73M+ raised",
+        "headcount": "~100",
+        "keyDifferentiator": "Cloud-native, AI-powered terminal replacement with accounts and teams",
+        "moatSummary": "Rethought terminal UX plus venture scale"
+      },
+      {
+        "name": "Anthropic (Claude Code)",
+        "type": "direct",
+        "funding": "Frontier lab",
+        "headcount": "1,000+",
+        "keyDifferentiator": "Terminal coding agent tightly bound to Claude models",
+        "moatSummary": "Model quality and first-party integration"
+      },
+      {
+        "name": "OpenAI (Codex CLI)",
+        "type": "direct",
+        "funding": "Frontier lab",
+        "headcount": "3,000+",
+        "keyDifferentiator": "Open-weight CLI agent tied to OpenAI ecosystem",
+        "moatSummary": "Brand and model distribution"
+      },
+      {
+        "name": "tcell / tview (Go TUI alternatives)",
+        "type": "indirect",
+        "funding": "Community projects",
+        "headcount": "Volunteer",
+        "keyDifferentiator": "Lower-level terminal libraries without the design layer",
+        "moatSummary": "Simplicity and incumbency in some projects"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Monetization",
+        "description": "Beloved free libraries historically generate little revenue; the 2023 round drew open skepticism about the business model.",
+        "mitigation": "Charm Cloud services, Crush commercial surface (Charm Hyper), enterprise sponsorship models",
+        "severity": "High",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Competition",
+        "description": "AI coding CLIs are the most crowded category in software, backed by frontier labs with model advantages.",
+        "mitigation": "Model-agnostic openness, terminal-native design, and a devoted community",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "Capital",
+        "description": "~$6M raised in 2023; no disclosed later round as of September 2026 — lean runway versus rivals.",
+        "mitigation": "Very small team and OSS cost structure; potential strategic or follow-on funding",
+        "severity": "Medium",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Platform shifts",
+        "description": "If the center of developer work moves from terminals to IDE agent panels or cloud IDEs, the terminal-first bet shrinks.",
+        "mitigation": "Charm's tools are embeddable anywhere; Crush already spans terminal workflows developers won't leave",
+        "severity": "Low",
+        "confidence": "Low"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "Open-source licensing compliance (MIT; FSL for Crush)",
+        "Data protection for Charm Cloud hosted content"
+      ],
+      "oversightBodies": [
+        "None directly"
+      ],
+      "pendingLegislation": [
+        "EU AI Act transparency for AI coding assistants in enterprise use"
+      ],
+      "notes": "Minimal direct regulatory surface; self-hosting options are the compliance lever for customers."
+    },
+    "leadership": [
+      {
+        "name": "Christian Rocha",
+        "title": "Founder & CEO",
+        "initials": "CR",
+        "background": "Interdisciplinary design and engineering background; Haskell/Elm influence shaped Bubble Tea's architecture; previously built consumer products at companies incl. Apple-, Last.fm-, TweetDeck-, Zenly-adjacent consumer tech",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Kujtim Hoxha",
+        "title": "Creator of Crush; engineering lead, AI",
+        "initials": "KH",
+        "background": "Independent developer from Prishtina, Kosovo; built the project that became Crush on the Charm stack; joined Charm with his project in July 2025",
+        "linkedInUrl": ""
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Christian Rocha",
+        "title": "Board member",
+        "affiliation": "Charm",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "Gradient (Google) representative",
+        "title": "Board member",
+        "affiliation": "Gradient Ventures",
+        "isInvestorSeat": true
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [
+        {
+          "name": "Kujtim Hoxha and the Crush project",
+          "title": "AI coding agent team",
+          "date": "2025-07",
+          "previousCompany": "Independent (OpenCode project)"
+        }
+      ],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering (OSS + Crush)",
+        "percentage": "~80%"
+      },
+      {
+        "function": "Design & developer experience",
+        "percentage": "~10%"
+      },
+      {
+        "function": "Operations & community",
+        "percentage": "~10%"
+      }
+    ],
+    "gtmMotion": "Open-source gravity: free, beautiful tools win developer hearts and get embedded into thousands of projects (including at AWS, NVIDIA, Azure), creating a brand halo that the company monetizes lightly via cloud services and, increasingly, the Crush AI agent ecosystem.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Go developers and CLI builders",
+        "tags": [
+          "Libraries",
+          "Self-serve",
+          "Free"
+        ]
+      },
+      {
+        "segment": "Developers adopting AI coding agents in the terminal",
+        "tags": [
+          "Crush",
+          "BYO-model",
+          "Open source"
+        ]
+      },
+      {
+        "segment": "Companies shipping polished CLIs",
+        "tags": [
+          "Indirect adoption via libraries"
+        ]
+      }
+    ],
+    "distributionChannels": [
+      "GitHub and open-source community",
+      "Word-of-mouth aesthetics (terminals are public)",
+      "Discord community",
+      "Developer conferences and content"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Self-serve / open source; no traditional enterprise sales motion publicly",
+      "dealSizeRange": "Free libraries; paid cloud services and Crush-related offerings (undisclosed)"
+    },
+    "knownCustomers": [
+      {
+        "name": "AWS",
+        "description": "Uses Charm libraries in its developer tooling (cited by Charm)",
+        "isPublic": false
+      },
+      {
+        "name": "NVIDIA",
+        "description": "Uses Charm libraries in its developer tooling (cited by Charm)",
+        "isPublic": false
+      },
+      {
+        "name": "Microsoft Azure",
+        "description": "Uses Charm libraries in its developer tooling (cited by Charm)",
+        "isPublic": false
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Gradient (Google)",
+        "type": "Lead investor",
+        "description": "Google's AI-focused fund led the $6M round"
+      },
+      {
+        "partner": "Go open-source ecosystem",
+        "type": "Community",
+        "description": "Thousands of dependent projects; contributors worldwide"
+      },
+      {
+        "partner": "LLM providers (multi)",
+        "type": "Integration (Crush)",
+        "description": "Crush is model-agnostic; providers document official Crush integrations (e.g., DeepSeek)"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2019-10",
+        "event": "Charm founded",
+        "description": "Christian Rocha founds Charmbracelet, Inc., starting with Glow and Glamour",
+        "sourceUrl": "https://www.f6s.com/company/charmbracelet-inc",
+        "category": "Founding"
+      },
+      {
+        "date": "2022",
+        "event": "Bubble Tea, Lip Gloss, Gum, VHS ship",
+        "description": "The core stack lands; Bubble Tea passes 20K stars and 4,000+ apps; Lip Gloss adopted by 4,800+ tools",
+        "sourceUrl": "https://charm.land/blog/the-next-generation/",
+        "category": "Product"
+      },
+      {
+        "date": "2023-11-02",
+        "event": "$6M round led by Gradient",
+        "description": "Google's AI fund leads with Cavalry, Fuel Capital, Firestreak and founder angels; Charm announces platform expansion and 'ethical monetization' plans",
+        "sourceUrl": "https://charm.land/blog/the-next-generation/",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-07-30",
+        "event": "Crush comes home",
+        "description": "Kujtim Hoxha's terminal AI coding agent (OpenCode) joins Charm as Crush; 150,000+ combined GitHub stars cited",
+        "sourceUrl": "https://charm.land/blog/crush-comes-home/",
+        "category": "Product"
+      },
+      {
+        "date": "2025-09-12",
+        "event": "Crush hits ~12,000 stars",
+        "description": "Early reviews call Crush a serious Claude Code alternative; model-agnostic and FSL-licensed",
+        "sourceUrl": "https://tessl.io/blog/does-developer-delight-matter-in-a-cli-the-case-of-charm-s-crush",
+        "category": "Product"
+      },
+      {
+        "date": "2026",
+        "event": "Crush ecosystem matures",
+        "description": "Multi-model switching, LSP and MCP support deepens; providers like DeepSeek ship official Crush guides; Charm Hyper launches as model-access companion",
+        "sourceUrl": "https://terminaltrove.com/compare/ai-coding-agents/charm-cli-vs-codex-cli/",
+        "category": "Product"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Crush: glamorous AI coding agent for your favourite terminal",
+        "source": "Hacker News / Charm",
+        "date": "2025-07-30",
+        "summary": "Charm launches Crush, formed around Kujtim Hoxha's OpenCode project; strong community reception as an open, model-agnostic Claude Code alternative.",
+        "url": "https://news.ycombinator.com/item?id=44736176",
+        "categories": [
+          "Product"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "Does developer delight matter in a CLI? The case of Charm's Crush",
+        "source": "Tessl",
+        "date": "2025-09-12",
+        "summary": "Analysis of Crush's ~12,000-star growth and what it says about design-driven developer tools.",
+        "url": "https://tessl.io/blog/does-developer-delight-matter-in-a-cli-the-case-of-charm-s-crush",
+        "categories": [
+          "Analysis"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "Charm raises $6M from Google's Gradient Ventures",
+        "source": "Charm blog / Hacker News",
+        "date": "2023-11-02",
+        "summary": "The terminal-glamour company announces its first major institutional round; HN debates how CLI libraries ever monetize.",
+        "url": "https://news.ycombinator.com/item?id=38126060",
+        "categories": [
+          "Funding"
+        ],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "Founded 2019 by Christian Rocha; $6M led by Gradient with Cavalry, Fuel Capital, Firestreak; backgrounds at Apple, Last.fm, TweetDeck, Zenly, Huffington Post; Bubble Tea 20K stars / 4,000+ apps; Lip Gloss 4,800+ tools; AWS/NVIDIA/Azure usage",
+        "sourceName": "Charm blog — The Next Generation of the Command Line",
+        "url": "https://charm.land/blog/the-next-generation/",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "Crush formed July 2025 around Kujtim Hoxha's project; 150,000+ combined GitHub stars; UV next-gen toolkit; Christian Rocha founder bio",
+        "sourceName": "Charm blog — Crush, Welcome Home",
+        "url": "https://charm.land/blog/crush-comes-home/",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "Crush ~12,000 stars by September 2025; open-source, FSL license; positioned vs Claude Code",
+        "sourceName": "Tessl",
+        "url": "https://tessl.io/blog/does-developer-delight-matter-in-a-cli-the-case-of-charm-s-crush",
+        "dateAccessed": "2026-09-29",
+        "verified": false
+      },
+      {
+        "claim": "Legally Charmbracelet Inc., founded October 1, 2019 by Christian Rocha",
+        "sourceName": "F6S",
+        "url": "https://www.f6s.com/company/charmbracelet-inc",
+        "dateAccessed": "2026-09-29",
+        "verified": false
+      },
+      {
+        "claim": "Crush supports multi-model switching, LSP integration, MCP servers; official provider integrations (DeepSeek)",
+        "sourceName": "DeepSeek API docs",
+        "url": "https://api-docs.deepseek.com/quick_start/agent_integrations/crush/",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "Community skepticism and 'ethical monetization' positioning at time of raise",
+        "sourceName": "Hacker News discussion",
+        "url": "https://news.ycombinator.com/item?id=38126060",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      }
+    ],
+    "jobs": "https://charm.land"
+  },
+  "similarStartupIds": [
+    "warp",
+    "copilotkit",
+    "openhands",
+    "bun",
+    "cognition"
+  ]
+}

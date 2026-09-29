@@ -9,7 +9,12 @@
   "websiteUrl": "https://fly.io",
   "foundedYear": "2017",
   "location": "Chicago, IL / San Francisco, CA",
-  "founders": ["Kurt Mackey", "Jerome Gravel-Niquet", "Michael Dwan", "Thomas Ptacek"],
+  "founders": [
+    "Kurt Mackey",
+    "Jerome Gravel-Niquet",
+    "Michael Dwan",
+    "Thomas Ptacek"
+  ],
   "lastUpdated": "2026-09-26T00:00:00.000Z",
   "profile": {
     "header": {
@@ -24,14 +29,46 @@
     },
     "theTake": "Fly.io spent nearly a decade building something unfashionable — a global fleet of servers it owns, running apps in Firecracker microVMs close to users — because its founders believed developers should get the power of a cloud without the ceremony of one. The 2026 twist is that its strangest structural choice became its biggest AI asset: agents that 'build, operate, and deploy software' need computers that persist. Durable disks, real networking, millions of scalable instances — not disposable sandboxes that forget everything between sessions.\n\nThe market moved first. Fly.io just closed its strongest quarter ever, driven almost entirely by agent workloads: 8,000+ of its 37,000+ customers are agent-native, agent-native revenue among its largest customers grew ~12x in twelve months, and such companies now generate about two-thirds of revenue among its biggest accounts. Firecrawl, Kilocode, and Plastic Labs run production agent systems on Fly; Phonic chose it because it 'treated long-running, stateful compute as a first-class primitive.'\n\nThe company also professionalized its leadership: Docker's former CEO Scott Johnston took over as CEO in July 2026, with founder Kurt Mackey moving to the board and an advisory role, as $25M from Dell Technologies Capital and Intel Capital funds the 'computers for agents' category. The strategic risk is obvious — hyperscalers and every agent-platform startup want the same workload — but Fly's nine years of stateful compute infrastructure is a real head start, and its case that 'the primary user of infrastructure is no longer a person' is increasingly the industry's own conclusion.",
     "quickStats": [
-      { "label": "Founded", "value": "2017 by Kurt Mackey & co-founders", "verified": true },
-      { "label": "Customers", "value": "37,000+ (8,000+ agent-native)", "verified": true },
-      { "label": "Total funding", "value": "~$136M across 5 rounds", "verified": true },
-      { "label": "Latest round", "value": "$25M Series D co-led by Dell TC & Intel Capital (Jul 2026)", "verified": true },
-      { "label": "Agent revenue growth", "value": "~12x in 12 months (largest agent-native customers)", "verified": true },
-      { "label": "New CEO", "value": "Scott Johnston (ex-Docker CEO), July 2026", "verified": true },
-      { "label": "Technology", "value": "Firecracker microVMs on owned global bare metal", "verified": true },
-      { "label": "Key board additions", "value": "Martin Casado (a16z), Daniel Docter (Dell TC)", "verified": true }
+      {
+        "label": "Founded",
+        "value": "2017 by Kurt Mackey & co-founders",
+        "verified": true
+      },
+      {
+        "label": "Customers",
+        "value": "37,000+ (8,000+ agent-native)",
+        "verified": true
+      },
+      {
+        "label": "Total funding",
+        "value": "~$136M across 5 rounds",
+        "verified": true
+      },
+      {
+        "label": "Latest round",
+        "value": "$25M Series D co-led by Dell TC & Intel Capital (Jul 2026)",
+        "verified": true
+      },
+      {
+        "label": "Agent revenue growth",
+        "value": "~12x in 12 months (largest agent-native customers)",
+        "verified": true
+      },
+      {
+        "label": "New CEO",
+        "value": "Scott Johnston (ex-Docker CEO), July 2026",
+        "verified": true
+      },
+      {
+        "label": "Technology",
+        "value": "Firecracker microVMs on owned global bare metal",
+        "verified": true
+      },
+      {
+        "label": "Key board additions",
+        "value": "Martin Casado (a16z), Daniel Docter (Dell TC)",
+        "verified": true
+      }
     ],
     "about": "Fly.io's origin story runs through Kurt Mackey's earlier company, Compose, a database-as-a-service built on rented clouds and sold to IBM in 2017. Having watched customers fight hyperscaler complexity and latency, Mackey founded Fly (initially 'Docket') on a contrarian premise: instead of reselling AWS, run apps on your own global fleet of physical servers, close to users. The company spent its first years building that fleet and the software to manage it — including an early, ill-fated serverless product that failed commercially but taught the team what developers actually needed: real machines with real disks, not clever abstractions.\n\nThe modern Fly.io is a compute platform built on Firecracker, AWS's open-source microVM technology, running on Fly-owned bare metal in dozens of locations worldwide. Developers deploy with a single 'fly deploy' command or a Dockerfile; the platform places their VMs near their users, attaches persistent volumes, wires private networking (Fly Machines, WireGuard-based private networks, Anycast routing), and scales instances from zero to millions. The pitch: 'real computers' — durable, stateful, fast — without a Kubernetes cluster or a cloud bill for idle capacity. Pricing is usage-based per VM per second.\n\nThe 2026 chapter repositioned the company around AI agents. As agents moved from chat to building and operating software, they needed execution environments that persist: durable storage, secure connections to other systems, and elastic scale to production traffic. Fly.io's answer is 'computers for agents' — the same platform reframed for a user that isn't human. The numbers behind the pivot: strongest quarter in company history (July 2026), 37,000+ customers with 8,000+ agent-native, ~12x year-over-year growth in revenue from the largest agent-native customers, and agent-native companies now roughly two-thirds of revenue among Fly's largest customers. Firecrawl, Kilocode, and Plastic Labs are public references; Phonic's co-founder credited Fly as 'the only one that treated long-running, stateful compute as a first-class primitive.'\n\nLeadership scaled with the shift. In July 2026, Scott Johnston — former CEO of Docker and veteran of Puppet, Loudcloud, and Netscape — joined as CEO; founder Kurt Mackey moved to the board and an advisory role focused on long-term technical vision. A $25M Series D co-led by Dell Technologies Capital and Intel Capital, with a16z, EQT, Geodesic, and YC participating, funds the category build; Martin Casado (a16z) and Daniel Docter (Dell TC) joined the board, with Casado framing the thesis: 'for the first time [the primary user of infrastructure] isn't necessarily a person. That changes what a computer has to look like.'",
     "latestSignal": [
@@ -112,10 +149,26 @@
       }
     ],
     "valuationHistory": [
-      { "round": "Series A (2021)", "valuation": "Not publicly disclosed", "date": "2021" },
-      { "round": "Series B (2022)", "valuation": "Not publicly disclosed", "date": "2022-07" },
-      { "round": "Series C (2023)", "valuation": "Not publicly disclosed", "date": "2023-06" },
-      { "round": "Series D (2026)", "valuation": "Not publicly disclosed", "date": "2026-07" }
+      {
+        "round": "Series A (2021)",
+        "valuation": "Not publicly disclosed",
+        "date": "2021"
+      },
+      {
+        "round": "Series B (2022)",
+        "valuation": "Not publicly disclosed",
+        "date": "2022-07"
+      },
+      {
+        "round": "Series C (2023)",
+        "valuation": "Not publicly disclosed",
+        "date": "2023-06"
+      },
+      {
+        "round": "Series D (2026)",
+        "valuation": "Not publicly disclosed",
+        "date": "2026-07"
+      }
     ],
     "keyFinancialMetrics": {
       "grossMargin": "Not publicly disclosed; own-bare-metal model implies infrastructure-heavy but controllable costs",
@@ -129,17 +182,41 @@
       "source": "https://fly.io/news/fly-io-launches-computers-for-agents/"
     },
     "capTableSummary": [
-      { "investor": "Andreessen Horowitz", "tier": "Tier 1", "notes": "Led Series B (2022); Martin Casado joined board 2026; participation in Series D" },
-      { "investor": "EQT Ventures", "tier": "Tier 1", "notes": "Led $70M Series C (2023)" },
-      { "investor": "Intel Capital", "tier": "Tier 1", "notes": "Led Series A (2021); co-led Series D (2026)" },
-      { "investor": "Dell Technologies Capital", "tier": "Tier 1", "notes": "Co-led Series D; Daniel Docter joined board" },
-      { "investor": "Friale / Geodesic Capital / Y Combinator", "tier": "Tier 2", "notes": "Early and later-stage participants (PitchBook lists Friale; Geodesic & YC in Series D)" }
+      {
+        "investor": "Andreessen Horowitz",
+        "tier": "Tier 1",
+        "notes": "Led Series B (2022); Martin Casado joined board 2026; participation in Series D"
+      },
+      {
+        "investor": "EQT Ventures",
+        "tier": "Tier 1",
+        "notes": "Led $70M Series C (2023)"
+      },
+      {
+        "investor": "Intel Capital",
+        "tier": "Tier 1",
+        "notes": "Led Series A (2021); co-led Series D (2026)"
+      },
+      {
+        "investor": "Dell Technologies Capital",
+        "tier": "Tier 1",
+        "notes": "Co-led Series D; Daniel Docter joined board"
+      },
+      {
+        "investor": "Friale / Geodesic Capital / Y Combinator",
+        "tier": "Tier 2",
+        "notes": "Early and later-stage participants (PitchBook lists Friale; Geodesic & YC in Series D)"
+      }
     ],
     "investorCards": [
       {
         "firmName": "Andreessen Horowitz",
         "tier": "Tier 1",
-        "roundsParticipated": ["Series B (2022, lead)", "Series C (2023)", "Series D (2026)"],
+        "roundsParticipated": [
+          "Series B (2022, lead)",
+          "Series C (2023)",
+          "Series D (2026)"
+        ],
         "totalEstimatedCheck": "Cumulative multi-round participation",
         "fundStageFocus": "Seed through growth, infrastructure",
         "profileUrl": "https://a16z.com/announcement/investing-in-fly-io/",
@@ -151,7 +228,10 @@
       {
         "firmName": "Dell Technologies Capital",
         "tier": "Tier 1",
-        "roundsParticipated": ["Series C (2023)", "Series D (2026, co-lead)"],
+        "roundsParticipated": [
+          "Series C (2023)",
+          "Series D (2026, co-lead)"
+        ],
         "totalEstimatedCheck": "Series D co-lead",
         "fundStageFocus": "Deep-tech infrastructure",
         "profileUrl": "https://www.delltechnologiescapital.com",
@@ -162,7 +242,11 @@
       {
         "firmName": "Intel Capital",
         "tier": "Tier 1",
-        "roundsParticipated": ["Series A (2021, lead)", "Series C (2023)", "Series D (2026, co-lead)"],
+        "roundsParticipated": [
+          "Series A (2021, lead)",
+          "Series C (2023)",
+          "Series D (2026, co-lead)"
+        ],
         "totalEstimatedCheck": "Longest-tenured institutional backer",
         "fundStageFocus": "Silicon-adjacent infrastructure",
         "profileUrl": "https://www.intelcapital.com",
@@ -172,7 +256,9 @@
       {
         "firmName": "EQT Ventures",
         "tier": "Tier 1",
-        "roundsParticipated": ["Series C (2023, lead)"],
+        "roundsParticipated": [
+          "Series C (2023, lead)"
+        ],
         "totalEstimatedCheck": "$70M round lead",
         "fundStageFocus": "Growth-stage technology",
         "profileUrl": "https://eqtgroup.com",
@@ -183,42 +269,92 @@
     "roundByRound": [
       {
         "round": "Seed (2020)",
-        "investors": [{ "name": "Friale & early backers", "role": "Participants" }]
+        "investors": [
+          {
+            "name": "Friale & early backers",
+            "role": "Participants"
+          }
+        ]
       },
       {
         "round": "Series A (2021, announced 2022)",
-        "investors": [{ "name": "Intel Capital", "role": "Lead" }]
+        "investors": [
+          {
+            "name": "Intel Capital",
+            "role": "Lead"
+          }
+        ]
       },
       {
         "round": "Series B (July 2022)",
         "investors": [
-          { "name": "Andreessen Horowitz", "role": "Lead" },
-          { "name": "Intel Capital", "role": "Participant" }
+          {
+            "name": "Andreessen Horowitz",
+            "role": "Lead"
+          },
+          {
+            "name": "Intel Capital",
+            "role": "Participant"
+          }
         ]
       },
       {
         "round": "Series C (June 2023)",
         "investors": [
-          { "name": "EQT Ventures", "role": "Lead" },
-          { "name": "a16z", "role": "Participant" },
-          { "name": "Intel Capital", "role": "Participant" },
-          { "name": "Dell Technologies Capital", "role": "Participant" }
+          {
+            "name": "EQT Ventures",
+            "role": "Lead"
+          },
+          {
+            "name": "a16z",
+            "role": "Participant"
+          },
+          {
+            "name": "Intel Capital",
+            "role": "Participant"
+          },
+          {
+            "name": "Dell Technologies Capital",
+            "role": "Participant"
+          }
         ]
       },
       {
         "round": "Series D (July 2026)",
         "investors": [
-          { "name": "Dell Technologies Capital", "role": "Co-lead" },
-          { "name": "Intel Capital", "role": "Co-lead" },
-          { "name": "Andreessen Horowitz", "role": "Participant" },
-          { "name": "EQT", "role": "Participant" },
-          { "name": "Geodesic", "role": "Participant" },
-          { "name": "Y Combinator", "role": "Participant" }
+          {
+            "name": "Dell Technologies Capital",
+            "role": "Co-lead"
+          },
+          {
+            "name": "Intel Capital",
+            "role": "Co-lead"
+          },
+          {
+            "name": "Andreessen Horowitz",
+            "role": "Participant"
+          },
+          {
+            "name": "EQT",
+            "role": "Participant"
+          },
+          {
+            "name": "Geodesic",
+            "role": "Participant"
+          },
+          {
+            "name": "Y Combinator",
+            "role": "Participant"
+          }
         ]
       }
     ],
     "notableAngels": [
-      { "name": "Notable angels not individually disclosed", "background": "Fly's rounds have been institution-led; angels not publicly enumerated", "linkedInUrl": "" }
+      {
+        "name": "Notable angels not individually disclosed",
+        "background": "Fly's rounds have been institution-led; angels not publicly enumerated",
+        "linkedInUrl": ""
+      }
     ],
     "products": [
       {
@@ -228,7 +364,9 @@
         "deploymentStatus": "Generally Available",
         "longDescription": "The core product: per-second-billed microVMs with fast cold start, created and destroyed via API — the primitive now marketed as 'computers for agents' when paired with persistent volumes.",
         "keySpecs": "Firecracker microVMs, per-second billing, API-driven lifecycle",
-        "knownCustomers": ["37,000+ customers including Firecrawl, Kilocode, Plastic Labs"],
+        "knownCustomers": [
+          "37,000+ customers including Firecrawl, Kilocode, Plastic Labs"
+        ],
         "differentiators": "Real isolation and durability rather than container sandboxes"
       },
       {
@@ -238,7 +376,9 @@
         "deploymentStatus": "Generally Available",
         "longDescription": "Persistent volumes that survive restarts, enabling stateful workloads — databases, agent workspaces, file systems — that disposable AI sandboxes cannot support.",
         "keySpecs": "NVMe, durable across reboots, region-local",
-        "knownCustomers": ["Stateful app and agent workloads"],
+        "knownCustomers": [
+          "Stateful app and agent workloads"
+        ],
         "differentiators": "The 'durable disk drive' in the computers-for-agents pitch"
       },
       {
@@ -248,7 +388,9 @@
         "deploymentStatus": "Generally Available",
         "longDescription": "Private IPv6/IPv4 networks connecting every Machine; Anycast routes users to the nearest healthy instance; secure connectivity to external systems is a stated pillar of the agent-computer stack.",
         "keySpecs": "Anycast edge routing, WireGuard private networking",
-        "knownCustomers": ["Latency-sensitive global apps"],
+        "knownCustomers": [
+          "Latency-sensitive global apps"
+        ],
         "differentiators": "Global private network without VPC configuration"
       },
       {
@@ -258,7 +400,9 @@
         "deploymentStatus": "Generally Available",
         "longDescription": "'fly deploy' ships a Docker image or builds from source, places VMs across regions, and manages certificates and load balancing — the no-Kubernetes promise that made Fly popular with full-stack developers.",
         "keySpecs": "One-command deploys, Docker-native, managed certs",
-        "knownCustomers": ["Startups and indie developers"],
+        "knownCustomers": [
+          "Startups and indie developers"
+        ],
         "differentiators": "Cloud power with Heroku ergonomics"
       },
       {
@@ -268,7 +412,12 @@
         "deploymentStatus": "Generally Available / Scaling",
         "longDescription": "Agents get real computers — durable disks, secure connectivity to other systems, and scale to millions of instances for production AI applications — instead of disposable execution environments. This is the framework for Fly's agent-native growth (8,000+ agent-native customers).",
         "keySpecs": "Stateful compute, secure egress, elastic scale",
-        "knownCustomers": ["Firecrawl", "Kilocode", "Plastic Labs", "Phonic"],
+        "knownCustomers": [
+          "Firecrawl",
+          "Kilocode",
+          "Plastic Labs",
+          "Phonic"
+        ],
         "differentiators": "Long-running stateful compute as a first-class primitive"
       }
     ],
@@ -286,17 +435,29 @@
     "techStack": [
       {
         "category": "Virtualization",
-        "technologies": ["Firecracker microVMs", "Linux/KVM", "Own bare-metal fleet"],
+        "technologies": [
+          "Firecracker microVMs",
+          "Linux/KVM",
+          "Own bare-metal fleet"
+        ],
         "plainEnglishExplanation": "Every app gets a tiny, fast, isolated virtual machine on hardware Fly owns"
       },
       {
         "category": "Networking",
-        "technologies": ["Anycast routing", "WireGuard private networks", "Global edge presence"],
+        "technologies": [
+          "Anycast routing",
+          "WireGuard private networks",
+          "Global edge presence"
+        ],
         "plainEnglishExplanation": "Traffic finds the nearest instance; instances talk privately worldwide"
       },
       {
         "category": "Control plane",
-        "technologies": ["Machines API", "flyctl", "Orchestration for millions of VMs"],
+        "technologies": [
+          "Machines API",
+          "flyctl",
+          "Orchestration for millions of VMs"
+        ],
         "plainEnglishExplanation": "Machines create and destroy themselves on demand via API — what agents call"
       }
     ],
@@ -365,82 +526,340 @@
       "Agent workloads: browsers, sandboxes, long-running tasks at scale"
     ],
     "competitiveMatrix": [
-      { "name": "AWS (incl. AgentCore, Firecracker origin)", "type": "Direct Competitor", "funding": "Mega-cap", "headcount": "Huge", "keyDifferentiator": "Hyperscaler scale; origin of Firecracker; new agent compute offerings", "moatSummary": "Scale and services breadth; complexity and cost are Fly's wedge" },
-      { "name": "Modal", "type": "Direct Competitor", "funding": "$100M+", "headcount": "~100", "keyDifferentiator": "Serverless GPU/AI-native compute with fast cold starts", "moatSummary": "AI/ML developer love; stateless-first design" },
-      { "name": "E2B", "type": "Direct Competitor", "funding": "VC-backed", "headcount": "Small", "keyDifferentiator": "Open-source sandboxes purpose-built for code-running agents", "moatSummary": "Agent-sandbox simplicity; less durable-state focus" },
-      { "name": "Railway", "type": "Indirect Competitor", "funding": "$124M", "headcount": "~30", "keyDifferentiator": "Heroku-style PaaS on own bare metal, agent-native cloud roadmap", "moatSummary": "DX-first; smaller enterprise footprint" },
-      { "name": "Cloudflare Workers", "type": "Indirect Competitor", "funding": "Public company", "headcount": "Large", "keyDifferentiator": "Edge serverless with massive network", "moatSummary": "Edge reach; JS/WASM constraints vs full VMs" }
+      {
+        "name": "AWS (incl. AgentCore, Firecracker origin)",
+        "type": "direct",
+        "funding": "Mega-cap",
+        "headcount": "Huge",
+        "keyDifferentiator": "Hyperscaler scale; origin of Firecracker; new agent compute offerings",
+        "moatSummary": "Scale and services breadth; complexity and cost are Fly's wedge"
+      },
+      {
+        "name": "Modal",
+        "type": "direct",
+        "funding": "$100M+",
+        "headcount": "~100",
+        "keyDifferentiator": "Serverless GPU/AI-native compute with fast cold starts",
+        "moatSummary": "AI/ML developer love; stateless-first design"
+      },
+      {
+        "name": "E2B",
+        "type": "direct",
+        "funding": "VC-backed",
+        "headcount": "Small",
+        "keyDifferentiator": "Open-source sandboxes purpose-built for code-running agents",
+        "moatSummary": "Agent-sandbox simplicity; less durable-state focus"
+      },
+      {
+        "name": "Railway",
+        "type": "indirect",
+        "funding": "$124M",
+        "headcount": "~30",
+        "keyDifferentiator": "Heroku-style PaaS on own bare metal, agent-native cloud roadmap",
+        "moatSummary": "DX-first; smaller enterprise footprint"
+      },
+      {
+        "name": "Cloudflare Workers",
+        "type": "indirect",
+        "funding": "Public company",
+        "headcount": "Large",
+        "keyDifferentiator": "Edge serverless with massive network",
+        "moatSummary": "Edge reach; JS/WASM constraints vs full VMs"
+      }
     ],
     "riskRegister": [
-      { "category": "Hyperscaler Response", "description": "AWS, Azure, and GCP are launching agent-compute offerings; they own Firecracker and can bundle aggressively.", "mitigation": "Owned fleet economics, agent-native customer base, stateful-first design", "severity": "High", "confidence": "High" },
-      { "category": "Capital Intensity", "description": "Operating a global bare-metal fleet requires ongoing capex against VC-backed competitors.", "mitigation": "$25M Series D; strategic investors (Intel, Dell) with hardware interests", "severity": "Medium", "confidence": "High" },
-      { "category": "Leadership Transition", "description": "Founder-CEO handed the reins to an outside CEO amid a strategic pivot.", "mitigation": "Mackey remains on board advising technical vision; Johnston has Docker/Puppet/Loudcloud scale experience", "severity": "Medium", "confidence": "High" },
-      { "category": "Category Framing", "description": "'Computers for agents' must translate into durable product demand beyond the current agent-native cohort.", "mitigation": "Broadening primitives (volumes, networking, scale) that serve any stateful workload", "severity": "Medium", "confidence": "Medium" }
+      {
+        "category": "Hyperscaler Response",
+        "description": "AWS, Azure, and GCP are launching agent-compute offerings; they own Firecracker and can bundle aggressively.",
+        "mitigation": "Owned fleet economics, agent-native customer base, stateful-first design",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "Capital Intensity",
+        "description": "Operating a global bare-metal fleet requires ongoing capex against VC-backed competitors.",
+        "mitigation": "$25M Series D; strategic investors (Intel, Dell) with hardware interests",
+        "severity": "Medium",
+        "confidence": "High"
+      },
+      {
+        "category": "Leadership Transition",
+        "description": "Founder-CEO handed the reins to an outside CEO amid a strategic pivot.",
+        "mitigation": "Mackey remains on board advising technical vision; Johnston has Docker/Puppet/Loudcloud scale experience",
+        "severity": "Medium",
+        "confidence": "High"
+      },
+      {
+        "category": "Category Framing",
+        "description": "'Computers for agents' must translate into durable product demand beyond the current agent-native cohort.",
+        "mitigation": "Broadening primitives (volumes, networking, scale) that serve any stateful workload",
+        "severity": "Medium",
+        "confidence": "Medium"
+      }
     ],
     "regulatoryEnvironment": {
-      "relevantLaws": ["GDPR (EU regions)", "SOC 2 expectations of enterprise buyers", "Export controls on compute (limited direct impact)"],
-      "oversightBodies": ["Regional data-protection authorities", "Enterprise security review (customer-side)"],
-      "pendingLegislation": ["EU AI Act obligations touching agent infrastructure providers"],
+      "relevantLaws": [
+        "GDPR (EU regions)",
+        "SOC 2 expectations of enterprise buyers",
+        "Export controls on compute (limited direct impact)"
+      ],
+      "oversightBodies": [
+        "Regional data-protection authorities",
+        "Enterprise security review (customer-side)"
+      ],
+      "pendingLegislation": [
+        "EU AI Act obligations touching agent infrastructure providers"
+      ],
       "notes": "As agent workloads grow, infrastructure providers face questions about what agents do on their platforms; Fly's 'secure connectivity' framing doubles as a compliance posture for enterprise agent deployments."
     },
     "leadership": [
-      { "name": "Scott Johnston", "title": "CEO", "initials": "SJ", "background": "Former CEO of Docker; leadership roles at Puppet, Loudcloud, Netscape; joined July 2026", "linkedInUrl": "" },
-      { "name": "Kurt Mackey", "title": "Founder; board & advisory (former CEO)", "initials": "KM", "background": "Founded Compose (sold to IBM); founded Fly in 2017; led company through Series D before transitioning", "linkedInUrl": "" },
-      { "name": "Thomas Ptacek", "title": "Co-Founder", "initials": "TP", "background": "Security expert (Latacora, Matasano); co-founded Fly", "linkedInUrl": "" },
-      { "name": "Michael Dwan", "title": "Co-Founder", "initials": "MD", "background": "Infrastructure engineer; co-founded Fly", "linkedInUrl": "" },
-      { "name": "Jerome Gravel-Niquet", "title": "Co-Founder", "initials": "JG", "background": "Engineer; co-founded Fly; built early platform primitives", "linkedInUrl": "" }
+      {
+        "name": "Scott Johnston",
+        "title": "CEO",
+        "initials": "SJ",
+        "background": "Former CEO of Docker; leadership roles at Puppet, Loudcloud, Netscape; joined July 2026",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Kurt Mackey",
+        "title": "Founder; board & advisory (former CEO)",
+        "initials": "KM",
+        "background": "Founded Compose (sold to IBM); founded Fly in 2017; led company through Series D before transitioning",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Thomas Ptacek",
+        "title": "Co-Founder",
+        "initials": "TP",
+        "background": "Security expert (Latacora, Matasano); co-founded Fly",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Michael Dwan",
+        "title": "Co-Founder",
+        "initials": "MD",
+        "background": "Infrastructure engineer; co-founded Fly",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Jerome Gravel-Niquet",
+        "title": "Co-Founder",
+        "initials": "JG",
+        "background": "Engineer; co-founded Fly; built early platform primitives",
+        "linkedInUrl": ""
+      }
     ],
     "boardOfDirectors": [
-      { "name": "Scott Johnston", "title": "CEO", "affiliation": "Fly.io", "isInvestorSeat": false },
-      { "name": "Kurt Mackey", "title": "Founder", "affiliation": "Fly.io", "isInvestorSeat": false },
-      { "name": "Martin Casado", "title": "Director (investor)", "affiliation": "Andreessen Horowitz", "isInvestorSeat": true },
-      { "name": "Daniel Docter", "title": "Director (investor)", "affiliation": "Dell Technologies Capital", "isInvestorSeat": true }
+      {
+        "name": "Scott Johnston",
+        "title": "CEO",
+        "affiliation": "Fly.io",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "Kurt Mackey",
+        "title": "Founder",
+        "affiliation": "Fly.io",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "Martin Casado",
+        "title": "Director (investor)",
+        "affiliation": "Andreessen Horowitz",
+        "isInvestorSeat": true
+      },
+      {
+        "name": "Daniel Docter",
+        "title": "Director (investor)",
+        "affiliation": "Dell Technologies Capital",
+        "isInvestorSeat": true
+      }
     ],
     "keyHiresDepartures": {
       "notableHires": [
-        { "name": "Scott Johnston", "title": "CEO", "date": "2026-07", "previousCompany": "Docker" }
+        {
+          "name": "Scott Johnston",
+          "title": "CEO",
+          "date": "2026-07",
+          "previousCompany": "Docker"
+        }
       ],
       "notableDepartures": [
-        { "name": "Kurt Mackey (role change)", "title": "CEO → board & advisory", "date": "2026-07", "previousCompany": "Fly.io" }
+        {
+          "name": "Kurt Mackey (role change)",
+          "title": "CEO → board & advisory",
+          "date": "2026-07",
+          "previousCompany": "Fly.io"
+        }
       ]
     },
     "orgSizeByFunction": [
-      { "function": "Engineering & Infrastructure", "percentage": "~65%" },
-      { "function": "Developer Relations & Marketing", "percentage": "~15%" },
-      { "function": "Go-to-Market & Support", "percentage": "~10%" },
-      { "function": "Operations & Hardware", "percentage": "~10%" }
+      {
+        "function": "Engineering & Infrastructure",
+        "percentage": "~65%"
+      },
+      {
+        "function": "Developer Relations & Marketing",
+        "percentage": "~15%"
+      },
+      {
+        "function": "Go-to-Market & Support",
+        "percentage": "~10%"
+      },
+      {
+        "function": "Operations & Hardware",
+        "percentage": "~10%"
+      }
     ],
     "gtmMotion": "Developer-led self-serve: memorable technical content (the Fly.io blog), a generous free tier, and one-command deploys pull startups in; word of mouth in infrastructure circles does the rest. Expansion is usage growth (more regions, bigger VMs, volumes), with a thin enterprise layer for larger commitments. The 2026 agent-native motion targets AI companies directly — 'computers for agents' — backed by board-level strategic relationships in silicon (Intel, Dell).",
     "targetCustomerSegments": [
-      { "segment": "Startups & full-stack developers", "tags": ["Self-serve", "One-command deploys", "Global latency"] },
-      { "segment": "Agent-native AI companies", "tags": ["Stateful compute", "Machines API", "Scale"] },
-      { "segment": "AI infrastructure builders", "tags": ["Browser/sandbox workloads", "Durable disks"] },
-      { "segment": "Enterprises modernizing off k8s", "tags": ["Simpler ops", "Cost control"] }
+      {
+        "segment": "Startups & full-stack developers",
+        "tags": [
+          "Self-serve",
+          "One-command deploys",
+          "Global latency"
+        ]
+      },
+      {
+        "segment": "Agent-native AI companies",
+        "tags": [
+          "Stateful compute",
+          "Machines API",
+          "Scale"
+        ]
+      },
+      {
+        "segment": "AI infrastructure builders",
+        "tags": [
+          "Browser/sandbox workloads",
+          "Durable disks"
+        ]
+      },
+      {
+        "segment": "Enterprises modernizing off k8s",
+        "tags": [
+          "Simpler ops",
+          "Cost control"
+        ]
+      }
     ],
-    "distributionChannels": ["fly.io blog and docs", "Word of mouth in dev/infra communities", "Agent ecosystem (Machines API integrations)", "Open-source Firecracker community goodwill", "Strategic investor channels (Intel, Dell, a16z)", "Twitter/X technical presence"],
-    "salesCycleSignal": { "estimatedCycleLength": "Self-serve instant; enterprise deals weeks", "dealSizeRange": "$0 (free allowance) to six-figure annual usage commitments" },
+    "distributionChannels": [
+      "fly.io blog and docs",
+      "Word of mouth in dev/infra communities",
+      "Agent ecosystem (Machines API integrations)",
+      "Open-source Firecracker community goodwill",
+      "Strategic investor channels (Intel, Dell, a16z)",
+      "Twitter/X technical presence"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Self-serve instant; enterprise deals weeks",
+      "dealSizeRange": "$0 (free allowance) to six-figure annual usage commitments"
+    },
     "knownCustomers": [
-      { "name": "Firecrawl", "description": "Agent-first web-crawling company running production AI on Fly", "isPublic": true },
-      { "name": "Kilocode", "description": "Agent-native customer", "isPublic": true },
-      { "name": "Plastic Labs", "description": "Agent-native customer building production AI applications", "isPublic": true },
-      { "name": "Phonic", "description": "Voice-AI company citing Fly's stateful compute as its foundation", "isPublic": true },
-      { "name": "37,000+ total customers", "description": "Hundreds of thousands of developers across 37K+ customer organizations", "isPublic": true }
+      {
+        "name": "Firecrawl",
+        "description": "Agent-first web-crawling company running production AI on Fly",
+        "isPublic": true
+      },
+      {
+        "name": "Kilocode",
+        "description": "Agent-native customer",
+        "isPublic": true
+      },
+      {
+        "name": "Plastic Labs",
+        "description": "Agent-native customer building production AI applications",
+        "isPublic": true
+      },
+      {
+        "name": "Phonic",
+        "description": "Voice-AI company citing Fly's stateful compute as its foundation",
+        "isPublic": true
+      },
+      {
+        "name": "37,000+ total customers",
+        "description": "Hundreds of thousands of developers across 37K+ customer organizations",
+        "isPublic": true
+      }
     ],
     "partnershipEcosystem": [
-      { "partner": "Dell Technologies Capital", "type": "Investor / Hardware", "description": "Series D co-lead; aligns Fly with Dell's infrastructure interests" },
-      { "partner": "Intel Capital", "type": "Investor / Silicon", "description": "Series A lead and Series D co-lead; compute-hardware alignment" },
-      { "partner": "Andreessen Horowitz", "type": "Investor", "description": "Series B lead; Martin Casado on board; agent-infrastructure thesis alignment" },
-      { "partner": "AWS (Firecracker)", "type": "Upstream Open Source", "description": "Fly builds its VM layer on AWS's open-source Firecracker" },
-      { "partner": "Y Combinator", "type": "Investor / Ecosystem", "description": "Series D participant; agent-native startups from YC build on Fly" }
+      {
+        "partner": "Dell Technologies Capital",
+        "type": "Investor / Hardware",
+        "description": "Series D co-lead; aligns Fly with Dell's infrastructure interests"
+      },
+      {
+        "partner": "Intel Capital",
+        "type": "Investor / Silicon",
+        "description": "Series A lead and Series D co-lead; compute-hardware alignment"
+      },
+      {
+        "partner": "Andreessen Horowitz",
+        "type": "Investor",
+        "description": "Series B lead; Martin Casado on board; agent-infrastructure thesis alignment"
+      },
+      {
+        "partner": "AWS (Firecracker)",
+        "type": "Upstream Open Source",
+        "description": "Fly builds its VM layer on AWS's open-source Firecracker"
+      },
+      {
+        "partner": "Y Combinator",
+        "type": "Investor / Ecosystem",
+        "description": "Series D participant; agent-native startups from YC build on Fly"
+      }
     ],
     "timeline": [
-      { "date": "2017", "event": "Founded", "description": "Kurt Mackey (ex-Compose/IBM) founds Fly (as Docket) with Gravel-Niquet, Dwan, and Ptacek", "sourceUrl": "https://startupintros.com/orgs/fly-io", "category": "Founding" },
-      { "date": "2020", "event": "Seed round", "description": "Early funding to build the platform on owned hardware", "sourceUrl": "https://pitchbook.com/profiles/company/182654-47", "category": "Funding" },
-      { "date": "2021", "event": "$12M Series A", "description": "Intel Capital leads Fly's first disclosed institutional round", "sourceUrl": "https://www.intelcapital.com/fly-io-raises-12-million-series-a-funding-led-by-intel-capital-and-25m-series-b-funding-led-by-andreessen-horowitz-to-revolutionize-the-distributed-cloud/", "category": "Funding" },
-      { "date": "2022-07-28", "event": "$25M Series B", "description": "a16z leads; Fly emerges as the post-Heroku global compute platform", "sourceUrl": "https://a16z.com/announcement/investing-in-fly-io/", "category": "Funding" },
-      { "date": "2023-06-27", "event": "$70M Series C", "description": "EQT Ventures leads; total raised reaches ~$111M during Machines-era growth", "sourceUrl": "https://fly.io/blog/we-raised-a-bunch-of-money/", "category": "Funding" },
-      { "date": "2024-2025", "event": "Agent workloads take off", "description": "Agent-native companies become a major revenue segment as AI agents move to production", "sourceUrl": "https://fly.io/news/fly-io-launches-computers-for-agents/", "category": "Product" },
-      { "date": "2026-07-24", "event": "$25M Series D; Scott Johnston named CEO", "description": "Dell TC & Intel Capital co-lead; 'computers for agents' strategy; Casado and Docter join board; Mackey to advisory", "sourceUrl": "https://fly.io/news/fly-io-launches-computers-for-agents/", "category": "Funding" }
+      {
+        "date": "2017",
+        "event": "Founded",
+        "description": "Kurt Mackey (ex-Compose/IBM) founds Fly (as Docket) with Gravel-Niquet, Dwan, and Ptacek",
+        "sourceUrl": "https://startupintros.com/orgs/fly-io",
+        "category": "Founding"
+      },
+      {
+        "date": "2020",
+        "event": "Seed round",
+        "description": "Early funding to build the platform on owned hardware",
+        "sourceUrl": "https://pitchbook.com/profiles/company/182654-47",
+        "category": "Funding"
+      },
+      {
+        "date": "2021",
+        "event": "$12M Series A",
+        "description": "Intel Capital leads Fly's first disclosed institutional round",
+        "sourceUrl": "https://www.intelcapital.com/fly-io-raises-12-million-series-a-funding-led-by-intel-capital-and-25m-series-b-funding-led-by-andreessen-horowitz-to-revolutionize-the-distributed-cloud/",
+        "category": "Funding"
+      },
+      {
+        "date": "2022-07-28",
+        "event": "$25M Series B",
+        "description": "a16z leads; Fly emerges as the post-Heroku global compute platform",
+        "sourceUrl": "https://a16z.com/announcement/investing-in-fly-io/",
+        "category": "Funding"
+      },
+      {
+        "date": "2023-06-27",
+        "event": "$70M Series C",
+        "description": "EQT Ventures leads; total raised reaches ~$111M during Machines-era growth",
+        "sourceUrl": "https://fly.io/blog/we-raised-a-bunch-of-money/",
+        "category": "Funding"
+      },
+      {
+        "date": "2024",
+        "event": "Agent workloads take off",
+        "description": "Agent-native companies become a major revenue segment as AI agents move to production",
+        "sourceUrl": "https://fly.io/news/fly-io-launches-computers-for-agents/",
+        "category": "Product"
+      },
+      {
+        "date": "2026-07-24",
+        "event": "$25M Series D; Scott Johnston named CEO",
+        "description": "Dell TC & Intel Capital co-lead; 'computers for agents' strategy; Casado and Docter join board; Mackey to advisory",
+        "sourceUrl": "https://fly.io/news/fly-io-launches-computers-for-agents/",
+        "category": "Funding"
+      }
     ],
     "news": [
       {
@@ -449,7 +868,10 @@
         "date": "2026-07-24",
         "summary": "Series D co-led by Dell TC and Intel Capital; ex-Docker CEO Scott Johnston becomes CEO; strongest quarter in company history driven by agent workloads.",
         "url": "https://fly.io/news/fly-io-launches-computers-for-agents/",
-        "categories": ["Funding", "Leadership"],
+        "categories": [
+          "Funding",
+          "Leadership"
+        ],
         "isUnverified": false
       },
       {
@@ -458,7 +880,9 @@
         "date": "2023-06-27",
         "summary": "EQT Ventures leads the round as total funding reaches ~$111M during rapid Machines-era growth.",
         "url": "https://fly.io/blog/we-raised-a-bunch-of-money/",
-        "categories": ["Funding"],
+        "categories": [
+          "Funding"
+        ],
         "isUnverified": false
       },
       {
@@ -467,19 +891,63 @@
         "date": "2022-07-28",
         "summary": "a16z-led $25M Series B plus first-time disclosure of the $12M Series A established Fly's global-microVM approach.",
         "url": "https://techcrunch.com/2022/07/28/fly-io-wants-to-change-the-way-companies-deploy-apps-at-the-edge/",
-        "categories": ["Funding"],
+        "categories": [
+          "Funding"
+        ],
         "isUnverified": false
       }
     ],
     "sources": [
-      { "claim": "$25M Series D co-led by Dell TC & Intel Capital; Scott Johnston CEO; 37K+ customers; agent metrics", "sourceName": "Fly.io News", "url": "https://fly.io/news/fly-io-launches-computers-for-agents/", "dateAccessed": "2026-09-26", "verified": true },
-      { "claim": "$12M Series A (Intel Capital) and $25M Series B (a16z)", "sourceName": "Intel Capital / TechCrunch", "url": "https://techcrunch.com/2022/07/28/fly-io-wants-to-change-the-way-companies-deploy-apps-at-the-edge/", "dateAccessed": "2026-09-26", "verified": true },
-      { "claim": "$70M Series C led by EQT Ventures (2023)", "sourceName": "Fly.io Blog", "url": "https://fly.io/blog/we-raised-a-bunch-of-money/", "dateAccessed": "2026-09-26", "verified": true },
-      { "claim": "Total funding ~$136M; investor list", "sourceName": "PitchBook", "url": "https://pitchbook.com/profiles/company/182654-47", "dateAccessed": "2026-09-26", "verified": true },
-      { "claim": "Founders: Mackey, Gravel-Niquet, Dwan, Ptacek; founded 2017", "sourceName": "StartupIntros / a16z", "url": "https://a16z.com/announcement/investing-in-fly-io/", "dateAccessed": "2026-09-26", "verified": true },
-      { "claim": "Phonic, Firecrawl, Kilocode, Plastic Labs quotes and usage", "sourceName": "Fly.io News", "url": "https://fly.io/news/fly-io-launches-computers-for-agents/", "dateAccessed": "2026-09-26", "verified": true }
+      {
+        "claim": "$25M Series D co-led by Dell TC & Intel Capital; Scott Johnston CEO; 37K+ customers; agent metrics",
+        "sourceName": "Fly.io News",
+        "url": "https://fly.io/news/fly-io-launches-computers-for-agents/",
+        "dateAccessed": "2026-09-26",
+        "verified": true
+      },
+      {
+        "claim": "$12M Series A (Intel Capital) and $25M Series B (a16z)",
+        "sourceName": "Intel Capital / TechCrunch",
+        "url": "https://techcrunch.com/2022/07/28/fly-io-wants-to-change-the-way-companies-deploy-apps-at-the-edge/",
+        "dateAccessed": "2026-09-26",
+        "verified": true
+      },
+      {
+        "claim": "$70M Series C led by EQT Ventures (2023)",
+        "sourceName": "Fly.io Blog",
+        "url": "https://fly.io/blog/we-raised-a-bunch-of-money/",
+        "dateAccessed": "2026-09-26",
+        "verified": true
+      },
+      {
+        "claim": "Total funding ~$136M; investor list",
+        "sourceName": "PitchBook",
+        "url": "https://pitchbook.com/profiles/company/182654-47",
+        "dateAccessed": "2026-09-26",
+        "verified": true
+      },
+      {
+        "claim": "Founders: Mackey, Gravel-Niquet, Dwan, Ptacek; founded 2017",
+        "sourceName": "StartupIntros / a16z",
+        "url": "https://a16z.com/announcement/investing-in-fly-io/",
+        "dateAccessed": "2026-09-26",
+        "verified": true
+      },
+      {
+        "claim": "Phonic, Firecrawl, Kilocode, Plastic Labs quotes and usage",
+        "sourceName": "Fly.io News",
+        "url": "https://fly.io/news/fly-io-launches-computers-for-agents/",
+        "dateAccessed": "2026-09-26",
+        "verified": true
+      }
     ],
     "jobs": "https://fly.io/jobs"
   },
-  "similarStartupIds": ["render", "modal", "railway", "vercel", "browserbase"]
+  "similarStartupIds": [
+    "render",
+    "modal",
+    "railway",
+    "vercel",
+    "browserbase"
+  ]
 }

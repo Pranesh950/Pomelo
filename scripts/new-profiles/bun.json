@@ -9,7 +9,9 @@
   "websiteUrl": "https://bun.com",
   "foundedYear": "2021",
   "location": "San Francisco, CA",
-  "founders": ["Jarred Sumner"],
+  "founders": [
+    "Jarred Sumner"
+  ],
   "lastUpdated": "2026-09-26T00:00:00.000Z",
   "profile": {
     "header": {
@@ -24,14 +26,46 @@
     },
     "theTake": "Bun is the rare open-source project that converted raw speed into a category challenge: one Zig binary that runs, installs, bundles, and tests JavaScript faster than the four separate Node tools it replaced. It grew to ~92K GitHub stars and 7M+ monthly downloads while deliberately refusing to monetize — $26M raised, $0 revenue, four years of runway — because Sumner believed the runtime war would be decided by ecosystem completeness, not subscription revenue.\n\nThen AI changed the equation. Bun's single-file executables turned out to be the perfect delivery mechanism for AI coding CLIs: Claude Code, FactoryAI, and OpenCode all ship with Bun inside. When Claude Code crossed a billion dollars of revenue trajectory, Anthropic concluded that if Bun breaks, Claude Code breaks — so it bought the project outright in December 2025, making Bun Anthropic's first developer-infrastructure acquisition and ending the 'how does Bun monetize' question by removing monetization entirely.\n\nPost-acquisition is the fascinating and contested chapter. Anthropic kept every open-source promise — MIT license, public GitHub, active maintenance — but the original team largely dispersed, external contributions dropped, and in May 2026 an AI-driven rewrite moved Bun's core from Zig to Rust, with over half of commits authored by bots. Bun has become the clearest live experiment in what it means for a foundational open-source project to be stewarded by an AI lab and maintained largely by AI itself.",
     "quickStats": [
-      { "label": "Created", "value": "2021 by Jarred Sumner; first release Sept 2021", "verified": true },
-      { "label": "GitHub stars", "value": "~92,000 (mid-2026)", "verified": true },
-      { "label": "Downloads", "value": "7.2M+/month (Oct 2025), 16x growth in 30 months", "verified": true },
-      { "label": "Funding", "value": "$26M ($7M Kleiner Perkins seed; $19M Khosla Series A)", "verified": true },
-      { "label": "Revenue at acquisition", "value": "$0 (by founder's own statement)", "verified": true },
-      { "label": "Acquired", "value": "Anthropic, December 2, 2025", "verified": true },
-      { "label": "License", "value": "MIT, still open source", "verified": true },
-      { "label": "Latest release", "value": "v1.4.2 (Sept 2026)", "verified": true }
+      {
+        "label": "Created",
+        "value": "2021 by Jarred Sumner; first release Sept 2021",
+        "verified": true
+      },
+      {
+        "label": "GitHub stars",
+        "value": "~92,000 (mid-2026)",
+        "verified": true
+      },
+      {
+        "label": "Downloads",
+        "value": "7.2M+/month (Oct 2025), 16x growth in 30 months",
+        "verified": true
+      },
+      {
+        "label": "Funding",
+        "value": "$26M ($7M Kleiner Perkins seed; $19M Khosla Series A)",
+        "verified": true
+      },
+      {
+        "label": "Revenue at acquisition",
+        "value": "$0 (by founder's own statement)",
+        "verified": true
+      },
+      {
+        "label": "Acquired",
+        "value": "Anthropic, December 2, 2025",
+        "verified": true
+      },
+      {
+        "label": "License",
+        "value": "MIT, still open source",
+        "verified": true
+      },
+      {
+        "label": "Latest release",
+        "value": "v1.4.2 (Sept 2026)",
+        "verified": true
+      }
     ],
     "about": "Bun began as a side effect of frustration. In 2021 Jarred Sumner was building a voxel game in the browser; every code change took 45 seconds to show up because of the Next.js dev server's hot reload. He started porting esbuild's JSX/TypeScript transpiler from Go to Zig, and three weeks later had a transpiler benchmarked at 3x esbuild's speed. To get server-side rendering working he needed a runtime, and after a month inside WebKit's source code he embedded JavaScriptCore — Safari's engine, which starts faster than V8 — and Bun, the runtime, was born.\n\nThe first public release in July 2022 was audacious in scope: a bundler, transpiler, runtime (positioned as a drop-in Node.js replacement), test runner, and package manager in one binary. Twenty thousand GitHub stars arrived in the first week. Sumner formed Oven, raised $7M led by Kleiner Perkins with participation from Guillermo Rauch and Y Combinator, and moved a small team to San Francisco. Bun 1.0 shipped September 2023; a $19M Series A led by Khosla Ventures followed, and the team grew to about 14 people.\n\nSubsequent releases closed the compatibility gap with Node and absorbed features developers used to fetch from elsewhere: Bun 1.1 brought Windows support and a built-in shell; 1.2 added Node-compatibility work plus built-in PostgreSQL and S3 clients; 1.3 (October 2025) added a zero-config frontend dev server with hot module replacement, Redis and MySQL clients, and pushed Node compatibility toward a reported 98%. Production adopters along the way included X, Midjourney, Slack, Figma, and The New York Times, and Tailwind's standalone CLI is built with Bun.\n\nThe turning point was AI. Late 2024 onward, AI coding tools went from demos to daily drivers — and they were built with Bun, because Bun's single-file executables compile any JavaScript project into a self-contained binary that runs anywhere. Claude Code ships as a Bun executable; so do FactoryAI and OpenCode. Monthly downloads passed 7.2 million in October 2025. But Bun made $0 revenue, and Sumner chose acquisition over the 'VC-backed startup figures out monetization' chapter: on December 2, 2025, Bun joined Anthropic, which now invests in Bun as the infrastructure under Claude Code and the Claude Agent SDK.\n\nThe post-acquisition era has been eventful. Bun 1.4.x continued shipping; European hosting of nothing was required since Bun is software, not a cloud; and in May 2026 Sumner rewrote Bun's core from Zig to Rust using heavy AI assistance — over a million lines of code merged within days, passing the test suite. The rewrite became a flashpoint in debates about AI-authored code at scale, drawing a public response from Zig's creator. RedMonk's analysis found over half of Bun's commits now come from bots, external contributions have fallen sharply, and most of the original team has moved on — a project with a huge user base, an AI-majority maintainer, and a corporate owner with every incentive to keep it fast.",
     "latestSignal": [
@@ -94,9 +128,21 @@
       }
     ],
     "valuationHistory": [
-      { "round": "Seed (2022)", "valuation": "Not publicly disclosed", "date": "2022-08" },
-      { "round": "Series A (2023)", "valuation": "Not publicly disclosed", "date": "2023-09" },
-      { "round": "Anthropic acquisition (2025)", "valuation": "Undisclosed", "date": "2025-12" }
+      {
+        "round": "Seed (2022)",
+        "valuation": "Not publicly disclosed",
+        "date": "2022-08"
+      },
+      {
+        "round": "Series A (2023)",
+        "valuation": "Not publicly disclosed",
+        "date": "2023-09"
+      },
+      {
+        "round": "Anthropic acquisition (2025)",
+        "valuation": "Undisclosed",
+        "date": "2025-12"
+      }
     ],
     "keyFinancialMetrics": {
       "grossMargin": "Not applicable — open-source project, $0 revenue",
@@ -110,17 +156,39 @@
       "source": "https://bun.com/blog/bun-joins-anthropic"
     },
     "capTableSummary": [
-      { "investor": "Kleiner Perkins", "tier": "Tier 1", "notes": "Led $7M seed (Bucky Moore); pre-acquisition lead institutional investor" },
-      { "investor": "Khosla Ventures", "tier": "Tier 1", "notes": "Led $19M Series A around Bun 1.0" },
-      { "investor": "Y Combinator", "tier": "Tier 2", "notes": "Seed participant" },
-      { "investor": "Guillermo Rauch", "tier": "Tier 2", "notes": "Vercel CEO; seed angel" },
-      { "investor": "Anthropic", "tier": "Tier 1", "notes": "Acquirer (Dec 2025); now funds development as Claude infrastructure" }
+      {
+        "investor": "Kleiner Perkins",
+        "tier": "Tier 1",
+        "notes": "Led $7M seed (Bucky Moore); pre-acquisition lead institutional investor"
+      },
+      {
+        "investor": "Khosla Ventures",
+        "tier": "Tier 1",
+        "notes": "Led $19M Series A around Bun 1.0"
+      },
+      {
+        "investor": "Y Combinator",
+        "tier": "Tier 2",
+        "notes": "Seed participant"
+      },
+      {
+        "investor": "Guillermo Rauch",
+        "tier": "Tier 2",
+        "notes": "Vercel CEO; seed angel"
+      },
+      {
+        "investor": "Anthropic",
+        "tier": "Tier 1",
+        "notes": "Acquirer (Dec 2025); now funds development as Claude infrastructure"
+      }
     ],
     "investorCards": [
       {
         "firmName": "Kleiner Perkins",
         "tier": "Tier 1",
-        "roundsParticipated": ["Seed (2022, lead)"],
+        "roundsParticipated": [
+          "Seed (2022, lead)"
+        ],
         "totalEstimatedCheck": "$7M (lead)",
         "fundStageFocus": "Early-stage technology",
         "profileUrl": "https://www.kleinerperkins.com",
@@ -132,7 +200,9 @@
       {
         "firmName": "Khosla Ventures",
         "tier": "Tier 1",
-        "roundsParticipated": ["Series A (2023, lead)"],
+        "roundsParticipated": [
+          "Series A (2023, lead)"
+        ],
         "totalEstimatedCheck": "$19M (lead)",
         "fundStageFocus": "Early and frontier technology",
         "profileUrl": "https://www.khoslaventures.com",
@@ -143,7 +213,9 @@
       {
         "firmName": "Anthropic",
         "tier": "Tier 1",
-        "roundsParticipated": ["Acquisition (2025)"],
+        "roundsParticipated": [
+          "Acquisition (2025)"
+        ],
         "totalEstimatedCheck": "Undisclosed acquisition",
         "fundStageFocus": "Strategic — AI infrastructure",
         "profileUrl": "https://www.anthropic.com",
@@ -156,27 +228,50 @@
       {
         "round": "Seed (August 2022)",
         "investors": [
-          { "name": "Kleiner Perkins", "role": "Lead" },
-          { "name": "Y Combinator", "role": "Participant" },
-          { "name": "Guillermo Rauch", "role": "Angel" }
+          {
+            "name": "Kleiner Perkins",
+            "role": "Lead"
+          },
+          {
+            "name": "Y Combinator",
+            "role": "Participant"
+          },
+          {
+            "name": "Guillermo Rauch",
+            "role": "Angel"
+          }
         ]
       },
       {
         "round": "Series A (September 2023)",
         "investors": [
-          { "name": "Khosla Ventures", "role": "Lead" }
+          {
+            "name": "Khosla Ventures",
+            "role": "Lead"
+          }
         ]
       },
       {
         "round": "Acquisition (December 2025)",
         "investors": [
-          { "name": "Anthropic", "role": "Acquirer" }
+          {
+            "name": "Anthropic",
+            "role": "Acquirer"
+          }
         ]
       }
     ],
     "notableAngels": [
-      { "name": "Guillermo Rauch", "background": "Vercel founder & CEO; creator of Socket.io and Next.js ecosystem stalwart", "linkedInUrl": "" },
-      { "name": "Shrav Mehta", "background": "Founder of Secureframe; early Bun supporter credited in the seed announcement", "linkedInUrl": "" }
+      {
+        "name": "Guillermo Rauch",
+        "background": "Vercel founder & CEO; creator of Socket.io and Next.js ecosystem stalwart",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Shrav Mehta",
+        "background": "Founder of Secureframe; early Bun supporter credited in the seed announcement",
+        "linkedInUrl": ""
+      }
     ],
     "products": [
       {
@@ -186,7 +281,14 @@
         "deploymentStatus": "Generally Available",
         "longDescription": "Runs JS and TS directly with no transpile step, starts 4x faster than Node in early benchmarks, and ships batteries-included APIs: SQLite, PostgreSQL, MySQL, Redis, S3, file I/O, HTTP server, WebSockets, TLS, hashing, and a Bash-like shell.",
         "keySpecs": "JavaScriptCore engine, ~98% Node compatibility, Windows/macOS/Linux",
-        "knownCustomers": ["X", "Midjourney", "Slack", "Figma", "The New York Times", "Tailwind (standalone CLI)"],
+        "knownCustomers": [
+          "X",
+          "Midjourney",
+          "Slack",
+          "Figma",
+          "The New York Times",
+          "Tailwind (standalone CLI)"
+        ],
         "differentiators": "One engine for run, test, install, and bundle — no context switching"
       },
       {
@@ -196,7 +298,9 @@
         "deploymentStatus": "Generally Available",
         "longDescription": "Installs packages dramatically faster than npm via a global cache and parallelism, supports workspaces, and reads package.json directly. Also ships a bunx runner for one-off package execution.",
         "keySpecs": "npm-compatible, workspace support, bunx",
-        "knownCustomers": ["Broad JavaScript ecosystem adoption"],
+        "knownCustomers": [
+          "Broad JavaScript ecosystem adoption"
+        ],
         "differentiators": "Speed; single binary — nothing else to install"
       },
       {
@@ -206,7 +310,10 @@
         "deploymentStatus": "Generally Available",
         "longDescription": "Bundles and minifies JS/CSS/HTML, handles SSR for frameworks like Svelte, Nuxt, and Vite projects, and transpiles TS/JSX on the fly at runtime.",
         "keySpecs": "3x faster than esbuild at launch benchmark",
-        "knownCustomers": ["CLI authors", "Frontend teams"],
+        "knownCustomers": [
+          "CLI authors",
+          "Frontend teams"
+        ],
         "differentiators": "Zero-config bundling inside the runtime"
       },
       {
@@ -216,7 +323,9 @@
         "deploymentStatus": "Generally Available",
         "longDescription": "Runs tests with Jest-compatible APIs and dramatically faster startup; reports built into the CLI output.",
         "keySpecs": "Jest-compatible API",
-        "knownCustomers": ["JS projects replacing Jest"],
+        "knownCustomers": [
+          "JS projects replacing Jest"
+        ],
         "differentiators": "No separate test framework dependency"
       },
       {
@@ -226,7 +335,11 @@
         "deploymentStatus": "Generally Available",
         "longDescription": "The feature that made Bun the delivery vehicle for AI CLIs: compiles a JS project into a standalone executable that runs even without Bun or Node installed, with fast startup and native-addon support. Claude Code, FactoryAI, and OpenCode ship this way.",
         "keySpecs": "Cross-platform binaries, fast startup",
-        "knownCustomers": ["Anthropic (Claude Code)", "FactoryAI", "OpenCode"],
+        "knownCustomers": [
+          "Anthropic (Claude Code)",
+          "FactoryAI",
+          "OpenCode"
+        ],
         "differentiators": "The de facto distribution format for AI coding CLIs"
       },
       {
@@ -236,7 +349,9 @@
         "deploymentStatus": "Generally Available",
         "longDescription": "The original itch that started Bun, finally scratched: instant page updates as code changes, no Vite/webpack config required.",
         "keySpecs": "HMR, React Fast Refresh, zero config",
-        "knownCustomers": ["Frontend developers"],
+        "knownCustomers": [
+          "Frontend developers"
+        ],
         "differentiators": "Removes the last reason to leave the Bun toolchain"
       }
     ],
@@ -254,17 +369,31 @@
     "techStack": [
       {
         "category": "Core",
-        "technologies": ["Zig (2021-2026)", "Rust (2026 rewrite)", "JavaScriptCore (WebKit)", "C/C++ bindings"],
+        "technologies": [
+          "Zig (2021-2026)",
+          "Rust (2026 rewrite)",
+          "JavaScriptCore (WebKit)",
+          "C/C++ bindings"
+        ],
         "plainEnglishExplanation": "A native binary wrapping Safari's JavaScript engine, originally written in Zig and rewritten in Rust with AI help"
       },
       {
         "category": "Tooling",
-        "technologies": ["Bundler", "Transpiler", "Test runner", "Package manager", "Shell"],
+        "technologies": [
+          "Bundler",
+          "Transpiler",
+          "Test runner",
+          "Package manager",
+          "Shell"
+        ],
         "plainEnglishExplanation": "The four tools every JS project needs, merged into one executable"
       },
       {
         "category": "Distribution",
-        "technologies": ["Single-file executables", "npm/Homebrew installs"],
+        "technologies": [
+          "Single-file executables",
+          "npm/Homebrew installs"
+        ],
         "plainEnglishExplanation": "Ships as one file — the reason AI CLIs adopted it"
       }
     ],
@@ -333,79 +462,318 @@
       "Enterprise appetite for speed-focused production runtimes"
     ],
     "competitiveMatrix": [
-      { "name": "Node.js (OpenJS Foundation)", "type": "Direct Competitor", "funding": "Foundation-backed", "headcount": "Large ecosystem", "keyDifferentiator": "The incumbent runtime with 15 years of ecosystem", "moatSummary": "Ubiquity and compatibility; slower tooling and startup" },
-      { "name": "Deno (Deno Land)", "type": "Direct Competitor", "funding": "$30M+ raised", "headcount": "~50", "keyDifferentiator": "V8-based, security-first runtime by Node's creator", "moatSummary": "TypeScript-native and URL imports; smaller adoption, cloud business focus" },
-      { "name": "esbuild", "type": "Indirect Competitor", "funding": "Open source", "headcount": "One primary author", "keyDifferentiator": "Go-based bundler Bun originally ported from", "moatSummary": "Extremely fast bundling; bundler only, not a runtime" },
-      { "name": "Vite/Rollup/webpack", "type": "Indirect Competitor", "funding": "Open source / VoidZero VC-backed", "headcount": "Community", "keyDifferentiator": "Dominant frontend dev-server and bundling toolchain", "moatSummary": "Framework integrations everywhere; Bun 1.3 now competes head-on" },
-      { "name": "Bun vs pnpm/npm/yarn", "type": "Indirect Competitor", "funding": "Open source", "headcount": "Community", "keyDifferentiator": "Package managers Bun replaces", "moatSummary": "Installed base; Bun wins on raw speed benchmarks" }
+      {
+        "name": "Node.js (OpenJS Foundation)",
+        "type": "direct",
+        "funding": "Foundation-backed",
+        "headcount": "Large ecosystem",
+        "keyDifferentiator": "The incumbent runtime with 15 years of ecosystem",
+        "moatSummary": "Ubiquity and compatibility; slower tooling and startup"
+      },
+      {
+        "name": "Deno (Deno Land)",
+        "type": "direct",
+        "funding": "$30M+ raised",
+        "headcount": "~50",
+        "keyDifferentiator": "V8-based, security-first runtime by Node's creator",
+        "moatSummary": "TypeScript-native and URL imports; smaller adoption, cloud business focus"
+      },
+      {
+        "name": "esbuild",
+        "type": "indirect",
+        "funding": "Open source",
+        "headcount": "One primary author",
+        "keyDifferentiator": "Go-based bundler Bun originally ported from",
+        "moatSummary": "Extremely fast bundling; bundler only, not a runtime"
+      },
+      {
+        "name": "Vite/Rollup/webpack",
+        "type": "indirect",
+        "funding": "Open source / VoidZero VC-backed",
+        "headcount": "Community",
+        "keyDifferentiator": "Dominant frontend dev-server and bundling toolchain",
+        "moatSummary": "Framework integrations everywhere; Bun 1.3 now competes head-on"
+      },
+      {
+        "name": "Bun vs pnpm/npm/yarn",
+        "type": "indirect",
+        "funding": "Open source",
+        "headcount": "Community",
+        "keyDifferentiator": "Package managers Bun replaces",
+        "moatSummary": "Installed base; Bun wins on raw speed benchmarks"
+      }
     ],
     "riskRegister": [
-      { "category": "Stewardship", "description": "A single corporate owner (Anthropic) controls a foundational open-source project; community contribution has dropped sharply post-acquisition.", "mitigation": "MIT license keeps the code forkable; public pledges to stay open and built-in-public", "severity": "High", "confidence": "High" },
-      { "category": "Maintainability", "description": "Majority-AI-authored codebase and a rushed 1M-line language rewrite raise long-term maintainability questions.", "mitigation": "Test suite passing; Anthropic engineering resources behind it", "severity": "High", "confidence": "Medium" },
-      { "category": "Team Attrition", "description": "RedMonk found most of the original Oven team has stopped contributing; institutional knowledge loss is real.", "mitigation": "Anthropic is hiring engineers for Bun", "severity": "Medium", "confidence": "High" },
-      { "category": "Ecosystem Compatibility", "description": "Node's long tail of packages and native modules will never be 100% compatible.", "mitigation": "Compatibility was the explicit focus of 1.1-1.3 releases (~98% reported)", "severity": "Medium", "confidence": "Medium" }
+      {
+        "category": "Stewardship",
+        "description": "A single corporate owner (Anthropic) controls a foundational open-source project; community contribution has dropped sharply post-acquisition.",
+        "mitigation": "MIT license keeps the code forkable; public pledges to stay open and built-in-public",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "Maintainability",
+        "description": "Majority-AI-authored codebase and a rushed 1M-line language rewrite raise long-term maintainability questions.",
+        "mitigation": "Test suite passing; Anthropic engineering resources behind it",
+        "severity": "High",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Team Attrition",
+        "description": "RedMonk found most of the original Oven team has stopped contributing; institutional knowledge loss is real.",
+        "mitigation": "Anthropic is hiring engineers for Bun",
+        "severity": "Medium",
+        "confidence": "High"
+      },
+      {
+        "category": "Ecosystem Compatibility",
+        "description": "Node's long tail of packages and native modules will never be 100% compatible.",
+        "mitigation": "Compatibility was the explicit focus of 1.1-1.3 releases (~98% reported)",
+        "severity": "Medium",
+        "confidence": "Medium"
+      }
     ],
     "regulatoryEnvironment": {
-      "relevantLaws": ["Open-source license obligations (MIT)", "Export controls on software (limited relevance)"],
-      "oversightBodies": ["OpenJS Foundation ecosystem norms (non-member)", "Corporate open-source governance debates (no formal body)"],
+      "relevantLaws": [
+        "Open-source license obligations (MIT)",
+        "Export controls on software (limited relevance)"
+      ],
+      "oversightBodies": [
+        "OpenJS Foundation ecosystem norms (non-member)",
+        "Corporate open-source governance debates (no formal body)"
+      ],
       "pendingLegislation": [],
       "notes": "No direct regulatory exposure. The relevant 'governance' question is open-source: RedMonk and others have asked whether Anthropic will eventually donate Bun to a neutral foundation, as it did with MCP after a year of ownership."
     },
     "leadership": [
-      { "name": "Jarred Sumner", "title": "Creator & former CEO of Oven; now leads Bun at Anthropic", "initials": "JS", "background": "Previously at Stripe and Amazon; built Bun's first transpiler in three weeks in 2021", "linkedInUrl": "" }
+      {
+        "name": "Jarred Sumner",
+        "title": "Creator & former CEO of Oven; now leads Bun at Anthropic",
+        "initials": "JS",
+        "background": "Previously at Stripe and Amazon; built Bun's first transpiler in three weeks in 2021",
+        "linkedInUrl": ""
+      }
     ],
     "boardOfDirectors": [
-      { "name": "Jarred Sumner", "title": "Bun lead (post-acquisition)", "affiliation": "Anthropic", "isInvestorSeat": false }
+      {
+        "name": "Jarred Sumner",
+        "title": "Bun lead (post-acquisition)",
+        "affiliation": "Anthropic",
+        "isInvestorSeat": false
+      }
     ],
     "keyHiresDepartures": {
       "notableHires": [
-        { "name": "Bun engineering team (~14 by 2023)", "title": "Runtime, bundler, and platform engineers", "date": "2022-2023", "previousCompany": "Various" }
+        {
+          "name": "Bun engineering team (~14 by 2023)",
+          "title": "Runtime, bundler, and platform engineers",
+          "date": "2022-2023",
+          "previousCompany": "Various"
+        }
       ],
       "notableDepartures": [
-        { "name": "Most of original Oven team (4+ of ~7 identifiable contributors)", "title": "Engineering", "date": "2026", "previousCompany": "Oven → departed post-acquisition (per RedMonk contributor analysis)" }
+        {
+          "name": "Most of original Oven team (4+ of ~7 identifiable contributors)",
+          "title": "Engineering",
+          "date": "2026",
+          "previousCompany": "Oven → departed post-acquisition (per RedMonk contributor analysis)"
+        }
       ]
     },
     "orgSizeByFunction": [
-      { "function": "Runtime Engineering", "percentage": "~70%" },
-      { "function": "Developer Relations & Docs", "percentage": "~20%" },
-      { "function": "Operations", "percentage": "~10%" }
+      {
+        "function": "Runtime Engineering",
+        "percentage": "~70%"
+      },
+      {
+        "function": "Developer Relations & Docs",
+        "percentage": "~20%"
+      },
+      {
+        "function": "Operations",
+        "percentage": "~10%"
+      }
     ],
     "gtmMotion": "Pre-acquisition: pure open-source adoption funnel — a fast free binary, viral benchmarks, and word of mouth; zero sales, zero marketing spend, monetization deferred. Post-acquisition: no commercial GTM at all. Bun is distributed as open-source infrastructure with distribution amplified through Claude Code's install base and AI coding tools that recommend Bun in generated projects.",
     "targetCustomerSegments": [
-      { "segment": "JavaScript/TypeScript developers", "tags": ["Free", "Speed", "All-in-one"] },
-      { "segment": "AI coding tool vendors", "tags": ["Single-file executables", "Fast startup", "Embedding"] },
-      { "segment": "Enterprises with performance-sensitive JS services", "tags": ["Production runtime", "Cost efficiency"] }
+      {
+        "segment": "JavaScript/TypeScript developers",
+        "tags": [
+          "Free",
+          "Speed",
+          "All-in-one"
+        ]
+      },
+      {
+        "segment": "AI coding tool vendors",
+        "tags": [
+          "Single-file executables",
+          "Fast startup",
+          "Embedding"
+        ]
+      },
+      {
+        "segment": "Enterprises with performance-sensitive JS services",
+        "tags": [
+          "Production runtime",
+          "Cost efficiency"
+        ]
+      }
     ],
-    "distributionChannels": ["bun.com and GitHub (oven-sh/bun)", "npm registry", "Homebrew and direct binaries", "Claude Code and AI tool install base", "Social virality of benchmark posts", "Conference talks and community content"],
-    "salesCycleSignal": { "estimatedCycleLength": "N/A — no sales motion", "dealSizeRange": "$0 (free software)" },
+    "distributionChannels": [
+      "bun.com and GitHub (oven-sh/bun)",
+      "npm registry",
+      "Homebrew and direct binaries",
+      "Claude Code and AI tool install base",
+      "Social virality of benchmark posts",
+      "Conference talks and community content"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "N/A — no sales motion",
+      "dealSizeRange": "$0 (free software)"
+    },
     "knownCustomers": [
-      { "name": "Anthropic", "description": "Owner; Claude Code ships as a Bun executable", "isPublic": true },
-      { "name": "X (Twitter)", "description": "Production usage cited in Bun 1.2 era", "isPublic": true },
-      { "name": "Midjourney", "description": "Production usage cited in Bun 1.2 era", "isPublic": true },
-      { "name": "Figma", "description": "Speed-focused production system adopter (RedMonk)", "isPublic": true },
-      { "name": "The New York Times", "description": "Production adopter (RedMonk)", "isPublic": true },
-      { "name": "Slack", "description": "Production adopter (RedMonk)", "isPublic": true },
-      { "name": "Tailwind Labs", "description": "Tailwind standalone CLI is built with Bun", "isPublic": true },
-      { "name": "Cursor / Lovable / Windsurf", "description": "AI app builders using Bun in their stacks (RedMonk)", "isPublic": true }
+      {
+        "name": "Anthropic",
+        "description": "Owner; Claude Code ships as a Bun executable",
+        "isPublic": true
+      },
+      {
+        "name": "X (Twitter)",
+        "description": "Production usage cited in Bun 1.2 era",
+        "isPublic": true
+      },
+      {
+        "name": "Midjourney",
+        "description": "Production usage cited in Bun 1.2 era",
+        "isPublic": true
+      },
+      {
+        "name": "Figma",
+        "description": "Speed-focused production system adopter (RedMonk)",
+        "isPublic": true
+      },
+      {
+        "name": "The New York Times",
+        "description": "Production adopter (RedMonk)",
+        "isPublic": true
+      },
+      {
+        "name": "Slack",
+        "description": "Production adopter (RedMonk)",
+        "isPublic": true
+      },
+      {
+        "name": "Tailwind Labs",
+        "description": "Tailwind standalone CLI is built with Bun",
+        "isPublic": true
+      },
+      {
+        "name": "Cursor / Lovable / Windsurf",
+        "description": "AI app builders using Bun in their stacks (RedMonk)",
+        "isPublic": true
+      }
     ],
     "partnershipEcosystem": [
-      { "partner": "Anthropic", "type": "Owner / Strategic", "description": "Acquired Bun Dec 2025; Bun powers Claude Code and Claude Agent SDK" },
-      { "partner": "WebKit / JavaScriptCore community", "type": "Upstream Dependency", "description": "Bun embeds Safari's JS engine as its core" },
-      { "partner": "GitHub & CircleCI", "type": "Platform", "description": "CI runner support added late 2025" },
-      { "partner": "AI coding tools (FactoryAI, OpenCode, Cursor)", "type": "Ecosystem", "description": "Ship on or build with Bun" }
+      {
+        "partner": "Anthropic",
+        "type": "Owner / Strategic",
+        "description": "Acquired Bun Dec 2025; Bun powers Claude Code and Claude Agent SDK"
+      },
+      {
+        "partner": "WebKit / JavaScriptCore community",
+        "type": "Upstream Dependency",
+        "description": "Bun embeds Safari's JS engine as its core"
+      },
+      {
+        "partner": "GitHub & CircleCI",
+        "type": "Platform",
+        "description": "CI runner support added late 2025"
+      },
+      {
+        "partner": "AI coding tools (FactoryAI, OpenCode, Cursor)",
+        "type": "Ecosystem",
+        "description": "Ship on or build with Bun"
+      }
     ],
     "timeline": [
-      { "date": "2021-05", "event": "First benchmark", "description": "Sumner ports esbuild's transpiler to Zig; tweets 3x-esbuild JSX benchmark", "sourceUrl": "https://bun.com/blog/bun-joins-anthropic", "category": "Founding" },
-      { "date": "2021-09-14", "event": "Project starts", "description": "First releases on GitHub under oven-sh/bun", "sourceUrl": "", "category": "Founding" },
-      { "date": "2022-07-05", "event": "Bun v0.1.0", "description": "Public launch; 20K GitHub stars in the first week", "sourceUrl": "https://bun.com/blog/bun-joins-anthropic", "category": "Product" },
-      { "date": "2022-08-24", "event": "$7M seed", "description": "Kleiner Perkins leads; Oven company formed", "sourceUrl": "https://en.wikipedia.org/wiki/Bun_(software)", "category": "Funding" },
-      { "date": "2023-09-08", "event": "Bun 1.0", "description": "First stable release; $19M Series A led by Khosla Ventures follows", "sourceUrl": "", "category": "Product" },
-      { "date": "2024-04-01", "event": "Bun 1.1 (Windows)", "description": "Windows support and Bun Shell arrive", "sourceUrl": "", "category": "Product" },
-      { "date": "2025-01", "event": "Bun 1.2", "description": "Big Node compatibility gains; built-in PostgreSQL and S3 clients; X and Midjourney production use", "sourceUrl": "", "category": "Product" },
-      { "date": "2025-10-10", "event": "Bun 1.3", "description": "Frontend dev server with HMR, Redis/MySQL clients; biggest release to date", "sourceUrl": "https://bun.com/blog/bun-v1.3", "category": "Product" },
-      { "date": "2025-12-02", "event": "Acquired by Anthropic", "description": "Bun joins Anthropic to power Claude Code and Claude Agent SDK; stays MIT open source", "sourceUrl": "https://bun.com/blog/bun-joins-anthropic", "category": "Funding" },
-      { "date": "2026-05-14", "event": "Zig → Rust AI rewrite", "description": "1M+ lines rewritten with heavy AI use, merged within days; sparks industry debate", "sourceUrl": "https://www.theregister.com/2026/05/15/", "category": "Product" },
-      { "date": "2026-09-05", "event": "Bun 1.4.2", "description": "Latest stable release under Anthropic stewardship", "sourceUrl": "https://github.com/oven-sh/bun/releases", "category": "Product" }
+      {
+        "date": "2021-05",
+        "event": "First benchmark",
+        "description": "Sumner ports esbuild's transpiler to Zig; tweets 3x-esbuild JSX benchmark",
+        "sourceUrl": "https://bun.com/blog/bun-joins-anthropic",
+        "category": "Founding"
+      },
+      {
+        "date": "2021-09-14",
+        "event": "Project starts",
+        "description": "First releases on GitHub under oven-sh/bun",
+        "sourceUrl": "",
+        "category": "Founding"
+      },
+      {
+        "date": "2022-07-05",
+        "event": "Bun v0.1.0",
+        "description": "Public launch; 20K GitHub stars in the first week",
+        "sourceUrl": "https://bun.com/blog/bun-joins-anthropic",
+        "category": "Product"
+      },
+      {
+        "date": "2022-08-24",
+        "event": "$7M seed",
+        "description": "Kleiner Perkins leads; Oven company formed",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bun_(software)",
+        "category": "Funding"
+      },
+      {
+        "date": "2023-09-08",
+        "event": "Bun 1.0",
+        "description": "First stable release; $19M Series A led by Khosla Ventures follows",
+        "sourceUrl": "",
+        "category": "Product"
+      },
+      {
+        "date": "2024-04-01",
+        "event": "Bun 1.1 (Windows)",
+        "description": "Windows support and Bun Shell arrive",
+        "sourceUrl": "",
+        "category": "Product"
+      },
+      {
+        "date": "2025-01",
+        "event": "Bun 1.2",
+        "description": "Big Node compatibility gains; built-in PostgreSQL and S3 clients; X and Midjourney production use",
+        "sourceUrl": "",
+        "category": "Product"
+      },
+      {
+        "date": "2025-10-10",
+        "event": "Bun 1.3",
+        "description": "Frontend dev server with HMR, Redis/MySQL clients; biggest release to date",
+        "sourceUrl": "https://bun.com/blog/bun-v1.3",
+        "category": "Product"
+      },
+      {
+        "date": "2025-12-02",
+        "event": "Acquired by Anthropic",
+        "description": "Bun joins Anthropic to power Claude Code and Claude Agent SDK; stays MIT open source",
+        "sourceUrl": "https://bun.com/blog/bun-joins-anthropic",
+        "category": "Funding"
+      },
+      {
+        "date": "2026-05-14",
+        "event": "Zig → Rust AI rewrite",
+        "description": "1M+ lines rewritten with heavy AI use, merged within days; sparks industry debate",
+        "sourceUrl": "https://www.theregister.com/2026/05/15/",
+        "category": "Product"
+      },
+      {
+        "date": "2026-09-05",
+        "event": "Bun 1.4.2",
+        "description": "Latest stable release under Anthropic stewardship",
+        "sourceUrl": "https://github.com/oven-sh/bun/releases",
+        "category": "Product"
+      }
     ],
     "news": [
       {
@@ -414,7 +782,10 @@
         "date": "2025-12-02",
         "summary": "Jarred Sumner announces the acquisition: Bun stays MIT-licensed, ships faster, and powers Claude Code and the Claude Agent SDK.",
         "url": "https://bun.com/blog/bun-joins-anthropic",
-        "categories": ["Funding", "Product"],
+        "categories": [
+          "Funding",
+          "Product"
+        ],
         "isUnverified": false
       },
       {
@@ -423,7 +794,9 @@
         "date": "2025-12-03",
         "summary": "Coverage ties the acquisition to Claude Code's scale — which ships as a Bun executable — making Bun load-bearing AI infrastructure.",
         "url": "https://www.devclass.com/ai-ml/2025/12/03/bun-javascript-runtime-acquired-by-anthropic-tying-its-future-to-ai-coding/1727637",
-        "categories": ["Funding"],
+        "categories": [
+          "Funding"
+        ],
         "isUnverified": false
       },
       {
@@ -432,7 +805,9 @@
         "date": "2026-06-04",
         "summary": "Analysis finds AI-authored commits above 50% (peaking 80%+), human contributors halved, external contributions collapsed — and downloads up 16x.",
         "url": "https://redmonk.com/sogrady/2026/06/04/bun-two-lessons/",
-        "categories": ["Analysis"],
+        "categories": [
+          "Analysis"
+        ],
         "isUnverified": false
       },
       {
@@ -441,19 +816,62 @@
         "date": "2026-05-15",
         "summary": "The experimental Zig-to-Rust rewrite — over a million lines, AI-assisted — merged within days and passed the test suite.",
         "url": "https://www.theregister.com/2026/05/15/bun_rust_rewrite/",
-        "categories": ["Product"],
+        "categories": [
+          "Product"
+        ],
         "isUnverified": false
       }
     ],
     "sources": [
-      { "claim": "Acquired by Anthropic Dec 2, 2025; stays open source; $0 revenue at acquisition", "sourceName": "Bun Blog", "url": "https://bun.com/blog/bun-joins-anthropic", "dateAccessed": "2026-09-26", "verified": true },
-      { "claim": "$7M seed led by Kleiner Perkins (Aug 2022)", "sourceName": "Bun on X / Wikipedia", "url": "https://en.wikipedia.org/wiki/Bun_(software)", "dateAccessed": "2026-09-26", "verified": true },
-      { "claim": "$19M Series A led by Khosla Ventures; team of 14", "sourceName": "Bun Blog", "url": "https://bun.com/blog/bun-joins-anthropic", "dateAccessed": "2026-09-26", "verified": true },
-      { "claim": "16x download growth to 7.3M/month; AI commits >50%", "sourceName": "RedMonk", "url": "https://redmonk.com/sogrady/2026/06/04/bun-two-lessons/", "dateAccessed": "2026-09-26", "verified": true },
-      { "claim": "Zig→Rust rewrite details", "sourceName": "Wikipedia / The Register", "url": "https://en.wikipedia.org/wiki/Bun_(software)", "dateAccessed": "2026-09-26", "verified": true },
-      { "claim": "~92K GitHub stars; 1.52M weekly npm downloads (bun package)", "sourceName": "Tech Insider comparison", "url": "https://tech-insider.org/bun-vs-node-js-2026/", "dateAccessed": "2026-09-26", "verified": true }
+      {
+        "claim": "Acquired by Anthropic Dec 2, 2025; stays open source; $0 revenue at acquisition",
+        "sourceName": "Bun Blog",
+        "url": "https://bun.com/blog/bun-joins-anthropic",
+        "dateAccessed": "2026-09-26",
+        "verified": true
+      },
+      {
+        "claim": "$7M seed led by Kleiner Perkins (Aug 2022)",
+        "sourceName": "Bun on X / Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bun_(software)",
+        "dateAccessed": "2026-09-26",
+        "verified": true
+      },
+      {
+        "claim": "$19M Series A led by Khosla Ventures; team of 14",
+        "sourceName": "Bun Blog",
+        "url": "https://bun.com/blog/bun-joins-anthropic",
+        "dateAccessed": "2026-09-26",
+        "verified": true
+      },
+      {
+        "claim": "16x download growth to 7.3M/month; AI commits >50%",
+        "sourceName": "RedMonk",
+        "url": "https://redmonk.com/sogrady/2026/06/04/bun-two-lessons/",
+        "dateAccessed": "2026-09-26",
+        "verified": true
+      },
+      {
+        "claim": "Zig→Rust rewrite details",
+        "sourceName": "Wikipedia / The Register",
+        "url": "https://en.wikipedia.org/wiki/Bun_(software)",
+        "dateAccessed": "2026-09-26",
+        "verified": true
+      },
+      {
+        "claim": "~92K GitHub stars; 1.52M weekly npm downloads (bun package)",
+        "sourceName": "Tech Insider comparison",
+        "url": "https://tech-insider.org/bun-vs-node-js-2026/",
+        "dateAccessed": "2026-09-26",
+        "verified": true
+      }
     ],
     "jobs": "Bun development is led inside Anthropic; see https://www.anthropic.com/careers"
   },
-  "similarStartupIds": ["anthropic", "vercel", "cursor", "lovable"]
+  "similarStartupIds": [
+    "anthropic",
+    "vercel",
+    "cursor",
+    "lovable"
+  ]
 }

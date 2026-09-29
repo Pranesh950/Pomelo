@@ -1,0 +1,744 @@
+{
+  "id": "openhands",
+  "name": "OpenHands (All Hands AI)",
+  "industry": "Developer Tools / Open-Source AI Coding Agents",
+  "schemaVersion": 1,
+  "tagline": "The open-source coding agent platform — born as OpenDevin, now 'the operating system for agentic software development'",
+  "elevatorPitch": "OpenHands is the most-starred open-source coding agent project in the world — 70,000+ GitHub stars, 500+ contributors, and 3M+ downloads — built by All Hands AI, a Boston startup founded in 2024 by Robert Brennan, Graham Neubig (CMU professor) and Xingyao Wang (UIUC PhD). It started in March 2024 as OpenDevin, a community counter to closed coding-agent demos, and grew into a full platform: an autonomous agent that takes whole engineering tasks, a cloud service, an Agent SDK, and an enterprise edition. All Hands AI raised a $5M seed led by Menlo Ventures (September 2024) and an $18.8M Series A led by Madrona (November 2025), with engineers at AMD, Apple, Google, Amazon and NVIDIA cited as users.",
+  "logoEmoji": "🙌",
+  "websiteUrl": "https://openhands.dev",
+  "foundedYear": "2024",
+  "location": "Boston, MA, United States",
+  "founders": [
+    "Robert Brennan",
+    "Graham Neubig",
+    "Xingyao Wang"
+  ],
+  "lastUpdated": "2026-09-29T00:00:00.000Z",
+  "profileQuality": 0.9,
+  "profile": {
+    "header": {
+      "logo": "🙌",
+      "name": "OpenHands (All Hands AI)",
+      "tagline": "The open-source coding agent platform — born as OpenDevin",
+      "foundedYear": "2024",
+      "hq": "Boston, MA, United States",
+      "employeeCount": "Small startup team anchoring a 500+ contributor open-source community",
+      "website": "https://openhands.dev",
+      "stage": "Series A ($18.8M, November 2025); ~$23.8M total funding"
+    },
+    "theTake": "OpenHands is the open-source answer to the question 'who owns the coding agent?' While Cognition, Cursor and the model labs race to sell proprietary agents, All Hands AI built the community-owned alternative — and won the internet's vote. The project began in March 2024 as OpenDevin, forked within a day of Cognition's viral Devin demo, and within eighteen months had become the most-starred open-source coding agent on GitHub: 70,000+ stars, 500+ contributors, 3M+ downloads, and repeated appearances at the top of SWE-bench, the field's standard software-engineering benchmark.\n\nThe company's strategy is textbook open-core with an unusually credible research base. Co-founder Graham Neubig is a Carnegie Mellon professor whose lab produced some of the first open-source code LLMs and web agents; co-founder Xingyao Wang started the project as a UIUC PhD student. That academic pedigree shows up in the engineering: the OpenHands Agent SDK (2025) and its research papers are cited across the agent-building world, and the platform is deliberately model-agnostic — it runs Claude, GPT, or a model you fine-tuned yourself, on your machine or theirs.\n\nMonetization follows the community: OpenHands Cloud (usage-based hosting with GitHub, GitLab, Slack and Jira integrations) plus a source-available enterprise edition adding Docker sandbox isolation, role-based access controls and audit trails. The pitch to enterprises is trust — self-hostable, auditable, and not locked to any vendor. Engineers at AMD, Apple, Google, Amazon, NVIDIA, Netflix, TikTok, Mastercard and VMware are cited as users.\n\nThe risks are familiar to every open-source AI company: closed rivals ship faster on frontier-model budgets, and 'open' is a strategy, not a moat, if the enterprise tier converts poorly. At ~$23.8M raised, All Hands is one of the smallest companies in its weight class — which is exactly the point it needs its next round to prove is sustainable.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "2024 (project launched March 2024 as OpenDevin)",
+        "verified": true
+      },
+      {
+        "label": "Founders",
+        "value": "Robert Brennan (CEO), Graham Neubig (Chief Scientist, CMU), Xingyao Wang (Chief AI Officer)",
+        "verified": true
+      },
+      {
+        "label": "Total raised",
+        "value": "~$23.8M ($5M seed + $18.8M Series A)",
+        "verified": true
+      },
+      {
+        "label": "Latest round",
+        "value": "$18.8M Series A led by Madrona (November 2025)",
+        "verified": true
+      },
+      {
+        "label": "Open-source reach",
+        "value": "70,000+ GitHub stars; 500+ contributors; 3M+ downloads",
+        "verified": true
+      },
+      {
+        "label": "Known users",
+        "value": "Engineers at AMD, Apple, Google, Amazon, NVIDIA, Netflix, Mastercard and more (self-run)",
+        "verified": false
+      }
+    ],
+    "about": "OpenHands is an open-source platform for AI coding agents — software that picks up an engineering task and actually finishes it. Give it a bug, a feature request or a refactor, and it plans the work, edits files across a repository, runs commands and tests, and browses documentation, all inside a sandboxed environment the team controls. It is model-agnostic (Claude, GPT, or your own fine-tune) and self-hostable by design.\n\nThe project launched in March 2024 as OpenDevin — an open response to the wave of autonomous-coding-agent demos, started, in the founders' telling, as a single text file on GitHub. It was renamed OpenHands as the company, All Hands AI, formed around it. The founding trio combines open-source software leadership (CEO Robert Brennan, ex-Google senior engineer and Fairwinds VP) with serious research credentials: Graham Neubig, CMU Language Technologies Institute professor and a pioneer of open-source code LLMs and web agents, and Xingyao Wang, the UIUC PhD student whose interactive-agent research seeded the project.\n\nThe product family now spans five surfaces: the open-source agent, OpenHands Cloud (hosted, with GitHub/GitLab/Bitbucket/Slack/Jira integrations), a CLI and local GUI, a composable Python/TypeScript Agent SDK published with an arXiv paper in 2025, and a source-available Enterprise Edition with sandbox isolation, RBAC and audit trails. A 2025 partnership with AMD brought private, on-device coding agents to Ryzen AI PCs via the Lemonade Server.\n\nThe company frames its market position simply: where rivals ship closed products, OpenHands ships the agent itself, source and all — betting that when software touches a team's whole codebase, transparency and control beat novelty.",
+    "latestSignal": [
+      {
+        "headline": "OpenHands raises $18.8M Series A led by Madrona",
+        "abstract": "Madrona leads the round to bring open-source cloud coding agents to enterprises, framing OpenHands as 'the operating system for agentic software development'. Menlo, Pillar, Obvious, Fujitsu Ventures and Alumni Ventures participate.",
+        "publisher": "OpenHands / LinkedIn announcement",
+        "date": "2025-11-12",
+        "url": "https://www.openhands.dev/blog"
+      },
+      {
+        "headline": "OpenHands Software Agent SDK published as a research paper",
+        "abstract": "The team details the composable SDK behind OpenHands V1 — Python, TypeScript and REST APIs for building production coding agents — positioning it as one of the most complete open agent harnesses.",
+        "publisher": "arXiv",
+        "date": "2025-11-05",
+        "url": "https://arxiv.org/html/2511.03690v2"
+      },
+      {
+        "headline": "Agent Canvas turns coding agents into a self-hosted engineering team",
+        "abstract": "New OpenHands Cloud release adds a developer control center for running parallel agents, keeping tasks and results visible, and turning working workflows into repeatable automations.",
+        "publisher": "OpenHands Blog",
+        "date": "2026-03-06",
+        "url": "https://www.openhands.dev/blog/openhands-product-update---march-2026"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2024-09-05",
+        "roundType": "Seed",
+        "amount": "$5M",
+        "leadInvestors": "Menlo Ventures",
+        "valuationAtRound": null,
+        "sourceUrl": "https://www.openhands.dev/blog/press-release-all-hands-announces-5m-to-scale-ai-agent-for-software-development"
+      },
+      {
+        "date": "2025-11",
+        "roundType": "Series A",
+        "amount": "$18.8M",
+        "leadInvestors": "Madrona",
+        "valuationAtRound": null,
+        "sourceUrl": "https://startupintros.com/orgs/all-hands-ai"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Seed",
+        "valuation": "Not disclosed",
+        "date": "2024-09"
+      },
+      {
+        "round": "Series A",
+        "valuation": "Not disclosed",
+        "date": "2025-11"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Not disclosed",
+      "ltvCac": "Not disclosed",
+      "paybackPeriod": "Not disclosed",
+      "arr": "Not disclosed; revenue from OpenHands Cloud (usage-based) and Enterprise Edition"
+    },
+    "revenueStatus": {
+      "text": "All Hands AI does not publish revenue. The open-core model monetizes scale and governance: OpenHands Cloud is usage-based hosting, and the source-available Enterprise Edition adds security, access controls and audit trails for large teams.",
+      "sourced": true,
+      "source": "https://yespress.io/openhands"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Madrona",
+        "tier": "Tier 1 — lead (Series A)",
+        "notes": "Seattle firm; framed OpenHands as 'the OS for agentic software development'"
+      },
+      {
+        "investor": "Menlo Ventures",
+        "tier": "Tier 1 — lead (Seed)",
+        "notes": "Led the $5M seed; partner Joff Redfern (ex-Atlassian CPO) championed the open-source approach"
+      },
+      {
+        "investor": "Pillar VC",
+        "tier": "Tier 2",
+        "notes": "Seed and Series A participant; partner Parker McKee cited the largest open-source coding-agent community"
+      },
+      {
+        "investor": "Betaworks",
+        "tier": "Tier 2",
+        "notes": "Seed participant"
+      },
+      {
+        "investor": "Fujitsu Ventures / Obvious Ventures / Alumni Ventures",
+        "tier": "Tier 2",
+        "notes": "Series A participants"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Madrona",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series A"
+        ],
+        "totalEstimatedCheck": "Lead investor",
+        "fundStageFocus": "Pacific-NW early-stage and AI infrastructure",
+        "profileUrl": "https://www.madrona.com/"
+      },
+      {
+        "firmName": "Menlo Ventures",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Seed"
+        ],
+        "totalEstimatedCheck": "Lead investor ($5M)",
+        "fundStageFocus": "Early/growth; active AI infra investor",
+        "profileUrl": "https://menlovc.com/"
+      },
+      {
+        "firmName": "Pillar VC",
+        "tier": "Tier 2",
+        "roundsParticipated": [
+          "Seed",
+          "Series A"
+        ],
+        "totalEstimatedCheck": "Participant",
+        "fundStageFocus": "Boston-area deep tech and AI",
+        "profileUrl": "https://www.pillar.vc/"
+      },
+      {
+        "firmName": "Betaworks",
+        "tier": "Tier 2",
+        "roundsParticipated": [
+          "Seed"
+        ],
+        "totalEstimatedCheck": "Participant",
+        "fundStageFocus": "Builder studio and seed fund",
+        "profileUrl": "https://betaworks.com/"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Seed (September 2024)",
+        "investors": [
+          {
+            "name": "Menlo Ventures",
+            "role": "Lead"
+          },
+          {
+            "name": "Pillar VC",
+            "role": "Participant"
+          },
+          {
+            "name": "Betaworks",
+            "role": "Participant"
+          },
+          {
+            "name": "Rebellion",
+            "role": "Participant"
+          }
+        ]
+      },
+      {
+        "round": "Series A (November 2025)",
+        "investors": [
+          {
+            "name": "Madrona",
+            "role": "Lead"
+          },
+          {
+            "name": "Menlo Ventures",
+            "role": "Participant"
+          },
+          {
+            "name": "Pillar VC",
+            "role": "Participant"
+          },
+          {
+            "name": "Obvious Ventures",
+            "role": "Participant"
+          },
+          {
+            "name": "Fujitsu Ventures",
+            "role": "Participant"
+          },
+          {
+            "name": "Alumni Ventures",
+            "role": "Participant"
+          }
+        ]
+      }
+    ],
+    "notableAngels": [
+      {
+        "name": "Thomas Wolf",
+        "background": "Co-founder of Hugging Face",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Soumith Chintala",
+        "background": "Creator of PyTorch, Meta VP",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Jeff Hammerbacher",
+        "background": "Co-founder of Cloudera",
+        "linkedInUrl": ""
+      }
+    ],
+    "products": [
+      {
+        "name": "OpenHands Agent (open source)",
+        "description": "The open-source autonomous coding agent that solves engineering tasks end-to-end inside a sandboxed environment. Formerly OpenDevin.",
+        "category": "Developer tool / open source",
+        "deploymentStatus": "live",
+        "longDescription": "The flagship project and the community anchor. Runs on any major model, works across whole repositories, and can be self-hosted. Regularly tops SWE-bench among open agents and is developed by 500+ contributors including academics and industry engineers.",
+        "keySpecs": "MIT-licensed core; model-agnostic; sandboxed execution; CLI and GUI",
+        "differentiators": "The most-starred open-source coding agent; fully self-hostable and auditable"
+      },
+      {
+        "name": "OpenHands Cloud",
+        "description": "Hosted, model-agnostic platform for running coding agents at scale, with GitHub, GitLab, Bitbucket, Slack and Jira integrations.",
+        "category": "Cloud service",
+        "deploymentStatus": "live",
+        "longDescription": "The commercial hosting layer: teams connect their repos and issue trackers and delegate tasks to agents in the cloud. Agent Canvas (2026) adds a control center for running parallel agents and turning successful workflows into repeatable automations. Usage-based pricing.",
+        "keySpecs": "Repo/issue-tracker integrations; parallel agents; Agent Canvas; usage-based billing"
+      },
+      {
+        "name": "OpenHands Software Agent SDK",
+        "description": "Composable, extensible Python/TypeScript/REST toolkit for building production coding agents.",
+        "category": "Developer tool / SDK",
+        "deploymentStatus": "live",
+        "longDescription": "Published in 2025 with an accompanying arXiv paper, the SDK extracts the agent harness from the OpenHands product — tools, sandboxing, event streaming, agent-server protocol — so others can build their own agents on the same foundation. Cited across the agent-engineering ecosystem.",
+        "keySpecs": "Python + TypeScript + REST; agent-server protocol; extensible tool and event system",
+        "differentiators": "One of the most complete open agent SDKs; research-backed"
+      },
+      {
+        "name": "OpenHands Enterprise Edition",
+        "description": "Source-available enterprise deployment with Docker sandbox isolation, role-based access controls and audit trails.",
+        "category": "Enterprise software",
+        "deploymentStatus": "live",
+        "longDescription": "For organizations that need governance: runs inside the customer's own environment, isolates each agent task in a Docker sandbox, and adds RBAC plus audit trails for security review. This and Cloud are the two revenue lines.",
+        "keySpecs": "Self-hosted; Docker isolation; RBAC; audit trails"
+      },
+      {
+        "name": "AMD Local Agents partnership",
+        "description": "Integration with AMD's Lemonade Server to run private, on-device coding agents on Ryzen AI PCs.",
+        "category": "Partnership",
+        "deploymentStatus": "live",
+        "longDescription": "Announced 2025: OpenHands agents run locally on AMD silicon, extending the privacy story to fully offline developer machines.",
+        "keySpecs": "On-device inference via Lemonade Server; Ryzen AI PCs"
+      }
+    ],
+    "pricingModel": "Open source free (MIT); OpenHands Cloud usage-based (per task/agent-hours); Enterprise Edition custom-priced and source-available. Cloud and Enterprise are the revenue engines.",
+    "integrationEcosystem": [
+      "GitHub",
+      "GitLab",
+      "Bitbucket",
+      "Slack",
+      "Jira",
+      "Docker",
+      "AMD Lemonade Server",
+      "Claude / GPT / open models (model-agnostic)"
+    ],
+    "techStack": [
+      {
+        "category": "Agent runtime",
+        "technologies": [
+          "Sandboxed environments (Docker)",
+          "Event-streaming agent loop",
+          "Software Agent SDK"
+        ],
+        "plainEnglishExplanation": "Each agent works inside its own isolated computer — it can edit code and run tests without touching your machine."
+      },
+      {
+        "category": "Models",
+        "technologies": [
+          "Claude",
+          "GPT-class models",
+          "Open-weight models",
+          "Local models via AMD Lemonade"
+        ],
+        "plainEnglishExplanation": "Bring whichever model you trust; the platform doesn't lock you to one vendor."
+      },
+      {
+        "category": "Delivery",
+        "technologies": [
+          "GitHub/GitLab/Bitbucket",
+          "Slack + Jira integrations",
+          "CLI + local GUI"
+        ],
+        "plainEnglishExplanation": "Work arrives and ships through the tools teams already use."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "OpenHands agent harness",
+        "description": "The plan-act-observe loop, sandboxing and tool ecosystem tuned for whole-repository engineering tasks.",
+        "category": "Agent architecture",
+        "plainEnglishExplanation": "The machinery that lets an AI work on real codebases for minutes or hours without breaking things."
+      },
+      {
+        "name": "Software Agent SDK + AgentServer protocol",
+        "description": "Composable building blocks for production agents, published open source with research backing.",
+        "category": "SDK / protocol"
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "OpenHands agent platform (MIT core)",
+        "Agent SDK and agent-server protocol",
+        "SWE-bench-topping agent configurations"
+      ],
+      "keyClaims": [
+        "70,000+ GitHub stars, 500+ contributors, 3M+ downloads",
+        "Repeated top open-source results on SWE-bench",
+        "Research lineage from CMU LTI and UIUC interactive-agent work"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Open, model-agnostic agent harness with published research",
+        "Agent SDK that turns the product into an extensible platform"
+      ],
+      "commerciallyPositioned": [
+        "Trust positioning: self-hostable, auditable, MIT-licensed",
+        "Community scale as a funnel for Cloud and Enterprise conversion"
+      ]
+    },
+    "marketSize": {
+      "tam": "Global software development tooling and engineering labor — hundreds of billions annually",
+      "sam": "AI coding agents and agentic dev tooling — tens of billions segment growing rapidly",
+      "som": "Engineering teams that require self-hosting, model choice, and auditability — the open-source-premium slice of the agent market"
+    },
+    "marketDrivers": [
+      "Engineering backlog and toil that agents can realistically absorb",
+      "Enterprise caution about closed, data-egress-limited agent tools",
+      "Rapid model improvement making whole-task agents viable",
+      "Developer preference for open source in daily-driver tooling"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Cognition (Devin, Windsurf)",
+        "type": "direct",
+        "funding": "$2B+ raised; ~$48B valuation (Sept 2026)",
+        "headcount": "Several hundred",
+        "keyDifferentiator": "Closed, polished agent + editor suite with massive commercial traction",
+        "moatSummary": "Brand, revenue scale and two-product enterprise motion"
+      },
+      {
+        "name": "GitHub Copilot / Microsoft",
+        "type": "direct",
+        "funding": "Platform giant",
+        "headcount": "200,000+",
+        "keyDifferentiator": "Default distribution inside the world's largest code host",
+        "moatSummary": "Ubiquity and bundling"
+      },
+      {
+        "name": "Cursor (Anysphere)",
+        "type": "direct",
+        "funding": "$1B+ raised (reported)",
+        "headcount": "~100s",
+        "keyDifferentiator": "Dominant AI-first IDE",
+        "moatSummary": "Developer habit and editor velocity"
+      },
+      {
+        "name": "OpenAI Codex / Google Jules",
+        "type": "indirect",
+        "funding": "Platform giants",
+        "headcount": "N/A",
+        "keyDifferentiator": "Frontier vendors bundling coding agents with their models",
+        "moatSummary": "Model advantage and distribution"
+      },
+      {
+        "name": "SWE-agent / Aider",
+        "type": "indirect",
+        "funding": "Research/open projects",
+        "headcount": "Volunteer",
+        "keyDifferentiator": "Open research agents without a company or product surface",
+        "moatSummary": "Academic mindshare"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Competition",
+        "description": "Closed rivals (Cognition, Cursor, GitHub) outspend OpenHands enormously on model access and product polish.",
+        "mitigation": "Openness, self-hosting and model-agnosticism as durable enterprise requirements; SWE-bench credibility",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "Open-core conversion",
+        "description": "Massive free usage does not automatically become revenue; Cloud/Enterprise conversion is unproven publicly.",
+        "mitigation": "Usage-based Cloud and governance-focused Enterprise tier target the paying half of the market",
+        "severity": "High",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Model dependence",
+        "description": "As a model-agnostic harness, OpenHands captures none of the model-layer margin and depends on frontier API economics.",
+        "mitigation": "Support for open-weight and local models; enterprise deployments where the harness matters more than the model",
+        "severity": "Medium",
+        "confidence": "High"
+      },
+      {
+        "category": "Community governance",
+        "description": "A 500+ contributor project needs careful stewardship; commercial pressure can strain open-source trust.",
+        "mitigation": "MIT-licensed core, public research, and transparent roadmap",
+        "severity": "Medium",
+        "confidence": "Medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "Software export controls (limited applicability)",
+        "Customer-mandated security frameworks (SOC 2-style) for enterprise deployments"
+      ],
+      "oversightBodies": [
+        "None directly; enterprise customers' compliance regimes apply"
+      ],
+      "pendingLegislation": [
+        "EU AI Act obligations for agentic systems in workplace software"
+      ],
+      "notes": "Self-hosting and sandbox isolation are the compliance story; regulatory exposure sits mostly with customers."
+    },
+    "leadership": [
+      {
+        "name": "Robert Brennan",
+        "title": "Co-founder & CEO",
+        "initials": "RB",
+        "background": "Career software builder: senior software engineer at Google, VP of product development at Fairwinds; open-source company operator",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Graham Neubig",
+        "title": "Co-founder & Chief Scientist",
+        "initials": "GN",
+        "background": "Associate professor, CMU Language Technologies Institute; responsible for core advances in open-source code LLMs and web agents",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Xingyao Wang",
+        "title": "Co-founder & Chief AI Officer",
+        "initials": "XW",
+        "background": "Started OpenDevin as a UIUC CS PhD student researching interactive AI agents; prior multimodal pre-training work at Google and unit-test generation at Microsoft",
+        "linkedInUrl": ""
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Robert Brennan",
+        "title": "Board member",
+        "affiliation": "All Hands AI",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "Madrona partner",
+        "title": "Board member",
+        "affiliation": "Madrona",
+        "isInvestorSeat": true
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering & research",
+        "percentage": "~75%"
+      },
+      {
+        "function": "Community & developer relations",
+        "percentage": "~15%"
+      },
+      {
+        "function": "Go-to-market & ops",
+        "percentage": "~10%"
+      }
+    ],
+    "gtmMotion": "Community-first open source: the free agent and SDK build trust and scale, then teams that need hosting, integrations and governance move to OpenHands Cloud or the Enterprise Edition. Enterprise proof points come from engineers at big tech running the OSS privately.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Individual developers and small teams",
+        "tags": [
+          "Free",
+          "Self-host",
+          "Local models"
+        ]
+      },
+      {
+        "segment": "Enterprise engineering orgs with code-security constraints",
+        "tags": [
+          "Self-hosted",
+          "Auditability",
+          "Model choice"
+        ]
+      },
+      {
+        "segment": "Agent developers building on the SDK",
+        "tags": [
+          "Platform",
+          "Research"
+        ]
+      }
+    ],
+    "distributionChannels": [
+      "GitHub community and SWE-bench visibility",
+      "Research publications (arXiv) and academic network",
+      "Word-of-mouth in enterprise engineering",
+      "Cloud marketplace and integrations (GitHub, Slack, Jira)"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Self-serve for Cloud; standard enterprise cycles for Enterprise Edition",
+      "dealSizeRange": "Usage-based cloud spend to custom enterprise contracts"
+    },
+    "knownCustomers": [
+      {
+        "name": "AMD",
+        "description": "Partnership for on-device local agents (Lemonade Server) plus cited engineer usage",
+        "isPublic": true
+      },
+      {
+        "name": "Engineers at Apple, Google, Amazon, NVIDIA, Netflix, TikTok, Mastercard, VMware",
+        "description": "Cited as OpenHands users running it in their own environments (per company materials)",
+        "isPublic": false
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "AMD",
+        "type": "Technology partner",
+        "description": "Local, on-device coding agents on Ryzen AI PCs via Lemonade Server (2025)"
+      },
+      {
+        "partner": "Madrona, Menlo, Pillar, Betaworks, Fujitsu Ventures",
+        "type": "Investors",
+        "description": "Seed and Series A backers"
+      },
+      {
+        "partner": "CMU Language Technologies Institute / academic community",
+        "type": "Research ecosystem",
+        "description": "Founding research ties and a large academic contributor base"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2024-03",
+        "event": "OpenDevin launches on GitHub",
+        "description": "Open-source response to autonomous coding-agent demos; starts as a single text file and grows a community within weeks",
+        "sourceUrl": "https://arxiv.org/abs/2407.16741",
+        "category": "Founding"
+      },
+      {
+        "date": "2024",
+        "event": "All Hands AI founded; project renamed OpenHands",
+        "description": "Brennan, Neubig and Wang form the company around the project",
+        "category": "Founding",
+        "sourceUrl": null
+      },
+      {
+        "date": "2024-09-05",
+        "event": "$5M seed led by Menlo Ventures",
+        "description": "With Pillar VC, Betaworks, Rebellion and angels incl. Hugging Face's Thomas Wolf, Cloudera's Jeff Hammerbacher and PyTorch creator Soumith Chintala",
+        "sourceUrl": "https://www.openhands.dev/blog/press-release-all-hands-announces-5m-to-scale-ai-agent-for-software-development",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-03",
+        "event": "One-year milestone",
+        "description": "60K+ stars, 300+ contributors, topping SWE-bench; enterprise edition and cloud mature",
+        "category": "Product",
+        "sourceUrl": null
+      },
+      {
+        "date": "2025",
+        "event": "Agent SDK + AMD partnership",
+        "description": "Software Agent SDK released with research paper; AMD partnership brings on-device local agents to Ryzen AI PCs",
+        "sourceUrl": "https://arxiv.org/html/2511.03690v2",
+        "category": "Product"
+      },
+      {
+        "date": "2025-11",
+        "event": "$18.8M Series A led by Madrona",
+        "description": "Total funding reaches ~$23.8M; Madrona frames OpenHands as 'the operating system for agentic software development'",
+        "sourceUrl": "https://startupintros.com/orgs/all-hands-ai",
+        "category": "Funding"
+      },
+      {
+        "date": "2026-03",
+        "event": "Agent Canvas ships",
+        "description": "OpenHands Cloud adds a control center for parallel agents and repeatable automations",
+        "sourceUrl": "https://www.openhands.dev/blog/openhands-product-update---march-2026",
+        "category": "Product"
+      }
+    ],
+    "news": [
+      {
+        "headline": "OpenHands raises $18.8M Series A led by Madrona",
+        "source": "OpenHands / LinkedIn",
+        "date": "2025-11-12",
+        "summary": "Madrona leads with Menlo, Pillar, Obvious, Fujitsu Ventures and Alumni Ventures participating; brings total funding to ~$23.8M.",
+        "url": "https://startupintros.com/orgs/all-hands-ai",
+        "categories": [
+          "Funding"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "The OpenHands Software Agent SDK: a composable and extensible foundation for production agents",
+        "source": "arXiv",
+        "date": "2025-11-05",
+        "summary": "Research paper detailing the SDK behind OpenHands V1 — Python, TypeScript and REST APIs for building coding agents.",
+        "url": "https://arxiv.org/html/2511.03690v2",
+        "categories": [
+          "Product",
+          "Research"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "OpenHands passes 70,000 GitHub stars with 500+ contributors",
+        "source": "VMBlog (CEO interview)",
+        "date": "2026-06",
+        "summary": "CEO Robert Brennan discusses the agentic control plane as the project crosses 70K stars, one of the most active open-source AI projects.",
+        "url": "https://vmblog.com/video/openhands-ceo-on-ai-agents-the-new-agentic-control-plane-and-the-future-of-software-development/",
+        "categories": [
+          "Community"
+        ],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "Founded by Robert Brennan (ex-Google, Fairwinds), Graham Neubig (CMU professor), Xingyao Wang (UIUC PhD); OpenDevin launched March 2024; 30K stars and 180 contributors at seed time",
+        "sourceName": "All Hands AI seed press release",
+        "url": "https://www.openhands.dev/blog/press-release-all-hands-announces-5m-to-scale-ai-agent-for-software-development",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "$5M seed led by Menlo with Pillar, Betaworks, Rebellion; angels incl. Thom Wolf, Jeff Hammerbacher, Soumith Chintala",
+        "sourceName": "All Hands AI seed press release",
+        "url": "https://www.openhands.dev/blog/press-release-all-hands-announces-5m-to-scale-ai-agent-for-software-development",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "$18.8M Series A led by Madrona (November 2025); total funding $23.8M across 2 rounds",
+        "sourceName": "StartupIntros / PitchBook",
+        "url": "https://startupintros.com/orgs/all-hands-ai",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "70,000+ GitHub stars, 3M+ downloads, 500+ contributors; users incl. AMD, Apple, Google, Amazon, NVIDIA; product surfaces (Cloud, SDK, Enterprise, AMD partnership); Madrona 'OS for agentic dev' framing",
+        "sourceName": "YesPress company profile",
+        "url": "https://yespress.io/openhands",
+        "dateAccessed": "2026-09-29",
+        "verified": false
+      },
+      {
+        "claim": "Software Agent SDK paper (arXiv 2511.03690); OpenHands platform paper (arXiv 2407.16741, cited 1192+)",
+        "sourceName": "arXiv",
+        "url": "https://arxiv.org/abs/2407.16741",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "70,000+ stars and 500+ contributors per CEO interview",
+        "sourceName": "VMBlog",
+        "url": "https://vmblog.com/video/openhands-ceo-on-ai-agents-the-new-agentic-control-plane-and-the-future-of-software-development/",
+        "dateAccessed": "2026-09-29",
+        "verified": false
+      }
+    ],
+    "jobs": "https://www.openhands.dev/join-us"
+  },
+  "similarStartupIds": [
+    "cognition",
+    "cursor",
+    "windsurf",
+    "copilotkit",
+    "hugging-face"
+  ]
+}

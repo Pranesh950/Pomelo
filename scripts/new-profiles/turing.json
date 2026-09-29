@@ -1,0 +1,618 @@
+{
+  "id": "turing",
+  "name": "Turing",
+  "industry": "AI Data & Talent / Model Improvement",
+  "schemaVersion": 1,
+  "tagline": "The data and talent layer behind frontier AI",
+  "elevatorPitch": "Turing connects frontier AI labs with the expert humans they need — software engineers and domain specialists who generate training data, evaluate models and improve AI coding systems. Founded in 2018 by Jonathan Siddarth and Vijay Krishnan as an AI-powered developer talent marketplace, it pivoted into the model-improvement supply chain and tripled revenue to $300M in 2024 while reaching profitability. A $111M Series E in 2025 at $2.2B, led by Malaysia's Khazanah Nasional, took total funding to roughly $250M.",
+  "logoEmoji": "🧩",
+  "websiteUrl": "https://www.turing.com",
+  "foundedYear": "2018",
+  "location": "Palo Alto, CA, United States",
+  "founders": [
+    "Jonathan Siddarth",
+    "Vijay Krishnan"
+  ],
+  "lastUpdated": "2026-09-27T00:00:00.000Z",
+  "profileQuality": 0.95,
+  "profile": {
+    "header": {
+      "logo": "🧩",
+      "name": "Turing",
+      "tagline": "The data and talent layer behind frontier AI",
+      "foundedYear": "2018",
+      "hq": "Palo Alto, CA, United States",
+      "employeeCount": "~500 (core team; plus a global talent network in the millions)",
+      "website": "https://www.turing.com",
+      "stage": "Series E — $111M at $2.2B (2025, led by Khazanah Nasional); profitable in 2024"
+    },
+    "theTake": "Turing found the most valuable side-door in the AI boom. It started in 2018 as a straightforward idea — use software to match remote developers with companies — and built a network of millions of engineers. Then the AI labs came calling with a stranger request: they didn't just need coders to build products, they needed elite engineers to write the hard problems, examples and feedback that teach frontier models how to code.\n\nThat pivot made Turing one of the quiet suppliers behind models like those at OpenAI and other labs (TechCrunch has called it 'a key coding provider for OpenAI and other LLM producers'). Revenue tripled to $300 million in 2024 (Reuters) and the company reportedly reached profitability — rare in a category where rivals burn heavily.\n\nCapital came on those terms: a $111M Series E led by Khazanah Nasional (Malaysia's sovereign fund) with WestBridge and others in March 2025, valuing Turing at $2.2 billion and taking total funding to roughly $250M. The company has since layered enterprise services on top: AI-assisted engineering teams for hire, and model-evaluation work as labs race on quality.\n\nThe risks sit with customer concentration and the strange politics of the data business. A handful of labs drive most revenue; when Meta bought 49% of Scale AI in 2025 and scrambled supplier relationships, the fragility of this supply chain became obvious. And as synthetic data improves, the value of human expert data must keep moving up the difficulty ladder — from labelling to the frontier-adjacent judgement only working engineers can supply.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "2018 — Jonathan Siddarth (CEO) & Vijay Krishnan (CTO)",
+        "verified": true
+      },
+      {
+        "label": "Revenue",
+        "value": "$300M+ (2024), tripled year-on-year; reportedly profitable (Reuters)",
+        "verified": true
+      },
+      {
+        "label": "Series E",
+        "value": "$111M at $2.2B, led by Khazanah Nasional (March 2025)",
+        "verified": true
+      },
+      {
+        "label": "Total raised",
+        "value": "~$225–250M across six rounds",
+        "verified": true
+      },
+      {
+        "label": "Talent network",
+        "value": "Millions of developers across 150+ countries (company-stated)",
+        "verified": true
+      },
+      {
+        "label": "Key role",
+        "value": "Key coding-data provider to OpenAI and other LLM producers (TechCrunch)",
+        "verified": true
+      }
+    ],
+    "about": "Turing supplies the human expertise that frontier AI runs on. Its network of millions of software engineers — originally assembled to fill remote-hiring gaps for tech companies — now does the specialised work of model improvement: writing hard coding problems and solutions, evaluating model outputs, red-teaming, and providing expert feedback in engineering and science domains. For AI labs racing to make models better at software, this is core R&D supply, not outsourcing.\n\nThe company was founded in 2018 by Jonathan Siddarth and Vijay Krishnan as a talent marketplace that used machine learning to vet and match remote developers. When generative AI took off, that vetting engine and engineer network became the raw material for something bigger — and Turing pivoted into what it now calls its AI data and model-improvement business, alongside its original developer staffing and AI-assisted engineering teams.\n\nThe financials reflect the pivot's success: Reuters reported revenue tripled to about $300 million in 2024, with the company profitable that year. In March 2025 Turing raised a $111M Series E led by Khazanah Nasional at a $2.2 billion valuation — a doubling in months — to expand its data operations as labs spend ever more on post-training.",
+    "latestSignal": [
+      {
+        "headline": "Turing names Robin Bordoli President and Global Chief Revenue Officer",
+        "abstract": "Turing added enterprise go-to-market leadership as it scales both its model-improvement services and AI-assisted engineering teams.",
+        "publisher": "EquityZen",
+        "date": "2025",
+        "url": "https://equityzen.com/company/turing/"
+      },
+      {
+        "headline": "AI data startup Turing triples revenue to $300 million",
+        "abstract": "Reuters reported Turing's revenue tripled in 2024 as coding data for LLM producers became the growth engine.",
+        "publisher": "Reuters",
+        "date": "2025-01-28",
+        "url": "https://www.reuters.com/technology/artificial-intelligence/ai-data-startup-turing-triples-revenue-300-million-2025-01-28/"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2018–2021",
+        "roundType": "Seed–Series C",
+        "amount": "~$140M cumulative (incl. a $79M Series A extension with MUFG participation)",
+        "leadInvestors": "WestBridge Capital, Foundation Capital (reported)",
+        "valuationAtRound": "~$506M (Dec 2020 round, per Multiples.vc)",
+        "sourceUrl": ""
+      },
+      {
+        "date": "2025-03",
+        "roundType": "Series E",
+        "amount": "$111M",
+        "leadInvestors": "Khazanah Nasional Berhad",
+        "valuationAtRound": "$2.2B post-money",
+        "sourceUrl": "https://www.turing.com/blog/turing-raises-111m-to-accelerate-the-future-of-agi"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Dec 2020 round",
+        "valuation": "~$506M",
+        "date": "2020-12"
+      },
+      {
+        "round": "Series E",
+        "valuation": "$2.2B",
+        "date": "2025-03"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Not disclosed; services-heavy with software leverage",
+      "ltvCac": "Not disclosed",
+      "paybackPeriod": "Not disclosed",
+      "arr": "$300M revenue run-rate (2024, Reuters); grew ~3x year-on-year"
+    },
+    "revenueStatus": {
+      "text": "Revenue tripled to ~$300M in 2024 with the company profitable that year (Reuters). Later figures not officially disclosed.",
+      "sourced": true,
+      "source": "https://www.reuters.com/technology/artificial-intelligence/ai-data-startup-turing-triples-revenue-300-million-2025-01-28/"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Khazanah Nasional Berhad",
+        "tier": "Sovereign fund — Series E lead",
+        "notes": "Led $111M at $2.2B (March 2025)"
+      },
+      {
+        "investor": "WestBridge Capital",
+        "tier": "Tier 2 — long-term backer",
+        "notes": "Participated across rounds including Series E"
+      },
+      {
+        "investor": "Foundation Capital (reported)",
+        "tier": "Tier 2 — early",
+        "notes": "Early institutional backer"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Khazanah Nasional",
+        "tier": "Sovereign wealth",
+        "roundsParticipated": [
+          "Series E"
+        ],
+        "totalEstimatedCheck": "$111M round (lead)",
+        "fundStageFocus": "Global growth technology",
+        "profileUrl": "https://www.khazanah.com.my/"
+      },
+      {
+        "firmName": "WestBridge Capital",
+        "tier": "Tier 2",
+        "roundsParticipated": [
+          "Growth rounds",
+          "Series E"
+        ],
+        "totalEstimatedCheck": "Not disclosed",
+        "fundStageFocus": "US/India growth",
+        "profileUrl": ""
+      },
+      {
+        "firmName": "MUFG Bank",
+        "tier": "Strategic (reported)",
+        "roundsParticipated": [
+          "Series A extension"
+        ],
+        "totalEstimatedCheck": "$79M extension (shared)",
+        "fundStageFocus": "Fintech-adjacent services",
+        "profileUrl": ""
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Seed–Series C (2018–2021)",
+        "investors": [
+          {
+            "name": "WestBridge Capital",
+            "role": "Lead (reported)"
+          },
+          {
+            "name": "Foundation Capital",
+            "role": "Participant"
+          },
+          {
+            "name": "MUFG Bank",
+            "role": "Strategic (A extension)"
+          }
+        ]
+      },
+      {
+        "round": "Series E (March 2025)",
+        "investors": [
+          {
+            "name": "Khazanah Nasional",
+            "role": "Lead"
+          },
+          {
+            "name": "WestBridge Capital",
+            "role": "Participant"
+          }
+        ]
+      }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "AI data & model improvement",
+        "description": "Expert human data for training and evaluating frontier models: coding problems and solutions, RLHF feedback, evaluations and red-teaming.",
+        "category": "AI training data",
+        "deploymentStatus": "live",
+        "longDescription": "Turing fields vetted software engineers and domain experts to do the post-training work for LLM producers — the business TechCrunch described as making Turing 'a key coding provider for OpenAI and other LLM producers.' Includes generating hard examples, grading outputs, and improving coding-agentic behaviour.",
+        "knownCustomers": [
+          "OpenAI and other LLM producers (reported)"
+        ],
+        "differentiators": "A vetted network of real software engineers versus general crowdsourced annotators"
+      },
+      {
+        "name": "Turing Talent Cloud",
+        "description": "AI-vetted remote developer hiring — the original business, matching engineers to companies in days.",
+        "category": "Talent marketplace",
+        "deploymentStatus": "live",
+        "longDescription": "Machine-learning vetting across millions of developers in 150+ countries; companies hire remote engineers full-time or fractional through Turing's platform."
+      },
+      {
+        "name": "AI-assisted engineering teams",
+        "description": "Managed engineering teams augmented by AI tooling for enterprise delivery.",
+        "category": "Enterprise services",
+        "deploymentStatus": "live",
+        "longDescription": "Turing-assembled teams using AI coding tools to deliver enterprise software faster — the services layer led by its 2025 go-to-market hires."
+      }
+    ],
+    "pricingModel": "Contract and placement pricing on talent engagements; managed-service contracts for model-improvement work; enterprise agreements for AI-assisted teams.",
+    "integrationEcosystem": [
+      "Frontier lab post-training pipelines",
+      "Enterprise engineering toolchains (GitHub, Jira, Slack)",
+      "Global talent network tooling"
+    ],
+    "techStack": [
+      {
+        "category": "Vetting & matching",
+        "technologies": [
+          "ML-based developer vetting",
+          "Automated matching systems"
+        ],
+        "plainEnglishExplanation": "The screening engine that tests developers' real skills and matches them to work — Turing's original moat."
+      },
+      {
+        "category": "Data operations",
+        "technologies": [
+          "Secure annotation/evaluation platforms",
+          "Quality-assurance pipelines"
+        ],
+        "plainEnglishExplanation": "The managed environment where experts create and grade training data without leaking model secrets."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Developer vetting engine",
+        "description": "Automated assessment and matching across millions of engineers.",
+        "category": "Talent infrastructure",
+        "plainEnglishExplanation": "Software that figures out who can actually do the work, at a scale no recruiting team can match."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Vetting/matching engine",
+        "Global expert network with quality management",
+        "Secure data-operations platform"
+      ],
+      "keyClaims": [
+        "Revenue tripled to ~$300M in 2024 while profitable",
+        "Key coding-data provider to OpenAI and other LLM producers",
+        "Millions of vetted developers across 150+ countries"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Expert engineer network for frontier post-training (not generic annotators)",
+        "ML vetting of human talent at marketplace scale"
+      ],
+      "commerciallyPositioned": [
+        "Diversified revenue: data, staffing and services",
+        "Sovereign-fund backing with profitability discipline"
+      ]
+    },
+    "marketSize": {
+      "tam": "AI data services (~$17B projected by 2030) plus global tech staffing (hundreds of billions)",
+      "sam": "Frontier-lab post-training data and evaluation spend",
+      "som": "Already $300M+ scale; multi-billion plausible as lab post-training budgets grow"
+    },
+    "marketDrivers": [
+      "Post-training and evaluation budgets growing faster than pretraining",
+      "Coding ability as the key benchmark frontier labs compete on",
+      "Global engineering talent arbitrage",
+      "Enterprises adopting AI-augmented delivery teams"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Surge AI",
+        "type": "direct",
+        "funding": "Bootstrapped ($1B+ revenue)",
+        "headcount": "~100–130",
+        "keyDifferentiator": "Quality-first data and evaluation at massive margin",
+        "moatSummary": "Deep lab relationships, cost efficiency"
+      },
+      {
+        "name": "Scale AI",
+        "type": "direct",
+        "funding": "$14.3B Meta investment (2025)",
+        "headcount": "~1,000",
+        "keyDifferentiator": "Government and enterprise data; now part-owned by Meta",
+        "moatSummary": "Scale — but neutrality weakened"
+      },
+      {
+        "name": "Mercor",
+        "type": "direct",
+        "funding": "$1B+ raised",
+        "headcount": "~100s",
+        "keyDifferentiator": "Expert-matching marketplace for labs",
+        "moatSummary": "Speed and expert network flywheel"
+      },
+      {
+        "name": "Andela / Toptal",
+        "type": "indirect",
+        "funding": "$380M+ / bootstrapped",
+        "headcount": "~500–1,000",
+        "keyDifferentiator": "Developer talent networks (staffing side)",
+        "moatSummary": "Talent communities"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Customer concentration",
+        "description": "A handful of frontier labs drive the data business; the Meta–Scale deal showed how fast supplier relationships scramble.",
+        "mitigation": "Multi-lab relationships; staffing and services diversification",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "Synthetic data shift",
+        "description": "Improving synthetic data could displace human expert data at easier difficulty levels.",
+        "mitigation": "Moving up the ladder to frontier-adjacent expert judgement",
+        "severity": "Medium",
+        "confidence": "High"
+      },
+      {
+        "category": "Labour & ethics",
+        "description": "Expert data work raises pay, conditions and disclosure questions across the category.",
+        "mitigation": "Premium expert positioning versus gig annotation",
+        "severity": "Medium",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Competition",
+        "description": "Surge (cheaper, bigger), Mercor (faster, hotter) and in-housing at labs.",
+        "mitigation": "Engineering-deep network and profitable cost structure",
+        "severity": "Medium",
+        "confidence": "High"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "Export controls on advanced AI (limits expert work on restricted models)",
+        "EU AI Act training-data governance (flows to suppliers)",
+        "Global contractor/labour law"
+      ],
+      "oversightBodies": [
+        "US Department of Commerce",
+        "EU Commission"
+      ],
+      "pendingLegislation": [
+        "State and EU AI training-data provenance rules"
+      ],
+      "notes": "As a supplier, Turing inherits compliance duties from lab customers and manages a global contractor workforce."
+    },
+    "leadership": [
+      {
+        "name": "Jonathan Siddarth",
+        "title": "Co-founder & CEO",
+        "initials": "JS",
+        "background": "Founded Turing in 2018 to fix remote tech hiring with software, then pivoted the network into AI model improvement",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Vijay Krishnan",
+        "title": "Co-founder & CTO",
+        "initials": "VK",
+        "background": "Engineering leader behind the vetting engine and data platform",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Robin Bordoli",
+        "title": "President & Global CRO",
+        "initials": "RB",
+        "background": "Enterprise go-to-market veteran hired to scale revenue across data and services",
+        "linkedInUrl": ""
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Jonathan Siddarth",
+        "title": "Board member",
+        "affiliation": "Turing",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "Khazanah Nasional representative",
+        "title": "Board member",
+        "affiliation": "Khazanah Nasional",
+        "isInvestorSeat": true
+      },
+      {
+        "name": "WestBridge Capital partner",
+        "title": "Board member",
+        "affiliation": "WestBridge Capital",
+        "isInvestorSeat": true
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [
+        {
+          "name": "Robin Bordoli",
+          "title": "President & Global CRO",
+          "date": "2025",
+          "previousCompany": "Enterprise SaaS (prior CRO/CEO roles)"
+        }
+      ],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Data Operations & Talent",
+        "percentage": "~50%"
+      },
+      {
+        "function": "Engineering",
+        "percentage": "~25%"
+      },
+      {
+        "function": "Go-to-Market",
+        "percentage": "~25%"
+      }
+    ],
+    "gtmMotion": "Enterprise sales to frontier labs (small universe, huge contracts) layered over the original marketplace PLG motion for remote hiring. Services arm led by named go-to-market hires from 2025.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Frontier AI labs",
+        "tags": [
+          "Coding data",
+          "Evaluations",
+          "Post-training"
+        ]
+      },
+      {
+        "segment": "Enterprises hiring remote engineers",
+        "tags": [
+          "Talent cloud",
+          "Vetting"
+        ]
+      },
+      {
+        "segment": "Enterprises adopting AI-assisted delivery",
+        "tags": [
+          "Managed teams"
+        ]
+      }
+    ],
+    "distributionChannels": [
+      "Direct enterprise sales",
+      "Talent network word of mouth across 150+ countries",
+      "Thought leadership and conference presence"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Months for lab contracts; days–weeks for talent placements",
+      "dealSizeRange": "$50K staffing placements to seven/eight-figure annual data contracts (implied)"
+    },
+    "knownCustomers": [
+      {
+        "name": "OpenAI",
+        "description": "Reported as a key coding-data customer (TechCrunch)",
+        "isPublic": true
+      },
+      {
+        "name": "Other LLM producers",
+        "description": "Reported customer base across frontier labs (specific names not disclosed)",
+        "isPublic": false
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Khazanah Nasional",
+        "type": "Lead investor",
+        "description": "Sovereign fund backing the 2025 Series E"
+      },
+      {
+        "partner": "Frontier AI labs",
+        "type": "Strategic customers",
+        "description": "Core post-training data and evaluation engagements"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2018",
+        "event": "Founded",
+        "description": "Jonathan Siddarth and Vijay Krishnan start Turing as an AI-vetted remote developer marketplace",
+        "category": "Founding",
+        "sourceUrl": null
+      },
+      {
+        "date": "2020-12",
+        "event": "~$506M valuation round",
+        "description": "Growth capital for the talent marketplace",
+        "category": "Funding",
+        "sourceUrl": null
+      },
+      {
+        "date": "2023",
+        "event": "Pivot into AI data",
+        "description": "Engineer network becomes coding-data supply for LLM producers",
+        "category": "Pivot",
+        "sourceUrl": null
+      },
+      {
+        "date": "2025-01-28",
+        "event": "Revenue triples to $300M",
+        "description": "Reuters reports the AI-data pivot scaling fast, with profitability in 2024",
+        "sourceUrl": "https://www.reuters.com/technology/artificial-intelligence/ai-data-startup-turing-triples-revenue-300-million-2025-01-28/",
+        "category": "Revenue"
+      },
+      {
+        "date": "2025-03",
+        "event": "$111M Series E at $2.2B",
+        "description": "Led by Khazanah Nasional with WestBridge and others",
+        "sourceUrl": "https://www.turing.com/blog/turing-raises-111m-to-accelerate-the-future-of-agi",
+        "category": "Funding"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Turing raises $111M to accelerate the future of AGI",
+        "source": "Turing Blog",
+        "date": "2025-03-06",
+        "summary": "Series E at $2.2B post-money (based on Q3 2024 revenue) brings total funding to ~$225M since 2018.",
+        "url": "https://www.turing.com/blog/turing-raises-111m-to-accelerate-the-future-of-agi",
+        "categories": [
+          "Funding"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "AI data startup Turing triples revenue to $300 million",
+        "source": "Reuters",
+        "date": "2025-01-28",
+        "summary": "Coding data for LLM producers powers a 3x revenue year with the company profitable.",
+        "url": "https://www.reuters.com/technology/artificial-intelligence/ai-data-startup-turing-triples-revenue-300-million-2025-01-28/",
+        "categories": [
+          "Revenue"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "Turing: a key coding provider for OpenAI and other LLM producers",
+        "source": "TechCrunch",
+        "date": "2025-03-06",
+        "summary": "Coverage positioning Turing in the critical supply chain behind frontier coding models.",
+        "url": "https://techcrunch.com/2025/03/06/turing-a-key-coding-provider-for-openai-and-other-llm-producers-raises-111m-at-a-2-2b-valuation/",
+        "categories": [
+          "Profile"
+        ],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "Revenue tripled to $300M in 2024",
+        "sourceName": "Reuters",
+        "url": "https://www.reuters.com/technology/artificial-intelligence/ai-data-startup-turing-triples-revenue-300-million-2025-01-28/",
+        "dateAccessed": "2026-09-27",
+        "verified": true
+      },
+      {
+        "claim": "$111M Series E at $2.2B led by Khazanah Nasional",
+        "sourceName": "Turing Blog / TechCrunch",
+        "url": "https://www.turing.com/blog/turing-raises-111m-to-accelerate-the-future-of-agi",
+        "dateAccessed": "2026-09-27",
+        "verified": true
+      },
+      {
+        "claim": "Key coding provider for OpenAI and other LLM producers",
+        "sourceName": "TechCrunch",
+        "url": "https://techcrunch.com/2025/03/06/turing-a-key-coding-provider-for-openai-and-other-llm-producers-raises-111m-at-a-2-2b-valuation/",
+        "dateAccessed": "2026-09-27",
+        "verified": true
+      },
+      {
+        "claim": "Total funding $225–250M across 5–6 rounds; $506M valuation Dec 2020",
+        "sourceName": "Tracxn / Multiples.vc",
+        "url": "https://multiples.vc/private-comps/turing",
+        "dateAccessed": "2026-09-27",
+        "verified": false
+      },
+      {
+        "claim": "Profitability guardrails: 2024 profitability and $300M run-rate",
+        "sourceName": "Built In",
+        "url": "https://builtin.com/company/turing/faq/stability-growth",
+        "dateAccessed": "2026-09-27",
+        "verified": true
+      }
+    ],
+    "jobs": "https://www.turing.com/careers"
+  },
+  "similarStartupIds": [
+    "scale-ai",
+    "mercor",
+    "surge-ai",
+    "andela",
+    "toptal"
+  ]
+}

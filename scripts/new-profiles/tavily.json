@@ -9,7 +9,10 @@
   "websiteUrl": "https://www.tavily.com",
   "foundedYear": "2023",
   "location": "New York, NY (offices in Tel Aviv and Abu Dhabi)",
-  "founders": ["Rotem Weiss", "Assaf Elovic"],
+  "founders": [
+    "Rotem Weiss",
+    "Assaf Elovic"
+  ],
   "lastUpdated": "2026-09-26T00:00:00.000Z",
   "profile": {
     "header": {
@@ -24,14 +27,46 @@
     },
     "theTake": "Tavily is the cleanest case study in the 'picks and shovels' playbook of the agent era. While everyone argued about which model was smartest, Tavily solved a boring, universal problem: LLMs need fresh web information, and the web was built for humans who click, not agents who decide. Its API returns exactly what an agent can use — short, cited, ranked text chunks — and developers adopted it at viral speed because it was the default search tool in LangChain and every open-source agent framework that mattered.\n\nThe numbers tell the adoption story: 700,000+ users and a million monthly installs with zero outbound sales, zero marketing spend, and a team small enough that the CEO named individual engineers as the company's culture. Within three years of founding it went from open-source experiment to a $275M acquisition by Nebius — roughly 98x revenue — announced barely six months after its $25M Series A.\n\nThe honest caveats: Tavily never built its own search index. It fans out to other search engines and data sources and re-ranks for LLMs, which keeps it asset-light but dependent on upstream providers (Microsoft's Bing API deprecation in 2025 showed how fast that ground shifts). And platform-native search from OpenAI, Google, and Microsoft could commoditize external search APIs entirely. The Nebius acquisition is the answer to both: index access, GPU-scale infrastructure, and enterprise distribution inside a full agentic cloud.",
     "quickStats": [
-      { "label": "Founded", "value": "2023 (incubated by Alpha Wave Global)", "verified": true },
-      { "label": "Users", "value": "700,000+ (Aug 2025); 1M+ monthly installs", "verified": true },
-      { "label": "Total funding", "value": "$25M ($5M seed + $20M Series A)", "verified": true },
-      { "label": "Series A", "value": "$20M led by Insight Partners & Alpha Wave (Aug 2025)", "verified": true },
-      { "label": "Acquired", "value": "Nebius Group, Feb 2026 — $275M upfront, up to $400M", "verified": true },
-      { "label": "Revenue multiple", "value": "~98x 2025 revenue (per Sacra)", "verified": false },
-      { "label": "Marketing spend", "value": "$0 — entirely product-led growth", "verified": true },
-      { "label": "Core products", "value": "Search, Extract, Crawl, Map, Research APIs", "verified": true }
+      {
+        "label": "Founded",
+        "value": "2023 (incubated by Alpha Wave Global)",
+        "verified": true
+      },
+      {
+        "label": "Users",
+        "value": "700,000+ (Aug 2025); 1M+ monthly installs",
+        "verified": true
+      },
+      {
+        "label": "Total funding",
+        "value": "$25M ($5M seed + $20M Series A)",
+        "verified": true
+      },
+      {
+        "label": "Series A",
+        "value": "$20M led by Insight Partners & Alpha Wave (Aug 2025)",
+        "verified": true
+      },
+      {
+        "label": "Acquired",
+        "value": "Nebius Group, Feb 2026 — $275M upfront, up to $400M",
+        "verified": true
+      },
+      {
+        "label": "Revenue multiple",
+        "value": "~98x 2025 revenue (per Sacra)",
+        "verified": false
+      },
+      {
+        "label": "Marketing spend",
+        "value": "$0 — entirely product-led growth",
+        "verified": true
+      },
+      {
+        "label": "Core products",
+        "value": "Search, Extract, Crawl, Map, Research APIs",
+        "verified": true
+      }
     ],
     "about": "Tavily was founded in 2023 by Rotem Weiss, with Assaf Elovic and Yuval Rozio (as Managing Director at Alpha Wave Global, which incubated the company) — and it started as an open-source experiment rather than a business plan. The insight was simple: every AI agent needs to search the web, but every existing search product returns results for humans — link lists, ads, SEO spam — that agents then have to scrape, parse, and clean at runtime. Tavily flipped the output format: send a plain-English query, get back structured, pre-scraped, pre-ranked text chunks under 500 characters each, with citations, ready for an LLM context window.\n\nUnder the hood, each query fans out to up to 20 websites in real time, crawls them, applies proprietary relevance scoring, and condenses the results. Beyond search, the platform grew a full retrieval suite: Extract for scraping known URLs, Map for discovering a site's link structure, Crawl for traversing whole websites, and a Research endpoint that orchestrates multiple searches into structured reports. Developers tune results with search depth, topical filters (news, finance), time ranges, and domain allow/deny lists. Integration was the distribution channel: Tavily shipped dedicated SDKs and became the default web-search tool inside LangChain, LlamaIndex, and most open-source agent frameworks — which is how it reached a million monthly installs without spending a dollar on marketing.\n\nThe business followed the adoption. A $5M seed (July 2024) was followed by a $25M Series A (August 2025) led by Insight Partners and Alpha Wave Global, with the company serving Fortune 500s like Cohere and Groq alongside use cases from fraud prevention at major credit-card networks to live sports updates and legal intelligence. In February 2026, Nebius Group — the AI cloud company — announced it was acquiring Tavily for up to $400M ($275M upfront cash, $125M in earn-outs), roughly 98x 2025 revenue. Tavily's search now plugs into Nebius's AI cloud and Token Factory, with marketplace integrations across IBM watsonx, AWS AgentCore, Snowflake, and Databricks.\n\nArchitecturally, Tavily stayed asset-light: it aggregates results from multiple upstream search engines and data sources rather than maintaining its own index, which kept infrastructure costs low and speed high — but creates dependency on upstream providers. That trade, plus platform-native search from OpenAI and Google, is the strategic tension the Nebius acquisition resolves by giving Tavily infrastructure, index access, and enterprise distribution under one roof.",
     "latestSignal": [
@@ -93,9 +128,21 @@
       }
     ],
     "valuationHistory": [
-      { "round": "Seed (2024)", "valuation": "Not publicly disclosed", "date": "2024-07" },
-      { "round": "Series A (2025)", "valuation": "Not publicly disclosed", "date": "2025-08" },
-      { "round": "Nebius acquisition (2026)", "valuation": "$275M upfront (up to $400M)", "date": "2026-02" }
+      {
+        "round": "Seed (2024)",
+        "valuation": "Not publicly disclosed",
+        "date": "2024-07"
+      },
+      {
+        "round": "Series A (2025)",
+        "valuation": "Not publicly disclosed",
+        "date": "2025-08"
+      },
+      {
+        "round": "Nebius acquisition (2026)",
+        "valuation": "$275M upfront (up to $400M)",
+        "date": "2026-02"
+      }
     ],
     "keyFinancialMetrics": {
       "grossMargin": "Not publicly disclosed; asset-light aggregation model implies high gross margins with upstream data costs as the main COGS",
@@ -109,16 +156,34 @@
       "source": "https://sacra.com/c/tavily/"
     },
     "capTableSummary": [
-      { "investor": "Alpha Wave Global", "tier": "Tier 1", "notes": "Incubated the company (Yuval Rozio); seed investor; co-led Series A" },
-      { "investor": "Insight Partners", "tier": "Tier 1", "notes": "Co-led the $20M Series A (George Mathew)" },
-      { "investor": "Nebius Group", "tier": "Tier 1", "notes": "Acquirer (Feb 2026)" },
-      { "investor": "Founders and early team", "tier": "Internal", "notes": "Lean team; founders retained significant ownership through acquisition" }
+      {
+        "investor": "Alpha Wave Global",
+        "tier": "Tier 1",
+        "notes": "Incubated the company (Yuval Rozio); seed investor; co-led Series A"
+      },
+      {
+        "investor": "Insight Partners",
+        "tier": "Tier 1",
+        "notes": "Co-led the $20M Series A (George Mathew)"
+      },
+      {
+        "investor": "Nebius Group",
+        "tier": "Tier 1",
+        "notes": "Acquirer (Feb 2026)"
+      },
+      {
+        "investor": "Founders and early team",
+        "tier": "Internal",
+        "notes": "Lean team; founders retained significant ownership through acquisition"
+      }
     ],
     "investorCards": [
       {
         "firmName": "Insight Partners",
         "tier": "Tier 1",
-        "roundsParticipated": ["Series A (2025, co-lead)"],
+        "roundsParticipated": [
+          "Series A (2025, co-lead)"
+        ],
         "totalEstimatedCheck": "$20M round co-lead",
         "fundStageFocus": "ScaleUp software and AI infrastructure",
         "profileUrl": "https://www.insightpartners.com",
@@ -130,7 +195,11 @@
       {
         "firmName": "Alpha Wave Global",
         "tier": "Tier 1",
-        "roundsParticipated": ["Incubation (2023)", "Seed (2024)", "Series A (2025, co-lead)"],
+        "roundsParticipated": [
+          "Incubation (2023)",
+          "Seed (2024)",
+          "Series A (2025, co-lead)"
+        ],
         "totalEstimatedCheck": "Largest pre-acquisition backer",
         "fundStageFocus": "Incubation and growth",
         "profileUrl": "https://www.alphawaveglobal.com",
@@ -141,7 +210,9 @@
       {
         "firmName": "Nebius Group",
         "tier": "Tier 1",
-        "roundsParticipated": ["Acquisition (2026)"],
+        "roundsParticipated": [
+          "Acquisition (2026)"
+        ],
         "totalEstimatedCheck": "$275M upfront, up to $400M total",
         "fundStageFocus": "AI cloud (strategic)",
         "profileUrl": "https://nebius.com",
@@ -153,26 +224,51 @@
     "roundByRound": [
       {
         "round": "Incubation (2023)",
-        "investors": [{ "name": "Alpha Wave Global", "role": "Incubator" }]
+        "investors": [
+          {
+            "name": "Alpha Wave Global",
+            "role": "Incubator"
+          }
+        ]
       },
       {
         "round": "Seed (July 2024)",
-        "investors": [{ "name": "Alpha Wave Global & others", "role": "Investors" }]
+        "investors": [
+          {
+            "name": "Alpha Wave Global & others",
+            "role": "Investors"
+          }
+        ]
       },
       {
         "round": "Series A (August 2025)",
         "investors": [
-          { "name": "Insight Partners", "role": "Co-lead" },
-          { "name": "Alpha Wave Global", "role": "Co-lead" }
+          {
+            "name": "Insight Partners",
+            "role": "Co-lead"
+          },
+          {
+            "name": "Alpha Wave Global",
+            "role": "Co-lead"
+          }
         ]
       },
       {
         "round": "Acquisition (February 2026)",
-        "investors": [{ "name": "Nebius Group", "role": "Acquirer" }]
+        "investors": [
+          {
+            "name": "Nebius Group",
+            "role": "Acquirer"
+          }
+        ]
       }
     ],
     "notableAngels": [
-      { "name": "Open-source community advocates", "background": "Tavily's adoption was driven by prominent AI-builder voices across LangChain and agent-framework communities rather than named angels", "linkedInUrl": "" }
+      {
+        "name": "Open-source community advocates",
+        "background": "Tavily's adoption was driven by prominent AI-builder voices across LangChain and agent-framework communities rather than named angels",
+        "linkedInUrl": ""
+      }
     ],
     "products": [
       {
@@ -182,7 +278,13 @@
         "deploymentStatus": "Generally Available",
         "longDescription": "Accepts plain-English queries; fans out to up to 20 sites in real time, crawls, scores relevance, and returns sub-500-character chunks with citations. Options include search depth, topic filters, time ranges, and domain allow/deny lists.",
         "keySpecs": "1 credit per basic search, 2 per advanced; real-time crawling",
-        "knownCustomers": ["Cohere", "Groq", "IBM", "Major credit-card networks", "Fortune 500s"],
+        "knownCustomers": [
+          "Cohere",
+          "Groq",
+          "IBM",
+          "Major credit-card networks",
+          "Fortune 500s"
+        ],
         "differentiators": "Output format designed for context windows, not screens"
       },
       {
@@ -192,7 +294,9 @@
         "deploymentStatus": "Generally Available",
         "longDescription": "Given a list of URLs, returns cleaned, structured content ready for LLM consumption — the tool for when the agent already knows where to look.",
         "keySpecs": "Credit-based per extraction",
-        "knownCustomers": ["Agent developers"],
+        "knownCustomers": [
+          "Agent developers"
+        ],
         "differentiators": "No scraping infrastructure to maintain"
       },
       {
@@ -202,7 +306,9 @@
         "deploymentStatus": "Generally Available",
         "longDescription": "Crawl traverses entire websites collecting content; Map discovers internal links so agents can plan structured retrieval across a domain.",
         "keySpecs": "Site-wide traversal, link discovery",
-        "knownCustomers": ["Enterprise knowledge agents"],
+        "knownCustomers": [
+          "Enterprise knowledge agents"
+        ],
         "differentiators": "Full-site coverage without custom crawlers"
       },
       {
@@ -212,7 +318,9 @@
         "deploymentStatus": "Generally Available",
         "longDescription": "The up-stack product: a single call that plans, executes, and synthesizes multi-search research into a report, ranging from 4 to 250 credits by complexity. Moves Tavily from atomic search to insight generation.",
         "keySpecs": "4-250 credits per report by complexity",
-        "knownCustomers": ["Competitive intelligence, due diligence, analyst workflows"],
+        "knownCustomers": [
+          "Competitive intelligence, due diligence, analyst workflows"
+        ],
         "differentiators": "Higher-value synthesis work in one API call"
       },
       {
@@ -222,7 +330,11 @@
         "deploymentStatus": "Generally Available",
         "longDescription": "Trades some depth for dramatically lower latency, targeting applications where every 100ms matters.",
         "keySpecs": "Speed-optimized retrieval",
-        "knownCustomers": ["Voice assistants", "Algorithmic trading", "Live sports broadcasts"],
+        "knownCustomers": [
+          "Voice assistants",
+          "Algorithmic trading",
+          "Live sports broadcasts"
+        ],
         "differentiators": "Speed-for-LLMs positioning versus traditional search APIs"
       },
       {
@@ -232,7 +344,9 @@
         "deploymentStatus": "Generally Available",
         "longDescription": "Dedicated SDKs, an Agent Skills library, and native Vercel AI SDK plugins made Tavily the default search tool across agent frameworks — the distribution engine behind 1M+ monthly installs.",
         "keySpecs": "Python & JS SDKs, LangChain/LlamaIndex tools, MCP support",
-        "knownCustomers": ["The open-source agent ecosystem"],
+        "knownCustomers": [
+          "The open-source agent ecosystem"
+        ],
         "differentiators": "Default search in the tools agents are actually built with"
       }
     ],
@@ -252,17 +366,30 @@
     "techStack": [
       {
         "category": "Retrieval",
-        "technologies": ["Real-time fan-out crawling", "Proprietary relevance scoring", "Content condensation for LLMs"],
+        "technologies": [
+          "Real-time fan-out crawling",
+          "Proprietary relevance scoring",
+          "Content condensation for LLMs"
+        ],
         "plainEnglishExplanation": "Searches many sources live and squeezes each page into agent-ready snippets"
       },
       {
         "category": "Architecture",
-        "technologies": ["Asset-light aggregation (no owned index)", "Multi-source upstream data", "Credit-metered API"],
+        "technologies": [
+          "Asset-light aggregation (no owned index)",
+          "Multi-source upstream data",
+          "Credit-metered API"
+        ],
         "plainEnglishExplanation": "Rents intelligence from existing search engines instead of building its own index"
       },
       {
         "category": "Delivery",
-        "technologies": ["REST API", "Python/JS SDKs", "MCP server", "Framework plugins"],
+        "technologies": [
+          "REST API",
+          "Python/JS SDKs",
+          "MCP server",
+          "Framework plugins"
+        ],
         "plainEnglishExplanation": "One API key works everywhere agents are built"
       }
     ],
@@ -331,75 +458,302 @@
       "Agentic workflows in regulated industries (finance, legal, healthcare)"
     ],
     "competitiveMatrix": [
-      { "name": "Exa", "type": "Direct Competitor", "funding": "$85M at $700M valuation", "headcount": "~30-50", "keyDifferentiator": "Owns a neural search index with semantic embeddings; ~$10M ARR", "moatSummary": "Index quality and precision; heavier infrastructure cost base" },
-      { "name": "Brave Search API", "type": "Direct Competitor", "funding": "Public company (Brave)", "headcount": "Small team", "keyDifferentiator": "Independent 30B-page index with AI Grounding", "moatSummary": "Independent index; less agent-framework penetration" },
-      { "name": "Perplexity Sonar API", "type": "Direct Competitor", "funding": "$1B+ raised", "headcount": "Hundreds", "keyDifferentiator": "Search bundled with its own answer engine and models", "moatSummary": "Consumer brand + search; competes with its customers' agents" },
-      { "name": "OpenAI Responses API / Gemini Grounding", "type": "Indirect Competitor", "funding": "Mega-cap", "headcount": "Huge", "keyDifferentiator": "Search bundled natively into model platforms", "moatSummary": "Platform commoditization threat to all third-party search APIs" },
-      { "name": "SerpAPI / Serper", "type": "Indirect Competitor", "funding": "VC-backed / bootstrapped", "headcount": "Small", "keyDifferentiator": "Cheaper raw Google SERP scraping", "moatSummary": "Price; lacks LLM-optimized outputs and relevance scoring" }
+      {
+        "name": "Exa",
+        "type": "direct",
+        "funding": "$85M at $700M valuation",
+        "headcount": "~30-50",
+        "keyDifferentiator": "Owns a neural search index with semantic embeddings; ~$10M ARR",
+        "moatSummary": "Index quality and precision; heavier infrastructure cost base"
+      },
+      {
+        "name": "Brave Search API",
+        "type": "direct",
+        "funding": "Public company (Brave)",
+        "headcount": "Small team",
+        "keyDifferentiator": "Independent 30B-page index with AI Grounding",
+        "moatSummary": "Independent index; less agent-framework penetration"
+      },
+      {
+        "name": "Perplexity Sonar API",
+        "type": "direct",
+        "funding": "$1B+ raised",
+        "headcount": "Hundreds",
+        "keyDifferentiator": "Search bundled with its own answer engine and models",
+        "moatSummary": "Consumer brand + search; competes with its customers' agents"
+      },
+      {
+        "name": "OpenAI Responses API / Gemini Grounding",
+        "type": "indirect",
+        "funding": "Mega-cap",
+        "headcount": "Huge",
+        "keyDifferentiator": "Search bundled natively into model platforms",
+        "moatSummary": "Platform commoditization threat to all third-party search APIs"
+      },
+      {
+        "name": "SerpAPI / Serper",
+        "type": "indirect",
+        "funding": "VC-backed / bootstrapped",
+        "headcount": "Small",
+        "keyDifferentiator": "Cheaper raw Google SERP scraping",
+        "moatSummary": "Price; lacks LLM-optimized outputs and relevance scoring"
+      }
     ],
     "riskRegister": [
-      { "category": "Upstream Dependency", "description": "Asset-light model depends on third-party search engines and data sources; Microsoft deprecated the public Bing Search API in Aug 2025, showing how fast upstream access can vanish.", "mitigation": "Multi-source aggregation; Nebius ownership brings infrastructure and negotiating leverage", "severity": "High", "confidence": "High" },
-      { "category": "Platform Commoditization", "description": "OpenAI, Google, and Microsoft bundle search natively into their model platforms, potentially commoditizing third-party search APIs.", "mitigation": "Framework-level distribution, enterprise compliance features, up-stack research product", "severity": "High", "confidence": "Medium" },
-      { "category": "Margin Pressure", "description": "Pass-through costs to data providers plus competitive pricing pressure can compress gross margins.", "mitigation": "Credit pricing, caching efficiencies, research endpoint's higher-value output", "severity": "Medium", "confidence": "Medium" },
-      { "category": "Acquisition Integration", "description": "Post-acquisition independence within Nebius — developer trust must survive the transition.", "mitigation": "Continued standalone API operation; open SDK maintenance", "severity": "Medium", "confidence": "Medium" }
+      {
+        "category": "Upstream Dependency",
+        "description": "Asset-light model depends on third-party search engines and data sources; Microsoft deprecated the public Bing Search API in Aug 2025, showing how fast upstream access can vanish.",
+        "mitigation": "Multi-source aggregation; Nebius ownership brings infrastructure and negotiating leverage",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "Platform Commoditization",
+        "description": "OpenAI, Google, and Microsoft bundle search natively into their model platforms, potentially commoditizing third-party search APIs.",
+        "mitigation": "Framework-level distribution, enterprise compliance features, up-stack research product",
+        "severity": "High",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Margin Pressure",
+        "description": "Pass-through costs to data providers plus competitive pricing pressure can compress gross margins.",
+        "mitigation": "Credit pricing, caching efficiencies, research endpoint's higher-value output",
+        "severity": "Medium",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Acquisition Integration",
+        "description": "Post-acquisition independence within Nebius — developer trust must survive the transition.",
+        "mitigation": "Continued standalone API operation; open SDK maintenance",
+        "severity": "Medium",
+        "confidence": "Medium"
+      }
     ],
     "regulatoryEnvironment": {
-      "relevantLaws": ["GDPR (EU users)", "US state privacy laws (CCPA/CPRA)", "Copyright/TDM considerations for web crawling", "EU AI Act (agents as regulated systems)"],
-      "oversightBodies": ["EU AI Office", "Data protection authorities", "Copyright collectives (TDM opt-outs)"],
-      "pendingLegislation": ["EU AI Act phased implementation", "Potential US federal rules on agentic AI data access"],
+      "relevantLaws": [
+        "GDPR (EU users)",
+        "US state privacy laws (CCPA/CPRA)",
+        "Copyright/TDM considerations for web crawling",
+        "EU AI Act (agents as regulated systems)"
+      ],
+      "oversightBodies": [
+        "EU AI Office",
+        "Data protection authorities",
+        "Copyright collectives (TDM opt-outs)"
+      ],
+      "pendingLegislation": [
+        "EU AI Act phased implementation",
+        "Potential US federal rules on agentic AI data access"
+      ],
       "notes": "As the gateway through which enterprise agents touch the public web, Tavily's compliance posture (auditable retrieval, domain controls, no-training guarantees) is part of the sales pitch — Insight Partners framed it explicitly as a 'trusted, auditable gateway.'"
     },
     "leadership": [
-      { "name": "Rotem Weiss", "title": "Co-Founder & CEO", "initials": "RW", "background": "Serial founder; started Tavily as an open-source experiment; led it from zero to Nebius acquisition in three years", "linkedInUrl": "" },
-      { "name": "Assaf Elovic", "title": "Co-Founder", "initials": "AE", "background": "Product leader; co-founded Tavily; previously led product at Wix/Fiverr-adjacent ventures", "linkedInUrl": "" }
+      {
+        "name": "Rotem Weiss",
+        "title": "Co-Founder & CEO",
+        "initials": "RW",
+        "background": "Serial founder; started Tavily as an open-source experiment; led it from zero to Nebius acquisition in three years",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Assaf Elovic",
+        "title": "Co-Founder",
+        "initials": "AE",
+        "background": "Product leader; co-founded Tavily; previously led product at Wix/Fiverr-adjacent ventures",
+        "linkedInUrl": ""
+      }
     ],
     "boardOfDirectors": [
-      { "name": "Rotem Weiss", "title": "Co-Founder & CEO", "affiliation": "Tavily (Nebius)", "isInvestorSeat": false },
-      { "name": "Yuval Rozio", "title": "Investor Director (pre-acquisition)", "affiliation": "Alpha Wave Global", "isInvestorSeat": true },
-      { "name": "George Mathew", "title": "Investor Director (pre-acquisition)", "affiliation": "Insight Partners", "isInvestorSeat": true }
+      {
+        "name": "Rotem Weiss",
+        "title": "Co-Founder & CEO",
+        "affiliation": "Tavily (Nebius)",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "Yuval Rozio",
+        "title": "Investor Director (pre-acquisition)",
+        "affiliation": "Alpha Wave Global",
+        "isInvestorSeat": true
+      },
+      {
+        "name": "George Mathew",
+        "title": "Investor Director (pre-acquisition)",
+        "affiliation": "Insight Partners",
+        "isInvestorSeat": true
+      }
     ],
     "keyHiresDepartures": {
       "notableHires": [
-        { "name": "Engineering & GTM doubling", "title": "Headcount doubling post-Series A", "date": "2025-08", "previousCompany": "Various" }
+        {
+          "name": "Engineering & GTM doubling",
+          "title": "Headcount doubling post-Series A",
+          "date": "2025-08",
+          "previousCompany": "Various"
+        }
       ],
       "notableDepartures": []
     },
     "orgSizeByFunction": [
-      { "function": "Engineering", "percentage": "~65%" },
-      { "function": "Developer Relations", "percentage": "~15%" },
-      { "function": "Go-to-Market", "percentage": "~10%" },
-      { "function": "Operations", "percentage": "~10%" }
+      {
+        "function": "Engineering",
+        "percentage": "~65%"
+      },
+      {
+        "function": "Developer Relations",
+        "percentage": "~15%"
+      },
+      {
+        "function": "Go-to-Market",
+        "percentage": "~10%"
+      },
+      {
+        "function": "Operations",
+        "percentage": "~10%"
+      }
     ],
     "gtmMotion": "Pure product-led growth with zero outbound: open-source integration as the wedge, LangChain-default status as the amplifier, free credits as the on-ramp, usage credits as the meter. Enterprise deals emerge inbound after agents prove ROI in pilots, expanding across departments. Post-acquisition, Nebius adds bundle distribution through Token Factory and its enterprise customer base.",
     "targetCustomerSegments": [
-      { "segment": "AI agent developers", "tags": ["Free tier", "SDKs", "Open source"] },
-      { "segment": "AI startups & scale-ups", "tags": ["Usage pricing", "Production agents"] },
-      { "segment": "Enterprises (finance, legal, media)", "tags": ["Compliance", "Auditable retrieval", "Custom credits"] },
-      { "segment": "Platform partners (clouds, data platforms)", "tags": ["Marketplaces", "Embeds"] }
+      {
+        "segment": "AI agent developers",
+        "tags": [
+          "Free tier",
+          "SDKs",
+          "Open source"
+        ]
+      },
+      {
+        "segment": "AI startups & scale-ups",
+        "tags": [
+          "Usage pricing",
+          "Production agents"
+        ]
+      },
+      {
+        "segment": "Enterprises (finance, legal, media)",
+        "tags": [
+          "Compliance",
+          "Auditable retrieval",
+          "Custom credits"
+        ]
+      },
+      {
+        "segment": "Platform partners (clouds, data platforms)",
+        "tags": [
+          "Marketplaces",
+          "Embeds"
+        ]
+      }
     ],
-    "distributionChannels": ["Open-source agent frameworks (LangChain, LlamaIndex, CrewAI)", "MCP and Vercel AI SDK plugins", "tavily.com self-serve", "Cloud/data marketplaces (Snowflake, IBM watsonx, AWS AgentCore, Databricks)", "Developer content and tutorials", "Nebius Token Factory (post-acquisition)"],
-    "salesCycleSignal": { "estimatedCycleLength": "Self-serve instant; enterprise pilots weeks-to-months after ROI validation", "dealSizeRange": "$0 (free tier) to enterprise credit pools (custom)" },
+    "distributionChannels": [
+      "Open-source agent frameworks (LangChain, LlamaIndex, CrewAI)",
+      "MCP and Vercel AI SDK plugins",
+      "tavily.com self-serve",
+      "Cloud/data marketplaces (Snowflake, IBM watsonx, AWS AgentCore, Databricks)",
+      "Developer content and tutorials",
+      "Nebius Token Factory (post-acquisition)"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Self-serve instant; enterprise pilots weeks-to-months after ROI validation",
+      "dealSizeRange": "$0 (free tier) to enterprise credit pools (custom)"
+    },
     "knownCustomers": [
-      { "name": "Cohere", "description": "Named enterprise customer at Series A", "isPublic": true },
-      { "name": "Groq", "description": "Named enterprise customer at Series A", "isPublic": true },
-      { "name": "IBM", "description": "Fortune 500 reference (Sacra); watsonx marketplace integration", "isPublic": true },
-      { "name": "Major credit-card networks", "description": "Fraud-prevention use case (company statement)", "isPublic": true },
-      { "name": "Leading sports broadcasters", "description": "Live dynamic updates to millions of fans (company statement)", "isPublic": true }
+      {
+        "name": "Cohere",
+        "description": "Named enterprise customer at Series A",
+        "isPublic": true
+      },
+      {
+        "name": "Groq",
+        "description": "Named enterprise customer at Series A",
+        "isPublic": true
+      },
+      {
+        "name": "IBM",
+        "description": "Fortune 500 reference (Sacra); watsonx marketplace integration",
+        "isPublic": true
+      },
+      {
+        "name": "Major credit-card networks",
+        "description": "Fraud-prevention use case (company statement)",
+        "isPublic": true
+      },
+      {
+        "name": "Leading sports broadcasters",
+        "description": "Live dynamic updates to millions of fans (company statement)",
+        "isPublic": true
+      }
     ],
     "partnershipEcosystem": [
-      { "partner": "Nebius Group", "type": "Parent / Strategic", "description": "Acquirer (Feb 2026); integrates Tavily into Nebius AI cloud and Token Factory" },
-      { "partner": "LangChain", "type": "Framework Partnership", "description": "Default web-search tool in the dominant agent framework" },
-      { "partner": "Insight Partners", "type": "Investor", "description": "Series A co-lead" },
-      { "partner": "Alpha Wave Global", "type": "Investor / Incubator", "description": "Incubated Tavily; co-led Series A" },
-      { "partner": "Snowflake / IBM / AWS / Databricks", "type": "Marketplace", "description": "Enterprise marketplace integrations" }
+      {
+        "partner": "Nebius Group",
+        "type": "Parent / Strategic",
+        "description": "Acquirer (Feb 2026); integrates Tavily into Nebius AI cloud and Token Factory"
+      },
+      {
+        "partner": "LangChain",
+        "type": "Framework Partnership",
+        "description": "Default web-search tool in the dominant agent framework"
+      },
+      {
+        "partner": "Insight Partners",
+        "type": "Investor",
+        "description": "Series A co-lead"
+      },
+      {
+        "partner": "Alpha Wave Global",
+        "type": "Investor / Incubator",
+        "description": "Incubated Tavily; co-led Series A"
+      },
+      {
+        "partner": "Snowflake / IBM / AWS / Databricks",
+        "type": "Marketplace",
+        "description": "Enterprise marketplace integrations"
+      }
     ],
     "timeline": [
-      { "date": "2023", "event": "Founded", "description": "Rotem Weiss starts Tavily as an open-source experiment, incubated by Alpha Wave Global", "sourceUrl": "https://www.insightpartners.com/ideas/tavily-raises-25-million-to-power-the-internet-of-agents/", "category": "Founding" },
-      { "date": "2024-07", "event": "$5M seed", "description": "Seed round ahead of commercial scale-up", "sourceUrl": "https://sacra.com/c/tavily/", "category": "Funding" },
-      { "date": "2025", "event": "Agent-framework default", "description": "Becomes default web-search tool across LangChain and major open-source agent frameworks; 1M+ monthly installs", "sourceUrl": "https://tavily.com/blog/big-news-from-tavily-announcing-25m-series-a-to-power-the-internet-of-agents", "category": "Product" },
-      { "date": "2025-08-06", "event": "$25M Series A", "description": "Insight Partners and Alpha Wave Global co-lead; 700K+ users; Fortune 500 customers", "sourceUrl": "https://www.insightpartners.com/ideas/tavily-raises-25-million-to-power-the-internet-of-agents/", "category": "Funding" },
-      { "date": "2026-02-10", "event": "Nebius acquisition", "description": "Up to $400M ($275M upfront); Tavily becomes the search layer of Nebius's agentic cloud", "sourceUrl": "https://sacra.com/c/tavily/", "category": "Funding" },
-      { "date": "2026-05-01", "event": "Snowflake integration", "description": "Tavily ships as a web-search tool inside Snowflake for enterprise agents", "sourceUrl": "https://www.tavily.com/blog/whats-new-april", "category": "Product" }
+      {
+        "date": "2023",
+        "event": "Founded",
+        "description": "Rotem Weiss starts Tavily as an open-source experiment, incubated by Alpha Wave Global",
+        "sourceUrl": "https://www.insightpartners.com/ideas/tavily-raises-25-million-to-power-the-internet-of-agents/",
+        "category": "Founding"
+      },
+      {
+        "date": "2024-07",
+        "event": "$5M seed",
+        "description": "Seed round ahead of commercial scale-up",
+        "sourceUrl": "https://sacra.com/c/tavily/",
+        "category": "Funding"
+      },
+      {
+        "date": "2025",
+        "event": "Agent-framework default",
+        "description": "Becomes default web-search tool across LangChain and major open-source agent frameworks; 1M+ monthly installs",
+        "sourceUrl": "https://tavily.com/blog/big-news-from-tavily-announcing-25m-series-a-to-power-the-internet-of-agents",
+        "category": "Product"
+      },
+      {
+        "date": "2025-08-06",
+        "event": "$25M Series A",
+        "description": "Insight Partners and Alpha Wave Global co-lead; 700K+ users; Fortune 500 customers",
+        "sourceUrl": "https://www.insightpartners.com/ideas/tavily-raises-25-million-to-power-the-internet-of-agents/",
+        "category": "Funding"
+      },
+      {
+        "date": "2026-02-10",
+        "event": "Nebius acquisition",
+        "description": "Up to $400M ($275M upfront); Tavily becomes the search layer of Nebius's agentic cloud",
+        "sourceUrl": "https://sacra.com/c/tavily/",
+        "category": "Funding"
+      },
+      {
+        "date": "2026-05-01",
+        "event": "Snowflake integration",
+        "description": "Tavily ships as a web-search tool inside Snowflake for enterprise agents",
+        "sourceUrl": "https://www.tavily.com/blog/whats-new-april",
+        "category": "Product"
+      }
     ],
     "news": [
       {
@@ -408,7 +762,9 @@
         "date": "2026-02-10",
         "summary": "$275M upfront plus earn-outs; Tavily's real-time search plugs into Nebius's AI cloud and Token Factory.",
         "url": "https://sacra.com/c/tavily/",
-        "categories": ["Funding"],
+        "categories": [
+          "Funding"
+        ],
         "isUnverified": false
       },
       {
@@ -417,7 +773,9 @@
         "date": "2025-08-06",
         "summary": "Insight-led Series A for the startup making agents' web access compliant and production-ready.",
         "url": "https://techcrunch.com/2025/08/06/tavily-raises-25m-to-connect-ai-agents-to-the-web/",
-        "categories": ["Funding"],
+        "categories": [
+          "Funding"
+        ],
         "isUnverified": false
       },
       {
@@ -426,19 +784,63 @@
         "date": "2025-08-06",
         "summary": "Zero marketing spend, 1M+ monthly installs, Fortune 500 adoption; hiring to double headcount.",
         "url": "https://www.insightpartners.com/ideas/tavily-raises-25-million-to-power-the-internet-of-agents/",
-        "categories": ["Funding"],
+        "categories": [
+          "Funding"
+        ],
         "isUnverified": false
       }
     ],
     "sources": [
-      { "claim": "$25M total; $20M Series A led by Insight Partners & Alpha Wave (Aug 2025)", "sourceName": "Insight Partners", "url": "https://www.insightpartners.com/ideas/tavily-raises-25-million-to-power-the-internet-of-agents/", "dateAccessed": "2026-09-26", "verified": true },
-      { "claim": "700K+ users; 1M+ monthly installs; zero marketing", "sourceName": "Tavily Blog", "url": "https://tavily.com/blog/big-news-from-tavily-announcing-25m-series-a-to-power-the-internet-of-agents", "dateAccessed": "2026-09-26", "verified": true },
-      { "claim": "Nebius acquisition $275M upfront / up to $400M; ~98x 2025 revenue; product & competition details", "sourceName": "Sacra", "url": "https://sacra.com/c/tavily/", "dateAccessed": "2026-09-26", "verified": true },
-      { "claim": "$5M seed July 2024; founding year 2023", "sourceName": "Sacra", "url": "https://sacra.com/c/tavily/", "dateAccessed": "2026-09-26", "verified": true },
-      { "claim": "Founders including Yuval Rozio's incubation role", "sourceName": "Insight Partners press release", "url": "https://www.insightpartners.com/ideas/tavily-raises-25-million-to-power-the-internet-of-agents/", "dateAccessed": "2026-09-26", "verified": true },
-      { "claim": "Snowflake availability", "sourceName": "Tavily Blog", "url": "https://www.tavily.com/blog/whats-new-april", "dateAccessed": "2026-09-26", "verified": true }
+      {
+        "claim": "$25M total; $20M Series A led by Insight Partners & Alpha Wave (Aug 2025)",
+        "sourceName": "Insight Partners",
+        "url": "https://www.insightpartners.com/ideas/tavily-raises-25-million-to-power-the-internet-of-agents/",
+        "dateAccessed": "2026-09-26",
+        "verified": true
+      },
+      {
+        "claim": "700K+ users; 1M+ monthly installs; zero marketing",
+        "sourceName": "Tavily Blog",
+        "url": "https://tavily.com/blog/big-news-from-tavily-announcing-25m-series-a-to-power-the-internet-of-agents",
+        "dateAccessed": "2026-09-26",
+        "verified": true
+      },
+      {
+        "claim": "Nebius acquisition $275M upfront / up to $400M; ~98x 2025 revenue; product & competition details",
+        "sourceName": "Sacra",
+        "url": "https://sacra.com/c/tavily/",
+        "dateAccessed": "2026-09-26",
+        "verified": true
+      },
+      {
+        "claim": "$5M seed July 2024; founding year 2023",
+        "sourceName": "Sacra",
+        "url": "https://sacra.com/c/tavily/",
+        "dateAccessed": "2026-09-26",
+        "verified": true
+      },
+      {
+        "claim": "Founders including Yuval Rozio's incubation role",
+        "sourceName": "Insight Partners press release",
+        "url": "https://www.insightpartners.com/ideas/tavily-raises-25-million-to-power-the-internet-of-agents/",
+        "dateAccessed": "2026-09-26",
+        "verified": true
+      },
+      {
+        "claim": "Snowflake availability",
+        "sourceName": "Tavily Blog",
+        "url": "https://www.tavily.com/blog/whats-new-april",
+        "dateAccessed": "2026-09-26",
+        "verified": true
+      }
     ],
     "jobs": "Tavily operates as part of Nebius; see https://nebius.com/careers and https://www.tavily.com"
   },
-  "similarStartupIds": ["exa", "browserbase", "firecrawl", "perplexity", "langchain"]
+  "similarStartupIds": [
+    "exa",
+    "browserbase",
+    "firecrawl",
+    "perplexity",
+    "langchain"
+  ]
 }

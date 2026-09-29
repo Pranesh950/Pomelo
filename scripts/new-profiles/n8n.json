@@ -1,0 +1,593 @@
+{
+  "id": "n8n",
+  "name": "n8n",
+  "industry": "Developer Tools / Workflow Automation",
+  "schemaVersion": 1,
+  "tagline": "Workflow automation and AI orchestration you can actually control",
+  "elevatorPitch": "n8n is a fair-code workflow automation platform — the technical, flexible alternative to Zapier — that lets teams connect 400+ services and AI models into automated workflows they can self-host or run in the cloud. Founded in Berlin in 2019, it has become the default automation layer for AI agents: $180M Series C at $2.5B in October 2025, then a strategic investment from SAP valuing it at $5.2B in May 2026 alongside a multi-year deal to embed n8n inside SAP.",
+  "logoEmoji": "🔗",
+  "websiteUrl": "https://n8n.io",
+  "foundedYear": "2019",
+  "location": "Berlin, Germany",
+  "founders": [
+    "Jan Oberhauser"
+  ],
+  "lastUpdated": "2026-09-27T00:00:00.000Z",
+  "profileQuality": 0.95,
+  "profile": {
+    "header": {
+      "logo": "🔗",
+      "name": "n8n",
+      "tagline": "Workflow automation and AI orchestration you can actually control",
+      "foundedYear": "2019",
+      "hq": "Berlin, Germany",
+      "employeeCount": "Several hundred (est.; not officially disclosed)",
+      "website": "https://n8n.io",
+      "stage": "Strategic round from SAP at $5.2B (May 2026); $240M+ raised total"
+    },
+    "theTake": "n8n won the developers that Zapier never could. The pitch is simple: automation you can see, extend and — if you want — run on your own servers. Workflows are built as node graphs, every node's code is editable, and the self-hosted option means sensitive data never leaves your infrastructure. That combination made n8n the default automation tool for engineering and IT teams, and when AI agents needed reliable plumbing, n8n was already in place.\n\nThe 2025–2026 repositioning as an 'AI orchestration' platform turned that install base into a growth story. Teams use n8n to wire agents to databases, internal APIs and each other — with human-in-the-loop steps and error handling that raw agent frameworks lack. A $180M Series C in October 2025 at $2.5B (Accel-led, with NVIDIA among the backers) took total funding to $240M.\n\nThen came the European stamp of approval: in May 2026 SAP took a strategic stake at a $5.2 billion valuation and signed a multi-year deal to embed n8n into SAP's stack — a distribution deal of a different order, putting the automation layer in front of hundreds of thousands of enterprise customers.\n\nThe risks are competitive rather than existential: Microsoft bundles Power Automate into agreements nobody has to approve, and Zapier, Make and open-source rivals (Activepieces, Windmill, Temporal-style tools) circle the same buyers. n8n's moat is its technical depth — code-level control, self-hosting, and 400+ integrations — which is exactly what enterprise engineering teams prefer and exactly what non-technical buyers find harder to adopt.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "2019, Berlin — Jan Oberhauser",
+        "verified": true
+      },
+      {
+        "label": "Series C",
+        "value": "$180M at $2.5B (Oct 2025), led by Accel with NVIDIA among participants",
+        "verified": true
+      },
+      {
+        "label": "SAP investment",
+        "value": "Strategic stake at $5.2B valuation + multi-year embed deal (May 2026)",
+        "verified": true
+      },
+      {
+        "label": "Total raised",
+        "value": "$240M+ through Series C",
+        "verified": true
+      },
+      {
+        "label": "ARR",
+        "value": "~$40M (third-party estimate, Aug 2026)",
+        "verified": false
+      },
+      {
+        "label": "Open source",
+        "value": "Fair-code licensed, self-hostable; 400+ integrations",
+        "verified": true
+      }
+    ],
+    "about": "n8n (pronounced 'nodemation') is a workflow automation platform: you wire together triggers, actions and logic as a graph of nodes, connecting 400-plus services — CRMs, databases, messaging tools, AI models — into automations that would otherwise need custom glue code. Every node can drop into JavaScript or Python, and unlike most competitors, n8n can be self-hosted, which is why security-sensitive enterprises adopted it early.\n\nFounder Jan Oberhauser started the project in Berlin in 2019 under a fair-code licence (source-available, with commercial terms for hosted use) — a deliberate middle ground between open source and proprietary. The company monetizes through n8n Cloud and enterprise features (governance, SSO, scale) while the community edition spreads bottom-up through engineering teams.\n\nAI made n8n strategically important rather than merely popular. Agents need to call tools, move data between systems and hand work to humans — n8n does exactly that, with the error handling and observability production systems require. The company repositioned around AI orchestration in 2025, and enterprise adoption followed: the October 2025 Series C valued it at $2.5B, and SAP's May 2026 strategic investment doubled that to $5.2B with a deal to embed n8n across SAP's product line.",
+    "latestSignal": [
+      {
+        "headline": "SAP takes strategic stake in n8n at $5.2B valuation",
+        "abstract": "SAP's investment more than doubled n8n's valuation from seven months earlier and included a multi-year agreement to embed the automation platform into SAP's enterprise stack.",
+        "publisher": "Trending Topics / Tech Funding News",
+        "date": "2026-05-12",
+        "url": "https://techfundingnews.com/sap-backs-n8n-at-5-2b-valuation-to-automate-complex-data-heavy-enterprise-workflows-with-ai/"
+      },
+      {
+        "headline": "n8n raises $180M Series C at $2.5B valuation",
+        "abstract": "The round took n8n's total funding to $240M, with Accel leading and NVIDIA among participants, as the company doubled down on AI orchestration.",
+        "publisher": "n8n Blog",
+        "date": "2025-10-09",
+        "url": "https://blog.n8n.io/series-c/"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2020–2024",
+        "roundType": "Seed–Series B",
+        "amount": "~$60M cumulative",
+        "leadInvestors": "Earlybird, Sequoia Capital (reported participants across early rounds)",
+        "valuationAtRound": "Not disclosed (Series B reported ~$2.3–2.5B in late 2025)",
+        "sourceUrl": ""
+      },
+      {
+        "date": "2025-10-09",
+        "roundType": "Series C",
+        "amount": "$180M",
+        "leadInvestors": "Accel (with NVIDIA and others)",
+        "valuationAtRound": "$2.5B",
+        "sourceUrl": "https://blog.n8n.io/series-c/"
+      },
+      {
+        "date": "2026-05",
+        "roundType": "Strategic investment",
+        "amount": "Not disclosed",
+        "leadInvestors": "SAP",
+        "valuationAtRound": "$5.2B (reported as $5.2B / €5.2B across outlets)",
+        "sourceUrl": "https://techfundingnews.com/sap-backs-n8n-at-5-2b-valuation-to-automate-complex-data-heavy-enterprise-workflows-with-ai/"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series C",
+        "valuation": "$2.5B",
+        "date": "2025-10"
+      },
+      {
+        "round": "SAP strategic round",
+        "valuation": "$5.2B",
+        "date": "2026-05"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Not disclosed; hosted cloud margins likely software-like, inference-heavy AI nodes add variable cost",
+      "ltvCac": "Not disclosed",
+      "paybackPeriod": "Not disclosed",
+      "arr": "~$40M estimated (third-party, Aug 2026)"
+    },
+    "revenueStatus": {
+      "text": "No official ARR disclosure; third-party estimates put revenue around $40M (2026). Enterprise cloud and self-hosted enterprise licences are the main lines.",
+      "sourced": false,
+      "source": "https://valueaddvc.com/blog/n8n-valuation-2026-5-2b-40m-arr-and-how-it-compares-to-zapier-and-make"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Accel",
+        "tier": "Tier 1 — lead (Series C)",
+        "notes": "Led the $180M Series C at $2.5B"
+      },
+      {
+        "investor": "NVIDIA",
+        "tier": "Strategic",
+        "notes": "Participated in Series C (reported) — aligned with the AI orchestration push"
+      },
+      {
+        "investor": "SAP",
+        "tier": "Strategic",
+        "notes": "May 2026 investment at $5.2B plus multi-year embed partnership"
+      },
+      {
+        "investor": "Earlybird / Sequoia (reported)",
+        "tier": "Tier 1 — early",
+        "notes": "Backed the Berlin company before the AI wave"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Accel",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series C"
+        ],
+        "totalEstimatedCheck": "Not disclosed",
+        "fundStageFocus": "Growth infrastructure software",
+        "profileUrl": "https://www.accel.com/"
+      },
+      {
+        "firmName": "SAP",
+        "tier": "Strategic",
+        "roundsParticipated": [
+          "Strategic round (2026)"
+        ],
+        "totalEstimatedCheck": "Not disclosed",
+        "fundStageFocus": "Enterprise software ecosystem",
+        "profileUrl": "https://www.sap.com/"
+      },
+      {
+        "firmName": "NVIDIA",
+        "tier": "Strategic",
+        "roundsParticipated": [
+          "Series C"
+        ],
+        "totalEstimatedCheck": "Not disclosed",
+        "fundStageFocus": "AI infrastructure ecosystem",
+        "profileUrl": "https://www.nvidiaventures.com/"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Seed–Series B (2020–2024)",
+        "investors": [
+          {
+            "name": "Earlybird",
+            "role": "Lead (reported)"
+          },
+          {
+            "name": "Sequoia Capital",
+            "role": "Participant (reported)"
+          }
+        ]
+      },
+      {
+        "round": "Series C (Oct 2025)",
+        "investors": [
+          {
+            "name": "Accel",
+            "role": "Lead"
+          },
+          {
+            "name": "NVIDIA",
+            "role": "Participant"
+          }
+        ]
+      },
+      {
+        "round": "Strategic (May 2026)",
+        "investors": [
+          {
+            "name": "SAP",
+            "role": "Strategic lead"
+          }
+        ]
+      }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "n8n (workflow automation)",
+        "description": "Node-based automation builder connecting 400+ apps, databases and AI models, with code-level control when you need it.",
+        "category": "Automation platform",
+        "deploymentStatus": "live",
+        "longDescription": "Visual workflow builder with triggers, branching, loops, sub-workflows and error handling. Any node can drop into JavaScript/Python. Runs as n8n Cloud or self-hosted for full data control — the reason IT and security teams approve it where other automation tools stall.",
+        "keySpecs": "400+ integrations; self-hostable; code nodes; version control; queue mode for scale",
+        "differentiators": "Technical depth and self-hosting versus no-code-only rivals"
+      },
+      {
+        "name": "AI / agent orchestration",
+        "description": "Building blocks for production AI agents: model calls, tool use, RAG steps, human approval gates and long-running agent workflows.",
+        "category": "AI infrastructure",
+        "deploymentStatus": "live",
+        "longDescription": "Agent nodes and AI steps let teams compose agents that call real business systems through n8n's connectors, with the reliability engineering — retries, logs, alerts — that standalone agent frameworks lack. This is the fastest-growing use case since 2025."
+      },
+      {
+        "name": "n8n Enterprise",
+        "description": "Self-hosted enterprise edition with SSO, RBAC, audit logs, air-gapped deployment and support.",
+        "category": "Enterprise software",
+        "deploymentStatus": "live",
+        "longDescription": "Governance and scale features for large deployments — the monetization layer over the community edition."
+      }
+    ],
+    "pricingModel": "Freemium: free self-hosted community edition; n8n Cloud from ~€24/month (starter) scaling by workflow executions; enterprise licences priced per deployment.",
+    "integrationEcosystem": [
+      "400+ app integrations (Slack, Salesforce, HubSpot, Postgres, etc.)",
+      "AI model providers (OpenAI, Anthropic, local models)",
+      "SAP (post-2026 embed partnership)",
+      "Docker/Kubernetes self-hosting",
+      "Webhooks and any REST API"
+    ],
+    "techStack": [
+      {
+        "category": "Platform",
+        "technologies": [
+          "TypeScript / Node.js",
+          "Vue.js editor",
+          "Postgres/SQLite/Redis backends"
+        ],
+        "plainEnglishExplanation": "A JavaScript codebase end to end — easy for contributors to extend and for enterprises to run anywhere."
+      },
+      {
+        "category": "AI layer",
+        "technologies": [
+          "LangChain-style agent nodes (in-house)",
+          "Model-agnostic LLM connectors"
+        ],
+        "plainEnglishExplanation": "Agent and model nodes plug any AI model into workflows without locking to one vendor."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Workflow engine with code nodes",
+        "description": "Graph-based execution engine mixing no-code nodes with inline code and self-hosting.",
+        "category": "Automation runtime",
+        "plainEnglishExplanation": "The machinery that runs your automations reliably — and lets engineers crack open any step and write real code."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Workflow execution engine",
+        "400+ maintained integrations",
+        "Fair-code licensing and self-host distribution"
+      ],
+      "keyClaims": [
+        "Most-starred/leading fair-code automation platform (community scale)",
+        "Valuation doubled in 7 months to $5.2B on SAP's strategic bet",
+        "Default automation layer for production AI agents (market perception)"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Code-anywhere nodes with self-hosting — unique blend of no-code and full-code",
+        "Agent orchestration with production reliability features"
+      ],
+      "commerciallyPositioned": [
+        "SAP embed deal for enterprise distribution",
+        "Community-led bottom-up adoption among technical teams"
+      ]
+    },
+    "marketSize": {
+      "tam": "Automation and iPaaS market — commonly sized in the tens of billions and growing with agentic automation",
+      "sam": "Technical teams automating business and AI workflows",
+      "som": "Low billions of ARR plausible given pricing and the SAP channel"
+    },
+    "marketDrivers": [
+      "Every company needs AI agents wired into real systems",
+      "Self-hosting demand amid data-sovereignty rules",
+      "Developer shortage makes automation cheaper than building",
+      "SAP and enterprise platforms racing to add agentic automation"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Zapier",
+        "type": "direct",
+        "funding": "$1B+ raised; profitable (reported)",
+        "headcount": "~800",
+        "keyDifferentiator": "Easiest UX for non-technical users; huge app catalogue",
+        "moatSummary": "Brand with SMBs and ease of use"
+      },
+      {
+        "name": "Make (Celonis)",
+        "type": "direct",
+        "funding": "Acquired by Celonis (~$1B)",
+        "headcount": "~500",
+        "keyDifferentiator": "Visual scenario builder; European base",
+        "moatSummary": "Mid-market install base"
+      },
+      {
+        "name": "Microsoft Power Automate",
+        "type": "direct",
+        "funding": "Platform giant",
+        "headcount": "N/A",
+        "keyDifferentiator": "Bundled into Microsoft 365/EA agreements",
+        "moatSummary": "Enterprise bundling and distribution"
+      },
+      {
+        "name": "Windmill / Activepieces (open source)",
+        "type": "direct",
+        "funding": "Early-stage venture",
+        "headcount": "~10–50",
+        "keyDifferentiator": "Open-source automation alternatives",
+        "moatSummary": "Price and openness"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Competition",
+        "description": "Microsoft bundles automation tooling into agreements; Zapier and Make own non-technical buyers.",
+        "mitigation": "Technical depth, self-hosting and the SAP channel",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "Open-source dynamics",
+        "description": "Fair-code licensing has drawn community criticism from open-source purists; forks are possible.",
+        "mitigation": "Transparent roadmap, strong community investment",
+        "severity": "Low",
+        "confidence": "Medium"
+      },
+      {
+        "category": "AI platform shift",
+        "description": "If model vendors standardize their own agent tooling, orchestration layers could be squeezed.",
+        "mitigation": "Model-agnostic positioning; enterprise reliability is hard to displace",
+        "severity": "Medium",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Valuation",
+        "description": "$5.2B against estimated ~$40M ARR implies steep growth expectations.",
+        "mitigation": "SAP distribution and AI orchestration tailwind",
+        "severity": "Medium",
+        "confidence": "High"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "GDPR (self-hosting appeal for EU data residency)",
+        "EU AI Act (orchestration layer touches AI systems)"
+      ],
+      "oversightBodies": [
+        "EU data protection authorities"
+      ],
+      "pendingLegislation": [
+        "EU AI Act implementation (2025–2027)"
+      ],
+      "notes": "Self-hosting turns compliance from a sales blocker into a selling point — data stays where regulators want it."
+    },
+    "leadership": [
+      {
+        "name": "Jan Oberhauser",
+        "title": "Founder & CEO",
+        "initials": "JO",
+        "background": "Product-minded engineer who started n8n in Berlin in 2019 and led it from open-source project to $5.2B enterprise platform",
+        "linkedInUrl": ""
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Jan Oberhauser",
+        "title": "Board member",
+        "affiliation": "n8n",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "Accel partner",
+        "title": "Board member",
+        "affiliation": "Accel",
+        "isInvestorSeat": true
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering",
+        "percentage": "~55%"
+      },
+      {
+        "function": "Go-to-Market",
+        "percentage": "~25%"
+      },
+      {
+        "function": "Community & Developer Relations",
+        "percentage": "~10%"
+      },
+      {
+        "function": "Operations & Support",
+        "percentage": "~10%"
+      }
+    ],
+    "gtmMotion": "Bottom-up product-led growth (self-serve cloud and self-hosted community edition) with a growing enterprise sales motion — accelerated by the SAP co-sell and embed partnership.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Engineering and IT teams",
+        "tags": [
+          "Self-host",
+          "Code nodes",
+          "Integrations"
+        ]
+      },
+      {
+        "segment": "Ops teams automating business processes",
+        "tags": [
+          "No-code",
+          "400+ apps"
+        ]
+      },
+      {
+        "segment": "Enterprises deploying AI agents in production",
+        "tags": [
+          "AI orchestration",
+          "Governance"
+        ]
+      }
+    ],
+    "distributionChannels": [
+      "Self-serve cloud and free self-hosted edition",
+      "Community (forums, templates, meetups)",
+      "SAP enterprise channel (from 2026)",
+      "Marketplace of workflow templates"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Self-serve instantly; enterprise 1–4 months (faster inside SAP accounts)",
+      "dealSizeRange": "€24/month self-serve to six/seven-figure enterprise deployments"
+    },
+    "knownCustomers": [
+      {
+        "name": "Thousands of enterprises (reported)",
+        "description": "Adopted across tech, finance and public-sector teams for automation and AI orchestration; logos largely community-shared",
+        "isPublic": false
+      },
+      {
+        "name": "SAP customer base (via partnership)",
+        "description": "Embedded distribution into SAP's enterprise accounts from 2026",
+        "isPublic": true
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "SAP",
+        "type": "Strategic investor / channel",
+        "description": "May 2026 stake at $5.2B and multi-year deal to embed n8n in SAP workflows"
+      },
+      {
+        "partner": "NVIDIA",
+        "type": "Strategic investor",
+        "description": "Series C participant aligned with the AI orchestration strategy"
+      },
+      {
+        "partner": "Accel",
+        "type": "Lead investor",
+        "description": "Led the $180M Series C"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2019",
+        "event": "Founded in Berlin",
+        "description": "Jan Oberhauser starts n8n under a fair-code licence",
+        "category": "Founding",
+        "sourceUrl": null
+      },
+      {
+        "date": "2025",
+        "event": "AI orchestration repositioning",
+        "description": "Agent nodes and AI steps become the fastest-growing use case",
+        "category": "Product",
+        "sourceUrl": null
+      },
+      {
+        "date": "2025-10-09",
+        "event": "$180M Series C at $2.5B",
+        "description": "Led by Accel with NVIDIA among participants; total funding $240M",
+        "sourceUrl": "https://blog.n8n.io/series-c/",
+        "category": "Funding"
+      },
+      {
+        "date": "2026-05-12",
+        "event": "SAP strategic investment at $5.2B",
+        "description": "Valuation doubles in seven months; multi-year deal embeds n8n into SAP's stack",
+        "sourceUrl": "https://techfundingnews.com/sap-backs-n8n-at-5-2b-valuation-to-automate-complex-data-heavy-enterprise-workflows-with-ai/",
+        "category": "Funding"
+      }
+    ],
+    "news": [
+      {
+        "headline": "SAP backs n8n at $5.2B valuation to automate complex enterprise workflows with AI",
+        "source": "Tech Funding News",
+        "date": "2026-05-13",
+        "summary": "Strategic investment doubles the October 2025 mark and puts n8n inside SAP's enterprise stack.",
+        "url": "https://techfundingnews.com/sap-backs-n8n-at-5-2b-valuation-to-automate-complex-data-heavy-enterprise-workflows-with-ai/",
+        "categories": [
+          "Funding",
+          "Partnership"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "n8n raises $180M to get AI closer to value with orchestration",
+        "source": "n8n Blog",
+        "date": "2025-10-09",
+        "summary": "Series C at $2.5B valuation, total funding to $240M, doubling down on AI orchestration for enterprises.",
+        "url": "https://blog.n8n.io/series-c/",
+        "categories": [
+          "Funding"
+        ],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "$180M Series C at $2.5B; total funding $240M",
+        "sourceName": "n8n Blog",
+        "url": "https://blog.n8n.io/series-c/",
+        "dateAccessed": "2026-09-27",
+        "verified": true
+      },
+      {
+        "claim": "SAP strategic investment at $5.2B valuation (May 2026)",
+        "sourceName": "Trending Topics / Tech Funding News",
+        "url": "https://techfundingnews.com/sap-backs-n8n-at-5-2b-valuation-to-automate-complex-data-heavy-enterprise-workflows-with-ai/",
+        "dateAccessed": "2026-09-27",
+        "verified": true
+      },
+      {
+        "claim": "~$40M ARR estimate (2026)",
+        "sourceName": "ValueAddVC analysis",
+        "url": "https://valueaddvc.com/blog/n8n-valuation-2026-5-2b-40m-arr-and-how-it-compares-to-zapier-and-make",
+        "dateAccessed": "2026-09-27",
+        "verified": false
+      },
+      {
+        "claim": "Founded 2019 in Berlin by Jan Oberhauser; fair-code licence; 400+ integrations",
+        "sourceName": "n8n / Dealroom",
+        "url": "https://app.dealroom.co/companies/n8n",
+        "dateAccessed": "2026-09-27",
+        "verified": true
+      }
+    ],
+    "jobs": "https://n8n.io/careers"
+  },
+  "similarStartupIds": [
+    "langchain",
+    "zapier",
+    "make",
+    "temporal",
+    "retool"
+  ]
+}

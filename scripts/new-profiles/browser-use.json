@@ -1,0 +1,251 @@
+{
+  "id": "browser-use",
+  "name": "Browser Use",
+  "industry": "AI Infrastructure / Web Agents",
+  "schemaVersion": 1,
+  "tagline": "The open-source library that lets AI agents drive the web — 110k+ GitHub stars",
+  "elevatorPitch": "Browser Use is the open-source project that taught AI agents to click things. Built in 2024 by two ETH Zurich master's students, Magnus Müller and Gregor Žunič, it converts websites into structured text that LLMs can navigate reliably — instead of squinting at screenshots like vision-based agents do. A five-week prototype hit the front page of Hacker News, then Chinese startup Butterfly Effect's viral Manus agent used it as its browser layer, and the project exploded into one of GitHub's most-starred AI projects (110k+ stars). Backed by a $17M seed led by Felicis Ventures' Astasia Myers with Paul Graham participating (March 2025), and part of YC's W25 batch, the company now sells hosted browser infrastructure and an agent API at $0.02 per browser-hour.",
+  "logoEmoji": "🌐",
+  "websiteUrl": "https://browser-use.com",
+  "foundedYear": "2024",
+  "location": "San Francisco, CA, United States (founded at ETH Zurich, Switzerland)",
+  "founders": [
+    "Magnus Müller",
+    "Gregor Žunič"
+  ],
+  "lastUpdated": "2026-09-29T00:00:00.000Z",
+  "profileQuality": 0.88,
+  "profile": {
+    "header": {
+      "logo": "🌐",
+      "name": "Browser Use",
+      "tagline": "The open-source library that lets AI agents drive the web",
+      "foundedYear": "2024",
+      "hq": "San Francisco, CA (founded via ETH Zurich Student Project House)",
+      "employeeCount": "Small seed-stage team",
+      "website": "https://browser-use.com",
+      "stage": "Seed ($17M led by Felicis, March 2025); YC W25"
+    },
+    "theTake": "Browser Use owns the most precious commodity in the agent era: the last mile between a language model and the actual internet. Agents can reason brilliantly, but until they can fill in the form, click the button and survive the redesign, they can't do real work. Browser Use's insight was deceptively simple — don't make agents look at pixels; hand them the webpage's structure as clean text with clickable element IDs. It's cheaper, faster and far more reliable than vision-based navigation, and it made the project the connective tissue of the 2025 agent boom.\n\nThe catalyst was accidental fame. In early 2025, Butterfly Effect's Manus — the Chinese agent that became a global sensation overnight — used Browser Use under the hood. Every new Manus user became a Browser Use user; stars rocketed past 50,000 within months and 110,000+ by 2026, making it one of GitHub's most-starred AI projects ever. More than 20 companies in a single YC batch built on it. Paul Graham personally joined the $17M seed led by Felicis' Astasia Myers — who had also led Chroma's seed — alongside A Capital, Nexus, YC and SV Angel.\n\nThe business is now two-sided. The open-source library stays free and remains the de-facto standard for web automation in Python and TypeScript. The company sells the infrastructure agents need at scale: a hosted remote-browser cloud at $0.02 per browser-hour and a managed agent API, so teams don't run browser farms themselves. The strategic tension is textbook infra: the web is hostile to robots (LinkedIn and others actively change their sites to break agents, and legal exposure around ToS-violating automation is unresolved), while model vendors keep building native browser use into their own products (OpenAI's Operator, Anthropic's computer use). Browser Use's bet is that an open, cheap, model-agnostic layer — with enterprise features like proxies, CAPTCHA handling and observability — stays the neutral utility of the agent internet, the way stripe of web-driving is worth owning even if every model can sort of drive.",
+    "quickStats": [
+      { "label": "Founded", "value": "2024 by Magnus Müller and Gregor Žunič at ETH Zurich", "verified": true },
+      { "label": "Total raised", "value": "$17M seed (March 2025)", "verified": true },
+      { "label": "Lead investor", "value": "Felicis Ventures (Astasia Myers); Paul Graham participated", "verified": true },
+      { "label": "Accelerator", "value": "Y Combinator W25", "verified": true },
+      { "label": "Open-source reach", "value": "110,000+ GitHub stars; 15,000+ active developers (2025); Python + TypeScript", "verified": true },
+      { "label": "Commercial model", "value": "Hosted remote browsers at $0.02/browser-hour + hosted agent API", "verified": true }
+    ],
+    "about": "Browser Use is an open-source framework that lets AI agents operate web browsers the way humans do — reading pages, clicking buttons, filling forms and completing multi-step tasks. Its core trick is representation: rather than relying on screenshots and computer vision (which are slow, expensive and fragile), Browser Use extracts the structure of a web page — every button, field and link, with stable IDs — and feeds it to the LLM as text. Agents then 'see' the page the way the DOM does, and can re-run tasks reliably at a fraction of the cost.\n\nThe project was born at ETH Zurich in 2024, where founders Magnus Müller and Gregor Žunič were doing master's degrees in data science and met through the Student Project House accelerator. Müller had spent years building web-scraping tools; the pair wondered what happened if you combined scraping with LLM-driven agents. The prototype took five days, launched on Hacker News, and the project was open-sourced almost immediately.\n\nScale arrived through someone else's spotlight: in March 2025, Butterfly Effect's Manus agent — the most-discussed AI product of that season — used Browser Use as its browser layer. Traffic and stars exploded; Y Combinator (W25) took the company into its batch, and a $17M seed closed within weeks, led by Felicis Ventures with Paul Graham, A Capital, Nexus Venture Partners, YC, Liquid2, SV Angel and the Pioneer Fund participating.\n\nToday the project spans an open-source Python/TypeScript library and a commercial layer: hosted remote browsers for agents (from $0.02 per browser-hour) and a hosted agent API for teams that want web automation without managing infrastructure. Real-world uses range from login automation and data extraction to QA testing and CRM workflows. As agents move from demos to daily work, Browser Use is positioning itself as the fundamental interface layer between models and the web.",
+    "latestSignal": [
+      {
+        "headline": "Browser Use crosses 110,000 GitHub stars",
+        "description": "The YC W25 project is now described by Y Combinator as the biggest open-source web-agent project, with a hosted agent API and $0.02/browser-hour cloud infrastructure live.",
+        "publisher": "Y Combinator / GitHub",
+        "date": "2026-06",
+        "url": "https://www.ycombinator.com/companies/browser-use"
+      },
+      {
+        "headline": "$17M seed led by Felicis with Paul Graham participating",
+        "description": "Funding closed weeks after Manus's viral growth put Browser Use at the center of the agent ecosystem; Felicis' Astasia Myers led (she previously led Chroma's seed), calling web AI agents the bridge between static models and the live web.",
+        "publisher": "TechCrunch",
+        "date": "2025-03-23",
+        "url": "https://techcrunch.com/2025/03/23/browser-use-the-tool-making-it-easier-for-ai-agents-to-navigate-websites-raises-17m/"
+      },
+      {
+        "headline": "2026 browser-agent landscape puts Browser Use at the top",
+        "description": "Industry roundups of AI browser agents list Browser Use first among open options (97,000+ stars at mid-2026), alongside commercial rivals like Firecrawl and Closed-loop tools.",
+        "publisher": "Firecrawl",
+        "date": "2026-06-16",
+        "url": "https://www.firecrawl.dev/blog/best-browser-agents"
+      }
+    ],
+    "fundingRounds": [
+      { "date": "2025-03-23", "roundType": "Seed", "amount": "$17M", "leadInvestors": "Felicis Ventures (Astasia Myers)", "valuationAtRound": null, "sourceUrl": "https://techcrunch.com/2025/03/23/browser-use-the-tool-making-it-easier-for-ai-agents-to-navigate-websites-raises-17m/" }
+    ],
+    "valuationHistory": [
+      { "round": "Seed", "valuation": "Not disclosed", "date": "2025-03" }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Not disclosed; browser infrastructure is compute-intensive but usage-priced",
+      "ltvCac": "Not disclosed",
+      "paybackPeriod": "Not disclosed",
+      "arr": "Not disclosed"
+    },
+    "revenueStatus": {
+      "text": "Monetization is usage-based infrastructure: hosted remote browsers priced from $0.02 per browser-hour and a hosted agent API for teams that want managed web automation. The open-source library itself remains free.",
+      "sourced": true,
+      "source": "https://github.com/browser-use/browser-use"
+    },
+    "capTableSummary": [
+      { "investor": "Felicis Ventures", "tier": "Tier 1 — lead", "notes": "Astasia Myers led the $17M seed; also led Chroma's seed — serial agent-infrastructure conviction" },
+      { "investor": "Paul Graham", "tier": "Angel", "notes": "Y Combinator co-founder participated personally" },
+      { "investor": "A Capital", "tier": "Tier 2", "notes": "Seed participant" },
+      { "investor": "Nexus Venture Partners", "tier": "Tier 2", "notes": "Seed participant" },
+      { "investor": "Y Combinator / Liquid2 / SV Angel / Pioneer Fund", "tier": "Tier 2", "notes": "Seed participants alongside YC's standard W25 investment" }
+    ],
+    "investorCards": [
+      { "firmName": "Felicis Ventures", "tier": "Tier 1", "roundsParticipated": ["Seed"], "totalEstimatedCheck": "Lead investor ($17M round)", "fundStageFocus": "Early-stage; active AI agent-infrastructure investor", "profileUrl": "https://www.felicis.com/" },
+      { "firmName": "A Capital", "tier": "Tier 2", "roundsParticipated": ["Seed"], "totalEstimatedCheck": "Participant", "fundStageFocus": "Growth-adjacent early rounds for breakout OSS", "profileUrl": "" },
+      { "firmName": "Nexus Venture Partners", "tier": "Tier 2", "roundsParticipated": ["Seed"], "totalEstimatedCheck": "Participant", "fundStageFocus": "US/India early-stage venture", "profileUrl": "" }
+    ],
+    "roundByRound": [
+      { "round": "Seed (March 2025)", "investors": [ { "name": "Felicis Ventures", "role": "Lead" }, { "name": "A Capital", "role": "Participant" }, { "name": "Nexus Venture Partners", "role": "Participant" }, { "name": "Y Combinator", "role": "Participant" }, { "name": "Paul Graham", "role": "Angel" }, { "name": "Liquid2, SV Angel, Pioneer Fund", "role": "Participant" } ] }
+    ],
+    "notableAngels": [
+      { "name": "Paul Graham", "background": "Co-founder of Y Combinator; essayist and seed investor", "linkedInUrl": "" }
+    ],
+    "products": [
+      {
+        "name": "Browser Use (open-source library)",
+        "description": "Python and TypeScript framework that lets LLM agents control a browser by reading structured page state instead of screenshots.",
+        "category": "Open-source library",
+        "deploymentStatus": "live",
+        "longDescription": "The core project and distribution engine. Converts websites into text-like structured representations with element IDs, then lets the LLM decide actions (click, type, navigate, extract). Supports multi-tab workflows, custom actions, and works with any major model. The largest open-source web-agent project on GitHub at 110k+ stars.",
+        "keySpecs": "Python + TypeScript; DOM-based element extraction; multi-tab; pluggable LLMs; MIT-licensed core",
+        "differentiators": "Deterministic, cheap, reliable navigation vs vision-based agents; de-facto OSS standard"
+      },
+      {
+        "name": "Browser Use Cloud (remote browsers)",
+        "description": "Hosted browser infrastructure for agents, from $0.02 per browser-hour.",
+        "category": "Cloud infrastructure",
+        "deploymentStatus": "live",
+        "longDescription": "Managed remote-browser fleet so teams don't run their own: session isolation, proxies, stealth/CAPTCHA handling, and observability for production agent workloads. Usage-based pricing.",
+        "keySpecs": "$0.02/browser-hour starting price; proxies; session recording; elastic scale"
+      },
+      {
+        "name": "Hosted Agent API",
+        "description": "Managed API that runs complete web tasks — send an instruction, get the result.",
+        "category": "Agent API",
+        "deploymentStatus": "live",
+        "longDescription": "For teams that want outcomes rather than browser sessions: submit a natural-language web task and the hosted service plans, navigates and returns structured results. Aimed at automation platforms, QA tools and workflow products embedding web agents.",
+        "keySpecs": "Natural-language task input; structured output; no browser management"
+      }
+    ],
+    "pricingModel": "Open-source library free; Cloud usage-based (remote browsers from $0.02/browser-hour); Agent API usage-based per task. $15 free credits for eligible signups.",
+    "integrationEcosystem": ["LangChain", "LlamaIndex", "OpenAI / Anthropic / Gemini / DeepSeek models (model-agnostic)", "Manus (Butterfly Effect)", "Playwright (underlying browser automation)", "MCP servers"],
+    "techStack": [
+      { "category": "Browser automation", "technologies": ["Playwright", "Chromium sessions", "DOM/state extraction"], "plainEnglishExplanation": "Browser Use drives a real browser but reads the page's structure — buttons, fields, links — as clean text the model can act on." },
+      { "category": "Agent loop", "technologies": ["Pluggable LLMs", "Action registry", "Multi-tab orchestration"], "plainEnglishExplanation": "Bring any model; the agent sees page state, decides an action, executes it, and repeats until the task is done." },
+      { "category": "Cloud", "technologies": ["Remote-browser fleet", "Proxies and stealth", "Session observability"], "plainEnglishExplanation": "Production teams rent hardened browsers instead of maintaining their own robot-friendly browser farm." }
+    ],
+    "proprietaryTech": [
+      { "name": "DOM-to-text state representation", "description": "The page-to-LLM conversion that makes navigation cheap and repeatable versus screenshot-based approaches.", "category": "Core technique" },
+      { "name": "Agent cloud control plane", "description": "Session orchestration, proxying and anti-blocking infrastructure for agent fleets.", "category": "Infrastructure" }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": ["Browser Use library (OSS core)", "Cloud browser infrastructure and agent API"],
+      "keyClaims": ["110,000+ GitHub stars — among GitHub's most-starred AI projects", "15,000+ active developers within a year of launch", "Adopted as the browser layer of the viral Manus agent"]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": ["Structured-text page representation instead of vision-based navigation", "Model-agnostic agent loop over any LLM"],
+      "commerciallyPositioned": ["Open-source standard status feeding a usage-based cloud", "First-mover OSS brand in 'agents driving the web'"]
+    },
+    "marketSize": {
+      "tam": "Global browser automation + RPA + web data extraction — tens of billions including legacy RPA",
+      "sam": "AI-native web automation and agent infrastructure — low billions, fastest-growing slice",
+      "som": "Developers and platform teams embedding web agents in products and internal automation"
+    },
+    "marketDrivers": ["Explosion of agentic AI products needing web interaction", "Cost/fragility of vision-based browsing pushing structured approaches", "Legacy RPA (UiPath-class) being rethought around LLMs", "Developers defaulting to open-source agent building blocks"],
+    "competitiveMatrix": [
+      { "name": "OpenAI Operator", "type": "direct", "funding": "Frontier lab", "headcount": "3,000+", "keyDifferentiator": "First-party web-using agent inside ChatGPT products", "moatSummary": "Model quality and consumer distribution" },
+      { "name": "Anthropic computer use / Claude agents", "type": "direct", "funding": "Frontier lab", "headcount": "1,000+", "keyDifferentiator": "Screenshot-driven computer-use API with frontier models", "moatSummary": "Model capability and enterprise mindshare" },
+      { "name": "Firecrawl", "type": "direct", "funding": "$14.5M+ (Series A 2025)", "headcount": "~30", "keyDifferentiator": "Web scraping/crawl-to-agent-data layer adjacent to browsing", "moatSummary": "Developer brand in scraping + agent tooling" },
+      { "name": "Legacy RPA (UiPath, Automation Anywhere)", "type": "indirect", "funding": "Public / late-stage", "headcount": "10,000+", "keyDifferentiator": "Enterprise workflow automation being retrofitted with AI", "moatSummary": "Enterprise contracts and compliance track record" },
+      { "name": "Steel.dev / browser-infra rivals", "type": "direct", "funding": "Seed-stage", "headcount": "Small", "keyDifferentiator": "Hosted browser sessions for agents without the OSS-standard status", "moatSummary": "Pricing and enterprise features" }
+    ],
+    "riskRegister": [
+      { "category": "Platform absorption", "description": "Model vendors (OpenAI, Anthropic) keep shipping native browser/computer-use into their products, reducing the need for an external layer.", "mitigation": "Model-agnostic neutrality, OSS standard status, and cheaper-than-vision economics", "severity": "High", "confidence": "High" },
+      { "category": "Web hostility & legal", "description": "Sites actively change to break agents (LinkedIn et al.); automation may violate terms of service, and legal norms are unsettled.", "mitigation": "Positioning as developer infrastructure; compliance tooling; observability and rate-limiting features", "severity": "High", "confidence": "High" },
+      { "category": "OSS conversion", "description": "Massive free usage must convert to paid cloud/API spend; usage-based infrastructure has thin margins.", "mitigation": "Value-added features (proxies, stealth, observability, agent API) beyond raw compute", "severity": "Medium", "confidence": "Medium" },
+      { "category": "Anti-bot arms race", "description": "CAPTCHA and bot-detection vendors escalate continuously; each change can break agent fleets.", "mitigation": "Dedicated infra team maintaining evasion/reliability stack", "severity": "Medium", "confidence": "High" }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": ["Computer fraud statutes (e.g., US CFAA) as interpreted for automated access", "Websites' terms of service and robots.txt conventions", "GDPR/CCPA for personal data extracted by agents"],
+      "oversightBodies": ["No direct regulator; exposure flows through customer use cases and litigation risk"],
+      "pendingLegislation": ["EU AI Act obligations for agentic systems acting on users' behalf"],
+      "notes": "The legal status of agent web automation is actively evolving; enterprise buyers increasingly require audit trails and per-site policy controls."
+    },
+    "leadership": [
+      { "name": "Magnus Müller", "title": "Co-founder & CEO", "initials": "MM", "background": "Years of web-scraping tooling before Browser Use; met co-founder in ETH Zurich's data-science master's program; built the first prototype in five days", "linkedInUrl": "" },
+      { "name": "Gregor Žunič", "title": "Co-founder", "initials": "GŽ", "background": "Data-science background (ETH Zurich); co-created the Browser Use prototype through ETH's Student Project House accelerator", "linkedInUrl": "" }
+    ],
+    "boardOfDirectors": [
+      { "name": "Magnus Müller", "title": "Board member", "affiliation": "Browser Use", "isInvestorSeat": false },
+      { "name": "Astasia Myers", "title": "Board member", "affiliation": "Felicis Ventures", "isInvestorSeat": true }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      { "function": "Engineering (OSS + cloud)", "percentage": "~80%" },
+      { "function": "Developer relations & community", "percentage": "~10%" },
+      { "function": "Operations & GTM", "percentage": "~10%" }
+    ],
+    "gtmMotion": "Open-source virality (GitHub stars, HN launches, Manus halo) drives developer adoption; teams that productionize agents move to the paid cloud (remote browsers, agent API). Ecosystem integrations — every major agent framework lists Browser Use — do the distribution.",
+    "targetCustomerSegments": [
+      { "segment": "AI agent developers (startups)", "tags": ["OSS", "Self-serve", "Cloud"] },
+      { "segment": "Automation/QA/data teams in enterprises", "tags": ["Cloud", "Compliance", "Reliability"] },
+      { "segment": "Agent platform builders (workflow tools, CRMs)", "tags": ["API", "Embed"] }
+    ],
+    "distributionChannels": ["GitHub and Hacker News launches", "Word-of-mouth via Manus and agent frameworks", "Y Combinator network", "Developer content and community"],
+    "salesCycleSignal": { "estimatedCycleLength": "Self-serve for cloud/API; short cycles for infra purchases", "dealSizeRange": "Usage-based ($0.02/browser-hour and up); no large enterprise contracts disclosed" },
+    "knownCustomers": [
+      { "name": "Butterfly Effect (Manus)", "description": "The viral Manus agent used Browser Use as its browser layer — the project's breakout adoption moment", "isPublic": true },
+      { "name": "20+ YC W25 startups", "description": "Companies in YC's Winter 2025 batch building on Browser Use for their own agent needs", "isPublic": true }
+    ],
+    "partnershipEcosystem": [
+      { "partner": "Y Combinator", "type": "Accelerator & investor", "description": "W25 batch; YC participated in the seed" },
+      { "partner": "Felicis Ventures", "type": "Lead investor", "description": "Astasia Myers led the $17M seed" },
+      { "partner": "Agent frameworks (LangChain, LlamaIndex, CrewAI-class)", "type": "Integrations", "description": "Browser Use ships as a standard tool/adapter across the agent-building ecosystem" }
+    ],
+    "timeline": [
+      { "date": "2024", "event": "Founded at ETH Zurich", "description": "Magnus Müller and Gregor Žunič meet in ETH's data-science master's program; prototype built through the Student Project House accelerator", "sourceUrl": "https://techcrunch.com/2025/03/23/browser-use-the-tool-making-it-easier-for-ai-agents-to-navigate-websites-raises-17m/", "category": "Founding" },
+      { "date": "2024-11", "event": "Five-week prototype goes viral", "description": "A four-to-five day build launches on Hacker News and takes off; project open-sourced", "sourceUrl": "https://browser-use.com/posts/seed-round", "category": "Product" },
+      { "date": "2025-03", "event": "Manus halo moment", "description": "Butterfly Effect's viral Manus agent uses Browser Use as its browser layer; stars rocket past 50,000", "sourceUrl": "https://techcrunch.com/2025/03/23/browser-use-the-tool-making-it-easier-for-ai-agents-to-navigate-websites-raises-17m/", "category": "Product" },
+      { "date": "2025-03-23", "event": "$17M seed led by Felicis", "description": "Astasia Myers leads; Paul Graham, A Capital, Nexus, YC, Liquid2, SV Angel and Pioneer Fund participate; YC W25 batch", "sourceUrl": "https://techcrunch.com/2025/03/23/browser-use-the-tool-making-it-easier-for-ai-agents-to-navigate-websites-raises-17m/", "category": "Funding" },
+      { "date": "2025", "event": "Cloud infrastructure launches", "description": "Hosted remote browsers ($0.02/browser-hour) and hosted agent API go live; 15,000+ active developers", "sourceUrl": "https://browser-use.com/posts/seed-round", "category": "Product" },
+      { "date": "2026", "event": "110,000+ GitHub stars", "description": "Described as the biggest open-source web-agent project; listed first among open browser agents in 2026 landscape reviews", "sourceUrl": "https://www.ycombinator.com/companies/browser-use", "category": "Product" }
+    ],
+    "news": [
+      {
+        "headline": "Browser Use raises $17M to make the web navigable for AI agents",
+        "source": "TechCrunch",
+        "date": "2025-03-23",
+        "summary": "Seed led by Felicis' Astasia Myers with Paul Graham participating; Manus adoption cited as the growth catalyst.",
+        "url": "https://techcrunch.com/2025/03/23/browser-use-the-tool-making-it-easier-for-ai-agents-to-navigate-websites-raises-17m/",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "We Raised $17M to Build the Future of Web for Agents",
+        "source": "Browser Use",
+        "date": "2025-03-22",
+        "summary": "Founders' announcement: 50,000 GitHub stars, 15,000+ developers, thesis on converting websites into structured text for deterministic agent navigation.",
+        "url": "https://browser-use.com/posts/seed-round",
+        "categories": ["Funding", "Product"],
+        "isUnverified": false
+      },
+      {
+        "headline": "11 Best AI Browser Agents in 2026",
+        "source": "Firecrawl",
+        "date": "2026-06-16",
+        "summary": "Landscape review places Browser Use at the top of open options (97,000+ stars at the time) among browser agents for automation and scraping.",
+        "url": "https://www.firecrawl.dev/blog/best-browser-agents",
+        "categories": ["Analysis"],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      { "claim": "$17M seed led by Felicis (Astasia Myers) with Paul Graham, A Capital, Nexus; founded 2024 by Magnus Müller and Gregor Žunič via ETH Zurich Student Project House; Manus usage drove awareness; 20+ YC W25 companies used it", "sourceName": "TechCrunch", "url": "https://techcrunch.com/2025/03/23/browser-use-the-tool-making-it-easier-for-ai-agents-to-navigate-websites-raises-17m/", "dateAccessed": "2026-09-29", "verified": true },
+      { "claim": "50,000 stars and 15,000+ developers at seed time; structured-text approach vs vision-based agents; investor list incl. YC, Liquid2, SV Angel, Pioneer Fund", "sourceName": "Browser Use seed announcement", "url": "https://browser-use.com/posts/seed-round", "dateAccessed": "2026-09-29", "verified": true },
+      { "claim": "110k+ GitHub stars; hosted agent API; $0.02 per browser-hour cloud; 'biggest open-source web agent project' per YC", "sourceName": "Y Combinator company page / GitHub", "url": "https://www.ycombinator.com/companies/browser-use", "dateAccessed": "2026-09-29", "verified": true },
+      { "claim": "$17M total across 1 round; founded 2024", "sourceName": "StartupIntros / Tracxn / Forbes profile", "url": "https://startupintros.com/orgs/browser-use", "dateAccessed": "2026-09-29", "verified": true },
+      { "claim": "97,000+ stars as of mid-2026 landscape review", "sourceName": "Firecrawl", "url": "https://www.firecrawl.dev/blog/best-browser-agents", "dateAccessed": "2026-09-29", "verified": false },
+      { "claim": "Felicis investment thesis on web AI agents as the bridge between static models and the live web", "sourceName": "Felicis", "url": "https://www.felicis.com/blog/investing-in-browser-use", "dateAccessed": "2026-09-29", "verified": true }
+    ],
+    "jobs": "https://browser-use.com"
+  },
+  "similarStartupIds": ["copilotkit", "chroma", "exa", "firecrawl", "langchain"]
+}
