@@ -1,0 +1,699 @@
+{
+  "id": "function-health",
+  "name": "Function Health",
+  "industry": "Consumer Health / Diagnostics",
+  "schemaVersion": 1,
+  "tagline": "Own your biology — 100+ lab tests, your whole health data, and an AI that makes sense of it",
+  "elevatorPitch": "Function Health makes the full battery of blood work a consumer product. For a membership fee, members get 100+ lab tests twice a year, results in an app they own forever, and — since November 2025 — an AI 'Medical Intelligence' layer that connects labs, scans, records and wearable data into personalized guidance. Founded in Austin in 2023 by Dr. Mark Hyman (functional-medicine pioneer) and Jonathan Swerdlin (CEO), the company hit a $2.5B valuation with a $298M Series B led by a16z in May 2025 after reporting $200M revenue run-rate and 100,000 members — one of the fastest value creations in consumer health.",
+  "logoEmoji": "🩸",
+  "websiteUrl": "https://www.functionhealth.com",
+  "foundedYear": "2023",
+  "location": "Austin, TX, United States",
+  "founders": [
+    "Mark Hyman",
+    "Jonathan Swerdlin"
+  ],
+  "lastUpdated": "2026-09-29T00:00:00.000Z",
+  "profileQuality": 0.88,
+  "profile": {
+    "header": {
+      "logo": "🩸",
+      "name": "Function Health",
+      "tagline": "Own your biology — 100+ lab tests, your whole health data, and an AI that makes sense of it",
+      "foundedYear": "2023",
+      "hq": "Austin, TX, United States",
+      "employeeCount": "Several hundred (scaling with clinical network and AI teams)",
+      "website": "https://www.functionhealth.com",
+      "stage": "Series B ($298M at $2.5B valuation, November 2025); ~$500M+ total raised"
+    },
+    "theTake": "Function Health weaponized the most boring artifact in medicine: the lab order. Annual physicals test a handful of markers; Function tests 100+, twice a year, at a consumer price, with results in an app the member owns. The insight is that people will pay out-of-pocket for data their insurance-based system won't give them — and that once someone sees their own trends, they never go back.\n\nThe growth is the fastest in consumer health: ~$200M revenue run-rate with 100,000 members at a $2.5B valuation within ~18 months of launch, then a $298M Series B led by a16z at 10x+ that member base and $500M+ raised in under two years. Celebrity backing (Blake Griffin, Anthony Wood) and founder brand (Dr. Mark Hyman, the functional-medicine bestseller author) did the distribution that health startups usually burn years and sales teams on.\n\nThe second act is the interesting one: 'Medical Intelligence' — an AI model trained with doctors that connects labs, doctor's notes, scans and wearable streams into personalized insight, plus Function Scans (full-body MRI at 130+ locations) pushing from diagnostics into early detection. The strategic questions are real: the CDC says healthier people use it (selection bias baked into the funnel), incumbent labs and insurers could move down-market, regulation around AI health advice is tightening, and clinicians question the value of broad panels for healthy people. But the model — subscription diagnostics + owned data + AI layer — is now the template the rest of the industry is scrambling to copy, which is exactly why it raised at $2.5B.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "2023 in Austin, TX",
+        "verified": true
+      },
+      {
+        "label": "Founders",
+        "value": "Dr. Mark Hyman (CMO) and Jonathan Swerdlin (CEO)",
+        "verified": true
+      },
+      {
+        "label": "Valuation",
+        "value": "$2.5B (May 2025 Series B, per TechCrunch)",
+        "verified": true
+      },
+      {
+        "label": "Total raised",
+        "value": "~$500M+ (incl. $298M Series B led by a16z; earlier $53M Series A)",
+        "verified": false
+      },
+      {
+        "label": "Members & tests",
+        "value": "100,000+ members; 50M+ lab tests completed since 2023 (by late 2025)",
+        "verified": true
+      },
+      {
+        "label": "Revenue",
+        "value": "~$200M run-rate at Series B (reported); membership $499/year",
+        "verified": false
+      }
+    ],
+    "about": "Function Health is a consumer health platform built around comprehensive lab testing. Members pay an annual fee (~$499) for 100+ biomarker tests, drawn twice a year at partner labs (2,000+ Quest locations), with results delivered in an app that presents each marker, its trend, and clinician-written context. Members own their data permanently — the company's tagline is 'own your biology' — and the platform increasingly ingests health records, scans, and wearable data to give one connected view.\n\nThe company was founded in 2023 in Austin by Dr. Mark Hyman, the physician and author who popularized functional medicine, and Jonathan Swerdlin, a repeat operator who serves as CEO. The founding observation: standard physicals test a handful of markers, chronic disease develops over decades, and the data that could catch it early was locked inside a system optimized for treating sickness, not maintaining health.\n\nGrowth was immediate. Function reported ~$200M in annualized revenue and 100,000+ members within its first year-plus, attracting a $53M Series A and then a $298M Series B led by a16z (with Redpoint, Aglaé, Alumni Ventures, NFDG, Battery, and athletes including Blake Griffin) at a $2.5B valuation in May 2025 — roughly 18 months post-launch. TechCrunch put total capital raised around $350M by that point, with later reporting suggesting $500M+ after subsequent rounds.\n\nIn late 2025 the company launched 'Medical Intelligence' — an AI model built with doctors (led by chief medical scientist Dr. Daniel Sodickson and Dr. Hyman) that synthesizes labs, records, scans and wearables into personalized, clinician-supervised insights, plus Function Scans, a full-body MRI service available at 130+ locations. Function positions itself as the data-and-insight layer for a person's health rather than a medical provider: laboratory services are provided by partner networks, and the platform is HIPAA-compliant with a no-data-sale policy.",
+    "latestSignal": [
+      {
+        "headline": "Function raises $298M Series B at $2.5B valuation, launches Medical Intelligence",
+        "abstract": "TechCrunch: Redpoint leads; a16z, NFDG, Aglaé, Alumni Ventures, Battery and athletes participate. Company unveils doctor-trained 'medical intelligence' AI model plus Function Scans (full-body MRI at 130+ locations); 50M+ lab tests completed since 2023.",
+        "publisher": "TechCrunch",
+        "date": "2025-11-19",
+        "url": "https://techcrunch.com/2025/11/19/function-health-closes-298m-series-b-at-a-2-5b-valuation-launches-medical-intelligence/"
+      },
+      {
+        "headline": "STAT: consumer lab testing picks up steam as Function raises ~$300M",
+        "abstract": "STAT News frames Function as the leading provider in direct-to-consumer lab testing, with Austin roots and a wellness-focused model drawing both enthusiasm and clinician skepticism.",
+        "publisher": "STAT News",
+        "date": "2025-11-19",
+        "url": "https://www.statnews.com/2025/11/19/function-health-300-million-funding-direct-to-consumer-medical-tests/"
+      },
+      {
+        "headline": "Fierce Healthcare: celebrity-backed Function lands $298M, rolls out medical intelligence model",
+        "abstract": "Coverage details the AI model trained by doctors, connected health-data platform strategy, and the $2.5B valuation boost.",
+        "publisher": "Fierce Healthcare",
+        "date": "2025-11-20",
+        "url": "https://www.fiercehealthcare.com/health-tech/function-health-lands-298m-series-b-rolls-out-medical-intelligence-ai-model-health-data"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2024",
+        "roundType": "Series A",
+        "amount": "$53M",
+        "leadInvestors": "a16z",
+        "valuationAtRound": null,
+        "sourceUrl": "https://www.clay.com/dossier/function-health-funding"
+      },
+      {
+        "date": "2025-05",
+        "roundType": "Series B",
+        "amount": "$200M",
+        "leadInvestors": "a16z",
+        "valuationAtRound": "$2.5B",
+        "sourceUrl": "https://www.clay.com/dossier/function-health-funding"
+      },
+      {
+        "date": "2025-11-19",
+        "roundType": "Series B extension",
+        "amount": "$298M",
+        "leadInvestors": "Redpoint Ventures",
+        "valuationAtRound": "$2.5B",
+        "sourceUrl": "https://techcrunch.com/2025/11/19/function-health-closes-298m-series-b-at-a-2-5b-valuation-launches-medical-intelligence/"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series B",
+        "valuation": "$2.5B",
+        "date": "2025-05"
+      },
+      {
+        "round": "Series B extension",
+        "valuation": "$2.5B",
+        "date": "2025-11"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Not disclosed; lab COGS passed through partner networks",
+      "ltvCac": "Not disclosed",
+      "paybackPeriod": "Not disclosed",
+      "arr": "~$200M run-rate reported at the time of its 2025 rounds (unaudited)"
+    },
+    "revenueStatus": {
+      "text": "Function reported ~$200M annualized revenue run-rate with 100,000+ members at the time of its 2025 funding (company statements reported by press). The model is direct-to-consumer membership (~$499/year covering two 100+ biomarker panels) with added revenue from scans and diagnostics expansion. Audited financials are not published.",
+      "sourced": true,
+      "source": "https://www.clay.com/dossier/function-health-funding"
+    },
+    "capTableSummary": [
+      {
+        "investor": "a16z",
+        "tier": "Tier 1 — lead",
+        "notes": "Led the $53M Series A and participated across rounds; consumer-health conviction bet"
+      },
+      {
+        "investor": "Redpoint Ventures",
+        "tier": "Tier 1 — lead",
+        "notes": "Led the $298M Series B extension at $2.5B"
+      },
+      {
+        "investor": "NFDG (Nat Friedman & Daniel Gross)",
+        "tier": "Tier 1",
+        "notes": "Participated in the 2025 round"
+      },
+      {
+        "investor": "Aglaé Ventures",
+        "tier": "Tier 2",
+        "notes": "Participated (Arnault family vehicle)"
+      },
+      {
+        "investor": "Battery Ventures / Alumni Ventures",
+        "tier": "Tier 2",
+        "notes": "Participated"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "a16z (Andreessen Horowitz)",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series A",
+          "Series B"
+        ],
+        "totalEstimatedCheck": "Lead investor",
+        "fundStageFocus": "Consumer tech and bio/health convergence",
+        "profileUrl": "https://a16z.com/"
+      },
+      {
+        "firmName": "Redpoint Ventures",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series B extension"
+        ],
+        "totalEstimatedCheck": "Lead ($298M round)",
+        "fundStageFocus": "Early/growth consumer and enterprise",
+        "profileUrl": "https://www.redpoint.com/"
+      },
+      {
+        "firmName": "NFDG",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series B"
+        ],
+        "totalEstimatedCheck": "Participant",
+        "fundStageFocus": "Nat Friedman & Daniel Gross AI-focused vehicle",
+        "profileUrl": ""
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Series A (2024)",
+        "investors": [
+          {
+            "name": "a16z",
+            "role": "Lead"
+          }
+        ]
+      },
+      {
+        "round": "Series B (May 2025)",
+        "investors": [
+          {
+            "name": "a16z",
+            "role": "Lead"
+          },
+          {
+            "name": "Redpoint Ventures",
+            "role": "Participant"
+          },
+          {
+            "name": "NFDG",
+            "role": "Participant"
+          },
+          {
+            "name": "Aglaé Ventures",
+            "role": "Participant"
+          }
+        ]
+      },
+      {
+        "round": "Series B extension (November 2025)",
+        "investors": [
+          {
+            "name": "Redpoint Ventures",
+            "role": "Lead"
+          },
+          {
+            "name": "a16z",
+            "role": "Participant"
+          },
+          {
+            "name": "NFDG",
+            "role": "Participant"
+          },
+          {
+            "name": "Battery Ventures",
+            "role": "Participant"
+          },
+          {
+            "name": "Aglaé Ventures",
+            "role": "Participant"
+          },
+          {
+            "name": "Alumni Ventures",
+            "role": "Participant"
+          }
+        ]
+      }
+    ],
+    "notableAngels": [
+      {
+        "name": "Blake Griffin / Allen Crabbe / Taylor Griffin",
+        "background": "NBA athletes participating in the 2025 round",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Anthony Wood",
+        "background": "Founder of Roku",
+        "linkedInUrl": ""
+      }
+    ],
+    "products": [
+      {
+        "name": "Function membership (100+ lab tests)",
+        "description": "Annual membership (~$499) covering 100+ biomarkers tested twice yearly at 2,000+ Quest locations, with app-based results, trends and clinician context.",
+        "category": "Diagnostics / consumer subscription",
+        "deploymentStatus": "live",
+        "longDescription": "The core product and revenue engine. Members own their data permanently; each biomarker comes with plain-English context and longitudinal trending. Panels cover heart, metabolic, hormone, thyroid, kidney, liver, nutrient, autoimmune and cancer-screening markers, among others.",
+        "keySpecs": "100+ biomarkers; 2x/year; 2,000+ draw locations; results in days; data portability",
+        "differentiators": "Breadth of panel + consumer ownership model vs episodic insurance-driven testing"
+      },
+      {
+        "name": "Medical Intelligence (AI layer)",
+        "description": "Doctor-trained generative AI model that synthesizes labs, records, scans and wearable data into personalized health insights and an AI chat over your own data.",
+        "category": "AI health platform",
+        "deploymentStatus": "live",
+        "longDescription": "Launched November 2025 as 'Medical Intelligence Lab.' Led by chief medical scientist Dr. Daniel Sodickson (NYU radiology background) with Dr. Mark Hyman; the model is trained with clinician involvement and answers questions grounded in the member's own results, notes and scans. Function frames this as moving from data collection to actionable, personalized insight.",
+        "keySpecs": "Grounded in member data; clinician-supervised training; HIPAA-compliant; no data sale",
+        "differentiators": "First consumer platform pairing a comprehensive longitudinal lab dataset with a doctor-trained AI"
+      },
+      {
+        "name": "Function Scans (full-body MRI)",
+        "description": "Advanced MRI service for early detection, available at 130+ locations (targeting 200 by end of 2025).",
+        "category": "Diagnostics",
+        "deploymentStatus": "live",
+        "longDescription": "Extends the platform from blood work into imaging: full-body MRI aimed at early detection, integrated into the member's data view alongside labs and records.",
+        "keySpecs": "130+ locations; expansion planned; integrated with member data view"
+      }
+    ],
+    "pricingModel": "Direct-to-consumer subscription: ~$499/year membership (two comprehensive panels); additional paid services (Function Scans, expanded diagnostics); B2B/partnership revenue emerging. Lab work performed by partner networks.",
+    "integrationEcosystem": [
+      "Quest Diagnostics (2,000+ locations)",
+      "Wearables (Apple Watch, Oura, and others)",
+      "Electronic health records import",
+      "Imaging partners (Function Scans)",
+      "Clinical partner networks"
+    ],
+    "techStack": [
+      {
+        "category": "Data platform",
+        "technologies": [
+          "Longitudinal biomarker store",
+          "EHR/wearable ingestion",
+          "HIPAA-compliant encryption"
+        ],
+        "plainEnglishExplanation": "Every member gets a single, secure timeline of their biology — labs, scans, notes, device data — that they own."
+      },
+      {
+        "category": "AI",
+        "technologies": [
+          "Medical Intelligence model (clinician-trained)",
+          "Retrieval over member data",
+          "Insight generation"
+        ],
+        "plainEnglishExplanation": "The AI reads your own results and medical history, then explains what they mean and what to watch — with doctors involved in training."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Medical Intelligence model",
+        "description": "Clinician-supervised generative model for personalized health insight built on longitudinal consumer lab data.",
+        "category": "AI system"
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Medical Intelligence AI platform",
+        "Member data/insight application"
+      ],
+      "keyClaims": [
+        "50M+ lab tests completed since 2023",
+        "100,000+ members within ~2 years",
+        "$2.5B valuation ~18 months post-launch"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Doctor-trained AI grounded in comprehensive longitudinal consumer lab data",
+        "Device-agnostic aggregation of labs + scans + records + wearables"
+      ],
+      "commerciallyPositioned": [
+        "Celebrity founder brand (Dr. Mark Hyman) as distribution",
+        "Subscription diagnostics template now copied across the industry"
+      ]
+    },
+    "marketSize": {
+      "tam": "US healthcare spending on diagnostics, prevention and wellness — hundreds of billions annually",
+      "sam": "Direct-to-consumer health testing and preventive health subscriptions — multi-billion and growing double digits",
+      "som": "Health-optimized consumers paying out-of-pocket for comprehensive testing and AI insight"
+    },
+    "marketDrivers": [
+      "Consumer demand for preventive, personalized health data",
+      "GLP-1 era putting metabolic health front and center",
+      "AI making complex biomarker data interpretable",
+      "Wearables normalizing continuous self-tracking"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Superpower",
+        "type": "direct",
+        "funding": "$30M+ (reported)",
+        "headcount": "~100",
+        "keyDifferentiator": "Membership-based preventive health with broad testing and AI coach",
+        "moatSummary": "Brand and bundle in the same category"
+      },
+      {
+        "name": "InsideTracker",
+        "type": "direct",
+        "funding": "Venture-backed (founder-led)",
+        "headcount": "~100",
+        "keyDifferentiator": "Biomarker testing with nutrition/action plans",
+        "moatSummary": "Longevity in the category"
+      },
+      {
+        "name": "Neko Health",
+        "type": "direct",
+        "funding": "$90M+ (Series A, Spotify-founder backed)",
+        "headcount": "~100",
+        "keyDifferentiator": "Full-body scanning clinics (Europe/US)",
+        "moatSummary": "Clinical scanning infrastructure"
+      },
+      {
+        "name": "Quest Diagnostics / Labcorp consumer arms",
+        "type": "indirect",
+        "funding": "Public companies",
+        "headcount": "10,000s",
+        "keyDifferentiator": "Incumbent lab networks selling direct-to-consumer panels",
+        "moatSummary": "Physical lab footprint and payer relationships"
+      },
+      {
+        "name": "Marek Health / telehealth optimization clinics",
+        "type": "indirect",
+        "funding": "Private",
+        "headcount": "Small",
+        "keyDifferentiator": "Clinician-guided testing and protocols",
+        "moatSummary": "Clinician trust and high-touch service"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Clinical skepticism",
+        "description": "Physicians argue broad panels on healthy people generate noise, incidental findings and anxiety more than outcomes.",
+        "mitigation": "Clinician-supervised AI, education content, and positioning as data ownership rather than diagnosis",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "Regulatory",
+        "description": "AI health advice sits in a tightening regulatory zone (FDA stance on clinical decision support; FTC on health claims).",
+        "mitigation": "Physician-in-the-loop framing, HIPAA compliance, careful marketing language",
+        "severity": "Medium",
+        "confidence": "High"
+      },
+      {
+        "category": "Incumbent response",
+        "description": "Quest/Labcorp and payers could bundle broad panels at lower prices.",
+        "mitigation": "Brand, membership UX, data ownership, and AI layer incumbents lack",
+        "severity": "Medium",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Healthy-user bias",
+        "description": "The product attracts people already engaged in health; growth beyond that segment is the real test.",
+        "mitigation": "Mainstream partnerships, corporate offerings, and expansion services (scans)",
+        "severity": "Medium",
+        "confidence": "Medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "HIPAA (privacy/security of health data)",
+        "CLIA (lab testing standards via partner labs)",
+        "FDA oversight of clinical decision support software",
+        "FTC health-claim advertising rules"
+      ],
+      "oversightBodies": [
+        "US Department of Health & Human Services (OCR)",
+        "FDA (software as medical device questions)",
+        "State medical/lab boards"
+      ],
+      "pendingLegislation": [
+        "Evolving FDA framework for AI-based clinical decision support",
+        "State-level consumer genetic/biomarker privacy laws"
+      ],
+      "notes": "Function positions as a technology company, not a lab or medical provider — partner networks perform regulated services — but its AI insights sit close to the line the FDA is actively defining."
+    },
+    "leadership": [
+      {
+        "name": "Jonathan Swerdlin",
+        "title": "Co-founder & CEO",
+        "initials": "JS",
+        "background": "Repeat operator and investor; co-founded Function in 2023; leads product and go-to-market; public voice of the 'own your biology' thesis",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Dr. Mark Hyman",
+        "title": "Co-founder & Chief Medical Officer",
+        "initials": "MH",
+        "background": "Physician and 15-time bestselling author; pioneer of functional medicine; founder of the UltraWellness Center and Cleveland Clinic Center for Functional Medicine; leads medical direction",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Dr. Daniel Sodickson",
+        "title": "Chief Medical Scientist",
+        "initials": "DS",
+        "background": "Radiologist and biomedical AI researcher (NYU Langone); co-leads the Medical Intelligence model and clinical AI team",
+        "linkedInUrl": ""
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Jonathan Swerdlin",
+        "title": "Board member",
+        "affiliation": "Function Health",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "a16z representative",
+        "title": "Board member",
+        "affiliation": "Andreessen Horowitz",
+        "isInvestorSeat": true
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Product & engineering (incl. AI)",
+        "percentage": "~40%"
+      },
+      {
+        "function": "Clinical & medical affairs",
+        "percentage": "~25%"
+      },
+      {
+        "function": "Growth, membership & operations",
+        "percentage": "~35%"
+      }
+    ],
+    "gtmMotion": "Founder-brand and consumer PR drive demand (Hyman's audience, athlete investors, viral longevity discourse); members self-purchase subscriptions; retention comes from longitudinal data value — the longer you track, the harder it is to leave.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Health-optimized consumers (longevity, fitness, GLP-1 era)",
+        "tags": [
+          "DTC subscription",
+          "Out-of-pocket"
+        ]
+      },
+      {
+        "segment": "Executives and high-income professionals",
+        "tags": [
+          "Premium",
+          "Scans"
+        ]
+      },
+      {
+        "segment": "Employers/benefits (emerging)",
+        "tags": [
+          "B2B2C"
+        ]
+      }
+    ],
+    "distributionChannels": [
+      "Founder brand and social media (Hyman, podcast circuit)",
+      "Celebrity/athlete investors as amplifiers",
+      "Word-of-mouth in longevity communities",
+      "Direct digital marketing"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Instant consumer purchase; corporate deals months",
+      "dealSizeRange": "$499/year consumer membership; scan and premium add-ons extra"
+    },
+    "knownCustomers": [
+      {
+        "name": "100,000+ consumer members",
+        "description": "Reported member base (company statements, 2025)",
+        "isPublic": false
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Quest Diagnostics",
+        "type": "Lab partner",
+        "description": "Blood draws at 2,000+ Quest locations nationwide"
+      },
+      {
+        "partner": "a16z / Redpoint / NFDG",
+        "type": "Investors",
+        "description": "Series A/B backers including AI-focused NFDG for the Medical Intelligence build-out"
+      },
+      {
+        "partner": "Imaging partners",
+        "type": "Clinical partner",
+        "description": "Function Scans full-body MRI at 130+ locations"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2023",
+        "event": "Function Health founded",
+        "description": "Dr. Mark Hyman and Jonathan Swerdlin start Function in Austin, TX",
+        "category": "Founding",
+        "sourceUrl": null
+      },
+      {
+        "date": "2023",
+        "event": "Public launch",
+        "description": "Membership opens; 100+ biomarker panels at consumer price",
+        "category": "Product",
+        "sourceUrl": null
+      },
+      {
+        "date": "2024",
+        "event": "$53M Series A",
+        "description": "a16z leads the first institutional round as membership passes tens of thousands",
+        "sourceUrl": "https://www.clay.com/dossier/function-health-funding",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-05",
+        "event": "$200M Series B at $2.5B valuation",
+        "description": "a16z leads; ~$200M revenue run-rate and 100,000+ members reported; total raised ~$350M to date",
+        "sourceUrl": "https://www.clay.com/dossier/function-health-funding",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-11-19",
+        "event": "$298M Series B extension; Medical Intelligence + Function Scans",
+        "description": "Redpoint leads; company unveils doctor-trained AI model and full-body MRI service; 50M+ lab tests completed since 2023",
+        "sourceUrl": "https://techcrunch.com/2025/11/19/function-health-closes-298m-series-b-at-a-2-5b-valuation-launches-medical-intelligence/",
+        "category": "Funding"
+      },
+      {
+        "date": "2026",
+        "event": "Scale-up",
+        "description": "Scans network expands toward 200+ locations; AI insights roll out across the member base",
+        "category": "Product",
+        "sourceUrl": null
+      }
+    ],
+    "news": [
+      {
+        "headline": "Function Health raises $298M Series B at a $2.5B valuation, launches Medical Intelligence",
+        "source": "TechCrunch",
+        "date": "2025-11-19",
+        "summary": "Redpoint leads; a16z, NFDG, athletes and Roku's Anthony Wood participate; company unveils doctor-trained AI and Function Scans.",
+        "url": "https://techcrunch.com/2025/11/19/function-health-closes-298m-series-b-at-a-2-5b-valuation-launches-medical-intelligence/",
+        "categories": [
+          "Funding",
+          "Product"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "Celebrity-backed Function Health lands $298M series B",
+        "source": "Fierce Healthcare",
+        "date": "2025-11-20",
+        "summary": "Coverage of the AI model rollout and $2.5B valuation in the consumer-diagnostics boom.",
+        "url": "https://www.fiercehealthcare.com/health-tech/function-health-lands-298m-series-b-rolls-out-medical-intelligence-ai-model-health-data",
+        "categories": [
+          "Funding"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "Wellness startup Function Health raises $300 million as consumer lab testing picks up steam",
+        "source": "STAT News",
+        "date": "2025-11-19",
+        "summary": "STAT frames Function as leader of the DTC lab-testing wave — and notes clinician skepticism about broad panels.",
+        "url": "https://www.statnews.com/2025/11/19/function-health-300-million-funding-direct-to-consumer-medical-tests/",
+        "categories": [
+          "Analysis"
+        ],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "$298M Series B led by Redpoint at $2.5B; Medical Intelligence launch; Dr. Dan Sodickson and Dr. Mark Hyman lead MI Lab; 50M+ lab tests since 2023; 2,000 Quest locations; Scans at 130+ locations; competitors incl. Superpower, Neko, InsideTracker; HIPAA/encryption/no-sale claims; CEO Jonathan Swerdlin quotes",
+        "sourceName": "TechCrunch",
+        "url": "https://techcrunch.com/2025/11/19/function-health-closes-298m-series-b-at-a-2-5b-valuation-launches-medical-intelligence/",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "~$200M revenue run-rate and 100,000 members at ~$2.5B valuation; ~$350M total raised incl. $53M Series A led by a16z",
+        "sourceName": "Clay / funding trackers",
+        "url": "https://www.clay.com/dossier/function-health-funding",
+        "dateAccessed": "2026-09-29",
+        "verified": false
+      },
+      {
+        "claim": "Fierce Healthcare: $298M Series B, valuation to $2.5B, medical intelligence AI model rollout",
+        "sourceName": "Fierce Healthcare",
+        "url": "https://www.fiercehealthcare.com/health-tech/function-health-lands-298m-series-b-rolls-out-medical-intelligence-ai-model-health-data",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "STAT: ~$300M raise; Austin-based leading DTC lab testing provider",
+        "sourceName": "STAT News",
+        "url": "https://www.statnews.com/2025/11/19/function-health-300-million-funding-direct-to-consumer-medical-tests/",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "Company positioning: healthcare technology company, not a laboratory or medical provider",
+        "sourceName": "Function Health",
+        "url": "https://www.functionhealth.com/article/function-announcement",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "IPO/financing trackers listing round history",
+        "sourceName": "Forge Global",
+        "url": "https://forgeglobal.com/function-health_ipo/",
+        "dateAccessed": "2026-09-29",
+        "verified": false
+      }
+    ],
+    "jobs": "https://www.functionhealth.com/careers"
+  },
+  "similarStartupIds": [
+    "tempus-ai",
+    "hudson-labs",
+    "hugging-face",
+    "sol",
+    "openai"
+  ]
+}

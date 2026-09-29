@@ -1,0 +1,258 @@
+{
+  "id": "coderabbit",
+  "name": "CodeRabbit",
+  "industry": "Developer Tools / AI Code Review",
+  "schemaVersion": 1,
+  "tagline": "The AI code reviewer for the vibe-coding era — 2-year-old startup turned unicorn at $1.5B",
+  "elevatorPitch": "CodeRabbit automates code review with AI. As AI-generated code floods development teams ('vibe coding'), someone still has to review it — CodeRabbit does that job continuously on every pull request, catching bugs, security issues and quality problems before humans ever look. Founded in 2023 by Harjot Gill (a two-time founder whose observability startup FluxNinja CodeRabbit acquired in 2024) and Gur Singh, the Walnut Creek, CA company hit ~$550M valuation with a $60M Series B in September 2025, then $1.5B with a $143M Series C in August 2026 co-led by Atomico and Smash Capital. Sacra estimated ~$50M ARR by July 2026, up from ~$25M six months earlier.",
+  "logoEmoji": "🐰",
+  "websiteUrl": "https://www.coderabbit.ai",
+  "foundedYear": "2023",
+  "location": "Walnut Creek, CA, United States",
+  "founders": [
+    "Harjot Gill",
+    "Gur Singh"
+  ],
+  "lastUpdated": "2026-09-29T00:00:00.000Z",
+  "profileQuality": 0.9,
+  "profile": {
+    "header": {
+      "logo": "🐰",
+      "name": "CodeRabbit",
+      "tagline": "The AI code reviewer for the vibe-coding era",
+      "foundedYear": "2023",
+      "hq": "Walnut Creek, CA, United States",
+      "employeeCount": "Growth-stage team (2-year-old company scaling rapidly)",
+      "website": "https://www.coderabbit.ai",
+      "stage": "Series C ($143M at $1.5B valuation, August 2026); ~$211M+ total raised"
+    },
+    "theTake": "CodeRabbit sits at the exact point where the AI coding boom creates its own problem. Tools like Cursor, Copilot and Devin generate code at machine speed; pull requests triple; human reviewers become the bottleneck — and sloppier code slipping through becomes a real risk. CodeRabbit's answer is an AI reviewer that reads every diff, understands intent, and posts contextual comments, security flags, and one-click fixes around the clock. The market loved the timing: from $550M valuation in September 2025 to $1.5B eleven months later, with revenue roughly doubling twice over.\n\nThe founder story explains the product depth. Harjot Gill previously built Netsil (sold to Nutanix) and then FluxNinja, an observability company whose team and tech CodeRabbit acquired in 2024 — so the company's core is systems-level monitoring expertise pointed at the code-review problem. That shows in the product: CodeRabbit isn't a chatbot bolted onto diffs, it's a pipeline of specialized models doing static analysis, learning the codebase's history, generating walkthroughs, and integrating with the tools teams already use (GitHub, GitLab, Bitbucket, Jira, Linear, Slack).\n\nThe numbers investors paid up for: Sacra estimated ~$50M ARR in July 2026, up from ~$25M at end of 2025 and roughly 5x year-over-year at the Series C; the round brought in strategic buyers like Datadog (investor) and NVentures (NVIDIA's arm, from the Series B). The open questions are the ones facing every AI-devtools unicorn: model labs keep improving code understanding and could bundle review into their platforms; and the moat is workflow-habit rather than hard IP. But review is arguably the stickiest layer of the dev loop — it's where teams encode their standards — and CodeRabbit got there first with the strongest brand.",
+    "quickStats": [
+      { "label": "Founded", "value": "2023 (late 2022 per some trackers) by Harjot Gill and Gur Singh", "verified": true },
+      { "label": "Valuation", "value": "$1.5B (Series C, August 2026); $550M (Series B, September 2025)", "verified": true },
+      { "label": "Total raised", "value": "~$211M+ ($16M A + $60M B + $143M C, plus earlier rounds)", "verified": true },
+      { "label": "Latest round", "value": "$143M Series C co-led by Atomico and Smash Capital (Aug 2026)", "verified": true },
+      { "label": "Revenue", "value": "~$50M ARR est. July 2026 (Sacra), up from ~$25M end-2025", "verified": false },
+      { "label": "Category", "value": "Pioneer of AI code review; positioned as quality layer for AI-generated code", "verified": true }
+    ],
+    "about": "CodeRabbit is an AI-powered code review platform. It connects to a team's repositories and reviews every pull request automatically: it reads the diff in the context of the whole codebase, posts line-by-line comments, flags bugs and security vulnerabilities, suggests or applies one-click fixes, and generates summaries and walkthroughs. Reviews run continuously — 24/7, in under a minute — so human engineers review the AI's findings rather than the raw diff, and the loop tightens as the system learns the team's history and standards.\n\nThe company was founded in 2023 by Harjot Gill and Gur Singh. Gill is a repeat technical founder: his first company, Netsil (application observability), was acquired by Nutanix, where he stayed as Senior Director of Technology; he then built FluxNinja, an observability startup that CodeRabbit acquired in 2024, bringing its team and systems expertise in-house. Co-founder Gur Singh and the founding team round out a company that has grown at venture-record pace since.\n\nThe growth curve tracks the rise of AI-generated code itself. As 'vibe coding' became mainstream in 2025, teams found that AI writes code fast but review remained manual — and pull-request volume exploded. CodeRabbit raised a $16M Series A led by CRV (with Flex Capital and Engineering Capital), then a $60M Series B in September 2025 led by Scale Venture Partners with NVentures (NVIDIA's venture arm), valuing it around $550M. In August 2026 it closed a $143M Series C co-led by Atomico and Smash Capital, with BMW i Ventures, Datadog, Hirtle Callaghan, SineWave Ventures and Scenic Root participating, at a $1.5B valuation — one of five AI-coding companies to cross $1B that year.\n\nCodeRabbit's pitch is that it is the quality-control layer for the AI coding era: free-tier and open-source-friendly for individual developers, seat-based SaaS for teams, enterprise pricing for large organizations.",
+    "latestSignal": [
+      {
+        "headline": "CodeRabbit valued at $1.5B in $143M Series C",
+        "abstract": "Reuters covered the round co-led by Atomico and Smash Capital, with BMW i Ventures, Datadog, Hirtle Callaghan, SineWave Ventures and Scenic Root participating; revenue reported up more than 5x.",
+        "publisher": "Reuters / CodeRabbit Newsroom",
+        "date": "2026-08-12",
+        "url": "https://www.coderabbit.ai/newsroom/reuters-coderabbit-valued-at-1-5-billion"
+      },
+      {
+        "headline": "Sacra estimates ~$50M ARR (July 2026), up from $25M end-2025",
+        "abstract": "Independent revenue tracker estimates seat-based SaaS revenue doubling roughly every six months as AI-generated code volume drives review demand.",
+        "publisher": "Sacra",
+        "date": "2026-07",
+        "url": "https://sacra.com/c/coderabbit/"
+      },
+      {
+        "headline": "CodeRabbit joins the $1B+ AI-coding cohort",
+        "abstract": "Market analysis counts CodeRabbit among the AI coding tools that minted five $1B+ companies in 2026, alongside Cursor-class peers.",
+        "publisher": "ValueAddVC",
+        "date": "2026-08-15",
+        "url": "https://valueaddvc.com/pulse/ai-coding-tools-valuation-data-2026"
+      }
+    ],
+    "fundingRounds": [
+      { "date": "2024", "roundType": "Seed", "amount": "Undisclosed (early rounds)", "leadInvestors": "Early backers", "valuationAtRound": null, "sourceUrl": "" },
+      { "date": "2025 (early)", "roundType": "Series A", "amount": "$16M", "leadInvestors": "CRV", "valuationAtRound": null, "sourceUrl": "https://www.coderabbit.ai/newsroom" },
+      { "date": "2025-09-16", "roundType": "Series B", "amount": "$60M", "leadInvestors": "Scale Venture Partners", "valuationAtRound": "~$550M", "sourceUrl": "https://techcrunch.com/2025/09/16/coderabbit-raises-60m-valuing-the-2-year-old-ai-code-review-startup-at-550m/" },
+      { "date": "2026-08-12", "roundType": "Series C", "amount": "$143M", "leadInvestors": "Atomico, Smash Capital", "valuationAtRound": "$1.5B", "sourceUrl": "https://www.coderabbit.ai/newsroom/reuters-coderabbit-valued-at-1-5-billion" }
+    ],
+    "valuationHistory": [
+      { "round": "Series B", "valuation": "~$550M", "date": "2025-09" },
+      { "round": "Series C", "valuation": "$1.5B", "date": "2026-08" }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Not disclosed; AI-review workloads carry inference costs but SaaS seat pricing",
+      "ltvCac": "Not disclosed",
+      "paybackPeriod": "Not disclosed",
+      "arr": "~$50M est. (July 2026, Sacra); ~$25M est. (end 2025)"
+    },
+    "revenueStatus": {
+      "text": "CodeRabbit does not publish audited financials. Sacra estimated ~$50M ARR in July 2026, up from ~$25M at the end of 2025, driven by seat-based SaaS; coverage of the Series C reported revenue up more than 5x year over year.",
+      "sourced": true,
+      "source": "https://sacra.com/c/coderabbit/"
+    },
+    "capTableSummary": [
+      { "investor": "Atomico", "tier": "Tier 1 — co-lead", "notes": "European growth firm; co-led the $143M Series C at $1.5B" },
+      { "investor": "Smash Capital", "tier": "Tier 1 — co-lead", "notes": "Co-led the Series C" },
+      { "investor": "Scale Venture Partners", "tier": "Tier 1 — lead", "notes": "Led the $60M Series B; data-driven SaaS growth specialist" },
+      { "investor": "CRV", "tier": "Tier 1 — lead", "notes": "Led the $16M Series A" },
+      { "investor": "NVentures (NVIDIA)", "tier": "Tier 1 — strategic", "notes": "NVIDIA's venture arm; Series B participant" },
+      { "investor": "Datadog", "tier": "Tier 1 — strategic", "notes": "Series C strategic investor" }
+    ],
+    "investorCards": [
+      { "firmName": "Atomico", "tier": "Tier 1", "roundsParticipated": ["Series C"], "totalEstimatedCheck": "Co-lead", "fundStageFocus": "European-origin growth-stage tech", "profileUrl": "https://atomico.com/" },
+      { "firmName": "Smash Capital", "tier": "Tier 1", "roundsParticipated": ["Series C"], "totalEstimatedCheck": "Co-lead", "fundStageFocus": "Late-venture growth equity", "profileUrl": "" },
+      { "firmName": "Scale Venture Partners", "tier": "Tier 1", "roundsParticipated": ["Series B"], "totalEstimatedCheck": "Lead ($60M round)", "fundStageFocus": "Data-driven SaaS go-to-market stage", "profileUrl": "https://www.scalevp.com/" },
+      { "firmName": "CRV", "tier": "Tier 1", "roundsParticipated": ["Series A"], "totalEstimatedCheck": "Lead ($16M round)", "fundStageFocus": "Early-stage venture", "profileUrl": "https://www.crv.com/" },
+      { "firmName": "NVentures (NVIDIA)", "tier": "Tier 1", "roundsParticipated": ["Series B"], "totalEstimatedCheck": "Strategic", "fundStageFocus": "NVIDIA strategic investing across the AI stack", "profileUrl": "" }
+    ],
+    "roundByRound": [
+      { "round": "Seed (2023–2024)", "investors": [ { "name": "Early backers", "role": "Lead" } ] },
+      { "round": "Series A (2025)", "investors": [ { "name": "CRV", "role": "Lead" }, { "name": "Flex Capital", "role": "Participant" }, { "name": "Engineering Capital", "role": "Participant" } ] },
+      { "round": "Series B (September 2025)", "investors": [ { "name": "Scale Venture Partners", "role": "Lead" }, { "name": "NVentures (NVIDIA)", "role": "Participant" }, { "name": "CRV", "role": "Participant" } ] },
+      { "round": "Series C (August 2026)", "investors": [ { "name": "Atomico", "role": "Co-lead" }, { "name": "Smash Capital", "role": "Co-lead" }, { "name": "BMW i Ventures", "role": "Participant" }, { "name": "Datadog", "role": "Participant" }, { "name": "Hirtle Callaghan", "role": "Participant" }, { "name": "SineWave Ventures", "role": "Participant" }, { "name": "Scenic Root", "role": "Participant" } ] }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "CodeRabbit AI Code Review",
+        "description": "Automated AI reviewer that analyzes every pull request, posts contextual comments, flags bugs/security issues, and applies one-click fixes.",
+        "category": "Developer tool / SaaS",
+        "deploymentStatus": "live",
+        "longDescription": "The flagship product. Goes beyond linting: CodeRabbit understands code intent, learns repository history and team patterns, generates PR summaries and walkthroughs, runs sequential analysis of review chains, and integrates natively with GitHub, GitLab, Bitbucket, plus project tools like Jira and Linear. Positioned explicitly as the quality standard for AI-generated ('vibe-coded') code.",
+        "keySpecs": "Context-aware reviews; 24/7; ~1-minute turnaround; security scanning; fix suggestions; free tier for open source",
+        "differentiators": "First-mover AI-review brand; deep workflow integrations; learns codebase history"
+      },
+      {
+        "name": "CodeRabbit for Enterprise",
+        "description": "Enterprise deployment with governance, compliance reporting, and organization-wide quality standards enforcement.",
+        "category": "Enterprise software",
+        "deploymentStatus": "live",
+        "longDescription": "For large organizations: centralized policy controls, reporting dashboards, and org-wide enforcement of review standards — increasingly critical as AI-generated code scales across enterprises and regulators/auditors begin asking about code provenance.",
+        "keySpecs": "Org-wide policies; compliance reporting; admin controls"
+      },
+      {
+        "name": "CodeRabbit VSCode & IDE integrations",
+        "description": "Bring review feedback into the editor loop where developers write and fix code.",
+        "category": "Developer tool",
+        "deploymentStatus": "live",
+        "longDescription": "Extends the review loop into developer workflows so flagged issues can be fixed in-place, tightening the cycle between generation and review as AI coding agents ship more code.",
+        "keySpecs": "IDE extensions; workflow integration"
+      }
+    ],
+    "pricingModel": "Seat-based SaaS: free tier for open-source and individuals, Pro tiers per seat for teams, custom enterprise contracts.",
+    "integrationEcosystem": ["GitHub", "GitLab", "Bitbucket", "Jira", "Linear", "Slack", "VS Code", "CI/CD pipelines"],
+    "techStack": [
+      { "category": "Analysis engine", "technologies": ["LLM-based review chains", "Static analysis", "Codebase-history learning"], "plainEnglishExplanation": "CodeRabbit combines AI reasoning with traditional program analysis, and remembers what it has reviewed before so feedback matches the team's standards." },
+      { "category": "Delivery", "technologies": ["PR comments", "One-click fixes", "IDE + chat integrations"], "plainEnglishExplanation": "Findings land where developers already work — the pull request — with fixes one click away." }
+    ],
+    "proprietaryTech": [
+      { "name": "Contextual review engine", "description": "Pipeline combining frontier models, static analysis and repo-history context for intent-aware code review.", "category": "AI system" },
+      { "name": "FluxNinja observability lineage", "description": "Systems monitoring expertise acquired in 2024, applied to observability of code-review pipelines.", "category": "Acquired tech" }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": ["CodeRabbit review engine and learning loops", "Enterprise policy/reporting platform"],
+      "keyClaims": ["Pioneer/first-mover of AI code review category", "~$50M ARR est. within ~3 years of founding (Sacra)", "$1.5B valuation 11 months after $550M Series B"]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": ["Intent-aware AI review with codebase-history learning", "Sequential analysis across review chains and commits"],
+      "commerciallyPositioned": ["Rides the AI-code-explosion wave as its required counterweight", "Free OSS tier drives developer adoption into seat-based SaaS"]
+    },
+    "marketSize": {
+      "tam": "Software quality, DevOps and developer tools — tens of billions globally",
+      "sam": "AI-native code review and code-quality automation — fast-growing multi-billion segment",
+      "som": "Engineering teams adopting AI coding tools who need automated review to keep pace"
+    },
+    "marketDrivers": ["Explosive growth of AI-generated code ('vibe coding')", "Human review becoming the bottleneck in AI-accelerated dev loops", "Security and compliance pressure on AI-written code", "Enterprise adoption of agentic development workflows"],
+    "competitiveMatrix": [
+      { "name": "GitHub Copilot Code Review / Microsoft", "type": "direct", "funding": "Platform giant", "headcount": "200,000+", "keyDifferentiator": "Bundled AI review inside GitHub where most PRs already live", "moatSummary": "Distribution and bundling power" },
+      { "name": "Graphite", "type": "direct", "funding": "$100M+ raised", "headcount": "~100", "keyDifferentiator": "Stacked-diffs workflow with AI review features", "moatSummary": "Workflow lock-in with power users" },
+      { "name": "Greptile", "type": "direct", "funding": "$4M+ seed (reported)", "headcount": "Small", "keyDifferentiator": "AI codebase-understanding reviewer competing on depth", "moatSummary": "Early technical reputation" },
+      { "name": "Snyk / static-analysis security tools", "type": "indirect", "funding": "$1B+ raised; late-stage", "headcount": "1,000+", "keyDifferentiator": "Security-focused scanning without conversational AI review", "moatSummary": "Security incumbency and compliance checklists" },
+      { "name": "Anthropic/OpenAI model-native review", "type": "indirect", "funding": "Frontier labs", "headcount": "N/A", "keyDifferentiator": "Model vendors could ship first-party review features", "moatSummary": "Model quality and bundling with coding agents" }
+    ],
+    "riskRegister": [
+      { "category": "Platform absorption", "description": "GitHub/Microsoft and model labs can bundle AI review directly into their ecosystems.", "mitigation": "Cross-platform neutrality, deeper review quality, enterprise governance features", "severity": "High", "confidence": "High" },
+      { "category": "Valuation", "description": "$1.5B on ~$50M est. ARR leaves little slack; requires sustained hypergrowth.", "mitigation": "Revenue reportedly compounding with AI-code adoption; new markets (enterprise governance)", "severity": "Medium", "confidence": "High" },
+      { "category": "Model commoditization", "description": "As frontier models improve at code understanding, the review-wrapping layer's differentiation narrows.", "mitigation": "Workflow integrations, learning loops, and codebase-specific context that generic models lack", "severity": "Medium", "confidence": "Medium" },
+      { "category": "False positives", "description": "AI reviewers that spam noisy comments lose developer trust quickly.", "mitigation": "Tuned review chains, learning from accepted/rejected suggestions", "severity": "Medium", "confidence": "Medium" }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": ["Software supply-chain security expectations (e.g., US federal SSDF guidance)", "Sector compliance regimes (SOC 2, PCI) via customers"],
+      "oversightBodies": ["No direct regulator; enterprise customers' compliance regimes apply"],
+      "pendingLegislation": ["EU AI Act transparency for AI-assisted software in regulated products"],
+      "notes": "Code review of AI-generated code is increasingly a governance/audit question — an opportunity for CodeRabbit's compliance reporting rather than a threat."
+    },
+    "leadership": [
+      { "name": "Harjot Gill", "title": "Co-founder & CEO", "initials": "HG", "background": "Repeat technical founder: Netsil (acq. Nutanix), then FluxNinja (observability; acquired by CodeRabbit 2024); PhD background in distributed systems", "linkedInUrl": "" },
+      { "name": "Gur Singh", "title": "Co-founder", "initials": "GS", "background": "Co-founded CodeRabbit in 2023; engineering leadership", "linkedInUrl": "" }
+    ],
+    "boardOfDirectors": [
+      { "name": "Harjot Gill", "title": "Board member", "affiliation": "CodeRabbit", "isInvestorSeat": false },
+      { "name": "Scale Venture Partners representative", "title": "Board member", "affiliation": "Scale Venture Partners", "isInvestorSeat": true }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [
+        { "name": "FluxNinja team", "title": "Engineering (observability)", "date": "2024", "previousCompany": "FluxNinja (acquired)" }
+      ],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      { "function": "Engineering & AI research", "percentage": "~70%" },
+      { "function": "Go-to-market", "percentage": "~20%" },
+      { "function": "Operations & support", "percentage": "~10%" }
+    ],
+    "gtmMotion": "Bottom-up developer adoption (free OSS reviews) into seat-based team SaaS into enterprise governance contracts; integrates into the PR workflow where every engineering team already lives, riding AI-code volume growth.",
+    "targetCustomerSegments": [
+      { "segment": "Startups and mid-market engineering teams", "tags": ["Self-serve", "Per-seat"] },
+      { "segment": "Enterprises adopting AI coding at scale", "tags": ["Governance", "Compliance", "Reporting"] },
+      { "segment": "Open-source maintainers", "tags": ["Free tier", "Community"] }
+    ],
+    "distributionChannels": ["GitHub/GitLab marketplaces and app listings", "Developer content and community (YouTube, X)", "VC network introductions (Scale, CRV)", "Enterprise direct sales (growing)"],
+    "salesCycleSignal": { "estimatedCycleLength": "Self-serve instantly; enterprise cycles weeks-to-months", "dealSizeRange": "Free tier; per-seat Pro; six-figure enterprise contracts" },
+    "knownCustomers": [
+      { "name": "Broad developer/enterprise adoption", "description": "Seat-based customers across startups and enterprises; specific named logos not broadly published in sources reviewed", "isPublic": false }
+    ],
+    "partnershipEcosystem": [
+      { "partner": "NVIDIA (NVentures)", "type": "Strategic investor", "description": "Participated in Series B; aligns with NVIDIA's AI software stack" },
+      { "partner": "Datadog", "type": "Strategic investor", "description": "Participated in Series C; observability adjacency" },
+      { "partner": "GitHub / GitLab / Bitbucket ecosystems", "type": "Platform integrations", "description": "Review bots embedded in the major code-hosting platforms" }
+    ],
+    "timeline": [
+      { "date": "2023", "event": "CodeRabbit founded", "description": "Harjot Gill and Gur Singh start the company in Walnut Creek, CA", "sourceUrl": "https://startupintros.com/orgs/coderabbit", "category": "Founding" },
+      { "date": "2024", "event": "FluxNinja acquisition", "description": "CodeRabbit acquires Gill's observability startup FluxNinja, bringing systems-monitoring expertise in-house", "sourceUrl": "https://techcrunch.com/2025/09/16/coderabbit-raises-60m-valuing-the-2-year-old-ai-code-review-startup-at-550m/", "category": "M&A" },
+      { "date": "2025", "event": "$16M Series A led by CRV", "description": "Flex Capital and Engineering Capital participate as AI review adoption accelerates", "sourceUrl": "https://www.coderabbit.ai/newsroom", "category": "Funding" },
+      { "date": "2025-09-16", "event": "$60M Series B at ~$550M", "description": "Scale Venture Partners leads; NVentures (NVIDIA) participates; 'vibe coding triggers need for new code quality standards' per company", "sourceUrl": "https://techcrunch.com/2025/09/16/coderabbit-raises-60m-valuing-the-2-year-old-ai-code-review-startup-at-550m/", "category": "Funding" },
+      { "date": "2026-08-12", "event": "$143M Series C at $1.5B", "description": "Atomico and Smash Capital co-lead; BMW i Ventures, Datadog, Hirtle Callaghan, SineWave, Scenic Root participate; revenue reported up 5x+", "sourceUrl": "https://www.coderabbit.ai/newsroom/reuters-coderabbit-valued-at-1-5-billion", "category": "Funding" }
+    ],
+    "news": [
+      {
+        "headline": "AI code review platform CodeRabbit valued at $1.5 billion in latest funding round",
+        "source": "Reuters (via CodeRabbit Newsroom)",
+        "date": "2026-08-12",
+        "summary": "$143M Series C co-led by Atomico and Smash Capital; investor interest in AI code review grows as AI-generated code proliferates.",
+        "url": "https://www.coderabbit.ai/newsroom/reuters-coderabbit-valued-at-1-5-billion",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "CodeRabbit raises $60M, valuing the 2-year-old AI code review startup at $550M",
+        "source": "TechCrunch",
+        "date": "2025-09-16",
+        "summary": "Scale Venture Partners leads Series B with NVentures; founder Harjot Gill's FluxNinja lineage detailed.",
+        "url": "https://techcrunch.com/2025/09/16/coderabbit-raises-60m-valuing-the-2-year-old-ai-code-review-startup-at-550m/",
+        "categories": ["Funding"],
+        "isUnverified": false
+      },
+      {
+        "headline": "CodeRabbit raises $16M in Series A funding",
+        "source": "CodeRabbit Newsroom",
+        "date": "2025",
+        "summary": "CRV led the round with Flex Capital and Engineering Capital to advance AI-powered code review.",
+        "url": "https://www.coderabbit.ai/newsroom",
+        "categories": ["Funding"],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      { "claim": "$143M Series C at $1.5B valuation; Atomico and Smash Capital co-led; BMW i Ventures, Datadog, Hirtle Callaghan, SineWave Ventures, Scenic Root participated; revenue up 5x+", "sourceName": "Pulse2 / SaaSRise / CodeRabbit Newsroom (Reuters coverage)", "url": "https://pulse2.com/coderabbit-raises-143-million-series-c-at-1-5-billion-valuation-as-revenue-jumps-more-than-5x/", "dateAccessed": "2026-09-29", "verified": true },
+      { "claim": "$60M Series B led by Scale Venture Partners at ~$550M; founded by Harjot Gill; FluxNinja acquired 2024; Netsil sold to Nutanix", "sourceName": "TechCrunch", "url": "https://techcrunch.com/2025/09/16/coderabbit-raises-60m-valuing-the-2-year-old-ai-code-review-startup-at-550m/", "dateAccessed": "2026-09-29", "verified": true },
+      { "claim": "~$50M ARR July 2026 est., up from $25M end-2025; seat-based revenue model", "sourceName": "Sacra", "url": "https://sacra.com/c/coderabbit/", "dateAccessed": "2026-09-29", "verified": false },
+      { "claim": "$16M Series A led by CRV with Flex Capital and Engineering Capital", "sourceName": "CodeRabbit Newsroom", "url": "https://www.coderabbit.ai/newsroom", "dateAccessed": "2026-09-29", "verified": true },
+      { "claim": "Founded late 2022/2023 by Harjot Gill and Gur Singh; Walnut Creek, CA HQ", "sourceName": "StartupIntros / Forge Global", "url": "https://startupintros.com/orgs/coderabbit", "dateAccessed": "2026-09-29", "verified": false },
+      { "claim": "One of five AI-coding companies to cross $1B in 2026", "sourceName": "ValueAddVC", "url": "https://valueaddvc.com/pulse/ai-coding-tools-valuation-data-2026", "dateAccessed": "2026-09-29", "verified": false }
+    ],
+    "jobs": "https://www.coderabbit.ai/careers"
+  },
+  "similarStartupIds": ["cursor", "cognition", "openhands", "vercel", "copilotkit"]
+}

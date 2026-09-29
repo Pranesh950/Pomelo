@@ -1,0 +1,704 @@
+{
+  "id": "rork",
+  "name": "Rork",
+  "industry": "Developer Tools / AI Mobile App Builder",
+  "schemaVersion": 1,
+  "tagline": "Build and ship real native mobile apps from a prompt — the vibe-coding platform for the App Store",
+  "elevatorPitch": "Rork turns plain-language prompts into fully functional native iOS and Android apps — built on Swift, React Native and Expo, publishable straight to the App Store and Google Play. Founded by serial mobile entrepreneurs Daniel Dhawan and Levan Kvirkvelia, it launched in February 2025, deliberately zigging to mobile while Lovable and friends dominated web. The bet paid: Rork became the largest AI platform for building mobile apps by web traffic, ranked top-2 in the App Store's Developer Tools category, and raised a $15M seed led by Left Lane Capital (April 2026) with Peak XV, True Ventures, Goodwater and a16z Speedrun. Its Rork Max release — the first web Swift builder that replaces Xcode — generated 8M+ views and doubled annual revenue in two weeks.",
+  "logoEmoji": "📱",
+  "websiteUrl": "https://rork.com",
+  "foundedYear": "2024",
+  "location": "San Francisco, CA, United States",
+  "founders": [
+    "Daniel Dhawan",
+    "Levan Kvirkvelia"
+  ],
+  "lastUpdated": "2026-09-29T00:00:00.000Z",
+  "profileQuality": 0.88,
+  "profile": {
+    "header": {
+      "logo": "📱",
+      "name": "Rork",
+      "tagline": "Build and ship real native mobile apps from a prompt",
+      "foundedYear": "2024",
+      "hq": "San Francisco, CA, United States",
+      "employeeCount": "Small seed-stage team (under ~20)",
+      "website": "https://rork.com",
+      "stage": "Seed ($15M led by Left Lane Capital, April 2026); ~$18M total raised"
+    },
+    "theTake": "Every AI app-builder raced to web apps because web is easy. Rork picked the hard problem: native mobile. Real apps on the App Store mean Swift and React Native, app-store review, device testing, push notifications, in-app purchases — a surface the founders say is roughly ten times more complex than web. That complexity is the moat: Lovable, Bolt and Base44 own web vibe-coding, but mobile was unsolved, and mobile is where the money is (the App Store moves $160B+ a year in consumer spend).\n\nThe origin story is a lesson in positioning. Daniel Dhawan and Levan Kvirkvelia — each a three-time bootstrapped app entrepreneur (Dhawan hit #2 in the App Store across three countries; Kvirkvelia built Russia's largest educational app at 17) — started Rork as an AI web-coding tool. When Lovable launched and took the web category, they pivoted back to their mobile roots and relaunched in February 2025. Within a year Rork was the largest AI mobile-app platform by web traffic, the #1 referring site to RevenueCat (the subscription-analytics service App Store entrepreneurs live on — a telling proxy for who's building), and a $15M seed followed from Left Lane with Peak XV, True Ventures and Goodwater.\n\nThe 2026 release shows where this goes: Rork Max, powered by Claude Code and Claude Opus, is the first web-based Swift builder that can replace Xcode itself — every Apple platform (iPhone, iPad, Watch, TV, Vision Pro, iMessage) from English prompts, published in two clicks. It generated 8M+ views on X and doubled annual revenue in two weeks. The company also acquired Paperline (a macOS AI Swift builder) and cultivates a new class of 'App Store entrepreneurs' — like the 18-year-old who built a wrestling-coach app to $30K/month. The risks are Apple's gatekeeping, model-lab bundling (if Claude or GPT ship first-party mobile builders), and quality at scale. But as the 'everything is vibe-coded' era matures, owning the mobile surface — the most valuable one — is the position everyone else wishes they'd taken.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "2024 by Daniel Dhawan and Levan Kvirkvelia",
+        "verified": true
+      },
+      {
+        "label": "Total raised",
+        "value": "~$18M ($2.8M pre-seed 2025 + $15M seed April 2026)",
+        "verified": true
+      },
+      {
+        "label": "Latest round",
+        "value": "$15M seed led by Left Lane Capital (April 2026)",
+        "verified": true
+      },
+      {
+        "label": "Platform rank",
+        "value": "Largest AI mobile-app platform by web traffic; top-2 App Store Developer Tools",
+        "verified": true
+      },
+      {
+        "label": "Flagship release",
+        "value": "Rork Max — first web Swift builder replacing Xcode (2026)",
+        "verified": true
+      },
+      {
+        "label": "Notable traction",
+        "value": "#1 referring site to RevenueCat; 8M+ views on Rork Max launch; revenue doubled in 2 weeks",
+        "verified": false
+      }
+    ],
+    "about": "Rork is an AI app builder for mobile. A user describes an app in plain language; Rork generates a real native application — Swift or React Native/Expo — complete with working UI, data, authentication and payments, ready to test on a device and publish to the App Store or Google Play. No Xcode, no Android Studio, no code required.\n\nThe company was founded in 2024 by Daniel Dhawan and Levan Kvirkvelia, both repeat mobile entrepreneurs who had each bootstrapped three startups before Rork. Dhawan, a former math and physics olympiad winner, reached #2 in the App Store across three countries with his own apps; Kvirkvelia built Russia's largest educational timetable and Q&A app at 17, scaling it past two million users. They initially started Rork as an AI tool for web development — and when Lovable launched and dominated that category, they made the pivotal call to refocus on mobile: harder, more valuable, and unsolved by AI.\n\nRork launched publicly on February 12, 2025 with a single tweet. Usage surged within days, and a $2.8M pre-seed followed from a16z Speedrun with Hustle Fund, ChapterOne, Founders Inc., and angels including Expo's Charlie Cheever and Evan Bacon, and Runway's Siqi Chen. By early 2026 the company described itself as the largest AI platform for building mobile apps by web traffic, ranked top-two in the App Store's Developer Tools category, and the number-one referring website to RevenueCat — the billing infrastructure of the App Store entrepreneur economy.\n\nIn April 2026 Rork raised a $15M seed led by Left Lane Capital with Peak XV, True Ventures, Goodwater and a16z Speedrun. Weeks later it shipped Rork Max, powered by Claude Code and Claude Opus: the first web platform that builds native Swift apps for every Apple platform, replacing Xcode for non-developers — plus its first acquisition, Paperline, a macOS AI Swift builder. The company's thesis: as AI collapses the cost of building, a new class of App Store entrepreneurs will build and monetize apps without ever learning to code.",
+    "latestSignal": [
+      {
+        "headline": "Rork raises $15M seed led by Left Lane Capital",
+        "abstract": "The round includes Peak XV, True Ventures, Goodwater and existing investor a16z Speedrun, to power the next generation of 'App Store entrepreneurs.' Company reports largest AI mobile-app platform by web traffic and #1 referral source to RevenueCat.",
+        "publisher": "PR Newswire",
+        "date": "2026-04-09",
+        "url": "https://www.prnewswire.com/news-releases/rork-raises-15m-to-power-the-next-generation-of-app-store-entrepreneurs-302736638.html"
+      },
+      {
+        "headline": "Rork Max: the first web Swift builder that replaces Xcode",
+        "abstract": "Powered by Claude Code and Claude Opus 4.6, Rork Max builds native apps for iPhone, iPad, Watch, TV, Vision Pro and iMessage from English prompts, with two-click App Store publishing — 8M+ views on launch and revenue doubled within two weeks.",
+        "publisher": "Rork / PR Newswire",
+        "date": "2026-04-09",
+        "url": "https://www.prnewswire.com/news-releases/rork-raises-15m-to-power-the-next-generation-of-app-store-entrepreneurs-302736638.html"
+      },
+      {
+        "headline": "Forbes: How Rork aims to help the next generation of mobile app builders",
+        "abstract": "Forbes profiles the $15M raise and the company's push to make native mobile development accessible to non-programmers.",
+        "publisher": "Forbes",
+        "date": "2026-04-10",
+        "url": "https://www.forbes.com/sites/davidprosser/2026/04/10/how-rork-aims-to-help-the-next-generation-of-mobile-app-builders/"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2025-05",
+        "roundType": "Pre-seed",
+        "amount": "$2.8M",
+        "leadInvestors": "a16z Speedrun",
+        "valuationAtRound": null,
+        "sourceUrl": "https://rork.com/blog/announcing-rork"
+      },
+      {
+        "date": "2026-04-09",
+        "roundType": "Seed",
+        "amount": "$15M",
+        "leadInvestors": "Left Lane Capital",
+        "valuationAtRound": null,
+        "sourceUrl": "https://www.prnewswire.com/news-releases/rork-raises-15m-to-power-the-next-generation-of-app-store-entrepreneurs-302736638.html"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Seed",
+        "valuation": "Not disclosed",
+        "date": "2026-04"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Not disclosed; inference-heavy product with subscription revenue",
+      "ltvCac": "Not disclosed",
+      "paybackPeriod": "Not disclosed",
+      "arr": "Not disclosed; company reports revenue doubled within two weeks of Rork Max launch (April 2026)"
+    },
+    "revenueStatus": {
+      "text": "Rork does not publish revenue. The model is consumer/prosumer subscription with usage-based AI credits. Company-reported signals: doubled annual revenue within two weeks of the Rork Max launch (April 2026); #1 referring website to RevenueCat, indicating a high volume of published subscription apps; user stories include an 18-year-old founder scaling a Rork-built app to $30K+ monthly revenue.",
+      "sourced": true,
+      "source": "https://www.prnewswire.com/news-releases/rork-raises-15m-to-power-the-next-generation-of-app-store-entrepreneurs-302736638.html"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Left Lane Capital",
+        "tier": "Tier 1 — lead",
+        "notes": "Consumer/internet growth firm; led the $15M seed"
+      },
+      {
+        "investor": "a16z Speedrun",
+        "tier": "Tier 1",
+        "notes": "Andreessen Horowitz's speedrun program; led the $2.8M pre-seed and followed on"
+      },
+      {
+        "investor": "Peak XV (Sequoia India/SEA)",
+        "tier": "Tier 1",
+        "notes": "Seed participant"
+      },
+      {
+        "investor": "True Ventures",
+        "tier": "Tier 1",
+        "notes": "Seed participant"
+      },
+      {
+        "investor": "Goodwater Capital",
+        "tier": "Tier 2",
+        "notes": "Seed participant; consumer-tech focus"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Left Lane Capital",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Seed"
+        ],
+        "totalEstimatedCheck": "Lead investor ($15M round)",
+        "fundStageFocus": "High-growth internet and consumer tech",
+        "profileUrl": "https://www.leftlane.com/"
+      },
+      {
+        "firmName": "a16z Speedrun",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Pre-seed",
+          "Seed"
+        ],
+        "totalEstimatedCheck": "Lead pre-seed; participant seed",
+        "fundStageFocus": "a16z's games/interactive speedrun accelerator",
+        "profileUrl": "https://a16z.com/speedrun/"
+      },
+      {
+        "firmName": "Peak XV Partners",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Seed"
+        ],
+        "totalEstimatedCheck": "Participant",
+        "fundStageFocus": "Sequoia's India/Southeast Asia franchise",
+        "profileUrl": "https://www.peakxv.com/"
+      },
+      {
+        "firmName": "True Ventures",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Seed"
+        ],
+        "totalEstimatedCheck": "Participant",
+        "fundStageFocus": "Early-stage founder-first venture",
+        "profileUrl": "https://www.trueventures.com/"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Pre-seed (May 2025)",
+        "investors": [
+          {
+            "name": "a16z Speedrun",
+            "role": "Lead"
+          },
+          {
+            "name": "Hustle Fund",
+            "role": "Participant"
+          },
+          {
+            "name": "ChapterOne",
+            "role": "Participant"
+          },
+          {
+            "name": "Founders, Inc.",
+            "role": "Participant"
+          },
+          {
+            "name": "Charlie Cheever & Evan Bacon (Expo)",
+            "role": "Angel"
+          },
+          {
+            "name": "Siqi Chen (Runway)",
+            "role": "Angel"
+          }
+        ]
+      },
+      {
+        "round": "Seed (April 2026)",
+        "investors": [
+          {
+            "name": "Left Lane Capital",
+            "role": "Lead"
+          },
+          {
+            "name": "Peak XV",
+            "role": "Participant"
+          },
+          {
+            "name": "True Ventures",
+            "role": "Participant"
+          },
+          {
+            "name": "Goodwater",
+            "role": "Participant"
+          },
+          {
+            "name": "a16z Speedrun",
+            "role": "Participant"
+          }
+        ]
+      }
+    ],
+    "notableAngels": [
+      {
+        "name": "Charlie Cheever & Evan Bacon",
+        "background": "Creators of Expo and React Native ecosystem figures — angel credibility for the mobile stack",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Austen Allred",
+        "background": "Founder of Lambda School/BloomTech",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Siqi Chen",
+        "background": "Runway co-founder",
+        "linkedInUrl": ""
+      }
+    ],
+    "products": [
+      {
+        "name": "Rork (React Native/Expo builder)",
+        "description": "The core platform: prompt-to-native-app generation with preview, device testing, and one-click publishing to App Store and Google Play.",
+        "category": "AI app builder",
+        "deploymentStatus": "live",
+        "longDescription": "Users describe an app; Rork generates a working React Native/Expo codebase with real native capabilities — camera, location, push, payments — testable instantly on a phone via the Rork app and publishable to the stores. The web product launched February 2025; the mobile app followed in September 2025.",
+        "keySpecs": "React Native + Expo; real native output; App Store/Play publishing; device preview",
+        "differentiators": "Only major AI builder focused end-to-end on native mobile rather than web"
+      },
+      {
+        "name": "Rork Max (Swift builder)",
+        "description": "First web-based Swift app builder — builds native apps for every Apple platform from prompts and replaces Xcode for non-developers.",
+        "category": "AI app builder",
+        "deploymentStatus": "live",
+        "longDescription": "Launched 2026 on Claude Code and Claude Opus: users build for iPhone, iPad, Apple Watch, Apple TV, Vision Pro and iMessage in plain English, test on real devices, and publish in two clicks. The launch generated 8M+ views on X and doubled annual revenue within two weeks. Strengthened by the Paperline acquisition (macOS AI Swift builder).",
+        "keySpecs": "Native Swift output; all Apple platforms; two-click App Store publishing",
+        "differentiators": "Replaces Apple's own development environment with a prompt interface"
+      },
+      {
+        "name": "Rork app (iOS)",
+        "description": "The App Store client for building, previewing and shipping Rork projects directly from an iPhone.",
+        "category": "Mobile app",
+        "deploymentStatus": "live",
+        "longDescription": "Rork's own iOS app — itself a demonstration of the platform — lets builders create, test and publish apps from their phones, ranked top-2 in the App Store Developer Tools category.",
+        "keySpecs": "On-device preview; project management; store publishing"
+      }
+    ],
+    "pricingModel": "Consumer/prosumer subscription tiers with usage-based AI generation credits; higher tiers (Max) for Swift/native building. Publishing requires users' own Apple Developer accounts ($99/yr to Apple) — Rork is the builder, not the store intermediary.",
+    "integrationEcosystem": [
+      "Expo / React Native",
+      "Swift / Xcode Cloud (replaced)",
+      "RevenueCat (subscriptions)",
+      "Supabase-class backends",
+      "App Store & Google Play",
+      "Claude (Anthropic) models"
+    ],
+    "techStack": [
+      {
+        "category": "Code generation",
+        "technologies": [
+          "Frontier LLMs (Claude Opus-class)",
+          "Claude Code agent runtime",
+          "Swift + React Native/Expo toolchains"
+        ],
+        "plainEnglishExplanation": "An AI coding agent writes real, compilable mobile code — not a mockup — and iterates until it runs on your device."
+      },
+      {
+        "category": "Build & test",
+        "technologies": [
+          "Cloud build pipelines",
+          "On-device preview",
+          "OTA updates (Expo)"
+        ],
+        "plainEnglishExplanation": "You see the app working on your own phone in minutes, then ship it to the stores without touching Xcode or Android Studio."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Prompt-to-native-app pipeline",
+        "description": "Agent system that produces store-ready Swift and React Native codebases, handling native APIs, assets and store metadata.",
+        "category": "AI system"
+      },
+      {
+        "name": "Rork Max Swift engine",
+        "description": "Web-based Swift build/test/publish stack (incl. Paperline tech) replacing Xcode workflows.",
+        "category": "Toolchain"
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Rork mobile app-generation platform",
+        "Rork Max Swift toolchain (incl. Paperline)"
+      ],
+      "keyClaims": [
+        "Largest AI platform for building mobile apps by web traffic",
+        "Top-2 App Store Developer Tools; #1 referrer to RevenueCat",
+        "First web Swift builder replacing Xcode"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Native Swift generation from prompts (Rork Max)",
+        "End-to-end store publishing pipeline for non-developers"
+      ],
+      "commerciallyPositioned": [
+        "Mobile-first positioning in a web-dominated vibe-coding market",
+        "Rides the 'App Store entrepreneur' creator wave"
+      ]
+    },
+    "marketSize": {
+      "tam": "Global mobile app development spend + consumer app economy ($160B+ annual consumer spend through app stores)",
+      "sam": "AI-assisted app development (vibe coding) across web and mobile — multi-billion, fastest-growing devtools segment",
+      "som": "Non-technical founders, indie hackers and small teams building mobile apps with AI"
+    },
+    "marketDrivers": [
+      "Vibe coding going mainstream (Karpathy-era)",
+      "App Store creator economy and solo founders monetizing niche apps",
+      "Mobile surfaces remaining the highest-value software distribution",
+      "Model capability leaps making native code generation viable"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Lovable",
+        "type": "direct",
+        "funding": "$330M raised at $6.6B valuation",
+        "headcount": "~100s",
+        "keyDifferentiator": "Category leader in web app vibe-coding",
+        "moatSummary": "Massive community and web-market dominance"
+      },
+      {
+        "name": "Replit",
+        "type": "direct",
+        "funding": "$250M+ at ~$3B",
+        "headcount": "~100s",
+        "keyDifferentiator": "Full cloud IDE with agent (Replit Agent) spanning many app types",
+        "moatSummary": "Platform breadth and education funnel"
+      },
+      {
+        "name": "Base44",
+        "type": "direct",
+        "funding": "Acquired by Wix ($80M, 2025)",
+        "headcount": "Small",
+        "keyDifferentiator": "Web app builder with integrated backend",
+        "moatSummary": "Wix distribution post-acquisition"
+      },
+      {
+        "name": "Emergent",
+        "type": "direct",
+        "funding": "Venture-backed",
+        "headcount": "~100",
+        "keyDifferentiator": "AI app platform claiming 7M apps built",
+        "moatSummary": "Volume and viral marketing"
+      },
+      {
+        "name": "Apple (Xcode + future AI)",
+        "type": "indirect",
+        "funding": "Public company",
+        "headcount": "N/A",
+        "keyDifferentiator": "Owns the platform, the store, and the official toolchain Rork replaces",
+        "moatSummary": "Platform control and store gatekeeping"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Platform risk (Apple/Google)",
+        "description": "The App Store can change review rules, fees, or ship its own AI builder at any time.",
+        "mitigation": "Multi-platform output (Android + Apple), community momentum, and developer-account separation",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "Model-lab bundling",
+        "description": "Anthropic/OpenAI could ship first-party mobile app builders on top of their coding agents.",
+        "mitigation": "Full pipeline (build→test→publish) and store-domain expertise beyond raw code generation",
+        "severity": "Medium",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Quality at scale",
+        "description": "Thousands of AI-generated apps hitting stores could trigger quality/rejection issues and reputational drag.",
+        "mitigation": "Store-compliance checks in the pipeline; curated showcases",
+        "severity": "Medium",
+        "confidence": "High"
+      },
+      {
+        "category": "Web vs mobile churn",
+        "description": "Lovable-class rivals expanding into mobile could compress Rork's niche from above.",
+        "mitigation": "Swift/Xcode replacement depth and mobile-specific IP (push, payments, device APIs)",
+        "severity": "Medium",
+        "confidence": "Medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "App Store / Play Store developer agreements and review policies",
+        "Consumer protection rules for in-app purchases",
+        "Privacy laws (GDPR/CCPA) for generated apps"
+      ],
+      "oversightBodies": [
+        "Apple App Review / Google Play policy teams (as gatekeepers, not regulators)",
+        "FTC (consumer subscriptions)"
+      ],
+      "pendingLegislation": [
+        "EU Digital Markets Act reshaping App Store terms in Europe"
+      ],
+      "notes": "Rork inherits the App Store economy's regulatory surface: its users' apps must clear Apple/Google review, and platform-fee politics (DMA, Epic rulings) shape the opportunity."
+    },
+    "leadership": [
+      {
+        "name": "Daniel Dhawan",
+        "title": "Co-founder & CEO",
+        "initials": "DD",
+        "background": "Serial mobile entrepreneur; three bootstrapped apps including #2 App Store rank across three countries; math/physics olympiad winner",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Levan Kvirkvelia",
+        "title": "Co-founder & CTO",
+        "initials": "LK",
+        "background": "Built Russia's largest educational timetable/Q&A app at 17 (2M+ users); three bootstrapped startups; leads engineering and AI",
+        "linkedInUrl": ""
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Daniel Dhawan",
+        "title": "Board member",
+        "affiliation": "Rork",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "Left Lane Capital representative",
+        "title": "Board member",
+        "affiliation": "Left Lane Capital",
+        "isInvestorSeat": true
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [
+        {
+          "name": "Evgenii Mozharovskii and Maksim Konstantinov",
+          "title": "Swift engineering (via Paperline acquisition)",
+          "date": "2026-04",
+          "previousCompany": "Paperline"
+        }
+      ],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering & AI",
+        "percentage": "~75%"
+      },
+      {
+        "function": "Community & marketing",
+        "percentage": "~15%"
+      },
+      {
+        "function": "Operations & support",
+        "percentage": "~10%"
+      }
+    ],
+    "gtmMotion": "Viral creator marketing (X/TikTok build-in-public stories, launch views in the millions) into self-serve subscriptions; success stories (App Store entrepreneurs earning real revenue) feed the flywheel; RevenueCat referral dominance signals where its users monetize.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Non-technical founders and indie hackers",
+        "tags": [
+          "Self-serve",
+          "Subscription"
+        ]
+      },
+      {
+        "segment": "Designers/marketers shipping product ideas",
+        "tags": [
+          "No-code",
+          "Mobile-first"
+        ]
+      },
+      {
+        "segment": "Small agencies building client apps",
+        "tags": [
+          "Volume plans"
+        ]
+      }
+    ],
+    "distributionChannels": [
+      "X (Twitter) and TikTok creator content",
+      "App Store presence (Rork's own app as showcase)",
+      "Indie-hacker and build-in-public communities",
+      "Expo/React Native ecosystem credibility"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Instant self-serve",
+      "dealSizeRange": "Consumer subscription tiers (~$20-100+/mo); Max tier premium"
+    },
+    "knownCustomers": [
+      {
+        "name": "George Lampropoulos (WrestleAI)",
+        "description": "18-year-old founder who built a Rork AI wrestling-coach app to $30K+/month revenue",
+        "isPublic": true
+      },
+      {
+        "name": "App Store entrepreneur community",
+        "description": "Large base of indie builders; Rork is the #1 referring site to RevenueCat",
+        "isPublic": false
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Anthropic (Claude)",
+        "type": "Model partner",
+        "description": "Rork Max is powered by Claude Code and Claude Opus"
+      },
+      {
+        "partner": "Expo / React Native",
+        "type": "Technology ecosystem",
+        "description": "Founding-angel credibility (Cheever, Bacon); Rork's core stack"
+      },
+      {
+        "partner": "RevenueCat",
+        "type": "Ecosystem indicator",
+        "description": "Rork is the #1 referring website — its users monetize subscriptions at scale"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2024",
+        "event": "Rork founded",
+        "description": "Daniel Dhawan and Levan Kvirkvelia start Rork, initially as an AI web-coding tool",
+        "category": "Founding",
+        "sourceUrl": null
+      },
+      {
+        "date": "2025-02-12",
+        "event": "Mobile pivot and public launch",
+        "description": "After Lovable dominates web, Rork refocuses on native mobile and launches with a single tweet; usage surges within days",
+        "sourceUrl": "https://www.prnewswire.com/news-releases/rork-raises-15m-to-power-the-next-generation-of-app-store-entrepreneurs-302736638.html",
+        "category": "Product"
+      },
+      {
+        "date": "2025-05-05",
+        "event": "$2.8M pre-seed",
+        "description": "a16z Speedrun leads with Hustle Fund, ChapterOne, Founders Inc. and angels incl. Expo's Charlie Cheever and Evan Bacon",
+        "sourceUrl": "https://rork.com/blog/announcing-rork",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-09",
+        "event": "Rork mobile app ships",
+        "description": "iOS app for building and shipping apps from a phone; climbs to top-2 App Store Developer Tools",
+        "category": "Product",
+        "sourceUrl": null
+      },
+      {
+        "date": "2026-04-09",
+        "event": "$15M seed led by Left Lane; Paperline acquisition",
+        "description": "Peak XV, True Ventures, Goodwater and a16z Speedrun participate; company claims largest AI mobile-app platform by web traffic",
+        "sourceUrl": "https://www.prnewswire.com/news-releases/rork-raises-15m-to-power-the-next-generation-of-app-store-entrepreneurs-302736638.html",
+        "category": "Funding"
+      },
+      {
+        "date": "2026-04",
+        "event": "Rork Max launch",
+        "description": "First web Swift builder replacing Xcode, powered by Claude; 8M+ views on X and annual revenue doubles in two weeks",
+        "category": "Product",
+        "sourceUrl": null
+      }
+    ],
+    "news": [
+      {
+        "headline": "Rork Raises $15M to Power the Next Generation of App Store Entrepreneurs",
+        "source": "PR Newswire",
+        "date": "2026-04-09",
+        "summary": "Left Lane leads; founding story, Rork Max launch, Paperline acquisition, and user-economy metrics all detailed in the announcement.",
+        "url": "https://www.prnewswire.com/news-releases/rork-raises-15m-to-power-the-next-generation-of-app-store-entrepreneurs-302736638.html",
+        "categories": [
+          "Funding",
+          "Product"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "How Rork Aims To Help The Next Generation Of Mobile App Builders",
+        "source": "Forbes",
+        "date": "2026-04-10",
+        "summary": "Forbes covers the $15M raise and Rork's thesis that AI will open native mobile development to non-programmers.",
+        "url": "https://www.forbes.com/sites/davidprosser/2026/04/10/how-rork-aims-to-help-the-next-generation-of-mobile-app-builders/",
+        "categories": [
+          "Company"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "Announcing Rork ($2.8M pre-seed)",
+        "source": "Rork blog",
+        "date": "2025-05-05",
+        "summary": "Founders announce the pre-seed led by a16z Speedrun with the Expo creators and other angels.",
+        "url": "https://rork.com/blog/announcing-rork",
+        "categories": [
+          "Funding"
+        ],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "$15M seed led by Left Lane with Peak XV, True Ventures, Goodwater, a16z Speedrun; founding story (Dhawan/Kvirkvelia backgrounds, web-to-mobile pivot, Lovable catalyst); largest AI mobile platform by web traffic; top-2 App Store Developer Tools; #1 RevenueCat referrer; Rork Max on Claude Code/Opus 4.6 with 8M views and 2-week revenue doubling; Paperline acquisition; George Lampropoulos $30K/month story",
+        "sourceName": "PR Newswire (Rork announcement)",
+        "url": "https://www.prnewswire.com/news-releases/rork-raises-15m-to-power-the-next-generation-of-app-store-entrepreneurs-302736638.html",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "$2.8M pre-seed led by a16z Speedrun with ChapterOne, Founders Inc, Hustle Fund, Charlie Cheever & Evan Bacon angels",
+        "sourceName": "Rork blog",
+        "url": "https://rork.com/blog/announcing-rork",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "Forbes coverage of the $15M raise and mobile thesis",
+        "sourceName": "Forbes",
+        "url": "https://www.forbes.com/sites/davidprosser/2026/04/10/how-rork-aims-to-help-the-next-generation-of-mobile-app-builders/",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "Founded 2024 by Daniel Dhawan and Levan Kvirkvelia; $2.8M seed spotlight",
+        "sourceName": "LinkedIn (AI World EU) / StartupIntros",
+        "url": "https://startupintros.com/orgs/rork",
+        "dateAccessed": "2026-09-29",
+        "verified": false
+      },
+      {
+        "claim": "Founders, Inc. portfolio listing and positioning ('the future of software is conversational')",
+        "sourceName": "Founders, Inc.",
+        "url": "https://f.inc/portfolio/rork/",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "Rork listed among top AI mobile app builders of 2026",
+        "sourceName": "NoCode MBA",
+        "url": "https://www.nocode.mba/articles/the-best-no-code-mobile-app-makers-in-2026",
+        "dateAccessed": "2026-09-29",
+        "verified": false
+      }
+    ],
+    "jobs": "https://rork.com"
+  },
+  "similarStartupIds": [
+    "lovable",
+    "replit",
+    "base44",
+    "bolt-new",
+    "cursor"
+  ]
+}

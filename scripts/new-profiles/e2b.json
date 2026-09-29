@@ -1,0 +1,680 @@
+{
+  "id": "e2b",
+  "name": "E2B",
+  "industry": "AI Infrastructure / Agent Cloud & Sandboxes",
+  "schemaVersion": 1,
+  "tagline": "The open-source AI Agent Cloud — a secure, isolated cloud computer for every AI agent",
+  "elevatorPitch": "E2B gives AI agents their own computers. Its open-source SDK spins up isolated, secure cloud sandboxes — firecracker-fast microVMs with code execution, browsers, and file systems — in milliseconds, so agents can run code and take real actions instead of just chatting. Founded in 2022 in the Czech Republic by Vasek Mlejnsky (CEO) and Tomas Valenta (CTO), now based in San Francisco, E2B became the de facto sandbox standard for the agent boom: 88% of the Fortune 100 signed up, hundreds of millions of sandbox sessions have run on it, and customers include Hugging Face, Perplexity, Groq, Manus, LMArena and Lindy. It raised a $21M Series A in July 2025 led by Insight Partners to build the 'Enterprise AI Agent Cloud.'",
+  "logoEmoji": "🖥️",
+  "websiteUrl": "https://e2b.dev",
+  "foundedYear": "2022",
+  "location": "San Francisco, CA, United States (founded in the Czech Republic)",
+  "founders": [
+    "Vasek Mlejnsky",
+    "Tomas Valenta"
+  ],
+  "lastUpdated": "2026-09-29T00:00:00.000Z",
+  "profileQuality": 0.88,
+  "profile": {
+    "header": {
+      "logo": "🖥️",
+      "name": "E2B",
+      "tagline": "The open-source AI Agent Cloud — a secure, isolated cloud computer for every AI agent",
+      "foundedYear": "2022",
+      "hq": "San Francisco, CA, United States",
+      "employeeCount": "Seed/A-stage team growing engineering, product and GTM in San Francisco",
+      "website": "https://e2b.dev",
+      "stage": "Series A ($21M, July 2025); ~$32M+ total raised per company"
+    },
+    "theTake": "E2B is betting that every AI agent needs what every iPhone app needs: an operating environment. A language model that can only chat is a parlor trick; an agent that can run code, install packages, browse the web, and inspect files in its own secure machine is software. E2B's insight was to make that machine boringly easy — one SDK call spins up an isolated sandbox in milliseconds, in the cloud or inside a company's own AWS/GCP/Azure account — and to make it open source, so it became the default everyone builds against.\n\nThe adoption curve tracks the agent boom almost perfectly. Since late 2024 the platform has run hundreds of millions of sandbox sessions, and by its July 2025 Series A the company reported 88% of the Fortune 100 signed up and more than half the Fortune 500 using it. The name-drops are the agent ecosystem's who's-who: Hugging Face and LMArena run tens of thousands of concurrent E2B machines for research; Perplexity and Lindy build agentic features on it; Groq uses it for code execution; Manus — the viral agent of early 2025 — runs its virtual computers on E2B. When nearly every major agent team converges on the same plumbing, the plumbing becomes the standard.\n\nThe company is now pushing up the stack with what it calls the Enterprise AI Agent Cloud: sandbox observability for compliance, a secrets vault for credentials, shared persistent state, and self-hosting in customer VPCs for regulated industries. The strategic tension is the classic infrastructure one — hyperscalers and platform vendors could bundle 'good-enough' sandboxes, and per-second compute is a commoditized resource. But E2B's open-source distribution, its head start with the most demanding agent teams, and its position as the neutral layer (agent frameworks above it, clouds below it) give it the same shape of opportunity Docker and Vercel rode: own the developer-facing interface to a resource everyone needs.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "2022 in the Czech Republic; now San Francisco-based",
+        "verified": true
+      },
+      {
+        "label": "Founders",
+        "value": "Vasek Mlejnsky (CEO) and Tomas Valenta (CTO)",
+        "verified": true
+      },
+      {
+        "label": "Latest round",
+        "value": "$21M Series A led by Insight Partners (July 2025)",
+        "verified": true
+      },
+      {
+        "label": "Total raised",
+        "value": "~$32M+ per company; third-party trackers report up to ~$48M incl. earlier rounds",
+        "verified": true
+      },
+      {
+        "label": "Enterprise traction",
+        "value": "88% of Fortune 100 signed up; hundreds of millions of sandbox sessions",
+        "verified": true
+      },
+      {
+        "label": "Flagship users",
+        "value": "Hugging Face, Perplexity, Groq, Manus, LMArena, Lindy",
+        "verified": true
+      }
+    ],
+    "about": "E2B builds cloud infrastructure for AI agents: secure, isolated, instantly-available computers that agents can use to do real work. An agent working through E2B gets its own sandboxed machine — Linux environments with code execution, filesystems, browsers, and tooling — spun up in milliseconds via a simple SDK. Because every session is isolated, agent actions can't touch the host or each other, which is what makes the difference between a demo and enterprise deployment.\n\nThe company was founded in 2022 by Vasek Mlejnsky and Tomas Valenta, two Czech builders who moved to San Francisco as the agent wave hit. Mlejnsky (CEO) and Valenta (CTO) started E2B as an open-source code-interpreter sandbox for LLMs and expanded it into a full agent-runtime platform. The open-source core is the distribution engine: the SDKs (Python and JavaScript) are embedded across the agent-framework ecosystem, from LangChain to custom harnesses.\n\nBy mid-2025 the platform had become the de facto sandbox standard: hundreds of millions of sandbox sessions since October 2024, 88% of the Fortune 100 signed up, and marquee users including Hugging Face, LMArena, Perplexity, Lindy, Groq, and Manus. Enterprises use E2B for everything from data-analysis agents that execute Python, to QA agents, to reinforcement-learning environments for model training.\n\nThe roadmap is explicitly standard-setting: E2B wants to be a universal interface for agent compute — Linux interpreters, Windows VMs, browser environments — deployable on Kubernetes, AWS, GCP, Azure, Cloudflare, or in-house VPCs, with pluggable enterprise modules (secrets vault, observability, shared context). The analogy the founders use: agents will be as commonplace as iPhone apps, and every app needs iOS.",
+    "latestSignal": [
+      {
+        "headline": "E2B raises $21M Series A to give Fortune 100 'cloud for AI agents'",
+        "abstract": "Insight Partners leads with Decibel, Sunflower Capital, Kaya, and angels incl. former Docker CEO Scott Johnston. Company reports 88% of Fortune 100 signed up and hundreds of millions of sandbox sessions; funds go to SF engineering, product and GTM.",
+        "publisher": "E2B",
+        "date": "2025-07-28",
+        "url": "https://e2b.dev/resources/series-a"
+      },
+      {
+        "headline": "E2B positions as the open-source standard for agent sandboxes",
+        "abstract": "Company roadmap details a universal sandbox interface — Linux, Windows, browser environments — deployable across AWS, GCP, Azure, Cloudflare, Kubernetes or in-house VPCs, with enterprise modules for secrets, observability and shared context.",
+        "publisher": "E2B blog",
+        "date": "2025-07-28",
+        "url": "https://e2b.dev/resources/series-a"
+      },
+      {
+        "headline": "Enterprise agent platforms partner with E2B for regulated code execution",
+        "abstract": "E2B keeps expanding via partnerships bringing isolated code execution to enterprise AI agents in regulated industries, reinforcing the self-hosting/VPC strategy.",
+        "publisher": "Dealroom",
+        "date": "2026",
+        "url": "https://dealroom.co/companies/e2b/"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2023-09",
+        "roundType": "Seed",
+        "amount": "~$11M (pre-Series A rounds incl. seed)",
+        "leadInvestors": "Early institutional and angel backers",
+        "valuationAtRound": null,
+        "sourceUrl": "https://tracxn.com/d/companies/e2b/__U7C82j6Wk3VH-rgW0n4LFnUqqq-LuBw6rnIcnLGz2yU"
+      },
+      {
+        "date": "2025-07-28",
+        "roundType": "Series A",
+        "amount": "$21M",
+        "leadInvestors": "Insight Partners",
+        "valuationAtRound": "Not disclosed (Dealroom est. $50–100M band pre-round)",
+        "sourceUrl": "https://e2b.dev/resources/series-a"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series A",
+        "valuation": "Not disclosed",
+        "date": "2025-07"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Not disclosed; per-second sandbox compute business with cloud-scale margin pressure",
+      "ltvCac": "Not disclosed",
+      "paybackPeriod": "Not disclosed",
+      "arr": "Not disclosed; usage-based infrastructure revenue from Fortune 500-scale deployments"
+    },
+    "revenueStatus": {
+      "text": "E2B does not publish revenue. The business is usage-based infrastructure: customers pay for sandbox compute (per-second billing), with enterprise arrangements for self-hosted/VPC deployments. Adoption is the proxy the company cites: 88% of Fortune 100 signed up, hundreds of millions of sandbox sessions, and more than half of the Fortune 500 initiating sandboxes.",
+      "sourced": true,
+      "source": "https://e2b.dev/resources/series-a"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Insight Partners",
+        "tier": "Tier 1 — lead",
+        "notes": "Global software investor; led the $21M Series A"
+      },
+      {
+        "investor": "Decibel",
+        "tier": "Tier 2",
+        "notes": "Series A participant"
+      },
+      {
+        "investor": "Sunflower Capital",
+        "tier": "Tier 2",
+        "notes": "Series A participant"
+      },
+      {
+        "investor": "Kaya",
+        "tier": "Tier 2",
+        "notes": "Series A participant"
+      },
+      {
+        "investor": "Angel investors",
+        "tier": "Angel",
+        "notes": "Including Scott Johnston, former Docker CEO"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Insight Partners",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series A"
+        ],
+        "totalEstimatedCheck": "Lead investor ($21M)",
+        "fundStageFocus": "Scale-stage software; global software investor",
+        "profileUrl": "https://www.insightpartners.com/"
+      },
+      {
+        "firmName": "Decibel",
+        "tier": "Tier 2",
+        "roundsParticipated": [
+          "Series A"
+        ],
+        "totalEstimatedCheck": "Participant",
+        "fundStageFocus": "Early-stage deep tech",
+        "profileUrl": ""
+      },
+      {
+        "firmName": "Sunflower Capital",
+        "tier": "Tier 2",
+        "roundsParticipated": [
+          "Series A"
+        ],
+        "totalEstimatedCheck": "Participant",
+        "fundStageFocus": "Early-stage venture",
+        "profileUrl": ""
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Seed (2023–2024)",
+        "investors": [
+          {
+            "name": "Early institutional backers",
+            "role": "Lead"
+          },
+          {
+            "name": "Angels",
+            "role": "Participant"
+          }
+        ]
+      },
+      {
+        "round": "Series A (July 2025)",
+        "investors": [
+          {
+            "name": "Insight Partners",
+            "role": "Lead"
+          },
+          {
+            "name": "Decibel",
+            "role": "Participant"
+          },
+          {
+            "name": "Sunflower Capital",
+            "role": "Participant"
+          },
+          {
+            "name": "Kaya",
+            "role": "Participant"
+          }
+        ]
+      }
+    ],
+    "notableAngels": [
+      {
+        "name": "Scott Johnston",
+        "background": "Former CEO of Docker",
+        "linkedInUrl": ""
+      }
+    ],
+    "products": [
+      {
+        "name": "E2B Sandbox (open source)",
+        "description": "Open-source SDK for spinning up isolated cloud sandboxes — secure microVMs with code execution, filesystem and internet access — in milliseconds.",
+        "category": "Developer tool / open source",
+        "deploymentStatus": "live",
+        "longDescription": "The core product and distribution engine. Python and JavaScript SDKs let an agent create its own machine, run arbitrary code (Python, JavaScript, and more), install packages, read/write files, and tear down cleanly. Firecracker-class isolation makes it safe enough for multi-tenant enterprise use. Embedded across the agent-framework ecosystem as the default code-execution layer.",
+        "keySpecs": "Python + JS SDKs; millisecond start; firecracker isolation; self-hostable; MIT-style open source",
+        "differentiators": "De-facto open-source standard for agent sandboxes; adopted by the agent ecosystem's flagship products"
+      },
+      {
+        "name": "E2B Enterprise AI Agent Cloud",
+        "description": "Managed cloud for agent sandboxes with enterprise controls — deploy in E2B's cloud or the customer's own AWS, GCP or Azure account.",
+        "category": "Cloud infrastructure",
+        "deploymentStatus": "live",
+        "longDescription": "The commercial platform: elastic sandbox fleets with compliance, observability and VPC/self-hosting options for regulated industries. Runs the workloads of Fortune 100-scale customers, from research labs (tens of thousands of concurrent machines) to high-security enterprise environments.",
+        "keySpecs": "BYO-cloud (AWS/GCP/Azure); Kubernetes support; compliance controls; elastic scale"
+      },
+      {
+        "name": "Enterprise modules: Secrets Vault, Sandbox Observability, Shared Context",
+        "description": "Pluggable add-ons for credential management, real-time monitoring/compliance, and persistent collaborative state across agent sessions.",
+        "category": "Enterprise software",
+        "deploymentStatus": "in development / expanding",
+        "longDescription": "Part of the company's standard-setting roadmap: modular components enterprises can compose to meet their security and operational requirements — secure credentials, audit-grade observability of what agents did, and shared state that survives across sessions.",
+        "keySpecs": "Credential vaulting; real-time monitoring; persistent state"
+      },
+      {
+        "name": "Browser & desktop environments",
+        "description": "Sandbox types beyond code: browser environments and desktop/Windows VMs as controllable agent runtimes.",
+        "category": "Agent runtime",
+        "deploymentStatus": "in development / expanding",
+        "longDescription": "Extension of the sandbox standard to other surfaces agents need: Chrome browser sessions for web agents, and Windows/desktop VMs, all behind the same interface — part of the 'universal sandbox interface' vision.",
+        "keySpecs": "Browser sandboxes; Windows VMs; unified control interface"
+      }
+    ],
+    "pricingModel": "Usage-based: per-second sandbox compute in E2B Cloud, with free open-source self-hosting; enterprise agreements for VPC/self-hosted deployments and compliance modules.",
+    "integrationEcosystem": [
+      "LangChain",
+      "OpenAI / Anthropic / Gemini agents",
+      "Hugging Face",
+      "LMArena",
+      "Perplexity",
+      "Lindy",
+      "Groq",
+      "Manus",
+      "AWS",
+      "GCP",
+      "Azure",
+      "Cloudflare",
+      "Kubernetes"
+    ],
+    "techStack": [
+      {
+        "category": "Isolation",
+        "technologies": [
+          "Firecracker microVMs",
+          "Kernel-level isolation",
+          "Snapshot/restore"
+        ],
+        "plainEnglishExplanation": "Each agent gets a real, tiny virtual machine — if it misbehaves, only its own box burns, and nothing leaks between agents."
+      },
+      {
+        "category": "Interfaces",
+        "technologies": [
+          "Python SDK",
+          "JavaScript SDK",
+          "REST/orchestration layer"
+        ],
+        "plainEnglishExplanation": "One line of code gives an agent a fresh computer; the same API works whether the box runs in E2B's cloud or yours."
+      },
+      {
+        "category": "Deployment",
+        "technologies": [
+          "E2B Cloud",
+          "Customer AWS/GCP/Azure",
+          "Kubernetes",
+          "VPC self-hosting"
+        ],
+        "plainEnglishExplanation": "Enterprises keep their data and compliance perimeter; E2B provides the runtime layer."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Sandbox orchestration layer",
+        "description": "Millisecond-scale provisioning, snapshotting and fleet management for millions of concurrent isolated environments.",
+        "category": "Infrastructure",
+        "plainEnglishExplanation": "The machinery that makes 'give this agent a computer' instant and cheap at massive scale."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "E2B sandbox runtime (open source core)",
+        "Enterprise agent cloud control plane"
+      ],
+      "keyClaims": [
+        "88% of Fortune 100 signed up (July 2025)",
+        "Hundreds of millions of sandbox sessions since Oct 2024",
+        "De facto open-source standard for agent code execution"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Firecracker-class isolation with millisecond cold starts at hyperscale",
+        "BYO-cloud deployment model for agent runtimes"
+      ],
+      "commerciallyPositioned": [
+        "Open-source standard status across the agent ecosystem",
+        "Neutral layer between agent frameworks (above) and clouds (below)"
+      ]
+    },
+    "marketSize": {
+      "tam": "Cloud compute and developer infrastructure — hundreds of billions globally",
+      "sam": "Agent infrastructure (runtimes, tooling, orchestration) — early but rapidly compounding segment",
+      "som": "Enterprises deploying production agents needing secure execution environments"
+    },
+    "marketDrivers": [
+      "Agents moving from demos to production in enterprises",
+      "Security/compliance requirements forcing isolation",
+      "Agentic coding, data analysis and RL training workloads scaling",
+      "Self-hosting and BYO-cloud demands in regulated industries"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Modal",
+        "type": "direct",
+        "funding": "$123M+ raised",
+        "headcount": "~100",
+        "keyDifferentiator": "General-purpose serverless compute platform agents can use, broader than sandboxes",
+        "moatSummary": "Serverless scale and developer brand"
+      },
+      {
+        "name": "Hyperscaler native options (AWS Bedrock tooling, Azure, GCP)",
+        "type": "indirect",
+        "funding": "Platform giants",
+        "headcount": "N/A",
+        "keyDifferentiator": "Bundled agent runtimes inside existing cloud agreements",
+        "moatSummary": "Enterprise agreements and bundling"
+      },
+      {
+        "name": "Daytona / sandbox rivals",
+        "type": "direct",
+        "funding": "Seed-stage",
+        "headcount": "Small",
+        "keyDifferentiator": "Alternative agent sandbox SDKs competing on speed/price",
+        "moatSummary": "None yet at E2B's ecosystem scale"
+      },
+      {
+        "name": "Self-run Firecracker fleets",
+        "type": "indirect",
+        "funding": "DIY",
+        "headcount": "N/A",
+        "keyDifferentiator": "Large teams build their own isolation instead of buying",
+        "moatSummary": "E2B wins when time-to-production matters more than control"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Platform absorption",
+        "description": "Hyperscalers and model vendors can bundle sandbox runtimes with agent platforms.",
+        "mitigation": "Open-source neutrality, BYO-cloud model, and ecosystem-standard status",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "Commoditization",
+        "description": "Raw compute is a commodity; pricing pressure from rivals and DIY fleets.",
+        "mitigation": "Move up-stack with enterprise modules (secrets, observability, state) and compliance features",
+        "severity": "High",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Concentration",
+        "description": "Heavy reliance on a handful of flagship agent platforms for volume.",
+        "mitigation": "Broadening enterprise customer base across industries",
+        "severity": "Medium",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Execution",
+        "description": "Millisecond-scale orchestration at Fortune 100 reliability bars is operationally demanding.",
+        "mitigation": "Series A hiring; hardened platform after hundreds of millions of sessions",
+        "severity": "Medium",
+        "confidence": "Medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "SOC 2 / ISO-style enterprise security expectations",
+        "Data residency rules (EU GDPR etc.) for sandbox workloads"
+      ],
+      "oversightBodies": [
+        "Customer compliance regimes (finance, healthcare, government)"
+      ],
+      "pendingLegislation": [
+        "EU AI Act operational requirements for agentic systems"
+      ],
+      "notes": "Self-hosting/VPC deployment is the compliance story; audit-grade sandbox observability maps to emerging AI-governance needs."
+    },
+    "leadership": [
+      {
+        "name": "Vasek Mlejnsky",
+        "title": "Co-founder & CEO",
+        "initials": "VM",
+        "background": "Czech founder; previously built developer products before starting E2B; public voice of the 'AI agents need computers' thesis",
+        "linkedInUrl": "https://www.linkedin.com/in/mlejva"
+      },
+      {
+        "name": "Tomas Valenta",
+        "title": "Co-founder & CTO",
+        "initials": "TV",
+        "background": "Co-founder and technical architect of the sandbox platform",
+        "linkedInUrl": ""
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Vasek Mlejnsky",
+        "title": "Board member",
+        "affiliation": "E2B",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "Insight Partners representative",
+        "title": "Board member",
+        "affiliation": "Insight Partners",
+        "isInvestorSeat": true
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering",
+        "percentage": "~70%"
+      },
+      {
+        "function": "Developer relations & product",
+        "percentage": "~20%"
+      },
+      {
+        "function": "Go-to-market & ops",
+        "percentage": "~10%"
+      }
+    ],
+    "gtmMotion": "Open-source SDK adoption by agent builders (bottom-up), converting flagship agent platforms into high-volume production customers; enterprise sales targets Fortune 500/AI labs with self-hosting and compliance requirements.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Agent platform teams (labs, AI startups)",
+        "tags": [
+          "Usage-based",
+          "Scale"
+        ]
+      },
+      {
+        "segment": "Enterprises deploying agents in regulated industries",
+        "tags": [
+          "Self-hosted",
+          "Compliance"
+        ]
+      },
+      {
+        "segment": "Open-source agent developers",
+        "tags": [
+          "Free SDK",
+          "Community"
+        ]
+      }
+    ],
+    "distributionChannels": [
+      "GitHub/open-source ecosystem",
+      "Agent-framework integrations",
+      "Enterprise direct sales",
+      "Developer content and community"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Self-serve for cloud; enterprise cycles for VPC deployments",
+      "dealSizeRange": "Usage-based spend to enterprise agreements"
+    },
+    "knownCustomers": [
+      {
+        "name": "Hugging Face",
+        "description": "Uses E2B to securely scale AI research with tens of thousands of concurrent machines",
+        "isPublic": true
+      },
+      {
+        "name": "Perplexity",
+        "description": "Integrates and scales agentic features on E2B",
+        "isPublic": true
+      },
+      {
+        "name": "Groq",
+        "description": "Relies on E2B for high-speed, secure code execution",
+        "isPublic": true
+      },
+      {
+        "name": "Manus (Butterfly Effect)",
+        "description": "Runs fully functional virtual computers on E2B for autonomous multi-agent systems",
+        "isPublic": true
+      },
+      {
+        "name": "LMArena",
+        "description": "Scales AI research/evaluation infrastructure on E2B",
+        "isPublic": true
+      },
+      {
+        "name": "Lindy",
+        "description": "Integrates agentic features on E2B",
+        "isPublic": true
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Insight Partners",
+        "type": "Lead investor",
+        "description": "Led the $21M Series A (July 2025)"
+      },
+      {
+        "partner": "AWS / GCP / Azure / Cloudflare / Kubernetes",
+        "type": "Deployment targets",
+        "description": "E2B sandboxes deploy into customer clouds or E2B's own"
+      },
+      {
+        "partner": "Agent-framework ecosystem",
+        "type": "Integration standard",
+        "description": "SDK embedded as the default code-execution layer across agent stacks"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2022",
+        "event": "E2B founded in the Czech Republic",
+        "description": "Vasek Mlejnsky and Tomas Valenta start the company; later relocates to San Francisco",
+        "sourceUrl": "https://vestbee.com/insights/articles/e2-b-secures-21-m",
+        "category": "Founding"
+      },
+      {
+        "date": "2023-09",
+        "event": "First institutional funding",
+        "description": "Seed-stage rounds begin (first round Sep 2023 per Tracxn); open-source code-interpreter sandbox launches",
+        "sourceUrl": "https://tracxn.com/d/companies/e2b/__U7C82j6Wk3VH-rgW0n4LFnUqqq-LuBw6rnIcnLGz2yU",
+        "category": "Funding"
+      },
+      {
+        "date": "2024-10",
+        "event": "Agent-scale growth begins",
+        "description": "Platform enters hypergrowth: hundreds of millions of sandbox sessions accumulate from this point",
+        "sourceUrl": "https://e2b.dev/resources/series-a",
+        "category": "Product"
+      },
+      {
+        "date": "2025-07-28",
+        "event": "$21M Series A led by Insight Partners",
+        "description": "88% of Fortune 100 signed up; Decibel, Sunflower Capital, Kaya and angels incl. Scott Johnston participate; total funding ~$32M+ per company",
+        "sourceUrl": "https://e2b.dev/resources/series-a",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-20",
+        "event": "Enterprise AI Agent Cloud roadmap",
+        "description": "Universal sandbox interface vision: Linux/Windows/browser environments, BYO-cloud, Secrets Vault, observability, shared context modules",
+        "sourceUrl": "https://e2b.dev/resources/series-a",
+        "category": "Product"
+      }
+    ],
+    "news": [
+      {
+        "headline": "E2B raises $21M Series A led by Insight Partners",
+        "source": "E2B / Built In SF",
+        "date": "2025-07-28",
+        "summary": "Funding to scale the Enterprise AI Agent Cloud as 88% of Fortune 100 sign up and hundreds of millions of sandboxes run; angels include former Docker CEO Scott Johnston.",
+        "url": "https://www.builtinsf.com/articles/e2b-raises-21m-series-a-20250730",
+        "categories": [
+          "Funding"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "Czech-founded E2B secures $21M Series A",
+        "source": "Vestbee",
+        "date": "2025-07-30",
+        "summary": "Coverage notes the company's Czech origins, San Francisco base, and hiring plans across engineering, product and GTM.",
+        "url": "https://vestbee.com/insights/articles/e2-b-secures-21-m",
+        "categories": [
+          "Funding",
+          "Company"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "StackAI and E2B partner for secure agent code execution in regulated industries",
+        "source": "Dealroom",
+        "date": "2026",
+        "summary": "Partnership brings isolated E2B sandboxes to enterprise agent platforms in regulated markets.",
+        "url": "https://dealroom.co/companies/e2b/",
+        "categories": [
+          "Partnership"
+        ],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "$21M Series A led by Insight Partners with Decibel, Sunflower Capital, Kaya; angels incl. Scott Johnston; 88% of Fortune 100 signed up; hundreds of millions of sandboxes; customers Hugging Face, LMArena, Perplexity, Lindy, Groq, Manus; signed 'Tomas (CTO) and Vasek (CEO)'",
+        "sourceName": "E2B Series A announcement",
+        "url": "https://e2b.dev/resources/series-a",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "Founded in Czech Republic; SF hiring plans for engineering, product and GTM",
+        "sourceName": "Vestbee",
+        "url": "https://vestbee.com/insights/articles/e2-b-secures-21-m",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "Total funding $48.3M across 4 rounds per tracker (vs ~$32M per company); first round Sep 2023",
+        "sourceName": "StartupIntros / Tracxn",
+        "url": "https://startupintros.com/orgs/e2b",
+        "dateAccessed": "2026-09-29",
+        "verified": false
+      },
+      {
+        "claim": "Valuation est. $50–100M band; StackAI partnership for regulated code execution",
+        "sourceName": "Dealroom",
+        "url": "https://dealroom.co/companies/e2b/",
+        "dateAccessed": "2026-09-29",
+        "verified": false
+      },
+      {
+        "claim": "CEO Vasek Mlejnsky public announcement of the round (LinkedIn)",
+        "sourceName": "LinkedIn",
+        "url": "https://www.linkedin.com/posts/mlejva_e2b-raised-21m-to-give-fortune-100-cloud-activity-7355584386295025664-hTAe",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "Built In SF coverage of the raise and team plans",
+        "sourceName": "Built In SF",
+        "url": "https://www.builtinsf.com/articles/e2b-raises-21m-series-a-20250730",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      }
+    ],
+    "jobs": "https://e2b.dev/careers"
+  },
+  "similarStartupIds": [
+    "modal",
+    "runpod",
+    "together-ai",
+    "fal",
+    "hugging-face"
+  ]
+}
