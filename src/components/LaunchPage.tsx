@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { motion } from "motion/react";
 import { ArrowRight, Clock, ExternalLink, Loader2, Mail, Plus, Rocket, Search, Trash2, Trophy } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { LaunchRecord } from "../types";
 import { adminFetch, auth } from "../firebase";
 import { dateLabel, daysLeft, daysLeftLabel, timeOf } from "../launch-format";
@@ -129,7 +129,7 @@ function LaunchCard({ product, rank, count, hasVoted, onVote, onDelete }: { prod
   const left = daysLeft(product.launchUntil);
   const isLeader = rank === 1;
   return (
-    <article className={`group relative flex flex-col overflow-hidden rounded-sm border bg-white transition-all duration-150 hover:-translate-y-0.5 ${isLeader ? "border-[#e6c45c] shadow-[3px_3px_0_#f0dfae] hover:shadow-[5px_5px_0_#f0dfae]" : "border-[#e0e0d8] shadow-[2px_2px_0_#e5e5dc] hover:border-[#cfcfc5] hover:shadow-[4px_4px_0_#e5e5dc]"}`}>
+    <article className={`group relative flex flex-col overflow-hidden rounded-lg border bg-white transition-all duration-150 hover:-translate-y-0.5 ${isLeader ? "border-[#e6c45c] shadow-[3px_3px_0_#f0dfae] hover:shadow-[5px_5px_0_#f0dfae]" : "border-[#e0e0d8] shadow-[2px_2px_0_#e5e5dc] hover:border-[#cfcfc5] hover:shadow-[4px_4px_0_#e5e5dc]"}`}>
       <div className="flex items-stretch">
         <RankMedal rank={rank} />
         <ProductLink product={product} className="flex min-w-0 flex-1 gap-3 p-4 sm:gap-5 sm:p-5">
@@ -137,6 +137,7 @@ function LaunchCard({ product, rank, count, hasVoted, onVote, onDelete }: { prod
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="truncate font-sans text-[17px] font-bold tracking-tight text-black group-hover:underline sm:text-lg">{product.name}</h3>
+              {isLeader && <span className="inline-flex items-center gap-1 rounded-full bg-[#fff4c2] px-2 py-1 text-[9px] font-mono font-bold uppercase tracking-wide text-[#705018]"><Trophy className="h-3 w-3" /> Top launch</span>}
             </div>
             <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-gray-600">{product.pitch}</p>
             {/* Category, date and time left — nothing else. Verification is a
@@ -175,12 +176,12 @@ function LaunchCard({ product, rank, count, hasVoted, onVote, onDelete }: { prod
   );
 }
 
-// Board list — a flat ranked stack. Ranks stay global across the whole board.
-function RankedProducts({ products, votes, voted, vote, onDelete }: { products: LaunchProduct[]; votes: Record<string, number>; voted: Record<string, boolean>; vote: (id: string) => void; onDelete: (id: string) => void }) {
+// Board list — a flat ranked stack. Preserve global ranks when filtered or sorted.
+function RankedProducts({ products, ranks, votes, voted, vote, onDelete }: { products: LaunchProduct[]; ranks?: Record<string, number>; votes: Record<string, number>; voted: Record<string, boolean>; vote: (id: string) => void; onDelete: (id: string) => void }) {
   return (
     <div className="space-y-4">
       {products.map((product, index) => (
-        <div key={product.id}><LaunchCard product={product} rank={index + 1} count={product.votes + (votes[product.id] || 0)} hasVoted={!!voted[product.id]} onVote={() => vote(product.id)} onDelete={onDelete} /></div>
+        <div key={product.id}><LaunchCard product={product} rank={ranks?.[product.id] ?? index + 1} count={product.votes + (votes[product.id] || 0)} hasVoted={!!voted[product.id]} onVote={() => vote(product.id)} onDelete={onDelete} /></div>
       ))}
     </div>
   );
@@ -198,7 +199,7 @@ function SubstackPromoCard() {
           <p className="flex items-center gap-2 text-[9px] font-mono font-bold uppercase tracking-wider text-[#8a641f]"><Mail className="h-3.5 w-3.5" /> The StartupWiki newsletter</p>
           <h2 id="substack-promo-heading" className="mt-2 font-sans text-xl font-black tracking-tight text-black sm:text-2xl">The build scene, twice a week.</h2>
           <p className="mt-2 max-w-sm text-xs leading-relaxed text-[#665d4d] sm:text-sm">Tuesday&apos;s short brief rounds up cool projects, fresh funding, and the tech news worth knowing. Thursday&apos;s deep dive breaks down an industry with practical tips for founders. Free, no spam, unsubscribe anytime.</p>
-          <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-sm border border-[#cfcfc5] bg-white px-4 py-2.5 text-[10px] font-mono font-bold uppercase tracking-wider text-gray-700 shadow-[2px_2px_0_#e5e5dc] transition-all duration-150 hover:-translate-y-0.5 hover:border-black hover:text-black hover:shadow-[3px_3px_0_#e5e5dc] active:translate-y-0 active:shadow-none">Check it out on Substack <ArrowRight className="h-3 w-3" /></a>
+          <a href={SUBSTACK_URL} target="_blank" rel="nofollow noopener noreferrer" className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-sm border border-[#cfcfc5] bg-white px-4 py-2.5 text-[10px] font-mono font-bold uppercase tracking-wider text-gray-700 shadow-[2px_2px_0_#e5e5dc] transition-all duration-150 hover:-translate-y-0.5 hover:border-black hover:text-black hover:shadow-[3px_3px_0_#e5e5dc] active:translate-y-0 active:shadow-none">Check it out on Substack <ArrowRight className="h-3 w-3" /></a>
         </div>
         <div className="flex items-center justify-center bg-white p-5 sm:p-6">
           <iframe
@@ -406,47 +407,84 @@ function LaunchArchiveSearch() {
 }
 
 export default function LaunchPage({ launches }: LaunchPageProps) {
-  const navigate = useNavigate();
   const [sort, setSort] = useState<"ranked" | "newest">("ranked");
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("");
   const { visible, deleteSubmission } = useLaunchDeletion(launches);
   const products = useMemo(() => toProducts(visible), [visible]);
   const { votes, voted, vote } = useLaunchVotes();
-  const displayedProducts = useMemo(() => sort === "newest" ? [...products].sort((a, b) => timeOf(b.launchDate) - timeOf(a.launchDate)) : rankLaunches(products, votes), [products, sort, votes]);
+  const rankedProducts = useMemo(() => rankLaunches(products, votes), [products, votes]);
+  const ranks = useMemo(() => Object.fromEntries(rankedProducts.map((product, index) => [product.id, index + 1])), [rankedProducts]);
+  const categories = useMemo(() => [...new Set(products.map((product) => product.category))].sort(), [products]);
+  const newThisWeek = products.filter((product) => daysLeft(product.launchUntil) !== null).length;
+  const displayedProducts = useMemo(() => {
+    const sorted = sort === "newest" ? [...products].sort((a, b) => timeOf(b.launchDate) - timeOf(a.launchDate)) : rankedProducts;
+    const term = query.trim().toLowerCase();
+    return sorted.filter((product) => (!category || product.category === category)
+      && (!term || `${product.name} ${product.pitch} ${product.category}`.toLowerCase().includes(term)));
+  }, [products, rankedProducts, sort, query, category]);
+  const clearFilters = () => { setQuery(""); setCategory(""); };
 
   return (
-    <motion.div className="mx-auto w-full max-w-5xl px-4 py-10 md:py-16" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
-      <nav className="mb-7 flex items-center gap-1.5 text-[11px] font-mono text-gray-400" aria-label="Breadcrumb"><Link to="/" className="hover:text-black hover:underline">Home</Link><span>›</span><span className="font-semibold text-black">Launch</span></nav>
-      {/* Just the ask and the button: the shelf-life, blog feature and backlink
-          promise all live in the sentence below, so repeating them as a strip of
-          chips above the board only added noise. */}
-      <header className="pb-8">
-        <div className="flex flex-col justify-between gap-7 md:flex-row md:items-end"><div className="max-w-2xl"><h1 className="font-sans text-4xl font-black tracking-[-0.045em] text-black sm:text-5xl">New products, <span className="bg-[linear-gradient(transparent_58%,#ffd43b_58%,#ffd43b_94%,transparent_94%)]">freshly shipped.</span></h1><p className="mt-4 max-w-xl text-sm leading-relaxed text-gray-500">Every launch is featured on the board in front of 10k+ monthly visits and stays there for good — ranked by community upvotes, with a boost for the freshly shipped. Top products are featured in the StartupWiki blog, and you keep your backlink.</p></div><button onClick={() => navigate('/launch/submit')} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-sm bg-black px-4 py-3 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-[3px_3px_0_#cfcfc5] transition-all duration-150 hover:-translate-y-0.5 hover:bg-gray-800 hover:shadow-[5px_5px_0_#dcdcd3] active:translate-y-[2px] active:shadow-none"><Plus className="h-3.5 w-3.5" /> Submit a launch</button></div>
-      </header>
-      <section className="pt-9" aria-labelledby="active-launches-heading">
-        <div className="mb-5 flex flex-col justify-between gap-4 border-b border-[#e0e0d8] pb-4 sm:flex-row sm:items-end">
+    <motion.div className="mx-auto w-full max-w-5xl px-4 py-8 md:py-12" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
+      <nav className="mb-6 flex items-center gap-2 text-[11px] font-mono text-gray-500" aria-label="Breadcrumb"><Link to="/" className="hover:text-black hover:underline">Home</Link><span aria-hidden="true">/</span><span className="font-semibold text-black">Launch</span></nav>
+      <header className="overflow-hidden rounded-lg border border-[#ddd9ca] bg-[#faf6e9] shadow-[4px_4px_0_#e5e5dc]">
+        <div className="grid gap-8 p-6 sm:p-9 md:grid-cols-[1fr_auto] md:items-center">
           <div>
-            <h2 id="active-launches-heading" className="font-sans text-xl font-bold tracking-tight text-black">The launch board</h2>
-            <p className="mt-1.5 text-xs text-gray-500">Every launch here passed badge verification and stays on the board, ranked by upvotes with a boost for the newly shipped. One upvote per product per browser.</p>
+            <p className="mb-4 inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#705018]"><Rocket className="h-4 w-4" /> Built by makers. Backed by you.</p>
+            <h1 className="font-sans text-4xl font-black leading-[1.08] tracking-[-0.045em] text-black sm:text-5xl">Small teams.<br /><span className="bg-[linear-gradient(transparent_58%,#ffd43b_58%,#ffd43b_94%,transparent_94%)]">Big new ideas.</span></h1>
+            <p className="mt-5 max-w-lg text-sm leading-relaxed text-gray-600">Discover what makers are shipping, find your next favorite tool, and give great products a boost.</p>
           </div>
-          <div className="flex items-center gap-1 self-start rounded-sm border border-[#e0e0d8] bg-white p-1 shadow-[2px_2px_0_#e5e5dc] sm:self-auto">
-            <button onClick={() => setSort("ranked")} className={`rounded-sm px-3 py-1.5 text-[10px] font-mono font-bold uppercase tracking-wider transition-all active:translate-y-px ${sort === "ranked" ? "bg-black text-white shadow-[1px_1px_0_#dcdcd3]" : "text-gray-500 hover:text-black"}`}>Top ranked</button>
-            <button onClick={() => setSort("newest")} className={`rounded-sm px-3 py-1.5 text-[10px] font-mono font-bold uppercase tracking-wider transition-all active:translate-y-px ${sort === "newest" ? "bg-black text-white shadow-[1px_1px_0_#dcdcd3]" : "text-gray-500 hover:text-black"}`}>Newest</button>
+          <div className="max-w-xs rounded-lg border border-[#e3dcc5] bg-white/80 p-5 md:w-64">
+            <h2 className="text-base font-bold tracking-tight text-black">Made something great?</h2>
+            <p className="mt-2 text-xs leading-relaxed text-gray-600">Put it in front of 10k+ monthly visits. Your listing stays, and top products get featured on our blog.</p>
+            <Link to="/launch/submit" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-sm bg-black px-4 py-3 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-[3px_3px_0_#d6d0bd] transition-all hover:-translate-y-0.5 hover:bg-gray-800 active:translate-y-[2px] active:shadow-none"><Plus className="h-4 w-4" /> Submit a launch</Link>
           </div>
         </div>
-        {displayedProducts.length ? <RankedProducts products={displayedProducts} votes={votes} voted={voted} vote={vote} onDelete={deleteSubmission} /> : (
-          <div className="rounded-sm border border-[#e0e0d8] bg-white p-10 text-center shadow-[3px_3px_0_#e5e5dc] sm:p-14">
-            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-sm border border-[#e6c45c] bg-[#ffd43b] text-black shadow-[3px_3px_0_#e6c45c]"><Rocket className="h-5 w-5" /></span>
-            <h2 className="mt-5 font-sans text-xl font-bold text-black">No launches live right now</h2>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-gray-500">Nothing has launched yet. Be the first: embed the Featured on StartupWiki button, verify it, and your product takes the top slot.</p>
-            <button onClick={() => navigate('/launch/submit')} className="mt-6 inline-flex items-center gap-2 rounded-sm bg-black px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-[3px_3px_0_#cfcfc5] transition-all hover:-translate-y-0.5 hover:bg-gray-800 hover:shadow-[5px_5px_0_#cfcfc5] active:translate-y-[2px] active:shadow-none"><Plus className="h-3.5 w-3.5" /> Submit a launch</button>
+        <div className="flex flex-wrap gap-x-6 gap-y-3 border-t border-[#e3dcc5] bg-white/50 px-6 py-4 text-xs text-gray-600 sm:px-9">
+          <span><strong className="font-mono text-black">{products.length}</strong> products on the board</span>
+          <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden="true" /><strong className="font-mono text-black">{newThisWeek}</strong> new this week</span>
+          <span className="inline-flex items-center gap-1.5"><Trophy className="h-3.5 w-3.5 text-[#8a641f]" /> Community ranked</span>
+        </div>
+      </header>
+
+      <section className="pt-10" aria-labelledby="active-launches-heading">
+        <div className="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div>
+            <h2 id="active-launches-heading" className="font-sans text-2xl font-bold tracking-tight text-black">Explore the launch board</h2>
+            <p className="mt-1.5 text-xs leading-relaxed text-gray-500">Upvote your favorites. Fresh launches get a boost.</p>
+          </div>
+          <div className="inline-flex items-center gap-1 self-start rounded-md border border-[#e0e0d8] bg-white p-1" role="group" aria-label="Sort launches">
+            <button type="button" aria-pressed={sort === "ranked"} onClick={() => setSort("ranked")} className={`inline-flex items-center gap-1.5 rounded-sm px-3 py-2 text-[10px] font-mono font-bold uppercase tracking-wider transition-colors ${sort === "ranked" ? "bg-black text-white" : "text-gray-500 hover:bg-[#f6f6ef] hover:text-black"}`}><Trophy className="h-3 w-3" /> Top ranked</button>
+            <button type="button" aria-pressed={sort === "newest"} onClick={() => setSort("newest")} className={`inline-flex items-center gap-1.5 rounded-sm px-3 py-2 text-[10px] font-mono font-bold uppercase tracking-wider transition-colors ${sort === "newest" ? "bg-black text-white" : "text-gray-500 hover:bg-[#f6f6ef] hover:text-black"}`}><Clock className="h-3 w-3" /> Newest</button>
+          </div>
+        </div>
+        <div className="mb-6 rounded-lg border border-[#e0e0d8] bg-[#fafaf6] p-3 sm:p-4">
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+            <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a product, idea, or category…" aria-label="Filter the launch board" className="w-full rounded-md border border-[#e0e0d8] bg-white py-3 pl-10 pr-4 text-sm text-black outline-none transition-colors placeholder:text-gray-400 focus:border-black focus:ring-2 focus:ring-[#ffd43b]/40" />
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+            {["", ...categories].map((value) => <button key={value} type="button" aria-pressed={category === value} onClick={() => setCategory(value)} className={`rounded-full border px-3 py-1.5 text-[11px] font-medium transition-colors ${category === value ? "border-black bg-black text-white" : "border-[#e0e0d8] bg-white text-gray-600 hover:border-gray-400 hover:text-black"}`}>{value || "All products"}</button>)}
+          </div>
+        </div>
+        <div className="mb-4 flex items-center justify-between gap-3 text-[11px] text-gray-500">
+          <p role="status">Showing {displayedProducts.length} of {products.length} products</p>
+          {(query || category) && <button type="button" onClick={clearFilters} className="font-medium text-black underline underline-offset-4 hover:text-gray-600">Clear filters</button>}
+        </div>
+        {displayedProducts.length ? <RankedProducts products={displayedProducts} ranks={ranks} votes={votes} voted={voted} vote={vote} onDelete={deleteSubmission} /> : (
+          <div className="rounded-lg border border-dashed border-[#d4d4c9] bg-white px-6 py-12 text-center">
+            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-lg border border-[#e6c45c] bg-[#ffd43b] text-black shadow-[3px_3px_0_#e6c45c]">{products.length ? <Search className="h-5 w-5" /> : <Rocket className="h-5 w-5" />}</span>
+            <h3 className="mt-5 font-sans text-xl font-bold text-black">{products.length ? "No matching products" : "The next great idea could be yours"}</h3>
+            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-gray-500">{products.length ? "Try a different search or category to find your next favorite." : "Be the first to launch. Add the StartupWiki badge to your site, verify it, and share what you’ve built."}</p>
+            {products.length ? <button type="button" onClick={clearFilters} className="mt-5 rounded-sm border border-[#d4d4c9] px-4 py-2.5 text-xs font-semibold hover:bg-[#f6f6ef]">Clear filters</button> : <Link to="/launch/submit" className="mt-6 inline-flex items-center gap-2 rounded-sm bg-black px-4 py-3 text-xs font-mono font-bold uppercase tracking-wider text-white hover:bg-gray-800"><Plus className="h-4 w-4" /> Submit a launch</Link>}
           </div>
         )}
+        <p className="mt-5 text-center text-[11px] leading-relaxed text-gray-500">Every listed product has verified its StartupWiki badge. One upvote per product per browser.</p>
       </section>
       <LaunchArchiveSearch />
       <SubstackPromoCard />
-      <div className="mt-12 border-t border-[#e0e0d8] pt-8">
-        <div className="text-center"><Link to="/" className="text-[11px] font-mono font-bold uppercase tracking-wider text-gray-400 hover:text-black hover:underline">← Back to directory</Link></div>
-      </div>
+      <div className="mt-12 border-t border-[#e0e0d8] pt-8 text-center"><Link to="/" className="text-[11px] font-mono font-bold uppercase tracking-wider text-gray-500 hover:text-black hover:underline">← Back to directory</Link></div>
     </motion.div>
   );
 }

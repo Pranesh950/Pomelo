@@ -1,0 +1,615 @@
+{
+  "id": "zapier",
+  "name": "Zapier",
+  "industry": "Automation / SaaS Integration",
+  "schemaVersion": 1,
+  "tagline": "The automation platform connecting 8,000+ apps — profitable since 2014, ~$310M ARR, and going all-in on AI agents",
+  "elevatorPitch": "Zapier is the OG automation platform: a no-code layer that connects 8,000+ apps so workflows run themselves ('when X happens, do Y'). Founded in 2011 by Bryan Helmig, Mike Knoop and Wade Foster through Y Combinator, it is one of the most capital-efficient companies in software history — just ~$2.7M raised (Sequoia, 2012), profitable since 2014, 100% remote (500-800 employees across 40+ countries), ~$310M ARR as of 2026, and a $5B valuation set in 2021. Its second act is AI: Zapier Agents, AI-built workflows, MCP support, and Canvas put it at the center of the agentic-automation wave, with n8n's $2.5B+ raise heating up the category it created.",
+  "logoEmoji": "⚡",
+  "websiteUrl": "https://zapier.com",
+  "foundedYear": "2011",
+  "location": "San Francisco, CA, United States (100% remote company)",
+  "founders": [
+    "Wade Foster",
+    "Bryan Helmig",
+    "Mike Knoop"
+  ],
+  "lastUpdated": "2026-09-29T00:00:00.000Z",
+  "profileQuality": 0.9,
+  "profile": {
+    "header": {
+      "logo": "⚡",
+      "name": "Zapier",
+      "tagline": "The automation platform connecting 8,000+ apps — profitable for a decade",
+      "foundedYear": "2011",
+      "hq": "San Francisco, CA (100% remote; employees in 40+ countries)",
+      "employeeCount": "~500-800 (fully remote since founding)",
+      "website": "https://zapier.com",
+      "stage": "Private, profitable since 2014; ~$310M ARR; $5B valuation (2021)"
+    },
+    "theTake": "Zapier is the anti-venture horror story — or hero story, depending on which side you find funnier. Y Combinator's 2012 batch, it raised a single institutional round (Sequoia, ~$2.7M total) and then simply grew: profitable since 2014, $100M ARR in under a decade, ~$310M by 2026, and a $5B valuation on roughly 0.1% dilution per dollar raised. Founder Wade Foster turned down acquisition interest and kept 100% remote as the company scaled to ~800 people across 40+ countries, becoming the reference case for 'raising less is a strategy.'\n\nThe product bet is just as disciplined. Zapier owns the connective tissue of SaaS: when something happens in App A, do something in App B, no code required. The moat was never clever algorithms — it was 8,000+ integrations maintained for over a decade and the habit of millions of 'zap' builders. That habit now faces its biggest test: AI. Zapier's answer is to own the agent layer too — Zapier Agents (AI that acts across your apps), AI-built Zaps, Canvas for planning automations, and MCP support so Claude or other models can trigger real workflows. n8n's $2.5B raise and every AI agent startup building 'automation' keeps Zapy-rivals flush; Zapier's counter is that agents need somewhere to act, and it owns the action layer for 8,000 apps.\n\nThe open question is generational: will agentic AI keep a human designing workflows, or will agents redesign the whole stack and route around Zapier? At ~30x revenue on its 2021 valuation and profitable the whole way, Zapier has the luxury of answering on its own timeline — which is exactly what a decade of refusing to burn other people's money buys you.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "2011 (Y Combinator S12) by Wade Foster, Bryan Helmig, Mike Knoop",
+        "verified": true
+      },
+      {
+        "label": "Total raised",
+        "value": "~$2.7M (Sequoia round, 2012) — ~100x ARR-to-funding ratio",
+        "verified": true
+      },
+      {
+        "label": "Revenue",
+        "value": "~$310M ARR (2026); $165M (2021); ~$100M (2020)",
+        "verified": true
+      },
+      {
+        "label": "Valuation",
+        "value": "$5B (2021 secondary/round); private, profitable since 2014",
+        "verified": true
+      },
+      {
+        "label": "Reach",
+        "value": "8,000+ app integrations; millions of users; 3M+ Zaps in production",
+        "verified": true
+      },
+      {
+        "label": "AI pivot",
+        "value": "Zapier Agents, AI-built Zaps, Canvas, MCP support (2024-2026)",
+        "verified": true
+      }
+    ],
+    "about": "Zapier is a no-code automation platform that connects the software people already use. A 'Zap' is a trigger-action workflow: when a form is submitted, create a CRM deal; when an invoice is paid, post to Slack; when a row changes in a sheet, update a database. With 8,000+ integrations — by far the largest catalog in the category — Zapier is the connective tissue between marketing, sales, ops, and finance stacks at millions of businesses.\n\nThe company was founded in 2011 by Wade Foster, Bryan Helmig and Mike Knoop, who met through the St. Louis startup scene and went through Y Combinator (S12). The founding observation: every business was drowning in SaaS tools that didn't talk to each other, and the glue could be a product, not a consulting project. The early wedge was simple CSV-to-CRM syncing; the durable insight was that integration maintenance itself — keeping 8,000 apps working as their APIs churn — becomes the moat competitors can't cheaply replicate.\n\nZapier raised one institutional round (Sequoia, ~$2.7M) and grew profitably from 2014 onward, deliberately staying remote-first (no HQ, employees in 40+ countries) and avoiding the growth-at-all-costs playbook. Foster turned down acquisition interest as the company passed $100M ARR; investors' $5B valuation from 2021 still stands on ~$310M of 2026 ARR.\n\nThe AI era is Zapier's second act. Zapier Agents let users describe outcomes and have AI operate across their app stack; AI features build Zaps from natural language; Canvas maps workflows; and MCP support connects LLM clients like Claude directly to Zapier's 8,000-action library. The thesis: agents need a place to act, and Zapier already owns the actions.",
+    "latestSignal": [
+      {
+        "headline": "Zapier at ~$310M ARR, profitable, and leaning into agents",
+        "abstract": "2026 statistics roundups put Zapier at roughly $310M ARR (projected $300M+ for the year), still profitable, with AI agents as the primary growth story — nearly doubling revenue since 2023 on subscriptions and enterprise expansion.",
+        "publisher": "Parseur / Fueler statistics roundups",
+        "date": "2026-09-08",
+        "url": "https://parseur.com/blog/zapier-stats"
+      },
+      {
+        "headline": "Zapier's AI era: Agents, Canvas, and MCP support",
+        "abstract": "Since 2024 Zapier has shipped AI-built Zaps, Zapier Agents, Canvas for workflow planning, and MCP support connecting LLM clients to its 8,000-app action library.",
+        "publisher": "RevenueMemo / company materials",
+        "date": "2026",
+        "url": "https://www.revenuememo.com/p/who-owns-zapier"
+      },
+      {
+        "headline": "n8n's $2.5B+ raise heats up the automation category Zapier created",
+        "abstract": "AI-native workflow automation rival n8n raised at a $2.5B+ valuation, sharpening the 'automation vs agents' narrative Zapier must answer with its incumbent scale and profitability.",
+        "publisher": "Market coverage",
+        "date": "2026",
+        "url": "https://sacra.com/c/zapier/"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2012",
+        "roundType": "Seed (YC)",
+        "amount": "~$1.3M",
+        "leadInvestors": "Y Combinator + angels",
+        "valuationAtRound": null,
+        "sourceUrl": "https://www.forbes.com/sites/alexkonrad/2021/03/08/zapier-bootstraps-to-5-billion-valuation/"
+      },
+      {
+        "date": "2012-10",
+        "roundType": "Series A",
+        "amount": "~$1.4M",
+        "leadInvestors": "Sequoia Capital",
+        "valuationAtRound": null,
+        "sourceUrl": "https://sacra.com/c/zapier/"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Secondary / growth round",
+        "valuation": "$5B",
+        "date": "2021"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Not disclosed; SaaS-scale (~80%+) typical for the model",
+      "ltvCac": "Not disclosed; historically strong PLG efficiency",
+      "paybackPeriod": "Not disclosed",
+      "arr": "~$310M (2026); ~$250M (2024); $165M (2021); ~$100M (2020)"
+    },
+    "revenueStatus": {
+      "text": "Zapier is private and does not publish financials. Third-party trackers converge on ~$310M ARR as of 2026 (projected $300M+ for the year), up from ~$250M in 2024 and $165M in 2021 — with profitability maintained since 2014. The $5B valuation dates from 2021 (Sequoia-led growth round/secondary); no new round has been reported since, consistent with the company's no-need-to-raise posture.",
+      "sourced": true,
+      "source": "https://parseur.com/blog/zapier-stats"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Sequoia Capital",
+        "tier": "Tier 1 — only institutional round",
+        "notes": "Led the ~$1.4M Series A (2012); one of venture history's best return multiples"
+      },
+      {
+        "investor": "Y Combinator",
+        "tier": "Accelerator",
+        "notes": "S12 batch; standard YC stake"
+      },
+      {
+        "investor": "Founders",
+        "tier": "Founders",
+        "notes": "Foster/Helmig/Knoop retain control; company famously took almost no outside capital"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Sequoia Capital",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series A"
+        ],
+        "totalEstimatedCheck": "~$1.4M (Series A lead)",
+        "fundStageFocus": "All stages; the defining Zapier backer",
+        "profileUrl": "https://www.sequoiacap.com/"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Seed / YC (2012)",
+        "investors": [
+          {
+            "name": "Y Combinator",
+            "role": "Lead"
+          },
+          {
+            "name": "Angels",
+            "role": "Participant"
+          }
+        ]
+      },
+      {
+        "round": "Series A (October 2012)",
+        "investors": [
+          {
+            "name": "Sequoia Capital",
+            "role": "Lead"
+          }
+        ]
+      }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "Zaps (trigger-action automations)",
+        "description": "The core product: no-code workflows connecting 8,000+ apps — when X happens in one app, do Y in another.",
+        "category": "Automation platform",
+        "deploymentStatus": "live",
+        "longDescription": "Multi-step Zaps with filters, paths, loops, formatters and data stores handle everything from lead routing to invoice reconciliation. Free tier for individuals; paid tiers by task volume; Team/Enterprise plans with admin controls.",
+        "keySpecs": "8,000+ integrations; multi-step logic; 3M+ Zaps in production"
+      },
+      {
+        "name": "Zapier Agents",
+        "description": "AI agents that work across a user's app stack — describe an outcome and the agent plans and executes across connected tools.",
+        "category": "AI product",
+        "deploymentStatus": "live",
+        "longDescription": "The flagship AI bet: agents with access to Zapier's entire action library, behaving as teammates ('watch this inbox and draft replies', 'monitor competitor pricing and update the sheet'). Launched in beta 2024, expanded through 2025-2026.",
+        "keySpecs": "Natural-language agent setup; 8,000-app reach; human-approval steps"
+      },
+      {
+        "name": "AI-built Zaps & Copilot",
+        "description": "Natural-language Zap creation — describe the workflow, AI builds and troubleshoots it.",
+        "category": "AI product",
+        "deploymentStatus": "live",
+        "longDescription": "Lowers the build barrier further: users describe automations in plain English and the system generates, fixes, and documents them.",
+        "keySpecs": "NL-to-workflow generation; error troubleshooting"
+      },
+      {
+        "name": "Canvas, Tables, Interfaces & MCP",
+        "description": "Workflow planning (Canvas), data storage (Tables), app building (Interfaces), and Model Context Protocol support for LLM clients.",
+        "category": "Platform",
+        "deploymentStatus": "live",
+        "longDescription": "Zapier's expansion beyond trigger-action: Canvas for diagramming processes, Tables as a lightweight database, Interfaces for building internal tools, and MCP servers exposing Zapier actions to Claude and other LLM clients.",
+        "keySpecs": "Visual planning; data tables; no-code app surfaces; MCP"
+      }
+    ],
+    "pricingModel": "Freemium SaaS: free tier (100 tasks/mo), paid tiers from ~$20/mo scaling by task volume; Team and Enterprise plans with admin, SSO and unlimited users; AI features in premium tiers.",
+    "integrationEcosystem": [
+      "8,000+ SaaS apps",
+      "Salesforce",
+      "HubSpot",
+      "Gmail/Google Workspace",
+      "Slack",
+      "Notion",
+      "Stripe",
+      "Shopify",
+      "OpenAI",
+      "Claude (MCP)"
+    ],
+    "techStack": [
+      {
+        "category": "Platform",
+        "technologies": [
+          "Trigger-action engine",
+          "Integration maintenance layer",
+          "Task queue at scale"
+        ],
+        "plainEnglishExplanation": "Zapier's real product is the plumbing that keeps 8,000 third-party APIs working together reliably, at billions of tasks per year."
+      },
+      {
+        "category": "AI",
+        "technologies": [
+          "Frontier LLMs",
+          "Agent runtime",
+          "MCP servers"
+        ],
+        "plainEnglishExplanation": "AI plans and executes across the same 8,000-app library humans automate manually."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Integration catalog & maintenance engine",
+        "description": "A decade of maintaining 8,000+ working app integrations — the catalog is the moat.",
+        "category": "Platform"
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Zapier integration catalog",
+        "Agent runtime over 8,000 actions"
+      ],
+      "keyClaims": [
+        "~$310M ARR profitable (2026)",
+        "8,000+ integrations — largest in category",
+        "$5B valuation on ~$2.7M total funding"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Agent execution layer across the industry's broadest action library",
+        "MCP support connecting LLMs to real business tools"
+      ],
+      "commerciallyPositioned": [
+        "Profitable incumbent in the AI-automation gold rush",
+        "Default install in SMB/mid-market automation habits"
+      ]
+    },
+    "marketSize": {
+      "tam": "Business process automation + iPaaS — $50B+ and growing with agentic AI",
+      "sam": "No-code automation and workflow tools — multi-billion",
+      "som": "SMB/mid-market teams automating cross-app workflows; enterprises via Teams/Enterprise plans"
+    },
+    "marketDrivers": [
+      "SaaS tool sprawl demanding glue",
+      "AI agents needing execution surfaces across business apps",
+      "No-code normalization among non-technical operators",
+      "Enterprise automation budgets shifting to agentic workflows"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "n8n",
+        "type": "direct",
+        "funding": "$180M+ at $2.5B valuation (2025-2026)",
+        "headcount": "~100s",
+        "keyDifferentiator": "Source-available, self-hostable, AI-native workflow automation",
+        "moatSummary": "Developer mindshare and AI-agent pivot"
+      },
+      {
+        "name": "Make (Integromat)",
+        "type": "direct",
+        "funding": "Owned by Celonis",
+        "headcount": "~100s",
+        "keyDifferentiator": "Visual scenario builder with granular logic",
+        "moatSummary": "Celonis enterprise distribution"
+      },
+      {
+        "name": "Microsoft Power Automate",
+        "type": "indirect",
+        "funding": "Platform giant",
+        "headcount": "N/A",
+        "keyDifferentiator": "Bundled with Microsoft 365 enterprise agreements",
+        "moatSummary": "Microsoft bundling"
+      },
+      {
+        "name": "Workato / Tray.ai",
+        "type": "indirect",
+        "funding": "$300M+ / $125M+",
+        "headcount": "~100s",
+        "keyDifferentiator": "Enterprise iPaaS with AI copilots",
+        "moatSummary": "Enterprise contracts and IT governance"
+      },
+      {
+        "name": "Agent-native startups (Lindy, Relevance AI, Gumloop)",
+        "type": "direct",
+        "funding": "Seed-Series B",
+        "headcount": "Small",
+        "keyDifferentiator": "AI-first agents as the product rather than a feature",
+        "moatSummary": "AI-native architecture and speed"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "AI paradigm shift",
+        "description": "Agents could redesign workflows end-to-end, bypassing trigger-action automation entirely.",
+        "mitigation": "Zapier Agents + MCP put the incumbent on the right side of the shift; 8,000-action library remains the execution layer",
+        "severity": "High",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Competition",
+        "description": "n8n's AI-native, self-hostable model is pulling developer mindshare; hyperscalers bundle automation.",
+        "mitigation": "Incumbent scale, profitability, and enterprise trust",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "Pricing pressure",
+        "description": "Task-based pricing chafes as users scale; AI rivals price aggressively.",
+        "mitigation": "Premium AI features and enterprise plans; decade of brand trust",
+        "severity": "Medium",
+        "confidence": "High"
+      },
+      {
+        "category": "Growth ceiling",
+        "description": "Core automation growth has slowed; ARR growth relies on AI products landing.",
+        "mitigation": "Agents/Canvas/MCP roadmap; massive existing install base to upsell",
+        "severity": "Medium",
+        "confidence": "Medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "GDPR/CCPA data processing for cross-app automation",
+        "SOC 2 / enterprise security expectations"
+      ],
+      "oversightBodies": [
+        "Data protection authorities in operating regions"
+      ],
+      "pendingLegislation": [
+        "EU AI Act obligations for agentic automation systems"
+      ],
+      "notes": "As the layer moving data between apps, Zapier's compliance posture (DPAs, retention controls) is the product for regulated customers."
+    },
+    "leadership": [
+      {
+        "name": "Wade Foster",
+        "title": "Co-founder & CEO",
+        "initials": "WF",
+        "background": "Y Combinator S12 co-founder; turned down acquisition interest to run Zapier profitably; public advocate of remote-first and capital efficiency",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Bryan Helmig",
+        "title": "Co-founder & CTO",
+        "initials": "BH",
+        "background": "Technical co-founder; built the original integration engine",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Mike Knoop",
+        "title": "Co-founder",
+        "initials": "MK",
+        "background": "Co-founder; previously led product/auxiliary ventures incl. ARC Prize; stepped back from day-to-day",
+        "linkedInUrl": ""
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Wade Foster",
+        "title": "Board member",
+        "affiliation": "Zapier",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "Sequoia Capital representative",
+        "title": "Board member",
+        "affiliation": "Sequoia Capital",
+        "isInvestorSeat": true
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering",
+        "percentage": "~40%"
+      },
+      {
+        "function": "Product, design & data",
+        "percentage": "~25%"
+      },
+      {
+        "function": "Marketing, support & operations",
+        "percentage": "~35%"
+      }
+    ],
+    "gtmMotion": "Product-led growth: free tier into paid by task volume; SEO/content flywheel ('how to connect X to Y') built the category's search real estate; Team/Enterprise upsell for governed automation; AI agents as the new top-of-funnel.",
+    "targetCustomerSegments": [
+      {
+        "segment": "SMB operators and marketers",
+        "tags": [
+          "Self-serve",
+          "No-code"
+        ]
+      },
+      {
+        "segment": "Mid-market ops/revops teams",
+        "tags": [
+          "Teams plan",
+          "Governed"
+        ]
+      },
+      {
+        "segment": "Enterprises (Teams/Enterprise)",
+        "tags": [
+          "SSO",
+          "Compliance",
+          "Scale"
+        ]
+      }
+    ],
+    "distributionChannels": [
+      "SEO content library (thousands of integration pages)",
+      "App marketplaces and partner listings",
+      "Word-of-mouth in ops/marketing communities",
+      "Enterprise sales (light-touch)"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Self-serve instantly; enterprise cycles standard",
+      "dealSizeRange": "$20/mo to six-figure enterprise contracts"
+    },
+    "knownCustomers": [
+      {
+        "name": "Millions of businesses (self-serve)",
+        "description": "Global user base across SMB and mid-market; enterprise logos not broadly published",
+        "isPublic": false
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Sequoia Capital",
+        "type": "Investor",
+        "description": "Only institutional round (2012)"
+      },
+      {
+        "partner": "8,000+ SaaS vendors",
+        "type": "Integration partners",
+        "description": "The app catalog is Zapier's distribution and moat"
+      },
+      {
+        "partner": "Anthropic / OpenAI ecosystem",
+        "type": "AI partners",
+        "description": "MCP support connects LLM clients to Zapier actions"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2011",
+        "event": "Zapier founded",
+        "description": "Wade Foster, Bryan Helmig and Mike Knoop start Zapier (originally built at a Columbia, MO startup weekend)",
+        "category": "Founding",
+        "sourceUrl": null
+      },
+      {
+        "date": "2012",
+        "event": "Y Combinator (S12) + Sequoia Series A",
+        "description": "Raises ~$2.7M total — the only outside money Zapier ever needed",
+        "sourceUrl": "https://www.forbes.com/sites/alexkonrad/2021/03/08/zapier-bootstraps-to-5-billion-valuation/",
+        "category": "Funding"
+      },
+      {
+        "date": "2014",
+        "event": "Profitability",
+        "description": "Company turns profitable and stays there while scaling remote-first",
+        "category": "Company",
+        "sourceUrl": null
+      },
+      {
+        "date": "2021-03",
+        "event": "$5B valuation",
+        "description": "Forbes reports the $5B valuation with ~$140-165M ARR and minimal dilution",
+        "sourceUrl": "https://www.forbes.com/sites/alexkonrad/2021/03/08/zapier-bootstraps-to-5-billion-valuation/",
+        "category": "Funding"
+      },
+      {
+        "date": "2024",
+        "event": "AI product wave",
+        "description": "Zapier Agents, AI-built Zaps, Canvas launch; MCP support follows, connecting LLMs to the 8,000-app library",
+        "category": "Product",
+        "sourceUrl": null
+      },
+      {
+        "date": "2026",
+        "event": "~$310M ARR",
+        "description": "Trackers converge on ~$310M ARR, still profitable, with agents as the growth story and n8n's $2.5B raise heating the category",
+        "sourceUrl": "https://parseur.com/blog/zapier-stats",
+        "category": "Company"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Zapier revenue and statistics 2026",
+        "source": "Parseur",
+        "date": "2026-09-08",
+        "summary": "Roundup of verified numbers: ~$310M ARR, $5B valuation (2021), ~$2.7M total raised, profitable since 2014, 8,000+ integrations.",
+        "url": "https://parseur.com/blog/zapier-stats",
+        "categories": [
+          "Analysis"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "Zapier bootstraps to $5 billion valuation",
+        "source": "Forbes",
+        "date": "2021-03-08",
+        "summary": "The canonical story: $140M ARR, $5B valuation, only ~$1.3M raised — Wade Foster on the capital-efficient path.",
+        "url": "https://www.forbes.com/sites/alexkonrad/2021/03/08/zapier-bootstraps-to-5-billion-valuation/",
+        "categories": [
+          "Company"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "Zapier expands AI product line with Agents and MCP",
+        "source": "RevenueMemo / company",
+        "date": "2026",
+        "summary": "Ownership and product history covering the 2024-2026 AI expansion: agents, Canvas, MCP support.",
+        "url": "https://www.revenuememo.com/p/who-owns-zapier",
+        "categories": [
+          "Product"
+        ],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "~$310M ARR, $5B valuation (2021), ~$2.7M raised, profitable since 2014 (2023 per one source), 100% remote",
+        "sourceName": "Parseur statistics roundup",
+        "url": "https://parseur.com/blog/zapier-stats",
+        "dateAccessed": "2026-09-29",
+        "verified": false
+      },
+      {
+        "claim": "$5B valuation and $140M recurring revenue on just $1.3M raised (2021)",
+        "sourceName": "Forbes",
+        "url": "https://www.forbes.com/sites/alexkonrad/2021/03/08/zapier-bootstraps-to-5-billion-valuation/",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "2021 ARR of $165M backing the $5B valuation; Sequoia-led funding history",
+        "sourceName": "Sacra",
+        "url": "https://sacra.com/c/zapier/",
+        "dateAccessed": "2026-09-29",
+        "verified": false
+      },
+      {
+        "claim": "Only $2.68M raised; profitable; AI agents expansion (2024-2026)",
+        "sourceName": "Taskade history / RevenueMemo",
+        "url": "https://www.taskade.com/blog/zapier-history",
+        "dateAccessed": "2026-09-29",
+        "verified": false
+      },
+      {
+        "claim": "$300M+ revenue projected for 2026, near doubling since 2023; AI agents driving growth",
+        "sourceName": "Fueler",
+        "url": "https://fueler.io/blog/zapier-usage-revenue-valuation-growth-statistics",
+        "dateAccessed": "2026-09-29",
+        "verified": false
+      },
+      {
+        "claim": "Zapier expands AI products (agents, Canvas, MCP) 2024-2026; ownership structure",
+        "sourceName": "RevenueMemo",
+        "url": "https://www.revenuememo.com/p/who-owns-zapier",
+        "dateAccessed": "2026-09-29",
+        "verified": false
+      }
+    ],
+    "jobs": "https://zapier.com/jobs"
+  },
+  "similarStartupIds": [
+    "n8n",
+    "make",
+    "retool",
+    "airtable",
+    "dust"
+  ]
+}

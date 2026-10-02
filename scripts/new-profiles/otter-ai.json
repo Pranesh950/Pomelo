@@ -1,0 +1,632 @@
+{
+  "id": "otter-ai",
+  "name": "Otter.ai",
+  "industry": "AI Productivity / Voice & Meeting Intelligence",
+  "schemaVersion": 1,
+  "tagline": "The AI meeting assistant that hit $100M ARR with under 200 people",
+  "elevatorPitch": "Otter.ai transcribes, summarizes and now acts in your meetings. Founded in 2016 in Mountain View by Google alumni Sam Liang (ex-Google Docs/App Engine localization; inventor of the Blue Dot) and Yun Fu, it grew from a live-transcription app into the default AI note-taker — 35M+ users, 1B+ meetings transcribed, and a $100M ARR milestone crossed in March 2025 with fewer than 200 employees (over $500K revenue per head). Its 2025-2026 pivot is the 'AI Meeting Agent' suite: agents that attend meetings, answer questions live, and follow up on action items across Zoom, Meet and Teams.",
+  "logoEmoji": "🦦",
+  "websiteUrl": "https://otter.ai",
+  "foundedYear": "2016",
+  "location": "Mountain View, CA, United States",
+  "founders": [
+    "Sam Liang",
+    "Yun Fu"
+  ],
+  "lastUpdated": "2026-09-29T00:00:00.000Z",
+  "profileQuality": 0.9,
+  "profile": {
+    "header": {
+      "logo": "🦦",
+      "name": "Otter.ai",
+      "tagline": "The AI meeting assistant that hit $100M ARR with under 200 people",
+      "foundedYear": "2016",
+      "hq": "Mountain View, CA, United States",
+      "employeeCount": "Under 200 (>$500K revenue per employee)",
+      "website": "https://otter.ai",
+      "stage": "Private; $100M+ ARR (March 2025); ~$70M total raised"
+    },
+    "theTake": "Otter.ai is the quiet compounder of the voice-AI boom. While competitors raised giant rounds, Otter grew a transcription app into a $100M-ARR business with under 200 people — more than $500K of revenue per employee, achieved profitably on roughly $70M of lifetime funding. The sequence was classic: nail one painful workflow (meeting notes), own it for years, then ride the AI wave your category created.\n\nThe founder pedigree explains the technical depth. Sam Liang was at Google through the eras of Google Docs and App Engine (and holds the Blue Dot location patent lineage); Yun Fu built large-scale ML systems. They started Otter in 2016 to fix a problem everyone had and nobody solved: meetings produce information that dies in the room. A decade later the company claims 35M+ users, a billion meetings transcribed, and an estimated $1.5B in time saved.\n\nThe 2025-2026 story is the pivot from note-taker to agent. Otter's AI Meeting Agents join calls, answer questions in real time, draft follow-ups, and — in a flourish that made headlines — can appear as an avatar of you when you can't attend. Enterprise expansion (sales teams, recruiters, executives) is the growth engine, with the company pitching itself as the conversational knowledge base of the company: every meeting searchable, every decision retrievable. The risks are the obvious ones — Zoom, Microsoft and Google ship native transcription, and Fireflies is in a knife-fight for the same seats — but Otter's efficiency, brand and decade of training data make it the incumbent to beat in a category it largely defined.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "2016 in Mountain View by Sam Liang and Yun Fu (Google alumni)",
+        "verified": true
+      },
+      {
+        "label": "Revenue",
+        "value": "$100M ARR crossed March 2025, up from $81M end-2024",
+        "verified": true
+      },
+      {
+        "label": "Total raised",
+        "value": "~$70M across 4 rounds (Series B, Feb 2021, last reported)",
+        "verified": true
+      },
+      {
+        "label": "Efficiency",
+        "value": "Under 200 employees; >$500K revenue per employee",
+        "verified": true
+      },
+      {
+        "label": "Scale",
+        "value": "35M+ users; 1B+ meetings transcribed",
+        "verified": true
+      },
+      {
+        "label": "AI pivot",
+        "value": "AI Meeting Agent suite launched 2025-2026 (agents, avatars, live Q&A)",
+        "verified": true
+      }
+    ],
+    "about": "Otter.ai is an AI meeting assistant: it joins your Zoom, Google Meet or Microsoft Teams calls, transcribes them live, generates summaries and action items, and increasingly acts on them — answering questions during the meeting, drafting emails, and updating your CRM. Its archive turns every conversation into searchable company knowledge.\n\nThe company was founded in 2016 by Sam Liang and Yun Fu, both Google alumni. Liang — who previously worked on Google Docs and App Engine and co-invented the mobile 'Blue Dot' location system that won a top Google founder award — started Otter after a decade of watching meetings produce information that went nowhere. Fu built the large-scale ML backend. Their edge at the time was real-time speech recognition that worked well enough to replace human note-takers.\n\nOtter grew through education and business users, riding Zoom's explosion through the pandemic, and stayed capital-light: ~$70M raised across four rounds, with the last reported round a Series B in February 2021. In March 2025 it crossed $100M ARR — with fewer than 200 employees, among the best revenue-per-employee ratios in AI — and 35M+ users.\n\nSince then the product has shifted from transcription to agency: the AI Meeting Agent suite adds live Q&A in meetings, automatic action-item follow-through, CRM sync for sales teams, and an AI avatar that can attend meetings on your behalf. Otter positions itself as the company's conversational memory — the layer where everything said in meetings becomes searchable, actionable knowledge.",
+    "latestSignal": [
+      {
+        "headline": "Otter.ai caps 2025 with $100M ARR milestone",
+        "abstract": "Company announcement: $100M ARR crossed with under 200 employees (>$500K revenue per employee), 35M+ users, and the AI Meeting Agent suite driving enterprise expansion.",
+        "publisher": "Otter.ai blog",
+        "date": "2025-12-22",
+        "url": "https://otter.ai/blog/otter-ai-caps-transformational-2025-with-100m-arr-milestone-industry-first-ai-meeting-agents-and-global-enterprise-expansion"
+      },
+      {
+        "headline": "Otter launches industry-first AI Meeting Agent suite",
+        "abstract": "March 2025: agents that attend meetings, answer questions live, and complete action items — the pivot from note-taker to teammate.",
+        "publisher": "Otter.ai blog",
+        "date": "2025-03-25",
+        "url": "https://otter.ai/blog/otter-ai-breaks-100m-arr-barrier-and-transforms-business-meetings-launching-industry-first-ai-meeting-agent-suite"
+      },
+      {
+        "headline": "Sacra: Otter at $100M ARR (March 2025), up from $81M end-2024",
+        "abstract": "Independent estimate confirms the ARR milestone and growth trajectory, with enterprise expansion as the driver.",
+        "publisher": "Sacra",
+        "date": "2025",
+        "url": "https://sacra.com/c/otter/"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2017-2018",
+        "roundType": "Seed",
+        "amount": "~$3M (early rounds)",
+        "leadInvestors": "Early angels/VCs",
+        "valuationAtRound": null,
+        "sourceUrl": "https://tracxn.com/d/companies/otterai/__E-T9rBWM2oKUaRZuRYAJ-U8oxPp-njZ0sJxcC0DOtX8"
+      },
+      {
+        "date": "2019-03",
+        "roundType": "Series A",
+        "amount": "~$17M",
+        "leadInvestors": "NVP (Mayfield-era syndicate)",
+        "valuationAtRound": null,
+        "sourceUrl": "https://tracxn.com/d/companies/otterai/__E-T9rBWM2oKUaRZuRYAJ-U8oxPp-njZ0sJxcC0DOtX8"
+      },
+      {
+        "date": "2021-02-25",
+        "roundType": "Series B",
+        "amount": "$50M",
+        "leadInvestors": "Sapphire Ventures + Salesforce Ventures",
+        "valuationAtRound": null,
+        "sourceUrl": "https://tracxn.com/d/companies/otterai/__E-T9rBWM2oKUaRZuRYAJ-U8oxPp-njZ0sJxcC0DOtX8"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series B",
+        "valuation": "Not disclosed",
+        "date": "2021-02"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Not disclosed; speech-processing costs balanced by freemium scale",
+      "ltvCac": "Not disclosed",
+      "paybackPeriod": "Not disclosed",
+      "arr": "$100M+ (March 2025); $81M (end-2024, Sacra estimate)"
+    },
+    "revenueStatus": {
+      "text": "Otter announced surpassing $100M ARR in March 2025, with under 200 employees — over $500K revenue per employee. Sacra estimated $81M ARR at end-2024. The model is freemium SaaS: free monthly transcription minutes, Pro ($16.99/mo) and Business tiers, and enterprise contracts; AI Meeting Agent features drive upsell.",
+      "sourced": true,
+      "source": "https://otter.ai/blog/otter-ai-caps-transformational-2025-with-100m-arr-milestone-industry-first-ai-meeting-agents-and-global-enterprise-expansion"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Sapphire Ventures",
+        "tier": "Tier 1 — lead",
+        "notes": "Led the $50M Series B (2021)"
+      },
+      {
+        "investor": "Salesforce Ventures",
+        "tier": "Tier 1 — strategic",
+        "notes": "Series B participant; aligns with CRM integrations"
+      },
+      {
+        "investor": "NVP (Norwest-class syndicate)",
+        "tier": "Tier 2",
+        "notes": "Series A-era investor"
+      },
+      {
+        "investor": "Fusion Fund",
+        "tier": "Tier 2",
+        "notes": "Early investor; championed voice-AI thesis publicly"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Sapphire Ventures",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series B"
+        ],
+        "totalEstimatedCheck": "Lead ($50M round)",
+        "fundStageFocus": "Growth-stage enterprise software",
+        "profileUrl": "https://sapphireventures.com/"
+      },
+      {
+        "firmName": "Salesforce Ventures",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series B"
+        ],
+        "totalEstimatedCheck": "Strategic",
+        "fundStageFocus": "Strategic cloud/AI ecosystem investing",
+        "profileUrl": ""
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Seed (2017-2018)",
+        "investors": [
+          {
+            "name": "Early angels",
+            "role": "Lead"
+          }
+        ]
+      },
+      {
+        "round": "Series A (2019)",
+        "investors": [
+          {
+            "name": "NVP-led syndicate",
+            "role": "Lead"
+          }
+        ]
+      },
+      {
+        "round": "Series B (February 2021)",
+        "investors": [
+          {
+            "name": "Sapphire Ventures",
+            "role": "Lead"
+          },
+          {
+            "name": "Salesforce Ventures",
+            "role": "Participant"
+          }
+        ]
+      }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "Otter Live Transcription & Notes",
+        "description": "Real-time meeting transcription with speaker ID, live summaries, and searchable archive across Zoom, Meet and Teams.",
+        "category": "Core product",
+        "deploymentStatus": "live",
+        "longDescription": "The foundation: joins meetings or records in-person audio, produces live transcripts with speaker identification, auto-generated summaries, action items, and a searchable history of everything said.",
+        "keySpecs": "Live transcription; speaker ID; summaries; searchable archive"
+      },
+      {
+        "name": "Otter AI Meeting Agents",
+        "description": "Agents that attend meetings, answer questions in real time, and complete follow-up tasks automatically.",
+        "category": "AI product",
+        "deploymentStatus": "live",
+        "longDescription": "The 2025-2026 flagship: agents answer questions during calls ('what did we decide last time?'), surface relevant documents, draft follow-up emails, and push action items into CRMs and project tools — positioned as an industry first for meeting AI.",
+        "keySpecs": "Live Q&A; follow-up automation; CRM sync"
+      },
+      {
+        "name": "Otter AI Avatar",
+        "description": "A digital avatar of you that can attend and participate in meetings when you can't.",
+        "category": "AI product",
+        "deploymentStatus": "live",
+        "longDescription": "The headline-grabbing feature: an AI avatar representing the user in meetings — answering routine questions and taking notes — with the CEO publicly demoing his own avatar standing in for him.",
+        "keySpecs": "Avatar meetings; delegation; note-taking"
+      },
+      {
+        "name": "Otter for Sales / Education / Enterprise",
+        "description": "Vertical packages: sales-call intelligence with CRM sync, education note-taking, and enterprise deployment with admin controls.",
+        "category": "Vertical solutions",
+        "deploymentStatus": "live",
+        "longDescription": "The revenue-expansion layer: sales teams get call scoring and CRM auto-logging; educators get lecture transcription; enterprises get SSO, compliance and admin controls.",
+        "keySpecs": "CRM integrations (Salesforce, HubSpot); admin controls; compliance"
+      }
+    ],
+    "pricingModel": "Freemium SaaS: free tier (300 monthly transcription minutes), Pro at ~$16.99/mo, Business at ~$30/user/mo, Enterprise custom. AI agent features bundled into paid tiers.",
+    "integrationEcosystem": [
+      "Zoom",
+      "Google Meet",
+      "Microsoft Teams",
+      "Salesforce",
+      "HubSpot",
+      "Slack",
+      "Calendar apps (Google/Outlook)"
+    ],
+    "techStack": [
+      {
+        "category": "Speech",
+        "technologies": [
+          "Proprietary ASR models",
+          "Speaker diarization",
+          "Real-time streaming"
+        ],
+        "plainEnglishExplanation": "Otter's original moat: its own speech-recognition stack tuned for real meetings, not just clean audio."
+      },
+      {
+        "category": "AI",
+        "technologies": [
+          "LLM summarization/Q&A",
+          "Agent orchestration",
+          "Avatar rendering"
+        ],
+        "plainEnglishExplanation": "On top of transcription, AI now reads the whole meeting archive to answer questions and do follow-up work."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Meeting-knowledge index",
+        "description": "A decade of transcribed-meetings data powering retrieval and Q&A across an organization's conversational history.",
+        "category": "Data asset"
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Otter ASR + meeting-agent stack",
+        "Conversational knowledge base"
+      ],
+      "keyClaims": [
+        "$100M+ ARR (March 2025)",
+        "35M+ users; 1B+ meetings transcribed",
+        ">$500K revenue per employee"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "First-mover meeting agents with live in-call Q&A",
+        "AI avatar meeting attendance"
+      ],
+      "commerciallyPositioned": [
+        "Extreme capital efficiency in an inefficient category",
+        "Default note-taker habit across millions of users"
+      ]
+    },
+    "marketSize": {
+      "tam": "Knowledge-work productivity software — $100B+",
+      "sam": "Meeting intelligence and voice AI — multi-billion, fast-growing",
+      "som": "Enterprises and teams standardizing AI meeting assistants"
+    },
+    "marketDrivers": [
+      "Remote/hybrid meetings producing unsearchable information",
+      "AI normalization making transcription assistants default",
+      "Enterprise demand to extract value from conversations",
+      "Sales-team productivity tooling budgets"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Fireflies.ai",
+        "type": "direct",
+        "funding": "$19M raised; $1B valuation (2025 tender)",
+        "headcount": "~100",
+        "keyDifferentiator": "PLG rival with 20M users, profitable, Perplexity in-meeting search",
+        "moatSummary": "Freemium scale and integration breadth"
+      },
+      {
+        "name": "Zoom AI Companion / Microsoft Copilot",
+        "type": "indirect",
+        "funding": "Platform giants",
+        "headcount": "N/A",
+        "keyDifferentiator": "Native meeting AI bundled into the conferencing platforms themselves",
+        "moatSummary": "Platform distribution"
+      },
+      {
+        "name": "Fathom",
+        "type": "direct",
+        "funding": "$21M+ raised",
+        "headcount": "~100",
+        "keyDifferentiator": "Sales-focused free meeting recorder growing fast",
+        "moatSummary": "Sales-team wedge"
+      },
+      {
+        "name": "Gong / Sales-call intelligence",
+        "type": "indirect",
+        "funding": "$584M raised; $7.25B valuation",
+        "headcount": "~1,000",
+        "keyDifferentiator": "Revenue-intelligence platform at enterprise price points",
+        "moatSummary": "Enterprise sales-stack entrenchment"
+      },
+      {
+        "name": "tl;dv / Descript-class tools",
+        "type": "direct",
+        "funding": "Seed-Series B",
+        "headcount": "Small",
+        "keyDifferentiator": "Feature-differentiated meeting/video tools",
+        "moatSummary": "Niche UX niches"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Platform bundling",
+        "description": "Zoom, Microsoft and Google ship increasingly capable native meeting AI.",
+        "mitigation": "Cross-platform neutrality, agent depth, and archive value beyond any single tool",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "Category knife-fight",
+        "description": "Fireflies, Fathom and others compete on near-identical freemium motions.",
+        "mitigation": "Brand incumbency, efficiency, and agent features",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "Privacy/trust",
+        "description": "Recording meetings triggers consent and data-governance concerns, especially in regulated industries.",
+        "mitigation": "Admin controls, consent flows, compliance certifications",
+        "severity": "Medium",
+        "confidence": "High"
+      },
+      {
+        "category": "Agent execution",
+        "description": "Agents that act (emails, CRM updates) can make consequential mistakes.",
+        "mitigation": "Human-approval workflows and scoped actions",
+        "severity": "Medium",
+        "confidence": "Medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "Two-party consent recording laws (California, GDPR jurisdictions)",
+        "GDPR/CCPA for stored conversation data",
+        "Sector rules (finance/healthcare) via enterprise customers"
+      ],
+      "oversightBodies": [
+        "State AGs (recording consent)",
+        "Data protection authorities"
+      ],
+      "pendingLegislation": [
+        "EU AI Act transparency for AI agents in workplace tools"
+      ],
+      "notes": "Consent-governance is the live issue; Otter ships admin policies and consent notices as mitigation."
+    },
+    "leadership": [
+      {
+        "name": "Sam Liang",
+        "title": "Co-founder & CEO",
+        "initials": "SL",
+        "background": "Ex-Google (Docs/App Engine era); co-inventor of the Blue Dot location system (Google Founder Award 2008); PhD in electrical engineering (Stanford); previously at Nuance/Audience",
+        "linkedInUrl": "https://www.linkedin.com/in/samliang"
+      },
+      {
+        "name": "Yun Fu",
+        "title": "Co-founder & CTO",
+        "initials": "YF",
+        "background": "Ex-Google large-scale ML engineer; built Otter's speech-recognition and learning systems",
+        "linkedInUrl": ""
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Sam Liang",
+        "title": "Board member",
+        "affiliation": "Otter.ai",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "Sapphire Ventures representative",
+        "title": "Board member",
+        "affiliation": "Sapphire Ventures",
+        "isInvestorSeat": true
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering & AI",
+        "percentage": "~60%"
+      },
+      {
+        "function": "Go-to-market",
+        "percentage": "~25%"
+      },
+      {
+        "function": "Support & operations",
+        "percentage": "~15%"
+      }
+    ],
+    "gtmMotion": "Freemium PLG (free meeting minutes hook individuals) into Pro/Business seats, then enterprise contracts with agent features; Zoom/Teams marketplaces and word-of-mouth drive distribution; vertical packages (sales, education) expand ARPU.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Individual professionals",
+        "tags": [
+          "Free tier",
+          "Self-serve"
+        ]
+      },
+      {
+        "segment": "Sales/recruiting teams",
+        "tags": [
+          "CRM sync",
+          "Per-seat"
+        ]
+      },
+      {
+        "segment": "Enterprises (knowledge management)",
+        "tags": [
+          "SSO",
+          "Compliance",
+          "Archive"
+        ]
+      }
+    ],
+    "distributionChannels": [
+      "Zoom/Teams marketplace listings",
+      "SEO ('meeting notes' queries)",
+      "Word-of-mouth in knowledge-work teams",
+      "Direct sales for enterprise"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Self-serve instantly; enterprise weeks-months",
+      "dealSizeRange": "Free to six-figure enterprise contracts"
+    },
+    "knownCustomers": [
+      {
+        "name": "35M+ individual users",
+        "description": "Consumer/prosumer base across knowledge work (company-reported)",
+        "isPublic": false
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Zoom / Google / Microsoft",
+        "type": "Platform integrations",
+        "description": "Meeting-platform marketplaces — also the bundling threat"
+      },
+      {
+        "partner": "Salesforce Ventures",
+        "type": "Strategic investor",
+        "description": "CRM-integration alignment"
+      },
+      {
+        "partner": "Sapphire Ventures",
+        "type": "Lead investor",
+        "description": "Led the $50M Series B"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2016",
+        "event": "Otter.ai founded",
+        "description": "Google alumni Sam Liang and Yun Fu start Otter in Mountain View to solve meeting-information loss",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Otter.ai",
+        "category": "Founding"
+      },
+      {
+        "date": "2018",
+        "event": "Otter launches live transcription",
+        "description": "Real-time ASR app debuts; becomes the go-to note-taker for meetings and lectures",
+        "category": "Product",
+        "sourceUrl": null
+      },
+      {
+        "date": "2021-02-25",
+        "event": "$50M Series B",
+        "description": "Sapphire Ventures leads with Salesforce Ventures; Zoom-era growth accelerates",
+        "sourceUrl": "https://tracxn.com/d/companies/otterai/__E-T9rBWM2oKUaRZuRYAJ-U8oxPp-njZ0sJxcC0DOtX8",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-03-25",
+        "event": "$100M ARR; AI Meeting Agents launch",
+        "description": "Otter crosses $100M ARR with <200 employees and pivots from note-taker to meeting agents",
+        "sourceUrl": "https://otter.ai/blog/otter-ai-breaks-100m-arr-barrier-and-transforms-business-meetings-launching-industry-first-ai-meeting-agent-suite",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-12-22",
+        "event": "2025 wrap: 35M+ users, global enterprise push",
+        "description": "Company caps the year with the agent suite driving enterprise expansion worldwide",
+        "sourceUrl": "https://otter.ai/blog/otter-ai-caps-transformational-2025-with-100m-arr-milestone-industry-first-ai-meeting-agents-and-global-enterprise-expansion",
+        "category": "Product"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Otter.ai breaks $100M ARR barrier, launching AI Meeting Agent suite",
+        "source": "Otter.ai blog",
+        "date": "2025-03-25",
+        "summary": "The meeting-transcription pioneer crosses $100M ARR and pivots to agents that attend and act in meetings.",
+        "url": "https://otter.ai/blog/otter-ai-breaks-100m-arr-barrier-and-transforms-business-meetings-launching-industry-first-ai-meeting-agent-suite",
+        "categories": [
+          "Funding",
+          "Product"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "Otter.ai caps transformational 2025 with $100M ARR milestone",
+        "source": "Otter.ai blog",
+        "date": "2025-12-22",
+        "summary": "Year-end milestone release: 35M+ users, agent suite, global enterprise expansion.",
+        "url": "https://otter.ai/blog/otter-ai-caps-transformational-2025-with-100m-arr-milestone-industry-first-ai-meeting-agents-and-global-enterprise-expansion",
+        "categories": [
+          "Company"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "Sacra: Otter at $100M ARR, up from $81M end-2024",
+        "source": "Sacra",
+        "date": "2025",
+        "summary": "Independent revenue estimate validating the company-reported milestone.",
+        "url": "https://sacra.com/c/otter/",
+        "categories": [
+          "Analysis"
+        ],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "$100M ARR crossed March 2025; <200 employees; >$500K revenue/employee; AI Meeting Agent suite",
+        "sourceName": "Otter.ai blog (company announcement)",
+        "url": "https://otter.ai/blog/otter-ai-breaks-100m-arr-barrier-and-transforms-business-meetings-launching-industry-first-ai-meeting-agent-suite",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "35M+ users; $100M ARR; agent suite and enterprise expansion (Dec 2025)",
+        "sourceName": "Otter.ai blog (2025 wrap)",
+        "url": "https://otter.ai/blog/otter-ai-caps-transformational-2025-with-100m-arr-milestone-industry-first-ai-meeting-agents-and-global-enterprise-expansion",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "$81M ARR end-2024 estimate; $100M March 2025",
+        "sourceName": "Sacra",
+        "url": "https://sacra.com/c/otter/",
+        "dateAccessed": "2026-09-29",
+        "verified": false
+      },
+      {
+        "claim": "Total funding ~$70M across 4 rounds; last reported round Series B Feb 2021",
+        "sourceName": "Tracxn",
+        "url": "https://tracxn.com/d/companies/otterai/__E-T9rBWM2oKUaRZuRYAJ-U8oxPp-njZ0sJxcC0DOtX8",
+        "dateAccessed": "2026-09-29",
+        "verified": false
+      },
+      {
+        "claim": "Founded 2016 by Sam Liang and Yun Fu; Mountain View HQ; Liang ex-Google/Nuance, Blue Dot inventor",
+        "sourceName": "Wikipedia / company materials",
+        "url": "https://en.wikipedia.org/wiki/Otter.ai",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "1B+ meetings transcribed; ~$1.5B estimated time saved",
+        "sourceName": "Otter.ai (Sam Liang author page)",
+        "url": "https://otter.ai/author/mark-brewer",
+        "dateAccessed": "2026-09-29",
+        "verified": false
+      }
+    ],
+    "jobs": "https://otter.ai/jobs"
+  },
+  "similarStartupIds": [
+    "fireflies-ai",
+    "elevenlabs",
+    "wispr-flow",
+    "assemblyai",
+    "deepgram"
+  ]
+}

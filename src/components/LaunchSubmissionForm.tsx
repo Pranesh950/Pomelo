@@ -402,14 +402,13 @@ export default function LaunchSubmissionForm({ currentUser, onClose, onSignIn, o
   // After a failed verification, guide the submitter to the actual fix: the
   // badge must live in the index.html the server sends first — raw HTML, not
   // only what renders after JavaScript runs. For failures caused by an
-  // unreachable site, an invalid URL or a low Domain Rating the embed is not
+  // unreachable site, an invalid URL or a failed DR lookup the embed is not
   // the problem, so we only show the walkthrough when the badge is missing or
   // the failure reason is unknown (e.g. a platform/network error).
   const showEmbedHelp = !verified && !!verificationMessage
     && verificationCode !== "INVALID_URL"
     && verificationCode !== "SITE_UNREACHABLE"
-    && verificationCode !== "DR_UNAVAILABLE"
-    && verificationCode !== "DR_ZERO";
+    && verificationCode !== "DR_UNAVAILABLE";
 
   // Form-level submit: on steps 0-2 Enter advances the wizard (same gate as the
   // Next button); only on the last step does it actually POST the launch.

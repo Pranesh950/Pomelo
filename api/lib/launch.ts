@@ -567,10 +567,6 @@ export async function handleVerifyLaunch(req: any, res: any): Promise<void> {
       res.status(502).json({ verified: false, code: "DR_UNAVAILABLE", message: "We could not look up your domain rating right now. Please try again in a few minutes." });
       return;
     }
-    if (domainRating === 0) {
-      res.status(422).json({ verified: false, code: "DR_ZERO", message: "Your website has a Domain Rating (DR) of 0. A Domain Rating above 0 is required before you can launch." });
-      return;
-    }
     res.json({ verified: true, code: "OK", verifiedUrl: page.finalUrl, badgeUrl: LAUNCH_BADGE_URL, domainRating });
   } catch (error: any) {
     res.status(422).json({ verified: false, code: "UNKNOWN", message: error.message || "Verification failed. Please try again." });
@@ -624,10 +620,6 @@ export async function handleSubmitLaunch(req: any, res: any): Promise<void> {
     const domainRating = await getAhrefsDomainRating(websiteUrl);
     if (domainRating === null) {
       res.status(502).json({ error: "We could not verify your domain authority right now. Please try again in a few minutes." });
-      return;
-    }
-    if (domainRating === 0) {
-      res.status(422).json({ error: "Your website has a Domain Rating (DR) of 0. A Domain Rating above 0 is required before you can launch." });
       return;
     }
     const safetyIssue = findLaunchSafetyIssue([name, category, tagline, about, effectiveLongDescription, problem, marketingToolCategory, page.text]);

@@ -1,0 +1,629 @@
+{
+  "id": "fireflies-ai",
+  "name": "Fireflies.ai",
+  "industry": "AI Productivity / Meeting Intelligence",
+  "schemaVersion": 1,
+  "tagline": "The AI teammate for meetings — profitable, 20M users, $1B valuation on just $19M raised",
+  "elevatorPitch": "Fireflies.ai is the AI notetaker used by people at 75% of the Fortune 500: it joins meetings on Zoom, Meet and Teams, transcribes and summarizes them, and — since June 2025 — answers live questions with Perplexity web search built in ('Hey Fireflies, what did we decide?'). Founded in 2016 by Krish Ramineni and Sam Udotong (both ex-PayPal product/engineering), it raised just $19M, has been profitable since 2023, grew users 8x in 18 months to 20M+ people across 500K+ organizations, and reached a $1B+ valuation in June 2025 via its first tender offer — no primary round needed.",
+  "logoEmoji": "🪰",
+  "websiteUrl": "https://fireflies.ai",
+  "foundedYear": "2016",
+  "location": "San Francisco, CA, United States (remote-first, 20+ countries)",
+  "founders": [
+    "Krish Ramineni",
+    "Sam Udotong"
+  ],
+  "lastUpdated": "2026-09-29T00:00:00.000Z",
+  "profileQuality": 0.9,
+  "profile": {
+    "header": {
+      "logo": "🪰",
+      "name": "Fireflies.ai",
+      "tagline": "The AI teammate for meetings — profitable at $1B on $19M raised",
+      "foundedYear": "2016",
+      "hq": "San Francisco, CA (remote-first across 20+ countries)",
+      "employeeCount": "~100",
+      "website": "https://fireflies.ai",
+      "stage": "Private; $1B+ valuation (June 2025 tender offer); profitable since 2023"
+    },
+    "theTake": "Fireflies is the counter-narrative to AI-raise mania: a meeting-intelligence company that hit a $1B+ valuation having raised only $19M, profitable since 2023, with zero primary funding since 2021. Its June 2025 milestone was a tender offer — liquidity for early employees, not a round — accompanied by numbers that made the case: 20M+ users, 500,000+ organizations, engineers at 75% of the Fortune 500, 8x user growth in 18 months, and 2B+ meeting minutes processed.\n\nThe founders' path explains the discipline. Krish Ramineni was a two-time Microsoft Build speaker and PayPal product lead; Sam Udotong an PayPal engineer. They built Fireflies as the notetaker that would sit in every meeting, and grew it bottom-up through the Zoom era while bigger-funded rivals burned. The company's public framing is deliberately contrarian: 'building an AI company differently from the conventional raise-big-burn-fast playbook.'\n\nThe product has kept pace with the market. The June 2025 release, 'Talk to Fireflies,' turned the notetaker into an in-meeting agent: ask it anything by voice or '/ff' in 60+ languages, with Perplexity's web search integrated — a first-of-its-kind partnership — plus a year of Perplexity Pro bundled for customers. Roadmap: AI voice agents that attend meetings entirely on your behalf, and search across your whole meeting history. The risks are platform bundling (Zoom and Microsoft ship native AI) and the freemium knife-fight with Otter and Fathom — but a profitable, half-billion-user-minutes-per-day incumbent with a $1B paper valuation and almost no dilution is the rare AI company nobody can call overfunded.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "2016 by Krish Ramineni and Sam Udotong (ex-PayPal)",
+        "verified": true
+      },
+      {
+        "label": "Valuation",
+        "value": "$1B+ (June 2025, first tender offer — no primary round)",
+        "verified": true
+      },
+      {
+        "label": "Total raised",
+        "value": "$19M ($5M seed 2019 + $14M Series A 2021, Khosla-led)",
+        "verified": true
+      },
+      {
+        "label": "Scale",
+        "value": "20M+ users; 500,000+ organizations; 75% of Fortune 500 use it",
+        "verified": true
+      },
+      {
+        "label": "Profitability",
+        "value": "Profitable since 2023; 8x user growth in 18 months",
+        "verified": true
+      },
+      {
+        "label": "Flagship feature",
+        "value": "'Talk to Fireflies' with Perplexity in-meeting search (June 2025)",
+        "verified": true
+      }
+    ],
+    "about": "Fireflies.ai is an AI meeting assistant: it joins calls on Zoom, Google Meet, Microsoft Teams and Webex, transcribes with speaker identification, generates smart summaries and action items, and syncs them into CRMs and collaboration tools. Its search turns every conversation into a queryable knowledge base, and conversation-intelligence analytics surface talk-time, sentiment and topics.\n\nThe company was founded in 2016 by Krish Ramineni (CEO) and Sam Udotong, who met building products at PayPal. Ramineni — a two-time Microsoft Build speaker and YC-era product person — had watched sales and customer teams lose the content of every call; Udotong built the engineering. Fireflies launched as a bot that auto-joined meetings, grew through the Zoom explosion, and leaned into product-led growth while competitors chased enterprise sales motions.\n\nThe financial arc is the story: a $5M seed (Canaan, 2019) and a $14M Series A (Khosla Ventures, 2021) — $19M total — followed by profitability from 2023 and triple-digit growth with no further primary rounds. In June 2025 the company announced a $1B+ valuation via its first tender offer, giving early employees liquidity, alongside a strategic partnership with Perplexity that put real-time web search inside meetings ('Hey Fireflies' / '/ff', 60+ languages, free for all users).\n\nFireflies serves 20M+ people across 500K+ organizations, has processed over 2 billion meeting minutes, and claims users at 75% of the Fortune 500. It remains remote-first with ~100 employees across 20+ countries — among the highest revenue-per-employee profiles in AI — and says it never trains its models on customer meeting data.",
+    "latestSignal": [
+      {
+        "headline": "Fireflies reaches $1B valuation, partners with Perplexity",
+        "abstract": "First tender offer values the company at $1B+ while profitable since 2023; 'Talk to Fireflies' launches with Perplexity web search in meetings, free for all users on Zoom, Meet and Teams.",
+        "publisher": "Fireflies.ai blog",
+        "date": "2025-06-12",
+        "url": "https://fireflies.ai/blog/fireflies-1-billion-valuation"
+      },
+      {
+        "headline": "20M users, 500K organizations, 2B+ meeting minutes",
+        "abstract": "Company milestones at the time of the tender announcement: 8x user growth over 18 months, users at 75% of the Fortune 500, and a 100-person remote-first team.",
+        "publisher": "Fireflies.ai blog",
+        "date": "2025-06-12",
+        "url": "https://fireflies.ai/blog/fireflies-1-billion-valuation"
+      },
+      {
+        "headline": "How being 'too early' to AI paid off",
+        "abstract": "Founder interviews on the PLG playbook and pre-LLM-years building that made Fireflies the incumbent when AI meeting tools exploded.",
+        "publisher": "YouTube founder interviews / LinkedIn",
+        "date": "2025",
+        "url": "https://www.youtube.com/watch?v=aGZ5FvttU7w"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2019-10-29",
+        "roundType": "Seed",
+        "amount": "$5M",
+        "leadInvestors": "Canaan Partners",
+        "valuationAtRound": null,
+        "sourceUrl": "https://fireflies.ai/blog/fireflies-ai-raises-5-million-round"
+      },
+      {
+        "date": "2021-05-24",
+        "roundType": "Series A",
+        "amount": "$14M",
+        "leadInvestors": "Khosla Ventures",
+        "valuationAtRound": null,
+        "sourceUrl": "https://voicebot.ai/2021/05/24/ai-meeting-transcription-startup-fireflies-ai-raises-14m/"
+      },
+      {
+        "date": "2025-06-12",
+        "roundType": "Tender offer (secondary)",
+        "amount": "Undisclosed (at $1B+ valuation)",
+        "leadInvestors": "Secondary buyers; no new primary investor",
+        "valuationAtRound": "$1B+",
+        "sourceUrl": "https://fireflies.ai/blog/fireflies-1-billion-valuation"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Tender offer",
+        "valuation": "$1B+",
+        "date": "2025-06"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Not disclosed; profitable at SaaS scale",
+      "ltvCac": "Not disclosed; PLG-driven efficiency",
+      "paybackPeriod": "Not disclosed",
+      "arr": "Not disclosed; ~$10.9M est. 2024 ARR (Latka) with triple-digit growth claims into 2025"
+    },
+    "revenueStatus": {
+      "text": "Fireflies does not publish revenue. Company statements: profitable since 2023, triple-digit YoY growth, and no primary capital raised since 2021 ($19M total). GetLatka estimated ~$10.9M ARR in 2024 (last public estimate before the 2025 milestone announcements); the 2025 $1B+ valuation came via tender offer rather than a priced round.",
+      "sourced": true,
+      "source": "https://fireflies.ai/blog/fireflies-1-billion-valuation"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Khosla Ventures",
+        "tier": "Tier 1 — lead",
+        "notes": "Led the $14M Series A (2021)"
+      },
+      {
+        "investor": "Canaan Partners",
+        "tier": "Tier 1 — lead",
+        "notes": "Led the $5M seed (2019)"
+      },
+      {
+        "investor": "Secondary buyers (tender)",
+        "tier": "Tier 2",
+        "notes": "June 2025 tender at $1B+ provided employee liquidity"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Khosla Ventures",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series A"
+        ],
+        "totalEstimatedCheck": "Lead ($14M)",
+        "fundStageFocus": "Early-stage conviction bets",
+        "profileUrl": "https://www.khoslaventures.com/"
+      },
+      {
+        "firmName": "Canaan Partners",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Seed"
+        ],
+        "totalEstimatedCheck": "Lead ($5M)",
+        "fundStageFocus": "Early-stage venture",
+        "profileUrl": "https://www.canaan.com/"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Seed (October 2019)",
+        "investors": [
+          {
+            "name": "Canaan Partners",
+            "role": "Lead"
+          }
+        ]
+      },
+      {
+        "round": "Series A (May 2021)",
+        "investors": [
+          {
+            "name": "Khosla Ventures",
+            "role": "Lead"
+          }
+        ]
+      },
+      {
+        "round": "Tender offer (June 2025)",
+        "investors": [
+          {
+            "name": "Secondary buyers",
+            "role": "Liquidity event"
+          }
+        ]
+      }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "Fireflies Notetaker",
+        "description": "AI bot that joins meetings on Zoom, Meet, Teams and Webex to transcribe, summarize and extract action items.",
+        "category": "Core product",
+        "deploymentStatus": "live",
+        "longDescription": "The foundation: auto-join or manual capture, speaker-ID transcripts, smart summaries, action items, and sync into Salesforce, HubSpot, Slack, Notion and more. 2B+ meeting minutes processed.",
+        "keySpecs": "Multi-platform bots; summaries; CRM sync; 60+ languages"
+      },
+      {
+        "name": "Talk to Fireflies",
+        "description": "In-meeting AI agent: ask questions by voice ('Hey Fireflies') or chat ('/ff') with live answers powered by Perplexity web search.",
+        "category": "AI product",
+        "deploymentStatus": "live",
+        "longDescription": "Launched June 2025 in a first-of-its-kind Perplexity partnership: real-time web search inside meetings, available free to all users — late joiners can ask what's been decided, teams can pull market data mid-call. Bundled cross-offers give Fireflies customers Perplexity Pro and vice versa.",
+        "keySpecs": "Voice + chat queries; Perplexity integration; 60+ languages; free tier",
+        "differentiators": "First notetaker with live web-search answering inside meetings"
+      },
+      {
+        "name": "Fireflies Knowledge Base & Search",
+        "description": "Searchable archive of every meeting with semantic search across conversations, topics and decisions.",
+        "category": "Knowledge management",
+        "deploymentStatus": "live",
+        "longDescription": "The retention layer: every transcript becomes queryable company memory. Roadmap includes search across the entire meeting database and AI voice agents that attend meetings on your behalf.",
+        "keySpecs": "Semantic search; topic trackers; conversation analytics"
+      },
+      {
+        "name": "Fireflies Enterprise",
+        "description": "Enterprise deployment with private storage, admin controls, compliance and a guarantee that customer data never trains AI models.",
+        "category": "Enterprise",
+        "deploymentStatus": "live",
+        "longDescription": "The up-market package: SSO, role-based access, private storage options, retention policies — the governance layer Fortune 500 buyers require.",
+        "keySpecs": "Private storage; no-training guarantee; admin/audit controls"
+      }
+    ],
+    "pricingModel": "Freemium SaaS: Free tier; Pro (~$10-18/mo); Business (~$19-29/user/mo); Enterprise custom. The Perplexity partnership adds bundled cross-promotions rather than new pricing.",
+    "integrationEcosystem": [
+      "Zoom",
+      "Google Meet",
+      "Microsoft Teams",
+      "Webex",
+      "Salesforce",
+      "HubSpot",
+      "Slack",
+      "Notion",
+      "Asana",
+      "Zapier"
+    ],
+    "techStack": [
+      {
+        "category": "Speech & AI",
+        "technologies": [
+          "Proprietary + frontier ASR",
+          "LLM summaries/Q&A",
+          "Perplexity search API"
+        ],
+        "plainEnglishExplanation": "Fireflies transcribes with its own tuned stack and uses frontier LLMs for summaries and answers, with Perplexity powering live web search in meetings."
+      },
+      {
+        "category": "Platform",
+        "technologies": [
+          "Meeting-bot orchestration",
+          "CRM/collab integrations",
+          "Enterprise privacy layer"
+        ],
+        "plainEnglishExplanation": "Bots join and record across every major platform, and the enterprise layer keeps data private and compliant."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Meeting-intelligence corpus",
+        "description": "2B+ meeting minutes of conversation data powering summaries, search and analytics.",
+        "category": "Data asset"
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Fireflies notetaker platform",
+        "In-meeting agent + Perplexity integration"
+      ],
+      "keyClaims": [
+        "$1B+ valuation via tender (June 2025)",
+        "20M+ users; 500K+ organizations; 75% of Fortune 500",
+        "Profitable since 2023 on $19M total raised"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "First live web-search-in-meetings agent (Perplexity partnership)",
+        "Voice-interactive notetaker across all major platforms"
+      ],
+      "commerciallyPositioned": [
+        "Profitable $1B company on $19M raised — capital-efficiency outlier",
+        "PLG distribution across 500K organizations"
+      ]
+    },
+    "marketSize": {
+      "tam": "Knowledge-work productivity + voice AI — $100B+",
+      "sam": "Meeting intelligence — multi-billion, rapidly growing",
+      "som": "Teams and enterprises standardizing AI notetakers and meeting agents"
+    },
+    "marketDrivers": [
+      "Hybrid meetings generating unsearchable knowledge",
+      "AI assistants becoming default work infrastructure",
+      "Sales/customer-team automation budgets",
+      "Enterprise demand for conversation intelligence"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Otter.ai",
+        "type": "direct",
+        "funding": "$70M raised; $100M ARR",
+        "headcount": "<200",
+        "keyDifferentiator": "Category incumbent with meeting agents and avatars",
+        "moatSummary": "Brand, scale and decade of training data"
+      },
+      {
+        "name": "Fathom",
+        "type": "direct",
+        "funding": "$21M+ raised",
+        "headcount": "~100",
+        "keyDifferentiator": "Free-first sales-focused notetaker",
+        "moatSummary": "Sales-team wedge and fast PLG growth"
+      },
+      {
+        "name": "Zoom AI Companion / Microsoft Copilot / Gemini in Meet",
+        "type": "indirect",
+        "funding": "Platform giants",
+        "headcount": "N/A",
+        "keyDifferentiator": "Native meeting AI bundled with the conferencing products",
+        "moatSummary": "Distribution inside the platforms Fireflies plugs into"
+      },
+      {
+        "name": "Gong / Chorus-class revenue intelligence",
+        "type": "indirect",
+        "funding": "$584M+ raised",
+        "headcount": "~1,000",
+        "keyDifferentiator": "Enterprise sales-intelligence depth at premium prices",
+        "moatSummary": "Enterprise entrenchment"
+      },
+      {
+        "name": "tl;dv, Supernormal, Avoma",
+        "type": "direct",
+        "funding": "Seed-Series B",
+        "headcount": "Small",
+        "keyDifferentiator": "Feature-niche meeting tools",
+        "moatSummary": "Niche focus"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Platform bundling",
+        "description": "Zoom, Microsoft and Google continue shipping native AI meeting features.",
+        "mitigation": "Cross-platform neutrality, agent capabilities, and archive lock-in",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "Freemium economics",
+        "description": "Free-tier meeting AI is expensive to serve; conversion must carry costs.",
+        "mitigation": "Profitable since 2023; enterprise upsell; efficient infra",
+        "severity": "Medium",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Privacy consent",
+        "description": "Auto-joining meetings raises recording-consent and data-governance issues.",
+        "mitigation": "Admin controls, consent flows, no-training guarantee",
+        "severity": "Medium",
+        "confidence": "High"
+      },
+      {
+        "category": "Dependence on partners",
+        "description": "The Perplexity feature is a differentiator built on a partner's API.",
+        "mitigation": "Multi-provider strategy; the relationship is bidirectional (cross-bundled offers)",
+        "severity": "Low",
+        "confidence": "Medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "Two-party consent recording statutes (US states)",
+        "GDPR/CCPA for conversation data",
+        "Sector compliance (finance/healthcare) via enterprise deployments"
+      ],
+      "oversightBodies": [
+        "State AGs; data protection authorities"
+      ],
+      "pendingLegislation": [
+        "EU AI Act workplace-AI transparency duties"
+      ],
+      "notes": "Recording consent is the industry's shared regulatory surface; enterprise admin controls and consent flows are the standard mitigations."
+    },
+    "leadership": [
+      {
+        "name": "Krish Ramineni",
+        "title": "Co-founder & CEO",
+        "initials": "KR",
+        "background": "Ex-PayPal product lead; two-time Microsoft Build speaker; founded Fireflies in 2016; public champion of the profitable, low-raise AI playbook",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Sam Udotong",
+        "title": "Co-founder & CTO",
+        "initials": "SU",
+        "background": "Ex-PayPal engineer; built Fireflies' core voice-AI platform",
+        "linkedInUrl": ""
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Krish Ramineni",
+        "title": "Board member",
+        "affiliation": "Fireflies.ai",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "Khosla Ventures representative",
+        "title": "Board member",
+        "affiliation": "Khosla Ventures",
+        "isInvestorSeat": true
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering & AI",
+        "percentage": "~60%"
+      },
+      {
+        "function": "Growth & support",
+        "percentage": "~25%"
+      },
+      {
+        "function": "Operations & G&A",
+        "percentage": "~15%"
+      }
+    ],
+    "gtmMotion": "Product-led growth: free notetaker hooks individuals and teams, bots spread through meeting invites, teams convert to paid for summaries/CRM/analytics, enterprises buy governance. 'Fireflies invites you' virality was the original distribution engine.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Sales and customer-facing teams",
+        "tags": [
+          "CRM sync",
+          "Per-seat"
+        ]
+      },
+      {
+        "segment": "Knowledge teams and agencies",
+        "tags": [
+          "Self-serve"
+        ]
+      },
+      {
+        "segment": "Enterprises (compliance + scale)",
+        "tags": [
+          "Private storage",
+          "SSO"
+        ]
+      }
+    ],
+    "distributionChannels": [
+      "Meeting-bot virality (invited to calls)",
+      "App marketplaces (Zoom/Teams/HubSpot/Salesforce)",
+      "SEO on meeting-transcription queries",
+      "Founder-led content and podcasts"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Self-serve instantly; enterprise weeks",
+      "dealSizeRange": "Free to enterprise contracts"
+    },
+    "knownCustomers": [
+      {
+        "name": "Users at 75% of the Fortune 500",
+        "description": "Company-reported adoption stat (June 2025)",
+        "isPublic": false
+      },
+      {
+        "name": "500,000+ organizations",
+        "description": "Company-reported customer count",
+        "isPublic": false
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Perplexity",
+        "type": "Strategic AI partner",
+        "description": "In-meeting web search integration with cross-bundled subscription offers (June 2025)"
+      },
+      {
+        "partner": "Khosla Ventures / Canaan",
+        "type": "Investors",
+        "description": "Series A and seed leads"
+      },
+      {
+        "partner": "Zoom / Google / Microsoft",
+        "type": "Platform integrations",
+        "description": "Meeting-platform ecosystems — also the bundling threat"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2016",
+        "event": "Fireflies.ai founded",
+        "description": "Krish Ramineni and Sam Udotong start Fireflies after years building products at PayPal",
+        "category": "Founding",
+        "sourceUrl": null
+      },
+      {
+        "date": "2019-10-29",
+        "event": "$5M seed",
+        "description": "Canaan Partners leads the first institutional round",
+        "sourceUrl": "https://fireflies.ai/blog/fireflies-ai-raises-5-million-round",
+        "category": "Funding"
+      },
+      {
+        "date": "2021-05-24",
+        "event": "$14M Series A",
+        "description": "Khosla Ventures leads as the Zoom-era notetaker market explodes",
+        "sourceUrl": "https://voicebot.ai/2021/05/24/ai-meeting-transcription-startup-fireflies-ai-raises-14m/",
+        "category": "Funding"
+      },
+      {
+        "date": "2023",
+        "event": "Profitability",
+        "description": "Company turns profitable and sustains triple-digit growth without new primary capital",
+        "sourceUrl": "https://fireflies.ai/blog/fireflies-1-billion-valuation",
+        "category": "Company"
+      },
+      {
+        "date": "2025-06-12",
+        "event": "$1B+ valuation via tender; Perplexity partnership",
+        "description": "First tender offer marks Fireflies a unicorn; 'Talk to Fireflies' brings live web search into meetings, free for all users",
+        "sourceUrl": "https://fireflies.ai/blog/fireflies-1-billion-valuation",
+        "category": "Funding"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Fireflies reaches $1 billion valuation, partners with Perplexity",
+        "source": "Fireflies.ai blog",
+        "date": "2025-06-12",
+        "summary": "Unicorn milestone via first tender offer while profitable; Talk to Fireflies launches with in-meeting Perplexity search.",
+        "url": "https://fireflies.ai/blog/fireflies-1-billion-valuation",
+        "categories": [
+          "Funding",
+          "Product"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "Fireflies.ai: From near shutdown to $1B+ valuation",
+        "source": "Founder interviews / LinkedIn",
+        "date": "2025-12",
+        "summary": "The $19M-raised, profitable path to a unicorn valuation, told by the founder.",
+        "url": "https://www.linkedin.com/posts/shiva-singh-sangwan-44138688_startups-ai-entrepreneurship-activity-7455615439054823424-NNdy",
+        "categories": [
+          "Company"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "AI Meeting Transcription Startup Fireflies.ai Raises $14M Series A",
+        "source": "Voicebot.ai",
+        "date": "2021-05-24",
+        "summary": "Khosla Ventures leads the Series A into the meeting-transcription category.",
+        "url": "https://voicebot.ai/2021/05/24/ai-meeting-transcription-startup-fireflies-ai-raises-14m/",
+        "categories": [
+          "Funding"
+        ],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "$1B+ valuation via first tender offer; profitable since 2023; 20M users; 500K orgs; 75% of Fortune 500; 8x growth in 18 months; 2B+ minutes; Perplexity partnership; 100 employees across 20+ countries; no primary capital since 2021",
+        "sourceName": "Fireflies.ai blog (company announcement)",
+        "url": "https://fireflies.ai/blog/fireflies-1-billion-valuation",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "$14M Series A led by Khosla Ventures (May 2021)",
+        "sourceName": "Voicebot.ai",
+        "url": "https://voicebot.ai/2021/05/24/ai-meeting-transcription-startup-fireflies-ai-raises-14m/",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "$5M seed led by Canaan Partners (October 2019)",
+        "sourceName": "Fireflies.ai blog",
+        "url": "https://fireflies.ai/blog/fireflies-ai-raises-5-million-round",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "Total funding $19M across 2 rounds",
+        "sourceName": "StartupIntros",
+        "url": "https://startupintros.com/orgs/fireflies-ai",
+        "dateAccessed": "2026-09-29",
+        "verified": false
+      },
+      {
+        "claim": "~$10.9M est. ARR 2024; $1B valuation 2025",
+        "sourceName": "GetLatka",
+        "url": "https://getlatka.com/companies/firefliesai",
+        "dateAccessed": "2026-09-29",
+        "verified": false
+      },
+      {
+        "claim": "Founded by Krish Ramineni (CEO) and Sam Udotong; ex-PayPal origins",
+        "sourceName": "Company materials / coverage",
+        "url": "https://www.instagram.com/p/DK-dtyxMVop/",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      }
+    ],
+    "jobs": "https://fireflies.ai/careers"
+  },
+  "similarStartupIds": [
+    "otter-ai",
+    "perplexity",
+    "assemblyai",
+    "elevenlabs",
+    "wispr-flow"
+  ]
+}

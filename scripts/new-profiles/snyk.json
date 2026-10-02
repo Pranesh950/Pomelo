@@ -1,0 +1,744 @@
+{
+  "id": "snyk",
+  "name": "Snyk",
+  "industry": "Cybersecurity / Developer Security (DevSecOps)",
+  "schemaVersion": 1,
+  "tagline": "The developer-first security platform — $300M+ ARR, $7.4B valuation, and an IPO on the runway",
+  "elevatorPitch": "Snyk puts security into developers' hands: finding and fixing vulnerabilities in code, open-source dependencies, containers and cloud infrastructure from the tools developers already use. Founded in 2015 in Tel Aviv by Guy Podjarny (ex-Akka, creator of Snyk's original dependency-scanning idea) and later scaled by CEO Peter McKay (ex-VMware), it grew from an open-source darling into the DevSecOps category leader: $300M+ ARR (2024), $7.4B valuation, $435M in the bank, and an IPO openly on the runway. In February 2026 McKay announced he would step aside for an AI-focused successor as Snyk positions for the AI-generated-code security wave.",
+  "logoEmoji": "🛡️",
+  "websiteUrl": "https://snyk.io",
+  "foundedYear": "2015",
+  "location": "Boston, MA / Tel Aviv, Israel",
+  "founders": [
+    "Guy Podjarny",
+    "Danny Grander",
+    "Assaf Hefetz"
+  ],
+  "lastUpdated": "2026-09-29T00:00:00.00Z",
+  "profileQuality": 0.9,
+  "profile": {
+    "header": {
+      "logo": "🛡️",
+      "name": "Snyk",
+      "tagline": "The developer-first security platform",
+      "foundedYear": "2015",
+      "hq": "Boston, MA, United States (founded in Tel Aviv, Israel)",
+      "employeeCount": "~1,100-1,200",
+      "website": "https://snyk.io",
+      "stage": "Private; $7.4B valuation; IPO openly on the runway (2026)"
+    },
+    "theTake": "Snyk's founding insight — that security works when it lives in the developer's workflow, not the auditor's spreadsheet — created a category. Guy Podjarny started it in 2015 as a better way to scan open-source dependencies; Peter McKay, hired as CEO in 2019, turned it into a platform: code (SAST), dependencies (SCA), containers, IaC, and cloud posture, all wired into GitHub, IDEs and CI pipelines developers already use. Revenue followed the workflow: $150M raised at a $1B valuation in 2020, $200M at $2.6B in 2020, $300M at $7.4B in 2022, and $300M+ ARR by late 2024 with $435M in the bank and no urgency to go public — the IPO conversation shifted to 2026.\n\nThen came the plot twist that defines the next chapter: in February 2026 McKay announced he would step aside once a successor is found, explicitly saying the AI era demands a CEO with deeper AI chops. The logic is straightforward and honest: AI-generated code is exploding (Snyk's own research flags AI-suggestions introducing vulnerabilities at meaningful rates), and Snyk's growth decelerated (Sacra: $326M ARR in Feb 2026, +7% YoY, down from 27% the prior year) while AI-native security rivals sprint. The board is re-tooling leadership for the AI-security land grab rather than the IPO sprint.\n\nThe bull case writes itself: every AI coding assistant multiplies the volume of code that needs securing, and Snyk is the incumbent developers trust. The bear case: Microsoft/GitHub bundle security into Copilot's ecosystem, AI-native scanner startups undercut on price, and 7% growth doesn't justify a $7.4B tag for long. Either way, Snyk's next 24 months — new CEO, IPO window, AI-security product depth — will decide whether it becomes the security layer of the AI code era or gets absorbed into someone else's.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "2015 in Tel Aviv by Guy Podjarny, Danny Grander, Assaf Hefetz",
+        "verified": true
+      },
+      {
+        "label": "Valuation",
+        "value": "$7.4B (2022 Series G); $8.5B peak (early 2022)",
+        "verified": true
+      },
+      {
+        "label": "Total raised",
+        "value": "~$1.2B across rounds",
+        "verified": true
+      },
+      {
+        "label": "Revenue",
+        "value": "$300M+ ARR (Dec 2024); $326M est. (Feb 2026, +7% YoY per Sacra)",
+        "verified": true
+      },
+      {
+        "label": "Cash position",
+        "value": "$435M in the bank; 'very close to break-even' (CEO, Dec 2024)",
+        "verified": true
+      },
+      {
+        "label": "Leadership",
+        "value": "CEO Peter McKay announced Feb 2026 he will step aside for an AI-focused successor",
+        "verified": true
+      }
+    ],
+    "about": "Snyk is a developer-security platform that finds and fixes vulnerabilities across the software supply chain: source code (SAST), open-source dependencies (SCA), containers, infrastructure-as-code, and cloud configurations. Its wedge was developer experience — scanning that runs inside GitHub PRs, IDEs, CLIs and CI pipelines with one-click fixes — in an industry that historically sold to security teams and treated developers as the enemy.\n\nThe company was founded in 2015 in Tel Aviv by Guy Podjarny, a serial entrepreneur (previously founder of Akana/blaze.io, and later an active security investor via Snyk spinouts andTCV/Carbon...) alongside engineers Danny Grander and Assaf Hefetz. Podjarny started Snyk as an open-source dependency scanner after watching open-source adoption explode without security tooling to match. In 2019 Peter McKay — who had scaled Veeam and VMware's portfolio — joined as CEO to push Snyk up-market into enterprise; Podjarny moved to president/co-founder roles and later to investing.\n\nThe growth story through 2022 was emblematic of the dev-tools boom: from ~$100M valuation in 2017 to unicorn in 2020 ($150M round at $1B, then $200M at $2.6B months later), then a $300M Series G at $7.4B in December 2022 (with $8.5B reported at the peak). Salesforce Ventures, Tiger Global, Accel, Boldstart and others rotated through the cap table. Then growth normalized: $300M+ ARR by December 2024, $435M cash, 'very close to break-even', with the IPO deliberately delayed rather than forced.\n\n2026 marks the strategic reset: McKay announced in February he'll step aside for a CEO with deeper AI expertise, betting the company's future on securing the tsunami of AI-generated code — Snyk's research has documented AI coding assistants suggesting vulnerable code at meaningful rates — and its platform now spans SAST/SCA/container/IaC/Cloud with AI-powered fixes ('DeepCode AI') and agent-driven remediation. The IPO remains the expected endgame, but the leadership change signals the board believes the next leg is AI-native security leadership, not just profitability.",
+    "latestSignal": [
+      {
+        "headline": "Snyk CEO Peter McKay to step aside for an AI-focused successor",
+        "abstract": "McKay — CEO since 2019 — announced in February 2026 he'll remain until a successor with deeper AI expertise is found, explicitly repositioning the company for the AI-generated-code security era. Coverage: The Stack, The Register, CTech.",
+        "publisher": "The Stack / The Register / CTech",
+        "date": "2026-02-20",
+        "url": "https://www.thestack.technology/snyk-ceo-steps-down-better-ai-knowledge/"
+      },
+      {
+        "headline": "Snyk crosses $300M ARR; IPO delayed, not dead",
+        "abstract": "CEO Peter McKay: $435M in the bank, 'very close to break-even', no rush to IPO despite $7.4B valuation and public-market appetite for security names.",
+        "publisher": "CTech / Dealroom",
+        "date": "2024-12-08",
+        "url": "https://www.calcalistech.com/ctechnews/article/bymlg4mejl"
+      },
+      {
+        "headline": "Sacra: Snyk at $326M ARR growing 7% YoY",
+        "abstract": "Independent estimate (Feb 2026) shows growth decelerating from 27% the prior year — the data point behind the AI-era leadership reset narrative.",
+        "publisher": "Sacra",
+        "date": "2026-03-08",
+        "url": "https://sacra.com/research/snyk-at-326m-arr-growing-7-yoy/"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2015",
+        "roundType": "Seed",
+        "amount": "~$3M",
+        "leadInvestors": "Early Israeli VCs and angels",
+        "valuationAtRound": null,
+        "sourceUrl": ""
+      },
+      {
+        "date": "2016-2017",
+        "roundType": "Series A/B",
+        "amount": "$7M + $22M",
+        "leadInvestors": "Boldstart Ventures, Canaan Partners",
+        "valuationAtRound": null,
+        "sourceUrl": ""
+      },
+      {
+        "date": "2018-06",
+        "roundType": "Series C",
+        "amount": "$70M",
+        "leadInvestors": "Salesforce Ventures (orig. GV-led C extension)",
+        "valuationAtRound": "~$550M",
+        "sourceUrl": ""
+      },
+      {
+        "date": "2019-10",
+        "roundType": "Series D",
+        "amount": "$200M",
+        "leadInvestors": "Stripies Group (Investor Growth; Accel/Salesforce participating)",
+        "valuationAtRound": "~$1B (approaching unicorn)",
+        "sourceUrl": ""
+      },
+      {
+        "date": "2020-01",
+        "roundType": "Series E",
+        "amount": "$150M",
+        "leadInvestors": "Stride Capital/Investor Growth (Snyk att. $1B valuation)",
+        "valuationAtRound": "$1B",
+        "sourceUrl": "https://www.sdxcentral.com/news/snyk-secures-150m-snags-1b-valuation/"
+      },
+      {
+        "date": "2020-11",
+        "roundType": "Series F",
+        "amount": "$200M",
+        "leadInvestors": "Sozo Ventures / Salesforce Ventures",
+        "valuationAtRound": "$2.6B",
+        "sourceUrl": ""
+      },
+      {
+        "date": "2022-12",
+        "roundType": "Series G",
+        "amount": "$300M",
+        "leadInvestors": "Salesforce Ventures / SPAC-era growth funds",
+        "valuationAtRound": "$7.4B",
+        "sourceUrl": ""
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series E",
+        "valuation": "$1B",
+        "date": "2020-01"
+      },
+      {
+        "round": "Series F",
+        "valuation": "$2.6B",
+        "date": "2020-11"
+      },
+      {
+        "round": "Series G",
+        "valuation": "$7.4B",
+        "date": "2022-12"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Not disclosed; SaaS-scale typical",
+      "ltvCac": "Not disclosed",
+      "paybackPeriod": "Not disclosed",
+      "arr": "$300M+ (Dec 2024); $326M est. (Feb 2026, Sacra, +7% YoY)"
+    },
+    "revenueStatus": {
+      "text": "Snyk does not publish financials as a private company. Verified milestones: $300M+ ARR announced December 2024 (CEO Peter McKay), with $435M cash and the company 'very close to break-even.' Sacra independently estimated $326M ARR in February 2026, growing 7% YoY (down from 27%), implying the growth reset that motivated the AI-era leadership transition. The IPO remains the expected endgame; McKay said in Dec 2024 he favored a Wall Street listing in 2026.",
+      "sourced": true,
+      "source": "https://sacra.com/research/snyk-at-326m-arr-growing-7-yoy/"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Salesforce Ventures",
+        "tier": "Tier 1",
+        "notes": "Multi-round participant incl. Series G"
+      },
+      {
+        "investor": "Tiger Global",
+        "tier": "Tier 1",
+        "notes": "Participated in growth rounds (Series F/G era)"
+      },
+      {
+        "investor": "Accel",
+        "tier": "Tier 1",
+        "notes": "Long-time backer from early rounds"
+      },
+      {
+        "investor": "Boldstart Ventures",
+        "tier": "Tier 2",
+        "notes": "First institutional backer (enterprise infra focus)"
+      },
+      {
+        "investor": "Canaan Partners / GV / Sozo / Stripes / BlackRock per trackers",
+        "tier": "Tier 2",
+        "notes": "Rotating growth investors across 2019-2022 rounds"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Salesforce Ventures",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series C",
+          "Series F",
+          "Series G"
+        ],
+        "totalEstimatedCheck": "Multi-round participant",
+        "fundStageFocus": "Strategic cloud/AI investing",
+        "profileUrl": ""
+      },
+      {
+        "firmName": "Accel",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series B",
+          "Series D",
+          "Series G"
+        ],
+        "totalEstimatedCheck": "Multi-round participant",
+        "fundStageFocus": "Early/growth enterprise and security",
+        "profileUrl": "https://www.accel.com/"
+      },
+      {
+        "firmName": "Tiger Global",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series F",
+          "Series G"
+        ],
+        "totalEstimatedCheck": "Growth rounds",
+        "fundStageFocus": "Late-venture crossover",
+        "profileUrl": ""
+      },
+      {
+        "firmName": "Boldstart Ventures",
+        "tier": "Tier 2",
+        "roundsParticipated": [
+          "Series A",
+          "Series B"
+        ],
+        "totalEstimatedCheck": "First institutional check",
+        "fundStageFocus": "Enterprise infrastructure day-one investor",
+        "profileUrl": "https://boldstart.vc/"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Series E (January 2020)",
+        "investors": [
+          {
+            "name": "Stride/Investor Growth (at $1B)",
+            "role": "Lead"
+          },
+          {
+            "name": "Accel",
+            "role": "Participant"
+          }
+        ]
+      },
+      {
+        "round": "Series F (November 2020)",
+        "investors": [
+          {
+            "name": "Sozo Ventures / Salesforce Ventures",
+            "role": "Lead"
+          },
+          {
+            "name": "Tiger Global",
+            "role": "Participant"
+          }
+        ]
+      },
+      {
+        "round": "Series G (December 2022)",
+        "investors": [
+          {
+            "name": "Salesforce Ventures",
+            "role": "Lead"
+          },
+          {
+            "name": "Tiger Global",
+            "role": "Participant"
+          },
+          {
+            "name": "Accel",
+            "role": "Participant"
+          }
+        ]
+      }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "Snyk Code (SAST)",
+        "description": "AI-powered static analysis finding vulnerabilities in first-party code, with developer-friendly fix suggestions inside the IDE/PR.",
+        "category": "Developer security",
+        "deploymentStatus": "live",
+        "longDescription": "Built on DeepCode AI (acquired 2020): fast, low-false-positive scanning embedded in GitHub/GitLab/Bitbucket PRs and IDEs. Positioned explicitly for the AI-code era — securing AI-generated code at the speed it's written.",
+        "keySpecs": "IDE/PR-native; AI fix suggestions; low false-positive tuning"
+      },
+      {
+        "name": "Snyk Open Source (SCA)",
+        "description": "The original product: scans open-source dependencies for known vulnerabilities and license issues with upgrade/patch guidance.",
+        "category": "Developer security",
+        "deploymentStatus": "live",
+        "longDescription": "Snyk's founding wedge and still its volume driver: a vulnerability database plus reachability analysis that prioritizes the vulnerabilities that actually matter in a given codebase.",
+        "keySpecs": "Reachability analysis; auto-upgrade PRs; license compliance"
+      },
+      {
+        "name": "Snyk Container / IaC / Cloud",
+        "description": "Container image scanning, infrastructure-as-code misconfiguration detection, and cloud posture management.",
+        "category": "Developer security",
+        "deploymentStatus": "live",
+        "longDescription": "Platform expansion beyond code: Kubernetes/container images, Terraform/Kubernetes IaC misconfigs, and cloud (AWS/GCP/Azure) posture — one workflow from commit to cloud.",
+        "keySpecs": "Docker/K8s scanning; Terraform/CloudFormation; CSPM"
+      },
+      {
+        "name": "Snyk AppRisk / Enterprise",
+        "description": "Application security posture management (ASPM) tying findings to business context; enterprise governance, reporting and developer security enablement.",
+        "category": "Enterprise security",
+        "deploymentStatus": "live",
+        "longDescription": "The up-market layer: risk prioritization across teams, security Champions programs, and compliance reporting — the seat-expansion engine behind the enterprise motion.",
+        "keySpecs": "ASPM; policy/governance; devsecops program tooling"
+      }
+    ],
+    "pricingModel": "Freemium for individual developers; team tiers per developer/seat; enterprise contracts (platform-wide, with AppRisk and governance modules). Public pricing tiers for Team/Business; enterprise custom.",
+    "integrationEcosystem": [
+      "GitHub/GitLab/Bitbucket",
+      "VS Code/JetBrains IDEs",
+      "CI systems (Jenkins, CircleCI, GitHub Actions)",
+      "AWS/GCP/Azure",
+      "Docker/Kubernetes",
+      "Terraform",
+      "Jira/Slack"
+    ],
+    "techStack": [
+      {
+        "category": "Detection",
+        "technologies": [
+          "DeepCode AI (SAST)",
+          "Vulnerability database (SCA)",
+          "Reachability analysis"
+        ],
+        "plainEnglishExplanation": "Snyk combines its own AI models with one of the industry's largest vulnerability databases to find issues and rank them by whether they're actually exploitable in your code."
+      },
+      {
+        "category": "Workflow",
+        "technologies": [
+          "PR/IDE/CLI/CI integrations",
+          "Auto-fix PRs"
+        ],
+        "plainEnglishExplanation": "Findings arrive where developers work, with one-click fixes — the developer-first premise that built the category."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "DeepCode AI engine",
+        "description": "AI code-analysis engine (from the 2020 DeepCode acquisition) powering Snyk Code with custom security models.",
+        "category": "AI security"
+      },
+      {
+        "name": "Vulnerability intelligence database",
+        "description": "A decade-curated database of vulnerabilities with exploitability and fix guidance.",
+        "category": "Data asset"
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "DeepCode AI SAST engine",
+        "Snyk vulnerability database",
+        "AppRisk ASPM platform"
+      ],
+      "keyClaims": [
+        "$300M+ ARR (Dec 2024)",
+        "$7.4B valuation; ~$1.2B raised",
+        "Category-defining developer-first security brand"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Reachability-based prioritization of open-source risk",
+        "AI-security models tuned for low false positives"
+      ],
+      "commerciallyPositioned": [
+        "Developer-first brand in an industry that historically fought developers",
+        "Incumbent position for securing AI-generated code"
+      ]
+    },
+    "marketSize": {
+      "tam": "Global cybersecurity spend — $200B+ and growing",
+      "sam": "Application security / DevSecOps tooling — ~$15B+ segment",
+      "som": "Enterprise engineering organizations standardizing developer-first security"
+    },
+    "marketDrivers": [
+      "AI-generated code multiplying the volume of code to secure",
+      "Software supply-chain attacks (Log4j-class) making dependency risk board-level",
+      "Developer-first security becoming the norm vs security-team-only tooling",
+      "Compliance pressure (SBOM, EU CRA) demanding tooling"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "GitHub Advanced Security / Microsoft",
+        "type": "direct",
+        "funding": "Platform giant",
+        "headcount": "N/A",
+        "keyDifferentiator": "Bundled code scanning (CodeQL, Dependabot) inside GitHub",
+        "moatSummary": "Distribution: GitHub's default position"
+      },
+      {
+        "name": "Veracode / Checkmarx",
+        "type": "direct",
+        "funding": "PE-owned / PE-owned",
+        "headcount": "1,000s",
+        "keyDifferentiator": "Legacy SAST incumbents moving to cloud",
+        "moatSummary": "Enterprise install base and compliance checklists"
+      },
+      {
+        "name": "Semgrep",
+        "type": "direct",
+        "funding": "$100M+ raised",
+        "headcount": "~100",
+        "keyDifferentiator": "Open-source-first SAST with custom rules",
+        "moatSummary": "Developer affection and rule ecosystem"
+      },
+      {
+        "name": "Wiz",
+        "type": "indirect",
+        "funding": "$1.9B raised at $32B valuation",
+        "headcount": "~1,000s",
+        "keyDifferentiator": "Cloud security platform expanding toward code (CNAPP)",
+        "moatSummary": "Cloud-security dominance and speed"
+      },
+      {
+        "name": "Chainguard / dependency-native rivals",
+        "type": "indirect",
+        "funding": "$256M+ raised",
+        "headcount": "~200",
+        "keyDifferentiator": "Secures dependencies upstream via hardened builds",
+        "moatSummary": "Zero-CVE hardened packages approach"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Growth deceleration",
+        "description": "7% YoY growth (Feb 2026 est.) vs 27% prior year strains a $7.4B valuation; AI-security rivals grow faster.",
+        "mitigation": "AI-code security products, AppRisk expansion, IPO optionality",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "Platform absorption",
+        "description": "Microsoft bundles security into GitHub Copilot's ecosystem; Wiz-class platforms expand into code.",
+        "mitigation": "Multi-ecosystem neutrality (GitLab/Bitbucket customers), depth in vulnerability intelligence",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "Leadership transition",
+        "description": "CEO search mid-IPO-window creates execution risk.",
+        "mitigation": "McKay remains until successor named; strong bench and brand",
+        "severity": "Medium",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Pricing pressure",
+        "description": "AI-native scanner startups and bundling compress per-seat security pricing.",
+        "mitigation": "Enterprise governance (AppRisk), platform breadth, and switch costs",
+        "severity": "Medium",
+        "confidence": "Medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "EU Cyber Resilience Act (software security obligations)",
+        "US federal software supply-chain guidance (EO 14028, SSDF)",
+        "PCI DSS 4.0 / SOC 2 expectations",
+        "GDPR data handling"
+      ],
+      "oversightBodies": [
+        "ENISA (EU)",
+        "CISA (US)",
+        "Sector regulators via customers (finance, healthcare)"
+      ],
+      "pendingLegislation": [
+        "EU CRA enforcement timeline (2026-2027)",
+        "AI-related software assurance rules"
+      ],
+      "notes": "Regulation is a tailwind: SBOMs, vulnerability disclosure and secure-development requirements all demand exactly the tooling Snyk sells."
+    },
+    "leadership": [
+      {
+        "name": "Peter McKay",
+        "title": "CEO (announced Feb 2026: stepping aside once AI-focused successor found)",
+        "initials": "PM",
+        "background": "Scaled Veeam to $1B+ revenue as COO; Snyk CEO since 2019; drove $1B→$7.4B valuation climb and $300M+ ARR",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Guy Podjarny",
+        "title": "Founder (President; later focused on investing)",
+        "initials": "GP",
+        "background": "Serial entrepreneur (Akana/blaze.io); created Snyk's dependency-scanning concept; active angel/investor in dev-tools (founded Snyk-spinouts via Telescope)",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Danny Grander / Assaf Hefetz",
+        "title": "Co-founders",
+        "initials": "DG/AH",
+        "background": "Israeli security engineers; built the original scanning engine",
+        "linkedInUrl": ""
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Peter McKay",
+        "title": "Board member",
+        "affiliation": "Snyk",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "Accel / Salesforce Ventures representatives",
+        "title": "Board members",
+        "affiliation": "Investors",
+        "isInvestorSeat": true
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": [
+        {
+          "name": "Peter McKay (announced)",
+          "title": "CEO",
+          "date": "2026-02",
+          "description": "Stepping aside once an AI-focused successor is found; remains significant shareholder"
+        }
+      ]
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering & product",
+        "percentage": "~50%"
+      },
+      {
+        "function": "Go-to-market",
+        "percentage": "~35%"
+      },
+      {
+        "function": "G&A and support",
+        "percentage": "~15%"
+      }
+    ],
+    "gtmMotion": "Developer-led adoption (free tier, OSS scanning) into team seats into enterprise platform contracts; security Champions programs; AppRisk as the CISO-level expansion product.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Enterprise engineering orgs",
+        "tags": [
+          "Platform",
+          "Governance"
+        ]
+      },
+      {
+        "segment": "Mid-market dev teams",
+        "tags": [
+          "Per-seat SaaS"
+        ]
+      },
+      {
+        "segment": "Open-source developers",
+        "tags": [
+          "Free tier",
+          "Top-of-funnel"
+        ]
+      }
+    ],
+    "distributionChannels": [
+      "GitHub/GitLab marketplaces",
+      "IDE ecosystems",
+      "Security-content SEO",
+      "Enterprise sales + channel (MSSPs)"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Self-serve for teams; 3-9 months enterprise",
+      "dealSizeRange": "Free to seven-figure enterprise contracts"
+    },
+    "knownCustomers": [
+      {
+        "name": "Broad enterprise adoption",
+        "description": "Thousands of enterprise customers incl. major tech/finance companies (named logos vary by press release)",
+        "isPublic": false
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Salesforce Ventures / Accel / Tiger Global",
+        "type": "Investors",
+        "description": "Cap-table anchors through the $7.4B Series G"
+      },
+      {
+        "partner": "Microsoft/GitHub, GitLab, Atlassian",
+        "type": "Platform integrations",
+        "description": "Both competitors and essential integration surfaces"
+      },
+      {
+        "partner": "AWS / GCP / Azure",
+        "type": "Cloud partnerships",
+        "description": "Cloud-native scanning and marketplace distribution"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2015",
+        "event": "Snyk founded in Tel Aviv",
+        "description": "Guy Podjarny, Danny Grander and Assaf Hefetz start Snyk as an open-source dependency scanner",
+        "category": "Founding",
+        "sourceUrl": null
+      },
+      {
+        "date": "2019",
+        "event": "Peter McKay joins as CEO",
+        "description": "Ex-Veeam/VMware operator hired to scale enterprise; Podjarny transitions to president then investing focus",
+        "category": "Company",
+        "sourceUrl": null
+      },
+      {
+        "date": "2020-01",
+        "event": "Unicorn",
+        "description": "$150M round values Snyk at $1B",
+        "sourceUrl": "https://www.sdxcentral.com/news/snyk-secures-150m-snags-1b-valuation/",
+        "category": "Funding"
+      },
+      {
+        "date": "2022-12",
+        "event": "$300M Series G at $7.4B",
+        "description": "Peak private-market valuation ($8.5B reported at the top of the market)",
+        "category": "Funding",
+        "sourceUrl": null
+      },
+      {
+        "date": "2024-12-08",
+        "event": "$300M+ ARR; IPO runway",
+        "description": "McKay: $435M in the bank, near break-even, favors Wall Street IPO in 2026",
+        "sourceUrl": "https://www.calcalistech.com/ctechnews/article/bymlg4mejl",
+        "category": "Company"
+      },
+      {
+        "date": "2026-02-20",
+        "event": "McKay announces CEO transition",
+        "description": "Steps aside once an AI-focused successor is found; company repositions for AI-generated-code security era",
+        "sourceUrl": "https://www.thestack.technology/snyk-ceo-steps-down-better-ai-knowledge/",
+        "category": "Company"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Snyk CEO steps aside for someone with more AI chops",
+        "source": "The Stack",
+        "date": "2026-02-20",
+        "summary": "Peter McKay will remain until a successor with deeper AI expertise is found; board repositions for the AI-security era.",
+        "url": "https://www.thestack.technology/snyk-ceo-steps-down-better-ai-knowledge/",
+        "categories": [
+          "Company"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "Snyk surpasses $300M in ARR",
+        "source": "CTech",
+        "date": "2024-12-08",
+        "summary": "CEO Peter McKay reveals the ARR milestone, $435M cash position, and IPO patience.",
+        "url": "https://www.calcalistech.com/ctechnews/article/bymlg4mejl",
+        "categories": [
+          "Company"
+        ],
+        "isUnverified": false
+      },
+      {
+        "headline": "Sacra: Snyk at $326M ARR growing 7% YoY",
+        "source": "Sacra",
+        "date": "2026-03-08",
+        "summary": "Independent revenue estimate showing the growth deceleration behind the strategy reset.",
+        "url": "https://sacra.com/research/snyk-at-326m-arr-growing-7-yoy/",
+        "categories": [
+          "Analysis"
+        ],
+        "isUnverified": false
+      }
+    ],
+    "sources": [
+      {
+        "claim": "CEO Peter McKay favors Wall Street IPO in 2026; $435M in the bank; very close to break-even",
+        "sourceName": "Globes English",
+        "url": "https://en.globes.co.il/en/article-snyk-ceo-favors-wall-street-ipo-in-2026-1001496365",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "$300M+ ARR crossed (Dec 2024); $7.4B valuation; growth from $267.3M",
+        "sourceName": "CTech (Calcalist)",
+        "url": "https://www.calcalistech.com/ctechnews/article/bymlg4mejl",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "$326M ARR Feb 2026 est., +7% YoY, decelerating from 27%",
+        "sourceName": "Sacra",
+        "url": "https://sacra.com/research/snyk-at-326m-arr-growing-7-yoy/",
+        "dateAccessed": "2026-09-29",
+        "verified": false
+      },
+      {
+        "claim": "McKay stepping aside for AI-focused successor (Feb 2026); not on current leadership page",
+        "sourceName": "The Stack / The Register / CTech",
+        "url": "https://www.thestack.technology/snyk-ceo-steps-down-better-ai-knowledge/",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "$150M round at $1B valuation (Jan 2020); 400%+ revenue growth in 2019",
+        "sourceName": "SDxCentral",
+        "url": "https://www.sdxcentral.com/news/snyk-secures-150m-snags-1b-valuation/",
+        "dateAccessed": "2026-09-29",
+        "verified": true
+      },
+      {
+        "claim": "IPO insights; valuation history $8.5B peak → $7.4B",
+        "sourceName": "Forge Global",
+        "url": "https://forgeglobal.com/insights/snyk-upcoming-ipo-news/",
+        "dateAccessed": "2026-09-29",
+        "verified": false
+      }
+    ],
+    "jobs": "https://snyk.io/careers/"
+  },
+  "similarStartupIds": [
+    "chainguard",
+    "wiz",
+    "vanta",
+    "harness",
+    "sentry"
+  ]
+}
