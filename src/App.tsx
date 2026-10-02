@@ -1,29 +1,47 @@
-import { useState, useEffect, useRef, useCallback, useMemo, type FormEvent } from "react";
+import { lazy, Suspense, useState, useEffect, useRef, useCallback, useMemo, type FormEvent } from "react";
 import { useParams, useNavigate, useLocation, useSearchParams, Link } from "react-router-dom";
 import { Search, ArrowUp, Sparkles, BookOpen, Clock, AlertCircle, RefreshCw, HelpCircle, AlertTriangle, Flame, Star, ImageIcon, Building2, Rocket, ExternalLink, Plus, Edit3, Trash2, Github, Linkedin, Twitter, ChevronDown, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { Startup, PendingSubmission } from "./types";
-import StartupArticle from "./components/StartupArticle";
-import ApiDocs from "./components/ApiDocs";
-import BlogIndex from "./components/BlogIndex";
-import BlogPost from "./components/BlogPost";
 import LaunchPage, { LaunchSpotlight } from "./components/LaunchPage";
 import LaunchDetailPage from "./components/LaunchDetailPage";
-import LaunchSubmissionForm, { LAUNCH_DRAFT_URL_KEY } from "./components/LaunchSubmissionForm";
-import SubmissionForm from "./components/SubmissionForm";
+import { LAUNCH_DRAFT_URL_KEY } from "./launch-format";
 import LiveStreamView from "./components/LiveStreamView";
 import { LoginPage, SignupPage, SIGNUP_KEY, SIGNUP_URL } from "./components/AuthPages";
-import fallbackStartups from "../startups.json";
-// Homepage FAQ copy. The same file feeds the FAQPage JSON-LD that prerender.mjs
-// injects into the served HTML, so the questions an assistant reads are exactly
-// the questions rendered here.
+import fallbackStartupsUrl from "../startups.json?url";
+// Homepage FAQ copy also feeds the FAQPage JSON-LD in prerender.mjs.
 import HOME_FAQ from "./home-faq.json";
 import HOME_ORGANIZATION from "./home-schema.json";
-
 import { auth, db, googleProvider, adminFetch } from "./firebase";
 import { deleteUser, getAdditionalUserInfo, onAuthStateChanged, signInWithPopup, signOut, User } from "firebase/auth";
 import { doc, deleteDoc, setDoc, collection, getDocs, onSnapshot, query } from "firebase/firestore";
 import { LaunchRecord } from "./types";
+
+const StartupArticle = lazy(() => import("./components/StartupArticle"));
+const ApiDocs = lazy(() => import("./components/ApiDocs"));
+const BlogIndex = lazy(() => import("./components/BlogIndex"));
+const BlogPost = lazy(() => import("./components/BlogPost"));
+const LaunchSubmissionForm = lazy(() => import("./components/LaunchSubmissionForm"));
+const SubmissionForm = lazy(() => import("./components/SubmissionForm"));
+
+// Keep the complete snapshot available without compiling it into every page's JS.
+// Share concurrent fallback reads (including React StrictMode's effect replay).
+let fallbackStartupsPromise: Promise<Startup[]> | undefined;
+function loadFallbackStartups(): Promise<Startup[]> {
+  return fallbackStartupsPromise ??= fetch(fallbackStartupsUrl)
+    .then(response => {
+      if (!response.ok) throw new Error(`Snapshot returned ${response.status}`);
+      return response.json();
+    })
+    .then(data => {
+      if (!Array.isArray(data)) throw new Error("Invalid startup snapshot");
+      return data as Startup[];
+    })
+    .catch(error => {
+      fallbackStartupsPromise = undefined;
+      throw error;
+    });
+}
 
 // Helper to filter Cognition, Strip, duplicate Solugen, and visibility-restricted entries
 function processStartupsList(rawList: Startup[], currentUserEmail?: string): Startup[] {
@@ -645,20 +663,39 @@ export default function App() {
 
   // Load startups: Firestore snapshot listener (realtime, zero polling) or server fallback
   useEffect(() => {
+    let cancelled = false;
+    const applyList = (list: Startup[]) => {
+      if (!cancelled) setStartups(processStartupsList(list, currentUser?.email || undefined));
+    };
+    const loadSnapshot = async () => {
+      try {
+        applyList(await loadFallbackStartups());
+      } catch (err) {
+        if (!cancelled) {
+          console.error("Failed to load startup snapshot:", err);
+          setError("Unable to load startups. Please try again.");
+        }
+      } finally {
+        if (!cancelled) setIsLoading(false);
+      }
+    };
+
     if (currentUser) {
       setIsLoading(true);
       const q = query(collection(db, "startups"));
       const unsubscribe = onSnapshot(q, (snapshot) => {
+        if (cancelled) return;
         const list: Startup[] = snapshot.docs.map(d => d.data() as Startup);
         const processed = processStartupsList(list, currentUser.email || undefined);
         const cacheKey = JSON.stringify(processed.map(s => s.id + s.lastUpdated));
         if (cacheKey !== startupCache.current) {
           startupCache.current = cacheKey;
-          // Use Firestore data if non-empty, otherwise fall back to bundled JSON
+          // Use Firestore data if non-empty, otherwise load the JSON snapshot
           if (processed.length > 0) {
             setStartups(processed);
           } else {
-            setStartups(processStartupsList(fallbackStartups as unknown as Startup[], currentUser.email || undefined));
+            void loadSnapshot();
+            return;
           }
         }
         setIsLoading(false);
@@ -669,30 +706,31 @@ export default function App() {
           const res = await fetch("/api/startups");
           if (res.ok) {
             const list: Startup[] = await res.json();
-            setStartups(processStartupsList(list, currentUser?.email));
-            setIsLoading(false);
+            applyList(list);
+            if (!cancelled) setIsLoading(false);
             return;
           }
         } catch (_) {}
-        // Fallback 2: use bundled JSON snapshot (works on Vercel without a server)
-        const list = fallbackStartups as unknown as Startup[];
-        setStartups(processStartupsList(list, currentUser?.email));
-        setIsLoading(false);
+        // Fallback 2: use the static JSON snapshot (also works without a server)
+        await loadSnapshot();
       });
-      return () => unsubscribe();
+      return () => { cancelled = true; unsubscribe(); };
     } else {
-      // Not logged in: try server API, fall back to bundled JSON
+      // Not logged in: try server API, fall back to the static JSON snapshot
       setIsLoading(true);
       fetch("/api/startups").then(res => {
         if (res.ok) return res.json();
         throw new Error("Server returned " + res.status);
       }).then(list => {
         if (Array.isArray(list)) {
-          setStartups(processStartupsList(list));
+          applyList(list);
+        } else {
+          throw new Error("Invalid startup response");
         }
       }).catch(() => {
-        setStartups(processStartupsList(fallbackStartups as unknown as Startup[]));
-      }).finally(() => setIsLoading(false));
+        return loadSnapshot();
+      }).finally(() => { if (!cancelled) setIsLoading(false); });
+      return () => { cancelled = true; };
     }
   }, [currentUser]);
 
@@ -1385,6 +1423,7 @@ export default function App() {
         
         {/* Left column: main content (directory) */}
         <div className={streamingTempIds.length > 0 ? "flex-1 min-w-0" : ""}>
+          <Suspense fallback={null}>
           {location.pathname === '/login' ? (
             <LoginPage onSignIn={handleSignIn} returnPath={authReturnPath()} />
           ) : location.pathname === '/signup' && location.search === `?key=${SIGNUP_KEY}` ? (
@@ -2556,6 +2595,7 @@ export default function App() {
               })()}
             </div>
           )}
+          </Suspense>
         </div>
 
       </div>
@@ -2641,6 +2681,7 @@ export default function App() {
       )}
 
       {/* Slide-over Overlay form drawers */}
+      <Suspense fallback={null}>
       <AnimatePresence>
         {isSubmitOpen && (
           <SubmissionForm
@@ -2654,6 +2695,7 @@ export default function App() {
           />
         )}
       </AnimatePresence>
+      </Suspense>
 
     </div>
   );

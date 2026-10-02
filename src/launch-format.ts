@@ -1,6 +1,8 @@
 // Launch dates and the one-week window are formatted in more than one place
 // (the board, the homepage spotlight, a launch's own page), so they live here.
 
+export const LAUNCH_DRAFT_URL_KEY = "startupwiki:launchDraftUrl";
+
 export function timeOf(value?: string) {
   const time = value ? new Date(value).getTime() : 0;
   return Number.isNaN(time) ? 0 : time;
