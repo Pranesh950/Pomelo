@@ -298,34 +298,38 @@ function htmlFragmentToMarkdown(fragment) {
 let sitemapEntries = [];
 
 // ---------------------------------------------------------------------------
-// Patch the built homepage (dist/index.html) to inject a "Recently added"
-// noscript block with the freshest public profiles. This gives every new page
-// a static <a href> one click from "/" — the strongest internal signal for
-// discovery / indexation — without depending on client-side carousels.
+// Patch the built homepage (dist/index.html) to inject the featured profile
+// block from src/home-featured.json (ordered by Search Console impressions).
+// This gives every listed page a static <a href> one click from "/" — the
+// strongest internal signal for discovery / indexation — without depending
+// on client-side carousels.
 // ---------------------------------------------------------------------------
 {
-  const RECENT_COUNT = 24;
-  const recentSorted = [...startups]
-    .filter(s => s.id && isPublicStartup(s))
-    .sort((a, b) => new Date(b.lastUpdated).getTime() - new Date(a.lastUpdated).getTime())
-    .slice(0, RECENT_COUNT);
-  if (recentSorted.length > 0) {
-    const recentLinks = recentSorted
+  const FEATURED_JSON = path.join(process.cwd(), 'src', 'home-featured.json');
+  const featuredIds = fs.existsSync(FEATURED_JSON)
+    ? JSON.parse(fs.readFileSync(FEATURED_JSON, 'utf-8'))
+    : [];
+  const byId = new Map(startups.filter(s => s.id).map(s => [s.id, s]));
+  const featuredSorted = featuredIds
+    .map((id) => byId.get(id))
+    .filter((s) => s && isPublicStartup(s));
+  if (featuredSorted.length > 0) {
+    const featuredLinks = featuredSorted
       .map(s => `<a href="/startup/${encodeURIComponent(s.id)}">${escapeHtml(s.name || s.id)}</a>`)
       .join(', ');
-    const recentNoscript = `<p><strong>Recently added:</strong> ${recentLinks} — <a href="/startups">view all startups →</a></p>`;
+    const featuredBlock = `<p><strong>Featured startup profiles:</strong> ${featuredLinks} — <a href="/startups">view all startups →</a></p>`;
     // The homepage template's noscript already contains a "Browse <a href=\"/startups\">all startups"
     // line — insert the fresh list immediately before it so both survive refreshes
     // and the list is automatically rebuilt on every `npm run build`.
     let homepage = fs.readFileSync(path.join(DIST, 'index.html'), 'utf-8');
-    // Remove any stale "Recently added:" block produced by a previous build
-    homepage = homepage.replace(/\s*<p><strong>Recently added:<\/strong>[\s\S]*?— <a href="\/startups">view all startups[\s\S]*?<\/p>/, '');
+    // Remove any stale featured/"Recently added" block produced by a previous build
+    homepage = homepage.replace(/\s*<p><strong>(?:Featured startup profiles|Recently added):<\/strong>[\s\S]*?— <a href="\/startups">view all startups[\s\S]*?<\/p>/, '');
     homepage = homepage.replace(
       '<p>Browse <a href="/startups">all startups A-Z</a>',
-      `${recentNoscript}\n      <p>Browse <a href="/startups">all startups A-Z</a>`
+      `${featuredBlock}\n      <p>Browse <a href="/startups">all startups A-Z</a>`
     );
     fs.writeFileSync(path.join(DIST, 'index.html'), homepage);
-    console.log(`✓ Patched homepage noscript with ${recentSorted.length} recently-added links (1 click from /)`);
+    console.log(`✓ Patched homepage with ${featuredSorted.length} featured profile links (1 click from /)`);
   }
 }
 
@@ -533,16 +537,16 @@ console.log('✓ Prerendered: /api-docs (+ /api-docs.md twin)');
 const launchDir = path.join(DIST, 'launch');
 fs.mkdirSync(launchDir, { recursive: true });
 const launchMeta = `
-    <title>Launch Board - StartupWiki | Discover New Products</title>
-    <meta name="description" content="Discover and upvote new products from independent makers and ambitious startups on the StartupWiki launch board." />
+    <title>Startup Launch Board - StartupWiki | Discover New Products</title>
+    <meta name="description" content="Discover and upvote the newest startup launches on the StartupWiki launch board — new products from independent makers, ranked by the community." />
     <link rel="canonical" href="${SITE_URL}/launch" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="${SITE_URL}/launch" />
-    <meta property="og:title" content="Launch Board - StartupWiki" />
-    <meta property="og:description" content="Discover and upvote new products from independent makers and ambitious startups." />
+    <meta property="og:title" content="Startup Launch Board - StartupWiki" />
+    <meta property="og:description" content="Discover and upvote the newest startup launches from independent makers, ranked by the community." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Launch Board - StartupWiki" />
-    <meta name="twitter:description" content="Discover and upvote new products from independent makers and ambitious startups." />
+    <meta name="twitter:title" content="Startup Launch Board - StartupWiki" />
+    <meta name="twitter:description" content="New startup launches from independent makers, ranked by the community." />
     <meta name="robots" content="index, follow" />
 `.trim();
 const launchHtml = rebuildHead(template, launchMeta);

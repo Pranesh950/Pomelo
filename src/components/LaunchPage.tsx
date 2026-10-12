@@ -284,7 +284,7 @@ export function LaunchSpotlight({ launches }: { launches: LaunchRecord[] }) {
               <div className={`flex w-10 shrink-0 items-center justify-center border-r sm:w-14 ${index < 3 ? RANK_PLATE[index] : "border-[#e0e0d8] bg-[#fafaf6]"}`}>
                 <span className="font-mono text-sm font-black leading-none text-black">{String(index + 1).padStart(2, "0")}</span>
               </div>
-              <ProductLink product={product} className="group flex min-w-0 flex-1 items-center gap-3 px-3 py-2.5 sm:px-4">
+              <Link to="/launch" className="group flex min-w-0 flex-1 items-center gap-3 px-3 py-2.5 sm:px-4">
                 <ProductImage product={product} compact />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
@@ -294,10 +294,10 @@ export function LaunchSpotlight({ launches }: { launches: LaunchRecord[] }) {
                   <p className="mt-0.5 truncate text-xs leading-relaxed text-gray-600">{product.pitch}</p>
                 </div>
                 <span className="hidden shrink-0 text-[10px] font-mono uppercase tracking-wider text-gray-400 lg:block">{dateLabel(product.launchDate)}</span>
-              </ProductLink>
+              </Link>
               <div className="flex shrink-0 items-center gap-2.5 pr-3 sm:pr-4">
                 {isAdmin && <button type="button" onClick={() => deleteSubmission(product.id.replace("launch-", ""))} aria-label={`Delete ${product.name}`} className="text-red-400 transition-colors hover:text-red-700"><Trash2 className="h-3.5 w-3.5" /></button>}
-                <a href={product.websiteUrl || "/launch"} target={product.websiteUrl ? "_blank" : undefined} rel={product.websiteUrl ? "nofollow noopener noreferrer" : undefined} aria-label={`Visit ${product.name} website`} className="text-gray-400 transition-colors hover:text-black"><ExternalLink className="h-3.5 w-3.5" /></a>
+                <Link to="/launch" aria-label="Go to the launch board" className="text-gray-400 transition-colors hover:text-black"><ExternalLink className="h-3.5 w-3.5" /></Link>
                 <VoteButton label={product.name} count={product.votes + (votes[product.id] || 0)} hasVoted={!!voted[product.id]} onVote={() => vote(product.id)} />
               </div>
             </li>
@@ -432,8 +432,8 @@ export default function LaunchPage({ launches }: LaunchPageProps) {
         <div className="grid gap-8 p-6 sm:p-9 md:grid-cols-[1fr_auto] md:items-center">
           <div>
             <p className="mb-4 inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#705018]"><Rocket className="h-4 w-4" /> Built by makers. Backed by you.</p>
-            <h1 className="font-sans text-4xl font-black leading-[1.08] tracking-[-0.045em] text-black sm:text-5xl">Small teams.<br /><span className="bg-[linear-gradient(transparent_58%,#ffd43b_58%,#ffd43b_94%,transparent_94%)]">Big new ideas.</span></h1>
-            <p className="mt-5 max-w-lg text-sm leading-relaxed text-gray-600">Discover what makers are shipping, find your next favorite tool, and give great products a boost.</p>
+            <h1 className="font-sans text-4xl font-black leading-[1.08] tracking-[-0.045em] text-black sm:text-5xl">The startup launch board for<br /><span className="bg-[linear-gradient(transparent_58%,#ffd43b_58%,#ffd43b_94%,transparent_94%)]">small teams with big new ideas.</span></h1>
+            <p className="mt-5 max-w-lg text-sm leading-relaxed text-gray-600">Discover the latest startup launches, find your next favorite tool, and give great products a boost.</p>
           </div>
           <div className="max-w-xs rounded-lg border border-[#e3dcc5] bg-white/80 p-5 md:w-64">
             <h2 className="text-base font-bold tracking-tight text-black">Made something great?</h2>
@@ -451,7 +451,7 @@ export default function LaunchPage({ launches }: LaunchPageProps) {
       <section className="pt-10" aria-labelledby="active-launches-heading">
         <div className="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <h2 id="active-launches-heading" className="font-sans text-2xl font-bold tracking-tight text-black">Explore the launch board</h2>
+            <h2 id="active-launches-heading" className="font-sans text-2xl font-bold tracking-tight text-black">Explore the startup launch board</h2>
             <p className="mt-1.5 text-xs leading-relaxed text-gray-500">Upvote your favorites. Fresh launches get a boost.</p>
           </div>
           <div className="inline-flex items-center gap-1 self-start rounded-md border border-[#e0e0d8] bg-white p-1" role="group" aria-label="Sort launches">

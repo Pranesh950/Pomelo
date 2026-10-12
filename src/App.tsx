@@ -12,6 +12,9 @@ import fallbackStartupsUrl from "../startups.json?url";
 // Homepage FAQ copy also feeds the FAQPage JSON-LD in prerender.mjs.
 import HOME_FAQ from "./home-faq.json";
 import HOME_ORGANIZATION from "./home-schema.json";
+// Featured homepage profiles, ordered by Search Console impressions. Shared
+// with the prerender (prerender.mjs injects them as static links on "/").
+import HOME_FEATURED from "./home-featured.json";
 import { auth, db, googleProvider, adminFetch } from "./firebase";
 import { deleteUser, getAdditionalUserInfo, onAuthStateChanged, signInWithPopup, signOut, User } from "firebase/auth";
 import { doc, deleteDoc, setDoc, collection, getDocs, onSnapshot, query } from "firebase/firestore";
@@ -801,6 +804,16 @@ export default function App() {
   // Sort startups by lastUpdated (newest first) for the sliding bar
   const sortedStartups = [...startups].sort((a, b) => new Date(b.lastUpdated).getTime() - new Date(a.lastUpdated).getTime());
 
+  // Homepage rails draw only from the featured set (src/home-featured.json),
+  // ordered by search impressions; everything else is reachable via /startups.
+  const featuredIdSet = new Set<string>(HOME_FEATURED);
+  const featuredRank = new Map<string, number>(HOME_FEATURED.map((id, i) => [id, i]));
+  const byFeaturedRank = (a: Startup, b: Startup) =>
+    (featuredRank.get(a.id ?? "") ?? Number.MAX_SAFE_INTEGER) -
+    (featuredRank.get(b.id ?? "") ?? Number.MAX_SAFE_INTEGER);
+  const featuredFrom = (pool: Startup[]) =>
+    pool.filter((s) => featuredIdSet.has(s.id ?? "")).sort(byFeaturedRank);
+
   // Fill a carousel with up to `limit` profiles by walking quality brackets from
   // highest to lowest, sorting each bracket by recency (lastUpdated desc). Falls
   // through to lower brackets until the requested count is reached or the pool
@@ -843,7 +856,7 @@ export default function App() {
     : fillByQualityTiers(sortedStartups, 30);
 
   // Tiered top 10 for the carousel — highest quality brackets first, recency within (only when not filtering)
-  const recentStartups = sortedStartups.slice(0, 10);
+  const recentStartups = sortedStartups.filter((s) => featuredIdSet.has(s.id ?? "")).slice(0, 10);
 
   const handleCreateSuccess = (newStartup: Startup) => {
     setStartups((prev) => [newStartup, ...prev]);
@@ -1090,16 +1103,16 @@ export default function App() {
       setMeta('name', 'twitter:image', DEFAULT_OG_IMAGE);
       setMeta('name', 'robots', 'noindex');
     } else if (location.pathname === '/launch') {
-      document.title = 'Launch Board - StartupWiki';
-      setMeta('name', 'description', 'Discover and upvote new products from independent makers and ambitious startups on the StartupWiki launch board.');
-      setMeta('property', 'og:title', 'Launch Board - StartupWiki');
-      setMeta('property', 'og:description', 'Discover and upvote new products from independent makers and ambitious startups on the StartupWiki launch board.');
+      document.title = 'Startup Launch Board - StartupWiki';
+      setMeta('name', 'description', 'Discover and upvote the newest startup launches on the StartupWiki launch board — new products from independent makers, ranked by the community.');
+      setMeta('property', 'og:title', 'Startup Launch Board - StartupWiki');
+      setMeta('property', 'og:description', 'Discover and upvote the newest startup launches on the StartupWiki launch board — new products from independent makers, ranked by the community.');
       setMeta('property', 'og:type', 'website');
       setMeta('property', 'og:url', window.location.href);
       setMeta('property', 'og:image', DEFAULT_OG_IMAGE);
       setMeta('name', 'twitter:card', 'summary_large_image');
-      setMeta('name', 'twitter:title', 'Launch Board - StartupWiki');
-      setMeta('name', 'twitter:description', 'Discover and upvote new products from independent makers and ambitious startups on the StartupWiki launch board.');
+      setMeta('name', 'twitter:title', 'Startup Launch Board - StartupWiki');
+      setMeta('name', 'twitter:description', 'New startup launches from independent makers, ranked by the community.');
       setMeta('name', 'twitter:image', DEFAULT_OG_IMAGE);
     } else if (isCategoryRoute && selectedCategoryRoute) {
       const catName = selectedCategoryRoute;
@@ -1195,8 +1208,8 @@ export default function App() {
       ldScript.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": ["CollectionPage", "ItemList"],
-        "name": "StartupWiki Launch Board",
-        "description": "Discover and upvote new products from independent makers and ambitious startups.",
+        "name": "Startup Launch Board - StartupWiki",
+        "description": "Discover and upvote new startup launches from independent makers, ranked by the community.",
         "url": window.location.href,
       });
     } else if (isCategoryRoute && selectedCategoryRoute) {
@@ -1313,19 +1326,6 @@ export default function App() {
             </button>
             <button
               onClick={() => {
-                setShowApiDocs(true);
-                setShowApprovals(false);
-                setShowFlags(false);
-                navigate('/api-docs');
-              }}
-              className={`text-xs font-mono cursor-pointer transition-colors ${
-                location.pathname === '/api-docs' ? 'text-black font-bold' : 'text-gray-500 hover:text-black hover:underline'
-              }`}
-            >
-              API
-            </button>
-            <button
-              onClick={() => {
                 setShowBlog(true);
                 setShowAbout(false);
                 setShowApiDocs(false);
@@ -1379,10 +1379,6 @@ export default function App() {
             >
               Climate
             </Link>
-            <span className="hidden sm:inline text-gray-300">|</span>
-            <a href="https://startupwiki.substack.com/" target="_blank" rel="noopener noreferrer" className="hidden sm:inline text-xs font-mono text-gray-500 hover:text-black hover:underline cursor-pointer">
-              Substack
-            </a>
           </div>
 
           <div className="flex items-center gap-4 text-xs font-mono">
@@ -2144,7 +2140,7 @@ export default function App() {
                 <>
                 {/* Popular Companies — scrolling bar (on homepage, quality-ranked) */}
                 {!isFilterActive && (() => {
-                  const popularStartups = fillByQualityTiers(startups, 10);
+                  const popularStartups = featuredFrom(startups).slice(0, 10);
                   if (popularStartups.length === 0) return null;
                   return (
                     <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
@@ -2527,7 +2523,7 @@ export default function App() {
                   const ind = (s.industry || "").toLowerCase();
                   return aiKeywords.some(kw => ind.includes(kw));
                 });
-                const aiStartups = fillByQualityTiers(aiPool, 10);
+                const aiStartups = featuredFrom(aiPool).slice(0, 10);
                 if (aiStartups.length === 0) return null;
                 return (
                   <div className="w-full mt-16 border-t border-[#e0e0d8] pt-12">
@@ -2673,7 +2669,6 @@ export default function App() {
                 <div className="flex gap-6 text-[10px] font-mono text-gray-400">
                   <Link to="/about" className="hover:text-black hover:underline">About</Link>
                   <Link to="/blog" className="hover:text-black hover:underline">Blog</Link>
-                  <Link to="/api-docs" className="hover:text-black hover:underline">API</Link>
                 </div>
                 </div>
           </div>
