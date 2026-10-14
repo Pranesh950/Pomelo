@@ -1146,15 +1146,15 @@ export default function App() {
       setMeta('name', 'twitter:image', DEFAULT_OG_IMAGE);
       setMeta('name', 'robots', 'noindex');
     } else {
-      document.title = 'StartupWiki - AI-Powered Startup Research Directory';
+      document.title = 'Startup Wiki - AI-Powered Startup Research Directory';
       setMeta('name', 'description', 'Community-driven AI-powered research directory of global startup ventures. Explore AI, Biotech, CleanTech, FinTech and more.');
-      setMeta('property', 'og:title', 'StartupWiki - AI Startup Research Directory');
+      setMeta('property', 'og:title', 'Startup Wiki - AI Startup Research Directory');
       setMeta('property', 'og:description', 'Community-driven AI-powered research directory of global startup ventures. Explore AI, Biotech, CleanTech, FinTech and more.');
       setMeta('property', 'og:type', 'website');
       setMeta('property', 'og:url', window.location.href);
       setMeta('property', 'og:image', DEFAULT_OG_IMAGE);
       setMeta('name', 'twitter:card', 'summary_large_image');
-      setMeta('name', 'twitter:title', 'StartupWiki - AI Startup Research Directory');
+      setMeta('name', 'twitter:title', 'Startup Wiki - AI Startup Research Directory');
       setMeta('name', 'twitter:description', 'Community-driven AI-powered research directory of global startup ventures. Explore AI, Biotech, CleanTech, FinTech and more.');
       setMeta('name', 'twitter:image', DEFAULT_OG_IMAGE);
     }
@@ -1261,7 +1261,7 @@ export default function App() {
           },
           {
             "@type": "WebSite",
-            "name": "StartupWiki",
+            "name": "Startup Wiki",
             "description": "AI-Powered Startup Research Directory",
             "url": window.location.origin + "/",
           },
@@ -1739,7 +1739,7 @@ export default function App() {
               {!isFilterActive && !showCategory && (
                 <header className="text-center select-none mb-8">
                   <h1 className="font-sans text-4xl font-black tracking-tight text-black md:text-5xl leading-none shadow-[2px_2px_0_#e0e0d8]">
-                    StartupWiki
+                    Startup Wiki
                   </h1>
                 </header>
               )}

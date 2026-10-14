@@ -400,8 +400,8 @@ let sitemapEntries = [];
     .slice(0, RECENT_COUNT);
 
   const homeBlocks = [
-    { h1: 'StartupWiki - AI-Powered Startup Research Directory' },
-    { p: 'StartupWiki is a community-driven AI-powered research directory of global startup ventures. Explore in-depth profiles of AI, Biotech, CleanTech, FinTech, Cybersecurity, and other deep-tech startups with funding data, financial metrics, competitive analysis, and team insights.' },
+    { h1: 'Startup Wiki - AI-Powered Startup Research Directory' },
+    { p: 'Startup Wiki is a community-driven AI-powered research directory of global startup ventures. Explore in-depth profiles of AI, Biotech, CleanTech, FinTech, Cybersecurity, and other deep-tech startups with funding data, financial metrics, competitive analysis, and team insights.' },
     { h2: 'Categories' },
     { ul: RECOGNIZED_CATEGORIES.map(cat => ({ label: cat, href: `${SITE_URL}/category/${CATEGORY_SLUGS[cat]}` })) },
     ...(recentSorted.length > 0

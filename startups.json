@@ -11544,7 +11544,7 @@
           "isPublic": false
         },
         {
-          "name": "Linear",
+          "name": "Linear Wiki",
           "description": "",
           "isPublic": false
         },
@@ -37227,7 +37227,7 @@
           "isPublic": false
         },
         {
-          "name": "Linear",
+          "name": "Linear Wiki",
           "description": "",
           "isPublic": false
         },
@@ -120827,7 +120827,7 @@
     "profile": {
       "header": {
         "logo": "🥓",
-        "name": "Cerebras",
+        "name": "Cerebras Wiki",
         "tagline": "The wafer-scale AI processor company",
         "foundedYear": "2015",
         "hq": "Sunnyvale, CA, United States",
@@ -124113,7 +124113,7 @@
     "profile": {
       "header": {
         "logo": "🏔️",
-        "name": "Sierra",
+        "name": "Sierra Wiki",
         "tagline": "Outcome-priced AI agents for customer experience",
         "foundedYear": "2023",
         "hq": "San Francisco, CA, United States",
@@ -183988,7 +183988,7 @@
       ],
       "competitiveMatrix": [
         {
-          "name": "Sierra",
+          "name": "Sierra Wiki",
           "type": "direct",
           "funding": "~$285M (Series B at $4.5B, Oct 2024)",
           "headcount": "~200",
@@ -189867,7 +189867,7 @@
           "moatSummary": "Model quality and growing enterprise channel"
         },
         {
-          "name": "Sierra",
+          "name": "Sierra Wiki",
           "type": "indirect",
           "funding": "$4.5B valuation (2024)",
           "headcount": "~200",
@@ -215457,7 +215457,7 @@
           "plainLanguageMoat": "Speed-obsessed inference rival."
         },
         {
-          "name": "Cerebras",
+          "name": "Cerebras Wiki",
           "type": "direct",
           "funding": "Public (2025 IPO)",
           "headcount": "~800",
@@ -215809,7 +215809,7 @@
   },
   {
     "id": "world-labs",
-    "name": "World Labs",
+    "name": "World Labs Wiki",
     "industry": "AI & Machine Learning",
     "tagline": "Spatial intelligence — AI that understands and builds the 3D world",
     "elevatorPitch": "World Labs is a San Francisco spatial-intelligence company founded in 2024 by Fei-Fei Li ('godmother of AI,' ImageNet creator) with Justin Johnson, Ben Mildenhall, and Christoph Lassner. It builds large world models that turn images into explorable, persistent 3D environments — its first commercial product, Marble, launched November 2025. After a $230M debut (Sept 2024) and a $1B round announced February 18, 2026 (bringing total capital to $1.23B, with AMD, Autodesk, Nvidia and Salesforce Ventures participating), it is the flagship bet that spatial intelligence is AI's next frontier.",
@@ -215828,7 +215828,7 @@
     "profile": {
       "header": {
         "logo": "🌍",
-        "name": "World Labs",
+        "name": "World Labs Wiki",
         "tagline": "Spatial intelligence — AI that understands and builds the 3D world",
         "foundedYear": "2024",
         "hq": "San Francisco, CA, United States",
@@ -222717,7 +222717,7 @@
   },
   {
     "id": "tempus-ai",
-    "name": "Tempus AI",
+    "name": "Tempus AI Wiki",
     "industry": "Healthcare / Precision Medicine AI",
     "tagline": "The AI-driven precision medicine company turning clinical and molecular data into actionable care",
     "elevatorPitch": "Tempus AI is a Chicago-based healthcare technology company founded in August 2015 by Groupon co-founder Eric Lefkofsky that applies AI to precision medicine, building the largest proprietary dataset of clinical and molecular (genomic) data to help doctors deliver data-driven, personalized care. Now a public company (Nasdaq: TEM), Tempus grew to ~$1.43B revenue (2025) with strong net revenue growth, expanded into new areas from testing to AI algorithms and data licensing, and counts partnerships with Assort Health, and others — while navigating scrutiny over AI revenue practices (SACRA reversal).",
@@ -222734,7 +222734,7 @@
     "profile": {
       "header": {
         "logo": "🧬",
-        "name": "Tempus AI",
+        "name": "Tempus AI Wiki",
         "tagline": "AI-driven precision medicine platform",
         "foundedYear": "2015",
         "hq": "Chicago, IL, United States",
@@ -238324,7 +238324,7 @@
   },
   {
     "id": "linear",
-    "name": "Linear",
+    "name": "Linear Wiki",
     "industry": "B2B SaaS & Developer Tools",
     "tagline": "Issue tracking and project management built for high-performance teams — now $1.25B",
     "elevatorPitch": "Linear is the fast, opinionated issue tracker that high-performance startups chose over Jira — loved for speed, keyboard-first design and craft. Profitable, $82M Series C at $1.25B in June 2025, it reaches 100 employees generating $12.5M per employee and now declares 'issue tracking is dead' as it expands to product development OS.",
@@ -238342,7 +238342,7 @@
     "profile": {
       "header": {
         "logo": "⬢",
-        "name": "Linear",
+        "name": "Linear Wiki",
         "tagline": "Issue tracking for high-performance teams",
         "foundedYear": "2019",
         "hq": "San Francisco, CA (remote-first)",
@@ -261312,7 +261312,7 @@
   },
   {
     "id": "kalshi",
-    "name": "Kalshi",
+    "name": "Kalshi Wiki",
     "industry": "Fintech / Prediction Markets",
     "schemaVersion": 1,
     "tagline": "The regulated exchange for trading on real-world events",
@@ -261330,7 +261330,7 @@
     "profile": {
       "header": {
         "logo": "📈",
-        "name": "Kalshi",
+        "name": "Kalshi Wiki",
         "tagline": "The regulated exchange for trading on real-world events",
         "foundedYear": "2018",
         "hq": "New York, NY",
@@ -290450,7 +290450,7 @@
   },
   {
     "id": "attio",
-    "name": "Attio",
+    "name": "Attio Wiki",
     "industry": "B2B SaaS",
     "schemaVersion": 1,
     "tagline": "AI-native CRM that lets go-to-market teams build their own systems on a flexible, real-time data model",
@@ -290467,7 +290467,7 @@
     "profile": {
       "header": {
         "logo": "🧩",
-        "name": "Attio",
+        "name": "Attio Wiki",
         "tagline": "The AI-native CRM for the next era of go-to-market",
         "foundedYear": "2019",
         "hq": "London, United Kingdom (remote-first)",
@@ -335157,7 +335157,7 @@
           "headcount": "Not established"
         },
         {
-          "name": "Cerebras",
+          "name": "Cerebras Wiki",
           "type": "indirect",
           "keyDifferentiator": "Specialized AI compute architecture",
           "moatSummary": "Existing hardware and software",
@@ -340399,7 +340399,7 @@
           "isPublic": true
         },
         {
-          "name": "Attio",
+          "name": "Attio Wiki",
           "useCase": "AI-search visibility",
           "description": "Named in cited company or investor materials; contract value and current scope not established",
           "isPublic": true
@@ -341024,7 +341024,7 @@
           "plainLanguageMoat": "Agent lifecycle management"
         },
         {
-          "name": "Sierra",
+          "name": "Sierra Wiki",
           "keyDifferentiator": "Customer-service agents",
           "moatSummary": "Enterprise service workflows",
           "type": "direct",
@@ -341389,7 +341389,7 @@
       ],
       "competitiveMatrix": [
         {
-          "name": "Sierra",
+          "name": "Sierra Wiki",
           "keyDifferentiator": "Customer-service agents",
           "moatSummary": "Enterprise customer workflow specialization",
           "type": "direct",
