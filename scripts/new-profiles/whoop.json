@@ -1,0 +1,1105 @@
+{
+  "id": "whoop",
+  "name": "WHOOP",
+  "industry": "Consumer Health & Wearables",
+  "schemaVersion": 1,
+  "tagline": "The screenless strap that sells recovery as a subscription",
+  "elevatorPitch": "WHOOP makes a screenless wearable that measures strain, recovery and sleep, and sells it as a membership rather than a gadget. Founded in 2012 in Boston by Will Ahmed, John Capodilupo and Aurelian Nicolae, it built its following among elite athletes before crossing into the mainstream with the 2025 launch of WHOOP 5.0 and WHOOP MG. It now has 2.5M members, a bookings run rate of about $1.1B exiting 2025, and a $10.1B valuation after a $575M Series G in March 2026 led by Collaborative Fund with the Qatar Investment Authority, Mubadala, Abbott, Mayo Clinic and athlete investors including Cristiano Ronaldo and LeBron James. Its bet is that physiology, not notifications, is what people will pay for every month.",
+  "logoEmoji": "⌚",
+  "websiteUrl": "https://www.whoop.com",
+  "foundedYear": "2012",
+  "location": "Boston, MA, United States",
+  "founders": [
+    "Will Ahmed",
+    "John Capodilupo",
+    "Aurelian Nicolae"
+  ],
+  "lastUpdated": "2026-10-17T00:00:00.000Z",
+  "profileQuality": 1,
+  "profile": {
+    "header": {
+      "logo": "⌚",
+      "name": "WHOOP",
+      "tagline": "The screenless strap that sells recovery as a subscription",
+      "foundedYear": "2012",
+      "hq": "Boston, MA, United States",
+      "employeeCount": "Not disclosed in reviewed sources",
+      "website": "https://www.whoop.com",
+      "stage": "Late-stage private; $10.1B valuation after a $575M Series G in March 2026; total funding above $950M"
+    },
+    "theTake": "WHOOP is the clearest example of a wearable company that chose subscription revenue over hardware margin, and it is now being rewarded for it. The strap has no screen, which sounds like a limitation until you see the economics: members pay $199 to $359 a year for coaching, analysis and hardware upgrades, so revenue recurs while hardware costs fall. That model produced 103% year-over-year bookings growth and a bookings run rate of roughly $1.1B exiting 2025, and it supported a $575M Series G at $10.1B in March 2026 — more than triple the $3.6B valuation of its 2021 round — led by Collaborative Fund with the Qatar Investment Authority, Abbott Laboratories and a roster of athlete investors from Cristiano Ronaldo to LeBron James.\n\nFinancially, the round came with an unusual disclosure for a private consumer company: WHOOP said 2025 was cash flow positive, on top of 103% bookings growth and a hiring plan for 600-plus roles. The product has also widened. WHOOP 5.0 and the medical-grade WHOOP MG, launched in May 2025, added blood pressure insights, ECG and AFib detection with FDA clearance, irregular-rhythm notifications and longer battery life, turning a recovery tracker into something closer to a preventive health device. WHOOP Advanced Labs added blood biomarker testing, WHOOP Coach put a generative AI coach on top of the data, and WHOOP Unite sells the same platform to employers, sports teams and health systems. That breadth matters because the consumer wearable market is crowded and cheap: Apple, Garmin and Oura all sell credible alternatives, and Whoop's answer is depth of physiological insight plus a clinical-grade feature set that a watch maker has to be careful about claiming.\n\nThe open questions are cost and proof. WHOOP spends heavily on athlete sponsorships, media and R&D, and it does not publish full financials — though it says 2025 was cash flow positive, profitability on a net basis has not been disclosed, so the Series G is capital to keep growing a subscription base that must eventually justify a $10.1B mark. Churn is the real adversary — a $239-a-year membership has to keep proving value after the novelty fades, and the company's expansion into blood testing and medical features raises both regulatory exposure and support costs. If it can convert its athlete credibility into a durable consumer health subscription, with employers and insurers paying part of the bill through WHOOP Unite, the valuation is defensible. If the market treats it as a fitness gadget with a recurring fee, the multiple compresses.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "2012 in Boston by Will Ahmed, John Capodilupo and Aurelian Nicolae",
+        "verified": true
+      },
+      {
+        "label": "Valuation",
+        "value": "$10.1B after a $575M Series G in March 2026, up from $3.6B in 2021",
+        "verified": true
+      },
+      {
+        "label": "Traction",
+        "value": "2.5M members; bookings grew 103% YoY and exited 2025 at a ~$1.1B run rate",
+        "verified": true
+      },
+      {
+        "label": "Business model",
+        "value": "Membership subscriptions from $199 to $359 per year, with hardware included",
+        "verified": true
+      },
+      {
+        "label": "Product",
+        "value": "WHOOP 5.0 and WHOOP MG (May 2025) with ECG, AFib detection, blood pressure insights and up to 14-day battery",
+        "verified": true
+      },
+      {
+        "label": "Investors",
+        "value": "Collaborative Fund led the Series G; QIA, Mubadala, Abbott, Mayo Clinic and athlete investors participated",
+        "verified": true
+      }
+    ],
+    "latestSignal": [
+      {
+        "headline": "WHOOP raises $575M at a $10.1B valuation",
+        "abstract": "The Series G was led by Collaborative Fund with participation from the Qatar Investment Authority, Abbott Laboratories and individual investors including Cristiano Ronaldo, LeBron James, Rory McIlroy and Niall Horan. The company disclosed 2.5M members and 103% bookings growth, with a bookings run rate of about $1.1B exiting 2025.",
+        "publisher": "WHOOP press center",
+        "date": "2026-03-31",
+        "url": "https://www.whoop.com/us/en/press-center/whoop-announces-series-g-funding/"
+      },
+      {
+        "headline": "WHOOP launches 5.0 and MG with medical-grade sensing",
+        "abstract": "The May 2025 hardware generation introduced ECG and AFib detection with FDA clearance, blood pressure insights, irregular rhythm notifications and up to 14 days of battery life, alongside a redesigned membership tier structure.",
+        "publisher": "WHOOP",
+        "date": "2025-05-08",
+        "url": "https://www.whoop.com/us/en/thelocker/whoop-5-0-and-whoop-mg/"
+      },
+      {
+        "headline": "WHOOP Advanced Labs brings blood testing into the membership",
+        "abstract": "WHOOP added at-home and lab-based blood biomarker testing, pairing results with its coaching layer so members can act on inflammation, hormones and metabolic markers rather than just sleep and strain.",
+        "publisher": "WHOOP",
+        "date": "2025-09-16",
+        "url": "https://www.whoop.com/us/en/advanced-labs/"
+      }
+    ],
+    "about": "WHOOP was founded in 2012 in Boston by Will Ahmed, John Capodilupo and Aurelian Nicolae. Ahmed, a Harvard undergraduate rower, was interested in how the body responds to training load and built the first strap around continuous heart-rate variability rather than step counting. The company's early customers were athletes and teams — it became a fixture in professional sports, college athletics and the military — and the screenless, always-on strap became its signature: no display, no notifications, just data and a daily recovery score.\n\nThe commercial model followed the product logic. Rather than selling hardware at a margin, WHOOP bundles the strap into a membership and charges annually, which aligns the company with retention and gives it recurring revenue. That model made the company a unicorn in 2020 ($100M at $1.2B), then a $3.6B company in 2021 after a $200M round led by SoftBank Vision Fund 2. Membership tiers now run from $199 to $359 a year, with the medical-grade MG tier at the top.\n\nWHOOP 5.0 and WHOOP MG, launched in May 2025, were the biggest product step in the company's history: smaller sensors, up to 14-day battery, ECG and AFib detection cleared by the FDA, blood pressure insights, and a faster processor for on-device analytics. The company paired the hardware with software — WHOOP Coach, a generative AI assistant that answers questions about sleep, strain and recovery, and WHOOP Advanced Labs, which adds blood biomarker testing. WHOOP Unite packages the platform for employers, sports organisations and health systems, giving the company a second, less consumer-cyclical channel.\n\nThe March 2026 Series G was a validation round as much as a financing: $575M at a $10.1B valuation, led by Collaborative Fund, with a long list of institutional backers — 2PointZero Group, the Qatar Investment Authority, Mubadala, Abbott, Mayo Clinic, Macquarie Capital, Glade Brook, B-Flexion, IVP, Foundry, Accomplice, Affinity Partners, Promus Ventures and Bullhound Capital — plus athletes including Cristiano Ronaldo, LeBron James, Rory McIlroy, Reggie Miller, Niall Horan, Virgil van Dijk and Shane Lowry. WHOOP disclosed 2.5M members, bookings growth of 103% year over year, a bookings run rate of about $1.1B exiting 2025 and positive operating cash flow for the year — the first time it has been that specific about scale. The money funds U.S. growth and expansion across Europe, the GCC, Latin America and Asia, plus 600-plus planned hires in R&D and international operations.",
+    "fundingRounds": [
+      {
+        "date": "2013",
+        "roundType": "Seed / Series A",
+        "amount": "Not disclosed in reviewed sources",
+        "leadInvestors": "Early angel and venture investors",
+        "valuationAtRound": "Not disclosed",
+        "sourceUrl": "https://www.crunchbase.com/organization/whoop",
+        "roundNotes": "Early capital funded the first WHOOP strap and the professional sports pilot programme."
+      },
+      {
+        "date": "2020-12",
+        "roundType": "Series E",
+        "amount": "$100M",
+        "leadInvestors": "IVP",
+        "valuationAtRound": "$1.2B",
+        "sourceUrl": "https://www.whoop.com/us/en/press-center/",
+        "roundNotes": "Made WHOOP a unicorn and funded WHOOP 4.0 and international expansion."
+      },
+      {
+        "date": "2021-08",
+        "roundType": "Series F",
+        "amount": "$200M",
+        "leadInvestors": "SoftBank Vision Fund 2",
+        "valuationAtRound": "$3.6B",
+        "sourceUrl": "https://www.whoop.com/us/en/press-center/",
+        "roundNotes": "Largest round before 2026; funded the transition to a membership-first business."
+      },
+      {
+        "date": "2026-03-31",
+        "roundType": "Series G",
+        "amount": "$575M",
+        "leadInvestors": "Collaborative Fund; 2PointZero, QIA, Mubadala, Abbott, Mayo Clinic and athlete investors",
+        "valuationAtRound": "$10.1B",
+        "sourceUrl": "https://www.whoop.com/us/en/press-center/whoop-announces-series-g-funding/",
+        "roundNotes": "Tripled the 2021 valuation; total funding now above $950M. Proceeds fund U.S. and international expansion (Europe, GCC, Latin America, Asia); WHOOP said 2025 was cash flow positive."
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series E",
+        "valuation": "$1.2B",
+        "date": "2020-12",
+        "impliedGrowth": "First unicorn mark"
+      },
+      {
+        "round": "Series F",
+        "valuation": "$3.6B",
+        "date": "2021-08",
+        "impliedGrowth": "3x in eight months during the pandemic wearable boom"
+      },
+      {
+        "round": "Series G",
+        "valuation": "$10.1B",
+        "date": "2026-03",
+        "impliedGrowth": "~2.8x versus 2021, driven by 2.5M members and a ~$1.1B bookings run rate"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Not disclosed; membership pricing bundles hardware, so gross margin depends on device cost and replacement cadence",
+      "ltvCac": "Not disclosed; management points to athlete credibility and word-of-mouth as low-cost acquisition",
+      "paybackPeriod": "Not disclosed; annual memberships typically recover acquisition cost within the first year",
+      "arr": "Bookings run rate of about $1.1B exiting 2025; membership revenue is recognised over the subscription term",
+      "burnMultiple": "Not disclosed; the company has not published profitability",
+      "revenueGrowth": "Bookings grew 103% year over year, with a ~$1.1B run rate exiting 2025"
+    },
+    "revenueStatus": {
+      "text": "WHOOP is private and does not publish audited financials. It disclosed in March 2026 that bookings grew 103% year over year and that it exited 2025 with a bookings run rate of about $1.1B, alongside 2.5M members. Revenue is primarily membership subscriptions priced from $199 to $359 per year, with hardware bundled; WHOOP Unite adds enterprise contracts with employers, teams and health systems, and Advanced Labs adds paid testing. Bookings are not the same as recognised revenue — annual memberships are earned over 12 months — and while WHOOP said 2025 was cash flow positive, it has not disclosed net profitability, gross margin or churn.",
+      "sourced": true,
+      "source": "https://www.whoop.com/us/en/press-center/whoop-announces-series-g-funding/"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Founders and management",
+        "tier": "Founders",
+        "notes": "Will Ahmed remains CEO and the public face of the company; founders retain significant equity and board control",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "Collaborative Fund (Series G lead)",
+        "tier": "Tier 1",
+        "notes": "Led the $575M round at a $10.1B valuation in March 2026",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "SoftBank Vision Fund 2 and IVP",
+        "tier": "Tier 1",
+        "notes": "Led the 2021 Series F and 2020 Series E respectively; both remain on the cap table",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "QIA, Mubadala, 2PointZero and Mayo Clinic",
+        "tier": "Sovereign and strategic",
+        "notes": "Participated in the Series G; Mayo Clinic and Abbott's involvement is strategically relevant given WHOOP's clinical and preventive-health ambitions",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "Abbott Laboratories",
+        "tier": "Corporate strategic",
+        "notes": "Participated in the Series G alongside Mayo Clinic, aligning with WHOOP's move into medical-grade sensing and diagnostics",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "Athlete and celebrity investors",
+        "tier": "Strategic individuals",
+        "notes": "Cristiano Ronaldo, LeBron James, Rory McIlroy, Reggie Miller, Niall Horan and others joined the Series G",
+        "ownershipEstimate": "Small individual stakes"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Collaborative Fund",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series G (lead)"
+        ],
+        "totalEstimatedCheck": "Led the $575M round",
+        "fundStageFocus": "Early and growth stage, mission-driven consumer and climate",
+        "profileUrl": "https://www.collaborativefund.com/",
+        "firmDescription": "New York-based venture firm that led WHOOP's $575M Series G at a $10.1B valuation.",
+        "notablePortfolio": "Not disclosed in reviewed sources",
+        "investorType": "Venture capital",
+        "partnerName": "",
+        "firmWebsite": "https://www.collaborativefund.com/"
+      },
+      {
+        "firmName": "SoftBank Vision Fund 2",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series F (lead)"
+        ],
+        "totalEstimatedCheck": "Led the $200M 2021 round",
+        "fundStageFocus": "Late-stage growth",
+        "profileUrl": "https://visionfund.com/",
+        "firmDescription": "SoftBank's growth fund, which led WHOOP's $200M Series F at a $3.6B valuation in 2021.",
+        "notablePortfolio": "Not disclosed in reviewed sources",
+        "investorType": "Growth fund",
+        "partnerName": "",
+        "firmWebsite": "https://visionfund.com/"
+      },
+      {
+        "firmName": "Mubadala Investment Company",
+        "tier": "Sovereign wealth",
+        "roundsParticipated": [
+          "Series G"
+        ],
+        "totalEstimatedCheck": "Not disclosed",
+        "fundStageFocus": "Sovereign direct investment",
+        "profileUrl": "https://www.mubadala.com/",
+        "firmDescription": "Abu Dhabi's sovereign investor, which joined the Series G alongside QIA, 2PointZero and Mayo Clinic.",
+        "notablePortfolio": "Not disclosed in reviewed sources",
+        "investorType": "Sovereign wealth fund",
+        "partnerName": "",
+        "firmWebsite": "https://www.mubadala.com/"
+      },
+      {
+        "firmName": "Mayo Clinic",
+        "tier": "Strategic health institution",
+        "roundsParticipated": [
+          "Series G"
+        ],
+        "totalEstimatedCheck": "Not disclosed",
+        "fundStageFocus": "Strategic investment",
+        "profileUrl": "https://www.mayoclinic.org/",
+        "firmDescription": "The health system invested in the Series G, tying WHOOP's preventive-health platform to a clinical institution.",
+        "notablePortfolio": "Not disclosed in reviewed sources",
+        "investorType": "Strategic investor",
+        "partnerName": "",
+        "firmWebsite": "https://www.mayoclinic.org/"
+      },
+      {
+        "firmName": "Qatar Investment Authority",
+        "tier": "Sovereign wealth",
+        "roundsParticipated": [
+          "Series G"
+        ],
+        "totalEstimatedCheck": "Not disclosed",
+        "fundStageFocus": "Sovereign direct investment",
+        "profileUrl": "https://www.qia.qa/",
+        "firmDescription": "Qatar's sovereign wealth fund, which participated in the 2026 round alongside Abbott Laboratories.",
+        "notablePortfolio": "Not disclosed in reviewed sources",
+        "investorType": "Sovereign wealth fund",
+        "partnerName": "",
+        "firmWebsite": "https://www.qia.qa/"
+      },
+      {
+        "firmName": "Abbott Laboratories",
+        "tier": "Corporate strategic",
+        "roundsParticipated": [
+          "Series G"
+        ],
+        "totalEstimatedCheck": "Not disclosed",
+        "fundStageFocus": "Strategic corporate investment",
+        "profileUrl": "https://www.abbott.com/",
+        "firmDescription": "Medical device and diagnostics company whose participation aligns with WHOOP's move into clinical-grade sensing and blood testing.",
+        "notablePortfolio": "Not disclosed in reviewed sources",
+        "investorType": "Corporate strategic",
+        "partnerName": "",
+        "firmWebsite": "https://www.abbott.com/"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Series E (December 2020)",
+        "investors": [
+          {
+            "name": "IVP",
+            "role": "Lead"
+          }
+        ],
+        "roundHighlights": "$100M at a $1.2B valuation."
+      },
+      {
+        "round": "Series F (August 2021)",
+        "investors": [
+          {
+            "name": "SoftBank Vision Fund 2",
+            "role": "Lead"
+          }
+        ],
+        "roundHighlights": "$200M at $3.6B."
+      },
+      {
+        "round": "Series G (March 2026)",
+        "investors": [
+          {
+            "name": "Collaborative Fund",
+            "role": "Lead"
+          },
+          {
+            "name": "Qatar Investment Authority, Abbott Laboratories",
+            "role": "Participants"
+          },
+          {
+            "name": "Cristiano Ronaldo, LeBron James, Rory McIlroy and others",
+            "role": "Individual investors"
+          }
+        ],
+        "roundHighlights": "$575M at $10.1B; total funding above $950M."
+      }
+    ],
+    "notableAngels": [
+      {
+        "name": "Cristiano Ronaldo",
+        "background": "Footballer and global brand, an investor in the Series G",
+        "knownFor": "One of the most-followed athletes in the world",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "LeBron James",
+        "background": "NBA player and investor, a Series G participant",
+        "knownFor": "Four-time NBA champion and prolific startup investor",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Rory McIlroy",
+        "background": "Professional golfer and Series G investor",
+        "knownFor": "Multiple major championships",
+        "linkedInUrl": ""
+      }
+    ],
+    "products": [
+      {
+        "name": "WHOOP 5.0 membership",
+        "description": "Screenless strap with continuous heart rate, HRV, sleep and strain tracking, sold as an annual membership.",
+        "category": "Wearable",
+        "deploymentStatus": "live since May 2025",
+        "longDescription": "The core product: a screenless sensor worn on the wrist, arm or clothing that streams heart rate and HRV continuously and turns the data into a daily recovery score, strain target and sleep coaching. WHOOP 5.0 is smaller and faster than 4.0, with up to 14 days of battery and the same membership-bundled hardware model.",
+        "keySpecs": "Continuous HR and HRV; sleep and strain scores; up to 14-day battery; $199-$299 per year depending on term",
+        "knownCustomers": [
+          "2.5M members"
+        ],
+        "differentiators": "No screen, which means no distraction and better battery life; coaching-first software",
+        "plainEnglishExplanation": "It is a strap you wear all day that tells you how hard to train and how well you slept."
+      },
+      {
+        "name": "WHOOP MG",
+        "description": "Medical-grade tier adding ECG, FDA-cleared AFib detection and blood pressure insights.",
+        "category": "Medical-grade wearable",
+        "deploymentStatus": "live in the U.S. since May 2025",
+        "longDescription": "WHOOP MG is the clinical tier: on-demand ECG, FDA-cleared AFib detection, irregular rhythm notifications and blood pressure insights, priced at the top of the membership range. It moves WHOOP from fitness tracking toward preventive health monitoring, and it is the tier most relevant to employer and health-system buyers.",
+        "keySpecs": "ECG; FDA-cleared AFib detection; blood pressure insights; $359 per year",
+        "knownCustomers": [
+          "Health-focused members",
+          "WHOOP Unite customers"
+        ],
+        "differentiators": "Clinical features in a screenless consumer form factor",
+        "plainEnglishExplanation": "It is the version that can flag a heart rhythm problem, not just count your steps."
+      },
+      {
+        "name": "WHOOP Coach",
+        "description": "Generative AI assistant that answers questions about sleep, strain, recovery and training.",
+        "category": "AI coaching",
+        "deploymentStatus": "live",
+        "longDescription": "WHOOP Coach uses a large language model to turn the member's own physiological data into conversational answers — why recovery dropped, what to change before a race, how to adjust training. It is a retention feature as much as a utility: the more the member talks to the coach, the more value the subscription carries.",
+        "keySpecs": "LLM-based coaching; personalised to member data; included in membership",
+        "knownCustomers": [
+          "Members"
+        ],
+        "differentiators": "Coaching grounded in continuous physiological data rather than generic advice",
+        "plainEnglishExplanation": "It is a chatbot that knows your body's data and answers training questions."
+      },
+      {
+        "name": "WHOOP Advanced Labs",
+        "description": "Blood biomarker testing paired with WHOOP data and coaching.",
+        "category": "Diagnostics",
+        "deploymentStatus": "live in the U.S.",
+        "longDescription": "Advanced Labs adds blood testing — hormones, inflammation, metabolic and other markers — to the membership, with results integrated into the app. It expands WHOOP from what a wearable can sense to what a lab can measure, and creates an upsell and a clinical data set at the same time.",
+        "keySpecs": "Blood biomarker panels; results in-app; paid add-on",
+        "knownCustomers": [
+          "Members opting into testing"
+        ],
+        "differentiators": "Combines continuous wearable data with periodic lab data",
+        "plainEnglishExplanation": "It adds blood tests so the app can see things a wrist strap cannot."
+      },
+      {
+        "name": "WHOOP Unite",
+        "description": "Enterprise platform for employers, sports teams, military and health systems.",
+        "category": "Enterprise health",
+        "deploymentStatus": "live and expanding",
+        "longDescription": "WHOOP Unite packages devices, dashboards and population analytics for organisations that want to monitor and improve the health of groups — professional and college teams, military units, employers and health systems. It is the company's least consumer-cyclical channel and the focus of part of the Series G proceeds.",
+        "keySpecs": "Fleet management; population dashboards; integrations with wellness programmes",
+        "knownCustomers": [
+          "Professional sports teams",
+          "Employers",
+          "Military and research programmes"
+        ],
+        "differentiators": "Consumer-grade hardware with organisation-level analytics",
+        "plainEnglishExplanation": "It is the version sold to companies and teams to look after groups of people."
+      }
+    ],
+    "platforms": [
+      {
+        "name": "Screenless physiological sensing",
+        "description": "Continuous optical heart rate and HRV capture in a band with no display.",
+        "howItWorks": "The strap samples heart rate and HRV continuously, stores data locally and syncs to the phone, where models convert it into recovery, strain and sleep scores. Removing the screen cuts power draw and lets the device run for up to 14 days.",
+        "productsItPowers": [
+          "WHOOP 5.0",
+          "WHOOP MG",
+          "WHOOP Coach"
+        ]
+      },
+      {
+        "name": "Membership and coaching platform",
+        "description": "Subscription, data and coaching layer that turns sensor data into daily guidance.",
+        "howItWorks": "Annual memberships bundle hardware and software; the app delivers scores, trends and AI coaching, and the company ships upgraded hardware to members as part of the membership rather than as a separate purchase.",
+        "productsItPowers": [
+          "Consumer memberships",
+          "WHOOP Advanced Labs",
+          "WHOOP Unite"
+        ]
+      }
+    ],
+    "pricingModel": "Membership subscriptions rather than hardware sales. WHOOP 5.0 starts at $199 per year (with longer commitments reducing the effective annual price), the mid tier runs around $239, and WHOOP MG is $359 per year. Hardware is included and upgraded within the membership. WHOOP Advanced Labs is a paid add-on, and WHOOP Unite is sold as enterprise contracts per member. The model trades upfront hardware margin for recurring revenue and retention, and pushes the company to keep adding features that justify renewal.",
+    "integrationEcosystem": [
+      {
+        "name": "Apple Health and Google Health Connect",
+        "description": "Two-way sync of activity, sleep and heart data with the phone's health platform.",
+        "integrationType": "Health platform integration"
+      },
+      {
+        "name": "Strava and Garmin",
+        "description": "Imports workouts and exports activity so WHOOP can sit alongside existing training tools.",
+        "integrationType": "Fitness platform integration"
+      },
+      {
+        "name": "WHOOP Unite dashboards",
+        "description": "Enterprise integrations for teams, employers and research programmes.",
+        "integrationType": "Enterprise API"
+      },
+      {
+        "name": "Advanced Labs partners",
+        "description": "Laboratory networks that process blood panels ordered through the app.",
+        "integrationType": "Diagnostics partnership"
+      }
+    ],
+    "techStack": [
+      {
+        "category": "Wearable hardware",
+        "technologies": [
+          "Optical heart rate and HRV sensors",
+          "ECG electrodes (MG)",
+          "On-device processing",
+          "Up to 14-day battery"
+        ],
+        "plainEnglishExplanation": "The strap is built to sense continuously for two weeks without a screen draining the battery."
+      },
+      {
+        "category": "Physiology models",
+        "technologies": [
+          "Recovery and strain algorithms",
+          "Sleep staging",
+          "AFib and irregular rhythm detection",
+          "Blood pressure insights"
+        ],
+        "plainEnglishExplanation": "The value is in the models that turn raw heart data into a simple daily score and clinical flags."
+      },
+      {
+        "category": "AI and coaching",
+        "technologies": [
+          "WHOOP Coach (LLM-based)",
+          "Personalised recommendations",
+          "Trend and anomaly detection"
+        ],
+        "plainEnglishExplanation": "A generative assistant explains the data and tells members what to do about it."
+      },
+      {
+        "category": "Health data platform",
+        "technologies": [
+          "Cloud data pipeline",
+          "Health platform integrations",
+          "Enterprise analytics (WHOOP Unite)"
+        ],
+        "plainEnglishExplanation": "Data flows from the strap to the cloud to the app, and from there to teams and employers."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Recovery and strain models",
+        "description": "Algorithms that convert continuous HRV, heart rate, sleep and respiratory data into recovery, strain and sleep scores.",
+        "category": "Physiology analytics",
+        "keySpecs": "Continuously validated against athlete and member data across 2.5M members",
+        "differentiators": "More than a decade of longitudinal training-load data and validation with elite athletes",
+        "plainEnglishExplanation": "Its scores are trusted because they have been checked against real athletes for years."
+      },
+      {
+        "name": "Screenless sensing architecture",
+        "description": "Sensor and power design that allows continuous measurement with no display.",
+        "category": "Hardware",
+        "keySpecs": "Up to 14-day battery; ECG and AFib detection in the MG tier",
+        "differentiators": "Battery life and wearability that screen-based watches cannot match",
+        "plainEnglishExplanation": "Because there is no screen, it can measure all day for two weeks."
+      },
+      {
+        "name": "Clinical feature set",
+        "description": "FDA-cleared AFib detection plus blood pressure insights and ECG in a consumer membership.",
+        "category": "Regulated medical features",
+        "keySpecs": "FDA clearance for AFib detection; ECG; blood pressure insights",
+        "differentiators": "Medical-grade claims on a fitness device, supported by regulatory clearances",
+        "plainEnglishExplanation": "It can legitimately warn about heart rhythm issues, which most fitness bands cannot."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Recovery, strain and sleep algorithms",
+        "Continuous sensing hardware design",
+        "WHOOP Coach AI",
+        "WHOOP Unite enterprise platform"
+      ],
+      "keyClaims": [
+        "2.5M members and a ~$1.1B bookings run rate exiting 2025",
+        "Bookings growth of 103% year over year",
+        "FDA-cleared AFib detection in WHOOP MG",
+        "$10.1B valuation on a $575M Series G in March 2026"
+      ],
+      "plainLanguageSummary": "WHOOP's defensible assets are its longitudinal physiology data set, the algorithms trained on it, and a membership relationship that keeps members paying annually. The hardware is replicable; the decade of validated training-load data and the clinical clearances are harder to copy, and the athlete brand is the acquisition engine."
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Screenless continuous sensing with up to 14-day battery",
+        "FDA-cleared AFib detection inside a consumer membership",
+        "Generative AI coaching grounded in the member's own physiology"
+      ],
+      "commerciallyPositioned": [
+        "Membership-first model with hardware bundled, producing recurring revenue and 103% bookings growth",
+        "Athlete-led brand credibility that lowers acquisition cost",
+        "Clinical and enterprise channels (WHOOP Unite, Advanced Labs) beyond the consumer market"
+      ],
+      "summarySentence": "WHOOP differentiates on depth of physiological insight and a subscription model that monetises retention rather than device upgrades — with clinical features and elite-athlete credibility that mass-market watches struggle to match."
+    },
+    "marketSize": {
+      "tam": "Global wearable health and fitness market, plus preventive health monitoring and corporate wellness — hundreds of billions in device and subscription spend",
+      "sam": "Consumers willing to pay annually for recovery, sleep and clinical-grade monitoring in North America, Europe and the Gulf, plus employer and sports-team health programmes",
+      "som": "WHOOP's current base: 2.5M members and a bookings run rate of about $1.1B exiting 2025",
+      "marketGrowthRate": "WHOOP's bookings grew 103% year over year in 2025, well ahead of the broader wearable market, though growth from a larger base will naturally slow"
+    },
+    "marketDrivers": [
+      {
+        "driver": "Consumer shift from step counting to recovery, sleep and readiness",
+        "impact": "Favours WHOOP's coaching-heavy, screenless approach over feature-stuffed watches"
+      },
+      {
+        "driver": "Wearables gaining clinical credibility",
+        "impact": "AFib detection and blood pressure insights open reimbursement-adjacent and employer channels"
+      },
+      {
+        "driver": "Subscription economics in consumer hardware",
+        "impact": "Recurring revenue supports a much higher valuation multiple than device sales"
+      },
+      {
+        "driver": "Corporate and insurer interest in preventive health",
+        "impact": "WHOOP Unite can grow without acquiring every member individually"
+      },
+      {
+        "driver": "Athlete and creator marketing",
+        "impact": "Keeps acquisition costs low in a category where paid marketing is expensive"
+      }
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Oura",
+        "type": "direct",
+        "funding": "Raised $900M Series E at an $11B valuation in 2025; filed to go public",
+        "headcount": "Not disclosed in reviewed sources",
+        "keyDifferentiator": "Ring form factor, strong sleep focus and a fast-growing consumer brand",
+        "moatSummary": "Design, sleep science and retail distribution",
+        "plainLanguageMoat": "Oura made the ring desirable and is now bigger on the consumer side, with an IPO in progress."
+      },
+      {
+        "name": "Apple Watch",
+        "type": "direct",
+        "funding": "Public (NASDAQ: AAPL)",
+        "headcount": "Hundreds of thousands",
+        "keyDifferentiator": "Ubiquity, ECG, crash detection and an ecosystem people already own",
+        "moatSummary": "Platform distribution and brand",
+        "plainLanguageMoat": "Apple can put health features in front of hundreds of millions of people at no extra hardware cost."
+      },
+      {
+        "name": "Garmin",
+        "type": "direct",
+        "funding": "Public (NYSE: GRMN)",
+        "headcount": "Tens of thousands",
+        "keyDifferentiator": "Deep sport-specific metrics, GPS and rugged hardware",
+        "moatSummary": "Sports science and device breadth",
+        "plainLanguageMoat": "Garmin owns serious endurance athletes who want GPS and multisport data."
+      },
+      {
+        "name": "Whoop alternatives (Amazon Halo, Fitbit)",
+        "type": "indirect",
+        "funding": "Corporate parents",
+        "headcount": "Not disclosed in reviewed sources",
+        "keyDifferentiator": "Low cost and mass distribution",
+        "moatSummary": "Price and retail reach",
+        "plainLanguageMoat": "Cheap trackers compete on price, not on coaching depth."
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Churn and subscription fatigue",
+        "description": "Annual memberships must justify $199-$359 every year; if members stop perceiving new value, churn rises and the recurring-revenue model breaks.",
+        "mitigation": "Continuous feature releases (5.0, MG, Coach, Labs), hardware upgrades inside the membership and clinical features that raise switching costs",
+        "severity": "High",
+        "confidence": "Medium",
+        "plainLanguageSummary": "It has to keep earning the renewal every year."
+      },
+      {
+        "category": "Competition from platform giants",
+        "description": "Apple and Garmin can bundle comparable sensors into devices customers already own, compressing WHOOP's addressable market.",
+        "mitigation": "Differentiating on screenless wearability, coaching depth and clinical clearances rather than raw sensor count",
+        "severity": "High",
+        "confidence": "High",
+        "plainLanguageSummary": "Its rivals give away similar sensors inside products people already buy."
+      },
+      {
+        "category": "Regulatory exposure from medical features",
+        "description": "ECG, AFib detection and blood pressure insights bring FDA and international device regulation, plus liability if a feature misses a condition.",
+        "mitigation": "Formal clearances, clinical validation and careful claims language",
+        "severity": "Medium",
+        "confidence": "High",
+        "plainLanguageSummary": "Medical claims invite medical-level scrutiny."
+      },
+      {
+        "category": "Profitability not demonstrated",
+        "description": "WHOOP says 2025 was cash flow positive but has not disclosed net profitability or gross margin; heavy spending on athletes, media and R&D may outrun subscription growth.",
+        "mitigation": "Growing bookings, enterprise revenue and hardware cost reductions; the 2026 round provides runway",
+        "severity": "Medium",
+        "confidence": "Medium",
+        "plainLanguageSummary": "It is growing fast but has not shown it makes money."
+      },
+      {
+        "category": "Valuation and exit risk",
+        "description": "A $10.1B private valuation requires either a strong IPO market or continued private funding; a weaker consumer environment could force a down round.",
+        "mitigation": "Bookings growth, enterprise diversification and investor demand from sovereign and strategic backers",
+        "severity": "Medium",
+        "confidence": "Medium",
+        "plainLanguageSummary": "Its valuation assumes it keeps growing quickly."
+      },
+      {
+        "category": "Data privacy and security",
+        "description": "Continuous health data is among the most sensitive personal information, and a breach or misuse would be reputationally and legally costly.",
+        "mitigation": "Encryption, access controls and health-data compliance programmes",
+        "severity": "Medium",
+        "confidence": "Medium",
+        "plainLanguageSummary": "It holds intimate health data, so a breach would hurt badly."
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "FDA medical device rules for ECG, AFib detection and blood pressure features",
+        "HIPAA where WHOOP Unite handles health data for covered entities",
+        "State and international consumer health data privacy laws",
+        "FTC advertising rules on health and performance claims"
+      ],
+      "oversightBodies": [
+        "U.S. Food and Drug Administration",
+        "Federal Trade Commission",
+        "State health privacy regulators",
+        "EU Medical Device Regulation authorities"
+      ],
+      "pendingLegislation": [
+        "Expanding state comprehensive privacy and health data laws",
+        "FDA guidance on AI-enabled medical software and wearable diagnostics"
+      ],
+      "notes": "WHOOP sits between consumer electronics and medical devices, and its regulatory burden grows with every clinical feature. FDA clearance for AFib detection was a milestone that opened clinical positioning, but it also means the company must maintain quality systems, post-market surveillance and careful claims. Enterprise health work through WHOOP Unite can trigger HIPAA obligations depending on the customer, and international expansion brings EU MDR and local device regimes.",
+      "overallRisk": "Medium"
+    },
+    "leadership": [
+      {
+        "name": "Will Ahmed",
+        "title": "Founder & Chief Executive Officer",
+        "initials": "WA",
+        "background": "Founded WHOOP as a Harvard undergraduate rower interested in overtraining and recovery; has led the company from a sports-science experiment to a $10.1B consumer health business.",
+        "linkedInUrl": "https://www.linkedin.com/in/willahmed",
+        "tenure": "2012 - present"
+      },
+      {
+        "name": "John Capodilupo",
+        "title": "Co-founder & Chief Technology Officer",
+        "initials": "JC",
+        "background": "Co-founder who built WHOOP's sensing and software architecture, including the continuous HRV platform behind its recovery scores.",
+        "linkedInUrl": "",
+        "tenure": "2012 - present"
+      },
+      {
+        "name": "Aurelian Nicolae",
+        "title": "Co-founder",
+        "initials": "AN",
+        "background": "Co-founder involved in the original hardware and product design that established the screenless form factor.",
+        "linkedInUrl": "",
+        "tenure": "2012 - present (founder)"
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Will Ahmed",
+        "title": "Chief Executive Officer (board member)",
+        "affiliation": "WHOOP",
+        "isInvestorSeat": false,
+        "tenure": "2012 - present"
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering, hardware and data science",
+        "percentage": "~40%",
+        "headcount": "Not disclosed"
+      },
+      {
+        "function": "Consumer marketing, partnerships and brand",
+        "percentage": "~20%",
+        "headcount": "Not disclosed"
+      },
+      {
+        "function": "Member support and operations",
+        "percentage": "~20%",
+        "headcount": "Not disclosed"
+      },
+      {
+        "function": "Clinical, regulatory, finance and G&A",
+        "percentage": "~20%",
+        "headcount": "Not disclosed"
+      }
+    ],
+    "gtmMotion": "Brand-led consumer subscription growth anchored in elite sport. WHOOP seeds the strap with professional athletes, teams and military programmes, uses those relationships as proof and marketing, and converts visibility into direct-to-consumer annual memberships. Retail and carrier partnerships widen reach; WHOOP Unite adds a B2B motion selling to employers, teams and health systems; Advanced Labs and MG tier upgrades raise revenue per member. The 2026 round funds international expansion and enterprise sales.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Performance-focused consumers",
+        "tags": [
+          "Athletes",
+          "Biohackers",
+          "Recovery"
+        ],
+        "segmentSize": "Core of the 2.5M member base"
+      },
+      {
+        "segment": "Professional and college sports organisations",
+        "tags": [
+          "Teams",
+          "Sports science",
+          "WHOOP Unite"
+        ],
+        "segmentSize": "Hundreds of teams and programmes"
+      },
+      {
+        "segment": "Employers and health systems",
+        "tags": [
+          "Corporate wellness",
+          "Preventive health",
+          "Enterprise"
+        ],
+        "segmentSize": "Early-stage but strategic"
+      },
+      {
+        "segment": "Military and research programmes",
+        "tags": [
+          "Defence",
+          "Human performance",
+          "Research"
+        ],
+        "segmentSize": "Niche, high-credibility"
+      }
+    ],
+    "distributionChannels": [
+      {
+        "channel": "Direct-to-consumer website and app",
+        "efficiency": "Primary acquisition and retention channel"
+      },
+      {
+        "channel": "Athlete and team partnerships",
+        "efficiency": "High-credibility, low-cost brand marketing"
+      },
+      {
+        "channel": "Retail and carrier partnerships",
+        "efficiency": "Widens physical availability and trial"
+      },
+      {
+        "channel": "WHOOP Unite enterprise sales",
+        "efficiency": "Longer cycles, larger contracts, lower churn"
+      }
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Instant for consumer sign-up; one to two quarters for enterprise WHOOP Unite deals",
+      "dealSizeRange": "$199-$359 per member per year on the consumer side; per-seat enterprise contracts",
+      "winRate": "Not disclosed"
+    },
+    "knownCustomers": [
+      {
+        "name": "2.5M members",
+        "description": "Consumers on annual memberships across WHOOP 5.0 and MG tiers, disclosed at the March 2026 funding announcement.",
+        "isPublic": true,
+        "useCase": "Recovery, sleep and training guidance"
+      },
+      {
+        "name": "Professional sports teams and leagues",
+        "description": "WHOOP is used across professional and college sport, with partnerships spanning golf, football, baseball, MMA and soccer.",
+        "isPublic": true,
+        "useCase": "Athlete monitoring and load management"
+      },
+      {
+        "name": "Military and research programmes",
+        "description": "Defence and research organisations use WHOOP for human-performance monitoring.",
+        "isPublic": true,
+        "useCase": "Readiness and performance research"
+      },
+      {
+        "name": "Employers via WHOOP Unite",
+        "description": "Organisations buying population health analytics and devices for employees.",
+        "isPublic": true,
+        "useCase": "Workforce health and wellness"
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "PGA TOUR",
+        "type": "Sports partnership",
+        "description": "WHOOP is a partner of the PGA TOUR and has been worn by many of its players.",
+        "maturity": "Multi-year"
+      },
+      {
+        "partner": "NFLPA",
+        "type": "Player association",
+        "description": "Partnership giving players access to WHOOP for recovery and training monitoring.",
+        "maturity": "Multi-year"
+      },
+      {
+        "partner": "MLB",
+        "type": "League partnership",
+        "description": "WHOOP has been used across Major League Baseball for player monitoring.",
+        "maturity": "Multi-year"
+      },
+      {
+        "partner": "UFC",
+        "type": "Sports partnership",
+        "description": "WHOOP has partnered with the UFC on athlete performance and recovery.",
+        "maturity": "Multi-year"
+      },
+      {
+        "partner": "Abbott Laboratories",
+        "type": "Strategic investor",
+        "description": "Abbott participated in the Series G, aligning with WHOOP's clinical and diagnostics expansion.",
+        "maturity": "New (2026)"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2012",
+        "event": "WHOOP founded in Boston",
+        "description": "Will Ahmed, John Capodilupo and Aurelian Nicolae start the company around continuous physiological monitoring.",
+        "category": "Founding",
+        "sourceUrl": "https://www.whoop.com/us/en/press-center/",
+        "impact": "Establishes the screenless, recovery-first product thesis."
+      },
+      {
+        "date": "2015",
+        "event": "First WHOOP strap ships",
+        "description": "The original strap reaches early customers, largely athletes and teams.",
+        "category": "Product",
+        "sourceUrl": "https://www.whoop.com/us/en/press-center/",
+        "impact": "Creates the professional sports beachhead."
+      },
+      {
+        "date": "2020-12",
+        "event": "$100M Series E at $1.2B",
+        "description": "IVP leads a round that makes WHOOP a unicorn.",
+        "category": "Funding",
+        "sourceUrl": "https://www.whoop.com/us/en/press-center/",
+        "impact": "Funds WHOOP 4.0 and international growth."
+      },
+      {
+        "date": "2021-08",
+        "event": "$200M Series F at $3.6B",
+        "description": "SoftBank Vision Fund 2 leads the largest pre-2026 round.",
+        "category": "Funding",
+        "sourceUrl": "https://www.whoop.com/us/en/press-center/",
+        "impact": "Cements the membership model and the consumer push."
+      },
+      {
+        "date": "2023-09",
+        "event": "WHOOP Coach launches",
+        "description": "A generative AI coach is added to the membership, answering questions using the member's own data.",
+        "category": "Product",
+        "sourceUrl": "https://www.whoop.com/us/en/thelocker/whoop-coach/",
+        "impact": "Turns raw data into conversational guidance and raises retention."
+      },
+      {
+        "date": "2025-05-08",
+        "event": "WHOOP 5.0 and WHOOP MG launch",
+        "description": "New hardware adds ECG, FDA-cleared AFib detection, blood pressure insights and up to 14-day battery.",
+        "category": "Product",
+        "sourceUrl": "https://www.whoop.com/us/en/thelocker/whoop-5-0-and-whoop-mg/",
+        "impact": "Moves WHOOP into clinical-grade monitoring and a higher-priced tier."
+      },
+      {
+        "date": "2025-09",
+        "event": "WHOOP Advanced Labs launches",
+        "description": "Blood biomarker testing is added to the membership.",
+        "category": "Product",
+        "sourceUrl": "https://www.whoop.com/us/en/advanced-labs/",
+        "impact": "Expands from wearable sensing to diagnostics."
+      },
+      {
+        "date": "2026-03-31",
+        "event": "$575M Series G at $10.1B",
+        "description": "Collaborative Fund leads, with 2PointZero, QIA, Mubadala, Abbott, Mayo Clinic and athlete investors including Cristiano Ronaldo and LeBron James. WHOOP discloses 2.5M members, a ~$1.1B bookings run rate and positive 2025 cash flow.",
+        "category": "Funding",
+        "sourceUrl": "https://www.whoop.com/us/en/press-center/whoop-announces-series-g-funding/",
+        "impact": "Triples the 2021 valuation and funds enterprise and international expansion."
+      }
+    ],
+    "news": [
+      {
+        "headline": "WHOOP raises $575M at a $10.1B valuation",
+        "source": "WHOOP press center",
+        "date": "2026-03-31",
+        "summary": "Collaborative Fund led the round, with the Qatar Investment Authority, Abbott and athletes including Cristiano Ronaldo and LeBron James participating; WHOOP disclosed 2.5M members and 103% bookings growth.",
+        "url": "https://www.whoop.com/us/en/press-center/whoop-announces-series-g-funding/",
+        "categories": [
+          "Funding"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      },
+      {
+        "headline": "Whoop's valuation just tripled to $10 billion",
+        "source": "TechCrunch",
+        "date": "2026-03-31",
+        "summary": "The fitness-tracking company closed a $575M Series G, more than tripling its 2021 valuation on the back of subscription growth.",
+        "url": "https://techcrunch.com/2026/03/31/whoop-valuation-10b-series-g-fundraise/",
+        "categories": [
+          "Funding"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      },
+      {
+        "headline": "Whoop's wearable fitness tech lands $575M to reach $10.1B valuation",
+        "source": "Crunchbase News",
+        "date": "2026-03-31",
+        "summary": "Coverage of the round highlighted the mix of institutional, sovereign, strategic and celebrity investors and the subscription model behind the growth.",
+        "url": "https://news.crunchbase.com/venture/wearable-fitness-tech-ai-whoop-seriesg-funding/",
+        "categories": [
+          "Funding"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      },
+      {
+        "headline": "WHOOP launches 5.0 and MG with ECG and AFib detection",
+        "source": "WHOOP",
+        "date": "2025-05-08",
+        "summary": "The new hardware generation added FDA-cleared AFib detection, blood pressure insights and a 14-day battery to the membership.",
+        "url": "https://www.whoop.com/us/en/thelocker/whoop-5-0-and-whoop-mg/",
+        "categories": [
+          "Product"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      },
+      {
+        "headline": "WHOOP adds blood testing with Advanced Labs",
+        "source": "WHOOP",
+        "date": "2025-09-16",
+        "summary": "Members can add blood biomarker panels that integrate with wearable data, extending WHOOP beyond what a strap can sense.",
+        "url": "https://www.whoop.com/us/en/advanced-labs/",
+        "categories": [
+          "Product"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      }
+    ],
+    "sources": [
+      {
+        "claim": "WHOOP raised a $575M Series G at a $10.1B valuation led by Collaborative Fund, with QIA, Abbott and athlete investors participating",
+        "sourceName": "WHOOP press center",
+        "url": "https://www.whoop.com/us/en/press-center/whoop-announces-series-g-funding/",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "WHOOP said 2025 was cash flow positive and that it plans to hire more than 600 people in 2026, with Series G proceeds funding U.S. growth and expansion across Europe, the GCC, Latin America and Asia",
+        "sourceName": "WHOOP press center",
+        "url": "https://www.whoop.com/us/en/press-center/whoop-announces-series-g-funding/",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "WHOOP disclosed 2.5M members, 103% bookings growth and a bookings run rate of about $1.1B exiting 2025",
+        "sourceName": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/news/whoop-is-raising-575-million-from-investors-and-star-athletes-including-cristiano-ronaldo-lebron-james-100052893.html",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "The Series G valued WHOOP at $10.1B and brought total funding to more than $950M",
+        "sourceName": "MobiHealthNews",
+        "url": "https://www.mobihealthnews.com/news/whoop-raises-575m-hits-101b-valuation",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "WHOOP's valuation tripled from $3.6B in 2021 to $10.1B in 2026",
+        "sourceName": "TechCrunch",
+        "url": "https://techcrunch.com/2026/03/31/whoop-valuation-10b-series-g-fundraise/",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "WHOOP 5.0 and WHOOP MG launched in May 2025 with ECG, FDA-cleared AFib detection, blood pressure insights and up to 14-day battery life",
+        "sourceName": "WHOOP",
+        "url": "https://www.whoop.com/us/en/thelocker/whoop-5-0-and-whoop-mg/",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "WHOOP membership tiers run from $199 to $359 per year, with hardware included",
+        "sourceName": "WHOOP membership page",
+        "url": "https://www.whoop.com/us/en/membership/",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "WHOOP Advanced Labs adds blood biomarker testing integrated with WHOOP data",
+        "sourceName": "WHOOP",
+        "url": "https://www.whoop.com/us/en/advanced-labs/",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "WHOOP Coach is a generative AI coaching feature using the member's physiological data",
+        "sourceName": "WHOOP",
+        "url": "https://www.whoop.com/us/en/thelocker/whoop-coach/",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "WHOOP Unite is the enterprise offering for teams, employers and health systems",
+        "sourceName": "WHOOP",
+        "url": "https://www.whoop.com/us/en/whoop-unite/",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "WHOOP raised $100M at a $1.2B valuation in December 2020 and $200M at $3.6B in August 2021",
+        "sourceName": "Crunchbase",
+        "url": "https://www.crunchbase.com/organization/whoop",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "WHOOP has partnerships across professional sports including the PGA TOUR, NFLPA, MLB and UFC",
+        "sourceName": "WHOOP partners page",
+        "url": "https://www.whoop.com/us/en/partners/",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "WHOOP was founded in 2012 in Boston by Will Ahmed, John Capodilupo and Aurelian Nicolae",
+        "sourceName": "WHOOP about page",
+        "url": "https://www.whoop.com/us/en/about/",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      }
+    ],
+    "jobs": "https://www.whoop.com/us/en/careers/"
+  },
+  "similarStartupIds": [
+    "oura",
+    "function-health",
+    "tempus-ai",
+    "hippocratic-ai",
+    "openevidence"
+  ]
+}

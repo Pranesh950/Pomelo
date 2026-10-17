@@ -1,0 +1,1357 @@
+{
+  "id": "polymarket",
+  "name": "Polymarket",
+  "industry": "Fintech / Prediction Markets",
+  "schemaVersion": 1,
+  "tagline": "The world's largest prediction market — now CFTC-regulated in the U.S.",
+  "elevatorPitch": "Polymarket is the world's largest prediction market: a venue where users trade on the outcome of elections, sports, economics, culture and world events. Founded in June 2020 in New York by Shayne Coplan, it spent 2022-2025 locked out of the U.S. after a CFTC settlement and grew internationally instead — the 2024 presidential race alone drew over $3.3B in wagers. The 2025 acquisition of a CFTC-licensed exchange (QCX, $112M) reopened the U.S., and a $2B commitment from NYSE parent Intercontinental Exchange made it a strategic asset for mainstream finance. By 2026 it had launched a regulated U.S. exchange, expanded taker fees beyond irrelevance into a real business — the company told CNBC its annualized revenue passed $1B — and was reported raising at a $21B valuation.",
+  "logoEmoji": "🔮",
+  "websiteUrl": "https://polymarket.com",
+  "foundedYear": "2020",
+  "location": "New York, NY, United States",
+  "founders": [
+    "Shayne Coplan"
+  ],
+  "lastUpdated": "2026-10-17T00:00:00.000Z",
+  "profileQuality": 1,
+  "profile": {
+    "header": {
+      "logo": "🔮",
+      "name": "Polymarket",
+      "tagline": "The world's largest prediction market — now CFTC-regulated in the U.S.",
+      "foundedYear": "2020",
+      "hq": "New York, NY, United States (legal domicile Panama)",
+      "employeeCount": "~460 (LeadIQ estimate, Aug 2026; company does not disclose)",
+      "website": "https://polymarket.com",
+      "stage": "Private; $21B reported valuation (Aug 2026, unconfirmed); $15B round closed April 2026; >$1B annualized revenue (company-stated, June 2026)"
+    },
+    "theTake": "Polymarket is the category-defining prediction market, and 2026 is the year it stopped being a crypto curiosity and became a financial exchange with a real business. In one year it cleared its regulatory path back into the United States, launched a CFTC-regulated exchange, lifted the U.S. waitlist, expanded trading fees far enough that the company told CNBC its annualized revenue passed $1 billion, and was reported raising $1B at a $21B valuation led by 1789 Capital — up 40% from the $15B round it closed quietly in April with D.E. Shaw and G Squared. NYSE parent Intercontinental Exchange has committed up to $2 billion, giving the world's most-watched crypto-native venue the balance sheet and data distribution of a legacy exchange operator.\n\nThe arc is unusual. Founded in June 2020 by Shayne Coplan, Polymarket was fined $1.4M by the CFTC in 2022 and blocked from serving U.S. users, so it built abroad — and became famous doing it, with the 2024 presidential race drawing more than $3.3B. Then the calculus flipped: a second Trump administration eased the regulatory environment, the CFTC and DOJ dropped their probes in July 2025, Coplan bought a licensed exchange (QCX) for $112M, and Donald Trump Jr. joined as an advisor while his firm 1789 Capital invested. ICE followed with up to $2B at an $8B pre-money valuation in October 2025. By May 2026 the U.S. exchange was open to any American with the mobile app, and daily notional volume had climbed past $100M domestically and $150M internationally.\n\nThe open questions are as large as the opportunity. Kalshi, its most direct regulated rival, raised at $22B in May 2026 and is reported to be seeking $40B, while federal appeals courts have begun siding with states that want to treat event contracts as gambling — a patchwork that could shrink the national market Polymarket's valuation assumes. Prediction markets remain plagued by insider-trading optics, market-manipulation debates and the reputational baggage of betting on war and disaster, and Polymarket's own fee shift in 2026 puts it in the awkward position of monetizing the liquidity that made it dominant. The bear case is that the category's growth is real but its winner is still undecided and its regulatory footing still fragile; the bull case is that once an exchange becomes the default place to price the future, everything else is distribution. Polymarket is the purest bet on that thesis.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "June 2020 in New York City by Shayne Coplan",
+        "verified": true
+      },
+      {
+        "label": "Valuation",
+        "value": "$21B reported (Aug 2026, unconfirmed); $15B closed April 2026; $9B post-money after ICE's initial $1B (Oct 2025)",
+        "verified": false
+      },
+      {
+        "label": "Revenue",
+        "value": ">$1B annualized, company-stated (June 2026), after taker fees were expanded in April 2026",
+        "verified": true
+      },
+      {
+        "label": "Trading volume",
+        "value": ">$250M/day combined notional (Aug 2026: >$100M U.S. + >$150M international, Dune data via CNBC)",
+        "verified": true
+      },
+      {
+        "label": "U.S. status",
+        "value": "CFTC-regulated designated contract market (Polymarket US); waitlist lifted May 2026",
+        "verified": true
+      },
+      {
+        "label": "Major investor",
+        "value": "Intercontinental Exchange (ICE), up to $2B total commitment; Founders Fund, Blockchain Capital and 1789 Capital also backers",
+        "verified": true
+      },
+      {
+        "label": "Employees",
+        "value": "~460 per LeadIQ estimate (Aug 2026); not company-disclosed, and LinkedIn still lists a much smaller range",
+        "verified": false
+      }
+    ],
+    "about": "Polymarket is a prediction market: users buy and sell shares in yes/no outcomes for elections, sports, economic data, weather, awards, legislation and world events, and the price of a share becomes a real-time probability estimate. The company was founded in June 2020 by Shayne Coplan, who was 21 at the time and still runs it as CEO and majority owner. It is headquartered in Manhattan, New York, with a legal domicile in Panama, and its international exchange settles in USDC on the Polygon blockchain through a hybrid order book.\n\nThe company spent its first years as a crypto-native DeFi experiment. It raised a $4M seed led by Polychain Capital in October 2020, a $70M Series A/B in May 2024 backed by Founders Fund, General Catalyst and Vitalik Buterin, and two undisclosed rounds — $55M in 2024 led by Blockchain Capital at a $350M valuation and $150M in 2025 led by Founders Fund at a $1.2B valuation — that Coplan disclosed only in October 2025. The 2024 U.S. presidential election made it mainstream: more than $3.3B was wagered on that race on the platform, and its odds were quoted alongside polls by national media.\n\nRegulation shaped the company's second act. After a January 2022 CFTC settlement forced it to wind down U.S. operations and pay a $1.4M penalty, Polymarket blocked American users and grew internationally, handling more than $6B in trades in the first half of 2025 alone. In July 2025 the CFTC and DOJ closed their investigations without charges, and Polymarket acquired QCX LLC, a licensed U.S. exchange, for $112M. It launched Polymarket US as a CFTC-regulated designated contract market in December 2025, dropped the waitlist in May 2026, and now runs a separate U.S. order book alongside the international one. ICE's up-to-$2B investment, announced October 2025 and completed with a further $600M in March 2026, made the NYSE parent both a major shareholder and a global distributor of Polymarket's event data.\n\nThe business model changed in 2026. Polymarket historically charged no trading fees, earning mainly on collateral float, spreads and data; in April 2026 it expanded taker fees across nearly all markets (0.04-0.07 × p(1-p), peaking at $1.75 per 100 crypto shares and $1.25 for sports at 50¢, with 15-25% maker rebates and geopolitics fee-free). Combined with the World Cup and the open U.S. exchange, that pushed reported daily fees past $1M and, per the company, annualized revenue above $1B by late June. Growth is now strategic as well as consumer: Polymarket partnered with Nasdaq Private Markets on prediction markets for private companies in May 2026 and acquired DeFi infrastructure startup Brahma in March 2026 to smooth onboarding and settlement. The reputational file is not clean — insider-trading episodes, influence-campaign allegations, paid-influencer coverage and the ethics of war and disaster markets are recurring criticisms — and the regulatory file is not settled, with the CFTC suing nine states to defend its exclusive jurisdiction while federal appeals courts have begun letting states regulate event contracts as gambling.",
+    "latestSignal": [
+      {
+        "headline": "1789 Capital reported leading $1B round at a $21B valuation",
+        "abstract": "People familiar with the deal said Polymarket would raise $1B at a $21B post-money valuation, up from the $15B round closed in April 2026; Polymarket declined to comment and the round was still reported rather than confirmed.",
+        "publisher": "Briefs.co / Bloomberg",
+        "date": "2026-08-31",
+        "url": "https://www.briefs.co/news/1789-capital-leads-new-1-billion-round-that-values-polymarke/"
+      },
+      {
+        "headline": "Polymarket tells CNBC annualized revenue is well above $1B",
+        "abstract": "Six weeks after lifting the U.S. waitlist, the company said annualized revenue passed $1B; U.S. daily volume had gone from ~$50M in mid-May to more than $200M on June 20, and World Cup trading pushed international volumes to records.",
+        "publisher": "CNBC",
+        "date": "2026-06-26",
+        "url": "https://www.cnbc.com/2026/06/26/polymarket-annualized-revenue-1-billion-us-exchange-.html"
+      },
+      {
+        "headline": "U.S. exchange above $100M/day as new round talks begin",
+        "abstract": "CNBC reported that Polymarket's regulated U.S. exchange was doing north of $100M in daily notional volume, up from ~$75M at the end of May, while the international platform was above $150M/day — immediately before reports of a >$20B funding round.",
+        "publisher": "CNBC",
+        "date": "2026-08-04",
+        "url": "https://www.cnbc.com/2026/08/04/polymarket-seeks-fundraising-round-at-more-than-20-billion-valuation.html"
+      }
+    ],
+    "fundingRounds": [
+      {
+        "date": "2020-10-19",
+        "roundType": "Seed",
+        "amount": "$4M",
+        "leadInvestors": "Polychain Capital (with Naval Ravikant, Balaji Srinivasan and other angels)",
+        "valuationAtRound": null,
+        "sourceUrl": "https://www.forbes.com/sites/rorymurray/2020/10/19/polymarket-raises-massive-4-million-round-from-polychain-naval-ravikant-other-notable-investors/",
+        "roundNotes": "Announced via Forbes four months after founding; framed at the time as a bet on crypto-native information markets."
+      },
+      {
+        "date": "2024-05-14",
+        "roundType": "Series A + B",
+        "amount": "$70M",
+        "leadInvestors": "Founders Fund (Series B lead); General Catalyst, Vitalik Buterin, 1confirmation, ParaFi",
+        "valuationAtRound": null,
+        "sourceUrl": "https://www.businesswire.com/news/home/20240513090515/en/Polymarket-Raises-%2470m-From-Thiels-Founders-Fund-General-Catalyst-Vitalik-Buterin-to-Scale-Global-Prediction-Market",
+        "roundNotes": "Two rounds disclosed at once: a $45M Series B led by Founders Fund and a $25M Series A. General Catalyst and Ethereum co-founder Vitalik Buterin participated."
+      },
+      {
+        "date": "2024",
+        "roundType": "Undisclosed round (disclosed Oct 2025)",
+        "amount": "$55M",
+        "leadInvestors": "Blockchain Capital",
+        "valuationAtRound": "$350M",
+        "sourceUrl": "https://finance.yahoo.com/news/polymarket-reveals-205m-undisclosed-funding-134543194.html",
+        "roundNotes": "Revealed by CEO Shayne Coplan in October 2025; separate from the publicly announced May 2024 $70M."
+      },
+      {
+        "date": "2025",
+        "roundType": "Undisclosed round (disclosed Oct 2025)",
+        "amount": "$150M",
+        "leadInvestors": "Founders Fund",
+        "valuationAtRound": "$1.2B",
+        "sourceUrl": "https://finance.yahoo.com/news/polymarket-reveals-205m-undisclosed-funding-134543194.html",
+        "roundNotes": "Backers included Ribbit, Valor, Point72 Ventures, SV Angel, 1789, 1confirmation, Coinbase and Dragonfly. With the $4M seed and May 2024 round, pre-ICE funding totalled ~$279M."
+      },
+      {
+        "date": "2025-10-07",
+        "roundType": "Strategic investment (ICE)",
+        "amount": "Up to $2B ($1B initial direct investment)",
+        "leadInvestors": "Intercontinental Exchange (NYSE parent)",
+        "valuationAtRound": "~$8B pre-investment / $9B post-money",
+        "sourceUrl": "https://ir.theice.com/press/news-details/2025/ICE-Announces-Strategic-Investment-in-Polymarket/default.aspx",
+        "roundNotes": "Structured as a direct investment plus secondary purchases and a data-distribution partnership; announced at $8B pre-money."
+      },
+      {
+        "date": "2026-03-27",
+        "roundType": "Strategic investment completion (ICE)",
+        "amount": "$600M direct cash + up to $40M secondary",
+        "leadInvestors": "Intercontinental Exchange (NYSE parent)",
+        "valuationAtRound": null,
+        "sourceUrl": "https://ir.theice.com/press/news-details/2026/Intercontinental-Exchange-Announces-New-600-Million-Investment-in-Polymarket/default.aspx",
+        "roundNotes": "Completed ICE's $2B commitment, which began with the October 2025 $1B direct investment; ICE said terms including valuation were not disclosed."
+      },
+      {
+        "date": "2026-04",
+        "roundType": "Growth round (reported)",
+        "amount": "~$1B (including the $600M ICE direct investment)",
+        "leadInvestors": "D.E. Shaw and G Squared joined; Intercontinental Exchange participated",
+        "valuationAtRound": "$15B",
+        "sourceUrl": "https://www.cnbc.com/2026/08/04/polymarket-seeks-fundraising-round-at-more-than-20-billion-valuation.html",
+        "roundNotes": "Bloomberg reported the closure months later; Polymarket had not confirmed the round when it was first reported in April 2026."
+      },
+      {
+        "date": "2026-08-31",
+        "roundType": "Reported round (unconfirmed)",
+        "amount": "$1B",
+        "leadInvestors": "1789 Capital (reported lead)",
+        "valuationAtRound": "$21B post-money",
+        "sourceUrl": "https://www.briefs.co/news/1789-capital-leads-new-1-billion-round-that-values-polymarke/",
+        "roundNotes": "Reported by Bloomberg and others in late August 2026; Polymarket declined to comment and had not confirmed the round as of October 2026."
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Undisclosed round",
+        "valuation": "$350M",
+        "date": "2024",
+        "impliedGrowth": "Baseline for the disclosed 2024 round"
+      },
+      {
+        "round": "Undisclosed round",
+        "valuation": "$1.2B",
+        "date": "2025",
+        "impliedGrowth": "~3.4x vs. the $350M 2024 round"
+      },
+      {
+        "round": "ICE strategic investment (post-money)",
+        "valuation": "$9B",
+        "date": "2025-10",
+        "impliedGrowth": "~7.5x vs. $1.2B in 2025"
+      },
+      {
+        "round": "Growth round",
+        "valuation": "$15B",
+        "date": "2026-04",
+        "impliedGrowth": "~1.7x since October 2025"
+      },
+      {
+        "round": "Reported round (unconfirmed)",
+        "valuation": "$21B",
+        "date": "2026-08",
+        "impliedGrowth": "~1.4x since April 2026"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Not disclosed",
+      "ltvCac": "Not disclosed",
+      "paybackPeriod": "Not disclosed",
+      "arr": ">$1B annualized (company-stated to CNBC, June 2026); daily fees reportedly crossed $1M in April 2026 after the taker-fee expansion",
+      "burnMultiple": "Not disclosed",
+      "revenueGrowth": "Step change in 2026: previously near-zero explicit trading fees, expanded to nearly all markets in April 2026, then supported by the U.S. exchange reopening and record World Cup volume"
+    },
+    "revenueStatus": {
+      "text": "Polymarket is private and does not publish audited financials. It told CNBC in June 2026 that annualized revenue was 'well above $1 billion' after lifting the U.S. waitlist and expanding taker fees, following a reported April 2026 run-rate of roughly $338M annualized based on daily fees crossing $1M. Definitions may differ — fees, float income and data/partnership revenue are all part of the mix — so the company-stated >$1B figure should be treated as a company claim, not an audited number. Polymarket does not disclose margins, burn or retention.",
+      "sourced": true,
+      "source": "https://www.cnbc.com/2026/06/26/polymarket-annualized-revenue-1-billion-us-exchange-.html"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Intercontinental Exchange (ICE)",
+        "tier": "Strategic anchor investor (largest disclosed outside backer)",
+        "notes": "Up to $2B committed across the October 2025 announcement and the March 2026 completion; also distributes Polymarket data",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "Founders Fund",
+        "tier": "Early institutional backer",
+        "notes": "Led the May 2024 Series B and the 2025 round; a repeat investor across both cycles",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "Blockchain Capital",
+        "tier": "Early institutional backer",
+        "notes": "Led the $55M 2024 round at a $350M valuation",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "1789 Capital",
+        "tier": "Recent lead (reported)",
+        "notes": "Reported to lead the August 2026 $1B round at a $21B valuation; partner Donald Trump Jr. advises Polymarket",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "D.E. Shaw and G Squared",
+        "tier": "Growth investors",
+        "notes": "Joined the April 2026 round that valued Polymarket at $15B",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "Shayne Coplan (founder)",
+        "tier": "Founder / control holder",
+        "notes": "Reported as majority owner since founding",
+        "ownershipEstimate": "Majority (reported)"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Intercontinental Exchange (ICE)",
+        "tier": "Strategic",
+        "roundsParticipated": [
+          "October 2025 strategic investment",
+          "March 2026 completion"
+        ],
+        "totalEstimatedCheck": "Up to $2B committed",
+        "fundStageFocus": "Exchange operator / strategic investor",
+        "profileUrl": "https://www.ice.com/",
+        "firmDescription": "Operator of the New York Stock Exchange and one of the world's largest market-data and financial-technology companies.",
+        "notablePortfolio": "NYSE, ICE Futures, ICE Data Services",
+        "investorType": "Strategic corporate investor",
+        "partnerName": "Jeffrey Sprecher (Chairman & CEO)",
+        "firmWebsite": "https://www.ice.com/"
+      },
+      {
+        "firmName": "Founders Fund",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series B (2024)",
+          "Undisclosed 2025 round"
+        ],
+        "totalEstimatedCheck": "Repeated lead/co-lead",
+        "fundStageFocus": "Venture, early to growth",
+        "profileUrl": "https://foundersfund.com/",
+        "firmDescription": "Peter Thiel's venture firm, known for backing contrarian deep-tech and defense companies in addition to consumer platforms.",
+        "notablePortfolio": "SpaceX, Palantir, Anduril, Stripe",
+        "investorType": "Venture capital",
+        "partnerName": "",
+        "firmWebsite": "https://foundersfund.com/"
+      },
+      {
+        "firmName": "Blockchain Capital",
+        "tier": "Tier 2",
+        "roundsParticipated": [
+          "2024 undisclosed round"
+        ],
+        "totalEstimatedCheck": "Lead",
+        "fundStageFocus": "Crypto/Web3 venture",
+        "profileUrl": "https://blockchaincapital.com/",
+        "firmDescription": "One of the oldest dedicated crypto venture firms, investing across infrastructure, exchanges and consumer crypto.",
+        "notablePortfolio": "Coinbase, Kraken, Circle",
+        "investorType": "Venture capital (crypto)",
+        "partnerName": "",
+        "firmWebsite": "https://blockchaincapital.com/"
+      },
+      {
+        "firmName": "1789 Capital",
+        "tier": "Tier 2 (reported lead)",
+        "roundsParticipated": [
+          "2025 undisclosed round (participant)",
+          "August 2026 reported round (lead)"
+        ],
+        "totalEstimatedCheck": "Reported lead of a $1B round",
+        "fundStageFocus": "Growth / thematic venture",
+        "profileUrl": "",
+        "firmDescription": "US-focused growth firm associated with the Trump-affiliated investment ecosystem; partner Donald Trump Jr. advises Polymarket.",
+        "notablePortfolio": "Not disclosed in reviewed sources",
+        "investorType": "Venture capital",
+        "partnerName": "Donald Trump Jr. (partner)",
+        "firmWebsite": ""
+      },
+      {
+        "firmName": "D.E. Shaw",
+        "tier": "Tier 2",
+        "roundsParticipated": [
+          "April 2026 round"
+        ],
+        "totalEstimatedCheck": "Growth participant",
+        "fundStageFocus": "Hedge fund / private markets",
+        "profileUrl": "https://www.deshaw.com/",
+        "firmDescription": "Quantitative hedge fund and private-markets investor; its participation is a signal of institutional interest in event contracts.",
+        "notablePortfolio": "Not disclosed in reviewed sources",
+        "investorType": "Hedge fund / growth investor",
+        "partnerName": "",
+        "firmWebsite": "https://www.deshaw.com/"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Seed (October 2020)",
+        "investors": [
+          {
+            "name": "Polychain Capital",
+            "role": "Lead"
+          },
+          {
+            "name": "Naval Ravikant",
+            "role": "Angel"
+          },
+          {
+            "name": "Balaji Srinivasan",
+            "role": "Angel"
+          }
+        ],
+        "roundHighlights": "$4M to build a crypto-native information market four months after founding."
+      },
+      {
+        "round": "Series A + B (May 2024)",
+        "investors": [
+          {
+            "name": "Founders Fund",
+            "role": "Series B lead"
+          },
+          {
+            "name": "General Catalyst",
+            "role": "Participant"
+          },
+          {
+            "name": "Vitalik Buterin",
+            "role": "Angel"
+          },
+          {
+            "name": "1confirmation and ParaFi",
+            "role": "Participants"
+          }
+        ],
+        "roundHighlights": "$70M across two rounds, announced together; established Polymarket's mainstream VC base."
+      },
+      {
+        "round": "Undisclosed rounds (2024-2025)",
+        "investors": [
+          {
+            "name": "Blockchain Capital",
+            "role": "2024 lead"
+          },
+          {
+            "name": "Founders Fund",
+            "role": "2025 lead"
+          },
+          {
+            "name": "Ribbit, Valor, Point72 Ventures, SV Angel, 1789, 1confirmation, Coinbase, Dragonfly",
+            "role": "2025 participants"
+          }
+        ],
+        "roundHighlights": "$205M revealed by the CEO in October 2025, valuing the company at $1.2B in 2025."
+      },
+      {
+        "round": "ICE strategic investment (Oct 2025 - Mar 2026)",
+        "investors": [
+          {
+            "name": "Intercontinental Exchange",
+            "role": "Strategic lead ($1B initial, $600M completion, up to $2B total)"
+          }
+        ],
+        "roundHighlights": "Valued Polymarket at ~$8B pre-investment and added a global data-distribution partnership."
+      },
+      {
+        "round": "Growth round (April 2026)",
+        "investors": [
+          {
+            "name": "D.E. Shaw",
+            "role": "Participant"
+          },
+          {
+            "name": "G Squared",
+            "role": "Participant"
+          },
+          {
+            "name": "Intercontinental Exchange",
+            "role": "Participant ($600M direct)"
+          }
+        ],
+        "roundHighlights": "Closed at a $15B valuation; only reported publicly months later."
+      },
+      {
+        "round": "Reported round (August 2026)",
+        "investors": [
+          {
+            "name": "1789 Capital",
+            "role": "Reported lead"
+          }
+        ],
+        "roundHighlights": "$1B at a $21B post-money valuation, according to people familiar with the deal; unconfirmed by the company."
+      }
+    ],
+    "notableAngels": [
+      {
+        "name": "Naval Ravikant",
+        "background": "AngelList co-founder and prominent tech angel investor",
+        "linkedInUrl": "",
+        "notableInvestments": "Uber, Twitter, Notion",
+        "investmentFocus": "Early-stage technology and crypto",
+        "expertise": "Marketplaces, investing, crypto"
+      },
+      {
+        "name": "Balaji Srinivasan",
+        "background": "Former Coinbase CTO and a16z general partner; author",
+        "linkedInUrl": "",
+        "notableInvestments": "Early crypto and tech companies",
+        "investmentFocus": "Crypto, network states, information markets",
+        "expertise": "Crypto infrastructure, macro"
+      },
+      {
+        "name": "Vitalik Buterin",
+        "background": "Co-founder of Ethereum",
+        "linkedInUrl": "",
+        "notableInvestments": "Early-stage crypto projects",
+        "investmentFocus": "Ethereum ecosystem and information markets",
+        "expertise": "Protocol design, cryptography"
+      }
+    ],
+    "products": [
+      {
+        "name": "Polymarket international exchange",
+        "description": "Crypto-native prediction market where users trade yes/no shares on real-world events, settling in USDC on Polygon.",
+        "category": "Consumer exchange",
+        "deploymentStatus": "live globally (U.S. users directed to the separate U.S. exchange)",
+        "longDescription": "The original product and the one that made Polymarket famous: a hybrid central limit order book with on-chain settlement, thousands of live markets spanning politics, sports, crypto, economics, culture and world events. Prices act as real-time probabilities, and the platform's API exposes markets and order books to developers.",
+        "keySpecs": "USDC on Polygon; hybrid CLOB; API/SDK access; global market coverage",
+        "knownCustomers": [
+          "Retail traders worldwide",
+          "Trading firms and market makers",
+          "Developers building on the API"
+        ],
+        "differentiators": "Liquidity depth and brand recognition as the default prediction market",
+        "plainEnglishExplanation": "It is an exchange where the price of a share tells you the crowd's probability of an event happening."
+      },
+      {
+        "name": "Polymarket US",
+        "description": "CFTC-regulated designated contract market (DCM) for U.S. users, operated through the acquired QCX exchange licence.",
+        "category": "Regulated exchange",
+        "deploymentStatus": "live; waitlist lifted May 2026; mobile-app-first",
+        "longDescription": "A separate, KYC-gated U.S. platform offering event contracts on sports, elections, economics and more under CFTC oversight. Polymarket acquired QCX LLC for $112M in July 2025 to obtain the DCM licence, launched in December 2025 with a waitlist, and opened access in May 2026. It is a distinct order book from the international exchange and a key part of the 2026 revenue step-change.",
+        "keySpecs": "CFTC-regulated DCM; KYC onboarding; mobile app; separate U.S. order book",
+        "knownCustomers": [
+          "U.S. retail traders",
+          "Institutional participants seeking regulated event exposure"
+        ],
+        "differentiators": "Only a handful of CFTC-licensed venues can offer national event contracts",
+        "plainEnglishExplanation": "This is the version Americans can legally use — it runs under federal exchange rules rather than offshore crypto rails."
+      },
+      {
+        "name": "Sports and event markets",
+        "description": "High-volume contracts on major sports leagues, tournaments and live events, including the FIFA World Cup and NBA markets.",
+        "category": "Market vertical",
+        "deploymentStatus": "live; the largest volume category",
+        "longDescription": "Sports drives the majority of prediction-market volume across the industry and a large share of Polymarket's activity (>62% of volume from sports and crypto combined, per 2026 coverage). The World Cup produced record international monthly volume of $10.8B in June 2026, and sports contracts are central to both the international and U.S. exchanges.",
+        "keySpecs": "Major leagues and tournaments; live in-play markets; U.S. and international books",
+        "knownCustomers": [
+          "Sports bettors seeking exchange-style pricing",
+          "Media and data partners"
+        ],
+        "differentiators": "Exchange pricing versus traditional sportsbook margins",
+        "plainEnglishExplanation": "It is sports betting priced like a stock market, where you can sell your position before the game ends."
+      },
+      {
+        "name": "Polymarket developer platform and APIs",
+        "description": "REST, WebSocket and SDK access to markets, order books, prices and positions for developers, media and institutions.",
+        "category": "Platform / infrastructure",
+        "deploymentStatus": "live and documented publicly",
+        "longDescription": "Polymarket exposes its markets and liquidity programmatically (Gamma and CLOB APIs, Python/TypeScript SDKs), which lets media embed live odds and lets trading firms build on the venue. The ICE partnership extends this into institutional data distribution, and the Nasdaq Private Markets collaboration applies the model to private-company predictions.",
+        "keySpecs": "REST + WebSocket APIs; TypeScript/Python SDKs; institutional data distribution via ICE",
+        "knownCustomers": [
+          "Developers and quant traders",
+          "Media and analytics platforms",
+          "Intercontinental Exchange (data distribution)"
+        ],
+        "differentiators": "Real-money order flow creates data that is hard to replicate",
+        "plainEnglishExplanation": "Third parties can plug Polymarket's odds directly into their own products."
+      },
+      {
+        "name": "Nasdaq Private Markets predictions",
+        "description": "Prediction markets on private companies and private-market events, developed with Nasdaq Private Markets.",
+        "category": "New market segment",
+        "deploymentStatus": "announced May 2026; rollout details evolving",
+        "longDescription": "Announced in May 2026, the collaboration extends event contracts to private-company outcomes — a signal of where prediction markets are heading as they move from elections and sports toward financial-market infrastructure.",
+        "keySpecs": "Private-company event contracts; institutional partnership",
+        "knownCustomers": [
+          "Private-market investors"
+        ],
+        "differentiators": "Bridges a retail-native platform with a traditional private-markets operator",
+        "plainEnglishExplanation": "It lets people trade on what happens to private companies, using Nasdaq's private-markets platform."
+      }
+    ],
+    "platforms": [
+      {
+        "name": "Hybrid central limit order book with on-chain settlement",
+        "description": "Orders are matched off-chain for speed and settled on-chain in USDC on Polygon.",
+        "howItWorks": "A traditional matching engine pairs buyers and sellers, while shares and collateral live in smart contracts on Polygon; users deposit USDC, trade continuously, and redeem winning positions after resolution.",
+        "productsItPowers": [
+          "Polymarket international exchange",
+          "Sports and event markets",
+          "Developer APIs"
+        ]
+      },
+      {
+        "name": "Regulated U.S. DCM stack",
+        "description": "A separate CFTC-supervised exchange environment for U.S. users, layered on the acquired QCX DCM licence.",
+        "howItWorks": "U.S. customers onboard through KYC, fund in dollars, and trade event contracts under exchange rules that include market surveillance and CFTC reporting, separate from the offshore crypto order book.",
+        "productsItPowers": [
+          "Polymarket US",
+          "U.S. sports and election contracts"
+        ]
+      }
+    ],
+    "pricingModel": "Taker-fee exchange model. Makers pay nothing and receive rebates (15-25% by category). Taker fees follow fee = shares x feeRate x p x (1-p), with rates of 0.07 for crypto, 0.05 for sports/economics/culture/weather, and 0.04 for politics/finance/tech/mentions; the dollar fee peaks at 50% probability ($1.75 per 100 shares in crypto, $1.25 in sports) and falls symmetrically toward the extremes. Geopolitics markets are fee-free. There are no Polymarket deposit or withdrawal fees for USDC, though on-ramp providers may charge. Historically the platform charged no trading fees at all; fees were expanded across nearly all markets in April 2026.",
+    "integrationEcosystem": [
+      {
+        "name": "Intercontinental Exchange (ICE)",
+        "description": "Global distribution of Polymarket's event-driven data and collaboration on tokenization projects connecting prediction markets to traditional finance.",
+        "integrationType": "Strategic data and distribution partner"
+      },
+      {
+        "name": "Nasdaq Private Markets",
+        "description": "Partnership announced May 2026 to build prediction markets around private-company outcomes.",
+        "integrationType": "Product partnership"
+      },
+      {
+        "name": "Polygon",
+        "description": "Blockchain network for settlement of the international exchange's USDC-denominated positions.",
+        "integrationType": "Blockchain infrastructure"
+      },
+      {
+        "name": "UMA (Optimistic Oracle)",
+        "description": "Oracle mechanism used in the resolution framework that determines how markets settle.",
+        "integrationType": "Resolution infrastructure"
+      },
+      {
+        "name": "Coinbase and MoonPay",
+        "description": "On-ramps that let users convert fiat into USDC before trading, and off-ramps for withdrawals.",
+        "integrationType": "Payments / on-ramp"
+      },
+      {
+        "name": "Brahma",
+        "description": "DeFi infrastructure startup acquired in March 2026 to reduce onboarding friction and improve settlement reliability.",
+        "integrationType": "Acquired infrastructure"
+      }
+    ],
+    "techStack": [
+      {
+        "category": "Settlement",
+        "technologies": [
+          "Polygon PoS",
+          "USDC stablecoin",
+          "Smart contracts"
+        ],
+        "plainEnglishExplanation": "Trades settle on a public blockchain in dollar-backed USDC, which makes positions and payouts transparent and programmable."
+      },
+      {
+        "category": "Matching engine",
+        "technologies": [
+          "Hybrid central limit order book",
+          "Off-chain matching",
+          "On-chain settlement"
+        ],
+        "plainEnglishExplanation": "The platform matches orders the way a stock exchange does for speed, but records ownership on-chain for verifiability."
+      },
+      {
+        "category": "Resolution",
+        "technologies": [
+          "UMA Optimistic Oracle",
+          "Market rules and dispute process"
+        ],
+        "plainEnglishExplanation": "When an event ends, an oracle proposes the outcome and the community can dispute it before positions pay out."
+      },
+      {
+        "category": "Developer platform",
+        "technologies": [
+          "REST APIs (Gamma, CLOB)",
+          "WebSocket streams",
+          "TypeScript and Python SDKs"
+        ],
+        "plainEnglishExplanation": "Anyone can build tools, bots or dashboards on top of Polymarket's live market data and order books."
+      },
+      {
+        "category": "Compliance and security",
+        "technologies": [
+          "KYC/AML onboarding",
+          "Market surveillance",
+          "CFTC reporting for the U.S. DCM"
+        ],
+        "plainEnglishExplanation": "The regulated U.S. business verifies customers and monitors trading, the operational cost of being allowed to serve Americans."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Liquidity and matching infrastructure",
+        "description": "A hybrid order book that pairs off-chain matching speed with on-chain settlement, refined across millions of trades since 2020.",
+        "category": "Trading infrastructure",
+        "keySpecs": "CLOB + Polygon settlement + USDC collateral",
+        "differentiators": "Deepest liquidity in prediction markets, which is itself the moat",
+        "plainEnglishExplanation": "The more people trade on Polymarket, the better its prices are, which attracts more traders."
+      },
+      {
+        "name": "Resolution framework",
+        "description": "Market rules, oracle integration and dispute handling that let contracts on ambiguous real-world events settle credibly.",
+        "category": "Market operations",
+        "keySpecs": "UMA optimistic oracle; documented resolution rules",
+        "differentiators": "Resolution credibility is the hardest part of running event contracts at scale",
+        "plainEnglishExplanation": "The company has built a process for deciding who wins a bet when reality is messy."
+      },
+      {
+        "name": "Event-data and API layer",
+        "description": "Real-money market data exposed through APIs and distributed institutionally via ICE.",
+        "category": "Data",
+        "keySpecs": "REST/WebSocket APIs; ICE distribution partnership",
+        "differentiators": "Live order flow produces probabilities that polling and models cannot easily reproduce",
+        "plainEnglishExplanation": "Its odds data has become a product in its own right, sold into finance and media."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Hybrid CLOB and on-chain settlement stack",
+        "Resolution and oracle framework",
+        "Market data and developer APIs"
+      ],
+      "keyClaims": [
+        "World's largest prediction market by volume and brand",
+        "CFTC-regulated U.S. designated contract market (Polymarket US)",
+        "Up to $2B strategic investment from NYSE parent ICE",
+        "Company-stated annualized revenue above $1B (June 2026)"
+      ],
+      "plainLanguageSummary": "Polymarket's defensibility is not patents but liquidity, brand and regulatory position: it runs the busiest event-contract order book, it owns one of the few CFTC licences for a national U.S. exchange, and its prices are quoted as a public signal. No patent portfolio is disclosed, and the regulatory licence, while valuable, is not exclusive."
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Production-grade hybrid order book that settles crypto positions on-chain while matching off-chain at exchange speed",
+        "Event-contract resolution framework operating at internet scale, including disputed and ambiguous outcomes"
+      ],
+      "commerciallyPositioned": [
+        "Brand synonymous with prediction markets; its odds are quoted by mainstream media",
+        "Regulated U.S. exchange licence plus a global crypto-native book, a combination Kalshi does not match internationally",
+        "Strategic distribution and balance-sheet backing from ICE"
+      ],
+      "summarySentence": "Polymarket is the liquidity and brand leader in prediction markets, differentiated by the combination of a CFTC-regulated U.S. exchange, a global crypto-native order book, and an ICE distribution partnership — but not by patents or exclusive technology."
+    },
+    "marketSize": {
+      "tam": "Prediction-market / event-contract trading volume: ~$240B in 2026 growing to ~$1T annually by 2030 (Bernstein estimate, April 2026)",
+      "sam": "Regulated U.S. event contracts plus international crypto-native markets — the two books Polymarket actually operates",
+      "som": "Polymarket's share of that volume: >$100M/day on the U.S. exchange and >$150M/day internationally as of August 2026 (Dune data via CNBC)",
+      "marketGrowthRate": "~80% compound annual growth 2025-2030, from ~$51B of volume in 2025 to ~$1T by 2030 (Bernstein)"
+    },
+    "marketDrivers": [
+      {
+        "driver": "Regulatory clarity in the U.S. after the 2025 CFTC/DOJ closures",
+        "impact": "Unlocked the largest consumer market and made institutional participation possible"
+      },
+      {
+        "driver": "Sports betting volumes migrating to exchange-style event contracts",
+        "impact": "Sports is the largest and fastest-growing category and the primary volume engine"
+      },
+      {
+        "driver": "Institutional interest in event risk as an asset class",
+        "impact": "D.E. Shaw, G Squared and ICE participation signal a market that is being repriced as financial infrastructure"
+      },
+      {
+        "driver": "Live information demand and media distribution of odds",
+        "impact": "Makes Polymarket probabilities a quotable public signal and drives consumer acquisition"
+      },
+      {
+        "driver": "Crypto rails (USDC on Polygon) making global, instant settlement cheap",
+        "impact": "Lets the international book scale without traditional banking rails"
+      }
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Kalshi",
+        "type": "direct",
+        "funding": "$1B raised at a $22B valuation (May 2026); reported seeking ~$40B",
+        "headcount": "Not disclosed in reviewed sources",
+        "keyDifferentiator": "CFTC-regulated from day one, with deep U.S. bank/brokerage distribution and a strong sports and elections franchise",
+        "moatSummary": "Regulatory head start plus U.S. distribution partnerships",
+        "plainLanguageMoat": "Kalshi was legal in America while Polymarket was locked out, and that lead built the partnerships Polymarket is now chasing."
+      },
+      {
+        "name": "DraftKings",
+        "type": "direct",
+        "funding": "Public (NASDAQ: DKNG); acquired Railbird, a CFTC-licensed exchange, for ~$450M (2025)",
+        "headcount": "Thousands (public company)",
+        "keyDifferentiator": "Sportsbook brand, customer base and marketing spend moving into event contracts",
+        "moatSummary": "Existing sportsbook customers and state-by-state operations",
+        "plainLanguageMoat": "It can push prediction markets to people who already bet on sports with it."
+      },
+      {
+        "name": "Robinhood",
+        "type": "indirect",
+        "funding": "Public (NASDAQ: HOOD)",
+        "headcount": "Thousands (public company)",
+        "keyDifferentiator": "Offers prediction markets to a mass retail brokerage audience, largely powered by Kalshi",
+        "moatSummary": "Distribution: tens of millions of funded accounts",
+        "plainLanguageMoat": "It does not need to build the exchange; it just has to be where the customers already are."
+      },
+      {
+        "name": "Crypto.com",
+        "type": "indirect",
+        "funding": "Private; large crypto exchange",
+        "headcount": "Not disclosed in reviewed sources",
+        "keyDifferentiator": "Global crypto user base and regulatory licences across jurisdictions, adding sports event contracts",
+        "moatSummary": "Crypto distribution and licensing footprint",
+        "plainLanguageMoat": "Its existing crypto customers can be converted into event-contract traders."
+      },
+      {
+        "name": "Traditional sportsbooks (FanDuel, BetMGM)",
+        "type": "indirect",
+        "funding": "Public parents (Flutter, MGM)",
+        "headcount": "Thousands",
+        "keyDifferentiator": "State-licensed sports betting at national scale with huge marketing budgets",
+        "moatSummary": "Sportsbook margins and regulatory footprints",
+        "plainLanguageMoat": "They dominate the sports betting habit, but their fixed-odds model is structurally more expensive than an exchange."
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Regulatory patchwork",
+        "description": "The CFTC says it has exclusive jurisdiction, but states are moving to regulate event contracts as gambling, and federal appeals courts have begun siding with states. The CFTC has sued nine states, and the issue may reach the Supreme Court.",
+        "mitigation": "Litigation, lobbying for congressional clarification, and separate licensed U.S. and international entities to contain jurisdictional damage",
+        "severity": "High",
+        "confidence": "High",
+        "plainLanguageSummary": "A single court ruling could shrink the national U.S. market its valuation depends on."
+      },
+      {
+        "category": "Competitive position versus Kalshi",
+        "description": "Kalshi has a higher reported valuation ($22B vs. Polymarket's reported $21B), a longer U.S. regulatory track record and brokerage distribution; it is reported to be seeking a $40B round.",
+        "mitigation": "International scale, brand, crypto-native liquidity, ICE distribution and the Nasdaq private-markets partnership",
+        "severity": "High",
+        "confidence": "High",
+        "plainLanguageSummary": "Its biggest rival is better capitalised and better connected in the U.S."
+      },
+      {
+        "category": "Market integrity and insider trading",
+        "description": "Well-documented cases of suspiciously well-timed bets on military and political events, plus allegations of manipulation and paid-influencer coverage, threaten the credibility that gives odds their value.",
+        "mitigation": "Updated terms and rule book (March 2026), market surveillance, restrictions on trading on stolen confidential information, and reputational investment",
+        "severity": "High",
+        "confidence": "Medium",
+        "plainLanguageSummary": "If the odds cannot be trusted, the product loses the reason people quote them."
+      },
+      {
+        "category": "Political entanglement",
+        "description": "Donald Trump Jr.'s advisory role and 1789 Capital's reported lead of the latest round make the company a target for accusations of conflicts of interest and regulatory favouritism.",
+        "mitigation": "Disclosure, legal separation of advisory and governmental roles, and compliance controls",
+        "severity": "Medium",
+        "confidence": "High",
+        "plainLanguageSummary": "Its closeness to political power is both an asset and a liability."
+      },
+      {
+        "category": "Monetisation versus liquidity",
+        "description": "Polymarket's 2026 taker-fee expansion turned on revenue but risks pushing price-sensitive traders to rivals or reducing the liquidity that drives volume.",
+        "mitigation": "Maker rebates, fee-free geopolitics and world-event markets, and tiered taker rebates",
+        "severity": "Medium",
+        "confidence": "Medium",
+        "plainLanguageSummary": "Charging fees is how it makes money and also how it could lose its edge."
+      },
+      {
+        "category": "Reputational and ethical exposure",
+        "description": "Markets on wars, disasters and deaths have drawn political condemnation and raise the risk of advertising, payment-processor or licensing backlash.",
+        "mitigation": "Category limits and rule changes; ongoing public debate about which markets should exist",
+        "severity": "Medium",
+        "confidence": "Medium",
+        "plainLanguageSummary": "Some of its most attention-grabbing markets are also the most dangerous to defend."
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "Commodity Exchange Act (CEA) and CFTC rules for designated contract markets",
+        "State gambling and sports-betting statutes",
+        "Bank Secrecy Act / AML and KYC obligations",
+        "Panama domicile and offshore digital-asset rules for the international venue",
+        "International bans or restrictions (including France, Brazil, Italy and Gibraltar)"
+      ],
+      "oversightBodies": [
+        "Commodity Futures Trading Commission (CFTC)",
+        "State attorneys general and gaming regulators",
+        "FinCEN and financial-intelligence units",
+        "Foreign financial and gambling regulators"
+      ],
+      "pendingLegislation": [
+        "Congressional proposals to clarify or limit CFTC jurisdiction over event contracts",
+        "State bills that would ban or restrict sports event contracts",
+        "EU and other jurisdictions weighing prediction-market rules"
+      ],
+      "notes": "Regulation is the central risk and the central moat. Polymarket operates a CFTC-regulated U.S. DCM while the international exchange remains offshore and blocked in several countries. The CFTC has sued nine states (Arizona, Connecticut, Illinois, New York, New Mexico, Minnesota, Rhode Island, Wisconsin and Kentucky) to defend exclusive federal jurisdiction, while appeals courts have begun allowing state gambling regulation of event contracts — a conflict legal experts expect to reach the Supreme Court.",
+      "overallRisk": "High"
+    },
+    "leadership": [
+      {
+        "name": "Shayne Coplan",
+        "title": "Founder & CEO",
+        "initials": "SC",
+        "background": "Founded Polymarket in June 2020 at 21; previously interned at MediLedger. Reported majority owner and, after the 2025-2026 rounds, estimated to be a paper billionaire. Public face of the company in regulatory and media appearances.",
+        "linkedInUrl": "https://www.linkedin.com/in/shaynecoplan",
+        "tenure": "2020 - present"
+      },
+      {
+        "name": "Warren Jenson",
+        "title": "Chief Financial Officer",
+        "initials": "WJ",
+        "background": "Veteran finance executive; former CFO of Amazon, Electronic Arts, Delta Air Lines and NBC, and president/CFO of Nielsen. Serves on the boards of DigitalOcean, Dropbox and Ripple.",
+        "linkedInUrl": "",
+        "tenure": "September 2026 - present"
+      },
+      {
+        "name": "Travis VanderZanden",
+        "title": "Chief Growth Officer",
+        "initials": "TV",
+        "background": "Founder of Bird and former Uber executive; hired in August 2026 to lead growth as the company scales the U.S. exchange and prepares for the NFL season and midterms.",
+        "linkedInUrl": "",
+        "tenure": "August 2026 - present"
+      },
+      {
+        "name": "J. Christopher Giancarlo",
+        "title": "Chair, Advisory Board",
+        "initials": "JG",
+        "background": "Former CFTC chairman and commissioner (2014-2019), known as 'Crypto Dad'; appointed to lead Polymarket's advisory board in May 2022.",
+        "linkedInUrl": "",
+        "tenure": "May 2022 - present"
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Shayne Coplan",
+        "title": "Founder & CEO",
+        "affiliation": "Polymarket",
+        "isInvestorSeat": false,
+        "tenure": "2020 - present"
+      },
+      {
+        "name": "Intercontinental Exchange representative",
+        "title": "Investor seat / strategic partner",
+        "affiliation": "Intercontinental Exchange (ICE)",
+        "isInvestorSeat": true,
+        "tenure": "2025 - present"
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [
+        {
+          "name": "Warren Jenson",
+          "title": "Chief Financial Officer",
+          "date": "2026-09-10",
+          "previousCompany": "Nielsen / Amazon / Electronic Arts / Delta Air Lines",
+          "impact": "Brings public-company finance discipline and capital-markets credibility as the company scales and weighs eventual liquidity options."
+        },
+        {
+          "name": "Travis VanderZanden",
+          "title": "Chief Growth Officer",
+          "date": "2026-08",
+          "previousCompany": "Bird / Uber",
+          "impact": "Signals a push into mainstream consumer growth as the U.S. exchange opens and sports volume surges."
+        }
+      ],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering and product",
+        "percentage": "~40%",
+        "headcount": "~180 (estimated)"
+      },
+      {
+        "function": "Growth, marketing and partnerships",
+        "percentage": "~25%",
+        "headcount": "~115 (estimated)"
+      },
+      {
+        "function": "Compliance, legal and operations",
+        "percentage": "~25%",
+        "headcount": "~115 (estimated)"
+      },
+      {
+        "function": "Finance, people and G&A",
+        "percentage": "~10%",
+        "headcount": "~45 (estimated)"
+      }
+    ],
+    "gtmMotion": "Product-led consumer growth layered with regulation-driven expansion and institutional partnerships. The international exchange grew through crypto-native word of mouth, media coverage of its odds and influencer distribution; the U.S. exchange launched app-first and now acquires users through sports, elections and event moments. Institutions are reached through ICE data distribution and the Nasdaq Private Markets partnership, while market makers are incentivised with rebates to supply liquidity.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Retail traders seeking event exposure",
+        "tags": [
+          "Self-serve",
+          "Mobile app",
+          "Crypto-native"
+        ],
+        "segmentSize": "Millions of users globally"
+      },
+      {
+        "segment": "Sports fans and bettors",
+        "tags": [
+          "Sports",
+          "In-play",
+          "U.S. regulated"
+        ],
+        "segmentSize": "The largest volume category in prediction markets"
+      },
+      {
+        "segment": "Professional and institutional traders",
+        "tags": [
+          "Market makers",
+          "Hedge funds",
+          "Quant desks"
+        ],
+        "segmentSize": "Small in number, large in volume"
+      },
+      {
+        "segment": "Data consumers (media, finance, research)",
+        "tags": [
+          "Odds data",
+          "APIs",
+          "ICE distribution"
+        ],
+        "segmentSize": "Growing with the category's media footprint"
+      }
+    ],
+    "distributionChannels": [
+      {
+        "channel": "Mobile app and direct web platform",
+        "efficiency": "Primary consumer channel; U.S. access is app-first"
+      },
+      {
+        "channel": "Media and social distribution of odds",
+        "efficiency": "High reach at low cost; Polymarket odds are routinely quoted"
+      },
+      {
+        "channel": "ICE data distribution",
+        "efficiency": "Institutional reach with a legacy exchange partner"
+      },
+      {
+        "channel": "Developer APIs and integrations",
+        "efficiency": "Organic distribution into third-party products"
+      }
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Instant for consumers; weeks to months for institutional data and partnership deals",
+      "dealSizeRange": "Retail trades from dollars to millions; institutional and data deals undisclosed",
+      "winRate": "Not disclosed"
+    },
+    "knownCustomers": [
+      {
+        "name": "Retail traders",
+        "description": "Consumers on the international and U.S. platforms; the FIFA World Cup and U.S. elections drove record activity in 2026.",
+        "isPublic": true,
+        "useCase": "Trading on sports, politics, economics and world events"
+      },
+      {
+        "name": "Intercontinental Exchange (ICE)",
+        "description": "NYSE parent and strategic investor; distributes Polymarket's event-driven data globally.",
+        "isPublic": true,
+        "useCase": "Institutional data distribution and tokenization collaboration"
+      },
+      {
+        "name": "Nasdaq Private Markets",
+        "description": "Partner on prediction markets tied to private companies, announced May 2026.",
+        "isPublic": true,
+        "useCase": "Private-company event contracts"
+      },
+      {
+        "name": "Market makers and trading firms",
+        "description": "Professional liquidity providers that earn maker rebates across categories.",
+        "isPublic": false,
+        "useCase": "Providing liquidity and arbitraging event odds"
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Intercontinental Exchange",
+        "type": "Strategic investor and data distributor",
+        "description": "Up to $2B invested and global distribution of Polymarket event data; collaboration on tokenization.",
+        "maturity": "Announced October 2025; investment completed March 2026"
+      },
+      {
+        "partner": "Nasdaq Private Markets",
+        "type": "Product partnership",
+        "description": "Prediction markets for private-company outcomes; extends the category into private markets.",
+        "maturity": "Announced May 2026"
+      },
+      {
+        "partner": "Polygon",
+        "type": "Blockchain infrastructure",
+        "description": "Settlement network for USDC-denominated positions on the international exchange.",
+        "maturity": "Core infrastructure since 2020"
+      },
+      {
+        "partner": "UMA",
+        "type": "Oracle / resolution",
+        "description": "Optimistic oracle used in the market resolution framework.",
+        "maturity": "Long-standing integration"
+      },
+      {
+        "partner": "Coinbase and MoonPay",
+        "type": "Payments / on-ramp",
+        "description": "Fiat-to-USDC onboarding and withdrawal paths.",
+        "maturity": "Production integrations"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2020-06",
+        "event": "Polymarket founded",
+        "description": "Shayne Coplan launches the platform in New York City at age 21.",
+        "category": "Founding",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Polymarket",
+        "impact": "Creates the crypto-native prediction market that becomes the category's best-known brand."
+      },
+      {
+        "date": "2020-10-19",
+        "event": "$4M seed round",
+        "description": "Polychain Capital leads, with Naval Ravikant, Balaji Srinivasan and other angels participating.",
+        "category": "Funding",
+        "sourceUrl": "https://www.forbes.com/sites/rorymurray/2020/10/19/polymarket-raises-massive-4-million-round-from-polychain-naval-ravikant-other-notable-investors/",
+        "impact": "Funds the initial build of the exchange."
+      },
+      {
+        "date": "2022-01-03",
+        "event": "CFTC settlement forces U.S. exit",
+        "description": "Polymarket pays a $1.4M penalty and receives a cease-and-desist order for operating an unregistered facility, then blocks U.S. users.",
+        "category": "Regulatory",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Polymarket",
+        "impact": "Turns the company into an international-first platform for three years and shapes its later licensing strategy."
+      },
+      {
+        "date": "2024-05-14",
+        "event": "$70M Series A/B announced",
+        "description": "Founders Fund leads, with General Catalyst, Vitalik Buterin, 1confirmation and ParaFi participating.",
+        "category": "Funding",
+        "sourceUrl": "https://www.businesswire.com/news/home/20240513090515/en/Polymarket-Raises-%2470m-From-Thiels-Founders-Fund-General-Catalyst-Vitalik-Buterin-to-Scale-Global-Prediction-Market",
+        "impact": "Establishes a mainstream venture cap table ahead of the 2024 election cycle."
+      },
+      {
+        "date": "2024-11",
+        "event": "2024 election becomes the platform's breakout moment",
+        "description": "More than $3.3B is wagered on the presidential race, and Polymarket odds are quoted by national media.",
+        "category": "Product",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Polymarket",
+        "impact": "Makes prediction-market odds a mainstream information source and sets up the U.S. re-entry."
+      },
+      {
+        "date": "2025-07",
+        "event": "U.S. re-entry groundwork",
+        "description": "The CFTC and DOJ close their investigations without charges, and Polymarket acquires QCX LLC for $112M to gain a designated contract market licence.",
+        "category": "Regulatory",
+        "sourceUrl": "https://finance.yahoo.com/news/polymarket-reveals-205m-undisclosed-funding-134543194.html",
+        "impact": "Creates the legal path for a CFTC-regulated U.S. exchange."
+      },
+      {
+        "date": "2025-10-07",
+        "event": "ICE announces up to $2B investment",
+        "description": "NYSE parent Intercontinental Exchange takes a strategic stake at an ~$8B pre-money valuation and becomes a global distributor of Polymarket data.",
+        "category": "Funding",
+        "sourceUrl": "https://ir.theice.com/press/news-details/2025/ICE-Announces-Strategic-Investment-in-Polymarket/default.aspx",
+        "impact": "Validates the category with institutional capital and links Polymarket to legacy market infrastructure."
+      },
+      {
+        "date": "2025-12-02",
+        "event": "Polymarket US launches with a waitlist",
+        "description": "The CFTC-regulated U.S. exchange goes live for waitlisted users, ending nearly four years of exclusion from the American market.",
+        "category": "Product",
+        "sourceUrl": "https://www.cnbc.com/2026/06/26/polymarket-annualized-revenue-1-billion-us-exchange-.html",
+        "impact": "Reopens the largest consumer market under federal oversight."
+      },
+      {
+        "date": "2026-03-18",
+        "event": "Brahma acquisition",
+        "description": "Polymarket acquires DeFi infrastructure startup Brahma to simplify onboarding and strengthen blockchain trading infrastructure.",
+        "category": "M&A",
+        "sourceUrl": "https://www.coindesk.com/business/2026/03/18/polymarket-acquires-defi-brahma-to-build-reliable-financial-blockchain-infrastructure",
+        "impact": "Reduces friction for crypto-native users as volumes scale."
+      },
+      {
+        "date": "2026-04",
+        "event": "Fees expand and $15B round closes",
+        "description": "Taker fees are extended to nearly all markets, and a roughly $1B round including ICE's $600M closes at a $15B valuation with D.E. Shaw and G Squared.",
+        "category": "Business model",
+        "sourceUrl": "https://www.cnbc.com/2026/08/04/polymarket-seeks-fundraising-round-at-more-than-20-billion-valuation.html",
+        "impact": "Turns trading activity into revenue and triples the reported valuation."
+      },
+      {
+        "date": "2026-05",
+        "event": "U.S. waitlist lifted",
+        "description": "Polymarket removes the waitlist on the mobile app, opening the regulated U.S. exchange to any eligible American user.",
+        "category": "Product",
+        "sourceUrl": "https://www.cnbc.com/2026/06/26/polymarket-annualized-revenue-1-billion-us-exchange-.html",
+        "impact": "U.S. daily volume climbs from ~$50M in mid-May to more than $200M by June 20."
+      },
+      {
+        "date": "2026-06-26",
+        "event": "Annualized revenue passes $1B",
+        "description": "The company tells CNBC annualized revenue is well above $1B six weeks after the waitlist was lifted, with World Cup trading driving record international volume.",
+        "category": "Business model",
+        "sourceUrl": "https://www.cnbc.com/2026/06/26/polymarket-annualized-revenue-1-billion-us-exchange-.html",
+        "impact": "Establishes Polymarket as a large revenue business, not just a high-volume venue."
+      },
+      {
+        "date": "2026-08-31",
+        "event": "$1B round reported at $21B",
+        "description": "People familiar with the deal say 1789 Capital is leading a $1B round at a $21B post-money valuation; Polymarket declines to comment.",
+        "category": "Funding",
+        "sourceUrl": "https://www.briefs.co/news/1789-capital-leads-new-1-billion-round-that-values-polymarke/",
+        "impact": "Would make Polymarket one of the most valuable private fintech companies, pending confirmation."
+      },
+      {
+        "date": "2026-09-25",
+        "event": "Appeals court backs state regulation of event contracts",
+        "description": "A U.S. appeals court rules that Ohio and Tennessee can regulate Kalshi's event contracts, deepening the federal-state conflict over prediction markets.",
+        "category": "Regulatory",
+        "sourceUrl": "https://www.reuters.com/business/finance/us-appeals-court-rules-against-kalshi-says-states-can-regulate-prediction-2026-09-25/",
+        "impact": "Introduces a real legal risk to the national U.S. market that underpins the company's valuation."
+      },
+      {
+        "date": "2026-09-10",
+        "event": "First CFO appointed",
+        "description": "Warren Jenson, former CFO of Amazon, Electronic Arts, Delta Air Lines and NBC, joins as Chief Financial Officer.",
+        "category": "Team",
+        "sourceUrl": "https://finance.yahoo.com/markets/crypto/articles/polymarket-appoints-warren-jenson-chief-131600148.html",
+        "impact": "Signals institutional-grade financial planning and eventual capital-markets ambitions."
+      }
+    ],
+    "news": [
+      {
+        "headline": "1789 Capital leads $1 billion round valuing Polymarket at $21 billion",
+        "source": "Briefs.co (reporting Bloomberg)",
+        "date": "2026-08-31",
+        "summary": "The reported round would lift Polymarket 40% from its $15B April valuation; the company declined to comment. Kalshi had raised at $22B in May, and Donald Trump Jr., a 1789 Capital partner, advises both companies.",
+        "url": "https://www.briefs.co/news/1789-capital-leads-new-1-billion-round-that-values-polymarke/",
+        "categories": [
+          "Funding"
+        ],
+        "isUnverified": true,
+        "sentiment": "Positive"
+      },
+      {
+        "headline": "Polymarket annualized revenue passes $1 billion",
+        "source": "CNBC",
+        "date": "2026-06-26",
+        "summary": "The company disclosed the milestone exclusively to CNBC six weeks after opening the U.S. exchange; U.S. daily volume went from ~$50M to over $200M by June 20 as the World Cup drove international records.",
+        "url": "https://www.cnbc.com/2026/06/26/polymarket-annualized-revenue-1-billion-us-exchange-.html",
+        "categories": [
+          "Business model",
+          "Growth"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      },
+      {
+        "headline": "ICE completes $2B investment with another $600 million",
+        "source": "Intercontinental Exchange (IR release)",
+        "date": "2026-03-27",
+        "summary": "ICE made a new $600M direct cash investment and expected up to $40M of secondary purchases, completing the arrangement first announced in October 2025 that valued Polymarket at roughly $8B pre-investment.",
+        "url": "https://ir.theice.com/press/news-details/2026/Intercontinental-Exchange-Announces-New-600-Million-Investment-in-Polymarket/default.aspx",
+        "categories": [
+          "Funding"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      },
+      {
+        "headline": "Appeals court says states can regulate prediction markets",
+        "source": "Reuters",
+        "date": "2026-09-25",
+        "summary": "A federal appeals court ruled against Kalshi, holding that Ohio and Tennessee can regulate its event contracts. The decision deepens a split among circuits over whether event contracts are federal derivatives or state gambling, with the CFTC suing nine states.",
+        "url": "https://www.reuters.com/business/finance/us-appeals-court-rules-against-kalshi-says-states-can-regulate-prediction-2026-09-25/",
+        "categories": [
+          "Regulatory"
+        ],
+        "isUnverified": false,
+        "sentiment": "Negative"
+      },
+      {
+        "headline": "Polymarket names Warren Jenson as Chief Financial Officer",
+        "source": "PR Newswire / Yahoo Finance",
+        "date": "2026-09-10",
+        "summary": "The former Amazon, Electronic Arts, Delta Air Lines and NBC CFO joins to lead finance and capital strategy as Polymarket scales its CFTC-regulated U.S. exchange and global platform.",
+        "url": "https://finance.yahoo.com/markets/crypto/articles/polymarket-appoints-warren-jenson-chief-131600148.html",
+        "categories": [
+          "Team"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      }
+    ],
+    "sources": [
+      {
+        "claim": "Polymarket raised $4M in October 2020 led by Polychain Capital with Naval Ravikant and Balaji Srinivasan",
+        "sourceName": "Forbes",
+        "url": "https://www.forbes.com/sites/rorymurray/2020/10/19/polymarket-raises-massive-4-million-round-from-polychain-naval-ravikant-other-notable-investors/",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "$70M raised across two rounds in May 2024 led by Founders Fund with General Catalyst and Vitalik Buterin",
+        "sourceName": "Business Wire",
+        "url": "https://www.businesswire.com/news/home/20240513090515/en/Polymarket-Raises-%2470m-From-Thiels-Founders-Fund-General-Catalyst-Vitalik-Buterin-to-Scale-Global-Prediction-Market",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "$205M in previously undisclosed rounds: $55M in 2024 led by Blockchain Capital at $350M, and $150M in 2025 led by Founders Fund at $1.2B",
+        "sourceName": "Cryptonews via Yahoo Finance",
+        "url": "https://finance.yahoo.com/news/polymarket-reveals-205m-undisclosed-funding-134543194.html",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "ICE announced up to $2B investment at ~$8B pre-money valuation in October 2025",
+        "sourceName": "Intercontinental Exchange",
+        "url": "https://ir.theice.com/press/news-details/2025/ICE-Announces-Strategic-Investment-in-Polymarket/default.aspx",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "ICE completed a further $600M direct investment and up to $40M of secondary purchases, completing its $2B arrangement",
+        "sourceName": "Intercontinental Exchange",
+        "url": "https://ir.theice.com/press/news-details/2026/Intercontinental-Exchange-Announces-New-600-Million-Investment-in-Polymarket/default.aspx",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Polymarket told CNBC its annualized revenue was well above $1B by June 2026; U.S. daily volume rose from ~$50M to >$200M by June 20",
+        "sourceName": "CNBC",
+        "url": "https://www.cnbc.com/2026/06/26/polymarket-annualized-revenue-1-billion-us-exchange-.html",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Polymarket closed a $15B round in April 2026 with D.E. Shaw and G Squared and was in talks above $20B by August; U.S. volume >$100M/day and international >$150M/day",
+        "sourceName": "CNBC",
+        "url": "https://www.cnbc.com/2026/08/04/polymarket-seeks-fundraising-round-at-more-than-20-billion-valuation.html",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "1789 Capital reported leading a $1B round at a $21B post-money valuation (company declined to comment)",
+        "sourceName": "Briefs.co (reporting Bloomberg)",
+        "url": "https://www.briefs.co/news/1789-capital-leads-new-1-billion-round-that-values-polymarke/",
+        "dateAccessed": "2026-10-17",
+        "verified": false
+      },
+      {
+        "claim": "The CFTC has sued nine states to block state regulation of prediction markets; Polymarket says state bans run counter to the CFTC framework",
+        "sourceName": "CBS News",
+        "url": "https://www.cbsnews.com/news/prediction-markets-kalshi-polymarket-cftc-kentucky-lawsuit/",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "A federal appeals court ruled in September 2026 that Ohio and Tennessee can regulate Kalshi's event contracts",
+        "sourceName": "Reuters",
+        "url": "https://www.reuters.com/business/finance/us-appeals-court-rules-against-kalshi-says-states-can-regulate-prediction-2026-09-25/",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Bernstein estimates prediction-market volume of ~$240B in 2026 and ~$1T by 2030, up from ~$51B in 2025",
+        "sourceName": "CNBC (citing Bernstein)",
+        "url": "https://www.cnbc.com/2026/04/14/prediction-markets-will-grow-to-1-trillion-by-2030-bernstein-says.html",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Taker fee rates by category (0.04-0.07), maker rebates of 15-25%, geopolitics fee-free, and the fee formula peaking at $1.75 per 100 crypto shares",
+        "sourceName": "Polymarket documentation",
+        "url": "https://docs.polymarket.com/trading/fees",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Polymarket acquired DeFi infrastructure startup Brahma in March 2026",
+        "sourceName": "CoinDesk",
+        "url": "https://www.coindesk.com/business/2026/03/18/polymarket-acquires-defi-brahma-to-build-reliable-financial-blockchain-infrastructure",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "World Cup trading drove combined prediction-market volume past $50B, with Polymarket's international exchange setting a record $10.8B month in June 2026",
+        "sourceName": "CoinDesk",
+        "url": "https://www.coindesk.com/business/2026/07/14/prediction-markets-just-crushed-traditional-sportsbooks-in-a-massive-usd50-billion-world-cup-breakout",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Polymarket acquired QCX LLC for $112M in July 2025 and the CFTC/DOJ closed investigations without charges",
+        "sourceName": "Cryptonews via Yahoo Finance",
+        "url": "https://finance.yahoo.com/news/polymarket-reveals-205m-undisclosed-funding-134543194.html",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Warren Jenson appointed Chief Financial Officer in September 2026; Polymarket US operates as a CFTC-regulated DCM under the Commodity Exchange Act",
+        "sourceName": "PR Newswire via Yahoo Finance",
+        "url": "https://finance.yahoo.com/markets/crypto/articles/polymarket-appoints-warren-jenson-chief-131600148.html",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Kalshi raised $1B at a $22B valuation and was subsequently reported seeking a ~$40B valuation",
+        "sourceName": "Reuters",
+        "url": "https://www.reuters.com/business/kalshi-secures-22-billion-valuation-latest-funding-round-wsj-reports-2026-03-19/",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Polymarket has approximately 463 employees as of August 2026 (third-party estimate; company does not disclose headcount)",
+        "sourceName": "LeadIQ",
+        "url": "https://leadiq.com/c/polymarket/5b426978340000af0029fb4e/employee-directory",
+        "dateAccessed": "2026-10-17",
+        "verified": false
+      }
+    ],
+    "jobs": "https://careers.polymarket.com/"
+  },
+  "similarStartupIds": [
+    "kalshi",
+    "chime",
+    "revolut",
+    "plaid",
+    "metronome"
+  ]
+}

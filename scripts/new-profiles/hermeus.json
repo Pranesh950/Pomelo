@@ -1,0 +1,1033 @@
+{
+  "id": "hermeus",
+  "name": "Hermeus",
+  "industry": "Aerospace & Defense",
+  "schemaVersion": 1,
+  "tagline": "Hypersonic aircraft built by iterating one airframe a year",
+  "elevatorPitch": "Hermeus is building uncrewed and eventually passenger aircraft that fly at hypersonic speeds, and it is doing it the startup way: flying a new airframe every year instead of running a decade-long development programme. Founded in 2018 in Atlanta by a small team of SpaceX, Blue Origin and hypersonics engineers, it flew Quarterhorse Mk 1 in May 2025 and Mk 2.1 in February 2026, then took Mk 2.1 through the sound barrier on 26 May 2026 at Mach 1.21. In April 2026 it raised a $350M Series C — $200M equity and $150M debt, led by Khosla Ventures — at a $1B valuation, and in May 2026 the Defense Innovation Unit expanded its contract to a $219M ceiling to demonstrate high-Mach flight and high-speed payload release for the U.S. military.",
+  "logoEmoji": "🚀",
+  "websiteUrl": "https://www.hermeus.com",
+  "foundedYear": "2018",
+  "location": "Atlanta, GA, United States",
+  "founders": [
+    "AJ Piplica",
+    "Glenn Case",
+    "Skyler Shuford",
+    "Michael Smayda"
+  ],
+  "lastUpdated": "2026-10-17T00:00:00.000Z",
+  "profileQuality": 1,
+  "profile": {
+    "header": {
+      "logo": "🚀",
+      "name": "Hermeus",
+      "tagline": "Hypersonic aircraft built by iterating one airframe a year",
+      "foundedYear": "2018",
+      "hq": "Atlanta, GA, United States",
+      "employeeCount": "Not disclosed in reviewed sources",
+      "website": "https://www.hermeus.com",
+      "stage": "Series C; $1B valuation after a $350M round in April 2026; more than $500M raised in total"
+    },
+    "theTake": "Hypersonics has historically been a government programme measured in decades and billions. Hermeus is trying to run it like a hardware startup: build a Quarterhorse airframe each year, fly it, learn, and build the next one. That cadence is the strategy, and in 2025-2026 it started producing evidence — Mk 1 flew in May 2025, Mk 2.1 flew in February 2026, and on 26 May 2026 it became the company's first aircraft to fly supersonically, reaching Mach 1.21. The FAA cleared it for supersonic flight in April 2026, which matters because it lets Hermeus test in U.S. airspace rather than depending on a handful of corridors or ranges.\n\nMoney followed the flights. In April 2026 Hermeus closed a $350M Series C — $200M of equity and $150M of debt, led by Khosla Ventures — at a $1B valuation, taking total capital raised above $500M. A month later the Defense Innovation Unit expanded its agreement by $159M to a $219M ceiling, one of the largest DIU awards on record, covering high-Mach flight tests and high-speed payload release with the Air Force and Navy through 2027. That combination — private capital plus a defense customer paying for demonstrations — is the right structure for a company whose product is still a prototype.\n\nWhat it has not done is prove the hardest part: a turbine-based combined cycle engine that can take off from a runway, accelerate through the transonic regime and sustain hypersonic flight. Its Chimera engine programme is the technical core and the biggest single risk. The roadmap runs Quarterhorse (uncrewed testbed) to Darkhorse (reusable military aircraft) to Halcyon (a Mach 5 passenger concept), and each step needs the previous one's engine, thermal management and flight controls to work. If Hermeus can keep its annual flight cadence and turn Darkhorse into a program of record, it becomes one of the few credible Western hypersonic primes outside the legacy contractors. If the engine or the funding cycle slips, the $1B valuation is a bet on a demonstrator.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "2018 in Atlanta by AJ Piplica, Glenn Case, Skyler Shuford and Michael Smayda",
+        "verified": true
+      },
+      {
+        "label": "Valuation",
+        "value": "$1B after a $350M Series C on 7 April 2026 ($200M equity + $150M debt), led by Khosla Ventures",
+        "verified": true
+      },
+      {
+        "label": "Total raised",
+        "value": "More than $500M across Series A (~$16M, 2020), Series B (~$100M, 2022) and Series C ($350M, 2026)",
+        "verified": true
+      },
+      {
+        "label": "Flight milestones",
+        "value": "Quarterhorse Mk 1 flew 27 May 2025; Mk 2.1 flew February 2026 and went supersonic at Mach 1.21 on 26 May 2026",
+        "verified": true
+      },
+      {
+        "label": "Defense contract",
+        "value": "DIU expanded its agreement by $159M to a $219M ceiling in May 2026 for high-Mach flight and payload release",
+        "verified": true
+      },
+      {
+        "label": "Programs",
+        "value": "Quarterhorse and Mission Plane (testbeds), Darkhorse (reusable uncrewed aircraft, targeted 2030), Halcyon (Mach 5 passenger concept), Chimera II (TBCC engine)",
+        "verified": true
+      }
+    ],
+    "latestSignal": [
+      {
+        "headline": "Hermeus completes its first unmanned supersonic flight",
+        "abstract": "Quarterhorse Mk 2.1 reached Mach 1.21 on 26 May 2026, the company's first supersonic flight and a validation of its iterative fly-build-fly approach. The FAA had cleared the aircraft for supersonic testing in April 2026.",
+        "publisher": "Hermeus",
+        "date": "2026-05-26",
+        "url": "https://www.hermeus.com/article/hermeus-achieves-its-first-unmanned-supersonic-flight"
+      },
+      {
+        "headline": "DIU scales Hermeus contract to $219M",
+        "abstract": "A $159M modification raised the total ceiling to $219M to demonstrate high-Mach flight and high-speed payload release for the Department of War, with flight tests alongside the Air Force and Navy through 2027.",
+        "publisher": "Hermeus",
+        "date": "2026-05-28",
+        "url": "https://www.hermeus.com/article/hermeus-scales-diu-contract-to-219m-to-demonstrate-high-mach-flight-for-department-of-war"
+      },
+      {
+        "headline": "Hermeus raises $350M at a $1B valuation",
+        "abstract": "The Series C combined $200M of equity and $150M of debt, led by Khosla Ventures, bringing total capital raised to more than $500M and making Hermeus a unicorn.",
+        "publisher": "AeroTime",
+        "date": "2026-04-14",
+        "url": "https://www.aerotime.aero/articles/hermeus-faa-airworthiness-certificate-quarterhorse-mk21"
+      }
+    ],
+    "about": "Hermeus was founded in 2018 in Atlanta by AJ Piplica, Glenn Case, Skyler Shuford and Michael Smayda, engineers with backgrounds at SpaceX, Blue Origin and hypersonic programme work. The premise was that the expensive part of hypersonics is not the physics but the programme structure: legacy efforts spend a decade on requirements and a single vehicle. Hermeus instead planned a series of Quarterhorse test aircraft, each slightly more capable, flying roughly one per year. The company now works across Atlanta, Los Angeles, Jacksonville and Washington, D.C.\n\nThe company started with propulsion. A 2019 seed engine paired an off-the-shelf PBS Aerospace TJ100 turbojet with a precooler; Chimera I then integrated a GE J85, a precooler, a bypass and a ramjet and demonstrated the turbojet-to-ramjet mode transition at scale. Gryphon I characterised the subscale precooler at high supersonic speeds, and Gryphon II mated the precooler to a 30,000-lbf Pratt & Whitney F100 for ground testing ahead of flight. That lineage leads to Chimera II, the flight-scale combined-cycle engine intended to power Darkhorse. Hermeus raised a roughly $16M Series A in 2020 and a ~$100M Series B in 2022 led by Sam Altman, which funded the first aircraft and ground testing. The Quarterhorse programme produced Mk 0 for ground tests, Mk 1 for subsonic flight, and Mk 2 for supersonic flight, with each vehicle de-risking the next.\n\nMk 1 flew at Edwards Air Force Base on 27 May 2025. Mk 2.1, roughly the size of an F-16, made its maiden flight at Spaceport America in February 2026, and in April 2026 the FAA issued the clearances needed for supersonic testing. On 26 May 2026 Mk 2.1 flew supersonically for the first time, reaching Mach 1.21 — a modest number by hypersonic standards but a large milestone for a startup that had never flown faster than sound, and one the company says made it the fastest in aviation history from founding to supersonic flight, 364 days after its first flight. The company frames the cadence itself as the achievement: one aircraft per year, each one teaching the next, with the next Mission Plane and then Darkhorse (targeted for 2030) carrying the programme toward operational high-Mach flight.\n\nThe customer base is the U.S. military. The Defense Innovation Unit has funded Hermeus since the Darkhorse concept, and in May 2026 a $159M modification took the total ceiling to $219M, covering high-Mach flight tests and high-speed payload release with the Air Force and Navy through 2027. Hermeus is also developing Darkhorse, a reusable uncrewed hypersonic aircraft intended for defense missions and targeted for 2030, and Halcyon, a Mach 5 passenger concept that remains a long-horizon ambition. In April 2026 the company raised a $350M Series C at a $1B valuation, split between $200M of equity led by Khosla Ventures and $150M of debt, bringing total funding above $500M. Zach Shore, previously President and Chief Revenue Officer, became CEO; co-founder AJ Piplica moved to Executive Chairman.",
+    "fundingRounds": [
+      {
+        "date": "2020-05",
+        "roundType": "Series A",
+        "amount": "~$16M",
+        "leadInvestors": "Not disclosed in reviewed sources",
+        "valuationAtRound": "Not disclosed",
+        "sourceUrl": "https://aeromorning.com/en/hermeus-flies-unmanned-quarterhorse-mk-2-1-supersonic/",
+        "roundNotes": "Funded the Chimera engine and the first Quarterhorse ground articles."
+      },
+      {
+        "date": "2022-03",
+        "roundType": "Series B",
+        "amount": "~$100M",
+        "leadInvestors": "Sam Altman",
+        "valuationAtRound": "Not disclosed",
+        "sourceUrl": "https://www.hermeus.com/",
+        "roundNotes": "Backed the build-out of the Quarterhorse flight-test programme and Darkhorse design work."
+      },
+      {
+        "date": "2026-04-07",
+        "roundType": "Series C",
+        "amount": "$350M ($200M equity + $150M debt)",
+        "leadInvestors": "Khosla Ventures",
+        "valuationAtRound": "$1B",
+        "sourceUrl": "https://www.aerotime.aero/articles/hermeus-faa-airworthiness-certificate-quarterhorse-mk21",
+        "roundNotes": "Unicorn round; proceeds fund supersonic and high-Mach flight testing, Darkhorse development and production capacity."
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series B",
+        "valuation": "Not disclosed",
+        "date": "2022-03",
+        "impliedGrowth": "Private mark not published"
+      },
+      {
+        "round": "Series C",
+        "valuation": "$1B",
+        "date": "2026-04",
+        "impliedGrowth": "Unicorn status after Mk 2.1's first flight and FAA supersonic clearance"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Not disclosed; pre-revenue on aircraft, with defense contract revenue funding demonstrations",
+      "ltvCac": "Not applicable",
+      "paybackPeriod": "Not applicable",
+      "arr": "Not applicable; revenue comes from government contracts and milestones rather than subscriptions",
+      "burnMultiple": "Not disclosed; the company is capital-intensive and funds development with equity, debt and defense contracts",
+      "revenueGrowth": "Not disclosed; the DIU agreement carries a $219M ceiling, and the company is pre-production"
+    },
+    "revenueStatus": {
+      "text": "Hermeus does not publish revenue and is not yet selling aircraft. Its near-term cash comes from government work — most visibly the Defense Innovation Unit agreement, whose ceiling was raised by $159M to $219M in May 2026 — plus private capital. The business case depends on converting demonstration contracts into a Darkhorse programme of record and, much later, into Halcyon passenger aircraft. No unit economics, margins or backlog have been disclosed.",
+      "sourced": true,
+      "source": "https://www.hermeus.com/article/hermeus-scales-diu-contract-to-219m-to-demonstrate-high-mach-flight-for-department-of-war"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Founders and management",
+        "tier": "Founders",
+        "notes": "AJ Piplica, Skyler Shuford and Glenn Case founded the company and lead it; founder ownership not disclosed",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "Khosla Ventures (Series C lead)",
+        "tier": "Tier 1",
+        "notes": "Led the $200M equity portion of the $350M Series C at a $1B valuation",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "Sam Altman",
+        "tier": "Individual",
+        "notes": "Led the ~$100M Series B in 2022",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "Debt lenders (Series C)",
+        "tier": "Lenders",
+        "notes": "$150M of the Series C was debt rather than equity, funding capital-intensive testing and production",
+        "ownershipEstimate": "Not applicable (debt)"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Khosla Ventures",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series C (lead)"
+        ],
+        "totalEstimatedCheck": "Led the $200M equity portion of the $350M Series C",
+        "fundStageFocus": "Early and growth stage deep tech",
+        "profileUrl": "https://www.khoslaventures.com/",
+        "firmDescription": "Deep-tech investor that led Hermeus's 2026 round at a $1B valuation.",
+        "notablePortfolio": "Not disclosed in reviewed sources",
+        "investorType": "Venture capital",
+        "partnerName": "",
+        "firmWebsite": "https://www.khoslaventures.com/"
+      },
+      {
+        "firmName": "Sam Altman",
+        "tier": "Individual",
+        "roundsParticipated": [
+          "Series B (lead)"
+        ],
+        "totalEstimatedCheck": "Led the ~$100M round",
+        "fundStageFocus": "Founder and angel investor",
+        "profileUrl": "",
+        "firmDescription": "Led Hermeus's 2022 Series B as an individual investor.",
+        "notablePortfolio": "Not disclosed in reviewed sources",
+        "investorType": "Individual",
+        "partnerName": "",
+        "firmWebsite": ""
+      },
+      {
+        "firmName": "Defense Innovation Unit (customer, not investor)",
+        "tier": "Government",
+        "roundsParticipated": [],
+        "totalEstimatedCheck": "$219M contract ceiling",
+        "fundStageFocus": "Defense adoption",
+        "profileUrl": "https://www.diu.mil/",
+        "firmDescription": "The Pentagon unit that has funded Hermeus demonstrations, with the agreement expanded to a $219M ceiling in May 2026.",
+        "notablePortfolio": "Not disclosed in reviewed sources",
+        "investorType": "Government customer",
+        "partnerName": "",
+        "firmWebsite": "https://www.diu.mil/"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Series A (2020)",
+        "investors": [
+          {
+            "name": "Not disclosed",
+            "role": "Participants"
+          }
+        ],
+        "roundHighlights": "~$16M to start the Chimera engine and Quarterhorse programme."
+      },
+      {
+        "round": "Series B (2022)",
+        "investors": [
+          {
+            "name": "Sam Altman",
+            "role": "Lead"
+          }
+        ],
+        "roundHighlights": "~$100M to fund flight testing and Darkhorse design."
+      },
+      {
+        "round": "Series C (April 2026)",
+        "investors": [
+          {
+            "name": "Khosla Ventures",
+            "role": "Lead (equity)"
+          },
+          {
+            "name": "Debt lenders",
+            "role": "$150M debt facility"
+          }
+        ],
+        "roundHighlights": "$350M at a $1B valuation; total raised above $500M."
+      }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "Quarterhorse Mk 2.1",
+        "description": "Uncrewed supersonic test aircraft, roughly F-16 sized, used to validate Hermeus's flight controls and propulsion integration.",
+        "category": "Flight testbed",
+        "deploymentStatus": "flying; first supersonic flight 26 May 2026",
+        "longDescription": "Mk 2.1 is the aircraft that took Hermeus past Mach 1. It made its maiden flight at Spaceport America in February 2026 and reached Mach 1.21 on 26 May 2026 after the FAA cleared supersonic testing. It is a testbed rather than a product: each Quarterhorse exists to validate systems for the next aircraft, with Mk 2.2 and subsequent vehicles pushing further into the high-Mach envelope.",
+        "keySpecs": "Uncrewed; F-16-class size; Mach 1.21 achieved; FAA supersonic clearance (April 2026)",
+        "knownCustomers": [
+          "Internal flight-test programme",
+          "U.S. Department of War (demonstrations)"
+        ],
+        "differentiators": "Iterative annual airframe cadence rather than a single multi-year demonstrator",
+        "plainEnglishExplanation": "It is a jet-sized drone used to prove the design works before building the real thing."
+      },
+      {
+        "name": "Darkhorse",
+        "description": "Reusable uncrewed hypersonic aircraft intended for defense missions, including high-speed payload release.",
+        "category": "Defense aircraft",
+        "deploymentStatus": "in development; funded through DIU demonstrations",
+        "longDescription": "Darkhorse is the intended operational product: a reusable uncrewed aircraft that can fly at high Mach, release payloads and return, targeted for 2030 on the company's propulsion roadmap. The DIU agreement expanded in May 2026 funds demonstration of high-Mach flight and high-speed payload release with the Air Force and Navy through 2027, making Darkhorse the bridge between Quarterhorse testbeds and a program of record. It is designed to be powered by Chimera II, the flight-scale combined-cycle engine.",
+        "keySpecs": "Reusable uncrewed hypersonic aircraft; targeted 2030; Chimera II propulsion; payload-release demonstrations through 2027",
+        "knownCustomers": [
+          "U.S. Air Force",
+          "U.S. Navy",
+          "Defense Innovation Unit"
+        ],
+        "differentiators": "Reusability at hypersonic speed, which most expendable systems do not offer",
+        "plainEnglishExplanation": "It is the military drone version that can fly fast, drop payloads and be used again."
+      },
+      {
+        "name": "Chimera engine",
+        "description": "Turbine-based combined cycle engine designed to power runway takeoff and hypersonic cruise in one system.",
+        "category": "Propulsion",
+        "deploymentStatus": "in ground and flight testing",
+      "longDescription": "Chimera is the technical heart of Hermeus. The lineage runs from a 2019 seed engine (PBS Aerospace TJ100 plus a precooler) to Chimera I, which integrated a GE J85, precooler, bypass and ramjet and demonstrated turbojet-to-ramjet mode transition at scale. Gryphon I characterised the subscale precooler at high supersonic speeds and Gryphon II mated it to a 30,000-lbf Pratt & Whitney F100 on the ground. Chimera II is the flight-scale engine intended to power Darkhorse in flight. If the transition works reliably, aircraft can use normal runways instead of rocket boosters or carrier aircraft — the difference between an operational aircraft and an experimental one.",
+      "keySpecs": "Turbine-based combined cycle with precooler; Chimera I proved mode transition; Gryphon II ground-tested the F100-based system; Chimera II targets in-flight TBCC operation",
+        "knownCustomers": [
+          "Hermeus aircraft programmes",
+          "U.S. defense demonstrations"
+        ],
+        "differentiators": "Runway-operable hypersonic propulsion, the hardest unsolved piece of the stack",
+        "plainEnglishExplanation": "It is the engine that has to work both as a normal jet engine and as a hypersonic one."
+      },
+      {
+      "name": "Mission Plane",
+      "description": "Next high-supersonic flight-test aircraft, powered by the precooled Gryphon II engine and scheduled after Quarterhorse Mk 2.1.",
+      "category": "Flight testbed",
+      "deploymentStatus": "in development, targeted for 2026",
+      "longDescription": "Mission Plane is the next step in the cadence: a high-supersonic aircraft powered by Gryphon II, the precooler-and-F100 propulsion system that completed ground testing in 2025 and is being prepared for flight. It bridges the Quarterhorse demonstrators and Darkhorse, carrying the programme from supersonic flight toward sustained high-Mach operation.",
+      "keySpecs": "High-supersonic flight; Gryphon II precooled F100 propulsion; targeted 2026",
+      "knownCustomers": [
+        "Internal flight-test programme"
+      ],
+      "differentiators": "Flight-scale precooler validation before Darkhorse",
+      "plainEnglishExplanation": "It is the next test aircraft, built to prove the engine that will power the military version."
+    },
+    {
+      "name": "Halcyon",
+      "description": "Concept for a Mach 5 passenger aircraft, the long-term commercial ambition.",
+        "category": "Commercial aircraft",
+        "deploymentStatus": "concept",
+        "longDescription": "Halcyon is the reason the company exists in the long run: a passenger aircraft flying at roughly Mach 5, which would cut transatlantic and transpacific travel to a couple of hours. It depends on Chimera, on thermal management at sustained high Mach, and on certification rules that do not yet exist for hypersonic civil aircraft. Hermeus treats it as a later-stage programme rather than a near-term product.",
+        "keySpecs": "Mach 5 passenger concept; dependent on Chimera and high-Mach thermal solutions",
+        "knownCustomers": [
+          "Future commercial airlines (aspirational)"
+        ],
+        "differentiators": "Long-horizon commercial upside built on the same propulsion work as the defense products",
+        "plainEnglishExplanation": "It is the passenger plane that would cross oceans in about two hours, still years away."
+      }
+    ],
+    "platforms": [
+      {
+        "name": "Iterative flight-test programme",
+        "description": "A cadence of building and flying one Quarterhorse airframe per year to retire risk incrementally.",
+        "howItWorks": "Each aircraft is designed, built and flown in roughly a year, with data from one vehicle feeding the next. Mk 1 proved subsonic flight, Mk 2.1 proved supersonic flight, and later vehicles target higher Mach numbers while testing Darkhorse subsystems.",
+        "productsItPowers": [
+          "Quarterhorse testbeds",
+          "Darkhorse",
+          "Chimera integration"
+        ]
+      },
+      {
+        "name": "Chimera propulsion stack",
+        "description": "Combined-cycle engine work shared across military and civil aircraft.",
+        "howItWorks": "A turbojet accelerates the aircraft from a runway; as speed rises, the engine transitions to ramjet operation for high-Mach flight. The same core architecture is intended to scale from Quarterhorse to Darkhorse and eventually Halcyon.",
+        "productsItPowers": [
+          "Quarterhorse",
+          "Darkhorse",
+          "Halcyon"
+        ]
+      }
+    ],
+    "pricingModel": "Hermeus does not sell a commercial product yet. Revenue comes from government contracts and cost-plus or milestone-based development agreements, most notably the DIU agreement with a $219M ceiling, plus private equity and debt. Future Darkhorse sales would be priced per aircraft and support contract; Halcyon would be sold to airlines. Until then, the company is funded by investors betting on defense adoption.",
+    "integrationEcosystem": [
+      {
+        "name": "Defense Innovation Unit",
+        "description": "Primary government customer funding high-Mach flight and payload-release demonstrations.",
+        "integrationType": "Government contract"
+      },
+      {
+        "name": "U.S. Air Force and Navy",
+        "description": "Service partners for flight tests through 2027 under the expanded DIU agreement.",
+        "integrationType": "Military service partnership"
+      },
+      {
+        "name": "Spaceport America",
+        "description": "New Mexico test site where Quarterhorse Mk 2.1 made its maiden flight.",
+        "integrationType": "Test range"
+      },
+      {
+        "name": "Edwards Air Force Base",
+        "description": "Site of Quarterhorse Mk 1's first flight in May 2025.",
+        "integrationType": "Test range"
+      },
+      {
+        "name": "FAA",
+        "description": "Issued the airworthiness clearances that allow supersonic flight testing in U.S. airspace.",
+        "integrationType": "Regulator"
+      }
+    ],
+    "techStack": [
+      {
+        "category": "Propulsion",
+        "technologies": [
+          "Turbine-based combined cycle (Chimera II)",
+          "Precooler with Pratt & Whitney F100",
+          "Turbojet-to-ramjet transition",
+          "High-Mach thermal management"
+        ],
+        "plainEnglishExplanation": "The engine has to work as a normal jet at takeoff and as a hypersonic engine at speed."
+      },
+      {
+        "category": "Aircraft design and manufacturing",
+        "technologies": [
+          "Rapid airframe iteration (one per year)",
+          "Composite structures",
+          "Digital design and simulation"
+        ],
+        "plainEnglishExplanation": "The company builds a new aircraft each year instead of perfecting one for a decade."
+      },
+      {
+        "category": "Flight controls and testing",
+        "technologies": [
+          "Autonomous uncrewed flight systems",
+          "Telemetry and range operations",
+          "Supersonic flight-test instrumentation"
+        ],
+        "plainEnglishExplanation": "The aircraft flies without a pilot, so the control software and test instrumentation carry the programme."
+      },
+      {
+        "category": "Materials and thermal",
+        "technologies": [
+          "High-temperature alloys and composites",
+          "Active cooling concepts",
+          "Thermal protection for sustained Mach flight"
+        ],
+        "plainEnglishExplanation": "Flying fast heats the airframe, and managing that heat is half the engineering problem."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Chimera combined-cycle engine",
+        "description": "Turbine-based combined cycle propulsion that enables runway takeoff and high-Mach flight in one aircraft.",
+        "category": "Propulsion",
+        "keySpecs": "Turbojet and ramjet modes; designed for Mach 5-class flight",
+        "differentiators": "Most hypersonic systems use rockets or expendable boosters; Chimera aims for aircraft-like operations",
+        "plainEnglishExplanation": "It is the engine that could make hypersonic flight as routine as jet flight."
+      },
+      {
+        "name": "Annual airframe iteration",
+        "description": "A build-fly-learn cadence that produces a new Quarterhorse vehicle roughly every year.",
+        "category": "Development methodology",
+        "keySpecs": "Mk 1 flew May 2025; Mk 2.1 flew February 2026 and went supersonic in May 2026",
+        "differentiators": "Speed of iteration versus legacy programme timelines",
+        "plainEnglishExplanation": "It learns by crashing through versions quickly rather than studying one design for years."
+      },
+      {
+        "name": "Reusable high-Mach aircraft design",
+        "description": "Darkhorse architecture intended to fly high-Mach missions repeatedly rather than as a one-shot system.",
+        "category": "Aircraft",
+        "keySpecs": "Uncrewed; payload release at high speed; demonstrations through 2027",
+        "differentiators": "Reusability, which changes the cost per mission for defense customers",
+        "plainEnglishExplanation": "It is building a hypersonic aircraft the military can use more than once."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Chimera turbine-based combined cycle engine",
+        "Quarterhorse flight-test architecture",
+        "Darkhorse reusable hypersonic airframe design",
+        "High-Mach thermal management"
+      ],
+      "keyClaims": [
+        "First unmanned supersonic flight at Mach 1.21 on 26 May 2026",
+        "FAA clearance for supersonic flight testing (April 2026)",
+        "$219M DIU contract ceiling for high-Mach flight and payload release",
+        "$1B valuation on a $350M Series C in April 2026"
+      ],
+      "plainLanguageSummary": "Hermeus's value sits in its propulsion and airframe know-how, validated by actual flights rather than simulations. The defensible part is the combination of a combined-cycle engine, a fast iteration loop and flight-test data — and the government relationships that come with being one of very few companies flying high-Mach prototypes."
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Turbine-based combined cycle propulsion intended for runway-operable hypersonic aircraft",
+        "Annual new-airframe flight-test cadence",
+        "Reusable uncrewed high-Mach aircraft design"
+      ],
+      "commerciallyPositioned": [
+        "One of the few venture-backed Western hypersonics companies with flight hardware",
+        "DIU contract ceiling of $219M and flight tests with the Air Force and Navy through 2027",
+        "Dual-use roadmap from defense (Darkhorse) to commercial (Halcyon)"
+      ],
+      "summarySentence": "Hermeus differentiates by iterating hypersonic aircraft like software — one airframe a year, each one flown — with a combined-cycle engine that could make high-Mach flight runway-operable rather than rocket-launched."
+    },
+    "marketSize": {
+      "tam": "Defense hypersonics, high-speed strike and ISR, and eventually commercial high-speed air travel — government hypersonics spending alone is in the tens of billions globally",
+      "sam": "U.S. defense hypersonic test and demonstration programmes, plus allied demand for reusable high-Mach aircraft",
+      "som": "Hermeus's current position: a $219M DIU contract ceiling and a flight-test programme, with no production orders yet",
+      "marketGrowthRate": "Defense hypersonics budgets are rising as the U.S., China and Russia race to field high-Mach systems; commercial hypersonic travel remains a long-dated option"
+    },
+    "marketDrivers": [
+      {
+        "driver": "Great-power competition in hypersonics",
+        "impact": "Sustains government demand for testbeds, demonstrators and eventually operational systems"
+      },
+      {
+        "driver": "Need for reusable, affordable high-Mach test capability",
+        "impact": "Favours an aircraft-like system over expendable rockets"
+      },
+      {
+        "driver": "Defense Innovation Unit and venture-backed defense procurement reform",
+        "impact": "Gives startups a path to contracts that historically went to primes"
+      },
+      {
+        "driver": "Commercial high-speed travel ambitions",
+        "impact": "Provides the long-term Halcyon upside, though certification remains undefined"
+      }
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Lockheed Martin",
+        "type": "direct",
+        "funding": "Public (NYSE: LMT)",
+        "headcount": "Hundreds of thousands",
+        "keyDifferentiator": "Decades of hypersonic weapons and classified programmes, plus existing Pentagon relationships",
+        "moatSummary": "Incumbent prime with classified hypersonics work",
+        "plainLanguageMoat": "Lockheed already builds hypersonic weapons for the government and has the clearances and scale."
+      },
+      {
+        "name": "Stratolaunch",
+        "type": "direct",
+        "funding": "Privately held by Vulcan Inc.",
+        "headcount": "Not disclosed in reviewed sources",
+        "keyDifferentiator": "Air-launched hypersonic testbeds using the world's largest aircraft",
+        "moatSummary": "Air-launch test capability",
+        "plainLanguageMoat": "It launches test vehicles from a giant carrier aircraft, a different route to high-Mach testing."
+      },
+      {
+        "name": "Boom Supersonic",
+        "type": "indirect",
+        "funding": "Private, backed by major venture and strategic investors",
+        "headcount": "Not disclosed in reviewed sources",
+        "keyDifferentiator": "Mach 1.7 passenger aircraft (Overture), focused on supersonic rather than hypersonic flight",
+        "moatSummary": "Commercial supersonic certification path and airline orders",
+        "plainLanguageMoat": "Boom is chasing supersonic passenger travel, a slower but nearer-term market."
+      },
+      {
+        "name": "Venus Aerospace and other hypersonic startups",
+        "type": "indirect",
+        "funding": "Venture-backed",
+        "headcount": "Not disclosed in reviewed sources",
+        "keyDifferentiator": "Alternative propulsion approaches (detonation engines) and point-to-point concepts",
+        "moatSummary": "Novel propulsion and niche concepts",
+        "plainLanguageMoat": "Smaller rivals are experimenting with different engine physics, none yet with Hermeus's flight cadence."
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Engine transition risk",
+        "description": "The Chimera combined-cycle engine must transition from turbojet to ramjet reliably; failure here would invalidate the runway-operable hypersonic premise and delay every programme.",
+        "mitigation": "Incremental flight testing, ground test campaigns and Quarterhorse vehicles dedicated to propulsion integration",
+        "severity": "High",
+        "confidence": "High",
+        "plainLanguageSummary": "If the engine cannot switch modes, the whole aircraft concept fails."
+      },
+      {
+        "category": "Dependence on government contracts",
+        "description": "Revenue comes from a small number of defense agreements; a budget shift, cancellation or change in DIU priorities would remove the funding that keeps flight testing going.",
+        "mitigation": "Air Force and Navy involvement, multiple programme lines (Darkhorse and Halcyon) and private capital reserves",
+        "severity": "High",
+        "confidence": "Medium",
+        "plainLanguageSummary": "Its customer is essentially the U.S. military, so budgets decide its fate."
+      },
+      {
+        "category": "Capital intensity",
+        "description": "Building and flying hypersonic aircraft is expensive; the Series C included $150M of debt, and future rounds depend on hitting flight milestones.",
+        "mitigation": "Milestone-based fundraising, debt for capital equipment and government cost-sharing",
+        "severity": "High",
+        "confidence": "High",
+        "plainLanguageSummary": "It burns a lot of cash and needs to keep raising or winning contracts."
+      },
+      {
+        "category": "Incumbent competition",
+        "description": "Lockheed Martin and other primes have decades of hypersonic data, clearances and relationships, and can win programmes of record even if Hermeus demonstrates the technology.",
+        "mitigation": "Speed of iteration, lower cost structure and DIU relationships that favour nontraditional vendors",
+        "severity": "Medium",
+        "confidence": "High",
+        "plainLanguageSummary": "The big defense contractors may win the production contracts even if the startup proves the tech."
+      },
+      {
+        "category": "Safety and test failures",
+        "description": "A crash or loss of vehicle during high-Mach testing could injure people, damage the range and delay the programme.",
+        "mitigation": "Uncrewed aircraft, range safety protocols, incremental envelope expansion and FAA oversight",
+        "severity": "High",
+        "confidence": "Medium",
+        "plainLanguageSummary": "A test accident would be costly in time, money and reputation."
+      },
+      {
+        "category": "Commercial timeline optimism",
+        "description": "Halcyon depends on certification rules, thermal management and airport infrastructure that do not exist for hypersonic civil aircraft.",
+        "mitigation": "Treating Halcyon as a long-horizon programme funded by defense work rather than a near-term commitment",
+        "severity": "Medium",
+        "confidence": "High",
+        "plainLanguageSummary": "The passenger plane is a decades-long idea, not a near-term product."
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "FAA experimental and airworthiness certification rules for supersonic flight testing",
+        "ITAR and export controls on hypersonic technology",
+        "Defense Federal Acquisition Regulation Supplement (DFARS) for government contracts",
+        "Future civil supersonic and hypersonic noise and emissions rules"
+      ],
+      "oversightBodies": [
+        "Federal Aviation Administration",
+        "Department of Defense and the Defense Innovation Unit",
+        "Department of Commerce (export controls)",
+        "U.S. Congress (defense authorization and appropriations)"
+      ],
+      "pendingLegislation": [
+        "FAA rules on civil supersonic flight over land",
+        "Hypersonic test-range and airspace modernization funding",
+        "Export-control updates for high-Mach propulsion"
+      ],
+      "notes": "Hermeus operates at the intersection of aviation and defense regulation. The FAA's April 2026 clearances allowed supersonic testing, a gating milestone for any U.S. high-speed aircraft developer, and future civil operations would need new rules for overland supersonic flight and noise. On the defense side, ITAR controls and security requirements shape hiring, partnerships and what can be disclosed publicly, while contract funding depends on annual congressional appropriations.",
+      "overallRisk": "Medium"
+    },
+    "leadership": [
+      {
+        "name": "AJ Piplica",
+        "title": "Co-founder & Chief Executive Officer",
+        "initials": "AP",
+        "background": "Former CEO of Generation Orbit, where he led development of the USAF X-60A hypersonic X-plane, and previously a hypersonic and rocket designer at SpaceWorks; Georgia Tech aerospace engineering graduate. Co-founded Hermeus and is now Executive Chairman.",
+        "linkedInUrl": "https://www.linkedin.com/in/ajpiplica",
+        "tenure": "2018 - present (CEO until 2026, now Executive Chairman)"
+      },
+      {
+        "name": "Zach Shore",
+        "title": "Chief Executive Officer",
+        "initials": "ZS",
+        "background": "Former Anduril early employee who built its Command and Control business line, later VP of Product at Vertafore; joined Hermeus as VP of Growth, became President and Chief Revenue Officer, and is now CEO.",
+        "linkedInUrl": "",
+        "tenure": "2026 - present"
+      },
+      {
+        "name": "Sameer Rao",
+        "title": "Chief Financial Officer",
+        "initials": "SR",
+        "background": "Nearly 30 years of finance leadership at hardware and semiconductor companies including Enevate, MaxLinear and Broadcom.",
+        "linkedInUrl": "",
+        "tenure": "Not disclosed in reviewed sources"
+      },
+      {
+        "name": "Steve Furger",
+        "title": "Chief Technology Officer",
+        "initials": "SF",
+        "background": "Leads Hermeus's engineering and technology organisation across propulsion, airframe and flight systems.",
+        "linkedInUrl": "",
+        "tenure": "Not disclosed in reviewed sources"
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "AJ Piplica",
+        "title": "Executive Chairman and Co-founder (board member)",
+        "affiliation": "Hermeus",
+        "isInvestorSeat": false,
+        "tenure": "2018 - present"
+      },
+      {
+        "name": "Zach Shore",
+        "title": "Chief Executive Officer (board member)",
+        "affiliation": "Hermeus",
+        "isInvestorSeat": false,
+        "tenure": "2026 - present"
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering (propulsion, airframe, avionics)",
+        "percentage": "~50%",
+        "headcount": "Not disclosed"
+      },
+      {
+        "function": "Manufacturing and test operations",
+        "percentage": "~25%",
+        "headcount": "Not disclosed"
+      },
+      {
+        "function": "Programme management, government contracts and compliance",
+        "percentage": "~15%",
+        "headcount": "Not disclosed"
+      },
+      {
+        "function": "Finance, legal and G&A",
+        "percentage": "~10%",
+        "headcount": "Not disclosed"
+      }
+    ],
+    "gtmMotion": "Government-first. Hermeus sells demonstrations to the Defense Innovation Unit, Air Force and Navy, using flight milestones to win larger agreements and eventually a Darkhorse programme of record. Private capital funds the gaps between contracts, and public flight milestones serve as marketing to both investors and Pentagon buyers. The commercial Halcyon concept is positioned as long-term optionality rather than a current sales motion.",
+    "targetCustomerSegments": [
+      {
+        "segment": "U.S. Department of War and military services",
+        "tags": [
+          "DIU",
+          "Air Force",
+          "Navy"
+        ],
+        "segmentSize": "Primary near-term customer"
+      },
+      {
+        "segment": "Allied defense agencies",
+        "tags": [
+          "NATO",
+          "Export"
+        ],
+        "segmentSize": "Future, subject to export controls"
+      },
+      {
+        "segment": "Hypersonic test and research organisations",
+        "tags": [
+          "Test ranges",
+          "Research"
+        ],
+        "segmentSize": "Small but high-value"
+      },
+      {
+        "segment": "Commercial airlines (Halcyon)",
+        "tags": [
+          "Long term",
+          "Passenger"
+        ],
+        "segmentSize": "Aspirational"
+      }
+    ],
+    "distributionChannels": [
+      {
+        "channel": "Direct government contracting",
+        "efficiency": "Primary revenue channel via DIU and service agreements"
+      },
+      {
+        "channel": "Flight-test milestones and public demonstrations",
+        "efficiency": "Builds credibility with both government and investors"
+      },
+      {
+        "channel": "Venture and debt financing",
+        "efficiency": "Funds development between contract milestones"
+      }
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "12-36 months for defense agreements; DIU modifications can move faster",
+      "dealSizeRange": "$159M modification in 2026; $219M total ceiling",
+      "winRate": "Not disclosed"
+    },
+    "knownCustomers": [
+      {
+        "name": "Defense Innovation Unit",
+        "description": "Pentagon unit funding high-Mach flight and payload-release demonstrations under a $219M ceiling.",
+        "isPublic": true,
+        "useCase": "Hypersonic demonstration"
+      },
+      {
+        "name": "U.S. Air Force",
+        "description": "Flight-test partner under the expanded DIU agreement through 2027.",
+        "isPublic": true,
+        "useCase": "High-Mach flight testing"
+      },
+      {
+        "name": "U.S. Navy",
+        "description": "Flight-test partner under the expanded DIU agreement through 2027.",
+        "isPublic": true,
+        "useCase": "High-Mach flight testing"
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Defense Innovation Unit",
+        "type": "Government customer",
+        "description": "Funds Hermeus demonstrations; contract ceiling raised to $219M in May 2026.",
+        "maturity": "Active, through 2027"
+      },
+      {
+        "partner": "Spaceport America",
+        "type": "Test range",
+        "description": "Site of Quarterhorse Mk 2.1's maiden flight in February 2026.",
+        "maturity": "Active"
+      },
+      {
+        "partner": "Edwards Air Force Base",
+        "type": "Test range",
+        "description": "Site of Quarterhorse Mk 1's first flight in May 2025.",
+        "maturity": "Completed milestone"
+      },
+      {
+        "partner": "FAA",
+        "type": "Regulator",
+        "description": "Granted clearances for supersonic flight testing in April 2026.",
+        "maturity": "Active"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2018",
+        "event": "Hermeus founded in Atlanta",
+        "description": "AJ Piplica, Skyler Shuford and Glenn Case start the company to build hypersonic aircraft with a startup cadence.",
+        "category": "Founding",
+        "sourceUrl": "https://www.hermeus.com/",
+        "impact": "Establishes the iterate-fast thesis for hypersonics."
+      },
+      {
+        "date": "2019",
+        "event": "Seed engine proves the TBCC concept",
+        "description": "A PBS Aerospace TJ100 turbojet with a precooler demonstrates enough performance overlap between turbine and ramjet modes to justify full-scale combined-cycle development.",
+        "category": "Technology",
+        "sourceUrl": "https://www.hermeus.com/propulsion",
+        "impact": "Establishes the propulsion architecture that still underpins every Hermeus aircraft."
+      },
+      {
+        "date": "2022",
+        "event": "Chimera I demonstrates mode transition",
+        "description": "A GE J85, precooler, bypass and ramjet are integrated and the engine transitions between turbojet and ramjet modes at scale.",
+        "category": "Technology",
+        "sourceUrl": "https://www.hermeus.com/propulsion",
+        "impact": "Proves the hardest part of a combined-cycle engine can work."
+      },
+      {
+        "date": "2025",
+        "event": "Gryphon II ground test",
+        "description": "Hermeus mates its precooler to a 30,000-lbf Pratt & Whitney F100 and validates the flight-scale precooler-turbine system on the ground.",
+        "category": "Technology",
+        "sourceUrl": "https://www.hermeus.com/propulsion",
+        "impact": "Sets up the Mission Plane flight campaign and Chimera II."
+      },
+      {
+        "date": "2020",
+        "event": "Series A and Chimera engine work",
+        "description": "About $16M raised to develop the combined-cycle engine and first Quarterhorse articles.",
+        "category": "Funding",
+        "sourceUrl": "https://aeromorning.com/en/hermeus-flies-unmanned-quarterhorse-mk-2-1-supersonic/",
+        "impact": "Funds the propulsion programme that underpins everything else."
+      },
+      {
+        "date": "2022-03",
+        "event": "~$100M Series B led by Sam Altman",
+        "description": "Capital to build the Quarterhorse flight-test programme and design Darkhorse.",
+        "category": "Funding",
+        "sourceUrl": "https://www.hermeus.com/",
+        "impact": "Moves Hermeus from ground testing toward flight."
+      },
+      {
+        "date": "2025-05-27",
+        "event": "Quarterhorse Mk 1 first flight",
+        "description": "The first Hermeus aircraft flies at Edwards Air Force Base.",
+        "category": "Product",
+        "sourceUrl": "https://www.hermeus.com/",
+        "impact": "Proves the build-fly cadence with real hardware."
+      },
+      {
+        "date": "2026-02",
+        "event": "Quarterhorse Mk 2.1 maiden flight",
+        "description": "The F-16-sized aircraft flies at Spaceport America.",
+        "category": "Product",
+        "sourceUrl": "https://www.spaceportamerica.com/hermeus-supersonic-plane-takes-flight/",
+        "impact": "Sets up supersonic testing."
+      },
+      {
+        "date": "2026-04-07",
+        "event": "$350M Series C at a $1B valuation",
+        "description": "$200M equity led by Khosla Ventures plus $150M debt; total raised above $500M.",
+        "category": "Funding",
+        "sourceUrl": "https://www.aerotime.aero/articles/hermeus-faa-airworthiness-certificate-quarterhorse-mk21",
+        "impact": "Makes Hermeus a unicorn and funds supersonic and high-Mach testing."
+      },
+      {
+        "date": "2026-04",
+        "event": "FAA clears Quarterhorse for supersonic flight",
+        "description": "Airworthiness clearances allow testing beyond Mach 1 in U.S. airspace.",
+        "category": "Regulatory",
+        "sourceUrl": "https://www.aerotime.aero/articles/hermeus-faa-airworthiness-certificate-quarterhorse-mk21",
+        "impact": "Removes a gating constraint on the flight-test campaign."
+      },
+      {
+        "date": "2026-05-26",
+        "event": "First unmanned supersonic flight",
+        "description": "Quarterhorse Mk 2.1 reaches Mach 1.21, Hermeus's first supersonic flight.",
+        "category": "Product",
+        "sourceUrl": "https://www.hermeus.com/article/hermeus-achieves-its-first-unmanned-supersonic-flight",
+        "impact": "Validates the airframe and control system beyond the sound barrier."
+      },
+      {
+        "date": "2026-05-28",
+        "event": "DIU contract ceiling raised to $219M",
+        "description": "A $159M modification expands work to high-Mach flight and high-speed payload release with the Air Force and Navy through 2027.",
+        "category": "Contract",
+        "sourceUrl": "https://www.hermeus.com/article/hermeus-scales-diu-contract-to-219m-to-demonstrate-high-mach-flight-for-department-of-war",
+        "impact": "Gives Hermeus a funded path from testbed to military demonstration."
+      }
+    ],
+    "news": [
+      {
+        "headline": "Hermeus achieves its first unmanned supersonic flight",
+        "source": "Hermeus",
+        "date": "2026-05-26",
+        "summary": "Quarterhorse Mk 2.1 reached Mach 1.21, the company's first supersonic flight and a milestone for its iterative development model.",
+        "url": "https://www.hermeus.com/article/hermeus-achieves-its-first-unmanned-supersonic-flight",
+        "categories": [
+          "Product"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      },
+      {
+        "headline": "Hermeus scales DIU contract to $219M",
+        "source": "Hermeus",
+        "date": "2026-05-28",
+        "summary": "A $159M modification expands the agreement to demonstrate high-Mach flight and high-speed payload release for the Department of War.",
+        "url": "https://www.hermeus.com/article/hermeus-scales-diu-contract-to-219m-to-demonstrate-high-mach-flight-for-department-of-war",
+        "categories": [
+          "Contract"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      },
+      {
+        "headline": "FAA clears Hermeus Quarterhorse for supersonic flights",
+        "source": "AeroTime",
+        "date": "2026-04-14",
+        "summary": "The FAA airworthiness clearance opened supersonic testing, and the same report detailed the $350M Series C at a $1B valuation.",
+        "url": "https://www.aerotime.aero/articles/hermeus-faa-airworthiness-certificate-quarterhorse-mk21",
+        "categories": [
+          "Regulatory",
+          "Funding"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      },
+      {
+        "headline": "Hermeus Quarterhorse Mk 2.1 takes flight at Spaceport America",
+        "source": "Spaceport America",
+        "date": "2026-03-02",
+        "summary": "The maiden flight in February 2026 marked the start of the supersonic test campaign.",
+        "url": "https://www.spaceportamerica.com/hermeus-supersonic-plane-takes-flight/",
+        "categories": [
+          "Product"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      },
+      {
+        "headline": "DIU awards $159 million for Hermeus to demonstrate high-Mach flight and payload release",
+        "source": "Aviation Today",
+        "date": "2026-06-04",
+        "summary": "Coverage of the contract modification noted it brings Hermeus's work with DIU to $219M, one of the agency's largest awards.",
+        "url": "https://www.prnewswire.com/news-releases/hermeus-scales-diu-contract-to-219m-to-demonstrate-high-mach-flight-for-department-of-war-302783922.html",
+        "categories": [
+          "Contract"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      }
+    ],
+    "sources": [
+      {
+        "claim": "Quarterhorse Mk 2.1 completed Hermeus's first unmanned supersonic flight on 26 May 2026, reaching Mach 1.21",
+        "sourceName": "Hermeus",
+        "url": "https://www.hermeus.com/article/hermeus-achieves-its-first-unmanned-supersonic-flight",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "A $159M DIU modification raised Hermeus's total contract ceiling to $219M for high-Mach flight and high-speed payload release",
+        "sourceName": "Hermeus",
+        "url": "https://www.hermeus.com/article/hermeus-scales-diu-contract-to-219m-to-demonstrate-high-mach-flight-for-department-of-war",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Hermeus raised a $350M Series C on 7 April 2026 ($200M equity + $150M debt) at a $1B valuation, led by Khosla Ventures, bringing total funding to over $500M",
+        "sourceName": "AeroTime",
+        "url": "https://www.aerotime.aero/articles/hermeus-faa-airworthiness-certificate-quarterhorse-mk21",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "The FAA issued clearances allowing Quarterhorse Mk 2.1 to conduct supersonic flight tests",
+        "sourceName": "AeroTime",
+        "url": "https://www.aerotime.aero/articles/hermeus-faa-airworthiness-certificate-quarterhorse-mk21",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Quarterhorse Mk 2.1 made its maiden flight at Spaceport America in February 2026",
+        "sourceName": "Spaceport America",
+        "url": "https://www.spaceportamerica.com/hermeus-supersonic-plane-takes-flight/",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Quarterhorse Mk 1 first flew at Edwards Air Force Base on 27 May 2025",
+        "sourceName": "Built In",
+        "url": "https://builtin.com/company/hermeus/faq/stability-growth",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Hermeus raised roughly $16M in a 2020 Series A and about $100M in a 2022 Series B",
+        "sourceName": "AeroMorning",
+        "url": "https://aeromorning.com/en/hermeus-flies-unmanned-quarterhorse-mk-2-1-supersonic/",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "The DIU contract expansion was one of the agency's largest awards and funds work with the Air Force and Navy through 2027",
+        "sourceName": "Tectonic Defense",
+        "url": "https://www.tectonicdefense.com/hermeus-scores-159m-diu-contract-extension/",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "The DIU award covers demonstration of high-Mach flight and high-speed payload release",
+        "sourceName": "Aviation Today",
+        "url": "https://www.prnewswire.com/news-releases/hermeus-scales-diu-contract-to-219m-to-demonstrate-high-mach-flight-for-department-of-war-302783922.html",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Hermeus was founded in 2018 by AJ Piplica, Glenn Case, Skyler Shuford and Michael Smayda; it now operates across Atlanta, Los Angeles, Jacksonville and Washington, D.C.",
+        "sourceName": "Hermeus",
+        "url": "https://www.hermeus.com/company",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Darkhorse is Hermeus's reusable uncrewed hypersonic aircraft and Halcyon is its Mach 5 passenger concept",
+        "sourceName": "Hermeus",
+        "url": "https://www.hermeus.com/",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Hermeus's Chimera II is a flight-scale turbine-based combined cycle engine with a precooler and Pratt & Whitney F100, building on Chimera I's demonstrated turbojet-to-ramjet transition",
+        "sourceName": "Hermeus",
+        "url": "https://www.hermeus.com/propulsion",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      }
+    ],
+    "jobs": "https://www.hermeus.com/careers"
+  },
+  "similarStartupIds": [
+    "anduril",
+    "spacex",
+    "mach-industries",
+    "castelion",
+    "hop-aero"
+  ]
+}
