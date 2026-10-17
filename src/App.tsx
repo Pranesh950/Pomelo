@@ -1737,7 +1737,15 @@ export default function App() {
 
               {/* Elegant Header Pairings — hidden during search and category pages */}
               {!isFilterActive && !showCategory && (
-                <header className="text-center select-none mb-8">
+                <header className="mb-8 flex select-none flex-col items-center gap-4 text-center">
+                  <img
+                    src="/logo.svg"
+                    alt=""
+                    width={52}
+                    height={52}
+                    aria-hidden="true"
+                    className="h-[52px] w-[52px]"
+                  />
                   <h1 className="font-sans text-4xl font-black tracking-tight text-black md:text-5xl leading-none shadow-[2px_2px_0_#e0e0d8]">
                     Startup Wiki
                   </h1>
