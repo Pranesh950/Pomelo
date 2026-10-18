@@ -126,7 +126,7 @@ const CATEGORY_KEYWORDS: Record<string, string[]> = {
   "AI & Machine Learning": ["ai", "machine learning", "deep learning", "intelligence", "vector database", "inference"],
   "Cloud & Infrastructure": ["cloud computing", "cloud platform", "infrastructure", "cloud"],
   "Developer Tools": ["developer tools", "devtools", "saas", "dev tool", "open source backend", "user management", "authentication"],
-  "Biotech & Life Sciences": ["biotech", "life science", "biology", "genomics", "life sciences"],
+  "Biotech & Life Sciences": ["biotech", "life science", "biology", "genomics", "life sciences", "wearable"],
   "Aerospace & Defense": ["aerospace", "defense", "space", "aviation"],
   "Robotics & Automation": ["robot", "automation", "autonomous"],
   "FinTech": ["fintech", "fin tech", "financial", "payments"],
@@ -222,7 +222,7 @@ const CATEGORY_CONTENT: Record<string, { intro: string; editorial: string; faq?:
     ]
   },
   "Biotech & Life Sciences": {
-    intro: "Explore biotech and life sciences startups — companies advancing drug discovery, genomics, synthetic biology, medical devices, diagnostics, and therapeutic platforms that are transforming healthcare.",
+    intro: "Explore biotech and life sciences startups — companies advancing drug discovery, genomics, synthetic biology, medical devices, diagnostics, consumer health wearables, and therapeutic platforms that are transforming healthcare.",
     editorial: "The biotech and life sciences sector spans early-stage research to clinical-stage therapeutics. Key areas include CRISPR gene editing, mRNA therapeutics, AI-powered drug discovery, precision medicine, synthetic biology, and novel diagnostic platforms. These companies often require significant capital for R&D and clinical trials, with long development timelines but transformative potential.",
   },
   "Aerospace & Defense": {
