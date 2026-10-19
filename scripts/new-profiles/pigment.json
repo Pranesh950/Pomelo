@@ -1,0 +1,979 @@
+{
+  "id": "pigment",
+  "name": "Pigment",
+  "industry": "FinTech / Business Planning Software",
+  "schemaVersion": 1,
+  "tagline": "Business planning for the AI era, built to replace spreadsheets and legacy EPM",
+  "elevatorPitch": "Pigment is a French enterprise planning platform taking on Anaplan, Oracle and SAP with a unified data model, a consumer-grade interface and AI agents that build and update financial models. Founded in Paris in 2019 by Eléonore Crespo and Romain Niccoli, it sells to CFOs and strategy teams at Uber, Unilever, Siemens, Anthropic, Merck and Datadog. Pigment has raised about $397M, crossed a $1B valuation in its 2024 Series D and reached roughly $100M of annual recurring revenue by March 2026 after doubling ARR for three consecutive years. Its pitch is that planning should feel like a modern product, not a consulting project, and that AI can collapse the time between a question and a board-ready answer.",
+  "logoEmoji": "📊",
+  "websiteUrl": "https://www.pigment.com",
+  "foundedYear": "2019",
+  "location": "Paris, France",
+  "founders": [
+    "Eléonore Crespo",
+    "Romain Niccoli"
+  ],
+  "lastUpdated": "2026-10-17T00:00:00.000Z",
+  "profileQuality": 1,
+  "profile": {
+    "header": {
+      "logo": "📊",
+      "name": "Pigment",
+      "tagline": "Business planning for the AI era, built to replace spreadsheets and legacy EPM",
+      "foundedYear": "2019",
+      "hq": "Paris, France (with offices in London, New York and San Francisco)",
+      "employeeCount": "700+ (estimate based on public reporting)",
+      "website": "https://www.pigment.com",
+      "stage": "Series D; $1B+ valuation (April 2024); roughly $100M ARR in March 2026; about $397M raised"
+    },
+    "theTake": "Pigment is one of the clearest European answers to a very American software category. Enterprise performance management has been dominated for two decades by Anaplan, Oracle, SAP and Workday Adaptive Planning, products that are powerful but slow to implement, expensive to change and usually owned by a specialist team rather than the business. Pigment's bet is that planning should be a collaborative, real-time product with one data model across finance, sales, product and operations, and that a company should be able to change its model in hours rather than waiting for a consulting engagement.\n\nThat bet is working commercially. Pigment reached roughly $100M in annual recurring revenue by March 2026, after doubling ARR for three consecutive years, and it says 57% of revenue now comes from enterprise customers. The logo list has moved from startups to global brands: Uber, Unilever, Siemens, Merck, Datadog, Anthropic and Kayak are all public references. Perhaps the most telling metric is displacement: Pigment says 56% of new customers in the past year migrated from a legacy vendor, which means it is not only winning greenfield budgets but taking share from incumbents.\n\nThe product strategy has shifted decisively toward AI. Pigment's Modeler Agent and AI Intent Modeling let users describe a planning problem in natural language and have the system build the structure, formulas and scenarios, while keeping a governed model underneath. That matters because the hard part of planning is not the interface or the chart; it is the semantic model, the audit trail and the trust that a number is right. Pigment's argument is that AI makes the model easier to build and change without turning the output into an unexplainable black box.\n\nThe competitive risk is intense. Anaplan has a deep installed base and a partner ecosystem, Oracle and SAP can bundle planning into larger finance transformations, and Workday can cross-sell to its HR and finance customers. A wave of AI-native planning startups is also attacking the same wedge. Pigment's advantages are product velocity, a strong European base, a growing enterprise reference set and a capital position that lets it invest through a long sales cycle. Its challenges are the ones every enterprise software company faces: implementation complexity, customer concentration, a valuation set in 2024 that assumes continued rapid growth, and the need to prove that AI features increase seat expansion rather than cannibalize the model-building work that made the product valuable.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "2019 in Paris by Eléonore Crespo and Romain Niccoli",
+        "verified": true
+      },
+      {
+        "label": "ARR",
+        "value": "Roughly $100M in March 2026, after doubling ARR for three consecutive years",
+        "verified": true
+      },
+      {
+        "label": "Valuation",
+        "value": "More than $1B in the April 2024 Series D; no newer priced round announced",
+        "verified": true
+      },
+      {
+        "label": "Funding",
+        "value": "About $397M raised across seed through Series D",
+        "verified": true
+      },
+      {
+        "label": "Customers",
+        "value": "Uber, Unilever, Siemens, Anthropic, Merck and Datadog, with 57% of revenue from enterprises",
+        "verified": true
+      },
+      {
+        "label": "Displacement",
+        "value": "56% of new customers in the past year migrated from a legacy planning vendor",
+        "verified": true
+      }
+    ],
+    "latestSignal": [
+      {
+        "headline": "Pigment launches AI Intent Modeling and approaches $100M ARR",
+        "abstract": "Pigment introduced AI agents that build planning models from natural-language intent, and said it was approaching $100M in ARR with 56% of new customers migrating from legacy vendors and enterprise revenue at 57% of the total.",
+        "publisher": "Pigment",
+        "date": "2026-03-04",
+        "url": "https://www.pigment.com/newsroom/modeler-agent-launch"
+      },
+      {
+        "headline": "Fortune profiles Pigment as the French AI startup gunning for Workday, Oracle and SAP",
+        "abstract": "Fortune reported that Pigment was approaching $100M in ARR, with Uber, Unilever, Anthropic and Siemens using the platform and enterprise customers driving 57% of revenue.",
+        "publisher": "Fortune",
+        "date": "2026-03-04",
+        "url": "https://fortune.com/2026/03/04/french-ai-startup-workday-oracle-sap-pigment/"
+      },
+      {
+        "headline": "Pigment raises a $145M Series D at a $1B+ valuation",
+        "abstract": "ICONIQ Growth led the round after a year in which Pigment tripled ARR and doubled its customer base, bringing total funding to roughly $397M.",
+        "publisher": "PR Newswire",
+        "date": "2024-04-04",
+        "url": "https://www.prnewswire.com/news-releases/pigment-announces-145-million-series-d-led-by-iconiq-growth-302107856.html"
+      }
+    ],
+    "about": "Pigment was founded in Paris in 2019 by Eléonore Crespo, a former Index Ventures investor and Google product lead, and Romain Niccoli, co-founder and former CTO of Criteo. They had both watched finance and strategy teams spend months building brittle spreadsheet models, then rebuild them every time the business changed. Their idea was to apply the product lessons of modern SaaS — a clean interface, real-time collaboration, one source of truth, fast iteration — to the unglamorous world of budgeting, forecasting and long-range planning.\n\nThe platform is built around a multidimensional data model that connects financial and operational data across departments. Instead of separate spreadsheets for sales capacity, hiring, marketing spend and revenue, teams share dimensions, formulas and scenarios, so a change in one assumption flows through the whole plan. Pigment integrates with systems such as Snowflake, Salesforce, NetSuite, Workday and Google Sheets, and it is designed to be owned by the business rather than only by a central FP&A team.\n\nPigment's growth accelerated as it moved upmarket. It raised a $26M Series A in 2020, a $73M Series B in 2021, a $100M Series C in 2022 and a $145M Series D in April 2024 led by ICONIQ Growth at a valuation above $1B. The company says ARR has doubled for three consecutive years, reaching roughly $100M by March 2026, and that enterprise revenue is now 57% of the total. Public customers include Uber, Unilever, Siemens, Merck, Datadog, Kayak, Figma and Anthropic, and Pigment says 56% of new customers in the past year came from a legacy planning vendor.\n\nThe current product chapter is AI. Pigment's Modeler Agent and AI Intent Modeling let a user describe a planning problem — a new market entry, a pricing change, a hiring plan — and have the system propose the model structure and formulas, which the user can inspect and edit. The company is careful to position this as governed automation rather than a chatbot: the output is a transparent model with an audit trail, not a generated number. That distinction is central to selling to CFOs, who need to explain assumptions to auditors and boards.\n\nPigment now operates from Paris with offices in London, New York and San Francisco, and employs more than 700 people. Its investor base includes Accel, ICONIQ Growth, IVP and Blossom Capital, among others. The company has not announced a new priced round since 2024, so its $1B+ valuation is a 2024 mark; the next financing or liquidity event will test whether its ARR growth and enterprise mix justify a step-up in a more disciplined software market.",
+    "fundingRounds": [
+      {
+        "date": "2020-12",
+        "roundType": "Series A",
+        "amount": "$26M",
+        "leadInvestors": "Accel",
+        "valuationAtRound": "Not disclosed",
+        "sourceUrl": "https://www.pigment.com/",
+        "roundNotes": "Funded the first version of the planning platform and early go-to-market in France."
+      },
+      {
+        "date": "2021-11",
+        "roundType": "Series B",
+        "amount": "$73M",
+        "leadInvestors": "IVP, Accel",
+        "valuationAtRound": "Not disclosed",
+        "sourceUrl": "https://www.pigment.com/",
+        "roundNotes": "Funded international expansion and the move upmarket."
+      },
+      {
+        "date": "2022-06",
+        "roundType": "Series C",
+        "amount": "$100M",
+        "leadInvestors": "ICONIQ Growth",
+        "valuationAtRound": "Not disclosed",
+        "sourceUrl": "https://www.pigment.com/",
+        "roundNotes": "Scaled the enterprise sales team and product during the 2022 software correction."
+      },
+      {
+        "date": "2024-04-04",
+        "roundType": "Series D",
+        "amount": "$145M",
+        "leadInvestors": "ICONIQ Growth",
+        "valuationAtRound": "More than $1B",
+        "sourceUrl": "https://www.prnewswire.com/news-releases/pigment-announces-145-million-series-d-led-by-iconiq-growth-302107856.html",
+        "roundNotes": "Followed a year in which ARR tripled and the customer base doubled; total funding reached roughly $397M."
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series A",
+        "valuation": "Not disclosed",
+        "date": "2020-12",
+        "impliedGrowth": "Early-stage mark"
+      },
+      {
+        "round": "Series C",
+        "valuation": "Not disclosed",
+        "date": "2022-06",
+        "impliedGrowth": "Growth mark during a difficult software market"
+      },
+      {
+        "round": "Series D",
+        "valuation": "More than $1B",
+        "date": "2024-04",
+        "impliedGrowth": "Unicorn status on tripled ARR"
+      },
+      {
+        "round": "Current mark",
+        "valuation": "Not re-priced since 2024",
+        "date": "2026-10",
+        "impliedGrowth": "ARR has roughly doubled since the round, but no new valuation has been set"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Not disclosed; typical enterprise SaaS gross margins apply, with implementation and customer-success costs",
+      "ltvCac": "Not disclosed; enterprise expansion and multi-year contracts drive lifetime value",
+      "paybackPeriod": "Not disclosed; enterprise sales cycles are long but contract values are large",
+      "arr": "Roughly $100M in March 2026, after doubling for three consecutive years",
+      "burnMultiple": "Not disclosed; the company raised $397M and has been investing heavily in AI and enterprise sales",
+      "revenueGrowth": "ARR doubled for three consecutive years through March 2026; enterprise revenue reached 57% of the total"
+    },
+    "revenueStatus": {
+      "text": "Pigment is private and reports selected metrics rather than audited financials. It said in March 2026 that annual recurring revenue was approaching $100M, having doubled for three consecutive years, with 57% of revenue from enterprise customers and 56% of new customers migrating from legacy vendors. Revenue comes from annual and multi-year subscriptions priced by users, workspaces or planning volume, plus implementation and premium support. The company does not disclose gross margin, net revenue retention or cash flow, but its ARR trajectory and enterprise mix suggest a business that has moved beyond early adopters into large-account expansion.",
+      "sourced": true,
+      "source": "https://www.pigment.com/newsroom/modeler-agent-launch"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Eléonore Crespo and Romain Niccoli",
+        "tier": "Founders",
+        "notes": "Co-founders who lead the company as CEO and CTO; founder ownership is not disclosed.",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "ICONIQ Growth",
+        "tier": "Lead growth investor",
+        "notes": "Led the Series C and Series D, including the $1B+ round in 2024.",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "Accel and IVP",
+        "tier": "Early and growth investors",
+        "notes": "Accel led the Series A and IVP participated in later rounds; both have long histories in enterprise software.",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "Blossom Capital and other early backers",
+        "tier": "Early investors",
+        "notes": "Backed the company before it moved upmarket.",
+        "ownershipEstimate": "Not disclosed"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "ICONIQ Growth",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series C (lead)",
+          "Series D (lead)"
+        ],
+        "totalEstimatedCheck": "Led two rounds, including the $145M Series D",
+        "fundStageFocus": "Growth-stage enterprise software",
+        "profileUrl": "https://www.iconiq.com/",
+        "firmDescription": "Growth investor with a concentrated enterprise software portfolio and a long relationship with Pigment.",
+        "notablePortfolio": "Databricks, Snowflake, Figma, Pigment",
+        "investorType": "Growth equity",
+        "partnerName": "",
+        "firmWebsite": "https://www.iconiq.com/"
+      },
+      {
+        "firmName": "Accel",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series A (lead)",
+          "Series B"
+        ],
+        "totalEstimatedCheck": "Not disclosed",
+        "fundStageFocus": "Seed through growth",
+        "profileUrl": "https://www.accel.com/",
+        "firmDescription": "Global venture firm that led Pigment's Series A and has backed many European software category leaders.",
+        "notablePortfolio": "Atlassian, Slack, Spotify, CrowdStrike",
+        "investorType": "Venture capital",
+        "partnerName": "",
+        "firmWebsite": "https://www.accel.com/"
+      },
+      {
+        "firmName": "IVP",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series B"
+        ],
+        "totalEstimatedCheck": "Not disclosed",
+        "fundStageFocus": "Late-stage venture and growth",
+        "profileUrl": "https://www.ivp.com/",
+        "firmDescription": "Growth investor known for enterprise software and fintech companies.",
+        "notablePortfolio": "Snowflake, Slack, Klarna, Discord",
+        "investorType": "Venture capital",
+        "partnerName": "",
+        "firmWebsite": "https://www.ivp.com/"
+      },
+      {
+        "firmName": "Blossom Capital",
+        "tier": "Tier 2",
+        "roundsParticipated": [
+          "Early rounds"
+        ],
+        "totalEstimatedCheck": "Not disclosed",
+        "fundStageFocus": "European early-stage software",
+        "profileUrl": "https://www.blossomcapital.com/",
+        "firmDescription": "London-based venture firm focused on European software and fintech.",
+        "notablePortfolio": "Checkout.com, Duffel, Pigment",
+        "investorType": "Venture capital",
+        "partnerName": "",
+        "firmWebsite": "https://www.blossomcapital.com/"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Series A (December 2020)",
+        "investors": [
+          {
+            "name": "Accel",
+            "role": "Lead"
+          }
+        ],
+        "roundHighlights": "$26M to build the first version of the platform and win early French customers."
+      },
+      {
+        "round": "Series B (2021)",
+        "investors": [
+          {
+            "name": "IVP",
+            "role": "Lead"
+          },
+          {
+            "name": "Accel",
+            "role": "Participant"
+          }
+        ],
+        "roundHighlights": "$73M for international expansion and enterprise sales."
+      },
+      {
+        "round": "Series C (2022)",
+        "investors": [
+          {
+            "name": "ICONIQ Growth",
+            "role": "Lead"
+          }
+        ],
+        "roundHighlights": "$100M to scale product and go-to-market through the software correction."
+      },
+      {
+        "round": "Series D (April 2024)",
+        "investors": [
+          {
+            "name": "ICONIQ Growth",
+            "role": "Lead"
+          }
+        ],
+        "roundHighlights": "$145M at a $1B+ valuation after tripling ARR and doubling the customer base."
+      }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "Pigment planning platform",
+        "description": "A collaborative, multidimensional planning platform for budgeting, forecasting and long-range modeling.",
+        "category": "Enterprise planning",
+        "deploymentStatus": "Live with enterprise and mid-market customers globally",
+        "longDescription": "Pigment replaces spreadsheets and legacy EPM tools with a shared data model that connects finance, sales, product and operations. Teams build driver-based models, run scenarios, compare plan versus actuals and share dashboards, all in one environment with version control and permissions. It is designed to be owned by business teams rather than a small group of model specialists.",
+        "keySpecs": "Multidimensional data model; real-time collaboration; scenario planning; integrations with ERP, CRM and data warehouses",
+        "knownCustomers": [
+          "Uber",
+          "Unilever",
+          "Siemens",
+          "Anthropic",
+          "Merck",
+          "Datadog"
+        ],
+        "differentiators": "Consumer-grade usability and a unified model rather than a collection of templates and spreadsheets",
+        "plainEnglishExplanation": "It is a shared workspace where a company builds and updates its budget and forecasts without emailing spreadsheets around."
+      },
+      {
+        "name": "AI Intent Modeling and Modeler Agent",
+        "description": "AI agents that turn a natural-language planning request into a structured, editable model.",
+        "category": "AI planning",
+        "deploymentStatus": "Launched March 2026",
+        "longDescription": "The Modeler Agent lets a user describe what they want to plan — a new product launch, a hiring plan, a pricing change — and the system proposes the dimensions, formulas and scenarios. Unlike a generic chatbot, the output is a governed model that can be inspected, audited and changed, which is essential for CFOs and auditors. Pigment positions this as a way to cut model-building time from weeks to hours.",
+        "keySpecs": "Natural-language model building; editable formulas; governed audit trail; scenario generation",
+        "knownCustomers": [
+          "Enterprise planning teams"
+        ],
+        "differentiators": "AI applied to the model structure itself, with transparency rather than a black-box answer",
+        "plainEnglishExplanation": "It lets a finance team describe a plan in plain English and get a working model they can check and adjust."
+      },
+      {
+        "name": "Integrations and data connectors",
+        "description": "Connectors to ERP, CRM, HRIS, data warehouses and spreadsheets so plans use live company data.",
+        "category": "Data integration",
+        "deploymentStatus": "Live",
+        "longDescription": "Pigment connects to systems such as Snowflake, Salesforce, NetSuite, Workday, Google Sheets and Slack, pulling actuals and reference data into the planning model. The integrations reduce manual imports and make the plan a living reflection of the business rather than a quarterly snapshot.",
+        "keySpecs": "Snowflake; Salesforce; NetSuite; Workday; Google Sheets; Slack; API access",
+        "knownCustomers": [
+          "Finance and strategy teams"
+        ],
+        "differentiators": "A single data model that spans operational and financial systems",
+        "plainEnglishExplanation": "It pulls real numbers from the tools a company already uses so the plan stays current."
+      },
+      {
+        "name": "Enterprise planning use cases",
+        "description": "Prebuilt planning patterns for revenue, headcount, expenses, cash and long-range strategy.",
+        "category": "Planning solutions",
+        "deploymentStatus": "Live across finance, sales, product and operations",
+        "longDescription": "Pigment packages common planning workflows — sales capacity and pipeline, hiring and headcount, opex and cash flow, product investment and long-range planning — so teams can start from a proven structure and adapt it. The company says 57% of revenue now comes from enterprise customers, reflecting demand for cross-functional planning rather than a single department's budget.",
+        "keySpecs": "Revenue planning; headcount; opex; cash flow; long-range planning",
+        "knownCustomers": [
+          "Uber",
+          "Unilever",
+          "Siemens"
+        ],
+        "differentiators": "Cross-functional planning rather than finance-only budgeting",
+        "plainEnglishExplanation": "It gives each department a way to plan together instead of filing separate spreadsheets to finance."
+      }
+    ],
+    "platforms": [
+      {
+        "name": "Unified planning data model",
+        "description": "The shared dimensional model, formula engine and permissions layer underneath every Pigment plan.",
+        "howItWorks": "Data from ERP, CRM, HR and warehouse systems is mapped into shared dimensions such as customer, product, region and time. Formulas and drivers are defined once and reused across plans, so a change in an assumption propagates consistently. Version control and audit logs make the model defensible to finance and auditors.",
+        "productsItPowers": [
+          "Budgeting and forecasting",
+          "Scenario planning",
+          "AI Intent Modeling",
+          "Enterprise dashboards"
+        ]
+      },
+      {
+        "name": "AI agent layer",
+        "description": "Agents that translate intent into model structure and assist with analysis and updates.",
+        "howItWorks": "The agent interprets a natural-language request, maps it to the existing data model and proposes dimensions, formulas and scenarios. The user reviews and edits the result, so the AI accelerates the mechanical work while keeping a human in control of assumptions and auditability.",
+        "productsItPowers": [
+          "Modeler Agent",
+          "AI Intent Modeling",
+          "Scenario analysis"
+        ]
+      }
+    ],
+    "pricingModel": "Pigment sells annual and multi-year subscriptions, typically priced by the number of users or workspaces and the scope of the deployment. Enterprise contracts include implementation, data integration and customer success, and larger customers often add premium support and custom connectors. Pricing is negotiated rather than published, and the company's expansion motion depends on adding users and planning use cases after the initial finance deployment.",
+    "integrationEcosystem": [
+      {
+        "name": "Snowflake",
+        "description": "Data warehouse integration for pulling actuals and operational data into planning models.",
+        "integrationType": "Technology integration"
+      },
+      {
+        "name": "Salesforce",
+        "description": "CRM data for revenue, pipeline and sales-capacity planning.",
+        "integrationType": "Technology integration"
+      },
+      {
+        "name": "NetSuite",
+        "description": "ERP integration for financial actuals, budgets and reporting.",
+        "integrationType": "Technology integration"
+      },
+      {
+        "name": "Workday",
+        "description": "HR and finance data for headcount and people-cost planning.",
+        "integrationType": "Technology integration"
+      },
+      {
+        "name": "Google Sheets and Slack",
+        "description": "Spreadsheet and collaboration surfaces for importing data and sharing plans.",
+        "integrationType": "Productivity integration"
+      },
+      {
+        "name": "ICONIQ Growth and Accel",
+        "description": "Investor networks that support enterprise introductions and hiring.",
+        "integrationType": "Investor partnership"
+      }
+    ],
+    "techStack": [
+      {
+        "category": "Planning engine",
+        "technologies": [
+          "Multidimensional data model",
+          "Formula and calculation engine",
+          "Scenario and version management",
+          "Role-based permissions and audit logs"
+        ],
+        "plainEnglishExplanation": "The core engine recalculates a company's plan instantly when an assumption changes, without breaking the model."
+      },
+      {
+        "category": "Data integration",
+        "technologies": [
+          "ETL and reverse ETL connectors",
+          "Warehouse-native integrations",
+          "API access",
+          "Spreadsheet import"
+        ],
+        "plainEnglishExplanation": "It connects to the systems where real financial and operational data live."
+      },
+      {
+        "category": "AI",
+        "technologies": [
+          "Large language model orchestration",
+          "Intent-to-model generation",
+          "Formula validation",
+          "Guardrails and auditability"
+        ],
+        "plainEnglishExplanation": "AI proposes the model structure, but the system checks the formulas and keeps the result explainable."
+      },
+      {
+        "category": "Enterprise security",
+        "technologies": [
+          "SSO and SCIM",
+          "SOC 2 controls",
+          "GDPR-compliant data handling",
+          "Granular access controls"
+        ],
+        "plainEnglishExplanation": "Large companies need to control who sees which numbers and prove their data is handled securely."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Unified multidimensional planning model",
+        "description": "A shared model that connects financial and operational data across departments and scenarios.",
+        "category": "Planning platform",
+        "keySpecs": "Driver-based modeling; real-time recalculation; version control; cross-functional dimensions",
+        "differentiators": "One model for the whole business rather than disconnected department spreadsheets",
+        "plainEnglishExplanation": "Everyone plans on the same numbers instead of maintaining their own copies."
+      },
+      {
+        "name": "AI Intent Modeling",
+        "description": "Natural-language model generation with editable formulas and an audit trail.",
+        "category": "AI planning",
+        "keySpecs": "Intent-to-model; formula generation; governed output",
+        "differentiators": "Transparent automation built for CFO-grade scrutiny rather than a generic chatbot",
+        "plainEnglishExplanation": "It builds the planning model from a description but lets a human verify every assumption."
+      },
+      {
+        "name": "Enterprise integration layer",
+        "description": "Connectors and data pipelines that bring ERP, CRM, HR and warehouse data into the plan.",
+        "category": "Data infrastructure",
+        "keySpecs": "Snowflake, Salesforce, NetSuite, Workday and Sheets connectors",
+        "differentiators": "Depth of finance-system integrations, which is a major barrier to switching",
+        "plainEnglishExplanation": "It plugs into the systems a large company already runs, which makes it usable on day one."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Multidimensional planning engine",
+        "AI Intent Modeling and Modeler Agent",
+        "Enterprise data connectors",
+        "Scenario and version management"
+      ],
+      "keyClaims": [
+        "Roughly $100M ARR in March 2026",
+        "57% of revenue from enterprise customers",
+        "56% of new customers migrated from legacy vendors",
+        "More than $1B valuation and $397M raised"
+      ],
+      "plainLanguageSummary": "Pigment's durable asset is its modeling engine and the data model customers build inside it. Once a company encodes its planning logic, dimensions and integrations, switching means rebuilding the nerve center of its finance function. The AI layer is newer and easier to copy, but it reinforces the moat if it makes the underlying model faster to extend."
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "AI Intent Modeling that generates governed, editable planning models",
+        "A unified dimensional model spanning finance and operational planning",
+        "Real-time collaboration on enterprise-scale models"
+      ],
+      "commerciallyPositioned": [
+        "A strong European challenger to Anaplan, Oracle, SAP and Workday",
+        "57% enterprise revenue and a logo list that includes Uber, Unilever and Siemens",
+        "56% of new customers displacing a legacy vendor"
+      ],
+      "summarySentence": "Pigment differentiates by making enterprise planning feel like a modern collaborative product, then using AI to collapse the model-building work that has historically made EPM implementations slow and expensive."
+    },
+    "marketSize": {
+      "tam": "Enterprise performance management and business planning software — roughly $10B-$15B of annual spend, adjacent to FP&A, BI and corporate performance management",
+      "sam": "Mid-market and enterprise companies replacing spreadsheets or legacy EPM suites across finance, sales, product and operations",
+      "som": "Pigment's current footprint: roughly $100M ARR and a growing enterprise customer base",
+      "marketGrowthRate": "The EPM market grows in the high single digits, but cloud migration and AI-driven replacement cycles are accelerating share shifts"
+    },
+    "marketDrivers": [
+      {
+        "driver": "CFOs replacing brittle spreadsheet planning",
+        "impact": "Expands the pool of companies looking for a modern planning platform"
+      },
+      {
+        "driver": "AI reducing implementation and model-building time",
+        "impact": "Lowers the barrier to switching from legacy EPM and makes planning accessible to more teams"
+      },
+      {
+        "driver": "Cross-functional planning across finance, sales and operations",
+        "impact": "Increases seats and use cases per customer, supporting expansion revenue"
+      },
+      {
+        "driver": "Legacy EPM vendors facing renewal cycles",
+        "impact": "Creates displacement opportunities, which Pigment says drive 56% of new customers"
+      },
+      {
+        "driver": "European software sovereignty and local vendors",
+        "impact": "Gives Pigment a home-market advantage against U.S. incumbents"
+      }
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Anaplan",
+        "type": "direct",
+        "funding": "Taken private by Thoma Bravo in 2022 for $10.7B",
+        "headcount": "Thousands",
+        "keyDifferentiator": "Deep installed base, mature modeling engine and a large partner ecosystem",
+        "moatSummary": "Installed base and implementation expertise",
+        "plainLanguageMoat": "Anaplan is the incumbent with the most similar product; Pigment wins on usability and speed of change."
+      },
+      {
+        "name": "Oracle EPM and SAP",
+        "type": "direct",
+        "funding": "Public (NYSE: ORCL; XETRA: SAP)",
+        "headcount": "Hundreds of thousands",
+        "keyDifferentiator": "Bundled into ERP and finance transformations with strong enterprise relationships",
+        "moatSummary": "ERP integration and procurement lock-in",
+        "plainLanguageMoat": "Large companies often buy planning from their ERP vendor, even when the product is less flexible."
+      },
+      {
+        "name": "Workday Adaptive Planning",
+        "type": "direct",
+        "funding": "Public (NASDAQ: WDAY)",
+        "headcount": "Tens of thousands",
+        "keyDifferentiator": "Native integration with Workday HR and financials",
+        "moatSummary": "Workday suite cross-sell",
+        "plainLanguageMoat": "Workday can bundle planning into an existing HR and finance relationship."
+      },
+      {
+        "name": "Cube and Mosaic",
+        "type": "direct",
+        "funding": "Private, venture-backed",
+        "headcount": "Hundreds",
+        "keyDifferentiator": "AI-native FP&A tools focused on speed and spreadsheet-adjacent workflows",
+        "moatSummary": "Modern UX and fast deployment",
+        "plainLanguageMoat": "These startups attack the same dissatisfaction with legacy tools, especially in mid-market accounts."
+      },
+      {
+        "name": "Microsoft Excel and Google Sheets",
+        "type": "indirect",
+        "funding": "Public (NASDAQ: MSFT; GOOGL)",
+        "headcount": "Hundreds of thousands",
+        "keyDifferentiator": "Universal familiarity, zero procurement friction and unlimited flexibility",
+        "moatSummary": "Habit and ubiquity",
+        "plainLanguageMoat": "The biggest competitor is still the spreadsheet, which is free and already trusted."
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Enterprise competition",
+        "description": "Anaplan, Oracle, SAP, Workday and well-funded AI-native startups all target the same CFO budget, and incumbents can bundle planning into larger transformations.",
+        "mitigation": "Product velocity, usability, enterprise references and displacement-focused sales",
+        "severity": "High",
+        "confidence": "High",
+        "plainLanguageSummary": "It is fighting some of the largest software companies in the world for the same budget."
+      },
+      {
+        "category": "Implementation complexity",
+        "description": "Planning deployments can be long and consultative, and a failed implementation damages references and delays expansion.",
+        "mitigation": "Templates, AI-assisted model building, partner ecosystem and customer success investment",
+        "severity": "Medium",
+        "confidence": "High",
+        "plainLanguageSummary": "If customers cannot get value quickly, the sale becomes a consulting project."
+      },
+      {
+        "category": "AI differentiation",
+        "description": "AI planning features are easy for competitors to replicate, and a generic model may not be enough to justify a premium.",
+        "mitigation": "Deep integration with the governed data model and a focus on auditability",
+        "severity": "Medium",
+        "confidence": "Medium",
+        "plainLanguageSummary": "Every competitor is adding AI, so AI alone is not a moat."
+      },
+      {
+        "category": "Valuation and financing",
+        "description": "The $1B+ mark dates from 2024 and has not been re-priced; a tougher software market could force a flat or down round.",
+        "mitigation": "ARR growth, enterprise mix and disciplined spending",
+        "severity": "Medium",
+        "confidence": "Medium",
+        "plainLanguageSummary": "The valuation assumes the growth continues."
+      },
+      {
+        "category": "Customer concentration",
+        "description": "A relatively small number of large enterprise customers may account for a meaningful share of revenue, and losing one would hurt.",
+        "mitigation": "Expanding the mid-market base and diversifying logos",
+        "severity": "Medium",
+        "confidence": "Medium",
+        "plainLanguageSummary": "A few big customers matter a lot."
+      },
+      {
+        "category": "Data security and compliance",
+        "description": "Pigment holds sensitive financial and operational data, so a breach or compliance failure would be damaging.",
+        "mitigation": "SOC 2 controls, SSO, access controls and GDPR-compliant data handling",
+        "severity": "Low",
+        "confidence": "High",
+        "plainLanguageSummary": "It holds the numbers companies do not want leaked."
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "EU and UK GDPR for employee and customer data",
+        "SOC 2 and ISO 27001 expectations for enterprise software",
+        "EU AI Act transparency requirements for AI-assisted workflows",
+        "Sector-specific financial reporting and audit rules for customers"
+      ],
+      "oversightBodies": [
+        "EU and UK data protection authorities",
+        "Customer audit and procurement teams",
+        "Independent SOC 2 auditors"
+      ],
+      "pendingLegislation": [
+        "EU AI Act implementation guidance for enterprise AI features",
+        "Cross-border data transfer rules"
+      ],
+      "notes": "Pigment is not a regulated financial institution; its compliance burden comes from selling to companies that are. Enterprise buyers require SOC 2, SSO, data residency options and detailed security reviews, and the AI features add a layer of transparency and data-use disclosure. The EU AI Act is unlikely to classify planning software as high-risk, but customers will ask for documentation of how models are built and how human oversight works.",
+      "overallRisk": "Low"
+    },
+    "leadership": [
+      {
+        "name": "Eléonore Crespo",
+        "title": "Co-founder and Chief Executive Officer",
+        "initials": "EC",
+        "background": "Former Index Ventures investor and Google product lead who co-founded Pigment in 2019 to modernize business planning. Leads product, go-to-market and international expansion.",
+        "linkedInUrl": "https://www.linkedin.com/in/eleonorecrespo",
+        "tenure": "2019 - present"
+      },
+      {
+        "name": "Romain Niccoli",
+        "title": "Co-founder and Chief Technology Officer",
+        "initials": "RN",
+        "background": "Co-founder and former CTO of Criteo, where he built large-scale ad-tech infrastructure. Leads Pigment's engineering and data platform.",
+        "linkedInUrl": "",
+        "tenure": "2019 - present"
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Eléonore Crespo",
+        "title": "Co-founder and Chief Executive Officer",
+        "affiliation": "Pigment",
+        "isInvestorSeat": false,
+        "tenure": "2019 - present"
+      },
+      {
+        "name": "Romain Niccoli",
+        "title": "Co-founder and Chief Technology Officer",
+        "affiliation": "Pigment",
+        "isInvestorSeat": false,
+        "tenure": "2019 - present"
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering and product",
+        "percentage": "~40%",
+        "headcount": "Estimate"
+      },
+      {
+        "function": "Sales, marketing and customer success",
+        "percentage": "~35%",
+        "headcount": "Estimate"
+      },
+      {
+        "function": "Professional services and implementation",
+        "percentage": "~15%",
+        "headcount": "Estimate"
+      },
+      {
+        "function": "Finance, people and G&A",
+        "percentage": "~10%",
+        "headcount": "Estimate"
+      }
+    ],
+    "gtmMotion": "Enterprise and mid-market sales led by a direct outbound team, supported by partner implementations and a growing ecosystem of finance consultants. Pigment enters through a specific planning use case — often revenue or headcount planning — then expands across departments and use cases. The company invests in category marketing, CFO-focused content and high-profile customer references, and it uses AI features as a wedge to differentiate from legacy vendors during replacement cycles.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Enterprise finance and strategy teams",
+        "tags": [
+          "FP&A",
+          "Budgeting",
+          "Forecasting"
+        ],
+        "segmentSize": "57% of revenue; the fastest-growing segment"
+      },
+      {
+        "segment": "High-growth technology companies",
+        "tags": [
+          "Uber",
+          "Datadog",
+          "Anthropic"
+        ],
+        "segmentSize": "Large and reference-heavy"
+      },
+      {
+        "segment": "Industrial and consumer enterprises",
+        "tags": [
+          "Unilever",
+          "Siemens",
+          "Merck"
+        ],
+        "segmentSize": "Complex, multi-entity planning needs"
+      },
+      {
+        "segment": "Mid-market companies replacing spreadsheets",
+        "tags": [
+          "Fast deployment",
+          "Finance-led"
+        ],
+        "segmentSize": "A large volume opportunity with shorter cycles"
+      }
+    ],
+    "distributionChannels": [
+      {
+        "channel": "Direct enterprise sales",
+        "efficiency": "Primary channel for large accounts; longer cycles but larger contracts"
+      },
+      {
+        "channel": "Partner and consultant ecosystem",
+        "efficiency": "Extends implementation capacity and reach into complex enterprises"
+      },
+      {
+        "channel": "Product-led trials and proof-of-concepts",
+        "efficiency": "Lets finance teams experience the product before a full rollout"
+      },
+      {
+        "channel": "Customer references and community",
+        "efficiency": "Strong logos reduce risk for new buyers"
+      }
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Three to nine months for mid-market; six to twelve months for large enterprises",
+      "dealSizeRange": "From tens of thousands of dollars annually for mid-market to multi-million-dollar enterprise agreements",
+      "winRate": "Not disclosed"
+    },
+    "knownCustomers": [
+      {
+        "name": "Uber",
+        "description": "Uses Pigment for planning across a complex, multi-market business.",
+        "isPublic": true,
+        "useCase": "Enterprise planning"
+      },
+      {
+        "name": "Unilever",
+        "description": "Global consumer goods company using Pigment for financial and operational planning.",
+        "isPublic": true,
+        "useCase": "Enterprise planning"
+      },
+      {
+        "name": "Siemens",
+        "description": "Industrial enterprise customer cited as part of Pigment's enterprise growth.",
+        "isPublic": true,
+        "useCase": "Enterprise planning"
+      },
+      {
+        "name": "Anthropic",
+        "description": "AI company using Pigment as it scales planning across a fast-growing business.",
+        "isPublic": true,
+        "useCase": "Planning and forecasting"
+      },
+      {
+        "name": "Merck and Datadog",
+        "description": "Public references across pharmaceuticals and software.",
+        "isPublic": true,
+        "useCase": "Enterprise planning"
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Snowflake",
+        "type": "Technology integration",
+        "description": "Warehouse integration for actuals and operational data.",
+        "maturity": "Live"
+      },
+      {
+        "partner": "Salesforce",
+        "type": "Technology integration",
+        "description": "CRM data for revenue and pipeline planning.",
+        "maturity": "Live"
+      },
+      {
+        "partner": "NetSuite",
+        "type": "Technology integration",
+        "description": "ERP integration for financial actuals and budgets.",
+        "maturity": "Live"
+      },
+      {
+        "partner": "Workday",
+        "type": "Technology integration",
+        "description": "HR and finance data for headcount planning.",
+        "maturity": "Live"
+      },
+      {
+        "partner": "ICONIQ Growth",
+        "type": "Investor partnership",
+        "description": "Growth investor and board participant supporting enterprise expansion.",
+        "maturity": "Active"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2019",
+        "event": "Pigment founded in Paris",
+        "description": "Eléonore Crespo and Romain Niccoli start Pigment to replace spreadsheets with a collaborative planning platform.",
+        "category": "Founding",
+        "sourceUrl": "https://www.pigment.com/",
+        "impact": "Establishes the modern, product-led approach to enterprise planning."
+      },
+      {
+        "date": "2020-12",
+        "event": "$26M Series A led by Accel",
+        "description": "Early capital to build the platform and win French customers.",
+        "category": "Funding",
+        "sourceUrl": "https://www.pigment.com/",
+        "impact": "Funds the first commercial version."
+      },
+      {
+        "date": "2021",
+        "event": "$73M Series B",
+        "description": "IVP and Accel back international expansion and the move upmarket.",
+        "category": "Funding",
+        "sourceUrl": "https://www.pigment.com/",
+        "impact": "Turns Pigment into a European growth-stage company."
+      },
+      {
+        "date": "2022",
+        "event": "$100M Series C led by ICONIQ Growth",
+        "description": "Capital to scale product and sales through the software correction.",
+        "category": "Funding",
+        "sourceUrl": "https://www.pigment.com/",
+        "impact": "Supports the enterprise push."
+      },
+      {
+        "date": "2024-04-04",
+        "event": "$145M Series D at a $1B+ valuation",
+        "description": "ICONIQ Growth leads the round after Pigment triples ARR and doubles its customer base.",
+        "category": "Funding",
+        "sourceUrl": "https://www.prnewswire.com/news-releases/pigment-announces-145-million-series-d-led-by-iconiq-growth-302107856.html",
+        "impact": "Makes Pigment a unicorn and funds AI investment."
+      },
+      {
+        "date": "2026-03-04",
+        "event": "AI Intent Modeling launches as ARR nears $100M",
+        "description": "Pigment introduces agents that build governed planning models from natural language, with 57% enterprise revenue and 56% of new customers displacing legacy vendors.",
+        "category": "Product",
+        "sourceUrl": "https://www.pigment.com/newsroom/modeler-agent-launch",
+        "impact": "Positions AI as the wedge for replacing incumbents."
+      }
+    ],
+    "news": [
+      {
+        "headline": "On the path to $100M: Pigment launches AI Intent Modeling",
+        "source": "Pigment",
+        "date": "2026-03-04",
+        "summary": "Pigment says it is approaching $100M ARR, with 57% enterprise revenue and 56% of new customers migrating from legacy vendors, as it launches AI agents for model building.",
+        "url": "https://www.pigment.com/newsroom/modeler-agent-launch",
+        "categories": [
+          "Product",
+          "Growth"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      },
+      {
+        "headline": "The French AI startup gunning for Workday, Oracle and SAP",
+        "source": "Fortune",
+        "date": "2026-03-04",
+        "summary": "Fortune profiles Pigment as it approaches $100M ARR with customers including Uber, Unilever, Anthropic and Siemens.",
+        "url": "https://fortune.com/2026/03/04/french-ai-startup-workday-oracle-sap-pigment/",
+        "categories": [
+          "Company",
+          "AI"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      },
+      {
+        "headline": "Pigment raises $145M Series D at a $1B+ valuation",
+        "source": "PR Newswire",
+        "date": "2024-04-04",
+        "summary": "ICONIQ Growth led the round after Pigment tripled ARR and doubled its customer base.",
+        "url": "https://www.prnewswire.com/news-releases/pigment-announces-145-million-series-d-led-by-iconiq-growth-302107856.html",
+        "categories": [
+          "Funding"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      }
+    ],
+    "sources": [
+      {
+        "claim": "Pigment reached roughly $100M ARR by March 2026 after doubling ARR for three consecutive years",
+        "sourceName": "Pigment",
+        "url": "https://www.pigment.com/newsroom/modeler-agent-launch",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "57% of Pigment revenue comes from enterprise customers and 56% of new customers migrated from legacy vendors",
+        "sourceName": "Pigment",
+        "url": "https://www.pigment.com/newsroom/modeler-agent-launch",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Pigment customers include Uber, Unilever, Anthropic, Siemens, Merck and Datadog",
+        "sourceName": "Fortune",
+        "url": "https://fortune.com/2026/03/04/french-ai-startup-workday-oracle-sap-pigment/",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Pigment raised a $145M Series D led by ICONIQ Growth at a valuation above $1B in April 2024",
+        "sourceName": "PR Newswire",
+        "url": "https://www.prnewswire.com/news-releases/pigment-announces-145-million-series-d-led-by-iconiq-growth-302107856.html",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Pigment has raised about $397M in total",
+        "sourceName": "Tracxn",
+        "url": "https://tracxn.com/d/companies/pigment/__Do3dDb83FAcTg_lrafns4NYEq2scw5DFVhOztF-JlSc",
+        "dateAccessed": "2026-10-17",
+        "verified": false
+      },
+      {
+        "claim": "Pigment was founded in Paris in 2019 by Eléonore Crespo and Romain Niccoli",
+        "sourceName": "Pigment",
+        "url": "https://www.pigment.com/",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      }
+    ],
+    "jobs": "https://www.pigment.com/careers"
+  }
+}

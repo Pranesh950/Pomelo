@@ -1,0 +1,1208 @@
+{
+  "id": "stripe",
+  "name": "Stripe",
+  "industry": "Fintech / Payments Infrastructure",
+  "schemaVersion": 1,
+  "tagline": "Programmable financial infrastructure for the internet economy",
+  "elevatorPitch": "Stripe is the payments and financial infrastructure layer for internet businesses. Founded in 2010 by Irish brothers Patrick and John Collison, it handles payments, billing, tax, fraud, treasury, issuing and banking APIs for more than 5 million businesses. In 2025 those businesses processed $1.9 trillion on Stripe, up 34% and equal to roughly 1.6% of global GDP, while the company stayed solidly profitable and pushed its Revenue suite toward a $1B annual run rate. A February 2026 employee tender valued it at $159B, up from $91.5B a year earlier. Its next bet is agentic commerce: Stripe co-developed the Agentic Commerce Protocol with OpenAI, launched Shared Payment Tokens and machine payments, acquired Bridge and Privy for stablecoins and wallets, and incubated Tempo, a payments-focused blockchain, with Paradigm.",
+  "logoEmoji": "💳",
+  "websiteUrl": "https://stripe.com",
+  "foundedYear": "2010",
+  "location": "San Francisco, CA, United States",
+  "founders": [
+    "Patrick Collison",
+    "John Collison"
+  ],
+  "lastUpdated": "2026-10-17T00:00:00.000Z",
+  "profileQuality": 1,
+  "profile": {
+    "header": {
+      "logo": "💳",
+      "name": "Stripe",
+      "tagline": "Programmable financial infrastructure for the internet economy",
+      "foundedYear": "2010",
+      "hq": "San Francisco, CA, United States (co-headquartered in Dublin, Ireland)",
+      "employeeCount": "Not disclosed; roughly 8,000+ employees based on public reporting (estimate)",
+      "website": "https://stripe.com",
+      "stage": "Private; $159B valuation in the February 2026 employee tender offer; profitable since 2024; no IPO announced"
+    },
+    "theTake": "Stripe has become the closest thing the internet has to a default financial operating system. More than 5 million businesses use it directly or through platforms, including 90% of the Dow Jones Industrial Average, 80% of the Nasdaq 100, all of the largest AI labs and a quarter of new Delaware corporations, which are incorporated through Stripe Atlas. In 2025 those businesses processed $1.9 trillion of volume, up 34% year over year, while Stripe remained robustly profitable and shipped more than 350 product updates. The February 2026 tender at a $159B valuation, up 74% from $91.5B a year earlier, made it the most valuable private fintech in the world without a single public shareholder.\n\nThe growth engine is no longer just card payments. The Revenue suite, which bundles Billing, Invoicing, Tax and related automation, is on track to hit a $1B annual run rate in 2026, roughly double its run rate a year earlier. Stablecoins went from a side experiment to a strategic pillar: stablecoin payment volume doubled to about $400B in 2025, 60% of it B2B, and Bridge, the orchestration platform Stripe bought for $1.1B, more than quadrupled its volume. Stripe followed that with Privy, whose wallet infrastructure reaches more than 110 million programmable wallets, and Tempo, a payments-specific blockchain incubated with Paradigm. The company is deliberately building the settlement layer, the wallet layer and the application layer at once.\n\nThe most important strategic bet is agentic commerce. Stripe and OpenAI co-developed the Agentic Commerce Protocol, an open standard for AI agents to transact with merchants, and Stripe launched an Agentic Commerce Suite that lets brands sell across multiple AI interfaces from one integration. Shared Payment Tokens let agents initiate payments without exposing credentials, and machine payments let developers charge agents for API calls, MCP usage and HTTP requests using stablecoin micropayments. If agents become a meaningful share of shopping traffic, Stripe wants to own the checkout, the identity and the settlement rails underneath them.\n\nThe risks are concentration and regulatory surface. Stripe's revenue is tied to the health of internet commerce and to a relatively small number of very large platform customers; a downturn in consumer spending or a shift in how platforms route payments would show up quickly. It operates under money-transmission and e-money rules in dozens of jurisdictions, and stablecoins add a moving regulatory target even after the U.S. GENIUS Act. Adyen, PayPal, Block, Checkout.com and Shopify Payments all compete for the same merchants, and AI-native commerce could let platforms disintermediate traditional payment providers. The bull case is that Stripe keeps compounding as the tax, billing and money-movement layer for every new software company; the bear case is that its $159B mark already prices in a decade of that outcome while the IPO window stays shut.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "2010 in Palo Alto, California by Patrick and John Collison",
+        "verified": true
+      },
+      {
+        "label": "Payment volume",
+        "value": "$1.9T processed in 2025, up 34% YoY and roughly 1.6% of global GDP",
+        "verified": true
+      },
+      {
+        "label": "Valuation",
+        "value": "$159B in the February 2026 employee tender, up from $91.5B in February 2025",
+        "verified": true
+      },
+      {
+        "label": "Scale",
+        "value": "5M+ businesses, 90% of the Dow Jones Industrial Average and 80% of the Nasdaq 100",
+        "verified": true
+      },
+      {
+        "label": "Revenue suite",
+        "value": "Billing, Invoicing, Tax and automation on track for a $1B annual run rate in 2026",
+        "verified": true
+      },
+      {
+        "label": "Profitability",
+        "value": "Profitable since 2024; net revenue estimated at roughly $5.8B-$6.9B for 2025",
+        "verified": false
+      }
+    ],
+    "latestSignal": [
+      {
+        "headline": "Stripe valued at $159B in employee tender offer",
+        "abstract": "Stripe signed agreements with Thrive Capital, Coatue, a16z and others to buy employee shares at a $159B valuation, while also repurchasing some stock itself. The mark is up 74% from the $91.5B tender of February 2025 and cements Stripe as the world's most valuable private fintech.",
+        "publisher": "Stripe Newsroom / CNBC",
+        "date": "2026-02-24",
+        "url": "https://stripe.com/newsroom/news/stripe-2025-update"
+      },
+      {
+        "headline": "Stripe and OpenAI launch the Agentic Commerce Protocol",
+        "abstract": "Stripe co-developed an open protocol that gives AI platforms and merchants a shared language for agent-initiated purchases, and launched an Agentic Commerce Suite that lets brands such as Anthropologie, Urban Outfitters, Etsy, Coach and Kate Spade sell across AI interfaces from a single integration.",
+        "publisher": "Stripe Newsroom",
+        "date": "2026-02-24",
+        "url": "https://stripe.com/newsroom/news/stripe-2025-update"
+      },
+      {
+        "headline": "Tempo payments blockchain unveiled with Paradigm",
+        "abstract": "Stripe introduced Tempo, a blockchain purpose-built for payments with dedicated payment lanes, sub-second finality, opt-in privacy and interoperability with compliance and accounting systems, incubated together with Paradigm.",
+        "publisher": "Stripe Newsroom",
+        "date": "2025-09-15",
+        "url": "https://stripe.com/newsroom/news/stripe-2025-update"
+      }
+    ],
+    "about": "Stripe was founded in 2010 by Patrick and John Collison, who had already sold a company and wanted to fix the miserable experience of accepting payments online. The insight was that developers, not banks, should control the integration: seven lines of code, a clean API and transparent pricing, with Stripe handling the acquiring, risk and settlement plumbing behind it. That developer-first approach spread through startups, then through platforms such as Shopify and Salesforce, and eventually into large enterprises. Stripe expanded from card payments into Billing, Connect, Radar, Treasury, Capital, Issuing, Tax, Atlas, Terminal, Identity and Climate, each of which is a business that rides on the same merchant relationship and data.\n\nStripe's scale is now macroeconomic. Businesses on the platform generated $1.9 trillion of volume in 2025, up 34%, equivalent to about 1.6% of global GDP, and the 2025 cohort of new businesses grew roughly 50% faster than the 2024 cohort. More than half of new businesses joining Stripe are outside the United States, and 30% of international revenue at globally minded Stripe businesses comes from countries that are neither the home market nor a top-10 economy. Stripe Atlas incorporated a quarter of all Delaware corporations, and 20% of Atlas startups charged their first customer within 30 days, up from 8% in 2020. The customer list spans OpenAI, Anthropic, Cursor, Replit, Lovable, Vercel, Midjourney and Amazon on the AI side, plus blue-chip incumbents such as Ford, Marriott, BMW, Maersk and Salesforce.\n\nThe financial story turned in 2024 when Stripe became profitable, and 2025 extended it. The company does not publish audited revenue, but its annual letter said it remained robustly profitable while investing heavily in product and acquisitions; third-party estimates put 2025 net revenue at roughly $5.8B-$6.9B. The Revenue suite is the fastest-growing software line, on track for a $1B annual run rate in 2026. Stablecoin payments volume doubled to about $400B in 2025, 60% of which is estimated to be B2B, and Bridge's volume more than quadrupled after the $1.1B acquisition. In July 2025 Stripe bought Privy, whose programmable wallets are used by more than 110 million accounts; in September 2025 it announced Tempo, a payments-focused blockchain built with Paradigm.\n\nThe current chapter is agentic commerce. Stripe worked with OpenAI on the Agentic Commerce Protocol, launched an Agentic Commerce Suite, introduced Shared Payment Tokens that let agents pay without seeing card credentials, and added machine payments so developers can charge agents for API calls, MCP usage and HTTP requests in stablecoin micropayments. It is also powering the first shopping experiences inside ChatGPT and collaborating with Microsoft on Copilot. The strategic logic is that if AI assistants become the interface through which people buy things, the payments layer has to be programmable, tokenized and interoperable, and Stripe intends to be the neutral infrastructure underneath every agent and every merchant rather than a single platform's checkout.\n\nStripe has raised roughly $9.4B of equity across its history and has repeatedly used tender offers to give employees liquidity instead of going public. It raised $6.5B in a 2023 down round at a $50B valuation, recovered to $65B in early 2024, $91.5B in February 2025 and $159B in February 2026. The company is co-headquartered in San Francisco and Dublin, with a large engineering presence in Dublin and offices around the world, and it remains founder-led, with Patrick Collison as CEO and John Collison as President.",
+    "fundingRounds": [
+      {
+        "date": "2011-03",
+        "roundType": "Series A",
+        "amount": "$2M",
+        "leadInvestors": "Sequoia Capital",
+        "valuationAtRound": "Not disclosed",
+        "sourceUrl": "https://stripe.com/newsroom/news/stripe-2025-update",
+        "roundNotes": "Early backing from Sequoia plus angels including Peter Thiel, Elon Musk and Andreessen Horowitz."
+      },
+      {
+        "date": "2012-07",
+        "roundType": "Series B",
+        "amount": "$20M",
+        "leadInvestors": "General Catalyst, Sequoia Capital, Andreessen Horowitz",
+        "valuationAtRound": "Not disclosed",
+        "sourceUrl": "https://stripe.com/newsroom/news/stripe-2025-update",
+        "roundNotes": "Funded the push beyond U.S. card payments into international markets."
+      },
+      {
+        "date": "2014-12",
+        "roundType": "Series C",
+        "amount": "~$70M",
+        "leadInvestors": "Sequoia Capital, Greylock, Khosla Ventures, Thrive Capital",
+        "valuationAtRound": "~$3.5B",
+        "sourceUrl": "https://stripe.com/newsroom/news/stripe-2025-update",
+        "roundNotes": "Made Stripe one of the most valuable private fintechs and funded international expansion."
+      },
+      {
+        "date": "2018-09",
+        "roundType": "Series F",
+        "amount": "$245M",
+        "leadInvestors": "Tiger Global, DST Global, Sequoia Capital, Andreessen Horowitz",
+        "valuationAtRound": "~$20B",
+        "sourceUrl": "https://stripe.com/newsroom/news/stripe-2025-update",
+        "roundNotes": "Capital for global expansion and the build-out of Stripe's product suite beyond payments."
+      },
+      {
+        "date": "2021-03",
+        "roundType": "Series H",
+        "amount": "$600M",
+        "leadInvestors": "Allianz X, AXA, Baillie Gifford, Fidelity, Sequoia Capital, GIC",
+        "valuationAtRound": "~$95B",
+        "sourceUrl": "https://stripe.com/newsroom/news/stripe-2025-update",
+        "roundNotes": "Peak 2021 mark before the fintech reset; funded hiring, acquisitions and product expansion."
+      },
+      {
+        "date": "2023-03",
+        "roundType": "Series I",
+        "amount": "$6.5B",
+        "leadInvestors": "Andreessen Horowitz, Baillie Gifford, Founders Fund, General Catalyst, GIC, Goldman Sachs, Temasek, Thrive Capital",
+        "valuationAtRound": "~$50B",
+        "sourceUrl": "https://stripe.com/newsroom/news/stripe-2025-update",
+        "roundNotes": "A down round at roughly half the 2021 mark, used to fund employee liquidity and the Bridge acquisition."
+      },
+      {
+        "date": "2026-02-24",
+        "roundType": "Employee tender offer",
+        "amount": "Not disclosed (secondary)",
+        "leadInvestors": "Thrive Capital, Coatue, Andreessen Horowitz and others, plus Stripe balance-sheet repurchases",
+        "valuationAtRound": "$159B",
+        "sourceUrl": "https://stripe.com/newsroom/news/stripe-2025-update",
+        "roundNotes": "No primary capital raised; provides liquidity to current and former employees and resets the valuation 74% above the 2025 tender."
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series C",
+        "valuation": "~$3.5B",
+        "date": "2014-12",
+        "impliedGrowth": "Baseline late-stage mark"
+      },
+      {
+        "round": "Series F",
+        "valuation": "~$20B",
+        "date": "2018-09",
+        "impliedGrowth": "~5.7x in four years"
+      },
+      {
+        "round": "Series H",
+        "valuation": "~$95B",
+        "date": "2021-03",
+        "impliedGrowth": "~4.75x in 2.5 years at the peak of the fintech cycle"
+      },
+      {
+        "round": "Series I",
+        "valuation": "~$50B",
+        "date": "2023-03",
+        "impliedGrowth": "~47% down round during the rate reset"
+      },
+      {
+        "round": "Tender offer",
+        "valuation": "~$91.5B",
+        "date": "2025-02",
+        "impliedGrowth": "~83% recovery in two years"
+      },
+      {
+        "round": "Tender offer",
+        "valuation": "~$159B",
+        "date": "2026-02",
+        "impliedGrowth": "~74% in twelve months on profitability and AI-commerce momentum"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Not disclosed; payments revenue is reported net of network and banking costs, while software lines such as Billing and Tax carry materially higher margins",
+      "ltvCac": "Not disclosed; Stripe grows primarily through developer adoption, platform partnerships and word of mouth rather than paid acquisition",
+      "paybackPeriod": "Not disclosed",
+      "arr": "Revenue suite on track for a $1B annual run rate in 2026, roughly double the prior year; total net revenue estimated at $5.8B-$6.9B for 2025",
+      "burnMultiple": "Not applicable; Stripe has been profitable since 2024 and funds product investment from operating cash flow",
+      "revenueGrowth": "Payment volume grew 34% to $1.9T in 2025; Revenue suite run rate roughly doubled; no audited revenue growth rate is published"
+    },
+    "revenueStatus": {
+      "text": "Stripe is private and does not publish audited financials. Its 2025 annual letter says the company remained robustly profitable and that businesses on Stripe processed $1.9T, up 34%, while the Revenue suite is on track for a $1B annual run rate in 2026. Third-party estimates place 2025 net revenue at roughly $5.8B-$6.9B, with gross revenue much higher because payment volume is recognized net of network and banking costs. Revenue comes from per-transaction payment fees, software subscriptions for Billing, Tax, Radar and related products, take rates on Connect platform payouts, Treasury and Capital products, and foreign-exchange and cross-border fees. Profitability since 2024 reflects scale, cost discipline and a growing software mix rather than a single pricing change.",
+      "sourced": true,
+      "source": "https://stripe.com/newsroom/news/stripe-2025-update"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Patrick and John Collison",
+        "tier": "Founders",
+        "notes": "Founder-led; Patrick is CEO and John is President. Founders retain significant voting influence and have not sold control.",
+        "ownershipEstimate": "Not disclosed; meaningful founder stake"
+      },
+      {
+        "investor": "Employees and former employees",
+        "tier": "Management and employees",
+        "notes": "Broad employee equity pool; liquidity provided through periodic tender offers rather than an IPO",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "Sequoia Capital",
+        "tier": "Early and growth investor",
+        "notes": "Backed the Series A and participated across later rounds; long-standing board relationship",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "Thrive Capital, Coatue, Andreessen Horowitz, General Catalyst, Baillie Gifford, GIC and others",
+        "tier": "Growth investors",
+        "notes": "Anchored the 2021 and 2023 rounds and the 2026 tender; a broad institutional base with no single controlling holder",
+        "ownershipEstimate": "Not disclosed"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Sequoia Capital",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series A (lead)",
+          "Series B",
+          "Series C",
+          "Series F",
+          "Series H"
+        ],
+        "totalEstimatedCheck": "Not disclosed; lead investor in the earliest round",
+        "fundStageFocus": "Seed through growth",
+        "profileUrl": "https://www.sequoiacap.com/",
+        "firmDescription": "Long-standing Stripe backer from the first institutional round and one of the most successful venture firms in technology.",
+        "notablePortfolio": "Apple, Google, Nvidia, Airbnb, Snowflake",
+        "investorType": "Venture capital",
+        "partnerName": "",
+        "firmWebsite": "https://www.sequoiacap.com/"
+      },
+      {
+        "firmName": "Andreessen Horowitz",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series B",
+          "Series I",
+          "2026 tender"
+        ],
+        "totalEstimatedCheck": "Not disclosed; major participant in the 2023 down round and 2026 liquidity",
+        "fundStageFocus": "Seed through growth",
+        "profileUrl": "https://a16z.com/",
+        "firmDescription": "Generalist venture and growth investor with a large fintech practice and a long relationship with Stripe.",
+        "notablePortfolio": "OpenAI, Databricks, Coinbase, GitHub",
+        "investorType": "Venture capital",
+        "partnerName": "",
+        "firmWebsite": "https://a16z.com/"
+      },
+      {
+        "firmName": "Thrive Capital",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series C",
+          "Series I",
+          "2026 tender"
+        ],
+        "totalEstimatedCheck": "Not disclosed; a lead buyer in the 2026 employee tender",
+        "fundStageFocus": "Growth and late stage",
+        "profileUrl": "https://thrivecap.com/",
+        "firmDescription": "Growth investor known for concentrated positions in category-defining internet and software companies.",
+        "notablePortfolio": "OpenAI, Stripe, Instagram, Slack",
+        "investorType": "Growth equity",
+        "partnerName": "",
+        "firmWebsite": "https://thrivecap.com/"
+      },
+      {
+        "firmName": "General Catalyst",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series B",
+          "Series I"
+        ],
+        "totalEstimatedCheck": "Not disclosed",
+        "fundStageFocus": "Seed through growth",
+        "profileUrl": "https://www.generalcatalyst.com/",
+        "firmDescription": "Early Stripe backer and a repeat participant in later financings, with a large fintech and enterprise practice.",
+        "notablePortfolio": "Airbnb, Snap, Stripe, HubSpot",
+        "investorType": "Venture capital",
+        "partnerName": "",
+        "firmWebsite": "https://www.generalcatalyst.com/"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Series A (2011)",
+        "investors": [
+          {
+            "name": "Sequoia Capital",
+            "role": "Lead"
+          },
+          {
+            "name": "Peter Thiel, Elon Musk, Andreessen Horowitz",
+            "role": "Angels and participants"
+          }
+        ],
+        "roundHighlights": "About $2M to build the developer-first payments API."
+      },
+      {
+        "round": "Series C (2014)",
+        "investors": [
+          {
+            "name": "Sequoia Capital, Greylock, Khosla Ventures, Thrive Capital",
+            "role": "Participants"
+          }
+        ],
+        "roundHighlights": "Roughly $70M at a ~$3.5B valuation, funding international expansion."
+      },
+      {
+        "round": "Series F (2018)",
+        "investors": [
+          {
+            "name": "Tiger Global, DST Global",
+            "role": "Leads"
+          },
+          {
+            "name": "Sequoia Capital, Andreessen Horowitz",
+            "role": "Participants"
+          }
+        ],
+        "roundHighlights": "$245M at ~$20B as Stripe expanded from payments into a multi-product financial platform."
+      },
+      {
+        "round": "Series H (2021)",
+        "investors": [
+          {
+            "name": "Allianz X, AXA, Baillie Gifford, Fidelity, Sequoia, GIC",
+            "role": "Participants"
+          }
+        ],
+        "roundHighlights": "$600M at ~$95B, the peak mark of the 2021 fintech cycle."
+      },
+      {
+        "round": "Series I (2023)",
+        "investors": [
+          {
+            "name": "Andreessen Horowitz, Baillie Gifford, Founders Fund, General Catalyst, GIC, Goldman Sachs, Temasek, Thrive Capital",
+            "role": "Participants"
+          }
+        ],
+        "roundHighlights": "$6.5B at ~$50B, a deliberate down round that funded employee liquidity and acquisitions."
+      },
+      {
+        "round": "Employee tender (February 2026)",
+        "investors": [
+          {
+            "name": "Thrive Capital, Coatue, Andreessen Horowitz",
+            "role": "Buyers"
+          },
+          {
+            "name": "Stripe",
+            "role": "Balance-sheet repurchaser"
+          }
+        ],
+        "roundHighlights": "Secondary liquidity at $159B, with no new primary capital."
+      }
+    ],
+    "notableAngels": [
+      {
+        "name": "Peter Thiel",
+        "role": "Early angel investor",
+        "knownFor": "PayPal co-founder and Founders Fund partner"
+      },
+      {
+        "name": "Elon Musk",
+        "role": "Early angel investor",
+        "knownFor": "Tesla, SpaceX and xAI"
+      }
+    ],
+    "products": [
+      {
+        "name": "Stripe Payments",
+        "description": "Card, wallet, bank and local payment acceptance through a single API, with acquiring, risk and settlement handled by Stripe.",
+        "category": "Payments",
+        "deploymentStatus": "Live in 195+ countries and dozens of currencies",
+        "longDescription": "The core product: a developer-first payments API plus hosted checkout, Payment Links, Terminal and Elements components. Stripe handles authorization, fraud screening, retries, disputes and settlement across cards, digital wallets, bank debits and local methods, and increasingly supports stablecoin and agent-initiated payments.",
+        "keySpecs": "195+ countries; 135+ currencies; card, wallet, bank and local methods; 99.999% uptime target",
+        "knownCustomers": [
+          "OpenAI",
+          "Anthropic",
+          "Shopify",
+          "Amazon",
+          "Ford",
+          "Marriott"
+        ],
+        "differentiators": "Developer experience, global coverage and a single integration that scales from startup to enterprise",
+        "plainEnglishExplanation": "It lets a business accept money online without building its own connections to banks and card networks."
+      },
+      {
+        "name": "Revenue suite (Billing, Invoicing, Tax)",
+        "description": "Subscription billing, usage-based pricing, invoicing, tax calculation and revenue recognition automation.",
+        "category": "Revenue automation",
+        "deploymentStatus": "Live; on track for a $1B annual run rate in 2026",
+        "longDescription": "The Revenue suite monetizes the operational complexity behind pricing. Billing handles subscriptions and usage-based models, Invoicing covers enterprise accounts, Tax calculates and files sales tax and VAT, and related products automate revenue recognition and collections. It is Stripe's fastest-growing software line and roughly doubled its run rate in a year.",
+        "keySpecs": "$1B annual run rate expected in 2026; usage-based billing; tax in 100+ countries; revenue recognition automation",
+        "knownCustomers": [
+          "OpenAI",
+          "Anthropic",
+          "Vercel",
+          "Cursor",
+          "Notion"
+        ],
+        "differentiators": "Native integration with payments data, so billing and tax reconciliation happen without stitching vendors together",
+        "plainEnglishExplanation": "It handles recurring charges, invoices and sales tax so finance teams do not have to."
+      },
+      {
+        "name": "Connect",
+        "description": "Embedded payments and payouts infrastructure for platforms and marketplaces.",
+        "category": "Platform infrastructure",
+        "deploymentStatus": "Live; powers marketplaces, creator platforms and vertical SaaS",
+        "longDescription": "Connect lets a platform onboard sellers, split payments, handle KYC, pay out to bank accounts or cards, and manage losses across many countries. It is the infrastructure behind marketplaces such as Shopify, Substack, Instacart and many vertical SaaS platforms, and it makes Stripe the payments layer for other software companies rather than just merchants.",
+        "keySpecs": "Split payments; global payouts; KYC and onboarding; platform-controlled losses; 195+ countries",
+        "knownCustomers": [
+          "Shopify",
+          "Substack",
+          "Instacart",
+          "Salesforce"
+        ],
+        "differentiators": "Combines acquiring, compliance and payouts in one API, which is difficult to replicate across jurisdictions",
+        "plainEnglishExplanation": "It lets a platform pay its sellers and creators without becoming a bank itself."
+      },
+      {
+        "name": "Radar",
+        "description": "Fraud prevention and risk management built on network-wide payment data.",
+        "category": "Risk and fraud",
+        "deploymentStatus": "Live and bundled into payments",
+        "longDescription": "Radar scores transactions using signals from Stripe's network, customizable rules and machine learning. Because Stripe sees volume across millions of businesses, it can identify fraud patterns earlier than a single merchant could, and it handles disputes and chargebacks with automated evidence submission.",
+        "keySpecs": "Network-wide fraud signals; custom rules; ML scoring; automated dispute evidence; chargeback protection",
+        "knownCustomers": [
+          "Millions of Stripe businesses"
+        ],
+        "differentiators": "Data network effects: every transaction improves the model for every merchant",
+        "plainEnglishExplanation": "It blocks stolen-card payments before they cost the merchant money."
+      },
+      {
+        "name": "Treasury, Capital, Issuing and Spending",
+        "description": "Business accounts, working-capital advances, corporate cards and spend management.",
+        "category": "Embedded finance",
+        "deploymentStatus": "Live in supported markets; expanding",
+        "longDescription": "Treasury provides FDIC-insured accounts and money movement; Capital offers revenue-based financing to Stripe businesses; Issuing lets platforms create virtual and physical cards; and Spending gives businesses controls over employee spend. These products deepen the relationship beyond transaction processing and generate balance-based revenue.",
+        "keySpecs": "FDIC-insured accounts via partner banks; revenue-based financing; virtual and physical cards; spend controls",
+        "knownCustomers": [
+          "Stripe businesses in the U.S. and supported markets"
+        ],
+        "differentiators": "Underwriting uses Stripe's own payment-volume data, which improves access and pricing",
+        "plainEnglishExplanation": "It gives businesses a bank account, a credit line and company cards inside the same platform that processes their payments."
+      },
+      {
+        "name": "Atlas and Startups",
+        "description": "Company incorporation, banking setup and payments onboarding for new businesses.",
+        "category": "Company formation",
+        "deploymentStatus": "Live; 25% of Delaware corporations are created through Atlas",
+        "longDescription": "Atlas incorporates a company in the U.S. or another jurisdiction, obtains an EIN, sets up a bank account and activates Stripe payments. It is a customer-acquisition funnel as much as a product: companies that start on Stripe tend to keep their payment stack as they grow, and 20% of Atlas startups charge their first customer within 30 days.",
+        "keySpecs": "Incorporation in the U.S. and abroad; EIN; banking; payments activation; 25% of Delaware incorporations",
+        "knownCustomers": [
+          "New founders and startups"
+        ],
+        "differentiators": "Bundles legal formation with financial infrastructure, creating switching costs from day zero",
+        "plainEnglishExplanation": "It lets a founder start a company and accept payments in the same flow."
+      },
+      {
+        "name": "Agentic Commerce Suite",
+        "description": "Tooling that lets merchants sell through AI assistants and agents from one integration.",
+        "category": "AI commerce",
+        "deploymentStatus": "Launched in 2026; brands onboarding",
+        "longDescription": "Built on the Agentic Commerce Protocol co-developed with OpenAI, the suite lets businesses expose products, inventory and checkout to multiple AI interfaces without separate integrations. Shared Payment Tokens let agents pay without handling raw card credentials, and machine payments let developers charge agents for API calls, MCP usage and HTTP requests using stablecoin micropayments.",
+        "keySpecs": "Agentic Commerce Protocol; Shared Payment Tokens; machine payments; ChatGPT and Copilot integrations",
+        "knownCustomers": [
+          "Anthropologie",
+          "Urban Outfitters",
+          "Etsy",
+          "Coach",
+          "Kate Spade"
+        ],
+        "differentiators": "Open standard plus existing merchant distribution, positioning Stripe as neutral infrastructure for agent commerce",
+        "plainEnglishExplanation": "It lets AI assistants buy things on a customer's behalf without exposing their card details."
+      }
+    ],
+    "platforms": [
+      {
+        "name": "Stripe financial infrastructure",
+        "description": "The acquiring, ledger, risk, compliance and payout systems that sit underneath every Stripe product.",
+        "howItWorks": "Stripe connects to card networks, banks and local payment methods, runs its own ledger and risk models, and exposes all of it through one API. Products such as Billing, Connect, Treasury and Issuing reuse the same merchant identity, balance and data layer, so adding a product does not require a new integration.",
+        "productsItPowers": [
+          "Payments",
+          "Connect",
+          "Treasury and Capital",
+          "Billing and Tax"
+        ]
+      },
+      {
+        "name": "Stablecoin and wallet rails",
+        "description": "Bridge for stablecoin orchestration, Privy for programmable wallets and Tempo for payments settlement.",
+        "howItWorks": "Bridge converts between fiat and stablecoins and orchestrates on-chain settlement across chains; Privy provides embedded wallets and key management for apps and agents; Tempo is a payments-specific blockchain with dedicated payment lanes, sub-second finality and opt-in privacy. Together they let Stripe move money globally without depending entirely on correspondent banking.",
+        "productsItPowers": [
+          "Cross-border payouts",
+          "Machine payments",
+          "Agentic commerce",
+          "Global Treasury"
+        ]
+      }
+    ],
+    "pricingModel": "Stripe charges a percentage plus fixed fee per successful payment, with custom interchange-plus pricing for large merchants. Software products are subscription-priced: Billing takes a percentage of billing volume, Tax charges per transaction or filing, and Radar, Connect, Treasury, Issuing and Capital have separate usage or per-account fees. Cross-border and currency conversion carry additional spreads. The model aligns Stripe's revenue with customer volume, which is why payment volume is the key operating metric, while software lines raise revenue per merchant and improve gross margin.",
+    "integrationEcosystem": [
+      {
+        "name": "OpenAI",
+        "description": "Co-developed the Agentic Commerce Protocol and powers shopping inside ChatGPT; Stripe is also a payments provider for OpenAI's own business.",
+        "integrationType": "Product partnership and customer"
+      },
+      {
+        "name": "Microsoft",
+        "description": "Collaborating to bring agentic commerce capabilities to Copilot.",
+        "integrationType": "Product partnership"
+      },
+      {
+        "name": "Shopify",
+        "description": "Long-standing platform partnership; Shopify Payments is built on Stripe infrastructure in several markets.",
+        "integrationType": "Platform partnership"
+      },
+      {
+        "name": "Visa and American Express",
+        "description": "Network and strategic relationships; both invested in earlier Stripe rounds.",
+        "integrationType": "Network partnership and investment"
+      },
+      {
+        "name": "Bridge",
+        "description": "Acquired stablecoin orchestration platform that connects Stripe to on-chain settlement and stablecoin payouts.",
+        "integrationType": "Acquisition"
+      },
+      {
+        "name": "Privy",
+        "description": "Acquired wallet infrastructure provider powering more than 110 million programmable wallets.",
+        "integrationType": "Acquisition"
+      },
+      {
+        "name": "Paradigm",
+        "description": "Co-incubated Tempo, a payments-focused blockchain with sub-second finality and opt-in privacy.",
+        "integrationType": "Strategic partnership"
+      }
+    ],
+    "techStack": [
+      {
+        "category": "Core payments",
+        "technologies": [
+          "Distributed ledger and transaction processing",
+          "Card network and bank integrations",
+          "Idempotent APIs and event pipelines"
+        ],
+        "plainEnglishExplanation": "The core has to move money correctly even when networks fail, so reliability and reconciliation matter more than novelty."
+      },
+      {
+        "category": "Risk and identity",
+        "technologies": [
+          "Machine-learning fraud models",
+          "Network-wide transaction signals",
+          "KYC and AML systems",
+          "Device and behavioral fingerprinting"
+        ],
+        "plainEnglishExplanation": "Stripe sees fraud attempts across millions of businesses, which makes its risk models better than any single merchant's."
+      },
+      {
+        "category": "Developer platform",
+        "technologies": [
+          "REST and GraphQL APIs",
+          "SDKs for every major language",
+          "Webhooks and event streaming",
+          "Hosted checkout and embedded components"
+        ],
+        "plainEnglishExplanation": "Developers can integrate payments in hours rather than months, which is the original reason Stripe won."
+      },
+      {
+        "category": "Crypto and stablecoins",
+        "technologies": [
+          "Bridge stablecoin orchestration",
+          "Privy programmable wallets",
+          "Tempo blockchain",
+          "Shared Payment Tokens"
+        ],
+        "plainEnglishExplanation": "These rails let Stripe settle money across borders and let AI agents pay without exposing card credentials."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Global payments and ledger infrastructure",
+        "description": "A unified acquiring, ledger, reconciliation and payout system spanning 195+ countries and dozens of payment methods.",
+        "category": "Payments infrastructure",
+        "keySpecs": "195+ countries; 135+ currencies; 99.999% uptime target; $1.9T annual volume",
+        "differentiators": "Breadth of local methods and licences combined with one API and one data model",
+        "plainEnglishExplanation": "It is the plumbing that lets a company accept money almost anywhere without building local banking relationships."
+      },
+      {
+        "name": "Network data and risk models",
+        "description": "Fraud, authorization and dispute models trained on aggregate volume across millions of businesses.",
+        "category": "Risk and data",
+        "keySpecs": "Millions of merchants; billions of transactions; Radar and adaptive acceptance",
+        "differentiators": "Data network effects that improve authorization rates and fraud detection for every merchant",
+        "plainEnglishExplanation": "Because Stripe sees so many payments, it can spot fraud and recover failed transactions better than a single business."
+      },
+      {
+        "name": "Agentic commerce primitives",
+        "description": "The Agentic Commerce Protocol, Shared Payment Tokens and machine payments for AI-initiated transactions.",
+        "category": "AI commerce",
+        "keySpecs": "Open protocol with OpenAI; tokenized credentials; stablecoin micropayments; multi-interface selling",
+        "differentiators": "First-mover position as the neutral payments layer for agents, with existing merchant distribution",
+        "plainEnglishExplanation": "It is building the checkout and identity layer for a world where AI assistants, not people, click buy."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Global payments acquiring and settlement network",
+        "Unified merchant ledger and reconciliation engine",
+        "Radar fraud and risk models",
+        "Bridge stablecoin orchestration and Privy wallet infrastructure",
+        "Tempo payments blockchain and Agentic Commerce Protocol"
+      ],
+      "keyClaims": [
+        "$1.9T of payment volume in 2025 across 5M+ businesses",
+        "90% of the Dow Jones Industrial Average and 80% of the Nasdaq 100 run on Stripe",
+        "Revenue suite on track for a $1B annual run rate in 2026",
+        "Profitable since 2024 with a $159B private valuation"
+      ],
+      "plainLanguageSummary": "Stripe's durable assets are its licences, bank and network integrations, merchant data and developer trust. It holds no meaningful disclosed patent portfolio; the moat is operational breadth and switching costs, which are reinforced every time a business adds Billing, Tax, Connect or Treasury on top of payments. The open question is whether agentic commerce creates a new layer that Stripe can own, or lets AI platforms route around it."
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Agentic Commerce Protocol and Shared Payment Tokens for AI-initiated purchases",
+        "Machine payments that let developers charge agents for API calls and MCP usage in stablecoin micropayments",
+        "Tempo, a payments-specific blockchain with dedicated payment lanes and opt-in privacy"
+      ],
+      "commerciallyPositioned": [
+        "One integration that scales from a two-person startup to a multinational enterprise",
+        "Network data advantages in fraud, authorization and disputes",
+        "A product suite that raises revenue per merchant without new customer acquisition"
+      ],
+      "summarySentence": "Stripe's differentiation is breadth plus trust: the widest set of local payment rails, tax and billing products and developer tooling behind one API, now extended to stablecoins and AI agents so the next interface for commerce still settles on Stripe."
+    },
+    "marketSize": {
+      "tam": "Global payments revenue, embedded finance, billing and tax automation, treasury and corporate spend — trillions of dollars of payment volume and hundreds of billions of dollars of annual revenue",
+      "sam": "Internet-enabled businesses worldwide plus platforms that embed financial services, with particular strength in software, marketplaces, AI companies and cross-border commerce",
+      "som": "Stripe's current footprint: $1.9T of annual payment volume, 5M+ businesses and an estimated $5.8B-$6.9B of net revenue in 2025",
+      "marketGrowthRate": "Payment volume grew 34% in 2025; the Revenue suite roughly doubled its run rate; stablecoin payment volume doubled to about $400B"
+    },
+    "marketDrivers": [
+      {
+        "driver": "Software and AI companies launching globally from day one",
+        "impact": "Drives cross-border payment volume and demand for local payment methods and tax compliance"
+      },
+      {
+        "driver": "Shift from one-off payments to recurring and usage-based revenue",
+        "impact": "Expands the Billing, Invoicing and Tax opportunity and raises revenue per merchant"
+      },
+      {
+        "driver": "Stablecoins becoming a real settlement rail",
+        "impact": "Creates a faster, cheaper cross-border alternative and a new infrastructure layer that Stripe now owns through Bridge, Privy and Tempo"
+      },
+      {
+        "driver": "AI agents beginning to transact on behalf of consumers",
+        "impact": "Threatens to reroute checkout traffic and creates an opening for whoever owns agent identity and payment tokens"
+      },
+      {
+        "driver": "Embedded finance in vertical SaaS and marketplaces",
+        "impact": "Makes Connect, Treasury and Issuing strategic products rather than add-ons"
+      }
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Adyen",
+        "type": "direct",
+        "funding": "Public (Euronext: ADYEN)",
+        "headcount": "Thousands",
+        "keyDifferentiator": "Single-platform enterprise acquiring with direct connections to card networks and a strong unified-commerce position",
+        "moatSummary": "Enterprise scale and a single global platform",
+        "plainLanguageMoat": "Adyen wins the largest merchants with lower costs and one platform, but has less developer mindshare among startups."
+      },
+      {
+        "name": "PayPal and Braintree",
+        "type": "direct",
+        "funding": "Public (NASDAQ: PYPL)",
+        "headcount": "Tens of thousands",
+        "keyDifferentiator": "Consumer wallet distribution plus Braintree's merchant acquiring and Venmo",
+        "moatSummary": "Consumer accounts and brand trust",
+        "plainLanguageMoat": "PayPal brings buyers; Stripe brings developer tooling and a broader financial stack."
+      },
+      {
+        "name": "Block (Square)",
+        "type": "direct",
+        "funding": "Public (NYSE: XYZ)",
+        "headcount": "Tens of thousands",
+        "keyDifferentiator": "Strong physical retail and SMB ecosystem with Cash App distribution",
+        "moatSummary": "SMB point-of-sale and consumer wallet",
+        "plainLanguageMoat": "Square owns the counter at small shops; Stripe owns the code inside internet businesses."
+      },
+      {
+        "name": "Checkout.com",
+        "type": "direct",
+        "funding": "Private; valued around $11B in 2022 and repriced since",
+        "headcount": "Thousands",
+        "keyDifferentiator": "Enterprise acquiring with strong local acquiring and crypto-friendly posture",
+        "moatSummary": "Enterprise merchant relationships and local acquiring",
+        "plainLanguageMoat": "It competes for large merchants that want a payments specialist rather than a full software stack."
+      },
+      {
+        "name": "Shopify Payments and platform-native payments",
+        "type": "indirect",
+        "funding": "Public (NYSE: SHOP)",
+        "headcount": "Tens of thousands",
+        "keyDifferentiator": "Bundled payments inside the commerce platform, with Stripe as an underlying provider in some markets",
+        "moatSummary": "Merchant operating system and default checkout",
+        "plainLanguageMoat": "Platforms can absorb payments margin, which is why Stripe also sells to platforms rather than only merchants."
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Competition and margin pressure",
+        "description": "Adyen, PayPal, Block, Checkout.com and platform-native payments all compete for volume, and large merchants have leverage to negotiate lower take rates.",
+        "mitigation": "Product breadth, software attach rates, network data advantages and platform partnerships",
+        "severity": "High",
+        "confidence": "High",
+        "plainLanguageSummary": "Payments is a scale business with relentless price pressure, so Stripe has to keep adding higher-margin software."
+      },
+      {
+        "category": "Regulatory and licensing complexity",
+        "description": "Stripe operates under money-transmission, e-money, banking and sanctions rules in dozens of jurisdictions, and stablecoins add a fast-moving regulatory layer even after the U.S. GENIUS Act.",
+        "mitigation": "Local licences, compliance teams, conservative rollout of stablecoin products and partnerships with regulated banks",
+        "severity": "High",
+        "confidence": "High",
+        "plainLanguageSummary": "Every new market and product adds another regulator that can restrict how Stripe moves money."
+      },
+      {
+        "category": "Dependence on internet commerce",
+        "description": "Revenue is tied to consumer and business spending online; a recession or a slowdown in software formation would reduce volume growth and new merchant acquisition.",
+        "mitigation": "Diversification across geographies, enterprise customers, software revenue and embedded finance",
+        "severity": "Medium",
+        "confidence": "High",
+        "plainLanguageSummary": "If businesses stop growing, Stripe's payment volume stops growing with them."
+      },
+      {
+        "category": "AI commerce disintermediation",
+        "description": "If AI assistants and agent platforms route payments through their own wallets and checkout flows, Stripe could lose direct control of the customer relationship even if it processes the underlying transaction.",
+        "mitigation": "Open Agentic Commerce Protocol, Shared Payment Tokens, Tempo and partnerships with OpenAI and Microsoft",
+        "severity": "Medium",
+        "confidence": "Medium",
+        "plainLanguageSummary": "The agent era could either expand Stripe's role or push it down the stack."
+      },
+      {
+        "category": "Stablecoin and crypto execution",
+        "description": "Bridge, Privy and Tempo expose Stripe to smart-contract risk, reserve and redemption risk, sanctions exposure and volatile crypto market conditions.",
+        "mitigation": "Regulated partners, reserve management, staged product launches and compliance controls",
+        "severity": "Medium",
+        "confidence": "Medium",
+        "plainLanguageSummary": "Stablecoins are a strategic opportunity and a new way to lose money or trust."
+      },
+      {
+        "category": "Valuation and liquidity expectations",
+        "description": "A $159B private mark with no IPO creates pressure to justify the valuation, and employees need periodic liquidity events that depend on finding buyers.",
+        "mitigation": "Recurring tender offers, profitability and a long-dated IPO option",
+        "severity": "Low",
+        "confidence": "Medium",
+        "plainLanguageSummary": "The valuation is only real when someone is willing to buy at it."
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "U.S. state money transmission and money services business licensing",
+        "EU Payment Services Directive (PSD2/PSD3) and e-money rules",
+        "UK Financial Conduct Authority payment institution and e-money rules",
+        "MiCA and the U.S. GENIUS Act for stablecoin issuance and custody",
+        "AML, KYC, sanctions and tax reporting regimes across operating markets",
+        "Card network rules and interchange regulations"
+      ],
+      "oversightBodies": [
+        "U.S. state banking and financial regulators",
+        "Consumer Financial Protection Bureau",
+        "UK Financial Conduct Authority",
+        "European Banking Authority and national regulators",
+        "Monetary Authority of Singapore and other APAC regulators",
+        "OFAC and other sanctions authorities"
+      ],
+      "pendingLegislation": [
+        "Stablecoin and digital-asset market structure rules in the U.S. and EU",
+        "Agentic commerce liability and disclosure frameworks",
+        "Cross-border data and payment transparency requirements"
+      ],
+      "notes": "Stripe's regulatory surface is unusually broad because it is both a payment processor and, through Treasury, Capital, Issuing and Bridge, a provider of bank-like and crypto-adjacent services. It manages this with local licences and partner banks rather than a single global banking licence. The newest exposure is stablecoins and agentic commerce: both are being regulated in real time, and Stripe's strategy is to build compliance and privacy into the rails (for example Tempo's opt-in privacy) rather than wait for rules to settle.",
+      "overallRisk": "Medium"
+    },
+    "leadership": [
+      {
+        "name": "Patrick Collison",
+        "title": "Co-founder and Chief Executive Officer",
+        "initials": "PC",
+        "background": "Co-founded Stripe with his brother John in 2010 after selling Auctomatic. Studied at MIT and is known for his interest in progress studies, science funding and internet history; sets product and long-term strategy.",
+        "linkedInUrl": "https://www.linkedin.com/in/patrickcollison",
+        "tenure": "2010 - present"
+      },
+      {
+        "name": "John Collison",
+        "title": "Co-founder and President",
+        "initials": "JC",
+        "background": "Co-founded Stripe and previously Auctomatic; studied at Harvard. Focuses on product, operations and the company's public voice, including the annual letter.",
+        "linkedInUrl": "https://www.linkedin.com/in/johncollison",
+        "tenure": "2010 - present"
+      },
+      {
+        "name": "Dhivya Suryadevara",
+        "title": "Chief Financial Officer",
+        "initials": "DS",
+        "background": "Joined Stripe in 2020 after serving as CFO of General Motors. Guided Stripe through the 2021 peak, the 2023 reset, profitability in 2024 and the 2025-2026 tender offers.",
+        "linkedInUrl": "",
+        "tenure": "2020 - present"
+      },
+      {
+        "name": "Will Gaybrick",
+        "title": "President, Product and Business",
+        "initials": "WG",
+        "background": "Long-time Stripe executive who has led payments, product and business operations as the company expanded from a payments API into a multi-product financial platform.",
+        "linkedInUrl": "",
+        "tenure": "2017 - present"
+      },
+      {
+        "name": "David Singleton",
+        "title": "Chief Technology Officer",
+        "initials": "DS",
+        "background": "Former Google engineering leader who joined Stripe to lead engineering and infrastructure across payments, risk and developer platforms.",
+        "linkedInUrl": "",
+        "tenure": "2023 - present"
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Patrick Collison",
+        "title": "Co-founder and Chief Executive Officer",
+        "affiliation": "Stripe",
+        "isInvestorSeat": false,
+        "tenure": "2010 - present"
+      },
+      {
+        "name": "John Collison",
+        "title": "Co-founder and President",
+        "affiliation": "Stripe",
+        "isInvestorSeat": false,
+        "tenure": "2010 - present"
+      },
+      {
+        "name": "Michael Moritz",
+        "title": "Partner (Sequoia Capital)",
+        "affiliation": "Sequoia Capital",
+        "isInvestorSeat": true,
+        "tenure": "Long-serving Sequoia partner and early Stripe backer"
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [
+        {
+          "name": "Dhivya Suryadevara",
+          "role": "Chief Financial Officer",
+          "date": "2020",
+          "notes": "Former General Motors CFO; led Stripe through profitability and repeated tender offers."
+        },
+        {
+          "name": "David Singleton",
+          "role": "Chief Technology Officer",
+          "date": "2023",
+          "notes": "Former Google engineering leader brought in to scale infrastructure and developer platforms."
+        }
+      ],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering and product",
+        "percentage": "~45%",
+        "headcount": "Estimate based on public reporting"
+      },
+      {
+        "function": "Risk, compliance, legal and operations",
+        "percentage": "~20%",
+        "headcount": "Estimate"
+      },
+      {
+        "function": "Sales, partnerships and customer success",
+        "percentage": "~20%",
+        "headcount": "Estimate"
+      },
+      {
+        "function": "Finance, people, marketing and G&A",
+        "percentage": "~15%",
+        "headcount": "Estimate"
+      }
+    ],
+    "gtmMotion": "Developer-led bottom-up adoption with enterprise and platform sales layered on top. Stripe wins startups through documentation, SDKs and self-serve onboarding, then expands within accounts as they add Billing, Tax, Connect, Treasury and Capital. Platform partnerships (Shopify, Salesforce, marketplaces) distribute Stripe to thousands of merchants at once, and Atlas acquires companies at incorporation. Enterprise sales handles large merchants that need custom pricing, local acquiring and compliance support. The company spends relatively little on traditional advertising and relies on developer reputation, word of mouth and its annual letter as brand marketing.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Internet startups and AI companies",
+        "tags": [
+          "Developer-first",
+          "Global from day one",
+          "High growth"
+        ],
+        "segmentSize": "Millions of new businesses; 25% of Delaware incorporations use Atlas"
+      },
+      {
+        "segment": "Platforms and marketplaces",
+        "tags": [
+          "Connect",
+          "Embedded payments",
+          "Multi-party payouts"
+        ],
+        "segmentSize": "Shopify, Substack, Instacart and thousands of vertical SaaS platforms"
+      },
+      {
+        "segment": "Large enterprises and blue-chip brands",
+        "tags": [
+          "Custom pricing",
+          "Global acquiring",
+          "Complex finance operations"
+        ],
+        "segmentSize": "90% of the Dow Jones Industrial Average and 80% of the Nasdaq 100"
+      },
+      {
+        "segment": "AI agents and autonomous software",
+        "tags": [
+          "Agentic commerce",
+          "Machine payments",
+          "Tokenized credentials"
+        ],
+        "segmentSize": "Emerging; the fastest-growing new interface for commerce"
+      }
+    ],
+    "distributionChannels": [
+      {
+        "channel": "Self-serve developer sign-up",
+        "efficiency": "Primary acquisition channel; extremely low marginal cost and high intent"
+      },
+      {
+        "channel": "Platform and marketplace partnerships",
+        "efficiency": "Distributes Stripe to merchants through software they already use"
+      },
+      {
+        "channel": "Atlas incorporation",
+        "efficiency": "Acquires companies at formation, before they choose a payments provider"
+      },
+      {
+        "channel": "Enterprise sales",
+        "efficiency": "High-touch for large merchants; longer cycles but much larger volume"
+      }
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Minutes for self-serve developers; weeks to months for enterprise and platform deals",
+      "dealSizeRange": "From percentage-based fees on small merchants to custom interchange-plus contracts worth tens of millions annually",
+      "winRate": "Not disclosed"
+    },
+    "knownCustomers": [
+      {
+        "name": "OpenAI",
+        "description": "Payments and billing infrastructure for OpenAI's products, and co-developer of the Agentic Commerce Protocol.",
+        "isPublic": true,
+        "useCase": "Payments, billing and agentic commerce"
+      },
+      {
+        "name": "Anthropic",
+        "description": "Uses Stripe for payments and revenue operations as one of the fastest-growing AI businesses.",
+        "isPublic": true,
+        "useCase": "Payments and billing"
+      },
+      {
+        "name": "Shopify",
+        "description": "Long-standing platform partner; Shopify Payments relies on Stripe infrastructure in several markets.",
+        "isPublic": true,
+        "useCase": "Platform payments and payouts"
+      },
+      {
+        "name": "Amazon",
+        "description": "Uses Stripe for parts of its global payment and checkout infrastructure.",
+        "isPublic": true,
+        "useCase": "Payment processing"
+      },
+      {
+        "name": "Ford, Marriott, BMW and Maersk",
+        "description": "Large enterprises using Stripe for e-commerce, reservations, mobility services and cross-border payments.",
+        "isPublic": true,
+        "useCase": "Enterprise payments and treasury"
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "OpenAI",
+        "type": "Product and standards partnership",
+        "description": "Co-developed the Agentic Commerce Protocol and powers checkout inside ChatGPT.",
+        "maturity": "Live in 2026"
+      },
+      {
+        "partner": "Shopify",
+        "type": "Platform partnership",
+        "description": "Powers Shopify Payments in several markets and connects Stripe to millions of merchants.",
+        "maturity": "Long-standing"
+      },
+      {
+        "partner": "Visa and American Express",
+        "type": "Network partnership and investment",
+        "description": "Card network integrations and strategic backing from earlier rounds.",
+        "maturity": "Long-standing"
+      },
+      {
+        "partner": "Bridge",
+        "type": "Acquisition",
+        "description": "Stablecoin orchestration platform acquired for $1.1B; volume more than quadrupled in 2025.",
+        "maturity": "Integrated"
+      },
+      {
+        "partner": "Privy",
+        "type": "Acquisition",
+        "description": "Wallet infrastructure powering more than 110 million programmable wallets.",
+        "maturity": "Integrated"
+      },
+      {
+        "partner": "Paradigm",
+        "type": "Strategic partnership",
+        "description": "Co-incubated Tempo, a blockchain purpose-built for payments.",
+        "maturity": "Announced September 2025"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2010",
+        "event": "Stripe founded",
+        "description": "Patrick and John Collison start Stripe to make accepting payments online as simple as an API call.",
+        "category": "Founding",
+        "sourceUrl": "https://stripe.com/about",
+        "impact": "Establishes the developer-first payments model."
+      },
+      {
+        "date": "2011-03",
+        "event": "Series A led by Sequoia",
+        "description": "About $2M from Sequoia and angels including Peter Thiel and Elon Musk.",
+        "category": "Funding",
+        "sourceUrl": "https://stripe.com/newsroom/news/stripe-2025-update",
+        "impact": "Funds the first payments product and early team."
+      },
+      {
+        "date": "2014-12",
+        "event": "Series C at a ~$3.5B valuation",
+        "description": "Roughly $70M raised as Stripe expands internationally and adds products beyond card payments.",
+        "category": "Funding",
+        "sourceUrl": "https://stripe.com/newsroom/news/stripe-2025-update",
+        "impact": "Makes Stripe one of the most valuable private fintechs."
+      },
+      {
+        "date": "2018-09",
+        "event": "$245M Series F at ~$20B",
+        "description": "Growth capital for global expansion and the build-out of Billing, Connect, Radar and other products.",
+        "category": "Funding",
+        "sourceUrl": "https://stripe.com/newsroom/news/stripe-2025-update",
+        "impact": "Turns Stripe from a payments API into a multi-product platform."
+      },
+      {
+        "date": "2021-03",
+        "event": "$600M Series H at ~$95B",
+        "description": "Peak 2021 valuation as fintech multiples soared.",
+        "category": "Funding",
+        "sourceUrl": "https://stripe.com/newsroom/news/stripe-2025-update",
+        "impact": "Sets the high-water mark before the 2022-2023 reset."
+      },
+      {
+        "date": "2023-03",
+        "event": "$6.5B Series I at ~$50B",
+        "description": "A deliberate down round used for employee liquidity and acquisitions, including Bridge.",
+        "category": "Funding",
+        "sourceUrl": "https://stripe.com/newsroom/news/stripe-2025-update",
+        "impact": "Resets expectations while preserving capital and control."
+      },
+      {
+        "date": "2024",
+        "event": "Stripe becomes profitable",
+        "description": "The company reaches profitability on the back of payments scale and software mix, and acquires Bridge for $1.1B.",
+        "category": "Financial",
+        "sourceUrl": "https://stripe.com/newsroom/news/stripe-2025-update",
+        "impact": "Removes dependence on outside capital for operations."
+      },
+      {
+        "date": "2025-07",
+        "event": "Privy acquisition",
+        "description": "Stripe buys wallet infrastructure provider Privy, which powers more than 110 million programmable wallets.",
+        "category": "Acquisition",
+        "sourceUrl": "https://stripe.com/newsroom/news/stripe-2025-update",
+        "impact": "Adds wallet and key-management primitives for stablecoins and agents."
+      },
+      {
+        "date": "2025-09",
+        "event": "Tempo announced with Paradigm",
+        "description": "A payments-specific blockchain with dedicated payment lanes, sub-second finality and opt-in privacy.",
+        "category": "Product",
+        "sourceUrl": "https://stripe.com/newsroom/news/stripe-2025-update",
+        "impact": "Moves Stripe deeper into settlement infrastructure."
+      },
+      {
+        "date": "2026-02-24",
+        "event": "$159B tender offer and 2025 annual letter",
+        "description": "$1.9T of payment volume, 5M+ businesses, a $1B Revenue suite run rate and a 74% valuation increase.",
+        "category": "Financial",
+        "sourceUrl": "https://stripe.com/newsroom/news/stripe-2025-update",
+        "impact": "Cements Stripe as the most valuable private fintech and sets up the agentic-commerce push."
+      }
+    ],
+    "news": [
+      {
+        "headline": "Stripe valued at $159 billion after tender offer",
+        "source": "CNBC",
+        "date": "2026-02-24",
+        "summary": "Stripe's employee tender priced the company at $159B, up from $91.5B a year earlier, with Thrive, Coatue and a16z among the buyers.",
+        "url": "https://www.cnbc.com/2026/02/24/stripe-value-stock-sale-tender-offer.html",
+        "categories": [
+          "Funding",
+          "Valuation"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      },
+      {
+        "headline": "Stripe publishes 2025 annual letter: $1.9T in volume, 5M businesses",
+        "source": "Stripe Newsroom",
+        "date": "2026-02-24",
+        "summary": "Businesses on Stripe processed $1.9T in 2025, up 34% and roughly 1.6% of global GDP, while the Revenue suite headed toward a $1B run rate and stablecoin volume doubled.",
+        "url": "https://stripe.com/newsroom/news/stripe-2025-update",
+        "categories": [
+          "Company",
+          "Product"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      },
+      {
+        "headline": "Stripe and OpenAI build the protocol for agentic commerce",
+        "source": "Stripe Newsroom",
+        "date": "2026-02-24",
+        "summary": "The Agentic Commerce Protocol, Agentic Commerce Suite and Shared Payment Tokens position Stripe as the payments layer for AI agents shopping on behalf of consumers.",
+        "url": "https://stripe.com/newsroom/news/stripe-2025-update",
+        "categories": [
+          "Product",
+          "AI"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      }
+    ],
+    "sources": [
+      {
+        "claim": "Businesses on Stripe generated $1.9T in total volume in 2025, up 34%, equivalent to roughly 1.6% of global GDP",
+        "sourceName": "Stripe",
+        "url": "https://stripe.com/newsroom/news/stripe-2025-update",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Stripe signed agreements for an employee tender offer at a $159B valuation, with Thrive Capital, Coatue, a16z and others participating",
+        "sourceName": "Stripe",
+        "url": "https://stripe.com/newsroom/news/stripe-2025-update",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Stripe's Revenue suite is on track to hit a $1B annual run rate in 2026",
+        "sourceName": "Stripe",
+        "url": "https://stripe.com/newsroom/news/stripe-2025-update",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Stripe powers 90% of the Dow Jones Industrial Average, 80% of the Nasdaq 100 and 5M+ businesses, and 25% of Delaware corporations are created with Stripe Atlas",
+        "sourceName": "Stripe",
+        "url": "https://stripe.com/newsroom/news/stripe-2025-update",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Stripe developed the Agentic Commerce Protocol with OpenAI and launched Shared Payment Tokens and machine payments",
+        "sourceName": "Stripe",
+        "url": "https://stripe.com/newsroom/news/stripe-2025-update",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Stripe acquired Bridge for $1.1B and Privy in 2025, and incubated Tempo with Paradigm",
+        "sourceName": "Stripe / CNBC",
+        "url": "https://www.cnbc.com/2026/02/24/stripe-value-stock-sale-tender-offer.html",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      }
+    ],
+    "jobs": "https://stripe.com/jobs"
+  }
+}

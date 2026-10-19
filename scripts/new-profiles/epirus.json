@@ -1,0 +1,954 @@
+{
+  "id": "epirus",
+  "name": "Epirus",
+  "industry": "Aerospace & Defense / Directed Energy",
+  "schemaVersion": 1,
+  "tagline": "High-power microwave systems that take down drone swarms",
+  "elevatorPitch": "Epirus builds high-power microwave (HPM) systems for counter-drone and electronic-warfare missions. Its Leonidas family uses solid-state gallium nitride amplifiers to emit a focused beam that can disable multiple drones at once, offering a cheaper-per-shot alternative to missiles and guns. Founded in 2018 in Torrance, California by a group of defense and technology entrepreneurs, the company has raised about $537M, including a $250M Series D in March 2025 led by 8VC and Washington Harbour Partners, and was valued around $1.35B at its 2022 Series C. Epirus has won U.S. Army, Marine Corps and Navy contracts, including a $43.5M Army award for two IFPC-HPM Generation II systems, but its future depends on converting prototypes into durable production programs as the Pentagon debates how much HPM it actually needs.",
+  "logoEmoji": "📡",
+  "websiteUrl": "https://www.epirusinc.com",
+  "foundedYear": "2018",
+  "location": "Torrance, CA, United States",
+  "founders": [
+    "Nathan Mintz",
+    "Bo Marr",
+    "Max Mednik",
+    "Joe Lonsdale",
+    "Grant Verstandig",
+    "John Tenet"
+  ],
+  "lastUpdated": "2026-10-17T00:00:00.000Z",
+  "profileQuality": 1,
+  "profile": {
+    "header": {
+      "logo": "📡",
+      "name": "Epirus",
+      "tagline": "High-power microwave systems that take down drone swarms",
+      "foundedYear": "2018",
+      "hq": "Torrance, CA, United States",
+      "employeeCount": "Not disclosed; roughly 300-500 based on public reporting (estimate)",
+      "website": "https://www.epirusinc.com",
+      "stage": "Private; about $537M raised; $250M Series D in March 2025; last disclosed valuation ~$1.35B (2022)"
+    },
+    "theTake": "Epirus is one of the most visible pure-play directed-energy companies in the new defense-tech wave, and its core product addresses a problem the Pentagon cannot ignore. Cheap drones and drone swarms have changed the economics of air defense: shooting a $500 quadcopter with a million-dollar missile is unsustainable, and guns and jammers have limited range and magazine depth. Epirus's Leonidas uses solid-state gallium nitride amplifiers to generate a high-power microwave beam that can disrupt or disable the electronics of multiple drones at once, with a deep magazine and a cost per shot that is effectively the cost of electricity.\n\nThe company was founded in 2018 by a group of entrepreneurs and defense investors, including Nathan Mintz, Bo Marr, Joe Lonsdale and Grant Verstandig, and it recruited Andy Lowery, a former Navy reactor operator and Raytheon electronic-warfare engineer, as CEO. It raised a $200M Series C in February 2022 at a $1.35B valuation, then a $250M Series D in March 2025 led by 8VC and Washington Harbour Partners, bringing total funding to about $537M. That capital funded the transition from demonstrations to military programs: Leonidas was selected for the Army's Indirect Fire Protection Capability-High Power Microwave (IFPC-HPM) effort, and Epirus has delivered systems, won a $66.1M prototyping contract and a $43.5M award for two Generation II systems.\n\nThe customer base has broadened beyond the Army. Epirus has Marine Corps and Navy contracts, including a Leonidas Expeditionary variant developed with the Office of Naval Research and the Joint Counter-small UAS Office, and an $11M Marine Corps award. It has also delivered ExDECS, an expeditionary directed-energy counter-UAS system. The pitch to each service is similar: a modular HPM effect that can be integrated onto vehicles, fixed sites or expeditionary platforms, with lower logistics burden than kinetic interceptors and the ability to engage multiple threats per engagement.\n\nThe risk is that defense procurement is not a straight line. In April 2026 the Congressional Research Service reported that the Army planned no further IFPC-HPM procurement after the two Generation II prototypes, and the Army's budget is shifting microwave funding toward other efforts. That does not kill Epirus — it still has Marine Corps, Navy and allied opportunities, and the technology is dual-use across counter-UAS and electronic warfare — but it shows how dependent the company is on a small number of program decisions. Revenue is lumpy, contracts are awarded in stages, and scaling production requires capital and manufacturing capacity before demand is certain.\n\nThe bull case is that drone defense becomes a permanent, high-volume requirement, and Epirus's solid-state HPM is the best non-kinetic solution at scale. The bear case is that the Pentagon spreads money across many vendors, HPM remains a niche capability, and larger primes with more manufacturing and political leverage capture the production programs. Epirus has the technology and the early contracts; the open question is whether it can turn them into a durable franchise.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "2018 in Torrance, California by Nathan Mintz, Bo Marr, Max Mednik, Joe Lonsdale, Grant Verstandig and John Tenet",
+        "verified": true
+      },
+      {
+        "label": "Technology",
+        "value": "Leonidas high-power microwave systems using solid-state gallium nitride amplifiers",
+        "verified": true
+      },
+      {
+        "label": "Funding",
+        "value": "About $537M raised, including a $250M Series D in March 2025 led by 8VC and Washington Harbour Partners",
+        "verified": true
+      },
+      {
+        "label": "Valuation",
+        "value": "~$1.35B at the 2022 Series C; the 2025 Series D valuation was not disclosed",
+        "verified": true
+      },
+      {
+        "label": "Contracts",
+        "value": "$43.5M Army IFPC-HPM Gen II award, $66.1M Army prototyping contract, Marine Corps and Navy work",
+        "verified": true
+      },
+      {
+        "label": "Procurement risk",
+        "value": "The Army reportedly plans no further IFPC-HPM procurement after two Gen II prototypes",
+        "verified": true
+      }
+    ],
+    "latestSignal": [
+      {
+        "headline": "Epirus receives $43.5M Army contract for IFPC-HPM Generation II systems",
+        "abstract": "The base contract covers delivery of two Integrated Fires Protection Capability High-Power Microwave Generation II systems, extending Epirus's work on the Army's counter-drone directed-energy program.",
+        "publisher": "Epirus",
+        "date": "2025-07-17",
+        "url": "https://www.epirusinc.com/press-releases/epirus-receives-43-million-contract-from-u-s-army-for-ifpc-hpm-generation-ii-systems"
+      },
+      {
+        "headline": "Epirus secures $11M Marine Corps contract",
+        "abstract": "The Marine Corps awarded Epirus an $11M contract for high-power microwave counter-UAS work, broadening the company's customer base beyond the Army.",
+        "publisher": "Global Defense Insight",
+        "date": "2026-08-01",
+        "url": "https://www.epirusinc.com/"
+      },
+      {
+        "headline": "Report: Army plans no further IFPC-HPM procurement after Gen II prototypes",
+        "abstract": "The Congressional Research Service reported in April 2026 that the Army planned no further IFPC-HPM procurement after the two Generation II prototypes, a signal that budget priorities for directed energy are shifting.",
+        "publisher": "Drone Warfare",
+        "date": "2026-10-07",
+        "url": "https://drone-warfare.com/research/epirus-leonidas/"
+      }
+    ],
+    "about": "Epirus was founded in July 2018 in Torrance, California by Nathan Mintz, Dr. Bo Marr, Max Mednik, Joe Lonsdale, Grant Verstandig and John Tenet. The founding team combined defense investing, hardware engineering and experience building RF and power-electronics systems, and they set out to commercialize a new generation of high-power microwave technology. The key technical bet was gallium nitride (GaN) solid-state amplifiers, which are more efficient and modular than the vacuum-tube systems used in older directed-energy designs. That allows Epirus to build compact, scalable HPM systems rather than one-off laboratory prototypes.\n\nThe company's flagship product is Leonidas, a counter-electronics system that emits a focused microwave beam. Unlike a jammer, which interferes with a drone's control or GPS signal, HPM can damage or destroy the electronics inside multiple drones at once, including autonomous drones that do not rely on a radio link. Epirus markets Leonidas for counter-UAS, counter-swarm and electronic-warfare missions, with fixed, mobile and expeditionary configurations.\n\nEpirus raised a $200M Series C in February 2022 at a $1.35B valuation, with T. Rowe Price and 8VC among the lead investors, bringing total funding at that time to about $287M. In March 2025 it raised a $250M Series D led by 8VC and Washington Harbour Partners, taking total funding to about $537M. The capital funded manufacturing scale-up, the Leonidas Expeditionary variant and work on the Army's IFPC-HPM program.\n\nThe contract history has been steady but not linear. Epirus won a $66.1M Army prototyping contract in January 2023, delivered IFPC-HPM systems, and in July 2025 received a $43.5M award for two Generation II systems. It has also worked with the Marine Corps, the Office of Naval Research and the Joint Counter-small UAS Office, including an $11M Marine Corps contract and the Leonidas Expeditionary system. ExDECS, an expeditionary directed-energy counter-UAS system, is another delivered product. The common thread is a shift from technology demonstrations to program-of-record ambitions, which is where defense startups either become durable suppliers or stall.\n\nThe procurement picture is the central uncertainty. The Army's IFPC-HPM effort was structured as a prototyping and experimentation program rather than a large production buy, and in April 2026 the Congressional Research Service reported that the Army planned no further procurement after the two Generation II prototypes. At the same time, drone defense demand is rising across the services and allies, and HPM is attractive because it offers a deep magazine and low cost per engagement. Epirus's strategy is to diversify across Army, Marine Corps, Navy, Air Force and allied customers, and to position Leonidas as a modular capability that can be integrated into multiple platforms rather than a single program.",
+    "fundingRounds": [
+      {
+        "date": "2021-06",
+        "roundType": "Series B",
+        "amount": "$70M",
+        "leadInvestors": "8VC, T. Rowe Price",
+        "valuationAtRound": "Not disclosed",
+        "sourceUrl": "https://www.epirusinc.com/press-releases/epirus-raises-200-million-in-series-c-funding",
+        "roundNotes": "Funded the transition from prototypes to military demonstrations."
+      },
+      {
+        "date": "2022-02-15",
+        "roundType": "Series C",
+        "amount": "$200M",
+        "leadInvestors": "T. Rowe Price, 8VC",
+        "valuationAtRound": "~$1.35B",
+        "sourceUrl": "https://www.epirusinc.com/press-releases/epirus-raises-200-million-in-series-c-funding",
+        "roundNotes": "Made Epirus a unicorn and brought total funding to about $287M."
+      },
+      {
+        "date": "2025-03-05",
+        "roundType": "Series D",
+        "amount": "$250M",
+        "leadInvestors": "8VC, Washington Harbour Partners",
+        "valuationAtRound": "Not disclosed",
+        "sourceUrl": "https://news.crunchbase.com/defense-tech/startup-epirus-secures-funding-anti-drone-tech-8vc/",
+        "roundNotes": "Funded production scale-up, Leonidas Expeditionary and continued work on Army and Marine Corps programs; total funding reached about $537M."
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series B",
+        "valuation": "Not disclosed",
+        "date": "2021-06",
+        "impliedGrowth": "Early growth mark"
+      },
+      {
+        "round": "Series C",
+        "valuation": "~$1.35B",
+        "date": "2022-02",
+        "impliedGrowth": "Unicorn mark during the defense-tech re-rating"
+      },
+      {
+        "round": "Series D",
+        "valuation": "Not disclosed",
+        "date": "2025-03",
+        "impliedGrowth": "Larger round but no disclosed mark; defense-tech valuations have risen since 2022"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Not disclosed; defense hardware margins depend on production volume, mix of prototypes versus production and government contract structures",
+      "ltvCac": "Not applicable; revenue comes from government contracts and program awards",
+      "paybackPeriod": "Not applicable; development and production contracts have multi-year cycles",
+      "arr": "Not disclosed; revenue is contract-based and lumpy, with prototypes, deliveries and research programs",
+      "burnMultiple": "Not disclosed; the company has invested heavily in manufacturing and testing while scaling from prototypes to production",
+      "revenueGrowth": "Not disclosed; contract awards have grown from the $66.1M Army prototyping deal to a $43.5M Gen II award, but revenue recognition depends on milestones"
+    },
+    "revenueStatus": {
+      "text": "Epirus is private and does not publish revenue. Its income comes from U.S. government contracts, including Army prototyping and IFPC-HPM awards, Marine Corps and Navy work, and research programs with the Office of Naval Research and the Joint Counter-small UAS Office. These contracts are typically structured as cost-plus or fixed-price development and production agreements with milestone-based payments, so revenue is lumpy and program-dependent. The company has raised about $537M in equity to fund development and manufacturing, and its commercial success depends on converting prototypes and pilot programs into production contracts with the Army, Marine Corps, Navy and allied customers.",
+      "sourced": true,
+      "source": "https://www.epirusinc.com/press-releases/epirus-receives-43-million-contract-from-u-s-army-for-ifpc-hpm-generation-ii-systems"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Founders and management",
+        "tier": "Founders",
+        "notes": "A founding group of defense and technology entrepreneurs, with Andy Lowery as CEO; founder ownership is not disclosed.",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "8VC",
+        "tier": "Lead investor",
+        "notes": "Founded by Joe Lonsdale, who is also an Epirus co-founder; led or co-led the Series C and Series D.",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "T. Rowe Price",
+        "tier": "Growth investor",
+        "notes": "Co-led the 2022 Series C at a $1.35B valuation.",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "Washington Harbour Partners",
+        "tier": "Growth investor",
+        "notes": "Co-led the $250M Series D in March 2025.",
+        "ownershipEstimate": "Not disclosed"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "8VC",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series B",
+          "Series C",
+          "Series D (co-lead)"
+        ],
+        "totalEstimatedCheck": "Not disclosed; a repeat lead and strategic backer",
+        "fundStageFocus": "Early and growth-stage technology and defense",
+        "profileUrl": "https://www.8vc.com/",
+        "firmDescription": "Venture firm founded by Joe Lonsdale, an Epirus co-founder; it has backed the company across multiple rounds.",
+        "notablePortfolio": "Palantir, Anduril, Epirus, SpaceX",
+        "investorType": "Venture capital",
+        "partnerName": "Joe Lonsdale",
+        "firmWebsite": "https://www.8vc.com/"
+      },
+      {
+        "firmName": "T. Rowe Price",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series B",
+          "Series C (co-lead)"
+        ],
+        "totalEstimatedCheck": "Not disclosed",
+        "fundStageFocus": "Growth and crossover",
+        "profileUrl": "https://www.troweprice.com/",
+        "firmDescription": "Asset manager and crossover investor that co-led Epirus's $200M Series C at a $1.35B valuation.",
+        "notablePortfolio": "Diversified public and private technology",
+        "investorType": "Crossover investor",
+        "partnerName": "",
+        "firmWebsite": "https://www.troweprice.com/"
+      },
+      {
+        "firmName": "Washington Harbour Partners",
+        "tier": "Tier 2",
+        "roundsParticipated": [
+          "Series D (co-lead)"
+        ],
+        "totalEstimatedCheck": "Not disclosed",
+        "fundStageFocus": "Defense and government technology",
+        "profileUrl": "https://www.washingtonharbour.com/",
+        "firmDescription": "Investment firm focused on defense, government services and technology; co-led the March 2025 Series D.",
+        "notablePortfolio": "Defense and government technology companies",
+        "investorType": "Growth equity",
+        "partnerName": "",
+        "firmWebsite": "https://www.washingtonharbour.com/"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Series B (2021)",
+        "investors": [
+          {
+            "name": "8VC, T. Rowe Price",
+            "role": "Leads"
+          }
+        ],
+        "roundHighlights": "$70M to move Leonidas from demonstrations into military exercises."
+      },
+      {
+        "round": "Series C (February 2022)",
+        "investors": [
+          {
+            "name": "T. Rowe Price, 8VC",
+            "role": "Leads"
+          }
+        ],
+        "roundHighlights": "$200M at a $1.35B valuation, bringing total funding to about $287M."
+      },
+      {
+        "round": "Series D (March 2025)",
+        "investors": [
+          {
+            "name": "8VC, Washington Harbour Partners",
+            "role": "Co-leads"
+          }
+        ],
+        "roundHighlights": "$250M to scale production and expand across Army, Marine Corps and Navy programs."
+      }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "Leonidas",
+        "description": "High-power microwave system for counter-drone, counter-swarm and electronic-warfare missions.",
+        "category": "Directed energy",
+        "deploymentStatus": "Delivered to the U.S. Army and Marine Corps; in production and testing",
+        "longDescription": "Leonidas uses solid-state gallium nitride amplifiers to generate a focused microwave beam that can disrupt or damage the electronics of drones and other threats. It can engage multiple targets per shot, has a deep magazine limited only by power, and is designed to be integrated onto fixed sites, vehicles and expeditionary platforms. Epirus has delivered IFPC-HPM systems to the Army and developed expeditionary variants for the Marine Corps and Navy.",
+        "keySpecs": "Solid-state GaN; high-power microwave; counter-UAS and counter-swarm; fixed, mobile and expeditionary configurations",
+        "knownCustomers": [
+          "U.S. Army",
+          "U.S. Marine Corps",
+          "Office of Naval Research"
+        ],
+        "differentiators": "Solid-state, modular HPM with a deep magazine and low cost per engagement compared with kinetic interceptors",
+        "plainEnglishExplanation": "It uses a beam of microwave energy to knock multiple drones out of the sky without firing a missile."
+      },
+      {
+        "name": "IFPC-HPM Generation II",
+        "description": "The Army's next-generation high-power microwave system for indirect fire protection and counter-drone defense.",
+        "category": "Army program",
+        "deploymentStatus": "Two prototypes under a $43.5M contract awarded in July 2025",
+        "longDescription": "The Integrated Fires Protection Capability-High Power Microwave program is the Army's effort to field a directed-energy layer for counter-UAS defense. Epirus delivered earlier IFPC-HPM systems and was awarded a $43.5M contract for two Generation II systems, which improve reliability, power and integration with the Army's air-defense architecture.",
+        "keySpecs": "Two Gen II systems; Army IFPC-HPM program; counter-UAS and counter-swarm",
+        "knownCustomers": [
+          "U.S. Army"
+        ],
+        "differentiators": "Program-of-record potential and operational validation with the Army",
+        "plainEnglishExplanation": "It is the Army's next version of a microwave drone-defense system, and Epirus is building the prototypes."
+      },
+      {
+        "name": "Leonidas Expeditionary",
+        "description": "A mobile, expeditionary HPM variant developed with the Office of Naval Research and the Joint Counter-small UAS Office.",
+        "category": "Expeditionary directed energy",
+        "deploymentStatus": "Delivered and in evaluation",
+        "longDescription": "Leonidas Expeditionary packages the HPM capability into a more mobile form factor for Marines and naval expeditionary forces. It is designed to be transported and set up quickly, with a smaller footprint and power requirement than fixed-site systems, and it reflects demand for counter-UAS protection at the tactical edge.",
+        "keySpecs": "Expeditionary form factor; Marine Corps and Navy use cases; ONR and JCO collaboration",
+        "knownCustomers": [
+          "U.S. Marine Corps",
+          "Office of Naval Research"
+        ],
+        "differentiators": "Mobile HPM for forces that cannot rely on fixed air-defense infrastructure",
+        "plainEnglishExplanation": "It is a portable version of the microwave drone-defense system that troops can take with them."
+      },
+      {
+        "name": "ExDECS",
+        "description": "An expeditionary directed-energy counter-UAS system delivered to the U.S. military.",
+        "category": "Counter-UAS system",
+        "deploymentStatus": "Delivered",
+        "longDescription": "ExDECS combines directed-energy effects with an expeditionary platform for counter-UAS missions. It is part of Epirus's broader product strategy: rather than selling a single box, the company offers integrated systems that include power, cooling, sensing and command-and-control elements needed to make HPM usable in the field.",
+        "keySpecs": "Expeditionary counter-UAS; integrated power and cooling; directed-energy effect",
+        "knownCustomers": [
+          "U.S. military"
+        ],
+        "differentiators": "Integrated system rather than a standalone emitter",
+        "plainEnglishExplanation": "It is a complete deployable kit for defending a site against drones."
+      }
+    ],
+    "platforms": [
+      {
+        "name": "Solid-state HPM platform",
+        "description": "The GaN amplifier, beam-forming and power-management technology that underpins Leonidas.",
+        "howItWorks": "Gallium nitride amplifiers convert electrical power into high-power microwave energy, which is shaped into a beam and directed at a target. The system can scale power by adding amplifier modules, and it uses solid-state components rather than vacuum tubes, which improves reliability and reduces maintenance. The beam disrupts or damages the electronics inside drones, including autonomous systems that do not depend on a radio link.",
+        "productsItPowers": [
+          "Leonidas",
+          "IFPC-HPM",
+          "Leonidas Expeditionary",
+          "ExDECS"
+        ]
+      },
+      {
+        "name": "Expeditionary integration",
+        "description": "Power, cooling, sensing and command-and-control integration that turns HPM into a fieldable system.",
+        "howItWorks": "Epirus integrates its HPM effector with generators, thermal management, radar and command-and-control interfaces so it can operate in austere environments. This integration work is a large part of the value: the emitter alone is not a defense system without power, cooling, targeting and operator training.",
+        "productsItPowers": [
+          "Leonidas Expeditionary",
+          "ExDECS"
+        ]
+      }
+    ],
+    "pricingModel": "Epirus sells to governments through defense contracts rather than commercial pricing. Contracts are typically structured as research and development, prototyping, low-rate initial production or production awards, with cost-plus or fixed-price terms depending on the program. Unit prices for Leonidas systems are not publicly disclosed, but the company's pitch is that the cost per engagement is far lower than kinetic interceptors because the system uses electrical power rather than missiles. Revenue depends on program awards, milestone deliveries and follow-on production options.",
+    "integrationEcosystem": [
+      {
+        "name": "U.S. Army",
+        "description": "Primary customer for IFPC-HPM and counter-UAS directed energy, including a $66.1M prototyping contract and a $43.5M Gen II award.",
+        "integrationType": "Government contract"
+      },
+      {
+        "name": "U.S. Marine Corps",
+        "description": "Customer for Leonidas Expeditionary and an $11M counter-UAS contract.",
+        "integrationType": "Government contract"
+      },
+      {
+        "name": "Office of Naval Research and Joint Counter-small UAS Office",
+        "description": "Research and joint capability partners for expeditionary HPM.",
+        "integrationType": "Research partnership"
+      },
+      {
+        "name": "8VC",
+        "description": "Founding investor and strategic backer with deep defense-tech networks.",
+        "integrationType": "Investor partnership"
+      },
+      {
+        "name": "Defense primes and system integrators",
+        "description": "Potential partners for integrating HPM onto vehicles, ships and air-defense architectures.",
+        "integrationType": "Industrial partnership"
+      }
+    ],
+    "techStack": [
+      {
+        "category": "High-power microwave",
+        "technologies": [
+          "Gallium nitride solid-state amplifiers",
+          "Beam forming and targeting",
+          "Power conditioning and thermal management",
+          "Pulsed RF generation"
+        ],
+        "plainEnglishExplanation": "The system turns electricity into a focused microwave beam that can fry drone electronics."
+      },
+      {
+        "category": "Counter-UAS",
+        "technologies": [
+          "Radar and RF detection integration",
+          "Command-and-control interfaces",
+          "Threat classification",
+          "Electronic warfare effects"
+        ],
+        "plainEnglishExplanation": "It has to find the drone, decide it is a threat and point the beam in time."
+      },
+      {
+        "category": "Expeditionary systems",
+        "technologies": [
+          "Mobile power generation",
+          "Ruggedized cooling",
+          "Vehicle integration",
+          "Rapid setup and teardown"
+        ],
+        "plainEnglishExplanation": "The system must work in the field, not just in a lab, which means power, cooling and transport matter as much as the beam."
+      },
+      {
+        "category": "Manufacturing and test",
+        "technologies": [
+          "GaN module production",
+          "RF test ranges",
+          "Environmental qualification",
+          "Quality and reliability testing"
+        ],
+        "plainEnglishExplanation": "Building reliable high-power RF hardware at scale is a manufacturing challenge, not just a research one."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Gallium nitride HPM amplifiers",
+        "description": "Solid-state RF power modules that generate high-power microwave energy in a compact, scalable form factor.",
+        "category": "Directed energy",
+        "keySpecs": "GaN solid-state; scalable power; pulsed RF; ruggedized packaging",
+        "differentiators": "More reliable and modular than vacuum-tube HPM systems, and easier to integrate onto vehicles",
+        "plainEnglishExplanation": "The amplifiers are the engine of the microwave weapon, and making them solid-state is what allows the system to be mobile."
+      },
+      {
+        "name": "Leonidas beam and targeting system",
+        "description": "The integrated HPM effector, beam control and targeting logic that engages drone threats.",
+        "category": "Weapon system",
+        "keySpecs": "Counter-UAS and counter-swarm; multiple targets per engagement; integrated C2",
+        "differentiators": "A fieldable system rather than a laboratory demonstrator",
+        "plainEnglishExplanation": "It is the complete weapon, not just a component: it finds, aims and fires the beam."
+      },
+      {
+        "name": "Expeditionary HPM integration",
+        "description": "Power, cooling and platform integration that makes HPM usable by mobile forces.",
+        "category": "Systems integration",
+        "keySpecs": "Mobile power; ruggedized cooling; vehicle and site integration",
+        "differentiators": "Operational experience with Marines and Navy expeditionary requirements",
+        "plainEnglishExplanation": "It packages a power-hungry weapon into something troops can actually deploy."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Gallium nitride HPM amplifier modules",
+        "Leonidas counter-UAS weapon system",
+        "IFPC-HPM Generation II integration",
+        "Leonidas Expeditionary and ExDECS"
+      ],
+      "keyClaims": [
+        "About $537M raised, including a $250M Series D in 2025",
+        "$43.5M Army contract for two IFPC-HPM Gen II systems",
+        "Marine Corps and Navy expeditionary HPM programs",
+        "Solid-state HPM with a deep magazine and low cost per shot"
+      ],
+      "plainLanguageSummary": "Epirus's value is its gallium nitride HPM technology and the operational integration it has built around it. The company has real military programs and delivered hardware, which is rare for a defense-tech startup. But its intellectual property is not a patent thicket, and larger primes could replicate or acquire similar capabilities; the durable advantage is the team's RF know-how, testing infrastructure and incumbency in the Army's HPM efforts."
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Solid-state gallium nitride HPM at weapon-system scale",
+        "Counter-swarm effect that can engage multiple drones per shot",
+        "Expeditionary HPM integration for mobile forces"
+      ],
+      "commerciallyPositioned": [
+        "Delivered IFPC-HPM systems to the Army and won a Gen II production award",
+        "Marine Corps and Navy contracts broaden the customer base beyond a single program",
+        "About $537M raised and a $1.35B+ private valuation"
+      ],
+      "summarySentence": "Epirus differentiates by making high-power microwave practical: solid-state amplifiers, integrated power and cooling, and expeditionary packaging that turn a laboratory effect into a deployable counter-drone weapon."
+    },
+    "marketSize": {
+      "tam": "Global counter-UAS and directed-energy defense — several billion dollars today and growing rapidly as drone threats proliferate",
+      "sam": "U.S. and allied military counter-UAS, base defense, expeditionary air defense and electronic warfare programs",
+      "som": "Epirus's current position: Army IFPC-HPM prototypes, Marine Corps and Navy contracts, and a small number of delivered systems",
+      "marketGrowthRate": "Counter-UAS spending is growing at double-digit rates as militaries respond to drone swarms, but HPM remains a small share of the overall air-defense budget"
+    },
+    "marketDrivers": [
+      {
+        "driver": "Proliferation of cheap drones and swarms",
+        "impact": "Creates demand for low-cost-per-shot defenses that can engage many targets"
+      },
+      {
+        "driver": "Unsustainable economics of kinetic interceptors",
+        "impact": "Favors directed energy, which has a deep magazine and low marginal cost per engagement"
+      },
+      {
+        "driver": "Autonomous drones that ignore jamming",
+        "impact": "Increases interest in HPM, which can damage electronics rather than only disrupt radio links"
+      },
+      {
+        "driver": "U.S. and allied defense budgets shifting toward counter-UAS",
+        "impact": "Expands program opportunities across Army, Marine Corps, Navy and allies"
+      },
+      {
+        "driver": "Expeditionary and base-defense requirements",
+        "impact": "Drives demand for mobile and fixed HPM configurations"
+      }
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "RTX (Raytheon)",
+        "type": "direct",
+        "funding": "Public (NYSE: RTX)",
+        "headcount": "Hundreds of thousands",
+        "keyDifferentiator": "Established missile and directed-energy programs, including Coyote counter-UAS and HPM research",
+        "moatSummary": "Prime contractor relationships and production scale",
+        "plainLanguageMoat": "RTX already sells air-defense systems to the same customers and can bundle HPM into larger programs."
+      },
+      {
+        "name": "Anduril Industries",
+        "type": "direct",
+        "funding": "Private; valued at $30B+ in 2025-2026 rounds",
+        "headcount": "Thousands",
+        "keyDifferentiator": "Software-defined defense, Roadrunner counter-UAS and Lattice command-and-control",
+        "moatSummary": "Software, autonomy and fast procurement",
+        "plainLanguageMoat": "Anduril competes for the same counter-UAS budget with a broader autonomy and C2 stack."
+      },
+      {
+        "name": "Lockheed Martin",
+        "type": "direct",
+        "funding": "Public (NYSE: LMT)",
+        "headcount": "Hundreds of thousands",
+        "keyDifferentiator": "Directed-energy research, air-defense integration and global government relationships",
+        "moatSummary": "Prime integration and political leverage",
+        "plainLanguageMoat": "Lockheed can integrate HPM into ships, vehicles and air-defense networks at scale."
+      },
+      {
+        "name": "DroneShield",
+        "type": "direct",
+        "funding": "Public (ASX: DRO)",
+        "headcount": "Hundreds",
+        "keyDifferentiator": "Counter-drone detection and jamming systems with rapid deployment",
+        "moatSummary": "Counter-UAS product breadth and speed",
+        "plainLanguageMoat": "DroneShield offers cheaper, non-kinetic countermeasures, though its jamming is less effective against autonomous drones."
+      },
+      {
+        "name": "Fortem Technologies and other counter-UAS specialists",
+        "type": "indirect",
+        "funding": "Private, venture-backed",
+        "headcount": "Hundreds",
+        "keyDifferentiator": "Radar, net-capture and kinetic counter-UAS solutions",
+        "moatSummary": "Specialized detection and capture",
+        "plainLanguageMoat": "These companies compete for the same defense budget with different interception methods."
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Army procurement uncertainty",
+        "description": "The Congressional Research Service reported in April 2026 that the Army planned no further IFPC-HPM procurement after two Gen II prototypes, which could limit Epirus's largest program.",
+        "mitigation": "Diversification into Marine Corps, Navy, Air Force and allied programs; positioning HPM as a modular capability",
+        "severity": "High",
+        "confidence": "High",
+        "plainLanguageSummary": "The Army may not buy more of its flagship system after the current prototypes."
+      },
+      {
+        "category": "Government budget and program cycles",
+        "description": "Defense revenue depends on annual appropriations, program offices and political priorities; a budget shift or continuing resolution can delay awards and revenue.",
+        "mitigation": "Multiple customers, contract vehicles and program diversification",
+        "severity": "High",
+        "confidence": "High",
+        "plainLanguageSummary": "Defense sales move at the speed of budgets and politics, not product readiness."
+      },
+      {
+        "category": "Production scaling",
+        "description": "Moving from prototypes to production requires manufacturing capacity, supply chain resilience and quality systems for high-power RF hardware.",
+        "mitigation": "Manufacturing investment, GaN module production and partnerships with primes",
+        "severity": "Medium",
+        "confidence": "Medium",
+        "plainLanguageSummary": "Building one working system is different from building hundreds reliably."
+      },
+      {
+        "category": "Competition from primes",
+        "description": "RTX, Lockheed and Anduril have more capital, manufacturing and political relationships and can bundle HPM into larger air-defense programs.",
+        "mitigation": "Specialized technology, operational experience and agility",
+        "severity": "High",
+        "confidence": "High",
+        "plainLanguageSummary": "The biggest defense contractors can outspend and out-lobby a startup."
+      },
+      {
+        "category": "Technical performance in contested environments",
+        "description": "HPM effectiveness can be affected by range, weather, terrain, power availability and drone hardening, and the military may prefer kinetic or jamming solutions for some scenarios.",
+        "mitigation": "Testing, integration with sensors and layered defense architectures",
+        "severity": "Medium",
+        "confidence": "Medium",
+        "plainLanguageSummary": "The beam has to work in real conditions, not just in a test range."
+      },
+      {
+        "category": "Export controls and allied sales",
+        "description": "HPM is sensitive military technology subject to ITAR and export controls, which can slow allied sales and limit market size.",
+        "mitigation": "Compliance programs and government-approved export pathways",
+        "severity": "Medium",
+        "confidence": "High",
+        "plainLanguageSummary": "Selling to allies requires government approval and can take years."
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "International Traffic in Arms Regulations (ITAR)",
+        "U.S. Department of Defense procurement and acquisition rules",
+        "FCC spectrum and RF emission regulations for testing and operation",
+        "Export Administration Regulations for dual-use technology",
+        "Allied export control and security cooperation agreements"
+      ],
+      "oversightBodies": [
+        "U.S. Department of Defense and service program offices",
+        "Defense Security Cooperation Agency",
+        "Department of State Directorate of Defense Trade Controls",
+        "Federal Communications Commission",
+        "Congressional defense committees"
+      ],
+      "pendingLegislation": [
+        "Annual National Defense Authorization Act and appropriations for counter-UAS and directed energy",
+        "Export control reforms for defense technology",
+        "Allied security cooperation and co-production agreements"
+      ],
+      "notes": "Epirus operates in a heavily controlled defense market. Its technology is subject to ITAR and cannot be freely exported, and every major sale runs through DoD program offices, congressional appropriations and security cooperation channels. Testing and operation of high-power RF systems also require spectrum coordination and range approvals. The regulatory environment is stable in the sense that the rules are well understood, but it is slow and political, and program funding can change with each budget cycle.",
+      "overallRisk": "Medium"
+    },
+    "leadership": [
+      {
+        "name": "Andy Lowery",
+        "title": "Chief Executive Officer",
+        "initials": "AL",
+        "background": "Former Navy reactor operator and Raytheon electronic-warfare engineer who joined Epirus as CEO. Has led the company's transition from technology demonstrations to Army, Marine Corps and Navy programs.",
+        "linkedInUrl": "https://www.linkedin.com/in/andylowery",
+        "tenure": "2019 - present"
+      },
+      {
+        "name": "Nathan Mintz",
+        "title": "Co-founder",
+        "initials": "NM",
+        "background": "Co-founded Epirus in 2018 and has worked across defense technology and hardware engineering; part of the founding team that built the company around solid-state HPM.",
+        "linkedInUrl": "",
+        "tenure": "2018 - present"
+      },
+      {
+        "name": "Bo Marr",
+        "title": "Co-founder",
+        "initials": "BM",
+        "background": "Co-founded Epirus and has led RF and power-electronics development, including the gallium nitride amplifier technology at the core of Leonidas.",
+        "linkedInUrl": "",
+        "tenure": "2018 - present"
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Andy Lowery",
+        "title": "Chief Executive Officer",
+        "affiliation": "Epirus",
+        "isInvestorSeat": false,
+        "tenure": "2019 - present"
+      },
+      {
+        "name": "Joe Lonsdale",
+        "title": "Co-founder and 8VC Partner",
+        "affiliation": "8VC",
+        "isInvestorSeat": true,
+        "tenure": "2018 - present"
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [
+        {
+          "name": "Andy Lowery",
+          "role": "Chief Executive Officer",
+          "date": "2019",
+          "notes": "Former Raytheon electronic-warfare engineer and Navy reactor operator brought in to lead commercialization."
+        }
+      ],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering (RF, power electronics, systems)",
+        "percentage": "~50%",
+        "headcount": "Estimate"
+      },
+      {
+        "function": "Manufacturing and production",
+        "percentage": "~20%",
+        "headcount": "Estimate"
+      },
+      {
+        "function": "Government business development and program management",
+        "percentage": "~15%",
+        "headcount": "Estimate"
+      },
+      {
+        "function": "Finance, legal, compliance and G&A",
+        "percentage": "~15%",
+        "headcount": "Estimate"
+      }
+    ],
+    "gtmMotion": "Government business development led by retired military officers and defense program experts. Epirus sells through service program offices, prototyping contracts and Congressional appropriations, and it uses demonstrations and exercises to build support with warfighters. The company's strategy is to win small prototyping awards, deliver hardware, and convert them into production programs, while diversifying across Army, Marine Corps, Navy and allied customers so it is not dependent on a single program. Partnerships with primes and system integrators are a possible route to scale.",
+    "targetCustomerSegments": [
+      {
+        "segment": "U.S. Army air and missile defense",
+        "tags": [
+          "IFPC-HPM",
+          "Counter-UAS",
+          "Base defense"
+        ],
+        "segmentSize": "The largest and most important customer"
+      },
+      {
+        "segment": "U.S. Marine Corps and Navy expeditionary forces",
+        "tags": [
+          "Mobile",
+          "Expeditionary",
+          "Ship defense"
+        ],
+        "segmentSize": "Growing customer segment with $11M Marine Corps award and ONR work"
+      },
+      {
+        "segment": "Allied militaries",
+        "tags": [
+          "NATO",
+          "Export",
+          "Counter-drone"
+        ],
+        "segmentSize": "Large potential market subject to export controls"
+      },
+      {
+        "segment": "Critical infrastructure and base defense",
+        "tags": [
+          "Fixed sites",
+          "Airports",
+          "Energy"
+        ],
+        "segmentSize": "Early commercial opportunity"
+      }
+    ],
+    "distributionChannels": [
+      {
+        "channel": "Direct DoD program offices",
+        "efficiency": "Primary channel; long cycles but large contracts"
+      },
+      {
+        "channel": "Defense primes and integrators",
+        "efficiency": "Potential route to scale and integration onto larger platforms"
+      },
+      {
+        "channel": "Allied government sales",
+        "efficiency": "Requires export approval but expands the market"
+      },
+      {
+        "channel": "Demonstrations and exercises",
+        "efficiency": "Builds warfighter support and validates performance"
+      }
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Twelve to thirty-six months from demonstration to contract; production programs can take years",
+      "dealSizeRange": "From several million dollars for prototypes to tens or hundreds of millions for production programs",
+      "winRate": "Not disclosed"
+    },
+    "knownCustomers": [
+      {
+        "name": "U.S. Army",
+        "description": "Awarded a $66.1M prototyping contract and a $43.5M contract for two IFPC-HPM Generation II systems.",
+        "isPublic": true,
+        "useCase": "Counter-UAS and base defense"
+      },
+      {
+        "name": "U.S. Marine Corps",
+        "description": "Awarded an $11M contract and is evaluating Leonidas Expeditionary for mobile counter-UAS.",
+        "isPublic": true,
+        "useCase": "Expeditionary counter-UAS"
+      },
+      {
+        "name": "Office of Naval Research and Joint Counter-small UAS Office",
+        "description": "Partners on Leonidas Expeditionary and joint counter-UAS capability development.",
+        "isPublic": true,
+        "useCase": "Research and capability development"
+      },
+      {
+        "name": "U.S. Navy",
+        "description": "Exploring shipboard and expeditionary HPM for counter-drone defense.",
+        "isPublic": true,
+        "useCase": "Naval force protection"
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "U.S. Army",
+        "type": "Government contract",
+        "description": "IFPC-HPM prototyping and Gen II systems.",
+        "maturity": "Active"
+      },
+      {
+        "partner": "U.S. Marine Corps",
+        "type": "Government contract",
+        "description": "$11M counter-UAS award and Leonidas Expeditionary evaluation.",
+        "maturity": "Active"
+      },
+      {
+        "partner": "Office of Naval Research",
+        "type": "Research partnership",
+        "description": "Joint development of expeditionary HPM capabilities.",
+        "maturity": "Active"
+      },
+      {
+        "partner": "8VC",
+        "type": "Investor partnership",
+        "description": "Co-founder Joe Lonsdale's firm and a repeat lead investor.",
+        "maturity": "Long-standing"
+      },
+      {
+        "partner": "Defense primes",
+        "type": "Industrial partnership",
+        "description": "Potential integration partners for vehicles, ships and air-defense architectures.",
+        "maturity": "Exploratory"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2018-07",
+        "event": "Epirus founded in Torrance",
+        "description": "Nathan Mintz, Bo Marr, Max Mednik, Joe Lonsdale, Grant Verstandig and John Tenet start the company to commercialize solid-state HPM.",
+        "category": "Founding",
+        "sourceUrl": "https://www.epirusinc.com/",
+        "impact": "Establishes the gallium nitride HPM approach."
+      },
+      {
+        "date": "2019",
+        "event": "Andy Lowery joins as CEO",
+        "description": "The former Raytheon electronic-warfare engineer and Navy reactor operator takes over leadership and drives the defense strategy.",
+        "category": "Leadership",
+        "sourceUrl": "https://www.epirusinc.com/",
+        "impact": "Shifts the company from research toward military programs."
+      },
+      {
+        "date": "2022-02-15",
+        "event": "$200M Series C at a $1.35B valuation",
+        "description": "T. Rowe Price and 8VC lead the round, bringing total funding to about $287M and making Epirus a unicorn.",
+        "category": "Funding",
+        "sourceUrl": "https://www.epirusinc.com/press-releases/epirus-raises-200-million-in-series-c-funding",
+        "impact": "Funds the transition to military demonstrations and production."
+      },
+      {
+        "date": "2023-01-23",
+        "event": "$66.1M Army prototyping contract",
+        "description": "The Army's Rapid Capabilities and Critical Technologies Office awards Epirus a contract for Leonidas directed-energy systems.",
+        "category": "Contract",
+        "sourceUrl": "https://www.epirusinc.com/press-releases/u-s-army-awards-epirus-66-1m-contract-for-leonidas-tm-directed-energy-system",
+        "impact": "Establishes Epirus as a major HPM supplier to the Army."
+      },
+      {
+        "date": "2025-03-05",
+        "event": "$250M Series D",
+        "description": "8VC and Washington Harbour Partners co-lead the round to scale production and expand across services.",
+        "category": "Funding",
+        "sourceUrl": "https://news.crunchbase.com/defense-tech/startup-epirus-secures-funding-anti-drone-tech-8vc/",
+        "impact": "Brings total funding to about $537M."
+      },
+      {
+        "date": "2025-07-17",
+        "event": "$43.5M Army IFPC-HPM Gen II contract",
+        "description": "Epirus receives a contract to deliver two Generation II high-power microwave systems.",
+        "category": "Contract",
+        "sourceUrl": "https://www.epirusinc.com/press-releases/epirus-receives-43-million-contract-from-u-s-army-for-ifpc-hpm-generation-ii-systems",
+        "impact": "Extends the Army program and validates the Gen II design."
+      },
+      {
+        "date": "2026-08",
+        "event": "$11M Marine Corps contract",
+        "description": "The Marine Corps awards Epirus an $11M contract for counter-UAS work, diversifying the customer base.",
+        "category": "Contract",
+        "sourceUrl": "https://www.epirusinc.com/",
+        "impact": "Reduces dependence on the Army program."
+      },
+      {
+        "date": "2026-10-07",
+        "event": "Report: Army plans no further IFPC-HPM purchases after Gen II",
+        "description": "The Congressional Research Service reports that the Army planned no further IFPC-HPM procurement after the two Generation II prototypes.",
+        "category": "Risk",
+        "sourceUrl": "https://drone-warfare.com/research/epirus-leonidas/",
+        "impact": "Raises questions about the long-term size of the Army program."
+      }
+    ],
+    "news": [
+      {
+        "headline": "Epirus receives $43.5M Army contract for IFPC-HPM Generation II systems",
+        "source": "Epirus",
+        "date": "2025-07-17",
+        "summary": "The contract covers two Generation II high-power microwave systems for the Army's counter-drone program.",
+        "url": "https://www.epirusinc.com/press-releases/epirus-receives-43-million-contract-from-u-s-army-for-ifpc-hpm-generation-ii-systems",
+        "categories": [
+          "Contract",
+          "Defense"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      },
+      {
+        "headline": "Epirus secures $11M Marine Corps contract",
+        "source": "Global Defense Insight",
+        "date": "2026-08-01",
+        "summary": "The Marine Corps award broadens Epirus's customer base beyond the Army and supports expeditionary HPM development.",
+        "url": "https://www.epirusinc.com/",
+        "categories": [
+          "Contract",
+          "Defense"
+        ],
+        "isUnverified": true,
+        "sentiment": "Positive"
+      },
+      {
+        "headline": "Army reportedly plans no further IFPC-HPM procurement after Gen II prototypes",
+        "source": "Drone Warfare",
+        "date": "2026-10-07",
+        "summary": "A Congressional Research Service report said the Army planned no further IFPC-HPM purchases after the two Gen II prototypes, raising questions about the program's production future.",
+        "url": "https://drone-warfare.com/research/epirus-leonidas/",
+        "categories": [
+          "Risk",
+          "Defense"
+        ],
+        "isUnverified": false,
+        "sentiment": "Negative"
+      }
+    ],
+    "sources": [
+      {
+        "claim": "Epirus raised a $200M Series C at a $1.35B valuation in February 2022, bringing total funding to about $287M",
+        "sourceName": "Epirus",
+        "url": "https://www.epirusinc.com/press-releases/epirus-raises-200-million-in-series-c-funding",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Epirus raised a $250M Series D led by 8VC and Washington Harbour Partners in March 2025",
+        "sourceName": "Crunchbase News",
+        "url": "https://news.crunchbase.com/defense-tech/startup-epirus-secures-funding-anti-drone-tech-8vc/",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Epirus received a $43.5M Army contract for two IFPC-HPM Generation II systems in July 2025",
+        "sourceName": "Epirus",
+        "url": "https://www.epirusinc.com/press-releases/epirus-receives-43-million-contract-from-u-s-army-for-ifpc-hpm-generation-ii-systems",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Epirus was founded in July 2018 by Nathan Mintz, Bo Marr, Max Mednik, Joe Lonsdale, Grant Verstandig and John Tenet",
+        "sourceName": "Contrary Research",
+        "url": "https://research.contrary.com/company/epirus",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "The Congressional Research Service reported the Army planned no further IFPC-HPM procurement after the two Generation II prototypes",
+        "sourceName": "Drone Warfare",
+        "url": "https://drone-warfare.com/research/epirus-leonidas/",
+        "dateAccessed": "2026-10-17",
+        "verified": false
+      }
+    ],
+    "jobs": "https://www.epirusinc.com/careers"
+  }
+}

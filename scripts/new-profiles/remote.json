@@ -1,0 +1,944 @@
+{
+  "id": "remote",
+  "name": "Remote",
+  "industry": "HR & Productivity / Global Employment",
+  "schemaVersion": 1,
+  "tagline": "Global payroll and employment infrastructure for distributed teams",
+  "elevatorPitch": "Remote is the infrastructure layer for hiring and paying people across borders. Founded in 2019 by Job van der Voort and Marcelo Lebre, it provides global payroll, employer-of-record (EOR) and contractor management through more than 100 owned legal entities, regulated payment institutions and integrations with HR platforms such as Workday, BambooHR and Personio. Tens of thousands of companies, including Anthropic, KFC and Datadog, use Remote to employ people in 150+ countries without setting up a local entity. In May 2026 Remote surpassed $300M in annual recurring revenue, grew its payroll business more than 300% year over year and became cash-flow positive. It has raised about $495M, was valued at $3B in its 2022 Series C, and is now opening its infrastructure to AI agents through Remote MCP.",
+  "logoEmoji": "🌐",
+  "websiteUrl": "https://remote.com",
+  "foundedYear": "2019",
+  "location": "San Francisco, CA, United States (fully remote)",
+  "founders": [
+    "Job van der Voort",
+    "Marcelo Lebre"
+  ],
+  "lastUpdated": "2026-10-17T00:00:00.000Z",
+  "profileQuality": 1,
+  "profile": {
+    "header": {
+      "logo": "🌐",
+      "name": "Remote",
+      "tagline": "Global payroll and employment infrastructure for distributed teams",
+      "foundedYear": "2019",
+      "hq": "San Francisco, CA, United States; fully remote with entities worldwide",
+      "employeeCount": "Not disclosed; roughly 1,000+ based on public reporting (estimate)",
+      "website": "https://remote.com",
+      "stage": "Private; $3B valuation from the 2022 Series C; $300M ARR and cash-flow positive in May 2026; about $495M raised"
+    },
+    "theTake": "Remote is one of the clearest beneficiaries of the shift to globally distributed work, and it has survived the shakeout that followed the pandemic hiring boom. The company started in 2019 with a simple observation: hiring someone in another country is easy in theory and miserable in practice, because every country has its own employment law, payroll tax, benefits and currency rules. Remote's answer was to build its own legal entities and payment infrastructure in country after country, so a company could hire a employee in Brazil or Japan through one contract and one platform rather than opening a subsidiary.\n\nThe model is operationally heavy and strategically valuable. Remote owns more than 100 legal entities, holds regulated payment institution licences in key markets and processes billions of dollars of payroll annually. That infrastructure is expensive to build and difficult to replicate, and it is why HR platforms such as Workday, BambooHR and Personio have chosen Remote to power their own global employment offerings. The company's customers include Anthropic, KFC and Datadog, and it says tens of thousands of companies use its payroll, EOR and contractor products.\n\nThe financial story turned in 2026. Remote surpassed $300M in annual recurring revenue, grew its payroll business more than 300% year over year and became cash-flow positive, a significant milestone after raising about $495M and competing aggressively with Deel. The company says it grew revenue per employee by roughly 50% without adding headcount, largely by applying AI across sales, support and operations. That combination — growth, cash generation and operating leverage — is rare in a category that burned enormous amounts of capital to win market share.\n\nThe next chapter is infrastructure and AI. Remote launched Remote MCP, which gives AI agents a secure connection to payroll, contracts, compliance data and org structure without API keys or custom integrations, and Remote Build, a service for companies that want to build on Remote's infrastructure. The strategy is to become the layer other software and agents use to employ and pay people, rather than only a destination app for HR teams. That is a bigger market and a defensible position if Remote can keep its compliance depth ahead of competitors.\n\nThe risk is Deel. Deel is larger, better capitalized and more aggressive, and it has expanded from EOR into payroll, HR and compliance. Papaya Global, Velocity Global, Oyster and Rippling also compete, and traditional payroll providers are improving their global coverage. Remote's owned-entity model gives it control and trust, but it also carries fixed costs and regulatory exposure in every market. The bull case is that global employment becomes infrastructure, and Remote is one of the few players with the entities, licences and integrations to be that layer; the bear case is that the category consolidates around Deel or the HR suites, leaving Remote as a valuable but subscale second option.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "2019 by Job van der Voort and Marcelo Lebre; fully remote from the start",
+        "verified": true
+      },
+      {
+        "label": "ARR",
+        "value": "$300M in May 2026, with payroll revenue growing more than 300% YoY",
+        "verified": true
+      },
+      {
+        "label": "Profitability",
+        "value": "Cash-flow positive in May 2026, with revenue per employee up about 50%",
+        "verified": true
+      },
+      {
+        "label": "Scale",
+        "value": "100+ owned legal entities, 150+ countries and billions in payroll processed annually",
+        "verified": true
+      },
+      {
+        "label": "Customers",
+        "value": "Tens of thousands of companies, including Anthropic, KFC and Datadog",
+        "verified": true
+      },
+      {
+        "label": "Valuation",
+        "value": "$3B in the April 2022 Series C; no newer priced round announced",
+        "verified": true
+      }
+    ],
+    "latestSignal": [
+      {
+        "headline": "Remote surpasses $300M ARR and becomes cash-flow positive",
+        "abstract": "Remote said its payroll business grew more than 300% year over year, the company surpassed $300M in ARR and it became cash-flow positive, with revenue per employee up about 50%.",
+        "publisher": "Remote",
+        "date": "2026-05-14",
+        "url": "https://remote.com/blog/remotes-modern-payroll-platform-surpasses-300-growth-fueling-ambitious-next-chapter-as-the-leading-global-employment-infrastructure"
+      },
+      {
+        "headline": "Remote opens its infrastructure to AI agents with Remote MCP",
+        "abstract": "Remote MCP gives AI agents a live, secure connection to payroll, contracts, compliance data and org structure without API keys, exports or custom integrations, alongside Remote Build for companies building on its infrastructure.",
+        "publisher": "Remote",
+        "date": "2026-05-14",
+        "url": "https://remote.com/blog/remotes-modern-payroll-platform-surpasses-300-growth-fueling-ambitious-next-chapter-as-the-leading-global-employment-infrastructure"
+      },
+      {
+        "headline": "Remote says it grew revenue 50% per employee without adding headcount",
+        "abstract": "TechCrunch reported that Remote reached $300M ARR and cash-flow positivity while growing revenue per employee by about 50%, after applying AI across the business.",
+        "publisher": "TechCrunch",
+        "date": "2026-05-27",
+        "url": "https://techcrunch.com/2026/05/27/payroll-startup-remote-says-it-grew-revenue-50-per-employee-without-adding-headcount/"
+      }
+    ],
+    "about": "Remote was founded in 2019 by Job van der Voort and Marcelo Lebre, who had worked together at GitLab and experienced the difficulty of employing people across borders firsthand. Their thesis was that the future of work would be global, but the infrastructure for hiring, paying and complying with local employment law was stuck in a country-by-country model. Remote would build the legal entities, payroll rails and compliance systems to let any company hire anyone, anywhere, through one platform.\n\nThe company launched with employer-of-record services, where Remote becomes the legal employer of a worker on behalf of a customer, and expanded into global payroll, contractor management, benefits and HR management. It grew rapidly during the pandemic as companies hired remotely, raised a $150M Series B in 2021 at a valuation above $1B, and then a $300M Series C in April 2022 at a $3B valuation led by SoftBank Vision Fund 2. Total funding is about $495M, with Accel, Sequoia, Index Ventures, General Catalyst and Redpoint among the investors.\n\nThe competitive battle with Deel shaped the category. Both companies raised heavily, expanded into every major market and competed for the same customers, often on price and speed. Remote differentiated by owning its legal entities rather than relying entirely on partners, by emphasizing compliance depth and by building integrations with HR platforms. It also invested in customer experience and transparent pricing, which matters for companies hiring their first international employee.\n\nThe 2026 results suggest the strategy is working. Remote surpassed $300M in ARR, grew payroll more than 300% year over year and became cash-flow positive. It says tens of thousands of companies use the platform, including Anthropic, KFC and Datadog, and that Workday, BambooHR and Personio have chosen Remote to power their global employment offerings. The company processes billions of dollars in payroll annually and holds regulated payment institution licences in key markets alongside its 100+ owned entities.\n\nThe current focus is infrastructure and AI. Remote MCP exposes payroll, contracts, compliance data and org structure to AI agents through a secure connection, and Remote Build supports companies that want to build their own global employment products on Remote's rails. The company is also using AI internally to grow revenue per employee, which it says rose about 50% without adding headcount. The strategic bet is that as work becomes more global and more automated, the winning position is not an HR app but the compliance and payment infrastructure underneath every employer.",
+    "fundingRounds": [
+      {
+        "date": "2020-12",
+        "roundType": "Series A",
+        "amount": "Not disclosed",
+        "leadInvestors": "Accel",
+        "valuationAtRound": "Not disclosed",
+        "sourceUrl": "https://remote.com/",
+        "roundNotes": "Early capital to build the EOR platform and expand into new countries."
+      },
+      {
+        "date": "2021-07",
+        "roundType": "Series B",
+        "amount": "$150M",
+        "leadInvestors": "Accel, Sequoia Capital, Index Ventures, General Catalyst",
+        "valuationAtRound": "More than $1B",
+        "sourceUrl": "https://remote.com/",
+        "roundNotes": "Made Remote a unicorn and funded rapid country expansion."
+      },
+      {
+        "date": "2022-04",
+        "roundType": "Series C",
+        "amount": "$300M",
+        "leadInvestors": "SoftBank Vision Fund 2",
+        "valuationAtRound": "~$3B",
+        "sourceUrl": "https://techcrunch.com/2022/04/05/remote-raises-300m-at-a-3b-valuation/",
+        "roundNotes": "One of the largest HR-tech rounds ever; funded global payroll and the competition with Deel."
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series B",
+        "valuation": "More than $1B",
+        "date": "2021-07",
+        "impliedGrowth": "Unicorn mark during the remote-work boom"
+      },
+      {
+        "round": "Series C",
+        "valuation": "~$3B",
+        "date": "2022-04",
+        "impliedGrowth": "Tripled in under a year at the peak of the HR-tech cycle"
+      },
+      {
+        "round": "Current mark",
+        "valuation": "$3B (last priced)",
+        "date": "2026-10",
+        "impliedGrowth": "No newer round; ARR and cash flow have grown but the valuation has not been reset"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Not disclosed; EOR and payroll margins depend on country mix, entity costs and pricing",
+      "ltvCac": "Not disclosed; expansion comes from adding employees and countries to existing customers",
+      "paybackPeriod": "Not disclosed",
+      "arr": "$300M as of May 2026, with payroll revenue growing more than 300% year over year",
+      "burnMultiple": "Not applicable — Remote became cash-flow positive in May 2026",
+      "revenueGrowth": "Payroll revenue grew more than 300% YoY; total ARR reached $300M; revenue per employee rose about 50%"
+    },
+    "revenueStatus": {
+      "text": "Remote is private and reports selected metrics. In May 2026 it said ARR had surpassed $300M, payroll revenue had grown more than 300% year over year and the company had become cash-flow positive. Revenue comes from employer-of-record fees (typically a markup on employment costs), global payroll processing fees, contractor management fees, benefits and HR products, and partner/platform revenue from HR suites that embed Remote's infrastructure. The company processes billions of dollars of payroll annually and holds regulated payment institution licences, but it does not disclose gross margin, net revenue retention or country-level economics.",
+      "sourced": true,
+      "source": "https://remote.com/blog/remotes-modern-payroll-platform-surpasses-300-growth-fueling-ambitious-next-chapter-as-the-leading-global-employment-infrastructure"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Job van der Voort and Marcelo Lebre",
+        "tier": "Founders",
+        "notes": "Co-founders who lead the company as CEO and CTO; founder ownership is not disclosed.",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "SoftBank Vision Fund 2",
+        "tier": "Lead growth investor",
+        "notes": "Led the $300M Series C at a $3B valuation in April 2022.",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "Accel, Sequoia Capital, Index Ventures, General Catalyst and Redpoint",
+        "tier": "Early and growth investors",
+        "notes": "Backed the Series A and B and participated in later rounds.",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "Employees",
+        "tier": "Management and employees",
+        "notes": "Fully remote team with equity compensation; liquidity through secondary transactions rather than an IPO.",
+        "ownershipEstimate": "Not disclosed"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "SoftBank Vision Fund 2",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series C (lead)"
+        ],
+        "totalEstimatedCheck": "Led the $300M Series C",
+        "fundStageFocus": "Late-stage growth",
+        "profileUrl": "https://visionfund.com/",
+        "firmDescription": "SoftBank's growth fund, which led Remote's 2022 round at a $3B valuation.",
+        "notablePortfolio": "Slack, Uber, DoorDash, Remote",
+        "investorType": "Growth equity",
+        "partnerName": "",
+        "firmWebsite": "https://visionfund.com/"
+      },
+      {
+        "firmName": "Accel",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series A (lead)",
+          "Series B"
+        ],
+        "totalEstimatedCheck": "Not disclosed",
+        "fundStageFocus": "Seed through growth",
+        "profileUrl": "https://www.accel.com/",
+        "firmDescription": "Global venture firm and early Remote backer with a strong enterprise and fintech portfolio.",
+        "notablePortfolio": "Atlassian, Slack, Spotify, CrowdStrike",
+        "investorType": "Venture capital",
+        "partnerName": "",
+        "firmWebsite": "https://www.accel.com/"
+      },
+      {
+        "firmName": "Sequoia Capital",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series B"
+        ],
+        "totalEstimatedCheck": "Not disclosed",
+        "fundStageFocus": "Seed through growth",
+        "profileUrl": "https://www.sequoiacap.com/",
+        "firmDescription": "One of Remote's Series B investors and a long-standing backer of category-defining software companies.",
+        "notablePortfolio": "Stripe, Snowflake, Figma, Remote",
+        "investorType": "Venture capital",
+        "partnerName": "",
+        "firmWebsite": "https://www.sequoiacap.com/"
+      },
+      {
+        "firmName": "Index Ventures",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series B"
+        ],
+        "totalEstimatedCheck": "Not disclosed",
+        "fundStageFocus": "Seed through growth",
+        "profileUrl": "https://www.indexventures.com/",
+        "firmDescription": "Transatlantic venture firm that backed Remote during its rapid expansion.",
+        "notablePortfolio": "Figma, Revolut, Datadog, Remote",
+        "investorType": "Venture capital",
+        "partnerName": "",
+        "firmWebsite": "https://www.indexventures.com/"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Series A (2020)",
+        "investors": [
+          {
+            "name": "Accel",
+            "role": "Lead"
+          }
+        ],
+        "roundHighlights": "Early capital to build the EOR platform and expand country coverage."
+      },
+      {
+        "round": "Series B (July 2021)",
+        "investors": [
+          {
+            "name": "Accel, Sequoia Capital, Index Ventures, General Catalyst",
+            "role": "Participants"
+          }
+        ],
+        "roundHighlights": "$150M at a valuation above $1B during the remote-work boom."
+      },
+      {
+        "round": "Series C (April 2022)",
+        "investors": [
+          {
+            "name": "SoftBank Vision Fund 2",
+            "role": "Lead"
+          }
+        ],
+        "roundHighlights": "$300M at a $3B valuation to fund global payroll and the competition with Deel."
+      }
+    ],
+    "notableAngels": [],
+    "products": [
+      {
+        "name": "Global Payroll",
+        "description": "Payroll processing and compliance for employees in 150+ countries through Remote's owned entities and partners.",
+        "category": "Payroll",
+        "deploymentStatus": "Live globally; more than 300% year-over-year growth",
+        "longDescription": "Remote's fastest-growing product. It calculates gross-to-net pay, withholds taxes, files local reports and pays employees in local currencies, using Remote's own entities where possible and partners where required. It integrates with HR and accounting systems so a company can run payroll for a distributed team from one place.",
+        "keySpecs": "150+ countries; local tax withholding and filing; multi-currency payments; 100+ owned entities",
+        "knownCustomers": [
+          "Anthropic",
+          "KFC",
+          "Datadog"
+        ],
+        "differentiators": "Owned legal entities and payment licences rather than a pure partner network, which improves control and compliance",
+        "plainEnglishExplanation": "It pays employees in many countries correctly, including local taxes and paperwork."
+      },
+      {
+        "name": "Employer of Record (EOR)",
+        "description": "Remote becomes the legal employer so a company can hire in a country without opening an entity.",
+        "category": "EOR",
+        "deploymentStatus": "Live in 150+ countries",
+        "longDescription": "The original Remote product. Remote employs the worker locally, handles the employment contract, benefits, payroll, taxes and compliance, and the customer manages the day-to-day work. It is the fastest way for a company to hire its first employee in a new country, and it remains a large part of Remote's revenue.",
+        "keySpecs": "150+ countries; local employment contracts; benefits; payroll and compliance; no local entity required",
+        "knownCustomers": [
+          "Tens of thousands of companies"
+        ],
+        "differentiators": "Owned entities and in-house compliance teams in major markets",
+        "plainEnglishExplanation": "It lets a company hire someone abroad without setting up a legal entity there."
+      },
+      {
+        "name": "Contractor Management",
+        "description": "Contractor onboarding, contracts, invoicing and payments across borders.",
+        "category": "Contractor management",
+        "deploymentStatus": "Live",
+        "longDescription": "Remote handles contractor agreements, tax forms, compliance checks and payments in local currencies, giving companies a compliant way to work with freelancers and independent contractors globally. It is a lower-cost entry point than EOR and often leads to payroll or EOR expansion.",
+        "keySpecs": "Global contractor contracts; compliance checks; multi-currency payments; invoicing",
+        "knownCustomers": [
+          "Companies hiring global contractors"
+        ],
+        "differentiators": "Integrated with payroll and EOR so companies can convert contractors to employees as they grow",
+        "plainEnglishExplanation": "It pays freelancers around the world and keeps the paperwork compliant."
+      },
+      {
+        "name": "Remote MCP",
+        "description": "A secure connection that gives AI agents access to payroll, contracts, compliance data and org structure.",
+        "category": "AI infrastructure",
+        "deploymentStatus": "Launched May 2026",
+        "longDescription": "Remote MCP lets AI agents query and act on Remote's employment infrastructure without API keys, exports or custom integrations. It is part of a strategy to make Remote the infrastructure layer for AI-powered HR and finance tools, not just a destination app for human HR teams.",
+        "keySpecs": "Secure agent connection; payroll and compliance data; org structure; no API keys required",
+        "knownCustomers": [
+          "AI agent developers and HR platforms"
+        ],
+        "differentiators": "First-party access to employment data and actions through a standard agent protocol",
+        "plainEnglishExplanation": "It lets AI assistants answer payroll questions and take HR actions using real company data."
+      },
+      {
+        "name": "Remote Build",
+        "description": "Customized support for companies building global employment products on Remote's infrastructure.",
+        "category": "Platform services",
+        "deploymentStatus": "Launched May 2026",
+        "longDescription": "Remote Build provides architecture and implementation support for companies that want to embed Remote's payroll, EOR and compliance capabilities into their own products. It targets HR platforms, fintechs and software companies that want to offer global employment without building the underlying entities and licences.",
+        "keySpecs": "API access; architecture support; implementation services; white-label capabilities",
+        "knownCustomers": [
+          "Workday, BambooHR and Personio partnerships"
+        ],
+        "differentiators": "Turns Remote from a competitor into infrastructure for the broader HR ecosystem",
+        "plainEnglishExplanation": "It helps other software companies offer global payroll using Remote behind the scenes."
+      }
+    ],
+    "platforms": [
+      {
+        "name": "Global employment infrastructure",
+        "description": "Owned legal entities, payment licences and compliance operations across 150+ countries.",
+        "howItWorks": "Remote establishes or acquires local entities, registers as an employer and payment provider where required, and runs payroll, benefits and compliance through those entities. For countries where it does not own an entity, it uses vetted partners. This infrastructure lets customers hire and pay people without building local operations themselves.",
+        "productsItPowers": [
+          "Global Payroll",
+          "Employer of Record",
+          "Contractor Management"
+        ]
+      },
+      {
+        "name": "Partner and agent platform",
+        "description": "APIs, Remote MCP and Remote Build that let HR platforms and AI agents use Remote's infrastructure.",
+        "howItWorks": "Remote exposes its payroll, contract, compliance and org data through APIs and an MCP server, so partners can embed global employment into their products and agents can answer questions or take actions securely. Remote Build adds implementation support for larger partners.",
+        "productsItPowers": [
+          "Workday, BambooHR and Personio integrations",
+          "Remote MCP",
+          "Remote Build"
+        ]
+      }
+    ],
+    "pricingModel": "Remote charges per-employee fees for payroll and contractor management, and a markup on employment costs for EOR, where it becomes the legal employer and carries benefits, taxes and compliance. Enterprise customers negotiate volume pricing and custom country coverage. The model is recurring and expands as customers add employees and countries, which gives Remote strong net revenue retention when customers grow. Partner and platform revenue is negotiated separately.",
+    "integrationEcosystem": [
+      {
+        "name": "Workday",
+        "description": "HR platform that uses Remote to power global employment offerings for its customers.",
+        "integrationType": "Platform partnership"
+      },
+      {
+        "name": "BambooHR",
+        "description": "HR platform partnering with Remote so customers can hire and pay international contractors without leaving BambooHR.",
+        "integrationType": "Platform partnership"
+      },
+      {
+        "name": "Personio",
+        "description": "European HR platform that has chosen Remote for global employment infrastructure.",
+        "integrationType": "Platform partnership"
+      },
+      {
+        "name": "Anthropic, KFC and Datadog",
+        "description": "Customers using Remote's payroll, EOR and contractor products.",
+        "integrationType": "Customer"
+      },
+      {
+        "name": "Local payroll and benefits partners",
+        "description": "Partners that provide coverage in countries where Remote does not own an entity.",
+        "integrationType": "Local partnership"
+      }
+    ],
+    "techStack": [
+      {
+        "category": "Payroll engine",
+        "technologies": [
+          "Gross-to-net calculations",
+          "Local tax withholding and filing",
+          "Multi-currency payments",
+          "Payroll compliance rules by country"
+        ],
+        "plainEnglishExplanation": "The engine has to calculate pay correctly under hundreds of local tax and labor rules."
+      },
+      {
+        "category": "Employment compliance",
+        "technologies": [
+          "Local employment contracts",
+          "Benefits administration",
+          "Immigration and right-to-work checks",
+          "Regulatory reporting"
+        ],
+        "plainEnglishExplanation": "Remote has to make every hire legally compliant in the country where the person works."
+      },
+      {
+        "category": "Platform and APIs",
+        "technologies": [
+          "REST APIs",
+          "Remote MCP server",
+          "Webhooks and data sync",
+          "SSO and permissions"
+        ],
+        "plainEnglishExplanation": "Other software and AI agents connect to Remote through APIs rather than rebuilding global payroll."
+      },
+      {
+        "category": "AI operations",
+        "technologies": [
+          "AI agents for support and operations",
+          "Document processing",
+          "Workflow automation",
+          "Revenue per employee analytics"
+        ],
+        "plainEnglishExplanation": "Remote uses AI internally to handle more customers without adding headcount."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Owned global employment network",
+        "description": "100+ legal entities, payment licences and compliance operations across 150+ countries.",
+        "category": "Employment infrastructure",
+        "keySpecs": "100+ entities; regulated payment institutions; billions in payroll processed",
+        "differentiators": "Control over compliance and payments rather than relying entirely on third-party partners",
+        "plainEnglishExplanation": "Remote has built its own legal and payments footprint in dozens of countries, which is expensive and slow to copy."
+      },
+      {
+        "name": "Global payroll engine",
+        "description": "A multi-country payroll system that handles local taxes, benefits and payments.",
+        "category": "Payroll technology",
+        "keySpecs": "150+ countries; multi-currency; local filing; gross-to-net",
+        "differentiators": "Depth of country coverage and integration with HR platforms",
+        "plainEnglishExplanation": "It runs payroll for a global team without the company needing local payroll providers."
+      },
+      {
+        "name": "Remote MCP",
+        "description": "A secure agent interface to payroll, contracts, compliance and org data.",
+        "category": "AI infrastructure",
+        "keySpecs": "No API keys; live data; agent actions; org structure",
+        "differentiators": "First-party employment data exposed to AI agents through a standard protocol",
+        "plainEnglishExplanation": "It lets AI assistants work with real payroll and HR data safely."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Owned legal entity network and payment licences",
+        "Global payroll and EOR platform",
+        "Remote MCP and API infrastructure",
+        "Partner integrations with Workday, BambooHR and Personio"
+      ],
+      "keyClaims": [
+        "$300M ARR and cash-flow positive in May 2026",
+        "Payroll revenue grew more than 300% year over year",
+        "100+ owned legal entities and 150+ countries",
+        "Tens of thousands of customers, including Anthropic, KFC and Datadog"
+      ],
+      "plainLanguageSummary": "Remote's moat is operational: legal entities, payment licences, local compliance knowledge and payroll integrations in more than 100 countries. That infrastructure is expensive to build and hard to keep current, and it becomes more valuable as customers add countries. The risk is that a larger competitor with deeper pockets can subsidize its way to similar coverage, or that HR suites build more of the stack themselves."
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Remote MCP exposing payroll and compliance data to AI agents",
+        "Owned-entity model combined with regulated payment institutions",
+        "Global payroll engine integrated with major HR platforms"
+      ],
+      "commerciallyPositioned": [
+        "$300M ARR and cash-flow positive, a rare combination in HR tech",
+        "Tens of thousands of customers including Anthropic, KFC and Datadog",
+        "Partnerships with Workday, BambooHR and Personio make Remote infrastructure for the HR ecosystem"
+      ],
+      "summarySentence": "Remote differentiates by owning the legal entities and payment rails behind global employment, then opening that infrastructure to HR platforms and AI agents so other companies can hire and pay anyone, anywhere."
+    },
+    "marketSize": {
+      "tam": "Global payroll, EOR, contractor management and HR software — tens of billions of dollars of annual spend across millions of employers",
+      "sam": "Companies with distributed or international workforces, especially technology, professional services and consumer brands hiring in multiple countries",
+      "som": "Remote's current footprint: $300M ARR, tens of thousands of customers and 150+ countries",
+      "marketGrowthRate": "Global employment and payroll outsourcing grows in the high single digits to low double digits, with EOR and contractor management growing faster as remote work persists"
+    },
+    "marketDrivers": [
+      {
+        "driver": "Permanent shift to distributed and global hiring",
+        "impact": "Expands the number of companies that need to employ people outside their home country"
+      },
+      {
+        "driver": "Compliance complexity across jurisdictions",
+        "impact": "Makes outsourced EOR and payroll more attractive than building local entities"
+      },
+      {
+        "driver": "HR platforms embedding global employment",
+        "impact": "Creates a partner channel for Remote's infrastructure"
+      },
+      {
+        "driver": "AI agents taking over HR and payroll workflows",
+        "impact": "Creates demand for secure, first-party access to employment data through protocols like MCP"
+      },
+      {
+        "driver": "Cost pressure on HR teams",
+        "impact": "Favors providers that can consolidate payroll, EOR and contractor management"
+      }
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Deel",
+        "type": "direct",
+        "funding": "Private; valued at $17B+ in recent rounds",
+        "headcount": "Thousands",
+        "keyDifferentiator": "Broad global employment platform with aggressive expansion, acquisitions and a large customer base",
+        "moatSummary": "Scale, capital and brand",
+        "plainLanguageMoat": "Deel is the biggest direct competitor and can outspend Remote on growth and acquisitions."
+      },
+      {
+        "name": "Papaya Global",
+        "type": "direct",
+        "funding": "Private; valued at $3.7B in 2021",
+        "headcount": "Hundreds",
+        "keyDifferentiator": "Global payroll and workforce management with a strong enterprise focus",
+        "moatSummary": "Enterprise payroll and compliance",
+        "plainLanguageMoat": "Papaya competes for large enterprise payroll deals with a similar global coverage model."
+      },
+      {
+        "name": "Velocity Global",
+        "type": "direct",
+        "funding": "Private; raised hundreds of millions",
+        "headcount": "Hundreds",
+        "keyDifferentiator": "EOR and global employment with a strong services layer",
+        "moatSummary": "Enterprise service and compliance",
+        "plainLanguageMoat": "Velocity Global targets companies that want hands-on support in complex markets."
+      },
+      {
+        "name": "Oyster HR",
+        "type": "direct",
+        "funding": "Private; venture-backed",
+        "headcount": "Hundreds",
+        "keyDifferentiator": "Distributed-work EOR with a focus on smaller companies",
+        "moatSummary": "SMB-focused global employment",
+        "plainLanguageMoat": "Oyster competes for smaller customers that want a simple EOR without enterprise complexity."
+      },
+      {
+        "name": "Rippling and Gusto",
+        "type": "indirect",
+        "funding": "Private (Rippling) and private (Gusto)",
+        "headcount": "Thousands",
+        "keyDifferentiator": "Domestic HR, payroll and IT platforms expanding into global employment",
+        "moatSummary": "Existing HR/payroll customer base",
+        "plainLanguageMoat": "These platforms can bundle global employment into an HR system companies already use."
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Competition from Deel",
+        "description": "Deel is larger, better capitalized and aggressively expanding into the same products and geographies, and it can use acquisitions and pricing to win deals.",
+        "mitigation": "Owned-entity model, compliance depth, HR-platform partnerships and cash-flow positivity",
+        "severity": "High",
+        "confidence": "High",
+        "plainLanguageSummary": "Its biggest rival has more money and scale."
+      },
+      {
+        "category": "Regulatory and compliance risk",
+        "description": "Remote operates employment and payment entities in more than 100 jurisdictions; a compliance failure, tax dispute or licence issue could damage trust and require remediation.",
+        "mitigation": "Local compliance teams, regulated payment institutions and conservative onboarding",
+        "severity": "High",
+        "confidence": "High",
+        "plainLanguageSummary": "One compliance mistake in one country can become a global trust problem."
+      },
+      {
+        "category": "Margin pressure",
+        "description": "EOR and payroll are operationally intensive, and competition can compress markups; cash-flow positivity could reverse if growth slows or country costs rise.",
+        "mitigation": "Mix shift toward payroll and platform revenue, AI-driven efficiency and scale",
+        "severity": "Medium",
+        "confidence": "High",
+        "plainLanguageSummary": "Global employment is a low-margin, high-touch business if you do it properly."
+      },
+      {
+        "category": "Valuation mark",
+        "description": "The $3B valuation dates from 2022 and has not been re-priced; a down round or flat secondary would reset expectations.",
+        "mitigation": "ARR growth, cash generation and private liquidity events",
+        "severity": "Medium",
+        "confidence": "Medium",
+        "plainLanguageSummary": "The valuation is four years old and the market has changed."
+      },
+      {
+        "category": "AI disruption",
+        "description": "AI agents could automate much of the HR and payroll workflow, shifting value to platforms that own the data and the compliance layer.",
+        "mitigation": "Remote MCP, Remote Build and first-party data access",
+        "severity": "Medium",
+        "confidence": "Medium",
+        "plainLanguageSummary": "AI could make the software layer cheaper, which is why Remote is opening its infrastructure to agents."
+      },
+      {
+        "category": "Customer concentration",
+        "description": "Large enterprise customers may account for a meaningful share of revenue, and losing one would hurt growth.",
+        "mitigation": "Tens of thousands of customers and expansion into SMB and mid-market",
+        "severity": "Low",
+        "confidence": "Medium",
+        "plainLanguageSummary": "A few big customers matter, but the base is broad."
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "Local employment, labor and payroll tax laws in 150+ countries",
+        "Payment services and e-money regulations in key markets",
+        "GDPR and international data transfer rules",
+        "Anti-money laundering and sanctions requirements",
+        "Immigration and right-to-work rules",
+        "EU AI Act obligations for AI-assisted employment tools"
+      ],
+      "oversightBodies": [
+        "Local labor and tax authorities",
+        "Financial regulators in payment-licence markets",
+        "Data protection authorities",
+        "Immigration authorities"
+      ],
+      "pendingLegislation": [
+        "EU AI Act rules for employment-related AI",
+        "Cross-border data transfer frameworks",
+        "Changes to contractor classification rules in various countries"
+      ],
+      "notes": "Remote's regulatory exposure is the mirror image of its moat: every country adds employment, tax and payment rules that must be maintained. Its owned entities and payment licences bring direct supervision in key markets, while partner countries add third-party risk. Employment classification is a particular vulnerability: misclassifying a contractor or employee can create tax and penalties, and rules differ by country and are changing. AI features add a further layer of transparency and non-discrimination obligations if used in hiring or employment decisions.",
+      "overallRisk": "Medium"
+    },
+    "leadership": [
+      {
+        "name": "Job van der Voort",
+        "title": "Co-founder and Chief Executive Officer",
+        "initials": "JV",
+        "background": "Former VP of Product at GitLab, where he experienced the challenges of global employment firsthand. Co-founded Remote in 2019 and leads strategy, culture and the company's AI-infrastructure push.",
+        "linkedInUrl": "https://www.linkedin.com/in/jobvandervoort",
+        "tenure": "2019 - present"
+      },
+      {
+        "name": "Marcelo Lebre",
+        "title": "Co-founder and Chief Technology Officer",
+        "initials": "ML",
+        "background": "Former GitLab engineering leader and co-founder of Remote; leads the payroll platform, integrations and infrastructure that power global employment.",
+        "linkedInUrl": "",
+        "tenure": "2019 - present"
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Job van der Voort",
+        "title": "Co-founder and Chief Executive Officer",
+        "affiliation": "Remote",
+        "isInvestorSeat": false,
+        "tenure": "2019 - present"
+      },
+      {
+        "name": "Marcelo Lebre",
+        "title": "Co-founder and Chief Technology Officer",
+        "affiliation": "Remote",
+        "isInvestorSeat": false,
+        "tenure": "2019 - present"
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering and product",
+        "percentage": "~35%",
+        "headcount": "Estimate"
+      },
+      {
+        "function": "Operations, payroll and compliance",
+        "percentage": "~30%",
+        "headcount": "Estimate"
+      },
+      {
+        "function": "Sales, partnerships and customer success",
+        "percentage": "~20%",
+        "headcount": "Estimate"
+      },
+      {
+        "function": "Finance, people, legal and G&A",
+        "percentage": "~15%",
+        "headcount": "Estimate"
+      }
+    ],
+    "gtmMotion": "Product-led and partnership-led growth. Remote acquires customers through self-serve sign-up, content and referrals, then expands through payroll and EOR as companies hire in more countries. HR platforms such as Workday, BambooHR and Personio distribute Remote's infrastructure to their own customers, which is a high-leverage channel. Enterprise sales handles large global employers, while the company uses transparent pricing and fast onboarding to win smaller companies. The Remote MCP and Remote Build launches extend the model to AI agents and software builders.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Technology companies hiring globally",
+        "tags": [
+          "Remote-first",
+          "Engineering talent",
+          "Multi-country"
+        ],
+        "segmentSize": "Core customer base, including Anthropic and Datadog"
+      },
+      {
+        "segment": "Mid-market and enterprise employers",
+        "tags": [
+          "Global payroll",
+          "Compliance",
+          "HR integration"
+        ],
+        "segmentSize": "Largest revenue per customer"
+      },
+      {
+        "segment": "Small businesses hiring their first international employee",
+        "tags": [
+          "EOR",
+          "Fast onboarding",
+          "Low commitment"
+        ],
+        "segmentSize": "High-volume entry segment"
+      },
+      {
+        "segment": "HR platforms and AI agent developers",
+        "tags": [
+          "Infrastructure",
+          "APIs",
+          "Remote MCP"
+        ],
+        "segmentSize": "Emerging partner channel"
+      }
+    ],
+    "distributionChannels": [
+      {
+        "channel": "Self-serve and inside sales",
+        "efficiency": "Primary acquisition for SMBs and first-time global hirers"
+      },
+      {
+        "channel": "HR platform partnerships",
+        "efficiency": "Embeds Remote in Workday, BambooHR and Personio workflows"
+      },
+      {
+        "channel": "Enterprise sales",
+        "efficiency": "High-value global payroll and EOR contracts"
+      },
+      {
+        "channel": "AI/agent infrastructure",
+        "efficiency": "Early channel for Remote MCP and Remote Build"
+      }
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Days for self-serve EOR; weeks to months for enterprise payroll",
+      "dealSizeRange": "From per-employee EOR fees to multi-million-dollar global payroll contracts",
+      "winRate": "Not disclosed"
+    },
+    "knownCustomers": [
+      {
+        "name": "Anthropic",
+        "description": "Uses Remote for global payroll, EOR and contractor management as it hires internationally.",
+        "isPublic": true,
+        "useCase": "Global employment"
+      },
+      {
+        "name": "KFC",
+        "description": "Global consumer brand using Remote to employ and pay staff across markets.",
+        "isPublic": true,
+        "useCase": "Global payroll"
+      },
+      {
+        "name": "Datadog",
+        "description": "Technology company using Remote for international employment and payroll.",
+        "isPublic": true,
+        "useCase": "Global employment"
+      },
+      {
+        "name": "Workday, BambooHR and Personio",
+        "description": "HR platforms that use Remote to power their own global employment offerings.",
+        "isPublic": true,
+        "useCase": "Infrastructure partnership"
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Workday",
+        "type": "Platform partnership",
+        "description": "Uses Remote's infrastructure for global employment offerings.",
+        "maturity": "Live"
+      },
+      {
+        "partner": "BambooHR",
+        "type": "Platform partnership",
+        "description": "Lets BambooHR customers hire and pay international contractors without leaving the platform.",
+        "maturity": "Live"
+      },
+      {
+        "partner": "Personio",
+        "type": "Platform partnership",
+        "description": "European HR platform using Remote for global employment infrastructure.",
+        "maturity": "Live"
+      },
+      {
+        "partner": "Local payroll and benefits providers",
+        "type": "Local partnership",
+        "description": "Coverage in countries where Remote does not own an entity.",
+        "maturity": "Active"
+      },
+      {
+        "partner": "Regulated payment institutions",
+        "type": "Financial infrastructure",
+        "description": "Payment licences and rails that support payroll in key markets.",
+        "maturity": "Active"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2019",
+        "event": "Remote founded",
+        "description": "Job van der Voort and Marcelo Lebre start Remote to make global hiring and payroll simpler.",
+        "category": "Founding",
+        "sourceUrl": "https://remote.com/",
+        "impact": "Establishes the owned-entity global employment model."
+      },
+      {
+        "date": "2020",
+        "event": "Series A led by Accel",
+        "description": "Early capital to build the EOR platform and expand country coverage during the remote-work boom.",
+        "category": "Funding",
+        "sourceUrl": "https://remote.com/",
+        "impact": "Funds the first phase of global expansion."
+      },
+      {
+        "date": "2021-07",
+        "event": "$150M Series B at a $1B+ valuation",
+        "description": "Accel, Sequoia, Index and General Catalyst back Remote as it scales globally.",
+        "category": "Funding",
+        "sourceUrl": "https://remote.com/",
+        "impact": "Makes Remote a unicorn."
+      },
+      {
+        "date": "2022-04",
+        "event": "$300M Series C at a $3B valuation",
+        "description": "SoftBank Vision Fund 2 leads the round to fund global payroll and the competition with Deel.",
+        "category": "Funding",
+        "sourceUrl": "https://techcrunch.com/2022/04/05/remote-raises-300m-at-a-3b-valuation/",
+        "impact": "Cements Remote as a category leader."
+      },
+      {
+        "date": "2026-05-14",
+        "event": "$300M ARR and cash-flow positive",
+        "description": "Remote says payroll grew more than 300% YoY, ARR passed $300M and the company became cash-flow positive, with revenue per employee up about 50%.",
+        "category": "Financial",
+        "sourceUrl": "https://remote.com/blog/remotes-modern-payroll-platform-surpasses-300-growth-fueling-ambitious-next-chapter-as-the-leading-global-employment-infrastructure",
+        "impact": "Demonstrates operating leverage after years of investment."
+      },
+      {
+        "date": "2026-05-14",
+        "event": "Remote MCP and Remote Build launch",
+        "description": "Remote opens its infrastructure to AI agents and companies building global employment products.",
+        "category": "Product",
+        "sourceUrl": "https://remote.com/blog/remotes-modern-payroll-platform-surpasses-300-growth-fueling-ambitious-next-chapter-as-the-leading-global-employment-infrastructure",
+        "impact": "Positions Remote as infrastructure for the AI era."
+      }
+    ],
+    "news": [
+      {
+        "headline": "Remote surpasses $300M ARR and becomes cash-flow positive",
+        "source": "Remote",
+        "date": "2026-05-14",
+        "summary": "Payroll revenue grew more than 300% year over year, ARR passed $300M and Remote became cash-flow positive, with customers including Anthropic, KFC and Datadog.",
+        "url": "https://remote.com/blog/remotes-modern-payroll-platform-surpasses-300-growth-fueling-ambitious-next-chapter-as-the-leading-global-employment-infrastructure",
+        "categories": [
+          "Financial",
+          "Company"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      },
+      {
+        "headline": "Remote opens its infrastructure to AI agents with Remote MCP",
+        "source": "Remote",
+        "date": "2026-05-14",
+        "summary": "Remote MCP gives AI agents secure access to payroll, contracts, compliance data and org structure, alongside Remote Build for companies embedding its infrastructure.",
+        "url": "https://remote.com/blog/remotes-modern-payroll-platform-surpasses-300-growth-fueling-ambitious-next-chapter-as-the-leading-global-employment-infrastructure",
+        "categories": [
+          "Product",
+          "AI"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      },
+      {
+        "headline": "Payroll startup Remote says it grew revenue 50% per employee without adding headcount",
+        "source": "TechCrunch",
+        "date": "2026-05-27",
+        "summary": "Remote reached $300M ARR and cash-flow positivity while growing revenue per employee by about 50%, after applying AI across the business.",
+        "url": "https://techcrunch.com/2026/05/27/payroll-startup-remote-says-it-grew-revenue-50-per-employee-without-adding-headcount/",
+        "categories": [
+          "Financial",
+          "AI"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      }
+    ],
+    "sources": [
+      {
+        "claim": "Remote surpassed $300M in ARR, grew payroll revenue more than 300% year over year and became cash-flow positive in May 2026",
+        "sourceName": "Remote",
+        "url": "https://remote.com/blog/remotes-modern-payroll-platform-surpasses-300-growth-fueling-ambitious-next-chapter-as-the-leading-global-employment-infrastructure",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Remote has 100+ owned legal entities, regulated payment institutions and processes billions in payroll annually",
+        "sourceName": "Remote",
+        "url": "https://remote.com/blog/remotes-modern-payroll-platform-surpasses-300-growth-fueling-ambitious-next-chapter-as-the-leading-global-employment-infrastructure",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Remote customers include Anthropic, KFC and Datadog, and partners include Workday, BambooHR and Personio",
+        "sourceName": "Remote",
+        "url": "https://remote.com/blog/remotes-modern-payroll-platform-surpasses-300-growth-fueling-ambitious-next-chapter-as-the-leading-global-employment-infrastructure",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Remote raised $300M at a $3B valuation in April 2022, led by SoftBank Vision Fund 2",
+        "sourceName": "TechCrunch",
+        "url": "https://techcrunch.com/2022/04/05/remote-raises-300m-at-a-3b-valuation/",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Remote grew revenue per employee by about 50% without adding headcount",
+        "sourceName": "TechCrunch",
+        "url": "https://techcrunch.com/2026/05/27/payroll-startup-remote-says-it-grew-revenue-50-per-employee-without-adding-headcount/",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      }
+    ],
+    "jobs": "https://remote.com/careers"
+  }
+}

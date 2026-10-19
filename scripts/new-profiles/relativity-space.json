@@ -1,0 +1,996 @@
+{
+  "id": "relativity-space",
+  "name": "Relativity Space",
+  "industry": "Aerospace / Launch Services",
+  "schemaVersion": 1,
+  "tagline": "Reusable rockets built to make access to orbit routine",
+  "elevatorPitch": "Relativity Space is building Terran R, a two-stage, reusable rocket designed for the satellite-constellation era. Founded in 2015 by Tim Ellis and Jordan Noone, the company began by 3D-printing almost an entire rocket, flew Terran 1 in 2023 and then retired it to concentrate on a larger vehicle that can compete with Falcon 9. Terran R is 284 feet tall, lifts 23,500 kg to low Earth orbit with a downrange landing, and is powered by 13 methane-fueled Aeon R engines. It is scheduled to launch for the first time in late 2026 from Launch Complex 16 at Cape Canaveral. Relativity has raised about $1.3B, was valued at $4.2B in 2021, and has secured more than $3B in launch service agreements with commercial, government and telecom customers, including NASA, SES and Intelsat.",
+  "logoEmoji": "🚀",
+  "websiteUrl": "https://www.relativityspace.com",
+  "foundedYear": "2015",
+  "location": "Long Beach, CA, United States",
+  "founders": [
+    "Tim Ellis",
+    "Jordan Noone"
+  ],
+  "lastUpdated": "2026-10-17T00:00:00.000Z",
+  "profileQuality": 1,
+  "profile": {
+    "header": {
+      "logo": "🚀",
+      "name": "Relativity Space",
+      "tagline": "Reusable rockets built to make access to orbit routine",
+      "foundedYear": "2015",
+      "hq": "Long Beach, CA, United States",
+      "employeeCount": "1,001-5,000 (LinkedIn range); roughly 1,000-1,500 based on public reporting (estimate)",
+      "website": "https://www.relativityspace.com",
+      "stage": "Private; valued at $4.2B in the 2021 Series E; roughly $1.3B raised; first Terran R launch targeted for late 2026"
+    },
+    "theTake": "Relativity Space is one of the few venture-backed companies attempting to compete directly with SpaceX in medium-lift launch, and it has taken a deliberately difficult path to get there. Its original pitch was radical: 3D-print almost an entire rocket with a giant robotic printer called Stargate, which would let it iterate on design faster and with far fewer parts than traditional aerospace manufacturing. Terran 1 flew in March 2023 and proved the printed structure and cryogenic systems could survive launch, but its second stage failed before orbit and the company concluded that a small rocket could not win commercially against Falcon 9 rideshare pricing. Relativity retired Terran 1 and redirected everything to Terran R, a reusable medium-lift vehicle that is much closer to the actual demand curve.\n\nTerran R is a serious machine. It is 284 feet tall, 17.7 feet in diameter, produces 3.5 million pounds of liftoff thrust from 13 LOX-methane Aeon R engines, and carries 23,500 kg to LEO with a downrange landing or 33,500 kg in an expendable configuration. That puts it in Falcon 9's class and gives it enough capacity for the large constellation deployments that dominate launch demand. The first stage is designed to be reusable, and the company has qualified the Aeon R engine in 14 months, completed stage-one structural qualification and tested at NASA Stennis ahead of a first launch planned for late 2026 from Launch Complex 16 at Cape Canaveral.\n\nThe commercial story has improved alongside the hardware. Relativity says it has more than $3B in launch service agreements across government, commercial and telecom customers. Intelsat signed a multi-launch deal in 2023, SES expanded its multi-launch agreement in November 2025, and in September 2026 NASA added Terran R to its Launch Services II contract through the on-ramp provision, making it eligible for future NASA science and human-spaceflight missions. That backlog matters because launch is a capital-intensive business where customers commit years before a vehicle flies, and a $3B book is evidence that satellite operators want a second or third provider besides SpaceX.\n\nThe risks are obvious and severe. Relativity has not yet launched Terran R, and first launches of new rockets frequently fail; a catastrophic failure could delay the program by years and consume the capital it has left. The company raised about $1.3B, with the last priced round in 2021 at $4.2B, and has not announced a new primary round since, so it is dependent on existing cash, customer prepayments and the willingness of investors to fund a first-launch campaign. SpaceX's Falcon 9 has enormous cadence and pricing power, Rocket Lab's Neutron and Blue Origin's New Glenn are also entering the same market, and launch demand could consolidate around fewer providers. The bull case is that Terran R reaches orbit, proves reusability and becomes the credible non-SpaceX option for constellations and governments; the bear case is that the window closes before Relativity gets there.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "2015 in Long Beach, California by Tim Ellis and Jordan Noone",
+        "verified": true
+      },
+      {
+        "label": "Vehicle",
+        "value": "Terran R: 284 ft tall, 23,500 kg to LEO with downrange landing, 13 Aeon R engines",
+        "verified": true
+      },
+      {
+        "label": "First launch",
+        "value": "Targeted for late 2026 from Launch Complex 16 at Cape Canaveral",
+        "verified": true
+      },
+      {
+        "label": "Backlog",
+        "value": "More than $3B in launch service agreements, including NASA, SES and Intelsat",
+        "verified": true
+      },
+      {
+        "label": "Funding",
+        "value": "Roughly $1.3B raised; $650M Series E in 2021 at a $4.2B valuation",
+        "verified": true
+      },
+      {
+        "label": "Manufacturing",
+        "value": "Large-scale additive manufacturing and aluminum alloys at its Long Beach factory",
+        "verified": true
+      }
+    ],
+    "latestSignal": [
+      {
+        "headline": "NASA adds Terran R to Launch Services II contract",
+        "abstract": "NASA awarded Relativity Space an NLS II contract through the on-ramp provision, making Terran R available for future agency missions through a contract with an ordering period to June 2030 and performance through December 2032.",
+        "publisher": "NASA",
+        "date": "2026-09-09",
+        "url": "https://www.nasa.gov/news-release/nasa-adds-relativity-spaces-terran-r-to-launch-services-contract/"
+      },
+      {
+        "headline": "Terran R completes stage-one structural qualification",
+        "abstract": "Relativity's July 2026 program update said the stage-one structural qualification campaign was complete and stage-two work was progressing at NASA Stennis, as the company moved toward first flight.",
+        "publisher": "Relativity Space",
+        "date": "2026-07-31",
+        "url": "https://www.relativityspace.com/terran-r"
+      },
+      {
+        "headline": "SES expands multi-launch agreement for Terran R",
+        "abstract": "SES and Relativity expanded their multi-launch agreement, adding to a backlog that Relativity says exceeds $3B across government, commercial and telecom customers.",
+        "publisher": "Relativity Space",
+        "date": "2025-11-06",
+        "url": "https://www.relativityspace.com/press-release/2025/11/6/ses-relativity-space-expand-multi-launch-agreement-for-terran-rnbsp"
+      }
+    ],
+    "about": "Relativity Space was founded in 2015 in Long Beach, California by Tim Ellis, a former Blue Origin engineer, and Jordan Noone, a former SpaceX intern. Their thesis was that aerospace manufacturing was too slow and too dependent on bespoke tooling, and that large-scale additive manufacturing could collapse the part count and iteration time of a rocket. The company built Stargate, a robotic 3D-printing system that produced most of Terran 1, a 110-foot rocket with a 3D-printed structure and Aeon 1 engines. Terran 1 launched on 23 March 2023 from Cape Canaveral; it cleared the pad, passed max-Q and proved the printed airframe and cryogenic systems, but its second stage failed before reaching orbit.\n\nRather than iterate on a small rocket, Relativity made a strategic pivot. Small launch was being squeezed by SpaceX rideshare pricing, and the growth in demand was in medium-lift vehicles for satellite constellations. The company retired Terran 1 and redirected its engineering, factory and capital toward Terran R, a reusable rocket with roughly 20 times the payload capacity. The Long Beach factory, one of the largest aerospace manufacturing spaces in the country, was reoriented around Terran R, and the company developed the Aeon R engine, a LOX-methane engine producing 269,000 pounds of sea-level thrust, along with the Aeon V vacuum engine for the second stage.\n\nTerran R is designed around operability and cost. It uses high-strength aluminum alloys rather than an entirely printed structure, a pragmatic shift from the original pitch that reflects the realities of building a reusable vehicle at scale. The first stage carries 13 Aeon R engines producing 3.5 million pounds of thrust; the second stage uses one Aeon V engine producing 323,000 pounds of vacuum thrust. With a downrange landing, Terran R can deliver 23,500 kg to LEO or 5,500 kg to GTO, and in an expendable configuration it can lift 33,500 kg to LEO. The vehicle is 284 feet tall with a 17.7-foot diameter and a 5.4-meter payload fairing, sized for both constellation batches and single large satellites.\n\nThe customer base has been built before the rocket has flown. Relativity announced a multi-launch agreement with Intelsat in October 2023, when it said its Terran R backlog totaled $1.8B across nine customers. SES expanded its multi-launch agreement in November 2025, and NASA added Terran R to its NLS II contract in September 2026, which makes the vehicle eligible for future NASA missions and validates it for government buyers. The company now says it has more than $3B in launch service agreements across government, commercial and blue-chip telecom customers. It plans to launch from Launch Complex 16 at Cape Canaveral Space Force Station, a historic pad that supported Gemini and Apollo-era work and was rebuilt for commercial launch.\n\nRelativity's financing reflects the capital intensity of launch. It raised a $140M Series C in 2019 led by Bond and Tribe Capital, a $500M Series D in 2020, and a $650M Series E in June 2021 at a $4.2B valuation, bringing total funding to about $1.3B. Investors include Fidelity, Baillie Gifford, Coatue, Tiger Global, General Catalyst, Playground Global, Tribe Capital, Bond, Social Capital and Eric Schmidt's Hillspire. The company has not announced a new primary round since 2021, and its valuation has been marked down by some public-market investors during the space-tech reset, so the first Terran R launch is also a financing event: success would reopen access to capital on better terms, while failure would make the next raise much harder.",
+    "fundingRounds": [
+      {
+        "date": "2019-10",
+        "roundType": "Series C",
+        "amount": "$140M",
+        "leadInvestors": "Bond, Tribe Capital",
+        "valuationAtRound": "Not disclosed",
+        "sourceUrl": "https://www.relativityspace.com/press-release/2019/10/1/relativity-space-closes-140-million-series-c-funding-round-led-by-bond-and-tribe-capital",
+        "roundNotes": "Funded the completion of Terran 1 and the first Stargate manufacturing line."
+      },
+      {
+        "date": "2020-11",
+        "roundType": "Series D",
+        "amount": "$500M",
+        "leadInvestors": "Tiger Global, Fidelity, Baillie Gifford, Coatue",
+        "valuationAtRound": "Not disclosed",
+        "sourceUrl": "https://techcrunch.com/2021/06/08/relativity-space-launches-its-valuation-to-4-2b-with-650m-in-new-funding/",
+        "roundNotes": "Funded Terran R development and the expansion of the Long Beach factory."
+      },
+      {
+        "date": "2021-06",
+        "roundType": "Series E",
+        "amount": "$650M",
+        "leadInvestors": "Fidelity, Baillie Gifford, Coatue, Tiger Global, General Catalyst, Playground Global",
+        "valuationAtRound": "~$4.2B",
+        "sourceUrl": "https://techcrunch.com/2021/06/08/relativity-space-launches-its-valuation-to-4-2b-with-650m-in-new-funding/",
+        "roundNotes": "The largest round in the company's history; total raised reached roughly $1.3B."
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series C",
+        "valuation": "Not disclosed",
+        "date": "2019-10",
+        "impliedGrowth": "Early growth mark"
+      },
+      {
+        "round": "Series D",
+        "valuation": "Not disclosed",
+        "date": "2020-11",
+        "impliedGrowth": "Step-up on Terran 1 progress and the Stargate manufacturing story"
+      },
+      {
+        "round": "Series E",
+        "valuation": "~$4.2B",
+        "date": "2021-06",
+        "impliedGrowth": "Peak private mark during the 2021 space-tech cycle"
+      },
+      {
+        "round": "Secondary marks",
+        "valuation": "Marked down by some public-market investors",
+        "date": "2022-2023",
+        "impliedGrowth": "Fidelity and others cut marks during the space-tech reset; no new primary round has reset the valuation"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Not disclosed; launch economics depend on cadence, reuse and manufacturing cost per vehicle",
+      "ltvCac": "Not applicable; customers sign multi-launch contracts years before flight",
+      "paybackPeriod": "Not applicable; launch vehicles have long development cycles and high fixed costs",
+      "arr": "Not disclosed; revenue comes from launch service contracts and government awards, recognized as missions are performed",
+      "burnMultiple": "Not disclosed; the company has spent heavily on Terran R development, factory expansion and engine qualification",
+      "revenueGrowth": "Not disclosed; the backlog exceeds $3B, but most revenue will be realized after Terran R begins flying"
+    },
+    "revenueStatus": {
+      "text": "Relativity Space is private and does not report revenue. Its commercial activity consists of launch service agreements — multi-launch contracts with satellite operators and government customers — that generate revenue as missions are performed, plus development and study contracts. The company says it has more than $3B in launch service agreements, but those contracts are contingent on Terran R reaching orbit and ramping cadence; until then, cash comes from equity raised and customer prepayments. Relativity has not disclosed backlog conversion, pricing or gross margin, and its financial position depends heavily on the timing and outcome of the first Terran R launch.",
+      "sourced": true,
+      "source": "https://www.relativityspace.com/terran-r"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Tim Ellis and Jordan Noone",
+        "tier": "Founders",
+        "notes": "Co-founders who built the company around additive manufacturing; Tim Ellis is CEO and the public face of the Terran R program.",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "Fidelity, Baillie Gifford, Coatue, Tiger Global",
+        "tier": "Growth investors",
+        "notes": "Major participants in the 2020 and 2021 rounds; some have marked down their positions during the space-tech reset.",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "General Catalyst, Playground Global, Tribe Capital, Bond, Social Capital",
+        "tier": "Early and growth investors",
+        "notes": "Backed the company from Terran 1 through the Terran R pivot.",
+        "ownershipEstimate": "Not disclosed"
+      },
+      {
+        "investor": "Eric Schmidt's Hillspire and other strategic investors",
+        "tier": "Strategic investors",
+        "notes": "Long-horizon backers who support the capital-intensive launch program.",
+        "ownershipEstimate": "Not disclosed"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Fidelity",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series D",
+          "Series E"
+        ],
+        "totalEstimatedCheck": "Not disclosed; major participant in both growth rounds",
+        "fundStageFocus": "Growth and crossover",
+        "profileUrl": "https://www.fidelity.com/",
+        "firmDescription": "Asset manager and crossover investor that backed Relativity's expansion; its funds have marked the position up and down with the space cycle.",
+        "notablePortfolio": "SpaceX, Relativity Space, Stripe",
+        "investorType": "Crossover investor",
+        "partnerName": "",
+        "firmWebsite": "https://www.fidelity.com/"
+      },
+      {
+        "firmName": "Baillie Gifford",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series D",
+          "Series E"
+        ],
+        "totalEstimatedCheck": "Not disclosed",
+        "fundStageFocus": "Long-horizon growth",
+        "profileUrl": "https://www.bailliegifford.com/",
+        "firmDescription": "Edinburgh-based growth investor known for long holding periods and concentrated positions in transformative technology.",
+        "notablePortfolio": "Tesla, SpaceX, Stripe",
+        "investorType": "Growth equity",
+        "partnerName": "",
+        "firmWebsite": "https://www.bailliegifford.com/"
+      },
+      {
+        "firmName": "Coatue Management",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series D",
+          "Series E"
+        ],
+        "totalEstimatedCheck": "Not disclosed",
+        "fundStageFocus": "Growth and crossover",
+        "profileUrl": "https://www.coatue.com/",
+        "firmDescription": "Technology-focused crossover investor that backed Relativity during the 2020-2021 growth cycle.",
+        "notablePortfolio": "Stripe, SpaceX, Databricks",
+        "investorType": "Crossover investor",
+        "partnerName": "",
+        "firmWebsite": "https://www.coatue.com/"
+      },
+      {
+        "firmName": "Tiger Global",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series D",
+          "Series E"
+        ],
+        "totalEstimatedCheck": "Not disclosed",
+        "fundStageFocus": "Growth",
+        "profileUrl": "https://www.tigerglobal.com/",
+        "firmDescription": "Global growth investor that backed many late-stage technology companies during the 2020-2021 cycle.",
+        "notablePortfolio": "Stripe, SpaceX, Databricks",
+        "investorType": "Growth equity",
+        "partnerName": "",
+        "firmWebsite": "https://www.tigerglobal.com/"
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Series C (October 2019)",
+        "investors": [
+          {
+            "name": "Bond, Tribe Capital",
+            "role": "Leads"
+          },
+          {
+            "name": "Playground Global, Social Capital",
+            "role": "Participants"
+          }
+        ],
+        "roundHighlights": "$140M to finish Terran 1 and scale the Stargate manufacturing process."
+      },
+      {
+        "round": "Series D (2020)",
+        "investors": [
+          {
+            "name": "Tiger Global, Fidelity, Baillie Gifford, Coatue",
+            "role": "Participants"
+          }
+        ],
+        "roundHighlights": "$500M to fund Terran R development and factory expansion."
+      },
+      {
+        "round": "Series E (June 2021)",
+        "investors": [
+          {
+            "name": "Fidelity, Baillie Gifford, Coatue, Tiger Global",
+            "role": "Participants"
+          },
+          {
+            "name": "General Catalyst, Playground Global",
+            "role": "Participants"
+          }
+        ],
+        "roundHighlights": "$650M at a $4.2B valuation, bringing total funding to about $1.3B."
+      }
+    ],
+    "notableAngels": [
+      {
+        "name": "Eric Schmidt",
+        "role": "Strategic investor via Hillspire",
+        "knownFor": "Former Google CEO and long-time technology investor"
+      }
+    ],
+    "products": [
+      {
+        "name": "Terran R",
+        "description": "A two-stage, reusable medium-lift rocket designed for satellite constellations and government missions.",
+        "category": "Launch vehicle",
+        "deploymentStatus": "In development; first launch targeted for late 2026",
+        "longDescription": "Terran R is Relativity's answer to Falcon 9. It is 284 feet tall and 17.7 feet in diameter, produces 3.5 million pounds of liftoff thrust from 13 LOX-methane Aeon R engines, and carries 23,500 kg to LEO with a downrange landing or 33,500 kg in an expendable configuration. The second stage uses a single Aeon V vacuum engine. It is designed for reuse, high cadence and competitive pricing, and will launch from Launch Complex 16 at Cape Canaveral Space Force Station.",
+        "keySpecs": "284 ft tall; 17.7 ft diameter; 3,497,000 lbf liftoff thrust; 23,500 kg to LEO (downrange landing); 33,500 kg to LEO expendable; 5,500 kg to GTO",
+        "knownCustomers": [
+          "NASA",
+          "SES",
+          "Intelsat"
+        ],
+        "differentiators": "Reusable medium-lift capacity with a manufacturing approach built around additive and cost-efficient aluminum structures",
+        "plainEnglishExplanation": "It is a large reusable rocket that can carry batches of satellites or a single big satellite into orbit."
+      },
+      {
+        "name": "Aeon R and Aeon V engines",
+        "description": "LOX-methane engines powering the first and second stages of Terran R.",
+        "category": "Propulsion",
+        "deploymentStatus": "Aeon R qualified; Aeon V in production and testing",
+        "longDescription": "The Aeon R is a 269,000-pound sea-level-thrust engine using a high-pressure gas generator cycle and LOX-methane propellant. Thirteen power the Terran R first stage. The Aeon V is a 323,000-pound vacuum-thrust engine for the second stage. Relativity says Aeon R went from design to qualification in 14 months, a pace enabled by additive manufacturing and rapid test iterations.",
+        "keySpecs": "Aeon R: 269,000 lbf sea level; Aeon V: 323,000 lbf vacuum; LOX-methane; gas generator cycle",
+        "knownCustomers": [
+          "Terran R program"
+        ],
+        "differentiators": "Designed and qualified in-house at unusually high speed for a new rocket engine",
+        "plainEnglishExplanation": "These are the engines that lift the rocket and push it into orbit."
+      },
+      {
+        "name": "Additive manufacturing and Stargate",
+        "description": "Large-scale robotic 3D printing and automated manufacturing for rocket structures and engines.",
+        "category": "Manufacturing",
+        "deploymentStatus": "In production at the Long Beach factory",
+        "longDescription": "Relativity's original differentiator was Stargate, a family of large robotic printers that build rocket structures layer by layer. Terran 1 was almost entirely printed, which proved the approach could produce flight hardware with far fewer parts. Terran R uses more conventional high-strength aluminum alloys for the primary structure, but additive manufacturing remains central to engine production, tooling and rapid iteration.",
+        "keySpecs": "Robotic additive manufacturing; reduced part count; rapid design iteration; in-house engine production",
+        "knownCustomers": [
+          "Internal production"
+        ],
+        "differentiators": "Fewer parts and faster iteration than traditional aerospace manufacturing",
+        "plainEnglishExplanation": "It builds large parts of the rocket with robots and 3D printing instead of assembling thousands of separate pieces."
+      },
+      {
+        "name": "Launch services and mission integration",
+        "description": "Dedicated and rideshare launch services, mission integration and range operations for commercial and government customers.",
+        "category": "Launch services",
+        "deploymentStatus": "Contracting ahead of first flight",
+        "longDescription": "Relativity sells dedicated missions and multi-launch agreements, handling mission integration, payload processing, range coordination and launch operations. Its backlog of more than $3B spans commercial telecom, government and NASA missions, and the NLS II on-ramp makes Terran R eligible for future NASA science and human-spaceflight missions.",
+        "keySpecs": "Multi-launch agreements; dedicated missions; NASA NLS II; LC-16 operations",
+        "knownCustomers": [
+          "NASA",
+          "SES",
+          "Intelsat"
+        ],
+        "differentiators": "A credible non-SpaceX option for constellation operators and government agencies",
+        "plainEnglishExplanation": "It sells entire rocket launches, not just the rocket."
+      }
+    ],
+    "platforms": [
+      {
+        "name": "Terran R launch system",
+        "description": "The rocket, engines, ground infrastructure and mission operations needed to deliver payloads to orbit.",
+        "howItWorks": "The first stage lifts the vehicle and lands downrange for reuse; the second stage delivers the payload to its target orbit. Relativity operates from Launch Complex 16 at Cape Canaveral, integrates payloads and manages range and mission assurance, with a factory in Long Beach producing structures and engines.",
+        "productsItPowers": [
+          "Commercial launch",
+          "NASA missions",
+          "Constellation deployment"
+        ]
+      },
+      {
+        "name": "Additive manufacturing platform",
+        "description": "Robotic printing, automated tooling and rapid iteration applied to rocket structures and engines.",
+        "howItWorks": "Large robotic printers deposit material layer by layer to form structures, reducing part count and assembly time. The approach lets Relativity test design changes quickly and build engines and tooling in-house, which is central to its cost and schedule strategy.",
+        "productsItPowers": [
+          "Terran R structures",
+          "Aeon engines",
+          "Factory tooling"
+        ]
+      }
+    ],
+    "pricingModel": "Relativity sells launch services on a per-mission or multi-launch contract basis, with pricing negotiated privately and designed to be competitive with Falcon 9. Government missions are awarded through contracts such as NASA's NLS II, while commercial customers sign multi-launch agreements that often include options and prepayments. The economics improve with reuse and cadence: the first flights are expensive, but a reusable first stage and a high launch rate are what turn launch into a margin business. Relativity has not disclosed its per-launch price or contract values.",
+    "integrationEcosystem": [
+      {
+        "name": "NASA",
+        "description": "NLS II contract on-ramp makes Terran R eligible for future NASA science, human-spaceflight and technology missions.",
+        "integrationType": "Government contract"
+      },
+      {
+        "name": "SES",
+        "description": "Expanded multi-launch agreement for Terran R, covering satellite constellation and telecom missions.",
+        "integrationType": "Commercial launch agreement"
+      },
+      {
+        "name": "Intelsat",
+        "description": "Multi-launch agreement signed in 2023, part of Relativity's $1.8B backlog at the time.",
+        "integrationType": "Commercial launch agreement"
+      },
+      {
+        "name": "Cape Canaveral Space Force Station",
+        "description": "Launch Complex 16 has been rebuilt for Terran R launches, with range and infrastructure support from the Space Force.",
+        "integrationType": "Launch site"
+      },
+      {
+        "name": "NASA Stennis Space Center",
+        "description": "Engine and stage testing site for the Terran R program.",
+        "integrationType": "Test infrastructure"
+      }
+    ],
+    "techStack": [
+      {
+        "category": "Launch vehicle",
+        "technologies": [
+          "Two-stage reusable architecture",
+          "LOX-methane propulsion",
+          "Aluminum alloy structures",
+          "Downrange first-stage landing"
+        ],
+        "plainEnglishExplanation": "The rocket is designed to be flown, landed and flown again, which is the key to lowering launch costs."
+      },
+      {
+        "category": "Propulsion",
+        "technologies": [
+          "Aeon R gas generator engine",
+          "Aeon V vacuum engine",
+          "Additively manufactured engine components",
+          "High-pressure turbomachinery"
+        ],
+        "plainEnglishExplanation": "Relativity builds its own engines so it controls cost, supply and iteration speed."
+      },
+      {
+        "category": "Manufacturing",
+        "technologies": [
+          "Stargate robotic additive manufacturing",
+          "Automated tooling",
+          "In-house machining and assembly",
+          "Digital design and simulation"
+        ],
+        "plainEnglishExplanation": "It uses robots and 3D printing to build rockets with fewer parts and faster design cycles."
+      },
+      {
+        "category": "Mission operations",
+        "technologies": [
+          "Launch vehicle software and avionics",
+          "Range safety systems",
+          "Payload integration",
+          "Mission assurance and telemetry"
+        ],
+        "plainEnglishExplanation": "Flying a rocket requires software, avionics and ground systems that keep the mission safe and on target."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Terran R reusable launch system",
+        "description": "A medium-lift, reusable rocket with 23,500 kg of reusable LEO capacity and a 5.4-meter fairing.",
+        "category": "Launch vehicle",
+        "keySpecs": "23,500 kg LEO downrange; 33,500 kg expendable; 5,500 kg GTO; 13 Aeon R engines",
+        "differentiators": "Sized for constellation demand and designed for reuse from the start, unlike Terran 1",
+        "plainEnglishExplanation": "It is a large reusable rocket built for the satellite market that actually exists."
+      },
+      {
+        "name": "Aeon engine family",
+        "description": "In-house LOX-methane engines for the first and second stages, qualified in 14 months.",
+        "category": "Propulsion",
+        "keySpecs": "269,000 lbf sea-level Aeon R; 323,000 lbf vacuum Aeon V",
+        "differentiators": "Vertical integration and rapid qualification reduce dependence on external engine suppliers",
+        "plainEnglishExplanation": "Owning the engines means Relativity can iterate and control cost instead of buying from a supplier."
+      },
+      {
+        "name": "Stargate additive manufacturing",
+        "description": "Large-scale robotic 3D printing and automated production for rocket structures and engines.",
+        "category": "Manufacturing",
+        "keySpecs": "Reduced part count; rapid iteration; in-house production",
+        "differentiators": "A manufacturing process that is difficult to replicate and central to the company's cost thesis",
+        "plainEnglishExplanation": "It prints large rocket parts instead of assembling thousands of smaller ones."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Terran R launch vehicle design",
+        "Aeon R and Aeon V engines",
+        "Stargate robotic additive manufacturing",
+        "Launch Complex 16 operations and mission integration"
+      ],
+      "keyClaims": [
+        "More than $3B in launch service agreements",
+        "NASA NLS II eligibility added in September 2026",
+        "First Terran R launch targeted for late 2026",
+        "About $1.3B raised and a $4.2B valuation from 2021"
+      ],
+      "plainLanguageSummary": "Relativity's value sits in the Terran R design, its in-house engines and its additive manufacturing process. It does not have a large patent portfolio or a flight-proven reusable vehicle yet, so the moat is engineering execution and customer contracts rather than an established franchise. A successful first launch would convert the design and the backlog into a real business; a failure would leave the company with expensive assets and a shrinking runway."
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Additive manufacturing at rocket scale through the Stargate system",
+        "In-house LOX-methane engine family qualified in 14 months",
+        "A reusable medium-lift vehicle designed for constellation economics"
+      ],
+      "commerciallyPositioned": [
+        "A $3B+ launch backlog with NASA, SES and Intelsat before first flight",
+        "A credible non-SpaceX option for governments and constellation operators",
+        "Launch Complex 16 and a large Long Beach factory already built"
+      ],
+      "summarySentence": "Relativity differentiates by combining additive manufacturing, in-house engines and a reusable medium-lift rocket sized for the constellation market, with a customer backlog that gives it a shot at becoming the second or third major Western launch provider."
+    },
+    "marketSize": {
+      "tam": "Global launch services and space access — roughly $10B-$15B of annual launch revenue today, growing with satellite constellations, defense and commercial space",
+      "sam": "Medium-lift launch for commercial constellations, telecom satellites, government science and national-security missions in the Western market",
+      "som": "Relativity's current position: a $3B+ backlog and a vehicle that has not yet flown; revenue depends on first launch and cadence",
+      "marketGrowthRate": "Launch demand is growing with mega-constellations and defense spending, but pricing is set by SpaceX and supply is consolidating around a few providers"
+    },
+    "marketDrivers": [
+      {
+        "driver": "Satellite constellation deployment",
+        "impact": "Creates demand for medium-lift rockets that can carry many satellites per launch"
+      },
+      {
+        "driver": "Demand for launch diversity beyond SpaceX",
+        "impact": "Governments and operators want a second or third provider for resilience and competition"
+      },
+      {
+        "driver": "Reusability lowering launch costs",
+        "impact": "Makes price and cadence the decisive competitive factors"
+      },
+      {
+        "driver": "Defense and national-security space spending",
+        "impact": "Expands government demand for assured access to orbit"
+      },
+      {
+        "driver": "Commercial space station and lunar programs",
+        "impact": "Creates new medium-lift cargo and crew demand later in the decade"
+      }
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "SpaceX (Falcon 9)",
+        "type": "direct",
+        "funding": "Private; valued in the hundreds of billions",
+        "headcount": "Tens of thousands",
+        "keyDifferentiator": "Flight-proven reuse, high cadence and dominant launch pricing",
+        "moatSummary": "Cadence, cost and a flight heritage no competitor has matched",
+        "plainLanguageMoat": "SpaceX launches far more often and charges less, which is the benchmark every new rocket must beat."
+      },
+      {
+        "name": "Rocket Lab (Neutron)",
+        "type": "direct",
+        "funding": "Public (NASDAQ: RKLB)",
+        "headcount": "Thousands",
+        "keyDifferentiator": "Small-launch heritage with a medium-lift reusable vehicle in development",
+        "moatSummary": "Proven operations and a large small-launch customer base",
+        "plainLanguageMoat": "Rocket Lab already flies regularly and is building a bigger rocket to move customers up."
+      },
+      {
+        "name": "Blue Origin (New Glenn)",
+        "type": "direct",
+        "funding": "Private, backed by Jeff Bezos",
+        "headcount": "Tens of thousands",
+        "keyDifferentiator": "Heavy-lift reusable vehicle with deep capital and government contracts",
+        "moatSummary": "Capital and heavy-lift capability",
+        "plainLanguageMoat": "Blue Origin can spend whatever it takes and is targeting the same government and constellation customers."
+      },
+      {
+        "name": "United Launch Alliance (Vulcan)",
+        "type": "direct",
+        "funding": "Private joint venture of Boeing and Lockheed Martin",
+        "headcount": "Thousands",
+        "keyDifferentiator": "Assured access for national-security missions and a long government relationship",
+        "moatSummary": "National-security certification and reliability",
+        "plainLanguageMoat": "ULA owns a big share of defense launches, but its costs are higher and it is not as reusable."
+      },
+      {
+        "name": "Firefly Aerospace",
+        "type": "direct",
+        "funding": "Public (NASDAQ: FLY)",
+        "headcount": "Hundreds",
+        "keyDifferentiator": "Small and medium launch plus lunar landers",
+        "moatSummary": "Responsive launch and lunar programs",
+        "plainLanguageMoat": "Firefly competes for smaller missions and government awards rather than the same large constellation batches."
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "First-launch failure",
+        "description": "Terran R has never flown. New rockets frequently fail on their first attempt, and a catastrophic failure could destroy the vehicle, damage Launch Complex 16 and delay the program by years.",
+        "mitigation": "Extensive ground testing, stage qualification and engine qualification before flight",
+        "severity": "High",
+        "confidence": "High",
+        "plainLanguageSummary": "The company's future depends on a rocket that has not yet left the ground."
+      },
+      {
+        "category": "Capital intensity and financing",
+        "description": "Launch vehicle development is extremely expensive, and Relativity has not announced a new primary round since 2021; a delay or failure could exhaust cash before the business is self-sustaining.",
+        "mitigation": "Existing $1.3B raised, customer prepayments and the option to raise on launch success",
+        "severity": "High",
+        "confidence": "High",
+        "plainLanguageSummary": "It needs the first launch to go well so it can raise more money."
+      },
+      {
+        "category": "Competition from SpaceX",
+        "description": "Falcon 9 has unmatched cadence, reusability and pricing power, and constellation operators can often buy rideshare capacity more cheaply than a dedicated medium-lift launch.",
+        "mitigation": "Focus on dedicated missions, government customers and constellation batches where schedule control matters",
+        "severity": "High",
+        "confidence": "High",
+        "plainLanguageSummary": "SpaceX sets the price and launches more often than anyone else."
+      },
+      {
+        "category": "Schedule and execution",
+        "description": "Terran R's first launch has already moved within 2026, and the program depends on engine production, stage testing and range readiness all coming together.",
+        "mitigation": "Vertical integration, in-house manufacturing and staged qualification campaigns",
+        "severity": "Medium",
+        "confidence": "High",
+        "plainLanguageSummary": "Rockets rarely launch on the first date they announce."
+      },
+      {
+        "category": "Customer concentration",
+        "description": "A small number of large customers account for much of the backlog, and contracts may include termination or rescheduling rights if launches slip.",
+        "mitigation": "Diversified commercial and government backlog and NASA NLS II eligibility",
+        "severity": "Medium",
+        "confidence": "Medium",
+        "plainLanguageSummary": "Losing one big customer would hurt."
+      },
+      {
+        "category": "Reuse and cadence execution",
+        "description": "Even a successful first launch does not prove the first stage can be recovered and reused economically at high cadence, which is the core of the business model.",
+        "mitigation": "Incremental flight testing and a design built for downrange landing from the start",
+        "severity": "Medium",
+        "confidence": "Medium",
+        "plainLanguageSummary": "Getting to orbit is only step one; landing and reusing the rocket is the hard part."
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "FAA commercial launch and reentry licensing rules",
+        "U.S. Space Force range safety and launch licensing requirements",
+        "ITAR and export control rules for rocket technology",
+        "NASA launch services contract requirements",
+        "Orbital debris mitigation and space sustainability guidelines",
+        "FCC spectrum and satellite licensing for customers"
+      ],
+      "oversightBodies": [
+        "Federal Aviation Administration Office of Commercial Space Transportation",
+        "U.S. Space Force Space Systems Command and range safety authorities",
+        "NASA Launch Services Program",
+        "Department of State (ITAR)",
+        "Federal Communications Commission"
+      ],
+      "pendingLegislation": [
+        "FAA launch licensing reform and streamlined environmental review",
+        "Orbital debris and space traffic coordination rules",
+        "Export control changes affecting commercial launch technology"
+      ],
+      "notes": "Relativity operates in one of the most regulated corners of commercial space. Every launch requires an FAA license and range approval, and the vehicle and engines are subject to ITAR export controls. NASA and national-security customers add their own mission assurance and security requirements. Environmental review of launch site operations has become a bigger constraint across the industry, and orbital debris rules are tightening as constellations grow. Relativity's regulatory position is simpler than a satellite operator's because it sells launch services rather than operating its own constellation, but launch licensing and range scheduling remain gating factors for cadence.",
+      "overallRisk": "Medium"
+    },
+    "leadership": [
+      {
+        "name": "Tim Ellis",
+        "title": "Co-founder and Chief Executive Officer",
+        "initials": "TE",
+        "background": "Former Blue Origin engineer who co-founded Relativity in 2015 to bring additive manufacturing to aerospace. Has led the company through Terran 1, the Terran R pivot and the build-out of the Long Beach factory and Cape Canaveral launch site.",
+        "linkedInUrl": "",
+        "tenure": "2015 - present"
+      },
+      {
+        "name": "Jordan Noone",
+        "title": "Co-founder",
+        "initials": "JN",
+        "background": "Former SpaceX intern and co-founder of Relativity; helped establish the company's additive manufacturing and propulsion strategy before stepping back from day-to-day operations.",
+        "linkedInUrl": "",
+        "tenure": "2015 - present (co-founder)"
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Tim Ellis",
+        "title": "Co-founder and Chief Executive Officer",
+        "affiliation": "Relativity Space",
+        "isInvestorSeat": false,
+        "tenure": "2015 - present"
+      },
+      {
+        "name": "Jordan Noone",
+        "title": "Co-founder (board member)",
+        "affiliation": "Relativity Space",
+        "isInvestorSeat": false,
+        "tenure": "2015 - present"
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering (propulsion, structures, avionics)",
+        "percentage": "~50%",
+        "headcount": "Estimate"
+      },
+      {
+        "function": "Manufacturing and test operations",
+        "percentage": "~25%",
+        "headcount": "Estimate"
+      },
+      {
+        "function": "Launch operations and mission assurance",
+        "percentage": "~10%",
+        "headcount": "Estimate"
+      },
+      {
+        "function": "Business development, finance and G&A",
+        "percentage": "~15%",
+        "headcount": "Estimate"
+      }
+    ],
+    "gtmMotion": "Government and commercial contract sales led by the launch services team. Relativity builds credibility through vehicle milestones, engine qualification and NASA/defense contracts, then signs multi-launch agreements with satellite operators that want schedule control and a non-SpaceX option. The NASA NLS II on-ramp is a distribution channel in itself because it makes Terran R eligible for future agency missions without a new competition for every launch. Commercial customers such as SES and Intelsat sign multi-launch deals that provide backlog and prepayments before the rocket flies.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Satellite constellation operators",
+        "tags": [
+          "Medium lift",
+          "High cadence",
+          "Reusable"
+        ],
+        "segmentSize": "The largest and fastest-growing launch demand segment"
+      },
+      {
+        "segment": "U.S. government and defense",
+        "tags": [
+          "NASA NLS II",
+          "National security",
+          "Assured access"
+        ],
+        "segmentSize": "Multi-billion-dollar annual launch market"
+      },
+      {
+        "segment": "Commercial telecom satellite operators",
+        "tags": [
+          "GTO",
+          "Direct-to-orbit",
+          "Multi-launch"
+        ],
+        "segmentSize": "SES, Intelsat and other large fleet operators"
+      },
+      {
+        "segment": "Science and exploration missions",
+        "tags": [
+          "NASA",
+          "Planetary science",
+          "Technology demonstration"
+        ],
+        "segmentSize": "Smaller volume but high-value missions"
+      }
+    ],
+    "distributionChannels": [
+      {
+        "channel": "Direct commercial sales",
+        "efficiency": "Long cycles but large multi-launch contracts"
+      },
+      {
+        "channel": "NASA NLS II",
+        "efficiency": "Pre-qualified eligibility for future government missions"
+      },
+      {
+        "channel": "Defense and national-security contracts",
+        "efficiency": "High-value, long-term demand with strict requirements"
+      },
+      {
+        "channel": "Industry partnerships and resellers",
+        "efficiency": "Limited; launch is usually sold directly"
+      }
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Six to eighteen months for commercial multi-launch agreements; longer for government certifications",
+      "dealSizeRange": "Multi-million to multi-hundred-million-dollar multi-launch contracts",
+      "winRate": "Not disclosed"
+    },
+    "knownCustomers": [
+      {
+        "name": "NASA",
+        "description": "Added Terran R to the NLS II contract in September 2026, making it eligible for future agency missions.",
+        "isPublic": true,
+        "useCase": "Science, human spaceflight and technology missions"
+      },
+      {
+        "name": "SES",
+        "description": "Expanded a multi-launch agreement for Terran R in November 2025.",
+        "isPublic": true,
+        "useCase": "Satellite constellation and telecom launches"
+      },
+      {
+        "name": "Intelsat",
+        "description": "Signed a multi-launch agreement in October 2023 as part of a $1.8B backlog across nine customers.",
+        "isPublic": true,
+        "useCase": "Telecom satellite launches"
+      },
+      {
+        "name": "U.S. government and defense customers",
+        "description": "Relativity's backlog includes government missions beyond NASA; specific defense customers are not all disclosed.",
+        "isPublic": true,
+        "useCase": "National-security and civil space launches"
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "NASA",
+        "type": "Government contract",
+        "description": "NLS II on-ramp eligibility for future NASA missions through 2032.",
+        "maturity": "Awarded September 2026"
+      },
+      {
+        "partner": "SES",
+        "type": "Commercial launch agreement",
+        "description": "Expanded multi-launch agreement for Terran R.",
+        "maturity": "Expanded November 2025"
+      },
+      {
+        "partner": "Intelsat",
+        "type": "Commercial launch agreement",
+        "description": "Multi-launch agreement signed in 2023.",
+        "maturity": "Active"
+      },
+      {
+        "partner": "U.S. Space Force",
+        "type": "Range and launch site",
+        "description": "Launch Complex 16 at Cape Canaveral Space Force Station supports Terran R launches.",
+        "maturity": "Operational"
+      },
+      {
+        "partner": "NASA Stennis Space Center",
+        "type": "Test infrastructure",
+        "description": "Engine and stage testing for the Terran R program.",
+        "maturity": "Active"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2015",
+        "event": "Relativity Space founded",
+        "description": "Tim Ellis and Jordan Noone start the company in Long Beach to 3D-print rockets with far fewer parts.",
+        "category": "Founding",
+        "sourceUrl": "https://www.relativityspace.com/",
+        "impact": "Establishes the additive-manufacturing thesis for launch."
+      },
+      {
+        "date": "2019-10",
+        "event": "$140M Series C",
+        "description": "Bond and Tribe Capital lead a round to finish Terran 1 and scale the Stargate manufacturing process.",
+        "category": "Funding",
+        "sourceUrl": "https://www.relativityspace.com/press-release/2019/10/1/relativity-space-closes-140-million-series-c-funding-round-led-by-bond-and-tribe-capital",
+        "impact": "Funds the first flight vehicle and factory expansion."
+      },
+      {
+        "date": "2020-11",
+        "event": "$500M Series D",
+        "description": "Growth investors back the company as it begins designing Terran R.",
+        "category": "Funding",
+        "sourceUrl": "https://techcrunch.com/2021/06/08/relativity-space-launches-its-valuation-to-4-2b-with-650m-in-new-funding/",
+        "impact": "Provides capital for the larger vehicle and factory."
+      },
+      {
+        "date": "2021-06",
+        "event": "$650M Series E at a $4.2B valuation",
+        "description": "The largest round in company history brings total funding to about $1.3B.",
+        "category": "Funding",
+        "sourceUrl": "https://techcrunch.com/2021/06/08/relativity-space-launches-its-valuation-to-4-2b-with-650m-in-new-funding/",
+        "impact": "Makes Relativity one of the most valuable private space companies."
+      },
+      {
+        "date": "2023-03-23",
+        "event": "Terran 1 first flight",
+        "description": "The 3D-printed rocket clears the pad and passes max-Q, but its second stage fails before orbit.",
+        "category": "Product",
+        "sourceUrl": "https://www.nytimes.com/2023/03/23/science/relativity-space-launch-terran.html",
+        "impact": "Proves the printed airframe but shows the small-launch strategy is not commercially viable."
+      },
+      {
+        "date": "2023-10",
+        "event": "Intelsat multi-launch agreement",
+        "description": "Relativity signs Intelsat as a Terran R customer, with backlog reaching $1.8B across nine customers.",
+        "category": "Commercial",
+        "sourceUrl": "https://www.relativityspace.com/press-release/2023/10/9/relativity-space-and-intelsat-sign-multi-launch-agreement-for-terran-r",
+        "impact": "Validates demand for Terran R before first flight."
+      },
+      {
+        "date": "2025-11-06",
+        "event": "SES expands multi-launch agreement",
+        "description": "SES adds launches as Terran R's first flight is targeted for late 2026.",
+        "category": "Commercial",
+        "sourceUrl": "https://www.relativityspace.com/press-release/2025/11/6/ses-relativity-space-expand-multi-launch-agreement-for-terran-rnbsp",
+        "impact": "Grows the backlog beyond $3B."
+      },
+      {
+        "date": "2026-07",
+        "event": "Stage-one structural qualification complete",
+        "description": "Relativity completes the first-stage structural qualification campaign and continues stage-two work at NASA Stennis.",
+        "category": "Technology",
+        "sourceUrl": "https://www.relativityspace.com/terran-r",
+        "impact": "Clears a key milestone on the path to first flight."
+      },
+      {
+        "date": "2026-09-09",
+        "event": "NASA adds Terran R to NLS II",
+        "description": "NASA's Launch Services II contract adds Relativity through the on-ramp provision, making Terran R eligible for future agency missions.",
+        "category": "Government",
+        "sourceUrl": "https://www.nasa.gov/news-release/nasa-adds-relativity-spaces-terran-r-to-launch-services-contract/",
+        "impact": "Adds a government channel and third-party validation ahead of first launch."
+      },
+      {
+        "date": "2026-12",
+        "event": "Terran R first launch targeted for late 2026",
+        "description": "The first Terran R mission is planned for late 2026 from Launch Complex 16 at Cape Canaveral.",
+        "category": "Product",
+        "sourceUrl": "https://www.relativityspace.com/terran-r",
+        "impact": "The single largest determinant of the company's future."
+      }
+    ],
+    "news": [
+      {
+        "headline": "NASA adds Relativity Space's Terran R to Launch Services contract",
+        "source": "NASA",
+        "date": "2026-09-09",
+        "summary": "The NLS II on-ramp makes Terran R eligible for future NASA missions through a contract with performance into December 2032.",
+        "url": "https://www.nasa.gov/news-release/nasa-adds-relativity-spaces-terran-r-to-launch-services-contract/",
+        "categories": [
+          "Government",
+          "Commercial"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      },
+      {
+        "headline": "SES and Relativity expand multi-launch agreement for Terran R",
+        "source": "Relativity Space",
+        "date": "2025-11-06",
+        "summary": "The expanded agreement adds to a backlog Relativity values at more than $3B across government, commercial and telecom customers.",
+        "url": "https://www.relativityspace.com/press-release/2025/11/6/ses-relativity-space-expand-multi-launch-agreement-for-terran-rnbsp",
+        "categories": [
+          "Commercial",
+          "Launch"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      },
+      {
+        "headline": "Terran R advances toward first flight at NASA Stennis",
+        "source": "Relativity Space",
+        "date": "2026-07-31",
+        "summary": "Stage-one structural qualification is complete and stage-two testing continues as the company works toward a late-2026 debut.",
+        "url": "https://www.relativityspace.com/terran-r",
+        "categories": [
+          "Technology",
+          "Launch"
+        ],
+        "isUnverified": false,
+        "sentiment": "Positive"
+      }
+    ],
+    "sources": [
+      {
+        "claim": "Terran R is 284 feet tall, produces 3,497,000 lbf of liftoff thrust and carries 23,500 kg to LEO with a downrange landing or 33,500 kg expendable",
+        "sourceName": "Relativity Space",
+        "url": "https://www.relativityspace.com/terran-r",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Terran R's first launch is planned for late 2026 from Launch Complex 16 at Cape Canaveral",
+        "sourceName": "Relativity Space",
+        "url": "https://www.relativityspace.com/terran-r",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Relativity has secured more than $3B in launch service agreements across government, commercial and telecom customers",
+        "sourceName": "Relativity Space",
+        "url": "https://www.relativityspace.com/terran-r",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "NASA added Relativity's Terran R launch service to its NLS II contract on 9 September 2026",
+        "sourceName": "NASA",
+        "url": "https://www.nasa.gov/news-release/nasa-adds-relativity-spaces-terran-r-to-launch-services-contract/",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "Relativity raised a $650M Series E at a $4.2B valuation in June 2021, bringing total funding to more than $1.2B",
+        "sourceName": "TechCrunch",
+        "url": "https://techcrunch.com/2021/06/08/relativity-space-launches-its-valuation-to-4-2b-with-650m-in-new-funding/",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      },
+      {
+        "claim": "SES expanded its multi-launch agreement with Relativity for Terran R in November 2025",
+        "sourceName": "Relativity Space",
+        "url": "https://www.relativityspace.com/press-release/2025/11/6/ses-relativity-space-expand-multi-launch-agreement-for-terran-rnbsp",
+        "dateAccessed": "2026-10-17",
+        "verified": true
+      }
+    ],
+    "jobs": "https://www.relativityspace.com/careers"
+  }
+}
