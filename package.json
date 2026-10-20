@@ -13,6 +13,7 @@
     "icons": "node scripts/generate-icons.mjs",
     "submit:indexing": "node scripts/submit-indexing.mjs",
     "submit:indexnow": "node scripts/submit-indexnow.mjs",
+    "submit:indexnow:changed": "node scripts/submit-indexnow.mjs --changed",
     "backfill:similar": "node scripts/backfill-similar.mjs",
     "vercel-build": "node scripts/sync-json-to-firestore.mjs && npm run build",
     "start": "node dist/server.cjs",

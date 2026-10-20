@@ -37,7 +37,7 @@ const CATEGORY_KEYWORDS: Record<string, string[]> = {
   "AI & Machine Learning": ["ai", "machine learning", "deep learning", "intelligence", "vector database", "inference"],
   "Cloud & Infrastructure": ["cloud computing", "cloud platform", "infrastructure", "cloud"],
   "Developer Tools": ["developer tools", "devtools", "saas", "dev tool", "open source backend", "user management", "authentication"],
-  "Biotech & Life Sciences": ["biotech", "life science", "biology", "genomics", "life sciences"],
+  "Biotech & Life Sciences": ["biotech", "life science", "biology", "genomics", "life sciences", "wearable"],
   "Aerospace & Defense": ["aerospace", "defense", "space", "aviation"],
   "Robotics & Automation": ["robot", "automation", "autonomous"],
   "FinTech": ["fintech", "fin tech", "financial", "payments"],

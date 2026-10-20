@@ -1,0 +1,1023 @@
+{
+  "id": "snowflake",
+  "name": "Snowflake",
+  "industry": "Cloud Data Platform / AI Data Infrastructure",
+  "schemaVersion": 1,
+  "tagline": "The AI Data Cloud that made the data warehouse a multi-cloud service",
+  "elevatorPitch": "Snowflake rebuilt the data warehouse as a cloud-native service that runs identically on AWS, Azure and Google Cloud, then turned that substrate into the backbone of enterprise AI. Founded in 2012 by three database engineers out of Oracle and Vectorwise, it IPO'd in September 2020 in one of the most hyped software listings ever, raising $3.4 billion and more than doubling on day one. Full-year fiscal 2026 product revenue hit $4.47 billion, up 29%, with remaining performance obligations of $9.77 billion; Q2 fiscal 2027 revenue accelerated to $1.55 billion, up 35% year over year. The strategic pivot is Cortex and Snowflake Intelligence: putting LLMs, coding agents and governance on the same governed data plane where enterprises already keep their tables.",
+  "logoEmoji": "❄️",
+  "websiteUrl": "https://www.snowflake.com",
+  "foundedYear": "2012",
+  "location": "Menlo Park, CA, United States",
+  "founders": [
+    "Benoît Dageville",
+    "Thierry Cruanes",
+    "Marcin Żukowski"
+  ],
+  "lastUpdated": "2026-10-18T00:00:00.000Z",
+  "profileQuality": 0.95,
+  "profile": {
+    "header": {
+      "logo": "❄️",
+      "name": "Snowflake Wiki",
+      "tagline": "The AI Data Cloud that made the data warehouse a multi-cloud service",
+      "foundedYear": "2012",
+      "hq": "Menlo Park, CA, United States (Montana 'no-headquarters' registration)",
+      "employeeCount": "~9,000–12,000 (SEC 2026 proxy cites ~9,060; some datasets report ~12,475)",
+      "website": "https://www.snowflake.com",
+      "stage": "Public — NYSE: SNOW, IPO September 16, 2020"
+    },
+    "theTake": "Snowflake's core insight was architectural: data warehouses had been bolted onto single clouds and single customers, but the value of data multiplies when it can be shared. Separating storage from compute, and running the same SQL engine across AWS, Azure and GCP, let Snowflake sell one product to multi-cloud enterprises that previously had to pick a hyperscaler. That design choice is why Capital One, BlackRock, Siemens and Thomson Reuters run on it, and why net revenue retention has stayed above 120% for years — customers keep putting more data in and turning on more compute.\n\nThe fiscal 2026 and early fiscal 2027 numbers show a company that has re-accelerated after the 2022–2023 growth scare. Product revenue of $4.47 billion in FY26 (+29%) and $1.55 billion in Q2 FY27 (+35%) with RPO near $9.8 billion means the demand pipeline is expanding faster than revenue recognition. Management shipped 430+ product capabilities in FY26, including Cortex Code and Snowflake Intelligence, and acquired Observe to enter the $50B+ IT operations market.\n\nThe risks are familiar for a platform at this scale. Databricks remains the most credible rival, blurring the lakehouse and data-warehouse line with Spark and open table formats. Hyperscalers keep improving BigQuery, Redshift and Synapse, and some of Snowflake's largest customers also operate their own AI model stacks. The business is still consumption-based, so macro-driven dips in query volume hit revenue immediately. And while Cortex is the right strategic bet, it has to out-execute both hyperscaler-native AI tools and open-source model ecosystems running on the same data.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "July 23, 2012, in San Mateo, California",
+        "verified": true
+      },
+      {
+        "label": "Founders",
+        "value": "Benoît Dageville, Thierry Cruanes, Marcin Żukowski (Oracle / Vectorwise database engineers)",
+        "verified": true
+      },
+      {
+        "label": "Listing",
+        "value": "NYSE: SNOW; IPO September 16, 2020 at $120/share; raised ~$3.4B; closed day one near $254",
+        "verified": true
+      },
+      {
+        "label": "FY2026 product revenue",
+        "value": "$4.47B, +29% YoY (fiscal year ended January 31, 2026)",
+        "verified": true
+      },
+      {
+        "label": "Q2 FY2027 revenue",
+        "value": "$1.55B, +35% YoY; GAAP net loss $191.7M (quarter ended July 31, 2026)",
+        "verified": true
+      },
+      {
+        "label": "Remaining performance obligations",
+        "value": "$9.77B at FY26 year-end (+42%); $9.21B at April 30, 2026 (+38%)",
+        "verified": true
+      },
+      {
+        "label": "Net revenue retention",
+        "value": "126% as of April 30, 2026",
+        "verified": true
+      },
+      {
+        "label": "Enterprise footprint",
+        "value": "813 Forbes Global 2000 customers; 779 customers with >$1M trailing-12-month product revenue",
+        "verified": true
+      }
+    ],
+    "latestSignal": [
+      {
+        "headline": "Q2 FY2027 revenue accelerates to +35% YoY at $1.55B",
+        "abstract": "Snowflake beat consensus with $1.55B quarterly revenue (vs $1.48B expected) and $0.62 adjusted EPS, narrowing GAAP losses year over year as Cortex adoption and AI Data Cloud consumption scaled.",
+        "source": "CNBC / Snowflake press release",
+        "date": "2026-09-02",
+        "url": "https://www.cnbc.com/2026/09/02/snowflake-snow-q2-earnings-report-2027.html"
+      },
+      {
+        "headline": "Acquires Observe to enter the $50B+ IT operations market",
+        "abstract": "Observe by Snowflake brings observability into data and AI workloads; TensorStax acquisition strengthens AI-driven data engineering inside Cortex Code.",
+        "source": "Snowflake FY2026 Q4 press release",
+        "date": "2026-02",
+        "url": "https://www.snowflake.com/en/news/press-releases/snowflake-reports-financial-results-for-the-fourth-quarter-and-full-year-of-fiscal-2026/"
+      },
+      {
+        "headline": "Snowflake Intelligence launches as enterprise AI assistant",
+        "abstract": "July 2026 product launch lets users query governed organizational data in natural language, extending Cortex from SQL generation to full enterprise RAG over Snowflake tables and documents.",
+        "source": "Snowflake / Wikipedia",
+        "date": "2026-07",
+        "url": "https://en.wikipedia.org/wiki/Snowflake_Inc."
+      }
+    ],
+    "about": "Snowflake is a cloud-based AI data platform company that delivers a single SQL engine, governed data cloud and increasingly an AI runtime across Amazon Web Services, Microsoft Azure and Google Cloud. Unlike legacy data warehouses licensed per customer per cloud, Snowflake meters storage and compute separately and lets customers share live data sets across accounts and companies through secure data sharing and the Snowflake Marketplace.\n\nThe company was founded on July 23, 2012 by Benoît Dageville and Thierry Cruanes, data architects with deep parallel-execution experience at Oracle, and Marcin Żukowski, co-founder of Vectorwise. Sutter Hill Ventures' Mike Speiser was first CEO; Bob Muglia (ex-Microsoft) took over in 2014 and brought the product out of stealth with ~80 design customers. Frank Slootman (ServiceNow, Data Domain) became CEO in 2018, ran the 2020 IPO, and remains chairman. Sridhar Ramaswamy, co-founder of search startup Neeva, became CEO in February 2024 and has reoriented the roadmap around Cortex, coding agents and enterprise AI.\n\nToday Snowflake is used by roughly 790–813 of the Forbes Global 2000 for analytics, data engineering, data sharing and, increasingly, LLM inference and agentic workflows against governed enterprise data. The platform's signature economics — high concurrency, per-second compute billing and zero-copy sharing — made it the default cloud data warehouse of the 2020s and position it as a primary candidate to be the AI data cloud of the late 2020s.",
+    "fundingRounds": [
+      {
+        "date": "2012",
+        "roundType": "Series A",
+        "amount": "$5M",
+        "leadInvestors": "Sutter Hill Ventures",
+        "valuationAtRound": "Not publicly disclosed",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Snowflake_Inc."
+      },
+      {
+        "date": "2014-10",
+        "roundType": "Series B",
+        "amount": "$26M",
+        "leadInvestors": "Redpoint Ventures (participating syndicate)",
+        "valuationAtRound": "Not publicly disclosed",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Snowflake_Inc."
+      },
+      {
+        "date": "2015-06",
+        "roundType": "Series C",
+        "amount": "$45M",
+        "leadInvestors": "Redpoint Ventures",
+        "valuationAtRound": "Not publicly disclosed",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Snowflake_Inc."
+      },
+      {
+        "date": "2017-04",
+        "roundType": "Series D",
+        "amount": "$100M",
+        "leadInvestors": "ICONIQ Capital, Altimeter Capital",
+        "valuationAtRound": "Not publicly disclosed",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Snowflake_Inc."
+      },
+      {
+        "date": "2018-01",
+        "roundType": "Series E",
+        "amount": "$263M",
+        "leadInvestors": "ICONIQ Strategic Partners, Meritech",
+        "valuationAtRound": "$1.5B (unicorn)",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Snowflake_Inc."
+      },
+      {
+        "date": "2018-10",
+        "roundType": "Series F",
+        "amount": "$450M",
+        "leadInvestors": "Sequoia Capital Growth",
+        "valuationAtRound": "$3.5B",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Snowflake_Inc."
+      },
+      {
+        "date": "2020-02",
+        "roundType": "Series G (late primary)",
+        "amount": "$479M",
+        "leadInvestors": "Dragoneer, Coatue, Salesforce Ventures",
+        "valuationAtRound": "$12.4B",
+        "sourceUrl": "https://www.crn.com/slide-shows/applications-os/snowflake-s-ipo-the-details-you-need-to-know"
+      },
+      {
+        "date": "2020-09",
+        "roundType": "IPO",
+        "amount": "$3.4B gross",
+        "leadInvestors": "Goldman Sachs, Morgan Stanley, J.P. Morgan (underwriters)",
+        "valuationAtRound": "Priced at $120/share; ~$33B initial market cap; day-one close implied ~$70B+",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Snowflake_Inc."
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series E (Jan 2018)",
+        "valuation": "$1.5B",
+        "date": "2018-01",
+        "impliedGrowth": "First unicorn mark"
+      },
+      {
+        "round": "Series F (Oct 2018)",
+        "valuation": "$3.5B",
+        "date": "2018-10",
+        "impliedGrowth": "~2.3x in 9 months"
+      },
+      {
+        "round": "Series G (Feb 2020)",
+        "valuation": "$12.4B",
+        "date": "2020-02",
+        "impliedGrowth": "~3.5x in 16 months; Berkshire Hathaway invested"
+      },
+      {
+        "round": "IPO (Sep 2020)",
+        "valuation": "~$33B at $120 price; briefly ~$70B+ after first-day pop",
+        "date": "2020-09",
+        "impliedGrowth": "Largest software IPO of 2020; stock more than doubled day one"
+      },
+      {
+        "round": "Post-IPO peak (late 2021)",
+        "valuation": "Market cap exceeded $100B at ~$400+ share prices",
+        "date": "2021-11",
+        "impliedGrowth": "Peak of the cloud software re-rating"
+      },
+      {
+        "round": "Market (mid-2026)",
+        "valuation": "~$82.6B market capitalization (June 2026); ~$328/share late September 2026",
+        "date": "2026-06",
+        "impliedGrowth": "Growth re-acceleration re-rated the stock after the 2022–2024 drawdown"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Product gross margin guided around the mid-70s%; FY26 product gross margin target ~75%",
+      "ltvCac": "Not disclosed; 126% NRR and multi-billion RPO imply high LTV among Global 2000 accounts",
+      "paybackPeriod": "Not disclosed",
+      "arr": "FY26 product revenue $4.47B; Q2 FY27 quarterly revenue $1.55B implies ~$6.2B annualized if sustained",
+      "burnMultiple": "Non-GAAP profitable at scale; GAAP still loss-making due to SBC; Q2 FY27 GAAP net loss $191.7M on $1.55B revenue",
+      "revenueGrowth": "+29% FY26 product revenue; +33% Q1 FY27; +35% Q2 FY27 — re-accelerating",
+      "rpo": "$9.77B at Jan 31, 2026 (+42% YoY)",
+      "nrr": "126% as of April 30, 2026"
+    },
+    "revenueStatus": {
+      "text": "Public company revenue is fully disclosed. FY2026 (ended January 31, 2026) product revenue was $4.47B (+29%); total revenue approximately $4.68B. Q1 FY2027 revenue $1.39B (+33%); Q2 FY2027 revenue $1.55B (+35%). Remaining performance obligations $9.77B at FY26 close. The model is consumption-based: customers buy credit-like capacity for compute, with storage billed separately.",
+      "sourced": true,
+      "source": "Snowflake Q4 FY2026 and Q1/Q2 FY2027 press releases; SEC DEF 14A 2026"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Sutter Hill Ventures (Mike Speiser)",
+        "tier": "Tier 1",
+        "notes": "Earliest institutional backer; Speiser was first CEO; Sutter Hill held ~20% at IPO"
+      },
+      {
+        "investor": "Altimeter Capital",
+        "tier": "Tier 1",
+        "notes": "Growth investor; ~14.8% stake disclosed in S-1"
+      },
+      {
+        "investor": "ICONIQ Strategic Partners",
+        "tier": "Tier 1",
+        "notes": "Multi-round growth investor; ~13.8% at S-1"
+      },
+      {
+        "investor": "Sequoia Capital",
+        "tier": "Tier 1",
+        "notes": "Led $450M Series F in 2018; Sequoia Capital Growth held ~8.4% at IPO"
+      },
+      {
+        "investor": "Berkshire Hathaway",
+        "tier": "Tier 1",
+        "notes": "Invested in the pre-IPO $479M round alongside Dragoneer and Coatue at a $12.4B valuation"
+      },
+      {
+        "investor": "Salesforce Ventures",
+        "tier": "Tier 2",
+        "notes": "Strategic investor in late private rounds"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Sutter Hill Ventures",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Seed/Series A (2012)",
+          "Follow-ons"
+        ],
+        "totalEstimatedCheck": "Earliest capital; ~20.3% ownership at IPO",
+        "fundStageFocus": "Early-stage enterprise infrastructure",
+        "profileUrl": "https://www.sutterhill.com",
+        "firmDescription": "Mike Speiser incubated Snowflake, served as founding CEO, and held the largest disclosed pre-IPO stake."
+      },
+      {
+        "firmName": "Sequoia Capital",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series F lead (2018)"
+        ],
+        "totalEstimatedCheck": "Part of $450M Series F",
+        "fundStageFocus": "Multi-stage software and AI",
+        "profileUrl": "https://www.sequoiacap.com/companies/snowflake",
+        "firmDescription": "Partnered in 2018, led the round that took Snowflake to a $3.5B valuation, and rode the 2020 IPO."
+      },
+      {
+        "firmName": "ICONIQ Capital / ICONIQ Strategic Partners",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series D/E",
+          "Growth follow-ons"
+        ],
+        "totalEstimatedCheck": "~13.8% stake disclosed at IPO",
+        "fundStageFocus": "Growth equity for founder-led software",
+        "profileUrl": "https://www.iconiqcapital.com",
+        "firmDescription": "One of the largest multi-round holders; active in late private rounds with Altimeter."
+      },
+      {
+        "firmName": "Berkshire Hathaway",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Pre-IPO $479M round (Feb 2020)"
+        ],
+        "totalEstimatedCheck": "Part of $479M round at $12.4B valuation",
+        "fundStageFocus": "Public and late-private large-cap compounders",
+        "profileUrl": "https://www.berkshirehathaway.com",
+        "firmDescription": "Buffett's conglomerate backed Snowflake in the final private round — an unusual Berkshire bet on high-growth software."
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Series A (2012)",
+        "investors": [
+          {
+            "name": "Sutter Hill Ventures",
+            "role": "Lead"
+          },
+          {
+            "name": "Mike Speiser",
+            "role": "Founding CEO / incubator"
+          }
+        ]
+      },
+      {
+        "round": "Series B/C (2014–2015)",
+        "investors": [
+          {
+            "name": "Redpoint Ventures",
+            "role": "Lead"
+          },
+          {
+            "name": "Sutter Hill Ventures",
+            "role": "Follow-on"
+          }
+        ]
+      },
+      {
+        "round": "Series E/F (2018)",
+        "investors": [
+          {
+            "name": "Sequoia Capital Growth",
+            "role": "Series F lead"
+          },
+          {
+            "name": "ICONIQ Strategic Partners",
+            "role": "Lead"
+          },
+          {
+            "name": "Altimeter Capital",
+            "role": "Growth investor"
+          },
+          {
+            "name": "Meritech Capital",
+            "role": "Growth investor"
+          }
+        ]
+      },
+      {
+        "round": "Series G / Pre-IPO (2020)",
+        "investors": [
+          {
+            "name": "Dragoneer Investment Group",
+            "role": "Lead"
+          },
+          {
+            "name": "Coatue Management",
+            "role": "Lead"
+          },
+          {
+            "name": "Salesforce Ventures",
+            "role": "Strategic"
+          },
+          {
+            "name": "Berkshire Hathaway",
+            "role": "Late-stage investor"
+          }
+        ]
+      },
+      {
+        "round": "IPO (Sep 2020)",
+        "investors": [
+          {
+            "name": "Goldman Sachs",
+            "role": "Lead underwriter"
+          },
+          {
+            "name": "Morgan Stanley",
+            "role": "Underwriter"
+          },
+          {
+            "name": "J.P. Morgan",
+            "role": "Underwriter"
+          }
+        ]
+      }
+    ],
+    "notableAngels": [
+      {
+        "name": "None material publicly disclosed",
+        "role": "Institutional-led cap table",
+        "knownFor": "Snowflake's capital path was almost entirely venture and growth institutional rather than angel-driven."
+      }
+    ],
+    "products": [
+      {
+        "name": "Snowflake Data Cloud / Virtual Warehouses",
+        "description": "Multi-cloud SQL data warehouse with separated storage and compute, per-second billing and near-unlimited concurrency.",
+        "category": "Core platform",
+        "deploymentStatus": "Generally Available",
+        "longDescription": "The original product: load structured and semi-structured data, spin up virtual warehouses of compute, and run ANSI SQL without worrying about cluster sizing. Secure Data Sharing lets one account share live views with another without copying data."
+      },
+      {
+        "name": "Snowpark",
+        "description": "Developer framework for writing data pipelines in Java, Scala and Python that execute inside Snowflake.",
+        "category": "Developer platform",
+        "deploymentStatus": "Generally Available (launched 2020)",
+        "longDescription": "Brings non-SQL workloads — ML feature engineering, UDFs, DataFrame APIs — into the same governed runtime as warehouse queries."
+      },
+      {
+        "name": "Cortex / Cortex Code",
+        "description": "AI functions, LLM inference and coding agents native to the Snowflake platform.",
+        "category": "AI",
+        "deploymentStatus": "Generally Available; Cortex Code extended to data systems in FY2026",
+        "longDescription": "Cortex functions and Cortex Analyst give customers managed LLM access against governed tables; Cortex Code is an AI coding agent for data engineering. Positioned against Databricks AI and hyperscaler-native GenAI stacks."
+      },
+      {
+        "name": "Snowflake Intelligence",
+        "description": "Enterprise AI assistant for natural-language queries over structured and unstructured organizational data.",
+        "category": "AI",
+        "deploymentStatus": "Introduced July 2026",
+        "longDescription": "Extends the Cortex story from SQL generation to full enterprise RAG over tables and documents stored in Snowflake."
+      },
+      {
+        "name": "Snowflake Marketplace & Native Apps",
+        "description": "Marketplace for shared data products plus a runtime for distributing applications inside customer accounts.",
+        "category": "Ecosystem",
+        "deploymentStatus": "Generally Available",
+        "longDescription": "Turns data sharing into a two-sided network: data providers publish, consumers subscribe, and ISVs ship apps that run where the data already lives."
+      },
+      {
+        "name": "Observe by Snowflake",
+        "description": "Observability product acquired to compete in the $50B+ IT operations market alongside data and AI workloads.",
+        "category": "Observability",
+        "deploymentStatus": "Post-acquisition integration (2026)",
+        "longDescription": "Brings log/metric-style observability into the data cloud so AI and application reliability tooling sits next to the data plane."
+      }
+    ],
+    "pricingModel": "Consumption-based: customers purchase virtual warehouses (compute capacity) and pay for storage separately, with per-second metering and automatic suspend. Capacity and credit contracts are common for enterprises; revenue is recognized as compute is consumed, which makes quarterly results sensitive to customer query volume. Professional services are a small share of revenue.",
+    "integrationEcosystem": [
+      {
+        "name": "Amazon Web Services",
+        "description": "Original and largest hosting cloud; Snowflake runs as a first-party service in multiple AWS regions."
+      },
+      {
+        "name": "Microsoft Azure",
+        "description": "Second major cloud; popular with Microsoft-centric enterprises standardizing on Entra ID and Azure networking."
+      },
+      {
+        "name": "Google Cloud",
+        "description": "Third cloud; completes the multi-cloud story that differentiates Snowflake from Redshift or BigQuery."
+      },
+      {
+        "name": "dbt (dbt Labs)",
+        "description": "Dominant transformation layer on top of Snowflake; large portions of the modern data stack are dbt-on-Snowflake."
+      },
+      {
+        "name": "OpenAI / Anthropic / Meta model partners",
+        "description": "Strategic partnerships place leading LLMs behind Cortex so customers can call models without moving data out of Snowflake."
+      },
+      {
+        "name": "Capital One, BlackRock, Siemens, Thomson Reuters",
+        "description": "Reference enterprise customers cited in Snowflake 2026 shareholder materials as modernizing data foundations on the platform."
+      }
+    ],
+    "techStack": [
+      {
+        "category": "Storage & compute architecture",
+        "technologies": [
+          "Micro-partitioned columnar storage",
+          "Separately scalable virtual warehouses",
+          "Multi-cloud control plane"
+        ],
+        "plainEnglishExplanation": "Data is chopped into small optimized chunks; compute spins up and down independently; the same engine runs on AWS, Azure and GCP."
+      },
+      {
+        "category": "SQL & programmability",
+        "technologies": [
+          "ANSI SQL",
+          "Snowpark (Python/Java/Scala)",
+          "UDFs & stored procedures"
+        ],
+        "plainEnglishExplanation": "Analysts use SQL; engineers use Snowpark; both execute in the same governed runtime."
+      },
+      {
+        "category": "AI runtime",
+        "technologies": [
+          "Cortex functions",
+          "Cortex Analyst",
+          "Cortex Code",
+          "Snowflake Intelligence"
+        ],
+        "plainEnglishExplanation": "LLMs and agents run next to the data so it does not have to leave the security perimeter."
+      },
+      {
+        "category": "Governance & sharing",
+        "technologies": [
+          "Secure Data Sharing",
+          "Row/column-level security",
+          "Dynamic data masking",
+          "Marketplace"
+        ],
+        "plainEnglishExplanation": "Share live data across companies and clouds with governance that survives the share."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Separated storage-compute multi-cloud engine",
+        "description": "A single SQL engine and control plane that runs unmodified across AWS, Azure and GCP with per-second compute metering.",
+        "category": "Core architecture",
+        "keySpecs": "Virtual warehouses, micro-partitions, automatic clustering",
+        "differentiators": "True multi-cloud parity; competitors are mostly single-cloud native",
+        "plainEnglishExplanation": "One product, three clouds, no forklift migration when the customer changes cloud strategy."
+      },
+      {
+        "name": "Secure Data Sharing / Zero-Copy Sharing",
+        "description": "Live sharing of tables and views across accounts and companies without copying or ETL.",
+        "category": "Data network",
+        "keySpecs": "Reader accounts, shares, Marketplace listings",
+        "differentiators": "Created a data-network effect that locked ecosystems into Snowflake as the exchange layer",
+        "plainEnglishExplanation": "Your partner can query your data live under your governance instead of emailing CSVs."
+      },
+      {
+        "name": "Cortex AI stack",
+        "description": "Managed LLM inference, Cortex Analyst (text-to-SQL), Cortex Code and Snowflake Intelligence on the governed data plane.",
+        "category": "AI",
+        "keySpecs": "Partner model catalog plus Snowflake-optimized inference",
+        "differentiators": "AI features inherit warehouse governance, masking and sharing controls by default",
+        "plainEnglishExplanation": "Ask questions of your warehouse in English without exporting tables to a separate AI vendor."
+      }
+    ],
+    "coreIP": {
+      "patents": "Portfolio of patents around multi-cloud execution, data sharing and virtual warehouse scheduling; exact count not highlighted in public materials",
+      "proprietarySystems": [
+        "Multi-cloud SQL execution engine",
+        "Micro-partition storage format and pruning",
+        "Virtual warehouse auto-suspend/resume economics",
+        "Secure Data Sharing control plane",
+        "Cortex AI services layer"
+      ],
+      "keyClaims": [
+        "Identical SQL behavior across AWS, Azure and Google Cloud",
+        "Near-unlimited concurrent query users per virtual warehouse",
+        "Zero-copy data sharing across accounts and clouds",
+        "126% net revenue retention as of April 2026"
+      ],
+      "plainLanguageSummary": "Snowflake's moat is the combination of a multi-cloud engine, a sharing network and increasingly an AI runtime that inherits the same governance — hard to replicate without rebuilding all three."
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Storage-compute separation with per-second billing before it was table stakes",
+        "True multi-cloud SQL parity (not just multi-cloud hosting of different products)",
+        "Zero-copy secure data sharing as a product primitive",
+        "AI features (Cortex) that inherit warehouse governance by design"
+      ],
+      "commerciallyPositioned": [
+        "Default enterprise data cloud among Global 2000 (790+ logos)",
+        "126% NRR and $9B+ RPO show land-and-expand economics still working",
+        "Partnerships with all major model providers keep Snowflake neutral vs hyperscalers",
+        "Observe acquisition expands TAM into IT operations"
+      ],
+      "summarySentence": "Snowflake is the multi-cloud data plane that became the enterprise AI substrate — still growing 30%+ at multi-billion scale."
+    },
+    "marketSize": {
+      "tam": "$80B+ (company estimated $81B TAM at S-1; expanded since with AI and observability)",
+      "sam": "$20–30B (cloud data platforms, warehouses, lakehouses and adjacent analytics infrastructure)",
+      "som": "$5–8B (Snowflake product revenue run-rate and remaining performance obligations trajectory)",
+      "marketGrowthRate": "Cloud data platform spend growing high-teens to low-20s% annually; AI workloads adding new consumption"
+    },
+    "marketDrivers": [
+      {
+        "driver": "Enterprise AI requires governed data next to models",
+        "impact": "Drives Cortex/Snowflake Intelligence adoption because CIOs do not want to export governed tables to point AI tools"
+      },
+      {
+        "driver": "Multi-cloud and cloud-repatriation strategies",
+        "impact": "Neutral multi-cloud engine wins when enterprises refuse to bet 100% on one hyperscaler"
+      },
+      {
+        "driver": "Data sharing and ecosystem products",
+        "impact": "Marketplace and secure sharing increase switching costs once partners exchange data through Snowflake"
+      },
+      {
+        "driver": "Compliance and lineage requirements",
+        "impact": "Masking, tagging and access controls favor platforms with governance built in over DIY warehouse stacks"
+      },
+      {
+        "driver": "Observability and ops convergence",
+        "impact": "Observe acquisition lets Snowflake capture IT ops spend that previously went to Datadog and Splunk"
+      }
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Databricks",
+        "type": "direct",
+        "funding": "Private; multi-billion late-stage rounds; Lakehouse/Unity Catalog + MosaicML",
+        "headcount": "Thousands",
+        "keyDifferentiator": "Open table formats (Delta Lake), Spark heritage, strong ML/AI narrative, multi-cloud",
+        "moatSummary": "Open-source mindshare among data engineers and ML teams; strongest pure-play rival"
+      },
+      {
+        "name": "Amazon Redshift",
+        "type": "direct",
+        "funding": "Business unit of Amazon",
+        "headcount": "N/A (AWS org)",
+        "keyDifferentiator": "Deep AWS integration, price discounts inside AWS commitments, AQUA engine",
+        "moatSummary": "Default for AWS-only shops; weaker multi-cloud story"
+      },
+      {
+        "name": "Google BigQuery",
+        "type": "direct",
+        "funding": "Business unit of Alphabet",
+        "headcount": "N/A (GCP org)",
+        "keyDifferentiator": "Serverless, strong BigQuery ML / Gemini integrations, BigQuery Omni multi-cloud",
+        "moatSummary": "Attractive to GCP-native and Google Ads data users"
+      },
+      {
+        "name": "Microsoft Fabric / Azure Synapse",
+        "type": "direct",
+        "funding": "Business unit of Microsoft",
+        "headcount": "N/A (Microsoft org)",
+        "keyDifferentiator": "Bundled with Microsoft 365/Power BI/Entra ecosystem",
+        "moatSummary": "Enterprise Microsoft agreements make Fabric a default RFQ contender"
+      },
+      {
+        "name": "Iceberg / Trino / open lakehouse stack",
+        "type": "indirect",
+        "funding": "Open source with commercial sponsors (Starburst, Tabular history, AWS Athena, etc.)",
+        "headcount": "N/A",
+        "keyDifferentiator": "Open table formats and query engines that avoid proprietary lock-in",
+        "moatSummary": "Cheaper DIY path; trades governance, sharing and support for openness"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Competition from Databricks and hyperscalers",
+        "description": "Databricks owns the lakehouse/ML narrative; Redshift, BigQuery and Fabric improve continuously and can be bundled into existing enterprise agreements.",
+        "mitigation": "Multi-cloud neutrality, Cortex AI stack, data-sharing network effects, Global 2000 installed base",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "Consumption sensitivity to macro",
+        "description": "Because revenue tracks compute consumption, economic slowdowns or optimization cycles hit growth quickly (seen in 2022–2023).",
+        "mitigation": "RPO backlog ($9.7B+), expanding workload surface (AI, apps, observability), enterprise standardization",
+        "severity": "Medium",
+        "confidence": "High"
+      },
+      {
+        "category": "Still GAAP unprofitable",
+        "description": "Heavy SBC and amortization keep GAAP net income negative even as non-GAAP income scales.",
+        "mitigation": "Non-GAAP operating profit, large cash pile, buyback-capable FCF narrative improving with growth re-acceleration",
+        "severity": "Medium",
+        "confidence": "High"
+      },
+      {
+        "category": "Customer concentration among large enterprises",
+        "description": "Growth depends on Global 2000 expansion; large customers have leverage to negotiate consumption discounts.",
+        "mitigation": "790+ G2000 logos and high NRR diversify risk; still, single-account optimization events are visible",
+        "severity": "Medium",
+        "confidence": "Medium"
+      },
+      {
+        "category": "AI feature monetization uncertainty",
+        "description": "Cortex and Snowflake Intelligence must convert AI interest into durable consumption against free/cheap open-source alternatives.",
+        "mitigation": "Governance-native AI, partner model catalog, Cortex Code for data engineering workflows",
+        "severity": "Medium",
+        "confidence": "Medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "GDPR and EU data residency requirements",
+        "US sector rules for healthcare (HIPAA) and finance (SOC 2, FedRAMP pathways)",
+        "EU AI Act as AI features move into regulated workflows",
+        "Cloud sovereignty programs in EU/Asia pushing in-region deployments"
+      ],
+      "oversightBodies": [
+        "Data protection authorities",
+        "Sector regulators (OCC, FDA, etc. for customer workloads)",
+        "EU AI Office"
+      ],
+      "pendingLegislation": [
+        "EU AI Act phased implementation affecting AI assistants used in enterprise decisions",
+        "US state privacy laws expanding residency and deletion obligations"
+      ],
+      "notes": "Snowflake sells infrastructure, so most compliance burden sits with customers — but residency, sovereignty and AI-act classification increasingly shape product design (in-region deployments, logging, model governance).",
+      "overallRisk": "Medium"
+    },
+    "leadership": [
+      {
+        "name": "Sridhar Ramaswamy",
+        "title": "Chief Executive Officer",
+        "initials": "SR",
+        "background": "Co-founded Neeva (AI search, acquired by Snowflake); previously SVP of Search & Ads at Google; became CEO February 2024",
+        "linkedInUrl": "https://www.linkedin.com/in/sridhar-ramaswamy-855a2949/"
+      },
+      {
+        "name": "Frank Slootman",
+        "title": "Chairman of the Board; former CEO",
+        "initials": "FS",
+        "background": "Legendary enterprise operator (Data Domain, ServiceNow); led Snowflake from 2018 through the 2020 IPO; remains chairman",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Benoît Dageville",
+        "title": "Co-founder; President, Product",
+        "initials": "BD",
+        "background": "15 years at Oracle as lead architect for parallel execution (Oracle RAC); co-founded Snowflake in 2012",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Thierry Cruanes",
+        "title": "Co-founder; CTO",
+        "initials": "TC",
+        "background": "Ex-Oracle data architect; expert in parallel databases; co-founded Snowflake with Dageville and Żukowski",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Mike Speiser",
+        "title": "Lead Independent Director; former founding CEO",
+        "initials": "MS",
+        "background": "Sutter Hill Ventures partner; incubated Snowflake and served as first CEO; leads independent board oversight",
+        "linkedInUrl": ""
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Frank Slootman",
+        "title": "Chairman",
+        "affiliation": "Snowflake",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "Mike Speiser",
+        "title": "Lead Independent Director",
+        "affiliation": "Sutter Hill Ventures / Snowflake",
+        "isInvestorSeat": true
+      },
+      {
+        "name": "Sridhar Ramaswamy",
+        "title": "Chief Executive Officer",
+        "affiliation": "Snowflake",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "Benoît Dageville",
+        "title": "Co-founder; President Product",
+        "affiliation": "Snowflake",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "Kelly A. Kramer",
+        "title": "Director",
+        "affiliation": "Ex-Cisco CFO; board member since 2020",
+        "isInvestorSeat": false
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [
+        {
+          "name": "Sridhar Ramaswamy",
+          "title": "CEO",
+          "date": "2024-02",
+          "previousCompany": "Neeva / Google"
+        },
+        {
+          "name": "Observe leadership team",
+          "title": "Observability product org",
+          "date": "2026",
+          "previousCompany": "Observe Inc."
+        }
+      ],
+      "notableDepartures": [
+        {
+          "name": "Frank Slootman",
+          "title": "CEO → Chairman",
+          "date": "2024-02",
+          "newRole": "Chairman"
+        },
+        {
+          "name": "Bob Muglia",
+          "title": "CEO",
+          "date": "2019-04",
+          "newRole": "Departed after tenure as second CEO"
+        }
+      ]
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Research & development",
+        "percentage": "~45–50%"
+      },
+      {
+        "function": "Sales & marketing",
+        "percentage": "~30–35%"
+      },
+      {
+        "function": "Support & professional services",
+        "percentage": "~10%"
+      },
+      {
+        "function": "G&A",
+        "percentage": "~10%"
+      }
+    ],
+    "gtmMotion": "Land with a specific analytics or data-engineering workload, expand via consumption growth and new teams, then standardize as the enterprise data cloud. Large-field sales into Global 2000 paired with a strong partner ecosystem (consultancies, dbt, SI partners). Consumption contracts create natural expansion but also volatility. AI features (Cortex Code, Snowflake Intelligence) are the current expansion vector into ML and agentic workflows.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Global 2000 enterprises",
+        "tags": [
+          "Multi-cloud",
+          "Governed analytics",
+          "Compliance"
+        ],
+        "sizeEstimate": "790+ Forbes Global 2000 customers"
+      },
+      {
+        "segment": "Data engineering & analytics teams",
+        "tags": [
+          "SQL",
+          "dbt",
+          "Pipelines"
+        ],
+        "sizeEstimate": "Core practitioner base inside enterprises"
+      },
+      {
+        "segment": "AI/ML teams needing governed data",
+        "tags": [
+          "Cortex",
+          "Feature engineering",
+          "RAG"
+        ],
+        "sizeEstimate": "Fastest-growing workload class"
+      },
+      {
+        "segment": "Data providers & ISVs",
+        "tags": [
+          "Marketplace",
+          "Native Apps"
+        ],
+        "sizeEstimate": "Ecosystem sellers on Snowflake Marketplace"
+      }
+    ],
+    "distributionChannels": [
+      {
+        "channel": "Direct enterprise sales",
+        "efficiency": "Primary GTM for Global 2000; high ACVs, long cycles"
+      },
+      {
+        "channel": "Cloud marketplace listings (AWS/Azure/GCP)",
+        "efficiency": "Commit-burn path for customers with hyperscaler spend commitments"
+      },
+      {
+        "channel": "Systems integrators & partners",
+        "efficiency": "Consultancies implement and expand workloads"
+      },
+      {
+        "channel": "Community & content (Summit, blogs, Snowflake Docs)",
+        "efficiency": "Developer/analyst pull; lowers CAC for bottom-up interest"
+      }
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "3–12 months for enterprise standardization; shorter for new-workload expansion on existing contracts",
+      "dealSizeRange": "$100k–$10M+ annual consumption for large accounts",
+      "winRate": "Not disclosed; expansion motion evidenced by 126% NRR"
+    },
+    "knownCustomers": [
+      {
+        "name": "Capital One",
+        "description": "Flagship financial-services data platform migration and public reference customer"
+      },
+      {
+        "name": "BlackRock",
+        "description": "Cited in 2026 shareholder letter as modernizing data foundations on Snowflake"
+      },
+      {
+        "name": "Siemens",
+        "description": "Global industrial enterprise using Snowflake for AI-driven data modernization"
+      },
+      {
+        "name": "Thomson Reuters",
+        "description": "Named enterprise reference for data and analytics foundation"
+      },
+      {
+        "name": "Canva",
+        "description": "Product and business analytics at scale on Snowflake"
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "AWS, Azure, Google Cloud",
+        "type": "Infrastructure",
+        "description": "First-party or native services on all three major clouds"
+      },
+      {
+        "partner": "dbt Labs",
+        "type": "Transformation ecosystem",
+        "description": "dbt is the de-facto transform layer for most Snowflake customers"
+      },
+      {
+        "partner": "OpenAI, Anthropic, Meta (model partners)",
+        "type": "AI",
+        "description": "Partner models available inside Cortex without exporting data"
+      },
+      {
+        "partner": "Salesforce",
+        "type": "Strategic investment + product",
+        "description": "Late private investor and commercial integrations"
+      },
+      {
+        "partner": "Major SIs (Deloitte, Accenture, etc.)",
+        "type": "Services",
+        "description": "Drive large-scale migrations and center-of-excellence builds"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2012",
+        "event": "Snowflake founded",
+        "description": "Dageville, Cruanes and Żukowski start the company in San Mateo with Sutter Hill backing"
+      },
+      {
+        "date": "2014",
+        "event": "Out of stealth; Bob Muglia becomes CEO",
+        "description": "~80 design customers at launch of public product"
+      },
+      {
+        "date": "2018",
+        "event": "Unicorn status",
+        "description": "$263M at $1.5B then $450M at $3.5B; Slootman joins as CEO"
+      },
+      {
+        "date": "2020-02",
+        "event": "$479M pre-IPO round at $12.4B",
+        "description": "Berkshire Hathaway, Dragoneer, Coatue participate"
+      },
+      {
+        "date": "2020-09-16",
+        "event": "IPO on NYSE",
+        "description": "Prices at $120, raises ~$3.4B, more than doubles on day one"
+      },
+      {
+        "date": "2021-11",
+        "event": "Peak market cap",
+        "description": "Stock tops ~$400; market cap exceeds $100B"
+      },
+      {
+        "date": "2022–2023",
+        "event": "Growth optimization scare",
+        "description": "Consumption slowdown and stock drawdown force product and efficiency focus"
+      },
+      {
+        "date": "2024-02",
+        "event": "Sridhar Ramaswamy becomes CEO",
+        "description": "Slootman retires to chairman; AI roadmap (Cortex) takes center stage"
+      },
+      {
+        "date": "2026-02",
+        "event": "FY2026 close",
+        "description": "Product revenue $4.47B (+29%); RPO $9.77B (+42%)"
+      },
+      {
+        "date": "2026-07",
+        "event": "Snowflake Intelligence launched",
+        "description": "Enterprise AI assistant over structured and unstructured data"
+      },
+      {
+        "date": "2026-09",
+        "event": "Q2 FY2027 beat",
+        "description": "Revenue $1.55B (+35%); growth re-acceleration confirmed"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Snowflake Q2 FY2027: revenue $1.55B, up 35%",
+        "source": "CNBC",
+        "date": "2026-09-02",
+        "summary": "Beat on revenue and EPS; adjusted EPS $0.62 vs $0.45 expected; net loss $191.7M narrowed year over year."
+      },
+      {
+        "headline": "Snowflake reports record FY2026 product revenue of $4.47B",
+        "source": "Snowflake press release",
+        "date": "2026-02",
+        "summary": "Q4 FY26 product revenue $1.23B (+30%); RPO $9.77B (+42%); 790 G2000 customers."
+      },
+      {
+        "headline": "Snowflake acquires Observe, buys TensorStax",
+        "source": "Snowflake",
+        "date": "2026-02",
+        "summary": "Moves into IT operations/observability and strengthens AI data engineering inside Cortex Code."
+      }
+    ],
+    "sources": [
+      {
+        "claim": "FY2026 product revenue $4.47B (+29%); RPO $9.77B (+42%)",
+        "sourceName": "Snowflake Q4 FY2026 press release / SEC DEF 14A 2026",
+        "url": "https://www.snowflake.com/en/news/press-releases/snowflake-reports-financial-results-for-the-fourth-quarter-and-full-year-of-fiscal-2026/",
+        "reliability": "Primary — company filing"
+      },
+      {
+        "claim": "Q2 FY2027 revenue $1.55B (+35%); net loss $191.7M",
+        "sourceName": "CNBC / Snowflake Q2 FY2027 results",
+        "url": "https://www.cnbc.com/2026/09/02/snowflake-snow-q2-earnings-report-2027.html",
+        "reliability": "High — earnings reporting"
+      },
+      {
+        "claim": "Founders, IPO details, funding history",
+        "sourceName": "Wikipedia / CRN S-1 coverage",
+        "url": "https://en.wikipedia.org/wiki/Snowflake_Inc.",
+        "reliability": "High — secondary with citations"
+      },
+      {
+        "claim": "Market cap ~$82.6B mid-2026",
+        "sourceName": "Economic Times interview with Benoît Dageville",
+        "url": "https://economictimes.com",
+        "reliability": "Medium — press interview figure"
+      },
+      {
+        "claim": "Q1 FY2027 revenue $1.39B (+33%); NRR 126%",
+        "sourceName": "Snowflake Q1 FY2027 press release",
+        "url": "https://www.businesswire.com/news/home/20260527027931/en/Snowflake-Reports-Financial-Results-for-the-First-Quarter-of-Fiscal-2027",
+        "reliability": "Primary — company release"
+      }
+    ],
+    "jobs": "https://careers.snowflake.com"
+  }
+}

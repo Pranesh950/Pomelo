@@ -2,13 +2,15 @@
 // Skips records whose id already exists, and normalizes the record shape.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
-const files = [
-  'scripts/new-profiles/convex.json',
-  'scripts/new-profiles/bun.json',
-  'scripts/new-profiles/railway.json',
-  'scripts/new-profiles/tavily.json',
-  'scripts/new-profiles/fly-io.json',
-];
+const files = process.argv.slice(2).length
+  ? process.argv.slice(2)
+  : [
+      'scripts/new-profiles/convex.json',
+      'scripts/new-profiles/bun.json',
+      'scripts/new-profiles/railway.json',
+      'scripts/new-profiles/tavily.json',
+      'scripts/new-profiles/fly-io.json',
+    ];
 
 const raw = readFileSync('startups.json', 'utf8');
 const arr = JSON.parse(raw);

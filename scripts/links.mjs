@@ -12,16 +12,18 @@ export const SIMILAR_COUNT = 5;
 
 /**
  * Public-visibility filter — MUST stay in sync with the prerender's exclusion
- * chain. Startups hidden from the public site (admin_only, or the
- * "strip" removals) must never be linked to, and pages for them
+ * chain. Startups hidden from the public site (admin_only, or the blocked
+ * "strip"/Stripchat entries) must never be linked to, and pages for them
  * are never generated. ("cognition" was re-instated as public in Sept 2026.)
+ * Match blocked names exactly so legitimate companies like Stripe are not hidden.
  */
 export function isPublicStartup(s) {
   if (!s || !s.id) return false;
   if (s.visibility === "admin_only") return false;
   const n = (s.name || "").toLowerCase();
   const i = (s.id || "").toLowerCase();
-  return !n.includes("strip") && !i.includes("strip");
+  const isStrip = n === "strip" || i === "strip" || n.includes("stripchat") || i.includes("stripchat");
+  return !isStrip;
 }
 
 // Mirrors CATEGORY_KEYWORDS in src/App.tsx — keep both in sync.
@@ -31,7 +33,7 @@ export const CATEGORY_KEYWORDS = {
   "AI & Machine Learning": ["ai", "machine learning", "deep learning", "intelligence", "vector database", "inference"],
   "Cloud & Infrastructure": ["cloud computing", "cloud platform", "infrastructure", "cloud"],
   "Developer Tools": ["developer tools", "devtools", "saas", "dev tool", "open source backend", "user management", "authentication"],
-  "Biotech & Life Sciences": ["biotech", "life science", "biology", "genomics", "life sciences"],
+  "Biotech & Life Sciences": ["biotech", "life science", "biology", "genomics", "life sciences", "wearable"],
   "Aerospace & Defense": ["aerospace", "defense", "space", "aviation"],
   "Robotics & Automation": ["robot", "automation", "autonomous"],
   "FinTech": ["fintech", "fin tech", "financial", "payments"],

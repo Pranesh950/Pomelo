@@ -59,11 +59,12 @@ function processStartupsList(rawList: Startup[], currentUserEmail?: string): Sta
     return true;
   });
 
-  // 1. Remove strip (cognition re-instated as public in Sept 2026)
+  // 1. Remove the blocked "strip"/Stripchat entries (cognition re-instated as public in Sept 2026).
+  // Match the blocked names exactly so legitimate companies like Stripe are not hidden.
   filtered = filtered.filter((s) => {
     const nameLower = (s.name || "").toLowerCase();
     const idLower = (s.id || "").toLowerCase();
-    const isStrip = nameLower.includes("strip") || idLower.includes("strip");
+    const isStrip = nameLower === "strip" || idLower === "strip" || nameLower.includes("stripchat") || idLower.includes("stripchat");
     return !isStrip;
   });
 
@@ -743,7 +744,12 @@ export default function App() {
 
     const cleanup = async () => {
       // Find unwanted entries that were created by the current user so they can be deleted safely
-      const stripOwned = startups.filter(s => (s.name.toLowerCase().includes("strip") || s.id.toLowerCase().includes("strip")) && s.createdBy === currentUser.uid);
+      const stripOwned = startups.filter(s => {
+        const nameLower = s.name.toLowerCase();
+        const idLower = s.id.toLowerCase();
+        const isStrip = nameLower === "strip" || idLower === "strip" || nameLower.includes("stripchat") || idLower.includes("stripchat");
+        return isStrip && s.createdBy === currentUser.uid;
+      });
       const solugenItems = startups.filter(s => s.name.toLowerCase().trim() === "solugen");
 
       // 1. Delete Strip(pe) created by current user (cognition re-instated as public in Sept 2026)

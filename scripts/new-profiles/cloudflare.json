@@ -1,0 +1,953 @@
+{
+  "id": "cloudflare",
+  "name": "Cloudflare",
+  "industry": "Internet Infrastructure / Connectivity Cloud / Developer Platform",
+  "schemaVersion": 1,
+  "tagline": "The connectivity cloud that sits in front of a large share of the web",
+  "elevatorPitch": "Cloudflare runs one of the world’s largest networks — hundreds of cities in ~120+ countries — and sells security, performance and developer platform services on top of it. Founded in 2009 by Matthew Prince, Michelle Zatlyn and Lee Holloway out of the Project Honey Pot anti-spam project, it IPOd in 2019 and has since become essential infrastructure for a meaningful fraction of the internet. Q2 2026 revenue was $696 million, up 36% year over year, with accelerating growth, record large customers and free cash flow expanding. The 2026 narrative is AI as the biggest tailwind in company history: Workers, AI Gateway, agentic commerce protocols and an “agentic AI-first” operating model, even as the company made the controversial decision to cut ~1,100 roles it said AI made obsolete.",
+  "logoEmoji": "🛡️",
+  "websiteUrl": "https://www.cloudflare.com",
+  "foundedYear": "2009",
+  "location": "San Francisco, CA, United States",
+  "founders": [
+    "Matthew Prince",
+    "Michelle Zatlyn",
+    "Lee Holloway"
+  ],
+  "lastUpdated": "2026-10-18T00:00:00.000Z",
+  "profileQuality": 0.94,
+  "profile": {
+    "header": {
+      "logo": "🛡️",
+      "name": "Cloudflare Wiki",
+      "tagline": "The connectivity cloud that sits in front of a large share of the web",
+      "foundedYear": "2009",
+      "hq": "San Francisco, CA, United States",
+      "employeeCount": "~3,000–4,000 after 2026 restructuring (cut ~1,100 roles in a 2026 AI-driven reorg)",
+      "website": "https://www.cloudflare.com",
+      "stage": "Public — NYSE: NET, IPO September 13, 2019"
+    },
+    "theTake": "Cloudflare’s moat is physical: a network that terminates TLS for millions of domains, routes around attacks in real time, and now executes code and AI inference at the edge. That network was originally sold as CDN + DDoS protection + WAF. Over the last decade it became a platform — R2 object storage, D1, Workers, Pages, AI Gateway, Zero Trust — so the same customer relationship that starts with security expands into compute and storage.\n\nGrowth is re-accelerating at a pace most public infrastructure companies envy. Q2 2026 revenue of $696.1M (+36%) followed Q1’s $639.8M (+34%); full-year guidance implies up to ~$2.87B. Free cash flow hit $56.4M in Q2 and $84.1M in Q1, and the company closed its largest-ever annual contract in Q4 2025 (averaging $42.5M/year). Large customers and paying customers both hit records. Management explicitly frames AI as the biggest tailwind in Cloudflare’s history, both as a workload (agents, inference, agentic commerce) and as an internal operating model.\n\nTwo things make Cloudflare unusual and slightly dangerous as an investment. First, the dual-class structure keeps Matthew Prince and Michelle Zatlyn firmly in control. Second, the 2026 workforce reduction of ~1,100 people was framed by Prince not as performance failure but as roles made obsolete by AI, with a claim that headcount would be higher by end-2027 than start-2026. That is either visionary leverage or a bet that will be stress-tested by customers and regulators. Either way, Cloudflare is one of the few public companies that is both a pure infrastructure utility and a high-growth AI platform story.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "July 26, 2009 by Matthew Prince, Lee Holloway and Michelle Zatlyn",
+        "verified": true
+      },
+      {
+        "label": "Founders",
+        "value": "Matthew Prince (CEO), Michelle Zatlyn (President), Lee Holloway (co-founder; quieter public role)",
+        "verified": true
+      },
+      {
+        "label": "Listing",
+        "value": "NYSE: NET; IPO September 13, 2019; raised ~$525M",
+        "verified": true
+      },
+      {
+        "label": "Q2 2026 revenue",
+        "value": "$696.1M, +36% YoY",
+        "verified": true
+      },
+      {
+        "label": "H1 2026 revenue",
+        "value": "$1.34B (Q1 $639.8M +34%, Q2 $696.1M +36%)",
+        "verified": true
+      },
+      {
+        "label": "FY2026 outlook",
+        "value": "Revenue up to ~$2.87B; growth accelerating",
+        "verified": true
+      },
+      {
+        "label": "Large customers",
+        "value": "4,416 customers paying >$100k/year as of Q1 2026 (+25% YoY); record growth continues",
+        "verified": true
+      },
+      {
+        "label": "Cash",
+        "value": "~$4.16B cash and securities as of June 30, 2026",
+        "verified": true
+      }
+    ],
+    "latestSignal": [
+      {
+        "headline": "Q2 2026 revenue accelerates to +36% at $696.1M",
+        "abstract": "Cloudflare beat expectations with $696.1M revenue, $96.1M non-GAAP operating income, $56.4M FCF, and current RPO growth of 35%. Full-year revenue guidance raised toward $2.87B.",
+        "source": "Cloudflare Q2 2026 press release / Yahoo Finance",
+        "date": "2026-08-06",
+        "url": "https://www.cloudflare.com/press/press-releases/2026/cloudflare-announces-second-quarter-2026-financial-results/"
+      },
+      {
+        "headline": "Cuts ~1,100 roles; Prince frames cuts as AI-obsolete jobs, not performance",
+        "abstract": "Cloudflare reduced workforce by approximately 1,100 people. Prince stated the cuts were not driven by performance concerns but reflected roles made obsolete by AI, and said the company expects to employ more people by end-2027 than at any point during 2026.",
+        "source": "Cloudflare founder letter / Wikipedia summary",
+        "date": "2026",
+        "url": "https://en.wikipedia.org/wiki/Cloudflare"
+      },
+      {
+        "headline": "Largest annual contract ever closed in Q4 2025 — averaging $42.5M/year",
+        "abstract": "Management disclosed Cloudflare’s largest ACV deal ever in Q4 2025, with total new ACV growing nearly 50% YoY — the fastest growth since 2021.",
+        "source": "Cloudflare Q4 2025 results commentary",
+        "date": "2026-02",
+        "url": "https://cloudflare.net/financials/quarterly-results/default.aspx"
+      }
+    ],
+    "about": "Cloudflare, Inc. operates a global network that serves as a reverse proxy, security layer, CDN and increasingly a developer and AI platform for websites, APIs and enterprise applications. Its customers range from individual developers on free plans to governments and Fortune 500 companies using Zero Trust and application services.\n\nThe company was founded on July 26, 2009 by Matthew Prince and Lee Holloway (collaborators on Project Honey Pot, an anti-spam system) joined by Michelle Zatlyn. The name Cloudflare beat the earlier WebWall because it better described a “firewall in the cloud.” After early venture funding (Venrock, Pelion, then Union Square, NEA, Baidu, Google’s CapitalG, Microsoft, Qualcomm Ventures and others), Cloudflare filed for IPO in 2019 and listed on the NYSE under NET.\n\nOver the 2020s Cloudflare expanded far beyond CDN/DDoS: Workers (edge compute), R2 (S3-compatible object storage with zero egress fees), D1, Pages, AI Gateway, Zero Trust/SASE, and a growing role in agentic internet standards. Prince and Zatlyn remain co-chairs of the board with dual-class control. In 2026, leadership explicitly repositioned the company as building for an agentic AI-first future — both in product and in internal operations — while navigating a significant AI-driven headcount reduction and high-profile internet outages that reminded the market how much of the web depends on Cloudflare.",
+    "fundingRounds": [
+      {
+        "date": "2009",
+        "roundType": "Seed",
+        "amount": "~$1M+ (angel/seed)",
+        "leadInvestors": "Angel/seed syndicate including early Unspam/Project Honey Pot network",
+        "valuationAtRound": "Not publicly disclosed",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Cloudflare"
+      },
+      {
+        "date": "2009-11",
+        "roundType": "Series A",
+        "amount": "Not fully disclosed (reported ~$2M era)",
+        "leadInvestors": "Venrock, Pelion Venture Partners",
+        "valuationAtRound": "Not publicly disclosed",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Cloudflare"
+      },
+      {
+        "date": "2010s",
+        "roundType": "Series B/C",
+        "amount": "$20M+ / $50M (C reported)",
+        "leadInvestors": "New Enterprise Associates, Venrock, Union Square Ventures, Greenspring",
+        "valuationAtRound": "Not publicly disclosed",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Cloudflare"
+      },
+      {
+        "date": "2014-12",
+        "roundType": "Series D",
+        "amount": "$110M",
+        "leadInvestors": "Fidelity, Baidu, Microsoft Ventures, Qualcomm Ventures, CapitalG (Google), M12",
+        "valuationAtRound": "~$3.5B",
+        "sourceUrl": "https://tracxn.com/d/companies/cloudflare/funding-and-investors"
+      },
+      {
+        "date": "2019-03",
+        "roundType": "Series E",
+        "amount": "$150M",
+        "leadInvestors": "Franklin Templeton",
+        "valuationAtRound": "$3.5B (reaffirmed late-private mark)",
+        "sourceUrl": "https://tracxn.com/d/companies/cloudflare/funding-and-investors"
+      },
+      {
+        "date": "2019-09",
+        "roundType": "IPO",
+        "amount": "~$525M",
+        "leadInvestors": "Goldman Sachs, Morgan Stanley, J.P. Morgan (underwriters)",
+        "valuationAtRound": "IPO on NYSE: NET; priced around $15",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Cloudflare"
+      },
+      {
+        "date": "2020-05 / 2021-08",
+        "roundType": "Post-IPO equity/debt",
+        "amount": "$575M (2020); $1.29B post-IPO financing (2021 reported)",
+        "leadInvestors": "Public markets / convertibles",
+        "valuationAtRound": "Public market valuation",
+        "sourceUrl": "https://tracxn.com/d/companies/cloudflare/funding-and-investors"
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series D (2014)",
+        "valuation": "~$3.5B",
+        "date": "2014-12",
+        "impliedGrowth": "Late-stage mark with strategic investors"
+      },
+      {
+        "round": "Series E (2019)",
+        "valuation": "$3.5B",
+        "date": "2019-03",
+        "impliedGrowth": "Flat late-private valuation before IPO"
+      },
+      {
+        "round": "IPO (Sep 2019)",
+        "valuation": "Several billion at $15 range pricing; higher after pop",
+        "date": "2019-09",
+        "impliedGrowth": "Public debut at a softer mark than 2014 private hype, then re-rated"
+      },
+      {
+        "round": "2020–2021 peak",
+        "valuation": "Market cap exceeded $25–35B range during cloud boom",
+        "date": "2021-11",
+        "impliedGrowth": "Zero Trust + edge compute narrative"
+      },
+      {
+        "round": "2022–2023 drawdown",
+        "valuation": "Compressed with high-growth software selloff",
+        "date": "2022-11",
+        "impliedGrowth": "Multiple compression despite durable growth"
+      },
+      {
+        "round": "2026",
+        "valuation": "Growth re-accelerating at 30%+; market cap in the mid-tens of billions depending on price",
+        "date": "2026",
+        "impliedGrowth": "AI platform narrative + record ACVs"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Q2 2026 gross profit $499.5M on $696.1M revenue (~72% GAAP gross margin)",
+      "ltvCac": "Not disclosed; expanding $100k+ cohort and record new ACV imply improving LTV at large-customer tier",
+      "paybackPeriod": "Not disclosed",
+      "arr": "H1 2026 revenue $1.34B; FY2026 guide up to ~$2.87B; current RPO growth 35% in Q2 2026",
+      "burnMultiple": "FCF positive: Q1 $84.1M, Q2 $56.4M; GAAP operating loss still large due to SBC and sales intensity",
+      "revenueGrowth": "+34% Q1 2026; +36% Q2 2026 — accelerating",
+      "customers": "4,416+ $100k+ customers (Q1 2026); record total paying customers in Q2 2026"
+    },
+    "revenueStatus": {
+      "text": "Public company. H1 2026 revenue $1.336B (+35% vs H1 2025). Q2 2026 $696.1M (+36%). FY2026 guidance raised toward $2.87B. Mix of subscription (Zero Trust, application services) and usage-based (Workers, R2, CDN overage) revenue.",
+      "sourced": true,
+      "source": "Cloudflare Q1/Q2 2026 press releases"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Matthew Prince",
+        "tier": "Founders",
+        "notes": "Co-founder, CEO, dual-class super-voting control; owns roughly 8% economic"
+      },
+      {
+        "investor": "Michelle Zatlyn",
+        "tier": "Founders",
+        "notes": "Co-founder, President, co-chair; dual-class control"
+      },
+      {
+        "investor": "Venrock",
+        "tier": "Tier 1",
+        "notes": "Early institutional investor (Series A era)"
+      },
+      {
+        "investor": "NEA / Union Square Ventures",
+        "tier": "Tier 1",
+        "notes": "Early/mid venture rounds"
+      },
+      {
+        "investor": "CapitalG (Google), Microsoft Ventures, Qualcomm Ventures, Baidu",
+        "tier": "Tier 1",
+        "notes": "Strategic Series D syndicate"
+      },
+      {
+        "investor": "Franklin Templeton",
+        "tier": "Tier 2",
+        "notes": "Series E lead ($150M, 2019)"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Venrock",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series A",
+          "Follow-ons"
+        ],
+        "totalEstimatedCheck": "Early institutional capital",
+        "fundStageFocus": "Enterprise infrastructure seed/growth",
+        "profileUrl": "https://www.venrock.com",
+        "firmDescription": "Early backer from the Project Honey Spinout era."
+      },
+      {
+        "firmName": "CapitalG (Alphabet)",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series D"
+        ],
+        "totalEstimatedCheck": "Part of $110M Series D",
+        "fundStageFocus": "Later-stage Google-affiliated growth",
+        "profileUrl": "https://www.capitalg.com",
+        "firmDescription": "Strategic investor alongside Microsoft and Qualcomm in the 2014 round."
+      },
+      {
+        "firmName": "Franklin Templeton",
+        "tier": "Tier 2",
+        "roundsParticipated": [
+          "Series E lead (2019)"
+        ],
+        "totalEstimatedCheck": "$150M round lead",
+        "fundStageFocus": "Late private / crossover",
+        "profileUrl": "https://www.franklinresources.com",
+        "firmDescription": "Led the final private round before the 2019 IPO."
+      },
+      {
+        "firmName": "Microsoft Ventures / M12",
+        "tier": "Tier 2",
+        "roundsParticipated": [
+          "Series D"
+        ],
+        "totalEstimatedCheck": "Strategic Series D participation",
+        "fundStageFocus": "Microsoft ecosystem growth",
+        "profileUrl": "https://m12.vc",
+        "firmDescription": "Corporate venture participation in the $110M Series D."
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Seed/A (2009–2010)",
+        "investors": [
+          {
+            "name": "Venrock",
+            "role": "Lead"
+          },
+          {
+            "name": "Pelion Venture Partners",
+            "role": "Participant"
+          }
+        ]
+      },
+      {
+        "round": "Series B/C",
+        "investors": [
+          {
+            "name": "NEA",
+            "role": "Lead"
+          },
+          {
+            "name": "Union Square Ventures",
+            "role": "Participant"
+          },
+          {
+            "name": "Venrock",
+            "role": "Follow-on"
+          }
+        ]
+      },
+      {
+        "round": "Series D (2014)",
+        "investors": [
+          {
+            "name": "Fidelity",
+            "role": "Lead"
+          },
+          {
+            "name": "Baidu",
+            "role": "Strategic"
+          },
+          {
+            "name": "Microsoft Ventures",
+            "role": "Strategic"
+          },
+          {
+            "name": "Qualcomm Ventures",
+            "role": "Strategic"
+          },
+          {
+            "name": "CapitalG",
+            "role": "Strategic"
+          }
+        ]
+      },
+      {
+        "round": "Series E / IPO (2019)",
+        "investors": [
+          {
+            "name": "Franklin Templeton",
+            "role": "Series E lead"
+          },
+          {
+            "name": "Goldman Sachs",
+            "role": "IPO underwriter"
+          },
+          {
+            "name": "Morgan Stanley",
+            "role": "IPO underwriter"
+          }
+        ]
+      }
+    ],
+    "notableAngels": [
+      {
+        "name": "Early Project Honey Pot / Unspam network",
+        "role": "Founding ecosystem",
+        "knownFor": "The anti-spam community that seeded the technical thesis behind Cloudflare before formal VC."
+      }
+    ],
+    "products": [
+      {
+        "name": "Application Services (CDN, WAF, DDoS, Bot Management)",
+        "description": "The original connectivity cloud: cache, shield and accelerate HTTP traffic globally.",
+        "category": "Security & performance",
+        "deploymentStatus": "Generally Available — core",
+        "longDescription": "Runs in front of millions of domains; absorbs volumetric attacks and applies managed rulesets."
+      },
+      {
+        "name": "Zero Trust / Cloudflare One",
+        "description": "SASE-style secure access for users and devices without a traditional VPN perimeter.",
+        "category": "Security",
+        "deploymentStatus": "Generally Available",
+        "longDescription": "Grew via SASE acquisitions and organic build; competes with Zscaler, Netskope, Palo Alto."
+      },
+      {
+        "name": "Workers & Workers AI",
+        "description": "Edge/serverless compute plus AI inference close to users.",
+        "category": "Developer & AI",
+        "deploymentStatus": "Generally Available",
+        "longDescription": "V8 isolates execute JS/TS at the edge; Workers AI runs models on Cloudflare’s network."
+      },
+      {
+        "name": "R2 Object Storage",
+        "description": "S3-compatible object storage with zero egress fees.",
+        "category": "Storage",
+        "deploymentStatus": "Generally Available",
+        "longDescription": "Attacks AWS egress economics; popular with AI/media workloads that move large objects."
+      },
+      {
+        "name": "AI Gateway",
+        "description": "Observability, caching, rate limits and security for LLM API traffic.",
+        "category": "AI platform",
+        "deploymentStatus": "Generally Available",
+        "longDescription": "Positions Cloudflare as the control plane between apps and model providers."
+      },
+      {
+        "name": "Pages, D1, Queues, Vectorize, Hyperdrive",
+        "description": "Full serverless stack around Workers for web apps and AI retrieval.",
+        "category": "Developer platform",
+        "deploymentStatus": "Generally Available / evolving",
+        "longDescription": "Lets startups build entire products without a traditional hyperscaler footprint."
+      }
+    ],
+    "pricingModel": "Freemium to enterprise. Free and Pro plans for individuals/sites; Business and Enterprise for larger orgs. Application services often subscription-based; Workers, R2 and AI products usage-based (requests, GB-months, neurons/inference). Zero Trust sold as per-user subscriptions. Enterprise contracts increasingly large — record $42.5M/year average deal disclosed for largest ACV.",
+    "integrationEcosystem": [
+      {
+        "name": "Major SaaS & collaboration apps",
+        "description": "Cloudflare protects and accelerates traffic for a large share of popular web apps."
+      },
+      {
+        "name": "Identity providers (Okta, Entra ID, etc.)",
+        "description": "Zero Trust integrates with customer IdPs for access policies."
+      },
+      {
+        "name": "Model providers via AI Gateway",
+        "description": "Proxy for OpenAI/Anthropic/etc. with caching, logging and spend controls."
+      },
+      {
+        "name": "S3-compatible tooling",
+        "description": "R2 works with existing S3 SDKs to minimize migration friction."
+      },
+      {
+        "name": "Compliance/enterprise stack",
+        "description": "SOC2, ISO, FedRAMP pathways and audit logging for regulated buyers."
+      }
+    ],
+    "techStack": [
+      {
+        "category": "Network",
+        "technologies": [
+          "Anycast edge in 300+ cities",
+          "Hyperedge / Argo smart routing",
+          "RPKI / BGP security"
+        ],
+        "plainEnglishExplanation": "Traffic hits the nearest of hundreds of data centers instead of one origin region."
+      },
+      {
+        "category": "Security engine",
+        "technologies": [
+          "WAF",
+          "DDoS mitigation",
+          "Bot management",
+          "API shield",
+          "Zero Trust tunnels"
+        ],
+        "plainEnglishExplanation": "Attacks are absorbed at the edge before they reach customer origins."
+      },
+      {
+        "category": "Compute & AI",
+        "technologies": [
+          "Workers (V8 isolates)",
+          "Workers AI",
+          "AI Gateway",
+          "Durable Objects",
+          "Vectorize"
+        ],
+        "plainEnglishExplanation": "Code and models run near the user; state and vectors live beside them."
+      },
+      {
+        "category": "Storage",
+        "technologies": [
+          "R2",
+          "D1 (SQLite)",
+          "KV",
+          "Vectorize",
+          "Hyperdrive"
+        ],
+        "plainEnglishExplanation": "A menu of edge-friendly data stores with S3 compatibility where it matters."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Global anycast connectivity cloud",
+        "description": "Single network supporting security, performance, compute and storage with shared policy.",
+        "category": "Network",
+        "keySpecs": "300+ cities; absorbs massive DDoS events; one policy plane",
+        "differentiators": "Physical footprint that pure software security vendors do not own",
+        "plainEnglishExplanation": "One vendor in front of your app handles attacks, latency, users and now AI inference."
+      },
+      {
+        "name": "Workers edge runtime",
+        "description": "V8 isolate-based serverless compute with cold starts measured in milliseconds.",
+        "category": "Developer platform",
+        "keySpecs": "JS/TS/WASM; integrates with KV, D1, R2, AI",
+        "differentiators": "Edge-native vs Lambda-style regional serverless",
+        "plainEnglishExplanation": "Your code runs in hundreds of cities without managing servers."
+      },
+      {
+        "name": "AI Gateway + Workers AI",
+        "description": "Control plane for LLM traffic plus on-network inference.",
+        "category": "AI",
+        "keySpecs": "Caching, spend limits, analytics; model catalog at the edge",
+        "differentiators": "Sits between every app and model provider with network-level visibility",
+        "plainEnglishExplanation": "Route, cache and meter every AI call the same way you route HTTP."
+      }
+    ],
+    "coreIP": {
+      "patents": "Patents around network security, routing and edge compute; brand/trust moat more visible than patent count",
+      "proprietarySystems": [
+        "Anycast edge network",
+        "Managed threat intelligence from network telemetry",
+        "Workers isolate runtime",
+        "Zero Trust policy engine",
+        "R2 zero-egress storage economics"
+      ],
+      "keyClaims": [
+        "Serves a meaningful percentage of the entire web (company often cites serving ~20% of websites via network reach metrics — treat exact % with care)",
+        "Largest annual contract ever at ~$42.5M average in Q4 2025",
+        "36% revenue growth at ~$700M quarterly scale",
+        "Grew through DDoS events targeting X, ChatGPT and other major properties"
+      ],
+      "plainLanguageSummary": "Cloudflare’s IP is really the network itself — the policy engine and edge runtimes on top are how that network gets monetized beyond CDN."
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Edge security + compute + storage on one anycast fabric",
+        "Workers isolates as a different serverless model",
+        "Zero-egress S3-compatible object storage (R2)",
+        "AI Gateway as LLM control plane at network scale"
+      ],
+      "commerciallyPositioned": [
+        "Freemium funnel from hobbyists to $40M+ enterprise deals",
+        "Zero Trust displacing VPNs in large orgs",
+        "AI workload narrative with real product surface",
+        "Dual-class founder control enables long-horizon bets"
+      ],
+      "summarySentence": "Cloudflare is the physical layer of the internet turning itself into the default platform for secure, AI-native applications."
+    },
+    "marketSize": {
+      "tam": "$50B+ (combines CDN/ADC, cybersecurity, Zero Trust/SASE, cloud developer platform and emerging AI infrastructure)",
+      "sam": "$15–25B (application services + Zero Trust + edge platform budget)",
+      "som": "~$2.9B (FY2026 revenue guide)",
+      "marketGrowthRate": "Core security/ADC growing teens%; edge AI and agentic workloads expanding TAM faster"
+    },
+    "marketDrivers": [
+      {
+        "driver": "AI applications and agents at the edge",
+        "impact": "Workers AI, AI Gateway and agentic commerce standards expand wallet share"
+      },
+      {
+        "driver": "Zero Trust replacement of VPN",
+        "impact": "Large multi-year security deals with Fortune 500s"
+      },
+      {
+        "driver": "Egress cost sensitivity",
+        "impact": "R2 wins workloads that punish AWS data transfer fees"
+      },
+      {
+        "driver": "Internet threat volume",
+        "impact": "DDoS/bot spikes keep security spend non-discretionary"
+      },
+      {
+        "driver": "Multi-cloud neutrality",
+        "impact": "Buyers want infrastructure that is not owned by one hyperscaler"
+      }
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Akamai",
+        "type": "direct",
+        "funding": "Public (NASDAQ: AKAM)",
+        "headcount": "Thousands",
+        "keyDifferentiator": "CDN/ADC heritage; cloud compute pivot (Linode); security portfolio",
+        "moatSummary": "Enterprise relationships and edge footprint; slower growth than Cloudflare"
+      },
+      {
+        "name": "Zscaler",
+        "type": "direct",
+        "funding": "Public (NASDAQ: ZS)",
+        "headcount": "Thousands",
+        "keyDifferentiator": "Pure-play Zero Trust / SASE leader",
+        "moatSummary": "Security buyer mindshare; less edge compute/storage"
+      },
+      {
+        "name": "Fastly",
+        "type": "direct",
+        "funding": "Public (NYSE: FSLY)",
+        "headcount": "Hundreds",
+        "keyDifferentiator": "Edge compute/CDN with developer brand",
+        "moatSummary": "Strong in specific verticals; smaller scale than Cloudflare"
+      },
+      {
+        "name": "AWS CloudFront + Shield + CloudFront Functions",
+        "type": "indirect",
+        "funding": "Amazon business unit",
+        "headcount": "N/A",
+        "keyDifferentiator": "Bundled with AWS spend; broad but more regional",
+        "moatSummary": "Default inside AWS; weaker cross-cloud story"
+      },
+      {
+        "name": "Imperva / F5 / traditional WAF vendors",
+        "type": "indirect",
+        "funding": "Various (Imperva private under Thoma Bravo; F5 public)",
+        "headcount": "Thousands",
+        "keyDifferentiator": "Legacy WAF/ADC installed bases",
+        "moatSummary": "Enterprises consolidating onto platforms like Cloudflare or hyperscaler stacks"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "AI-driven restructuring backlash",
+        "description": "Cutting ~1,100 roles framed as AI-obsolete could invite talent, customer and regulatory scrutiny.",
+        "mitigation": "Prince’s claim of higher end-2027 headcount; productivity narrative; strong growth numbers",
+        "severity": "Medium",
+        "confidence": "High"
+      },
+      {
+        "category": "Internet dependency / outages",
+        "description": "When Cloudflare breaks, large parts of the web break — creating reputational and potential liability risk.",
+        "mitigation": "Multi-region redundancy, postmortems, reliability investment",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "GAAP losses despite FCF",
+        "description": "SBC and sales intensity keep GAAP operating losses large (Q2 2026 GAAP loss $205.7M).",
+        "mitigation": "Non-GAAP profit and FCF positive; cash pile $4.16B",
+        "severity": "Low",
+        "confidence": "High"
+      },
+      {
+        "category": "Competitive squeeze",
+        "description": "Zscaler in Zero Trust, Akamai in ADC, hyperscalers everywhere.",
+        "mitigation": "Platform bundling of security+compute+storage on one network",
+        "severity": "Medium",
+        "confidence": "High"
+      },
+      {
+        "category": "Content moderation / geopolitical risk",
+        "description": "Decisions about who stays online (historically Daily Stormer, etc.) create political pressure on a chokepoint company.",
+        "mitigation": "Radical transparency practices; legal/compliance team; dual-class control allows consistency",
+        "severity": "Medium",
+        "confidence": "Medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "GDPR / EU data residency",
+        "US CISA critical infrastructure expectations (Cloudflare as internet infrastructure)",
+        "Sector compliance for Zero Trust customers (HIPAA, FedRAMP pathways)",
+        "Content liability and intermediary safe harbor debates"
+      ],
+      "oversightBodies": [
+        "CISA",
+        "EU data protection authorities",
+        "National telecom/competition regulators"
+      ],
+      "pendingLegislation": [
+        "EU AI Act (agentic systems running on Cloudflare edge)",
+        "Possible US rules on internet chokepoints and content moderation"
+      ],
+      "notes": "Cloudflare is increasingly treated as critical internet infrastructure. That raises the bar for reliability, transparency and government cooperation — and makes outage and moderation decisions political events.",
+      "overallRisk": "Medium-High"
+    },
+    "leadership": [
+      {
+        "name": "Matthew Prince",
+        "title": "Co-Founder, Co-Chair & Chief Executive Officer",
+        "initials": "MP",
+        "background": "Co-founded Unspam/Project Honey Pot then Cloudflare; long-time CEO; vocal on internet policy and AI operating model",
+        "linkedInUrl": "https://www.linkedin.com/in/m/"
+      },
+      {
+        "name": "Michelle Zatlyn",
+        "title": "Co-Founder, Co-Chair & President",
+        "initials": "MZ",
+        "background": "Ex-Google; co-founded Cloudflare; elevated to President in 2020; dual-class co-controller",
+        "linkedInUrl": "https://www.linkedin.com/in/michellezatlyn/"
+      },
+      {
+        "name": "Thomas Seifert",
+        "title": "Chief Financial Officer",
+        "initials": "TS",
+        "background": "Former CFO of Broadcom and other public tech companies; guides Cloudflare through scale and capital allocation",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Lee Holloway",
+        "title": "Co-Founder",
+        "initials": "LH",
+        "background": "Co-founded Cloudflare with Prince after Project Honey Pot; less public-facing than Prince/Zatlyn",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Dane Knecht",
+        "title": "Chief Technology Officer",
+        "initials": "DK",
+        "background": "Longtime Cloudflare engineering leader overseeing network and product technology",
+        "linkedInUrl": ""
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Matthew Prince",
+        "title": "Co-Chair & CEO",
+        "affiliation": "Cloudflare",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "Michelle Zatlyn",
+        "title": "Co-Chair & President",
+        "affiliation": "Cloudflare",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "Carl Ledbetter",
+        "title": "Director",
+        "affiliation": "New Enterprise Associates (historical board role)",
+        "isInvestorSeat": true
+      },
+      {
+        "name": "Independent directors",
+        "title": "Board independents",
+        "affiliation": "Various",
+        "isInvestorSeat": false
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [
+        {
+          "name": "Thomas Seifert",
+          "title": "CFO",
+          "date": "~2021+",
+          "previousCompany": "Broadcom"
+        },
+        {
+          "name": "Dane Knecht",
+          "title": "CTO",
+          "date": "Early employee → CTO",
+          "previousCompany": "Inside Cloudflare"
+        }
+      ],
+      "notableDepartures": [
+        {
+          "name": "~1,100 employees",
+          "title": "Workforce reduction",
+          "date": "2026",
+          "newRole": "Roles described as made obsolete by AI"
+        }
+      ]
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering & product",
+        "percentage": "~45–55%"
+      },
+      {
+        "function": "Sales & marketing",
+        "percentage": "~30–35%"
+      },
+      {
+        "function": "G&A and network ops",
+        "percentage": "~15–20%"
+      }
+    ],
+    "gtmMotion": "Freemium/self-serve land (free plans for sites and devs) → Pro/Business upgrade → Zero Trust and application services enterprise deals → platform expansion into Workers, R2 and AI Gateway. Large deals now reach tens of millions in ACV; sales intensity increased as Zero Trust and AI platform motion matured. Marketplace and channel partners support regulated buyers.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Internet-native startups and developers",
+        "tags": [
+          "Workers",
+          "Pages",
+          "Free tier"
+        ],
+        "sizeEstimate": "Large top of funnel"
+      },
+      {
+        "segment": "Enterprises modernizing security (Zero Trust)",
+        "tags": [
+          "SASE",
+          "VPN replacement"
+        ],
+        "sizeEstimate": "4,416+ $100k customers"
+      },
+      {
+        "segment": "AI product companies and agents",
+        "tags": [
+          "AI Gateway",
+          "Workers AI",
+          "R2"
+        ],
+        "sizeEstimate": "Fastest-growing ICP"
+      },
+      {
+        "segment": "Public sector and regulated",
+        "tags": [
+          "Compliance",
+          "Critical infrastructure"
+        ],
+        "sizeEstimate": "Growing but politically sensitive"
+      }
+    ],
+    "distributionChannels": [
+      {
+        "channel": "Self-serve freemium",
+        "efficiency": "Massive top-of-funnel; converts to paid sites and platforms"
+      },
+      {
+        "channel": "Direct enterprise sales",
+        "efficiency": "Zero Trust and app services drive $100k–$40M+ ACVs"
+      },
+      {
+        "channel": "Cloud/service provider partnerships",
+        "efficiency": "Network and channel partnerships for global reach"
+      },
+      {
+        "channel": "Developer community & open standards",
+        "efficiency": "Workers docs, blogs and standards work create pull"
+      }
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Self-serve instant; Zero Trust/enterprise security 2–4 quarters",
+      "dealSizeRange": "Free → $20/mo Pro → six-/seven-figure enterprise; largest ever ~$42.5M/yr average",
+      "winRate": "Not disclosed; new ACV growth ~50% YoY in Q4 2025"
+    },
+    "knownCustomers": [
+      {
+        "name": "Governments & large public institutions",
+        "description": "Zero Trust and application security deployments worldwide"
+      },
+      {
+        "name": "Major internet platforms",
+        "description": "Traffic for a large share of consumer internet properties flows through Cloudflare"
+      },
+      {
+        "name": "Shopify / SaaS platforms",
+        "description": "Representative large customer pattern (platforms protecting merchant traffic)"
+      },
+      {
+        "name": "X / ChatGPT-class outages customers",
+        "description": "High-profile properties rely on Cloudflare during attacks and outages"
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Okta / Entra ID / identity providers",
+        "type": "Zero Trust",
+        "description": "Policy integrates with customer identity"
+      },
+      {
+        "partner": "LLM providers via AI Gateway",
+        "type": "AI",
+        "description": "Proxy and meter LLM APIs"
+      },
+      {
+        "partner": "S3 ecosystem",
+        "type": "Storage",
+        "description": "R2 compatibility with existing tooling"
+      },
+      {
+        "partner": "SIs and security resellers",
+        "type": "Channel",
+        "description": "Enterprise Zero Trust rollouts"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2009",
+        "event": "Cloudflare founded",
+        "description": "Prince, Holloway and Zatlyn; out of Project Honey Pot"
+      },
+      {
+        "date": "2014",
+        "event": "Series D $110M at ~$3.5B",
+        "description": "Strategic investors: Baidu, Microsoft, Qualcomm, Google CapitalG"
+      },
+      {
+        "date": "2019-09-13",
+        "event": "IPO on NYSE",
+        "description": "Listed as NET after dual-class structure disclosure"
+      },
+      {
+        "date": "2020",
+        "event": "Michelle Zatlyn becomes President",
+        "description": "Founders consolidate long-term control roles"
+      },
+      {
+        "date": "2021–2023",
+        "event": "Platform expansion",
+        "description": "Workers, R2, Zero Trust, AI services grow into core revenue"
+      },
+      {
+        "date": "2025-Q4",
+        "event": "Largest ACV ever",
+        "description": "~$42.5M average annual value deal; new ACV +~50%"
+      },
+      {
+        "date": "2026",
+        "event": "AI-first reorg",
+        "description": "~1,100 roles cut; agentic AI-first operating model announced"
+      },
+      {
+        "date": "2026-08",
+        "event": "Q2 2026 +36% growth",
+        "description": "$696.1M revenue; FY guide toward $2.87B"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Cloudflare Q2 2026 revenue $696.1M, +36%",
+        "source": "Cloudflare / Yahoo Finance",
+        "date": "2026-08-06",
+        "summary": "Acceleration with record large customers and developers; full-year forecast raised."
+      },
+      {
+        "headline": "Cloudflare cuts ~1,100 roles in AI-driven restructure",
+        "source": "Founder letter / Wikipedia",
+        "date": "2026",
+        "summary": "Prince says cuts are about AI-obsolete roles, not performance; promises higher headcount by end-2027."
+      },
+      {
+        "headline": "Outage impacting X, ChatGPT and other sites resolved",
+        "source": "CNBC",
+        "date": "2026-03",
+        "summary": "Reminder of Cloudflare’s chokepoint role when the network or configuration fails."
+      }
+    ],
+    "sources": [
+      {
+        "claim": "Q2 2026 revenue $696.1M (+36%); FCF $56.4M; cash $4.16B",
+        "sourceName": "Cloudflare Q2 2026 press release",
+        "url": "https://www.cloudflare.com/press/press-releases/2026/cloudflare-announces-second-quarter-2026-financial-results/",
+        "reliability": "Primary — company filing"
+      },
+      {
+        "claim": "Q1 2026 revenue $639.8M (+34%); 4,416 $100k+ customers",
+        "sourceName": "Cloudflare Q1 2026 press release / SEC exhibit",
+        "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000033/q126exhibit991.htm",
+        "reliability": "Primary — SEC exhibit"
+      },
+      {
+        "claim": "Founders, founding date, history",
+        "sourceName": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Cloudflare",
+        "reliability": "High — secondary with citations"
+      },
+      {
+        "claim": "Series funding amounts and investors",
+        "sourceName": "Tracxn / Crunchbase",
+        "url": "https://tracxn.com/d/companies/cloudflare/funding-and-investors",
+        "reliability": "Medium — aggregator data"
+      }
+    ],
+    "jobs": "https://www.cloudflare.com/careers/"
+  }
+}

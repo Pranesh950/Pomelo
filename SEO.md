@@ -87,6 +87,28 @@ Dedicated `/category/:slug` pages (e.g., `/category/ai-machine-learning`, `/cate
 - Points to sitemap location
 - Blocks low-value parameter URLs
 
+### Deep links and the 4xx check
+- Every route the site links to must exist as a prerendered file. `/login` and
+  `/launch/submit` are linked from the header and every launch/blog CTA, so
+  `scripts/prerender.mjs` writes them as `noindex, follow` shells — a linked
+  route with no file is a 404 the site publishes about itself.
+- `scripts/audit-links.mjs` (part of `npm run build`) fails the build when any
+  internal `<a href>` has neither a prerendered page nor a static file behind it.
+  `/admin` and `/launch/<id>` are the only client-only routes it exempts.
+- Host rewrites must never point at a `.html` file: `vercel.json` sets
+  `cleanUrls: true`, so `/index.html` answers with a 308 and the rewrite resolves
+  to `NOT_FOUND`. Rewrite to the page's clean path (e.g. `/launch`) instead, and
+  keep the fallback scoped to real SPA routes rather than `/(.*)`.
+
+### IndexNow
+- `npm run submit:indexnow` re-pings every public URL.
+- `npm run submit:indexnow:changed` pings only what the deploy changed: it diffs
+  `startups.json` against the base commit for added/edited profiles and maps
+  changed posts and layout files to their URLs. Use it after a deploy so the
+  "changed pages not submitted to IndexNow" audit flag stays clear.
+- `--dry-run` prints the URL list without sending; `INDEXNOW_BASE` overrides the
+  base commit (default `HEAD~1`).
+
 ### Core Web Vitals
 - Lazy-loaded images
 - Minimal JavaScript for category pages

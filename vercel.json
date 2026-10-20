@@ -3,9 +3,8 @@
   "installCommand": "npm install --legacy-peer-deps",
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "/api/sitemap" },
-    { "source": "/signup", "destination": "/signup/index.html" },
-    { "source": "/launch", "destination": "/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/launch/:launchId", "destination": "/launch" },
+    { "source": "/admin", "destination": "/" }
   ],
   "headers": [
     {
@@ -40,6 +39,18 @@
       "headers": [
         { "key": "X-Robots-Tag", "value": "index, follow, max-snippet:-1, max-image-preview:large" },
         { "key": "Content-Disposition", "value": "inline" }
+      ]
+    },
+    {
+      "source": "/launch/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, follow" }
+      ]
+    },
+    {
+      "source": "/admin",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
     },
     {

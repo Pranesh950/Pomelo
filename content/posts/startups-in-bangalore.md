@@ -79,7 +79,7 @@ As of 2026, Bangalore is home to more unicorns than any other Indian city. Here 
 
 ### SaaS & Enterprise Tech
 
-Bangalore is India's undisputed SaaS capital. The combination of deep engineering talent (thanks to the IT services legacy), global customer awareness (thanks to MNC R&D centers), and a supportive founder community has created a flywheel. Bangalore SaaS companies like [Zoho](/startup/zoho), Freshworks, BrowserStack, Chargebee, Postman, and Hasura are used by companies worldwide.
+Bangalore is India's undisputed SaaS capital. The combination of deep engineering talent (thanks to the IT services legacy), global customer awareness (thanks to MNC R&D centers), and a supportive founder community has created a flywheel. Bangalore SaaS companies like Freshworks, BrowserStack, Chargebee, Postman, and Hasura are used by companies worldwide.
 
 The city's [Developer Tools](/category/developer-tools) and [Cloud & Infrastructure](/category/cloud-infrastructure) startups are particularly strong — developer-first products built by engineers for engineers.
 

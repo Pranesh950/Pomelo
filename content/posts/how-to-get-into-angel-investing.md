@@ -137,7 +137,7 @@ Aim for 20+ investments over 3–5 years. At $5K–$25K each, that's $100K–$50
 
 - **Stage:** Mix of pre-seed (highest risk/reward) and seed (slightly de-risked)
 - **Sector:** Don't put everything in AI or everything in B2B SaaS
-- **Geography:** Great companies are built everywhere — [startups in Bangalore](/category/startups-in-bangalore), [best startups in India](/category/best-startups-in-india), and emerging ecosystems often have lower valuations than Silicon Valley
+- **Geography:** Great companies are built everywhere — [startups in Bangalore](/blog/startups-in-bangalore), [best startups in India](/blog/best-startups-in-india), and emerging ecosystems often have lower valuations than Silicon Valley
 
 ### Keep a decision journal:
 

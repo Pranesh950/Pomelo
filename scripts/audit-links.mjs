@@ -161,6 +161,38 @@ if (orphanStartupPages.length > 0) {
   console.log(`  ✓ No orphan startup pages — all ${byId.size} reachable via static links.`);
 }
 
+// ---------- 3b. Internal links that resolve to nothing ----------
+
+// Every on-site <a href> above is a link the site publishes about itself. If it
+// has no prerendered page and no file behind it, that is a 404 — so one bad
+// href in a shared template or content file becomes hundreds of broken links.
+// Routes the SPA owns are exempt: they are rendered client-side from the URL.
+const SPA_ONLY_ROUTES = [/^\/admin$/, /^\/launch\/[^/]+$/];
+function isStaticFile(urlPath) {
+  return fs.existsSync(path.join(DIST, urlPath.replace(/^\//, '')));
+}
+
+const brokenTargets = new Map(); // urlPath -> number of pages linking to it
+for (const [from, out] of pages) {
+  for (const href of out) {
+    if (pages.has(href) || isStaticFile(href)) continue;
+    if (href.startsWith('/api/')) continue;
+    if (SPA_ONLY_ROUTES.some((re) => re.test(href))) continue;
+    brokenTargets.set(href, (brokenTargets.get(href) || 0) + 1);
+  }
+}
+
+if (brokenTargets.size > 0) {
+  const sample = [...brokenTargets.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 10)
+    .map(([href, n]) => `${href} (linked from ${n} page${n === 1 ? '' : 's'})`)
+    .join(', ');
+  fail(`${brokenTargets.size} internal link target(s) have no page and no file: ${sample}${brokenTargets.size > 10 ? ' …' : ''}`);
+} else {
+  console.log('  ✓ No internal links to missing pages.');
+}
+
 // Reachability of the safety-net pages
 for (const p of ['/startups', '/blog', '/about']) {
   if (pages.has(p) && !visited.has(p)) warn(`Safety-net page ${p} is not reachable from / (add it to the homepage noscript).`);

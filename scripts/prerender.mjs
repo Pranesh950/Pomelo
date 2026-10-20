@@ -72,8 +72,10 @@ const startups = [...firestoreStartups, ...additionalLocal]
   .filter(s => {
     const n = (s.name || '').toLowerCase();
     const i = (s.id || '').toLowerCase();
-    // cognition re-instated as public in Sept 2026
-    return !n.includes('strip') && !i.includes('strip');
+    // cognition re-instated as public in Sept 2026; match blocked names exactly
+    // so legitimate companies like Stripe are not hidden.
+    const isStrip = n === 'strip' || i === 'strip' || n.includes('stripchat') || i.includes('stripchat');
+    return !isStrip;
   });
 
 console.log(`[Prerender] Total startups: ${startups.length} (${firestoreStartups.length} from Firestore, ${additionalLocal.length} from local JSON)`);
@@ -138,7 +140,7 @@ const CATEGORY_CONTENT = {
     description: "Browse our directory of Developer Tools startups with AI-researched profiles, funding data, financial metrics, competitive analysis, and more.",
   },
   "Biotech & Life Sciences": {
-    intro: "Explore biotech and life sciences startups — companies advancing drug discovery, genomics, synthetic biology, medical devices, diagnostics, and therapeutic platforms.",
+    intro: "Explore biotech and life sciences startups — companies advancing drug discovery, genomics, synthetic biology, medical devices, diagnostics, consumer health wearables, and therapeutic platforms.",
     description: "Browse our directory of Biotech & Life Sciences startups with AI-researched profiles, funding data, financial metrics, competitive analysis, and more.",
   },
   "Aerospace & Defense": {
@@ -566,6 +568,35 @@ const signupMeta = `
 const signupHtml = rebuildHead(template, signupMeta);
 fs.writeFileSync(path.join(signupDir, 'index.html'), signupHtml);
 console.log('✓ Prerendered: /signup');
+
+// Prerender the two linked SPA routes that are not content pages: /login and
+// /launch/submit. Both are linked from the header, the launch board and the
+// blog CTAs, so a missing file here means the site publishes links to its own
+// 404 (Ahrefs reports them as "Links to 4xx URLs"). They stay noindex — there
+// is nothing to rank — but they must answer 200 when opened directly or
+// crawled. `follow` is kept so the launch-board and blog link equity still
+// flows through them.
+const loginDir = path.join(DIST, 'login');
+fs.mkdirSync(loginDir, { recursive: true });
+const loginMeta = `
+    <title>Log in - StartupWiki</title>
+    <meta name="description" content="Sign in to StartupWiki to submit a launch, follow startups, and manage your profile." />
+    <link rel="canonical" href="${SITE_URL}/login" />
+    <meta name="robots" content="noindex, follow" />
+`.trim();
+fs.writeFileSync(path.join(loginDir, 'index.html'), rebuildHead(template, loginMeta));
+console.log('✓ Prerendered: /login (noindex)');
+
+const launchSubmitDir = path.join(DIST, 'launch', 'submit');
+fs.mkdirSync(launchSubmitDir, { recursive: true });
+const launchSubmitMeta = `
+    <title>Submit a Launch - StartupWiki</title>
+    <meta name="description" content="Put your product on the StartupWiki launch board: a week in front of the startup community and a lasting do-follow backlink to your site." />
+    <link rel="canonical" href="${SITE_URL}/launch/submit" />
+    <meta name="robots" content="noindex, follow" />
+`.trim();
+fs.writeFileSync(path.join(launchSubmitDir, 'index.html'), rebuildHead(template, launchSubmitMeta));
+console.log('✓ Prerendered: /launch/submit (noindex)');
 
 // --- BLOG PRERENDERING ---
 

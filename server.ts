@@ -489,12 +489,12 @@ function readStartups(): any[] {
       if (Array.isArray(list)) {
         // Skip the reserved _meta documentation record (see PROFILES.md)
         const noMeta = list.filter((s: any) => !isMetaRecord(s));
-        // Automatically filter out strip/stripe from the local JSON ledger
-        // (cognition re-instated as public in Sept 2026)
+        // Automatically filter out the blocked strip/Stripchat entries from the local JSON ledger
+        // (cognition re-instated as public in Sept 2026). Match exact names so Stripe is kept.
         const cleanedList = noMeta.filter((s: any) => {
           const nameLower = (s.name || "").toLowerCase();
           const idLower = (s.id || "").toLowerCase();
-          const shouldRemove = nameLower.includes("strip") || idLower.includes("strip");
+          const shouldRemove = nameLower === "strip" || idLower === "strip" || nameLower.includes("stripchat") || idLower.includes("stripchat");
           return !shouldRemove;
         });
 
