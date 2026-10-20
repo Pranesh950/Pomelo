@@ -1,25 +1,48 @@
-import { GoogleGenAI } from "@google/genai";
 import express, { Response as ExpressResponse } from "express";
 import path from "path";
 import fs from "fs";
 import os from "os";
+import zlib from "zlib";
 import crypto from "crypto";
 import { execSync } from "child_process";
 import dotenv from "dotenv";
-import * as cheerio from "cheerio";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import matter from "gray-matter";
 import { marked } from "marked";
 import multer from "multer";
-import readline from "readline";
-import { runWritePipeline } from "./src/pipelines/write-pipeline";
-import { startInteractiveCli } from "./src/cli/index.js";
 import { isMetaRecord, META_RECORD } from "./src/pipelines/storage/transactional";
 import { isBoardLaunch, rankLaunches } from "./src/launch-ranking";
 import mcpHandler from "./api/mcp";
 
 dotenv.config();
+
+// Serverless platforms (Vercel functions) mount a read-only filesystem except
+// for /tmp, so any file writes must go to the OS temp dir there. Never throw at
+// module scope — an import-time crash here would take down every route.
+const IS_SERVERLESS = !!process.env.VERCEL;
+
+// The AI research stack (@langchain/*, @google/genai, cheerio) and the interactive
+// CLI are only needed by the generation/scraping routes. Loading them lazily keeps
+// the read-only endpoints — which serve every page view — free of a multi-second
+// cold start on serverless.
+let cheerioModule: any = null;
+async function loadCheerio(): Promise<{ load: (html: string) => any }> {
+  if (!cheerioModule) {
+    const mod: any = await import("cheerio");
+    cheerioModule = mod?.load ? mod : mod?.default;
+  }
+  return cheerioModule;
+}
+
+let geminiModule: any = null;
+async function loadGeminiClientClass(): Promise<any> {
+  if (!geminiModule) {
+    const mod: any = await import("@google/genai");
+    geminiModule = mod?.GoogleGenAI ? mod : mod?.default;
+  }
+  return geminiModule.GoogleGenAI;
+}
 
 // Firebase Admin SDK — write to Firestore examples collection
 const SERVICE_ACCOUNT_PATH = path.join(process.cwd(), "firebase-service-account.json");
@@ -45,13 +68,19 @@ async function initFirebase() {
     firestoreDb.settings({ ignoreUndefinedProperties: true });
     console.log("[Firebase] Firestore ready.");
 
-    // Auto-create Firestore database if it doesn't exist
-    await ensureFirestoreExists();
+    // Auto-create Firestore database if it doesn't exist (long-running server only)
+    if (!IS_SERVERLESS) {
+      await ensureFirestoreExists();
+    }
 
-    // Sync startups.json to Firestore on startup (non-blocking)
-    syncStartupsToFirestore().catch(err => {
-      console.warn("[Firebase] Background sync failed:", err.message);
-    });
+    // Sync startups.json to Firestore on startup (non-blocking). Skipped on
+    // serverless: rewriting ~600 documents on every cold start slows down the
+    // very request that triggered it and burns quota for nothing.
+    if (!IS_SERVERLESS) {
+      syncStartupsToFirestore().catch(err => {
+        console.warn("[Firebase] Background sync failed:", err.message);
+      });
+    }
   } catch (e: any) {
     console.warn("[Firebase] Not available — skipping Firestore writes:", e.message);
   }
@@ -312,7 +341,6 @@ const PORT = 3000;
 // Serverless platforms (Vercel functions) mount a read-only filesystem except
 // for /tmp, so any file writes must go to the OS temp dir there. Never throw at
 // module scope — an import-time crash here would take down every route.
-const IS_SERVERLESS = !!process.env.VERCEL;
 const DATA_DIR = IS_SERVERLESS ? os.tmpdir() : process.cwd();
 const UPLOADS_DIR = path.join(DATA_DIR, "uploads");
 try {
@@ -480,10 +508,23 @@ function stripImageDataUrls(obj: any): any {
   return cleaned;
 }
 
-// Helper to safely read and write startup entries
+// Helper to safely read and write startup entries.
+// startups.json is a multi-megabyte pretty-printed ledger: re-reading and
+// re-parsing it on every request dominates /api latency on warm lambdas, so the
+// parsed list is cached and revalidated against the file's mtime + size.
+let startupsFileCache: { key: string; list: any[] } | undefined;
+// Memoised /api/startups payloads (declared here so writeStartups can invalidate
+// it); the list route refreshes it on a TTL.
+let startupsListCache: { at: number; full: string; summary: string } | undefined;
+
 function readStartups(): any[] {
   try {
     if (fs.existsSync(DATA_FILE)) {
+      const stat = fs.statSync(DATA_FILE);
+      const cacheKey = `${stat.mtimeMs}:${stat.size}`;
+      if (startupsFileCache && startupsFileCache.key === cacheKey) {
+        return startupsFileCache.list;
+      }
       const content = fs.readFileSync(DATA_FILE, "utf-8");
       const list = JSON.parse(content);
       if (Array.isArray(list)) {
@@ -510,8 +551,12 @@ function readStartups(): any[] {
           console.log(`[Local Ledger Cleanup] Removed unwanted items or duplicates. Size from ${noMeta.length} to ${listToReturn.length}`);
           writeStartups(listToReturn);
         }
+        // Re-stat after a cleanup write so the cached key matches the new file.
+        const refreshed = fs.statSync(DATA_FILE);
+        startupsFileCache = { key: `${refreshed.mtimeMs}:${refreshed.size}`, list: listToReturn };
         return listToReturn;
       }
+      startupsFileCache = { key: cacheKey, list };
       return list;
     }
   } catch (error) {
@@ -539,6 +584,9 @@ function writeStartups(data: any[]) {
     }).filter((s: any) => !isMetaRecord(s));
     // Always keep the reserved _meta documentation record as element [0] (see PROFILES.md)
     fs.writeFileSync(DATA_FILE, JSON.stringify([META_RECORD, ...cleaned], null, 2), "utf-8");
+    // The file changed — drop the parsed cache so the next read revalidates.
+    startupsFileCache = undefined;
+    startupsListCache = undefined;
   } catch (error) {
     console.error("Error writing startups data file:", error);
   }
@@ -552,12 +600,13 @@ function resetGeminiClient() {
   currentGeminiKey = "";
 }
 
-function getGeminiClient(overrideKey?: string) {
+async function getGeminiClient(overrideKey?: string) {
   const key = overrideKey || process.env.GEMINI_API_KEY;
   if (!key) {
     throw new Error("GEMINI_API_KEY is not defined. Please configure your key in Settings > Secrets.");
   }
   if (!aiClient || key !== currentGeminiKey) {
+    const { GoogleGenAI } = await loadGeminiClientClass();
     currentGeminiKey = key;
     aiClient = new GoogleGenAI({
       apiKey: key,
@@ -847,7 +896,7 @@ async function tryGeminiKey(
 ): Promise<string | null> {
   try {
     console.log(`[Gemini SDK Direct API] Querying model "gemini-2.5-flash" with ${keyLabel} key...`);
-    const client = getGeminiClient(apiKey);
+    const client = await getGeminiClient(apiKey);
     const config: any = {
       temperature: options.temperature ?? 0.6,
     };
@@ -1409,7 +1458,7 @@ async function streamAgent4Generation(
       broadcastStream(tempId, "agent", { agent: "System Orchestrator", content: `Agent-4: Gemini ${keyLabel} key — attempting...` });
       resetGeminiClient();
       try {
-        const client = getGeminiClient(apiKey);
+    const client = await getGeminiClient(apiKey);
         const config: any = { temperature: options.temperature ?? 0.6 };
         if (options.systemPrompt) config.systemInstruction = options.systemPrompt;
         if (options.responseJson) config.responseMimeType = "application/json";
@@ -2198,7 +2247,7 @@ async function runDuckDuckGoSearch(query: string): Promise<SearchResult[]> {
     clearTimeout(timeoutId);
     if (!response.ok) throw new Error(`DuckDuckGo HTML returned status code ${response.status}`);
     const htmlText = await response.text();
-    const $ = cheerio.load(htmlText);
+    const $ = (await loadCheerio()).load(htmlText);
     const results: SearchResult[] = [];
 
     $(".result").each((index, element) => {
@@ -2440,7 +2489,7 @@ async function fetchLaunchPage(websiteUrl: string): Promise<{ html: string; text
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
       await page.goto(websiteUrl, { waitUntil: "domcontentloaded", timeout: 15000 });
       const html = await page.content();
-      const $ = cheerio.load(html);
+      const $ = (await loadCheerio()).load(html);
       return {
         html,
         text: $("body").text().replace(/\s+/g, " ").trim(),
@@ -2464,7 +2513,7 @@ async function fetchLaunchPage(websiteUrl: string): Promise<{ html: string; text
     });
     if (!response.ok) throw new Error(`Website returned ${response.status}`);
     const html = (await response.text()).slice(0, 2_000_000);
-    const $ = cheerio.load(html);
+    const $ = (await loadCheerio()).load(html);
     return { html, text: $("body").text().replace(/\s+/g, " ").trim(), finalUrl: response.url || websiteUrl };
   } finally {
     clearTimeout(timeout);
@@ -2516,8 +2565,8 @@ function isStartupWikiBadgeImage(src: string | undefined, baseUrl: string): bool
 // The embed gate: the site must show the Featured on StartupWiki badge image,
 // and that image must itself be a do-follow link to the /launch board — i.e. an
 // <a href="https://startupwiki.tech/launch"> wrapping an <img> of the badge asset.
-function hasLaunchBadge(page: { html: string; finalUrl: string }): boolean {
-  const $ = cheerio.load(page.html);
+async function hasLaunchBadge(page: { html: string; finalUrl: string }): Promise<boolean> {
+  const $ = (await loadCheerio()).load(page.html);
   const baseUrl = page.finalUrl;
   for (const anchor of $("a[href]").toArray()) {
     const $anchor = $(anchor);
@@ -2679,7 +2728,7 @@ app.post("/api/launches/autofill", async (req, res) => {
   if (!websiteUrl) return res.status(400).json({ error: "Enter a valid public website URL." });
   try {
     const page = await fetchLaunchPage(websiteUrl);
-    const $ = cheerio.load(page.html);
+    const $ = (await loadCheerio()).load(page.html);
     const metadata: any = {
       websiteUrl,
       productName: $("meta[property='og:site_name']").attr("content") || $("title").text().trim(),
@@ -2723,7 +2772,7 @@ app.post("/api/launches/capture", async (req, res) => {
   if (!websiteUrl) return res.status(400).json({ error: "Enter a valid public website URL." });
   try {
     const page = await fetchLaunchPage(websiteUrl);
-    const $ = cheerio.load(page.html);
+    const $ = (await loadCheerio()).load(page.html);
     const ogImage = $("meta[property='og:image']").attr("content") || $("link[rel*='icon']").first().attr("href");
     if (ogImage) {
       let imageUrl = ogImage.startsWith("http") ? ogImage : new URL(ogImage, page.finalUrl).toString();
@@ -2770,8 +2819,8 @@ app.post("/api/launches/verify", async (req, res) => {
       }
       return res.status(422).json({ verified: false, code: "SITE_UNREACHABLE", message: `Could not access ${websiteUrl}: ${msg || "unknown error"}. Check the URL and try again.` });
     }
-    const $ = cheerio.load(page.html);
-    const verified = hasLaunchBadge(page);
+    const $ = (await loadCheerio()).load(page.html);
+    const verified = await hasLaunchBadge(page);
     if (!verified) return res.status(422).json({ verified: false, code: "BADGE_NOT_FOUND", message: "We could not find the Featured on StartupWiki badge in your website's index.html. Add the badge embed below to the index.html your server loads first — not only inside a JavaScript-rendered component — as a do-follow link to https://startupwiki.tech/launch, then try again." });
     const domainRating = await getAhrefsDomainRating(websiteUrl);
     if (domainRating === null) return res.status(502).json({ verified: false, code: "DR_UNAVAILABLE", message: "We could not look up your domain rating right now. Please try again in a few minutes." });
@@ -2803,7 +2852,7 @@ app.post("/api/launches", requireAuthenticatedUser, async (req: any, res) => {
 
   try {
       const page = await fetchLaunchPage(websiteUrl);
-      if (!hasLaunchBadge(page)) return res.status(422).json({ error: "We could not find the Featured on StartupWiki badge in your website's index.html. Add the badge embed to the index.html your server loads first — not only inside a JavaScript-rendered component — as a do-follow link to https://startupwiki.tech/launch, then re-verify." });
+      if (!(await hasLaunchBadge(page))) return res.status(422).json({ error: "We could not find the Featured on StartupWiki badge in your website's index.html. Add the badge embed to the index.html your server loads first — not only inside a JavaScript-rendered component — as a do-follow link to https://startupwiki.tech/launch, then re-verify." });
       const domainRating = await getAhrefsDomainRating(websiteUrl);
       if (domainRating === null) return res.status(502).json({ error: "We could not verify your domain authority right now. Please try again in a few minutes." });
       const safetyIssue = findLaunchSafetyIssue([name, category, tagline, about, effectiveLongDescription, problem, marketingToolCategory, page.text]);
@@ -2858,8 +2907,24 @@ app.delete("/api/launches", requireAdmin, async (req: any, res) => {
 });
 
 // 1. List all startups from Firestore
-app.get("/api/startups", async (req, res) => {
-  res.set("Cache-Control", "public, max-age=60, stale-while-revalidate=30");
+// The directory grid only ever renders card fields — it never touches the deep
+// research profile (~90% of the payload) or the agent logs. `?view=summary`
+// returns everything except those two, which shrinks the response by an order
+// of magnitude; the full record still comes from /api/startups/:id.
+function toStartupSummary(s: any) {
+  if (!s || typeof s !== "object") return s;
+  const { agentLogs: _agentLogs, profile, ...rest } = s;
+  if (profile && typeof profile === "object" && profile.header) {
+    // Keep the header: stage/logo drive the size filter and the card badges.
+    return { ...rest, profile: { header: profile.header } };
+  }
+  return rest;
+}
+
+const STARTUPS_LIST_TTL_MS = 60_000;
+const STARTUPS_LIST_CACHE_CONTROL = "public, max-age=60, s-maxage=300, stale-while-revalidate=600";
+
+async function collectMergedStartups(): Promise<any[]> {
   // Collect from both Firestore and local, merge by ID
   let firestoreList: any[] = [];
   if (firestoreDb) {
@@ -2878,17 +2943,52 @@ app.get("/api/startups", async (req, res) => {
       firestoreList.push(s);
     }
   }
-  res.json(firestoreList);
+  return firestoreList;
+}
+
+// Serialise once per cache window and gzip on the way out: the full ledger is
+// megabytes of JSON, and re-stringifying (and shipping it uncompressed) per
+// request is pure latency.
+function sendJsonPayload(req: any, res: ExpressResponse, payload: string, cacheControl?: string) {
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  if (cacheControl) res.setHeader("Cache-Control", cacheControl);
+  res.setHeader("Vary", "Accept-Encoding");
+  const acceptsGzip = /\bgzip\b/.test(String(req.headers["accept-encoding"] || ""));
+  if (acceptsGzip && payload.length > 2048) {
+    res.setHeader("Content-Encoding", "gzip");
+    return res.end(zlib.gzipSync(Buffer.from(payload, "utf8")));
+  }
+  return res.end(payload);
+}
+
+app.get("/api/startups", async (req, res) => {
+  try {
+    const now = Date.now();
+    if (!startupsListCache || now - startupsListCache.at > STARTUPS_LIST_TTL_MS) {
+      const merged = await collectMergedStartups();
+      startupsListCache = {
+        at: now,
+        full: JSON.stringify(merged),
+        summary: JSON.stringify(merged.map(toStartupSummary)),
+      };
+    }
+    const payload = req.query.view === "summary" ? startupsListCache.summary : startupsListCache.full;
+    sendJsonPayload(req, res, payload, STARTUPS_LIST_CACHE_CONTROL);
+  } catch (error: any) {
+    console.error("[Startups] Failed to list startups:", error);
+    res.status(500).json({ error: "Failed to load startups" });
+  }
 });
 
 // 2. Get a single startup profile from Firestore
 app.get("/api/startups/:id", async (req, res) => {
   const { id } = req.params;
+  const cacheControl = "public, max-age=60, s-maxage=300, stale-while-revalidate=600";
   if (firestoreDb) {
     try {
       const doc = await firestoreDb.collection("startups").doc(id).get();
       if (doc.exists) {
-        return res.json({ id: doc.id, ...doc.data() });
+        return sendJsonPayload(req, res, JSON.stringify({ id: doc.id, ...doc.data() }), cacheControl);
       }
     } catch (err: any) {
       console.warn("Firestore fetch failed, falling back to local file:", err.message);
@@ -2898,7 +2998,7 @@ app.get("/api/startups/:id", async (req, res) => {
   if (!local) {
     return res.status(404).json({ error: "Startup not found on the wiki" });
   }
-  res.json(local);
+  sendJsonPayload(req, res, JSON.stringify(local), cacheControl);
 });
 
 // 3. Delete a startup from Firestore
@@ -5974,7 +6074,11 @@ async function startServer() {
   app.listen(PORT, "0.0.0.0", () => {
     console.log(`[StartupWiki Server] Active at http://0.0.0.0:${PORT} in ${process.env.NODE_ENV || "development"} mode`);
     syncLocalToFirestore();
-    startInteractiveCli(firestoreDb);
+    // The CLI pulls in the whole AI research stack; load it only once the HTTP
+    // server is up so it never delays a request (or a serverless cold start).
+    void import("./src/cli/index.js")
+      .then(({ startInteractiveCli }) => startInteractiveCli(firestoreDb))
+      .catch((err) => console.warn("[CLI] Interactive CLI unavailable:", err?.message || err));
   });
 }
 async function syncLocalToFirestore() {

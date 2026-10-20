@@ -1,0 +1,1441 @@
+{
+  "id": "island",
+  "name": "Island",
+  "industry": "Cybersecurity / Enterprise Browser",
+  "schemaVersion": 1,
+  "tagline": "The company that created the enterprise browser category — now pitching an agentic control plane for AI-era work",
+  "elevatorPitch": "Island builds the Island Enterprise Browser, a Chromium-based workspace with security, IT and productivity controls embedded inside the browsing session rather than bolted on via proxies, DLP agents or virtual desktops. Founded in 2020 by Mike Fey (Symantec's former president and COO) and Dan Amiga (founder of Fireglass, acquired by Symantec in 2017), it stayed in stealth for ~18 months, launched the category in February 2022, and reached unicorn status ($1.3B) within weeks. Valuation ladder: $1.5B (Oct 2023), $3B (Apr 2024), $4.8B (Mar 2025), $6.4B after a $400M Series F led by Evolution Equity Partners on September 24, 2026. Island says ARR has doubled every fiscal year since the 2022 launch, reports 450+ enterprise customers (March 2025), employs ~1,000 people, and has expanded from the browser into a browser extension, a rebuilt SASE stack (Enterprise Network) and AI-agent governance (Enterprise AI).",
+  "logoEmoji": "🏝️",
+  "websiteUrl": "https://island.io",
+  "foundedYear": "2020",
+  "location": "Dallas, Texas, USA (R&D in Tel Aviv; office in London)",
+  "founders": [
+    "Mike Fey",
+    "Dan Amiga"
+  ],
+  "lastUpdated": "2026-10-19T00:00:00.000Z",
+  "profileQuality": 0.9,
+  "profile": {
+    "header": {
+      "logo": "🏝️",
+      "name": "Island",
+      "tagline": "The company that created the enterprise browser category — now pitching an agentic control plane for AI-era work",
+      "foundedYear": "2020",
+      "hq": "Dallas, Texas, USA (R&D led from Tel Aviv; London office)",
+      "employeeCount": "1,000 (company, Sept 2026); ~500 at Series E (Mar 2025); LinkedIn lists 501–1,000",
+      "website": "https://island.io",
+      "stage": "Series F (Private)"
+    },
+    "theTake": "Island's bet is architectural: security and IT control should live inside the browser session, because that is where SaaS, web apps and now AI agents actually execute. Mike Fey — previously Symantec's president and COO — and Dan Amiga — who founded Fireglass and sold it to Symantec in 2017 — spent about 18 months in stealth building a Chromium fork with enterprise controls embedded at the point of data interaction: clipboard, download, screenshot, watermarking, credential custody, web isolation and zero-trust access. Coming out in February 2022, they named the category 'Enterprise Browser' and have led it since, with 450 customers by March 2025.\n\nThe commercial trajectory is unusually clean for a new category: a $1.3B valuation within weeks of launch, $1.5B in late 2023, $3B in 2024, $4.8B in 2025, and $6.4B after a $400M Series F led by Evolution Equity Partners in September 2026. Island says ARR has doubled every fiscal year since the 2022 launch and now employs 1,000 people. It has also stopped being just a browser: an extension for consumer browsers, a rebuilt SASE stack (Enterprise Network) and an AI-governance layer (Enterprise AI) now sit under one 'agentic control plane' pitch aimed at the same CIO/CISO buying center.\n\nThe risk is that platform vendors treat browser control as a feature rather than a market. Palo Alto Networks bought Talon for $625M and offers it free to qualified SASE customers; CrowdStrike agreed to acquire Seraphic in January 2026 on an explicit 'secure any browser, no replacement' thesis; Google and Microsoft ship browser management free or nearly free. Island's counter is depth (a full workspace, not an overlay), displacement economics (retiring VDI, VPN, DLP and ZTNA line items) and regulated-industry trust, including FedRAMP In Process. If buyers decide a Chrome extension plus a SASE bundle is good enough, the stand-alone workspace faces bundling pressure it cannot beat on price alone.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "2020; emerged from stealth on February 1, 2022 after ~18 months of development",
+        "verified": true
+      },
+      {
+        "label": "Founders",
+        "value": "Mike Fey (Co-Founder & CEO; ex-Symantec president/COO, ex-McAfee GM/CTO) and Dan Amiga (Co-Founder & CTO; founder of Fireglass, acquired by Symantec 2017; IDF 8200)",
+        "verified": true
+      },
+      {
+        "label": "Latest round",
+        "value": "$400M Series F at a $6.4B valuation, announced September 24, 2026, led by Evolution Equity Partners",
+        "verified": true
+      },
+      {
+        "label": "Total funding",
+        "value": "~$730M in outside investment through Series E (company, Mar 2025); Series F adds $400M. Announced round sizes and company cumulative totals do not reconcile exactly",
+        "verified": true
+      },
+      {
+        "label": "Employees",
+        "value": "1,000 (company, Sept 2026); approximately 500 at Series E with 200+ in product/eng (Mar 2025)",
+        "verified": true
+      },
+      {
+        "label": "Revenue / ARR",
+        "value": "Absolute ARR not disclosed; company states ARR doubled every fiscal year since the 2022 launch. GetLatka estimates $87M ARR in 2024 (third-party, unverified)",
+        "verified": false
+      },
+      {
+        "label": "Customers",
+        "value": "450+ enterprise customers by March 2025; 2M+ browsers sold by Oct 2023; named 2026 references include Pfizer, TaskUs, Swiss Life, The Bank of Marion",
+        "verified": true
+      },
+      {
+        "label": "Category proof points",
+        "value": "Only vendor named a 2026 Gartner Peer Insights Customers' Choice for Secure Enterprise Browsers; Frost & Sullivan 2026 Global Zero Trust Browser Security Company of the Year; CNBC Disruptor 50 (2026); Forbes Cloud 100 (2024)",
+        "verified": true
+      }
+    ],
+    "latestSignal": [
+      {
+        "headline": "Island named the only 2026 Gartner Peer Insights Customers' Choice for Secure Enterprise Browsers",
+        "abstract": "Company press release says Island was the sole Customers' Choice vendor in the secure enterprise browser category in the 2026 Gartner Peer Insights Voice of the Customer (report published August 18, 2026).",
+        "publisher": "Island (press release)",
+        "date": "2026-10-14",
+        "url": "https://www.island.io/press/island-named-the-only-2026-gartner-r-peer-insights-tm-customers-choice-for-secure-enterprise-browsers"
+      },
+      {
+        "headline": "$400M Series F lifts valuation to $6.4B",
+        "abstract": "Evolution Equity Partners led the round with participation from Prysm Capital, Sequoia, Coatue, Cyberstarts, Insight Partners, J.P. Morgan Growth Equity Partners, Alta Park Capital, Georgian, G Squared, Squarepoint and a personal investment from Dmitri Alperovitch. Island says it employs 1,000 people and has doubled ARR every fiscal year since its 2022 launch.",
+        "publisher": "Island / GlobeNewswire",
+        "date": "2026-09-24",
+        "url": "https://www.island.io/press/island-announces-400-million-series-f-bringing-valuation-to-6-4-billion"
+      },
+      {
+        "headline": "Forrester TEI study claims 344% three-year ROI for a composite 5,000-person customer",
+        "abstract": "Commissioned study attributes $7.5M in value over three years to productivity gains ($5.1M), displaced VDI/VPN/ZTNA/DLP spend ($3.1M) and reduced risk; Forrester interviewed four Island customers to build the composite.",
+        "publisher": "Island / GlobeNewswire",
+        "date": "2026-06-17",
+        "url": "https://www.island.io/press/total-economic-impact-study-shows-island-delivered-344p-roi-to-enterprises-over-three-years"
+      },
+      {
+        "headline": "Enterprise Vibe Publishing extends governance to AI-built ('vibe-coded') internal apps",
+        "abstract": "New product lets CIOs and CISOs deploy AI-generated applications with SSO, DLP, audit trails and centralized oversight — extending Island from browsing into AI app operations.",
+        "publisher": "Island (press release)",
+        "date": "2026-08-03",
+        "url": "https://www.island.io/press/island-secures-vibe-coding-with-new-enterprise-vibe-publishing"
+      },
+      {
+        "headline": "FedRAMP 'In Process', new Enterprise Platform, SASE stack and Enterprise AI line launched",
+        "abstract": "March 2026 product push: unified platform across enterprise and consumer browsers, desktop apps and networks; 'SASE rebuilt for the AI Era' on the company's Perfect Packet Architecture; FedRAMP In Process status progressing toward FedRAMP High.",
+        "publisher": "Island (press releases)",
+        "date": "2026-03-17",
+        "url": "https://www.island.io/press/new-island-enterprise-platform"
+      }
+    ],
+    "about": "Island was founded in 2020 and stayed in stealth ~18 months before unveiling what it called the world's first Enterprise Browser in February 2022. Headquartered in Dallas, Texas, with R&D led from Tel Aviv and a London office. Co-founder and CEO Mike Fey was previously Symantec's president and COO and a GM/CTO at McAfee; co-founder and CTO Dan Amiga founded Fireglass, a browser-isolation pioneer Symantec acquired in 2017, and is a veteran of Israel's 8200 unit.\n\nThe product is a Chromium-based browser with enterprise controls in-session rather than bolted on via proxies, agents or virtual desktops. Security teams govern last-mile actions — copy, paste, download, upload, screenshots, watermarking, redaction — insert MFA, hold corporate credentials and enforce zero-trust access to SaaS and internal apps. Island has used the browser as a wedge into adjacent spend: contractor and BYOD access, M&A onboarding, privileged access management, VDI replacement, a password manager (2023), mobile clients (2022), an extension for consumer browsers, a rebuilt SASE stack (Enterprise Network, 2026) and an Enterprise AI layer for governing AI agents and AI-built apps.\n\nIsland reported 450+ enterprise customers as of March 2025, ARR doubling every fiscal year since launch, and roughly $730M raised through Series E; a $400M Series F in September 2026 led by Evolution Equity Partners took valuation to $6.4B and headcount near 1,000. Customers span financial services, government/defense, healthcare, higher education, manufacturing, retail and BPOs; named references include Pfizer, TaskUs, Swiss Life and The Bank of Marion. Island holds SOC 2 Type 2, is FedRAMP In Process toward FedRAMP High, and was the only 2026 Gartner Peer Insights Customers' Choice vendor for Secure Enterprise Browsers.",
+    "fundingRounds": [
+      {
+        "date": "2020-11",
+        "roundType": "Seed",
+        "amount": "$20M (database-reported; never announced by the company)",
+        "leadInvestors": "Reported as Sequoia Capital with Cyberstarts participation (Tracxn / third-party databases)",
+        "valuationAtRound": "Not publicly disclosed",
+        "sourceUrl": "https://platform.tracxn.com/a/d/company/5319f43be4b0f7e1660485ae/island",
+        "roundNotes": "No company press release exists for this round. Treat as database-reported only; the company's own narrative begins with the February 2022 stealth exit."
+      },
+      {
+        "date": "2022-02-01",
+        "roundType": "Series A (stealth emergence)",
+        "amount": "Company said 'almost $100M' secured to date; TechCrunch reported $100M initial funding",
+        "leadInvestors": "Insight Partners (described as lead of Island's prior round in the Series B release), with Sequoia Capital, Cyberstarts and Stripes",
+        "valuationAtRound": "Not publicly disclosed",
+        "sourceUrl": "https://www.island.io/press/island-introduces-first-enterprise-browser-to-radically-improve-enterprise-security-and-redefine-the-nature-of-work",
+        "roundNotes": "Island exited stealth with 100+ employees and a completed GA product shipped to Fortune 500 design partners since September 2021."
+      },
+      {
+        "date": "2022-03-23",
+        "roundType": "Series B",
+        "amount": "$115M",
+        "leadInvestors": "Insight Partners (lead); Stripes and Sequoia Capital participating",
+        "valuationAtRound": "$1.3B (first unicorn mark)",
+        "sourceUrl": "https://www.island.io/press/island-raises-115-million-in-series-b-funding-to-enable-massive-innovation-on-enterprise-browser",
+        "roundNotes": "Closed three weeks after the public launch; company said total funds raised passed $200M."
+      },
+      {
+        "date": "2022-07-26",
+        "roundType": "Strategic investment",
+        "amount": "Undisclosed (reported around $10M by Israeli press; not confirmed by Island)",
+        "leadInvestors": "Cisco Investments (strategic)",
+        "valuationAtRound": "Above $1.3B (company said the investment pushed valuation over $1.3B)",
+        "sourceUrl": "https://www.island.io/press/island-adds-cisco-investments-as-strategic-investor",
+        "roundNotes": "Added strategic distribution credibility alongside Insight, Stripes and Sequoia."
+      },
+      {
+        "date": "2022-11-10",
+        "roundType": "Series B extension",
+        "amount": "$60M",
+        "leadInvestors": "Georgian (lead)",
+        "valuationAtRound": "$1.3B (reaffirmed)",
+        "sourceUrl": "https://www.island.io/press/island-extends-its-series-b-with-an-additional-60m-investment",
+        "roundNotes": "Flat round; Georgian brought data-science expertise. Company said total investment passed $250M; Calcalist reported $270M cumulative."
+      },
+      {
+        "date": "2023-10-23",
+        "roundType": "Series C",
+        "amount": "$100M",
+        "leadInvestors": "Prysm Capital (lead); Canapi Ventures, Insight Partners, Stripes, Sequoia, Cyberstarts, Georgian, Cisco Investments",
+        "valuationAtRound": "$1.5B",
+        "sourceUrl": "https://www.island.io/press/island-raises-100-million-in-series-c-funding",
+        "roundNotes": "Company said total outside investment exceeded $325M and that it had sold 2M+ browsers, including multiple top-20 Fortune 100 customers."
+      },
+      {
+        "date": "2024-04-30",
+        "roundType": "Series D",
+        "amount": "$175M",
+        "leadInvestors": "Coatue Management (new investor, co-lead) and Sequoia Capital (existing, co-lead)",
+        "valuationAtRound": "$3B per Island ($2.9B per TechCrunch)",
+        "sourceUrl": "https://www.island.io/press/island-raises-175-million-in-series-d-funding",
+        "roundNotes": "Company said cumulative outside investment reached $487M, including Capital One Ventures; Citi Ventures, ServiceNow Ventures and EDBI joined later in the round (announcements Oct–Dec 2024)."
+      },
+      {
+        "date": "2025-03-26",
+        "roundType": "Series E",
+        "amount": "$250M",
+        "leadInvestors": "Coatue Management (lead); existing investors including Insight Partners, Sequoia and Canapi Ventures",
+        "valuationAtRound": "$4.8B per Island ($4.85B per TechCrunch)",
+        "sourceUrl": "https://www.island.io/press/island-secures-250-million-as-valuation-continues-to-soar-to-nearly-5-billion",
+        "roundNotes": "Company stated ~$730M in outside investment to date, ~500 employees and 450 customers. J.P. Morgan Growth Equity Partners announced participation on July 14, 2025."
+      },
+      {
+        "date": "2026-09-24",
+        "roundType": "Series F",
+        "amount": "$400M",
+        "leadInvestors": "Evolution Equity Partners (lead)",
+        "valuationAtRound": "$6.4B",
+        "sourceUrl": "https://www.island.io/press/island-announces-400-million-series-f-bringing-valuation-to-6-4-billion",
+        "roundNotes": "Participation from Prysm Capital, Sequoia Capital, Coatue, Cyberstarts, Insight Partners, J.P. Morgan Growth Equity Partners, Alta Park Capital, Georgian, G Squared, Squarepoint and a personal investment from Dmitri Alperovitch. Company said valuation has more than doubled since 2024."
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series B (Mar 2022)",
+        "valuation": "$1.3B",
+        "date": "2022-03-23",
+        "impliedGrowth": "Unicorn within three weeks of public launch"
+      },
+      {
+        "round": "Series B extension (Nov 2022)",
+        "valuation": "$1.3B (flat)",
+        "date": "2022-11-10",
+        "impliedGrowth": "Flat extension led by Georgian; no step-up"
+      },
+      {
+        "round": "Series C (Oct 2023)",
+        "valuation": "$1.5B",
+        "date": "2023-10-23",
+        "impliedGrowth": "~15% step-up in 11 months"
+      },
+      {
+        "round": "Series D (Apr 2024)",
+        "valuation": "$3B (Island); $2.9B (TechCrunch)",
+        "date": "2024-04-30",
+        "impliedGrowth": "~2x; company said valuation doubled in under a year"
+      },
+      {
+        "round": "Series E (Mar 2025)",
+        "valuation": "$4.8B (Island); $4.85B (TechCrunch)",
+        "date": "2025-03-26",
+        "impliedGrowth": "~60-67% step-up in ~11 months"
+      },
+      {
+        "round": "Series F (Sep 2026)",
+        "valuation": "$6.4B",
+        "date": "2026-09-24",
+        "impliedGrowth": "+33%; more than double the 2024 mark per company statement"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Not publicly disclosed",
+      "ltvCac": "Not publicly disclosed",
+      "paybackPeriod": "Not publicly disclosed",
+      "arr": "Absolute ARR not disclosed; company states ARR doubled every fiscal year since the 2022 launch (Island, Sept 2026). Third-party estimate: ~$87M ARR in 2024 and $75.9M in 2023 (GetLatka — unverified)"
+    },
+    "revenueStatus": {
+      "text": "Island is private and does not publish revenue or ARR figures. Its published growth claim is that ARR has doubled in every fiscal year since the 2022 launch (repeated in the March 2025 Series E and September 2026 Series F releases). Circumstantial scale markers: 450 customers by March 2025, 2M+ browsers sold by October 2023, 'millions of users' (company, 2026), and a Forrester-commissioned TEI composite of a 5,000-worker customer seeing $7.5M of three-year value. The only dollar-level revenue figures in circulation are third-party estimates (GetLatka: ~$87M ARR in 2024, up from $75.9M in 2023; Globes/Calcalist reported 'tens of millions' of annual revenue in early 2025) and should be treated as estimates, not disclosed results.",
+      "sourced": true,
+      "source": "Island Series E (Mar 26, 2025) and Series F (Sep 24, 2026) press releases; GetLatka company page; Globes/Jerusalem Post coverage (Mar 2025)"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Evolution Equity Partners",
+        "tier": "Tier 1",
+        "notes": "Series F lead (Sep 2026); founder Richard Seewald on the thesis of browsers as the control layer; Evolution also previously backed Talon (acquired by Palo Alto Networks for $625M)"
+      },
+      {
+        "investor": "Coatue Management",
+        "tier": "Tier 1",
+        "notes": "Co-led Series D, led Series E, participated in Series F; GP David Schneider sits on Island's board"
+      },
+      {
+        "investor": "Insight Partners",
+        "tier": "Tier 1",
+        "notes": "Led the pre-launch financing and Series B; co-founder Jeff Horing on the board; participated through Series F"
+      },
+      {
+        "investor": "Sequoia Capital",
+        "tier": "Tier 1",
+        "notes": "Earliest named backer (seed/stealth era), Series B participant, Series D co-lead, Series F participant; Doug Leone on the board"
+      },
+      {
+        "investor": "Prysm Capital",
+        "tier": "Tier 1",
+        "notes": "Led the $100M Series C at $1.5B; managing partner Jay Park on the board"
+      },
+      {
+        "investor": "Cyberstarts",
+        "tier": "Tier 1",
+        "notes": "Israel-focused founder-fund; described by GP Gili Raanan as backing Island 'at the very beginning'; board seat"
+      },
+      {
+        "investor": "Georgian",
+        "tier": "Tier 2",
+        "notes": "Led the $60M Series B extension at a flat $1.3B; continued through Series F"
+      },
+      {
+        "investor": "Strategic corporates",
+        "tier": "Tier 2",
+        "notes": "Cisco Investments (2022), Capital One Ventures, Citi Ventures, ServiceNow Ventures, EDBI (Singapore) and J.P. Morgan Growth Equity Partners — announced participants across Series D and E"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Evolution Equity Partners",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series F lead (Sep 2026)"
+        ],
+        "totalEstimatedCheck": "Lead of the $400M Series F; individual check not disclosed",
+        "fundStageFocus": "Growth equity in cybersecurity",
+        "profileUrl": "https://evolutionequitypartners.com",
+        "firmDescription": "Richard Seewald's fund led Island's largest round, arguing Island built 'the essential control layer for the next generation of enterprise computing' after creating and leading a category. The fund previously invested in Talon, the enterprise browser acquired by Palo Alto Networks for $625M."
+      },
+      {
+        "firmName": "Insight Partners",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Pre-launch / Series A (2022)",
+          "Series B lead (2022)",
+          "Follow-ons through Series F"
+        ],
+        "totalEstimatedCheck": "Led two early rounds; ownership not disclosed",
+        "fundStageFocus": "Scale-up software and cybersecurity",
+        "profileUrl": "https://www.insightpartners.com",
+        "firmDescription": "Co-founder Jeff Horing was the earliest named institutional champion, quoted in Island's launch release and still on the board four years and five rounds later."
+      },
+      {
+        "firmName": "Coatue Management",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series D co-lead (2024)",
+          "Series E lead (2025)",
+          "Series F participant (2026)"
+      ],
+        "totalEstimatedCheck": "Led $250M Series E; checks not disclosed",
+        "fundStageFocus": "Technology growth investing",
+        "profileUrl": "https://www.coatue.com",
+        "firmDescription": "General partner David Schneider, who sits on Island's board, framed the Series E around AI-era demand for secure environments. Coatue's entry in 2024 coincided with the valuation doubling to $3B."
+      },
+      {
+        "firmName": "Sequoia Capital",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Seed / stealth era (reported)",
+          "Series B participant (2022)",
+          "Series D co-lead (2024)",
+          "Series F participant (2026)"
+        ],
+        "totalEstimatedCheck": "Not disclosed",
+        "fundStageFocus": "Multi-stage software, security and AI",
+        "profileUrl": "https://www.sequoiacap.com",
+        "firmDescription": "Doug Leone, now a Sequoia chairman emeritus figure, has described backing Island from the first meeting on the thesis that a Chromium browser that looks consumer-grade but is secure inside would stop a wide class of attacks."
+      },
+      {
+        "firmName": "Cyberstarts",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Earliest institutional backing (2020-2022)",
+          "Follow-ons through Series F"
+        ],
+        "totalEstimatedCheck": "Not disclosed; described as backing Island 'at the very beginning'",
+        "fundStageFocus": "Israel-linked cyber inception investing",
+        "profileUrl": "https://www.cyberstarts.com",
+        "firmDescription": "Gili Raanan's fund is credited in Island's Series F release as an original backer; both Island founders are also limited partners in Cyberstarts, which was the first investor in Wiz."
+      },
+      {
+        "firmName": "Prysm Capital",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series C lead (Oct 2023)",
+          "Follow-ons through Series F"
+        ],
+        "totalEstimatedCheck": "Led the $100M Series C",
+        "fundStageFocus": "Growth-stage technology",
+        "profileUrl": "https://www.prysmpartners.com",
+        "firmDescription": "Jay Park's Prysm led the round that took Island to $1.5B and joined the board; it remains a Series F participant."
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Seed / stealth financing (2020-2022)",
+        "investors": [
+          {
+            "name": "Sequoia Capital",
+            "role": "Reported earliest backer (database-sourced)"
+          },
+          {
+            "name": "Cyberstarts",
+            "role": "Described by GP Gili Raanan as backing Island at the beginning"
+          },
+          {
+            "name": "Insight Partners",
+            "role": "Lead of the pre-launch round"
+          },
+          {
+            "name": "Stripes",
+            "role": "Early participant"
+          }
+        ]
+      },
+      {
+        "round": "Series B (March 2022, $115M at $1.3B)",
+        "investors": [
+          {
+            "name": "Insight Partners",
+            "role": "Lead"
+          },
+          {
+            "name": "Stripes",
+            "role": "Participant"
+          },
+          {
+            "name": "Sequoia Capital",
+            "role": "Participant"
+          },
+          {
+            "name": "Cisco Investments",
+            "role": "Strategic investor (added July 2022)"
+          }
+        ]
+      },
+      {
+        "round": "Series B extension (Nov 2022, $60M at $1.3B)",
+        "investors": [
+          {
+            "name": "Georgian",
+            "role": "Lead"
+          }
+        ]
+      },
+      {
+        "round": "Series C (Oct 2023, $100M at $1.5B)",
+        "investors": [
+          {
+            "name": "Prysm Capital",
+            "role": "Lead"
+          },
+          {
+            "name": "Canapi Ventures",
+            "role": "New participant"
+          },
+          {
+            "name": "Insight Partners, Stripes, Sequoia, Cyberstarts, Georgian",
+            "role": "Existing investors"
+          }
+        ]
+      },
+      {
+        "round": "Series D (Apr 2024, $175M at $3B)",
+        "investors": [
+          {
+            "name": "Coatue Management",
+            "role": "New investor, co-lead"
+          },
+          {
+            "name": "Sequoia Capital",
+            "role": "Co-lead"
+          },
+          {
+            "name": "Capital One Ventures",
+            "role": "Strategic"
+          },
+          {
+            "name": "Citi Ventures, ServiceNow Ventures, EDBI",
+            "role": "Strategic participants announced Oct-Dec 2024"
+          }
+        ]
+      },
+      {
+        "round": "Series E (Mar 2025, $250M at $4.8B)",
+        "investors": [
+          {
+            "name": "Coatue Management",
+            "role": "Lead"
+          },
+          {
+            "name": "Insight Partners, Sequoia Capital, Canapi Ventures",
+            "role": "Existing participants"
+          },
+          {
+            "name": "J.P. Morgan Growth Equity Partners",
+            "role": "Joined July 2025"
+          }
+        ]
+      },
+      {
+        "round": "Series F (Sep 2026, $400M at $6.4B)",
+        "investors": [
+          {
+            "name": "Evolution Equity Partners",
+            "role": "Lead"
+          },
+          {
+            "name": "Prysm Capital, Sequoia Capital, Coatue, Cyberstarts, Insight Partners",
+            "role": "Existing investors"
+          },
+          {
+            "name": "J.P. Morgan Growth Equity Partners, Alta Park Capital, Georgian, G Squared, Squarepoint",
+            "role": "New and returning participants"
+          },
+          {
+            "name": "Dmitri Alperovitch",
+            "role": "Personal investment (CrowdStrike co-founder and former CTO)"
+          }
+        ]
+      }
+    ],
+    "notableAngels": [
+      {
+        "name": "Dmitri Alperovitch",
+        "background": "CrowdStrike co-founder and former CTO; now chairman of Silverado Policy Accelerator. Made a personal investment in Island's 2026 Series F and publicly argues security must move into live browser sessions as AI agents operate there.",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Mickey Boodaei and Rakesh Loonkar",
+        "background": "Co-founders of Transmit Security, added as investor-advisors in February 2022 alongside other cybersecurity operators.",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Joe Sexton (former President, AppDynamics) and SVCI",
+        "background": "Joined as investor-advisors in February 2022; SVCI is the Silicon Valley CISO Investments angel syndicate.",
+        "linkedInUrl": ""
+      }
+    ],
+    "products": [
+      {
+        "name": "Island Enterprise Browser",
+        "description": "Chromium-based enterprise workspace with security, IT and productivity controls embedded in the browsing session.",
+        "category": "Core platform",
+        "deploymentStatus": "GA since September 2021; public launch February 1, 2022",
+        "longDescription": "Governed last-mile actions (copy, paste, download, upload, screenshot suppression, watermarking, redaction), credential/password management, dynamic MFA insertion, safe browsing, web filtering, web isolation, exploit prevention, smart network routing and zero-trust private access to SaaS and internal apps. Mobile clients for iOS, iPadOS and Android shipped in September 2022; a self-protection mode for unmanaged devices arrived in May 2023; password manager in June 2023.",
+        "keySpecs": "Session-level DLP, ZTNA (Private Access), password manager, mobile clients, self-protection mode",
+        "knownCustomers": [
+          "Pfizer",
+          "TaskUs",
+          "Swiss Life",
+          "The Bank of Marion"
+        ],
+        "differentiators": "Controls live where data is touched, so VDI, VPN, endpoint DLP and parts of SASE can be retired instead of stacked"
+      },
+      {
+        "name": "Island Extension (consumer browser controls)",
+        "description": "Extends Island's governance to standard consumer browsers instead of requiring full browser replacement.",
+        "category": "Core platform",
+        "deploymentStatus": "Available (2026)",
+        "longDescription": "Acknowledges the objection that users and IT prefer Chrome or Edge: policy, DLP and audit can be applied via an extension on browsers employees already use, keeping Island in accounts that reject a full workspace swap.",
+        "differentiators": "Direct answer to CrowdStrike/Seraphic and extension-first rivals; sold as part of the same policy engine"
+      },
+      {
+        "name": "Island Enterprise AI",
+        "description": "Governance layer for AI use at work: identity, access, guardrails, cost controls, human approvals and audit trails across browsers, endpoints and cloud.",
+        "category": "AI governance",
+        "deploymentStatus": "Introduced 2026 ('Island Makes AI Work for the Enterprise', March 2026)",
+        "longDescription": "Positions Island as the control plane for AI agents, not only people: agents get identity, scoped access and accountability while humans keep approval gates. Enterprise Vibe Publishing (August 2026) extends the same controls to internally generated ('vibe-coded') applications, requiring SSO, DLP and audit before deployment.",
+        "differentiators": "Governance attached to the session layer where agents actually operate"
+      },
+      {
+        "name": "Island Enterprise Network (SASE)",
+        "description": "Modern SASE/SSE stack built from the endpoint outward, announced as 'SASE Rebuilt for the AI Era'.",
+        "category": "Network security",
+        "deploymentStatus": "Announced March 17, 2026",
+        "longDescription": "Extends Island beyond the browser into secure network access using what the company calls Perfect Packet Architecture, letting it compete for ZTNA/SASE budgets while keeping one policy engine across browser, network and data.",
+        "differentiators": "SASE designed around the browser/workspace rather than the network perimeter"
+      },
+      {
+        "name": "Island Enterprise Platform",
+        "description": "Unified platform spanning enterprise and consumer browsers, desktop applications, endpoints and networks under one policy and audit plane.",
+        "category": "Platform",
+        "deploymentStatus": "Introduced March 2026",
+        "longDescription": "The packaging for the 'agentic control plane' story: one policy engine and one audit trail across five layers the company lists as last-mile control, network, data, identity and observability.",
+        "differentiators": "One console and policy set for people and AI agents across devices and networks"
+      },
+      {
+        "name": "Island for SMBs (via Pax8)",
+        "description": "Purpose-built workspace for small and midmarket businesses distributed through the Pax8 cloud marketplace.",
+        "category": "SMB offering",
+        "deploymentStatus": "Announced June 8, 2026",
+        "longDescription": "Opens a channel motion below Island's traditional enterprise sweet spot, where cloud service providers resell security stacks to SMBs.",
+        "differentiators": "First purpose-built SMB workspace in the enterprise browser category per company"
+      }
+    ],
+    "pricingModel": "Per-user enterprise subscription licensed by quote — Island publishes no price list (its site routes buyers to 'Request a Quote'). Procurement runs through direct enterprise sales, AWS Marketplace (since July 2023) and, for SMBs, the Pax8 marketplace (June 2026). Value is positioned against displaced line items — VDI/DaaS, VPN, ZTNA/SASE, endpoint DLP and issued hardware — rather than against a per-seat security SKU; Forrester's commissioned TEI study quantified $7.5M of three-year value for a composite 5,000-worker customer. For contrast, Google prices Chrome Enterprise Premium at $6 per user per month and Chrome Enterprise Core at no cost.",
+    "integrationEcosystem": [
+      "Okta (Okta Integration Network: SSO, SCIM provisioning, lifecycle management)",
+      "Ping Identity (verified device access integration, June 2025)",
+      "AWS Marketplace (procurement, since July 2023)",
+      "AWS Security Hub extended plan integration (February 2026)",
+      "Pax8 marketplace for SMB customers (June 2026)",
+      "IGEL (received IGEL Ready Partner of the Year award, 2025)",
+      "ServiceNow, Snowflake-style enterprise SSO/IdP stacks via SAML/OIDC (identity-provider based)",
+      "CrowdStrike ecosystem (Platinum sponsor at CrowdStrike Fal.Con 2026 — simultaneously partner and competitive overlap via CrowdStrike's Seraphic acquisition)"
+    ],
+    "techStack": [
+      {
+        "category": "Browser runtime",
+        "technologies": [
+          "Chromium open-source base",
+          "Island enterprise hardening and policy extensions",
+          "Cross-platform clients (Windows, macOS, iOS, iPadOS, Android)"
+        ],
+        "plainEnglishExplanation": "Users get a normal-looking Chrome-like browser; Island adds a governed enterprise layer underneath instead of building a rendering engine from scratch."
+      },
+      {
+        "category": "Session-level data control",
+        "technologies": [
+          "Clipboard and paste controls",
+          "Download/upload controls",
+          "Screenshot suppression and watermarking",
+          "Data redaction",
+          "Built-in password/credential manager"
+        ],
+        "plainEnglishExplanation": "Decisions about whether data can leave the session are made where the data is displayed, not after it has already landed on the endpoint."
+      },
+      {
+        "category": "Access and network",
+        "technologies": [
+          "Zero-trust private access to internal apps",
+          "Smart network routing",
+          "Web isolation and exploit prevention",
+          "Enterprise Network SASE (Perfect Packet Architecture, 2026)"
+        ],
+        "plainEnglishExplanation": "Employees and contractors reach apps directly with policy enforced in the browser, replacing backhauling through VPNs and virtual desktops."
+      },
+      {
+        "category": "Management, AI and compliance",
+        "technologies": [
+          "Cloud management console (management.island.io)",
+          "Enterprise AI guardrails, approvals and cost governance",
+          "Audit trail across browser, endpoint, network and data",
+          "SOC 2 Type 2 (July 2022); FedRAMP In Process (March 2026)"
+        ],
+        "plainEnglishExplanation": "One policy engine and one audit trail now cover both human employees and AI agents, which is the company's 2026 'agentic control plane' pitch."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Last-mile session control plane",
+        "description": "Policy enforcement inside the browsing session for copy, paste, download, upload, screenshot, watermark, redaction and credential use.",
+        "category": "Data security",
+        "keySpecs": "Granular, per-app and per-data-class rules; corporate custody of credentials; dynamic MFA insertion",
+        "differentiators": "Enforcement sits where SaaS and web apps render, which is upstream of endpoint DLP and removes the need for VDI in many workflows",
+        "plainEnglishExplanation": "Sensitive data can be used in the browser without ever being saved to the employee's disk or pasted into personal apps."
+      },
+      {
+        "name": "Unified policy across five layers",
+        "description": "One policy engine and audit trail spanning last-mile control, network, data, identity and observability (CTO Dan Amiga's framing of the agentic control plane).",
+        "category": "Platform architecture",
+        "keySpecs": "Shared identity and audit model for human and agent workloads",
+        "differentiators": "Lets Island answer 'who or what acted, what it reached, what data it used, and whether it should have' in real time rather than via after-the-fact reconstruction",
+        "plainEnglishExplanation": "Instead of five consoles (browser, DLP, ZTNA, identity, logging), there is one chain of custody for every action."
+      },
+      {
+        "name": "Self-protection and unmanaged-device mode",
+        "description": "Browser-side protection introduced May 2023 that operates even on devices outside corporate management.",
+        "category": "Endpoint-independent security",
+        "keySpecs": "Works for contractors and BYOD without deploying a full endpoint agent",
+        "differentiators": "Directly competes with both VDI for third parties and agentless isolation overlays",
+        "plainEnglishExplanation": "A contractor's personal laptop can open a governed session that the company controls without the company owning the laptop."
+      },
+      {
+        "name": "Perfect Packet Architecture (Enterprise Network)",
+        "description": "Foundation of Island's 2026 SASE rebuild, extending control from the browser into secure network access.",
+        "category": "Network security",
+        "keySpecs": "Announced March 17, 2026; detailed internals not publicly disclosed",
+        "differentiators": "SASE designed around the workspace rather than the datacenter perimeter",
+        "plainEnglishExplanation": "The same vendor that governs what you do in a tab can also govern how the device reaches private apps."
+      }
+    ],
+    "coreIP": {
+      "patents": [],
+      "proprietarySystems": [
+        "Chromium-based enterprise browser with embedded policy enforcement",
+        "Session-level DLP and data-handling controls (clipboard, download, screenshot, watermark, redaction)",
+        "Credential/password management native to the browser",
+        "Zero-trust private access and smart network routing",
+        "Five-layer unified policy and audit plane (last-mile, network, data, identity, observability)",
+        "Enterprise AI guardrails, human approvals and cost governance for agents"
+      ],
+      "keyClaims": [
+        "Created and leads the enterprise browser category (public launch February 1, 2022)",
+        "450+ enterprise customers as of March 2025; 2M+ browsers sold by October 2023",
+        "ARR doubled every fiscal year since the 2022 launch (company, September 2026)",
+        "Only vendor named a 2026 Gartner Peer Insights Customers' Choice for Secure Enterprise Browsers",
+        "Forrester-commissioned TEI composite: 344% three-year ROI and $7.5M value for a 5,000-person organization",
+        "CTO Dan Amiga holds numerous patents spanning browsers, networking and agentic infrastructure (company bio; specific patents not listed publicly)"
+      ]
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "First purpose-built enterprise browser — a full Chromium workspace rather than a proxy, extension or gateway",
+        "Enforcement at the point of data interaction (session-level DLP, watermarking, redaction, credential custody)",
+        "Self-protection mode for unmanaged devices without a full endpoint agent",
+        "Single policy/audit plane extended to AI agents and vibe-coded applications (2026)"
+      ],
+      "commerciallyPositioned": [
+        "Category creator with 450+ customers and Fortune 100 references; valuation doubled from 2024 ($3B) to 2026 ($6.4B)",
+        "Land-and-expand from browser into VDI, VPN, ZTNA/SASE, password management and AI governance budgets",
+        "Regulated-industry trust motion: SOC 2 Type 2, FedRAMP In Process toward FedRAMP High, government and financial-services references",
+        "Channel reach via AWS Marketplace and Pax8, plus a partner program for cloud service providers"
+      ],
+      "summarySentence": "Island is the enterprise browser category leader converting session-level control into a cross-stack control plane — growing fast while platform vendors bundle browser security into SASE and endpoint suites."
+    },
+    "marketSize": {
+      "tam": "$6.3B in 2025 growing to $24.2B by 2035 for enterprise browsers specifically (SNS Insider, 14.4% CAGR); the displacement pools Island targets — VDI, VPN, ZTNA/SASE, endpoint DLP and issued hardware — are multiples larger",
+      "sam": "Gartner (Market Guide for Secure Enterprise Browsers, Feb 2026): ~10% of organizations use a secure enterprise browser today, rising to 25% by 2028; Gartner client inquiry volume grew ~100% year over year from 2023 to 2025",
+      "som": "Island: 450+ customers (Mar 2025), ARR undisclosed (third-party estimate ~$87M in 2024), 2M+ browsers sold by Oct 2023 and 'millions of users' per company (2026)"
+    },
+    "marketDrivers": [
+      "SaaS and web apps are where most work happens, moving the enforcement point from network and endpoint to the browser",
+      "Zero-trust programs need identity- and session-aware access for contractors, BYOD and M&A transitions",
+      "VDI, VPN and DLP cost reduction — Forrester's Island TEI composite attributed $3.1M of three-year savings to displaced legacy tooling",
+      "AI agents operating inside browser sessions create a new governance gap Island markets as the agentic control plane",
+      "Regulated industries (financial services, government/defense, healthcare) need auditable last-mile control, reinforced by FedRAMP progress",
+      "Gartner projects secure enterprise browser adoption rising from ~10% to 25% of organizations by 2028"
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Chrome Enterprise (Google)",
+        "type": "direct",
+        "funding": "Business unit of Alphabet; Chrome Enterprise Core free, Chrome Enterprise Premium $6/user/month",
+        "headcount": "N/A (Google org)",
+        "keyDifferentiator": "Default browser in most enterprises, free cloud management, ecosystem integrations (Intune, Jamf, VMware)",
+        "moatSummary": "Price and ubiquity; lacks full session-level DLP/workspace replacement, but sets the price anchor Island must beat on value"
+      },
+      {
+        "name": "Microsoft Edge for Business",
+        "type": "direct",
+        "funding": "Business unit of Microsoft",
+        "headcount": "N/A (Microsoft org)",
+        "keyDifferentiator": "Bundled with Microsoft 365 and Entra ID; enterprise policies shipped into a browser customers already have",
+        "moatSummary": "Enterprise agreements make Edge the default RFQ contender; Island competes on cross-vendor SaaS and deeper data control"
+      },
+      {
+        "name": "Palo Alto Networks (Prisma SASE + Talon browser)",
+        "type": "direct",
+        "funding": "Public (NASDAQ: PANW); acquired Talon Cyber Security for $625M (announced Nov 6, 2023; closed Dec 28, 2023) after Talon raised ~$143M",
+        "headcount": "Talon team folded into Prisma SASE",
+        "keyDifferentiator": "Enterprise browser bundled with single-vendor SASE; Palo Alto offers it free to qualified SASE AI customers",
+        "moatSummary": "Bundling pressure is Island's sharpest competitive threat — browser capability given away inside a platform deal"
+      },
+      {
+        "name": "CrowdStrike (browser security via Seraphic)",
+        "type": "direct",
+        "funding": "Public (NASDAQ: CRWD); agreed to acquire Seraphic Security on Jan 13, 2026 (price undisclosed, predominantly cash); Seraphic had raised $29M Series A (Jan 2025)",
+        "headcount": "Seraphic (~29 employees at Series A) integrating into Falcon",
+        "keyDifferentiator": "Explicit anti-replacement thesis: secure Chrome, Edge, Safari and Firefox in-session via an overlay tied to Falcon telemetry and SGNL identity",
+        "moatSummary": "Attacks Island's premise that only a full enterprise browser delivers control; Island counters with workspace depth and also sponsors CrowdStrike's ecosystem events"
+      },
+      {
+        "name": "Zscaler Enterprise Browser / Zero Trust Browser",
+        "type": "direct",
+        "funding": "Product line of Zscaler (NASDAQ: ZS)",
+        "headcount": "N/A (Zscaler org)",
+        "keyDifferentiator": "Hardened Chromium browser integrated with Zscaler's ZIA/ZPA/SSE stack",
+        "moatSummary": "ZTNA and SWG incumbents can attach a browser to existing contracts; Island differentiates on workspace productivity and independence from a single network vendor"
+      },
+      {
+        "name": "Cloudflare Browser Isolation / Menlo Security",
+        "type": "indirect",
+        "funding": "Cloudflare is public (NASDAQ: NET); Menlo Security has raised ~$250-260M (CRN 2020; CB Insights) and acquired Votiro in Feb 2025",
+        "headcount": "Thousands (Cloudflare); hundreds (Menlo)",
+        "keyDifferentiator": "Isolation-based approaches that stream remote rendering instead of shipping a governed browser; Menlo now markets 'digital twin' browser security",
+        "moatSummary": "Lower-friction pilot path for security teams that refuse browser replacement; weaker on productivity/VDI-replacement economics"
+      },
+      {
+        "name": "Guardio and other browser-native security startups",
+        "type": "indirect",
+        "funding": "Venture-backed (Guardio, Israel); scale far below Island",
+        "headcount": "Small",
+        "keyDifferentiator": "Consumer/edge browser security rather than enterprise workspace control",
+        "moatSummary": "Evidence the browser-security thesis is well known; Island's advantage is enterprise depth, not idea scarcity"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Platform bundling by SASE and endpoint vendors",
+        "description": "Palo Alto gives its Talon-derived browser free to qualified SASE customers; CrowdStrike is buying Seraphic to secure any browser without replacement; Google and Microsoft ship browser management free or cheap; Zscaler has its own browser. Browser control risks becoming a feature inside platform renewals rather than a stand-alone purchase.",
+        "mitigation": "Full workspace depth (productivity, VDI/VPN/DLP displacement), the five-layer control plane, regulated-industry references, FedRAMP progress and channel reach via AWS Marketplace and Pax8",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "Category definition and architecture debate",
+        "description": "Buyers must choose between replacing the browser (Island), extending it (extensions/overlays like Seraphic) or routing traffic through isolation clouds (Menlo, Cloudflare). If 'good enough' overlays win on convenience, Island's addressable base shrinks.",
+        "mitigation": "Island Extension for consumer browsers hedges the replacement objection; TEI-style displacement economics and Gartner positioning keep the full workspace credible",
+        "severity": "High",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Enterprise sales cycles and displacement complexity",
+        "description": "Island sells a workspace standardization, not a point tool: it touches endpoints, identity, helpdesk and shadow IT. Cycles are long and deployments involve retiring incumbent tooling, which slows recognition of the value story.",
+        "mitigation": "Design-partner motion with Fortune 500 accounts, marketplace procurement (AWS, Pax8), rapid contractor/BYOD landing use cases and customer-success investment",
+        "severity": "Medium",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Chromium dependency and maintenance load",
+        "description": "Island rides Google's Chromium release cadence. Upstream changes, security bugs and Google's own enterprise features land continuously and must be absorbed and differentiated against.",
+        "mitigation": "Large engineering organization (~200+ in product/engineering at 500 employees; ~45-50% of ~1,000 staff estimated), Israel-based R&D depth and the founders' browser/isolation pedigree",
+        "severity": "Medium",
+        "confidence": "High"
+      },
+      {
+        "category": "Financial opacity and valuation expectations",
+        "description": "Revenue and ARR are undisclosed; the $6.4B mark depends on a doubling-ARR narrative that cannot be independently verified. Third-party estimates (~$87M ARR in 2024) imply a rich multiple if accurate.",
+        "mitigation": "Continuous priced rounds from tier-1 investors, category awards and expanding product surface; no near-term IPO disclosure pressure as a private company",
+        "severity": "Medium",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Employee monitoring and privacy perception",
+        "description": "Session-level logging and control can be read as workforce surveillance; Island states IT teams audit work activity while personal browsing stays private, but that claim carries reputational risk with employees and EU works councils.",
+        "mitigation": "Privacy-by-design separation of personal and corporate browsing, compliance certifications (SOC 2 Type 2, FedRAMP path), regulated-industry deployments",
+        "severity": "Medium",
+        "confidence": "Medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "US federal procurement security requirements — FedRAMP (In Process since March 2026, targeting FedRAMP High) for government deployments",
+        "GDPR and EU privacy/works-council rules for session logging of EU employees (Swiss Life and other EU customers)",
+        "US sector expectations for customers: HIPAA-adjacent healthcare data, financial-services recordkeeping and DLP controls",
+        "EU AI Act as Island's Enterprise AI layer governs agentic workloads and AI-generated internal applications",
+        "State privacy laws (e.g., CCPA/CPRA) shaping data handling inside governed sessions"
+      ],
+      "oversightBodies": [
+        "FedRAMP program authorities (General Services Administration / authorized 3PAOs)",
+        "Data protection authorities in the EU for employee-monitoring questions",
+        "Customer sector regulators (banking, healthcare, public sector)"
+      ],
+      "pendingLegislation": [
+        "EU AI Act phased implementation affecting agent governance features",
+        "Continued US federal zero-trust mandates (e.g., M-22-09 direction) that favor session-aware access"
+      ],
+      "notes": "Compliance is both a cost and the sales moat: government and regulated-industry buyers require certifications that extension-only or overlay competitors do not carry, and Island's FedRAMP High ambition is aimed squarely at defense and civilian agencies.",
+      "overallRisk": "Medium"
+    },
+    "leadership": [
+      {
+        "name": "Mike Fey",
+        "title": "Co-Founder & CEO",
+        "initials": "MF",
+        "background": "Previously president and COO of Symantec and GM/CTO of McAfee; co-founded Island in 2020 and has led every funding round since the 2022 stealth exit",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Dan Amiga",
+        "title": "Co-Founder & CTO",
+        "initials": "DA",
+        "background": "Founded Fireglass (web isolation pioneer, acquired by Symantec in 2017); veteran of Israel's 8200 unit; previously chief software architect at Schneider Electric and led software security for Microsoft's Technology Center in Tel Aviv; also a founding partner at Picture Capital",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Steve Tchejeyan",
+        "title": "President",
+        "initials": "ST",
+        "background": "Appointed president in July 2023 to lead go-to-market scale-up (company announcement)",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Tim MacCarrick",
+        "title": "Chief Financial Officer",
+        "initials": "TM",
+        "background": "Named CFO on August 19, 2025 ahead of the Series F; specific prior roles not detailed in Island's announcement",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Bradon Rogers",
+        "title": "Chief Customer Officer",
+        "initials": "BR",
+        "background": "Runs customer success and adoption; listed on Island's leadership page (prior roles not specified in Island materials)",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Matt Fairbanks",
+        "title": "Chief Marketing Officer",
+        "initials": "MF",
+        "background": "Joined as CMO in November 2023 as Island scaled category marketing (Forbes Cloud 100, Gartner, Frost & Sullivan programs)",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Jennifer Park",
+        "title": "Chief People Officer",
+        "initials": "JP",
+        "background": "Hired in May 2022 to build the post-stealth organization; headcount grew from ~100 to ~1,000",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Eric Appel",
+        "title": "Head of Sales",
+        "initials": "EA",
+        "background": "Leads enterprise sales; listed on Island's leadership page",
+        "linkedInUrl": ""
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Mike Fey",
+        "title": "Co-Founder & CEO",
+        "affiliation": "Island",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "Dan Amiga",
+        "title": "Co-Founder & CTO",
+        "affiliation": "Island",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "Jeff Horing",
+        "title": "Board member",
+        "affiliation": "Insight Partners (co-founder & managing director)",
+        "isInvestorSeat": true
+      },
+      {
+        "name": "Doug Leone",
+        "title": "Board member",
+        "affiliation": "Sequoia Capital",
+        "isInvestorSeat": true
+      },
+      {
+        "name": "David Schneider",
+        "title": "Board member",
+        "affiliation": "Coatue Management (general partner)",
+        "isInvestorSeat": true
+      },
+      {
+        "name": "Jay Park",
+        "title": "Board member",
+        "affiliation": "Prysm Capital (co-founder & managing partner)",
+        "isInvestorSeat": true
+      },
+      {
+        "name": "Gili Raanan",
+        "title": "Board member",
+        "affiliation": "Cyberstarts (founder & general partner)",
+        "isInvestorSeat": true
+      },
+      {
+        "name": "Sheila Jordan",
+        "title": "Independent board member",
+        "affiliation": "Former Cisco SVP & Chief Information Officer (public bio)",
+        "isInvestorSeat": false
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [
+        {
+          "name": "Tim MacCarrick",
+          "title": "Chief Financial Officer",
+          "date": "2025-08",
+          "previousCompany": "Not specified in Island's announcement"
+        },
+        {
+          "name": "Matt Fairbanks",
+          "title": "Chief Marketing Officer",
+          "date": "2023-11",
+          "previousCompany": "Enterprise software marketing (details in company release)"
+        },
+        {
+          "name": "Steve Tchejeyan",
+          "title": "President",
+          "date": "2023-07",
+          "previousCompany": "Industry leader (details in company release)"
+        },
+        {
+          "name": "Jennifer Park",
+          "title": "Chief People Officer",
+          "date": "2022-05",
+          "previousCompany": "Not specified"
+        }
+      ],
+      "notableDepartures": [
+        {
+          "name": "Ellen Roeckl",
+          "title": "Chief Marketing Officer",
+          "date": "2023",
+          "newRole": "Named CMO March 2022; no longer listed in Island's leadership roster after Matt Fairbanks' appointment in November 2023"
+        }
+      ]
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Product development & engineering",
+        "percentage": "~45-50% (est.; company said 200+ of ~500 employees were in product/eng in Mar 2025 and 'nearly half' per D CEO)"
+      },
+      {
+        "function": "Sales, marketing & partnerships",
+        "percentage": "~30% (est.; not disclosed)"
+      },
+      {
+        "function": "Customer success & support",
+        "percentage": "~10-15% (est.; not disclosed)"
+      },
+      {
+        "function": "G&A and operations",
+        "percentage": "~10% (est.; not disclosed)"
+      }
+    ],
+    "gtmMotion": "Top-down enterprise sales into CIO/CISO buying centers, seeded by design partners among Fortune 500 and Fortune 1000 companies (GA shipped to recognizable brands from September 2021, before the public launch). The wedge use cases are contractor access, BYOD, M&A onboarding, privileged accounts and VDI replacement; expansion then pulls in password management, network/SASE and, since 2026, AI governance. Procurement is eased through AWS Marketplace and, for smaller accounts, Pax8. Category marketing (Gartner Market Guide and Peer Insights, Frost & Sullivan, SC Magazine's 2022 Best Enterprise Security Product, Forbes Cloud 100, CNBC Disruptor 50) does heavy lifting on education. Company-reported 450 customers by March 2025 with ARR doubling annually.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Regulated large enterprises (financial services, government/defense, healthcare)",
+        "tags": [
+          "Zero trust",
+          "DLP",
+          "FedRAMP",
+          "Audit"
+        ],
+        "sizeEstimate": "Core revenue base; multiple top-20 Fortune 100 customers reported by Oct 2023"
+      },
+      {
+        "segment": "Business process outsourcers and call centers",
+        "tags": [
+          "VDI replacement",
+          "Frontline agents",
+          "Cost per seat"
+        ],
+        "sizeEstimate": "Forrester TEI composite modeled 3,500 customer-service agents inside a 5,000-person organization"
+      },
+      {
+        "segment": "Contractor, BYOD and M&A-transition workforces",
+        "tags": [
+          "Unmanaged devices",
+          "Fast onboarding",
+          "Session isolation"
+        ],
+        "sizeEstimate": "Named use cases across Island's solutions pages and customer quotes (Swiss Life, Bank of Marion)"
+      },
+      {
+        "segment": "AI-era governance buyers",
+        "tags": [
+          "AI agents",
+          "Vibe-coded apps",
+          "Cost governance"
+        ],
+        "sizeEstimate": "Fastest-growing 2026 motion via Enterprise AI and Vibe Publishing"
+      },
+      {
+        "segment": "SMBs via cloud service providers",
+        "tags": [
+          "Pax8",
+          "Channel"
+        ],
+        "sizeEstimate": "Opened June 2026"
+      }
+    ],
+    "distributionChannels": [
+      "Direct enterprise sales (primary)",
+      "AWS Marketplace (since July 2023)",
+      "Pax8 marketplace for SMBs (June 2026)",
+      "Partner portal and cloud service provider program",
+      "Analyst and awards programs (Gartner, Frost & Sullivan, Forbes, CNBC) as demand generation"
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Months to quarters; Island describes design-partner-led standardization rather than self-serve purchase. No public win-rate or ASP data",
+      "dealSizeRange": "Not publicly disclosed; 450+ customers spanning Fortune 1000 to SMB suggests a wide range, with land-and-expand across seats and modules"
+    },
+    "knownCustomers": [
+      {
+        "name": "Pfizer",
+        "description": "Customer-story quote on Island's site: 'With Island, we're able to say yes a lot more and increase that productivity.'",
+        "isPublic": true
+      },
+      {
+        "name": "TaskUs",
+        "description": "Customer story featuring Brian A. Coleman, Head of Insider Risk, Digital Forensics and Information Security",
+        "isPublic": true
+      },
+      {
+        "name": "Swiss Life",
+        "description": "Quote from Daniel Estermann, Head of IT, Sales Division: 'We had decided there's no solution for BYOD. And then I found Island.'",
+        "isPublic": true
+      },
+      {
+        "name": "The Bank of Marion",
+        "description": "Quote from Tim Ringley, VP & CISO, on rapid full deployment",
+        "isPublic": true
+      },
+      {
+        "name": "Unnamed Fortune 100/1000, hotel, banking, retail and government accounts",
+        "description": "Company statements: 450+ customers by Mar 2025; multiple top-20 Fortune 100 customers by Oct 2023; 'major hotel chains and leading banks to national retailers' (Apr 2024)",
+        "isPublic": false
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "Okta",
+        "type": "Identity integration",
+        "description": "Listed in the Okta Integration Network with SSO, SCIM provisioning and lifecycle management (listing updated Aug 2025)"
+      },
+      {
+        "partner": "Ping Identity",
+        "type": "Identity integration",
+        "description": "Verified device access integration announced June 17, 2025"
+      },
+      {
+        "partner": "Amazon Web Services",
+        "type": "Marketplace & security ecosystem",
+        "description": "Available in AWS Marketplace since July 2023; integrated with the AWS Security Hub extended plan in February 2026"
+      },
+      {
+        "partner": "Pax8",
+        "type": "Channel / marketplace",
+        "description": "First purpose-built SMB workspace listing announced June 8, 2026"
+      },
+      {
+        "partner": "IGEL",
+        "type": "Endpoint ecosystem",
+        "description": "Received the IGEL Ready Partner of the Year award (August 2025) for thin-client/endpoint adjacency"
+      },
+      {
+        "partner": "Cisco Investments, Capital One Ventures, Citi Ventures, ServiceNow Ventures, EDBI, J.P. Morgan Growth Equity Partners",
+        "type": "Strategic investors",
+        "description": "Corporate investors that also signal enterprise distribution relationships across networking, banking and workflow software"
+      },
+      {
+        "partner": "CrowdStrike ecosystem",
+        "type": "Complex: partner and competitor",
+        "description": "Island was a Platinum sponsor at CrowdStrike's Fal.Con 2026, while CrowdStrike simultaneously moves into browser security by acquiring Seraphic"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2020",
+        "event": "Island founded in Dallas with R&D in Tel Aviv",
+        "description": "Mike Fey and Dan Amiga begin ~18 months of stealth development on an enterprise browser",
+        "category": "Founding"
+      },
+      {
+        "date": "2022-02-01",
+        "event": "Stealth exit and category launch",
+        "description": "Unveils the 'world's first Enterprise Browser' with ~$100M raised (Insight, Sequoia, Cyberstarts, Stripes) and 100+ employees; GA had shipped to Fortune 500 design partners since September 2021",
+        "category": "Product"
+      },
+      {
+        "date": "2022-03-23",
+        "event": "Series B: $115M at $1.3B",
+        "description": "Insight-led round three weeks after launch makes Island a unicorn",
+        "category": "Funding"
+      },
+      {
+        "date": "2022-07-26",
+        "event": "Cisco Investments joins as strategic investor",
+        "description": "Adds networking-major strategic backing",
+        "category": "Funding"
+      },
+      {
+        "date": "2022-09-08",
+        "event": "iOS, iPadOS and Android support",
+        "description": "Completes platform coverage beyond desktop",
+        "category": "Product"
+      },
+      {
+        "date": "2022-11-10",
+        "event": "Series B extension: $60M from Georgian at flat $1.3B",
+        "description": "Flat extension; cumulative funding reported near $270M",
+        "category": "Funding"
+      },
+      {
+        "date": "2023-02",
+        "event": "SC Magazine names Island Enterprise Browser Best Enterprise Security Product of 2022",
+        "description": "Early category validation",
+        "category": "Recognition"
+      },
+      {
+        "date": "2023-05-16",
+        "event": "Self-protecting browser introduced",
+        "description": "Security that operates on devices beyond corporate management",
+        "category": "Product"
+      },
+      {
+        "date": "2023-06-07",
+        "event": "Native password manager ships",
+        "description": "First password manager built into an enterprise browser (company claim)",
+        "category": "Product"
+      },
+      {
+        "date": "2023-07-20",
+        "event": "AWS Marketplace availability; Steve Tchejeyan named President",
+        "description": "Procurement path plus go-to-market leadership scale-up",
+        "category": "GTM"
+      },
+      {
+        "date": "2023-10-23",
+        "event": "Series C: $100M at $1.5B led by Prysm Capital",
+        "description": "2M+ browsers sold; total outside investment exceeds $325M",
+        "category": "Funding"
+      },
+      {
+        "date": "2024-04-30",
+        "event": "Series D: $175M at $3B co-led by Coatue and Sequoia",
+        "description": "Valuation doubles; Capital One Ventures participates; cumulative outside investment stated at $487M",
+        "category": "Funding"
+      },
+      {
+        "date": "2024-08-13",
+        "event": "Named to the 2024 Forbes Cloud 100",
+        "description": "Category leadership recognition",
+        "category": "Recognition"
+      },
+      {
+        "date": "2025-03-26",
+        "event": "Series E: $250M at $4.8B led by Coatue",
+        "description": "450 customers, ~500 employees, ~$730M raised to date, ARR doubling annually",
+        "category": "Funding"
+      },
+      {
+        "date": "2025-08-19",
+        "event": "Tim MacCarrick named CFO",
+        "description": "Finance leadership ahead of the next raise",
+        "category": "Leadership"
+      },
+      {
+        "date": "2026-03",
+        "event": "FedRAMP In Process; new Enterprise Platform, Enterprise AI and SASE launches",
+        "description": "March 17, 2026 product trio plus March 3 FedRAMP milestone toward FedRAMP High",
+        "category": "Product"
+      },
+      {
+        "date": "2026-05-19",
+        "event": "CNBC Disruptor 50 (ranked #28)",
+        "description": "Recognized for accelerating AI adoption in the enterprise workplace",
+        "category": "Recognition"
+      },
+      {
+        "date": "2026-06-17",
+        "event": "Forrester TEI study: 344% three-year ROI claim",
+        "description": "$7.5M modeled value for a composite 5,000-person organization",
+        "category": "Product"
+      },
+      {
+        "date": "2026-08-03",
+        "event": "Enterprise Vibe Publishing launches",
+        "description": "Governance for AI-generated internal applications",
+        "category": "Product"
+      },
+      {
+        "date": "2026-09-24",
+        "event": "Series F: $400M at $6.4B led by Evolution Equity Partners",
+        "description": "1,000 employees; ARR said to have doubled every year since 2022 launch",
+        "category": "Funding"
+      },
+      {
+        "date": "2026-10-14",
+        "event": "Only 2026 Gartner Peer Insights Customers' Choice for Secure Enterprise Browsers",
+        "description": "Category-customer-satisfaction milestone",
+        "category": "Recognition"
+      }
+    ],
+    "news": [
+      {
+        "headline": "Island Announces $400 Million Series F, Bringing Valuation to $6.4 Billion",
+        "source": "Island / GlobeNewswire",
+        "date": "2026-09-24",
+        "summary": "Evolution Equity Partners leads; existing investors Prysm, Sequoia, Coatue, Cyberstarts, Insight, J.P. Morgan GEP, Alta Park, Georgian, G Squared and Squarepoint participate, plus a personal investment from Dmitri Alperovitch. 1,000 employees; ARR doubling every year since 2022.",
+        "url": "https://www.globenewswire.com/news-release/2026/09/24/3368154/0/en/island-announces-400-million-series-f-bringing-valuation-to-6-4-billion.html",
+        "categories": [
+          "Funding"
+        ]
+      },
+      {
+        "headline": "Island Named the Only 2026 Gartner Peer Insights Customers' Choice for Secure Enterprise Browsers",
+        "source": "Island",
+        "date": "2026-10-14",
+        "summary": "Company says it was the sole Customers' Choice vendor in the secure enterprise browser category in the 2026 Gartner Peer Insights Voice of the Customer (report dated August 18, 2026).",
+        "url": "https://www.island.io/press/island-named-the-only-2026-gartner-r-peer-insights-tm-customers-choice-for-secure-enterprise-browsers",
+        "categories": [
+          "Recognition"
+        ]
+      },
+      {
+        "headline": "Island lands $250M in funding at a $4.8B valuation",
+        "source": "TechCrunch",
+        "date": "2025-03-26",
+        "summary": "Rebecca Szkutak reports Coatue-led Series E at $4.85B, total funding $730M, 11 months after the $175M Series D at ~$2.9B; Doug Leone on the founders' complementarity.",
+        "url": "https://techcrunch.com/2025/03/26/island-lands-250m-in-funding-at-a-4-8b-valuation",
+        "categories": [
+          "Funding"
+        ]
+      },
+      {
+        "headline": "Secure Browser Startup Island Raises $250 Million",
+        "source": "The Wall Street Journal",
+        "date": "2025-03-26",
+        "summary": "WSJ notes ~450 business customers including financial services firms, universities, manufacturers and retailers, and Coatue GP David Schneider's view that Island is one of a handful of vendors defining the category.",
+        "url": "https://www.wsj.com/articles/secure-browser-startup-island-raises-250-million-1f2c3a4f",
+        "categories": [
+          "Funding"
+        ]
+      },
+      {
+        "headline": "Island Raises $100 Million In Series C Funding; Increases Valuation to $1.5 Billion",
+        "source": "Island / Business Wire",
+        "date": "2023-10-23",
+        "summary": "Prysm Capital leads with Canapi Ventures; company cites Gartner's view that enterprise browsers will become the core platform for workforce productivity and security software.",
+        "url": "https://www.island.io/press/island-raises-100-million-in-series-c-funding",
+        "categories": [
+          "Funding"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "claim": "$400M Series F at $6.4B led by Evolution Equity Partners; 1,000 employees; ARR doubled every fiscal year since 2022 launch; named participants including Dmitri Alperovitch",
+        "sourceName": "Island press release / GlobeNewswire",
+        "url": "https://www.island.io/press/island-announces-400-million-series-f-bringing-valuation-to-6-4-billion",
+        "dateAccessed": "2026-10-19",
+        "verified": true,
+        "reliability": "Primary — company announcement"
+      },
+      {
+        "claim": "$250M Series E at $4.8B led by Coatue; ~$730M raised to date; ~500 employees (200+ in product/eng); 450 customers; ARR more than doubling each year",
+        "sourceName": "Island press release / Business Wire",
+        "url": "https://www.island.io/press/island-secures-250-million-as-valuation-continues-to-soar-to-nearly-5-billion",
+        "dateAccessed": "2026-10-19",
+        "verified": true,
+        "reliability": "Primary — company announcement"
+      },
+      {
+        "claim": "Series E valuation of $4.85B and total funding of $730M; Sequoia partner Doug Leone on the founders' backgrounds",
+        "sourceName": "TechCrunch (Rebecca Szkutak)",
+        "url": "https://techcrunch.com/2025/03/26/island-lands-250m-in-funding-at-a-4-8b-valuation",
+        "dateAccessed": "2026-10-19",
+        "verified": true,
+        "reliability": "High — top-tier tech press"
+      },
+      {
+        "claim": "~450 business customers including financial services firms, universities, manufacturers and retailers at Series E",
+        "sourceName": "The Wall Street Journal",
+        "url": "https://www.wsj.com/articles/secure-browser-startup-island-raises-250-million-1f2c3a4f",
+        "dateAccessed": "2026-10-19",
+        "verified": true,
+        "reliability": "High — major financial press"
+      },
+      {
+        "claim": "Founders' backgrounds: Mike Fey was Symantec president/COO and McAfee GM/CTO; Dan Amiga founded Fireglass (acquired by Symantec 2017); company founded 2020, stealth exit Feb 1, 2022 with almost $100M raised from Insight, Sequoia, Cyberstarts and Stripes",
+        "sourceName": "Island launch press release (Feb 1, 2022)",
+        "url": "https://www.island.io/press/island-introduces-first-enterprise-browser-to-radically-improve-enterprise-security-and-redefine-the-nature-of-work",
+        "dateAccessed": "2026-10-19",
+        "verified": true,
+        "reliability": "Primary — company announcement"
+      },
+      {
+        "claim": "Series B of $115M at a $1.3B valuation led by Insight Partners with Stripes and Sequoia; total raised passed $200M",
+        "sourceName": "Island / Business Wire",
+        "url": "https://www.businesswire.com/news/home/20220323005242/en/Island-Raises-$115-Million-in-Series-B-Funding-to-Enable-Massive-Innovation-on-Enterprise-Browser",
+        "dateAccessed": "2026-10-19",
+        "verified": true,
+        "reliability": "Primary — company announcement"
+      },
+      {
+        "claim": "$60M Series B extension led by Georgian at a reaffirmed $1.3B valuation (Nov 10, 2022); Calcalist reported cumulative funding of $270M",
+        "sourceName": "Island press release / Calcalist",
+        "url": "https://www.island.io/press/island-extends-its-series-b-with-an-additional-60m-investment",
+        "dateAccessed": "2026-10-19",
+        "verified": true,
+        "reliability": "Primary — company announcement; secondary confirmation"
+      },
+      {
+        "claim": "Series C of $100M led by Prysm Capital with Canapi Ventures at a $1.5B valuation; total outside investment over $325M; 2M+ browsers sold",
+        "sourceName": "Island / Business Wire",
+        "url": "https://www.island.io/press/island-raises-100-million-in-series-c-funding",
+        "dateAccessed": "2026-10-19",
+        "verified": true,
+        "reliability": "Primary — company announcement"
+      },
+      {
+        "claim": "Series D of $175M led by Coatue and Sequoia at a $3B valuation; cumulative outside investment $487M including Capital One Ventures",
+        "sourceName": "Island / Business Wire",
+        "url": "https://www.island.io/press/island-raises-175-million-in-series-d-funding",
+        "dateAccessed": "2026-10-19",
+        "verified": true,
+        "reliability": "Primary — company announcement"
+      },
+      {
+        "claim": "Seed of $20M (Nov 2020) and ~$80M Series A attributed to databases; employee count of 1,350 listed by Tracxn",
+        "sourceName": "Tracxn company profile (third-party database)",
+        "url": "https://platform.tracxn.com/a/d/company/5319f43be4b0f7e1660485ae/island",
+        "dateAccessed": "2026-10-19",
+        "verified": false,
+        "reliability": "Medium — aggregated database, not company-confirmed"
+      },
+      {
+        "claim": "Est. ARR of ~$87M in 2024 and $75.9M in 2023",
+        "sourceName": "GetLatka (third-party estimate)",
+        "url": "https://getlatka.com/companies/island.io",
+        "dateAccessed": "2026-10-19",
+        "verified": false,
+        "reliability": "Low–Medium — unverified third-party estimate"
+      },
+      {
+        "claim": "Forrester-commissioned TEI study: 344% three-year ROI, $7.5M value for a 5,000-person composite, up to 90% reduction in addressable security risk",
+        "sourceName": "Island / GlobeNewswire",
+        "url": "https://www.island.io/press/total-economic-impact-study-shows-island-delivered-344p-roi-to-enterprises-over-three-years",
+        "dateAccessed": "2026-10-19",
+        "verified": true,
+        "reliability": "Primary but commissioned — vendor-funded study"
+      },
+      {
+        "claim": "Palo Alto Networks agreed to acquire Talon Cyber Security for $625M (Nov 6, 2023; closed Dec 28, 2023); Talon had raised ~$143M",
+        "sourceName": "Palo Alto Networks press releases; TechCrunch; Benzinga",
+        "url": "https://www.paloaltonetworks.com/company/press/2023/palo-alto-networks--closes-talon-cyber-security-acquisition-and-will-offer-complimentary-enterprise-browser-to-qualified-sase-ai-customers",
+        "dateAccessed": "2026-10-19",
+        "verified": true,
+        "reliability": "Primary — acquirer announcement"
+      },
+      {
+        "claim": "CrowdStrike signed a definitive agreement to acquire Seraphic Security (Jan 13, 2026), price undisclosed, to secure any browser rather than replace it; Seraphic raised $29M Series A in Jan 2025",
+        "sourceName": "CrowdStrike press release; CRN",
+        "url": "https://www.crowdstrike.com/en-us/press-releases/crowdstrike-to-acquire-seraphic-security/",
+        "dateAccessed": "2026-10-19",
+        "verified": true,
+        "reliability": "Primary — company announcement"
+      },
+      {
+        "claim": "Gartner: by 2028, 25% of organizations will deploy at least one secure enterprise browser, up from ~10%; by 2029, 30% will use them for browser-extension risk controls; client inquiry grew ~100% YoY (2023-2025)",
+        "sourceName": "Gartner Market Guide for Secure Enterprise Browsers (Feb 11, 2026), as summarized by vendor landing pages",
+        "url": "https://www2.paloaltonetworks.com/sase/gartner-market-guide-secure-enterprise-browsers",
+        "dateAccessed": "2026-10-19",
+        "verified": true,
+        "reliability": "High — analyst research (via vendor reprint)"
+      },
+      {
+        "claim": "Enterprise browser market valued at $6.30B in 2025, forecast to $24.19B by 2035 at 14.42% CAGR",
+        "sourceName": "SNS Insider (market research press release)",
+        "url": "https://www.globenewswire.com/news-release/2026/07/27/3333620/0/en/enterprise-browser-market-forecast-to-reach-24-19-billion-by-2035-sns-insider.html",
+        "dateAccessed": "2026-10-19",
+        "verified": true,
+        "reliability": "Medium — market-research vendor estimate"
+      },
+      {
+        "claim": "Named customers and quotes: Pfizer, TaskUs, Swiss Life (Daniel Estermann), The Bank of Marion (Tim Ringley); board roster includes Jeff Horing, Sheila Jordan, Doug Leone, Jay Park, Gili Raanan, David Schneider",
+        "sourceName": "Island About page",
+        "url": "https://www.island.io/about",
+        "dateAccessed": "2026-10-19",
+        "verified": true,
+        "reliability": "Primary — company site"
+      },
+      {
+        "claim": "Talon was founded in 2021 by Ofer Ben-Noon and Ohad Bobrov; no evidence found of a Check Point acquisition of Cyolo — the major browser acquisition was Palo Alto/Talon",
+        "sourceName": "CRN; Benzinga; Palo Alto Networks",
+        "url": "https://www.crn.com/news/security/palo-alto-networks-to-acquire-secure-web-browser-startup-talon",
+        "dateAccessed": "2026-10-19",
+        "verified": true,
+        "reliability": "High — trade and market press"
+      }
+    ],
+    "jobs": "https://www.island.io/careers"
+  },
+  "similarStartupIds": [
+    "wiz",
+    "vanta",
+    "snyk",
+    "cloudflare",
+    "abnormal-security",
+    "datadog"
+  ]
+}

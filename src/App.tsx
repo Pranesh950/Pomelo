@@ -94,6 +94,13 @@ function processStartupsList(rawList: Startup[], currentUserEmail?: string): Sta
   });
 }
 
+// A record that still carries only the list-view projection (profile.header and
+// nothing else) is a summary, not the deep research profile the article needs.
+function hasFullProfile(s: Startup | undefined): boolean {
+  const p: any = s?.profile;
+  return !!p && typeof p === "object" && (p.about != null || p.theTake != null || (Array.isArray(p.quickStats) && p.quickStats.length > 0));
+}
+
 const RECOGNIZED_SIZES = ["All", "Early Stage", "Micro", "Growth", "Scale-up"];
 
 const RECOGNIZED_CATEGORIES = [
@@ -664,6 +671,9 @@ export default function App() {
 
   // Cache startups to avoid unnecessary re-renders
   const startupCache = useRef<string>("");
+  // Ids we already tried (and failed) to hydrate, so a failed profile fetch
+  // never turns into a refetch loop.
+  const profileFetchAttemptsRef = useRef<Set<string>>(new Set());
 
   // Load startups: Firestore snapshot listener (realtime, zero polling) or server fallback
   useEffect(() => {
@@ -684,13 +694,14 @@ export default function App() {
       }
     };
 
-    if (currentUser) {
+    if (isAuthorisedEditor) {
+      // Editors keep the live listener so their own writes land instantly.
       setIsLoading(true);
       const q = query(collection(db, "startups"));
       const unsubscribe = onSnapshot(q, (snapshot) => {
         if (cancelled) return;
         const list: Startup[] = snapshot.docs.map(d => d.data() as Startup);
-        const processed = processStartupsList(list, currentUser.email || undefined);
+        const processed = processStartupsList(list, currentUser?.email || undefined);
         const cacheKey = JSON.stringify(processed.map(s => s.id + s.lastUpdated));
         if (cacheKey !== startupCache.current) {
           startupCache.current = cacheKey;
@@ -719,24 +730,48 @@ export default function App() {
         await loadSnapshot();
       });
       return () => { cancelled = true; unsubscribe(); };
-    } else {
-      // Not logged in: try server API, fall back to the static JSON snapshot
-      setIsLoading(true);
-      fetch("/api/startups").then(res => {
-        if (res.ok) return res.json();
-        throw new Error("Server returned " + res.status);
-      }).then(list => {
-        if (Array.isArray(list)) {
-          applyList(list);
-        } else {
-          throw new Error("Invalid startup response");
-        }
-      }).catch(() => {
-        return loadSnapshot();
-      }).finally(() => { if (!cancelled) setIsLoading(false); });
-      return () => { cancelled = true; };
     }
-  }, [currentUser]);
+
+    // Everyone else reads the summary list — the deep research profiles are ~90%
+    // of the payload and are fetched one at a time when a profile is opened.
+    setIsLoading(true);
+    fetch("/api/startups?view=summary").then(res => {
+      if (res.ok) return res.json();
+      throw new Error("Server returned " + res.status);
+    }).then(list => {
+      if (Array.isArray(list)) {
+        applyList(list);
+      } else {
+        throw new Error("Invalid startup response");
+      }
+    }).catch(() => {
+      return loadSnapshot();
+    }).finally(() => { if (!cancelled) setIsLoading(false); });
+    return () => { cancelled = true; };
+  }, [currentUser, isAuthorisedEditor]);
+
+  // The list carries summaries only, so the full research record is fetched the
+  // moment a profile is opened and merged back into the cached list.
+  useEffect(() => {
+    if (!selectedStartupId) return;
+    const existing = startups.find((s) => s.id === selectedStartupId);
+    if (hasFullProfile(existing)) return;
+    if (profileFetchAttemptsRef.current.has(selectedStartupId)) return;
+    profileFetchAttemptsRef.current.add(selectedStartupId);
+    let cancelled = false;
+    fetch(`/api/startups/${encodeURIComponent(selectedStartupId)}`)
+      .then(res => res.ok ? res.json() : Promise.reject(new Error(`Profile returned ${res.status}`)))
+      .then((full: Startup) => {
+        if (cancelled || !full?.id) return;
+        setStartups(prev => prev.some((s) => s.id === full.id)
+          ? prev.map((s) => s.id === full.id ? { ...s, ...full } : s)
+          : [...prev, full]);
+      })
+      .catch(() => {
+        // Leave the summary in place — the article degrades instead of blocking.
+      });
+    return () => { cancelled = true; };
+  }, [selectedStartupId, startups]);
 
   // Automated DB Cleanup Routine (safely runs when matching items are owned by the active user to avoid rules errors)
   useEffect(() => {
@@ -992,6 +1027,9 @@ export default function App() {
 
   // Safe fetch single startup by ID
   const selectedStartup = startups.find((s) => s.id === selectedStartupId);
+  // The article reads deep profile sections directly; wait for the full record
+  // (fetched on demand) before mounting it.
+  const selectedStartupReady = hasFullProfile(selectedStartup);
 
   // Resolve similar startups for the selected startup: explicit similarStartupIds
   // first, falling back to same-industry companies (best profileQuality first).
@@ -1622,6 +1660,7 @@ export default function App() {
               ))}
             </div>
           ) : selectedStartup ? (
+            selectedStartupReady ? (
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
@@ -1638,6 +1677,12 @@ export default function App() {
                 onUpdate={handleRefineSuccess}
               />
             </motion.div>
+            ) : (
+              <div className="flex flex-col items-center justify-center py-16 text-center text-gray-400">
+                <RefreshCw className="h-5 w-5 animate-spin mb-3 text-black" />
+                <p className="text-xs font-mono">LOADING PROFILE...</p>
+              </div>
+            )
           ) : (
             
               /* VIEW: Interactive Directory Grid and Search */

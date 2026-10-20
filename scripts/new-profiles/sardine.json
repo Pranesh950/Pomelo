@@ -1,0 +1,1203 @@
+{
+  "id": "sardine",
+  "name": "Sardine",
+  "industry": "FinTech / Fraud & Compliance",
+  "schemaVersion": 1,
+  "tagline": "The agentic risk platform unifying device intelligence, fraud prevention and AML for banks and fintechs",
+  "elevatorPitch": "Sardine sells one risk platform — device and network intelligence, KYC/KYB, payment-fraud scoring, AML transaction monitoring and now AI agents that triage alerts — to banks, fintechs, crypto platforms and merchants. Founded in April 2020 by three ex-Revolut/PayPal risk operators out of San Francisco, it raised $19.5M (Series A, a16z, 2022), $51.5M (Series B, a16z Growth, 2022), $70M (Series C, Activant Capital, February 2025 at a $660M valuation) and a $25M Series C extension led by National Bank of Canada in May 2026 — $170M total. The company reports 130% YoY ARR growth in 2024, 6.5B+ profiled devices, $1.8T in screened transaction volume, and 450+ enterprise customers including Checkout.com, GoDaddy, Deel, Nubank, Kalshi and Live Oak Bank.",
+  "logoEmoji": "🐟",
+  "websiteUrl": "https://sardine.ai",
+  "foundedYear": "2020",
+  "location": "San Francisco, California, USA",
+  "founders": [
+    "Soups Ranjan",
+    "Aditya (Adi) Goel",
+    "Zahid Shaikh"
+  ],
+  "lastUpdated": "2026-10-19T00:00:00.000Z",
+  "profileQuality": 0.9,
+  "profile": {
+    "header": {
+      "logo": "🐟",
+      "name": "Sardine Wiki",
+      "tagline": "The agentic risk platform unifying device intelligence, fraud prevention and AML for banks and fintechs",
+      "foundedYear": "2020",
+      "hq": "San Francisco, California, USA (some private-market databases list a Miami, Florida registration)",
+      "employeeCount": "~350–400 (LinkedIn lists 386 employees, Oct 2026; PitchBook 361; Tracxn 381; Revelio Labs ~239 as of Mar 2026 — datasets disagree)",
+      "website": "https://sardine.ai",
+      "stage": "Series C (Private)"
+    },
+    "theTake": "Sardine's founding insight came from the operator's seat: Soups Ranjan built Revolut's financial-crime function and ran risk at Coinbase, and the platform he wished existed would fuse device and network telemetry with bank-account and identity data in one real-time decision. That is what Sardine sells today — device intelligence and behavior biometrics (6.5B+ profiled devices, company-reported), Global KYC/KYB, payment-fraud scoring across ACH, wires, RTP, FedNow and Zelle, card-issuing fraud, AML transaction monitoring, sanctions screening, case management and credit underwriting, plus AI agents (SAR generation, sanctions screening, doc KYC) sold as 'agentic fraud and AML ops.'\n\nThe trajectory is real but early relative to incumbents: $170M raised across a 2021 seed, a $19.5M Series A (a16z, Feb 2022), a $51.5M Series B (a16z Growth, Sept 2022), a $70M Series C at a $660M valuation (Activant, Feb 2025) and a $25M extension led by National Bank of Canada in May 2026, which also became a multi-year customer deploying Sardine across retail, commercial and wealth. 130% ARR growth in 2024 (company-reported), 450+ enterprise customers and Forrester Wave Leader status (Q3 2026) mark the shift from fintech/crypto specialist to bank-grade vendor. The Sonar consortium (formerly SardineX, 314(b)-compliant sharing with Visa, Square and others) is the most differentiated asset — a network effect point-solution rivals lack.\n\nThe risks are structural. Fraud detection is an arms race supercharged by generative AI and agentic bots; consolidation has already put Featurespace inside Visa and Recorded Future inside Mastercard, so Sardine competes with network-owned bundles. Its early base skews fintech and crypto — a budget-cycle exposure the FTX era made concrete. Revenue and valuation marks after February 2025 are undisclosed or database-derived, and bank sales cycles are long. Agentic ops and the NBC-style bank land-and-expand motion have to carry the next round.",
+    "quickStats": [
+      {
+        "label": "Founded",
+        "value": "April 2020, San Francisco (per co-founder Zahid Shaikh's company bio; Activant and LinkedIn list 2020)",
+        "verified": true
+      },
+      {
+        "label": "Founders",
+        "value": "Soups Ranjan (CEO, ex-Revolut Head of Financial Crime, ex-Coinbase Head of Risk), Aditya 'Adi' Goel (COO), Zahid Shaikh (CPO, ex-PayPal device intelligence)",
+        "verified": true
+      },
+      {
+        "label": "Total funding",
+        "value": "$170M (company-stated, May 2026) — $19.5M Series A + $51.5M Series B + $70M Series C + $25M Series C extension; seed size not in press releases",
+        "verified": true
+      },
+      {
+        "label": "Series C",
+        "value": "$70M led by Activant Capital, announced Feb 11, 2025; Bloomberg reported the round valued Sardine at $660M",
+        "verified": true
+      },
+      {
+        "label": "Latest round",
+        "value": "$25M Series C extension led by National Bank of Canada (NAventures), May 20–21, 2026; total raised to $170M",
+        "verified": true
+      },
+      {
+        "label": "ARR growth",
+        "value": "130% YoY ARR growth in 2024; customer base nearly doubled (company-reported, Feb 2025). Absolute ARR not disclosed",
+        "verified": true
+      },
+      {
+        "label": "Platform scale",
+        "value": "6.5B+ devices profiled; 441M consumers; 3.4M businesses; $1.8T transaction volume; 6.58B transactions (company-reported, sardine.ai, Oct 2026)",
+        "verified": true
+      },
+      {
+        "label": "Customers",
+        "value": "450+ global enterprises and financial institutions (company bio, 2026); earlier '300+ in 70+ countries' (Feb 2025 press release). Named: Checkout.com, GoDaddy, Deel, Brex, Nubank, Kalshi, bunq, Live Oak Bank, National Bank of Canada",
+        "verified": true
+      },
+      {
+        "label": "Headcount",
+        "value": "~350–400 (LinkedIn 386, Oct 2026); datasets range 239–381",
+        "verified": true
+      }
+    ],
+    "latestSignal": [
+      {
+        "headline": "National Bank of Canada leads $25M Series C extension and signs multi-year risk-platform partnership",
+        "abstract": "NBC — CAD 606B in assets, ~2.7M clients — will integrate Sardine's device intelligence and real-time risk scoring across retail, commercial and wealth management, while its NAventures arm leads a $25M extension taking Sardine's total funding to $170M.",
+        "publisher": "FinTech Futures / Finextra",
+        "date": "2026-05-21",
+        "url": "https://www.fintechfutures.com/financial-crime-fraud-prevention/national-bank-of-canada-leads-25m-investment-in-sardine"
+      },
+      {
+        "headline": "Sardine named a Leader in The Forrester Wave: Financial Crime Management Solutions, Q3 2026",
+        "abstract": "Forrester's Q3 2026 Wave placed Sardine in the Leader tier for financial crime management — a signal of its move from fintech/crypto fraud tool to bank-grade financial-crime vendor. Sardine also cites a 2026 Datos Insights FinCrime Convergence Impact Award.",
+        "publisher": "Sardine (company announcement citing Forrester)",
+        "date": "2026-09",
+        "url": "https://www.sardine.ai/whitepapers/the-forrester-wave-tm-financial-crime-management-solutions-q3-2026"
+      },
+      {
+        "headline": "$70M Series C led by Activant Capital valued Sardine at $660M",
+        "abstract": "February 2025 round brought total capital to $145M with participation from a16z, Nyca, GV, Geodesic, Cross Creek, Moody's Analytics, Experian Ventures and NAventures. Company disclosed 130% YoY ARR growth and a nearly doubled customer base in 2024.",
+        "publisher": "Bloomberg (via Techmeme) / BusinessWire",
+        "date": "2025-02-11",
+        "url": "https://www.businesswire.com/news/home/20250211169372/en"
+      },
+      {
+        "headline": "AI agents for fraud and AML ops in production, company claims 4x ROI",
+        "abstract": "Sardine's agent suite (SAR generation, sanctions/PEP screening, doc KYC, graph and OSINT analysts) is marketed as cutting alert-review labor; the company claims 4x ROI and 'millions in previously lost revenue' recovered. Specific agent-level metrics are company-reported, not independently audited.",
+        "publisher": "Sardine blog (Series C announcement)",
+        "date": "2025-02-11",
+        "url": "https://www.sardine.ai/blog/series-c-announcement"
+      }
+    ],
+    "about": "Sardine is a San Francisco-based risk infrastructure company that sells a single platform covering device and network intelligence, identity onboarding (KYC/KYB, document and bank verification), real-time payment-fraud scoring, AML transaction monitoring, sanctions screening, case management and credit underwriting — increasingly delivered through AI agents that triage alerts and draft SARs. The company was co-founded in April 2020 by CEO Soups Ranjan, previously Head of Financial Crime at Revolut and Head of Risk at Coinbase (PhD, Rice University), Aditya 'Adi' Goel, COO (ex-PIMCO, DB1 Ventures, Revolut US), and Zahid Shaikh, Chief Product Officer, who built PayPal's device-intelligence product.\n\nThe product thesis is unification: fraud and AML data historically lived in separate stacks, so Sardine stitches device fingerprints (6.5B+ profiled), behavior biometrics, bank-transaction feeds across ACH/wires/RTP/FedNow/Zelle and identity signals into one real-time score and case workspace, wrapped in a rules engine, ML models, a connections graph and Sardine Flow orchestration. Its Sonar consortium (launched 2023 as SardineX) lets banks, fintechs and merchants share anonymized fraud signals under USA PATRIOT Act 314(b) and GLBA frameworks, with founding members including Visa and Square.\n\nCommercially, Sardine serves 450+ enterprises spanning marketplaces and payroll (Checkout.com, GoDaddy, Deel), fintechs (Brex, Nubank, Kalshi, bunq) and banks (Live Oak Bank, LHV Pank, National Bank of Canada). It has raised $170M from a16z, Activant Capital, Visa, GV, Experian Ventures, Moody's Analytics, FIS and National Bank of Canada, and reported 130% ARR growth in 2024. Absolute revenue and valuation marks beyond February 2025 ($660M per Bloomberg) are not publicly disclosed.",
+    "fundingRounds": [
+      {
+        "date": "2020–2021",
+        "roundType": "Seed",
+        "amount": "Not publicly disclosed in press; private-market databases report a ~$5M seed in March 2021 (est., database-sourced)",
+        "leadInvestors": "Not publicly disclosed",
+        "valuationAtRound": "Not publicly disclosed",
+        "sourceUrl": "https://multiples.vc/private-comps/sardine",
+        "roundNotes": "Caplight's deal log also shows an August 2020 seed; neither amount was announced by the company."
+      },
+      {
+        "date": "2022-02",
+        "roundType": "Series A",
+        "amount": "$19.5M",
+        "leadInvestors": "Andreessen Horowitz (led by GP Angela Strange)",
+        "valuationAtRound": "Not publicly disclosed",
+        "sourceUrl": "https://techcrunch.com/2022/09/20/sardine-fintech-crypto-fraud-startup-a16z-series-b-funding/",
+        "roundNotes": "TechCrunch confirmed the $19.5M Series A closed in February 2022 with a16z as a new investor; Retail Banker International adds Nyca Partners and Experian Ventures as participants."
+      },
+      {
+        "date": "2022-09-20",
+        "roundType": "Series B",
+        "amount": "$51.5M",
+        "leadInvestors": "Andreessen Horowitz Growth Fund (partner Alex Immerman)",
+        "valuationAtRound": "Not publicly disclosed (company declined to share valuation per TechCrunch)",
+        "sourceUrl": "https://www.businesswire.com/news/home/20220919005836/en/Sardine-Raises-$51.5M-Series-B-Led-by-Andreessen-Horowitz",
+        "roundNotes": "Participants: XYZ, Nyca Partners, Sound Ventures, Activant Capital, Visa, Google Ventures, Eric Schmidt, Vikram Pandit, The General Partnership, NAventures, ING Ventures, ConsenSys, Cross River Digital Ventures, Alloy Labs, Uniswap Labs Ventures. Customer roster at the time included FTX, Blockchain.com, Wealthsimple, Brave and Digit."
+      },
+      {
+        "date": "2025-02-11",
+        "roundType": "Series C",
+        "amount": "$70M",
+        "leadInvestors": "Activant Capital",
+        "valuationAtRound": "$660M (per Bloomberg reporting on the round)",
+        "sourceUrl": "https://www.businesswire.com/news/home/20250211169372/en",
+        "roundNotes": "Total capital raised reached $145M. Participation from a16z, Nyca Partners, Google Ventures, Geodesic Capital, Cross Creek Capital, Moody's Analytics, Experian Ventures and NAventures. Company disclosed 130% YoY ARR growth in 2024."
+      },
+      {
+        "date": "2026-05-20",
+        "roundType": "Series C extension",
+        "amount": "$25M",
+        "leadInvestors": "National Bank of Canada (via NAventures)",
+        "valuationAtRound": "Not officially disclosed; private-market databases report conflicting marks (~$680M per Tracxn vs ~$894M post-money per Forge — treat as est., unverified)",
+        "sourceUrl": "https://www.fintechfutures.com/financial-crime-fraud-prevention/national-bank-of-canada-leads-25m-investment-in-sardine",
+        "roundNotes": "Paired with a multi-year partnership to deploy Sardine's device intelligence and risk scoring across NBC's retail, commercial and wealth management businesses; total funding now $170M."
+      }
+    ],
+    "valuationHistory": [
+      {
+        "round": "Series C (Feb 2025)",
+        "valuation": "$660M",
+        "date": "2025-02",
+        "impliedGrowth": "First publicly reported valuation mark; $70M round led by Activant Capital"
+      },
+      {
+        "round": "Series C extension (May 2026)",
+        "valuation": "Not officially disclosed; database marks range ~$680M (Tracxn) to ~$894M post-money (Forge, est.)",
+        "date": "2026-05",
+        "impliedGrowth": "Extension with a strategic bank lead; no company-confirmed step-up"
+      },
+      {
+        "round": "Peer context (2021–2022 marks)",
+        "valuation": "Sift >$1B (Apr 2021), Signifyd $1.34B (Apr 2021), Alloy $1.35B→$1.55B (2021–2022), Unit21 ~$300M (Jul 2021)",
+        "date": "2022-09",
+        "impliedGrowth": "Sardine raised through the 2022–2024 drawdown at materially lower marks than the 2021 fraud-tech peak"
+      }
+    ],
+    "keyFinancialMetrics": {
+      "grossMargin": "Not publicly disclosed",
+      "ltvCac": "Not publicly disclosed",
+      "paybackPeriod": "Not publicly disclosed",
+      "arr": "Not disclosed in absolute terms. Company reported 130% YoY ARR growth in 2024 and 450+ enterprise customers in 2026. Third-party revenue estimates (e.g., ZoomInfo ~$18.7M; GetLatka $23M for 2024) are unverified database estimates — treat as est. and unreliable",
+      "burnMultiple": "Not publicly disclosed",
+      "revenueGrowth": "130% YoY ARR growth in 2024, company-reported (Feb 2025 press release); customer base nearly doubled in 2024"
+    },
+    "revenueStatus": {
+      "text": "Sardine is private and does not disclose revenue, ARR in dollars, margins or burn. The only management-endorsed growth figure is 130% YoY ARR growth in 2024 with a nearly doubled customer base (February 2025 Series C press release), plus company-reported platform stats of $1.8T transaction volume screened and 441M consumer profiles (sardine.ai, 2026). The model is enterprise SaaS plus API/decision-based pricing (undisclosed), with bank and fintech contracts, and a revenue-sharing element inside the Sonar consortium (members receive a 25% revenue share for decisioning feedback, per Sonar's site).",
+      "sourced": true,
+      "source": "Sardine Series C press release (BusinessWire, Feb 11, 2025); sardine.ai; joinsonar.com"
+    },
+    "capTableSummary": [
+      {
+        "investor": "Andreessen Horowitz",
+        "tier": "Tier 1",
+        "notes": "Led the $19.5M Series A (Angela Strange) and the $51.5M Series B via a16z Growth Fund (Alex Immerman); participated in Series C"
+      },
+      {
+        "investor": "Activant Capital",
+        "tier": "Tier 1",
+        "notes": "Led the $70M Series C at $660M (Feb 2025); existing investor since the Series B; lists Sardine as founded 2020, San Francisco"
+      },
+      {
+        "investor": "National Bank of Canada (NAventures)",
+        "tier": "Tier 1",
+        "notes": "Led the $25M Series C extension (May 2026) and signed a multi-year deployment partnership across retail, commercial and wealth"
+      },
+      {
+        "investor": "Visa",
+        "tier": "Tier 1",
+        "notes": "Strategic investor since the Series B (2022); also a founding Sonar consortium member"
+      },
+      {
+        "investor": "Google Ventures (GV)",
+        "tier": "Tier 2",
+        "notes": "Series B and Series C participant"
+      },
+      {
+        "investor": "Experian Ventures",
+        "tier": "Tier 2",
+        "notes": "Participant from the Series A era (2022 reporting) through Series C; strategic overlap with identity/risk data"
+      },
+      {
+        "investor": "Moody's Analytics",
+        "tier": "Tier 2",
+        "notes": "Series C participant (Feb 2025) — financial-crime data strategic"
+      },
+      {
+        "investor": "FIS",
+        "tier": "Tier 2",
+        "notes": "Listed by the company among core backers; also a named customer; specific round(s) not disclosed"
+      },
+      {
+        "investor": "Nyca Partners",
+        "tier": "Tier 2",
+        "notes": "Multi-round fintech specialist investor (Series A/B/C era)"
+      }
+    ],
+    "investorCards": [
+      {
+        "firmName": "Andreessen Horowitz",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series A lead (Feb 2022)",
+          "Series B lead via a16z Growth Fund (Sep 2022)",
+          "Series C (2025)"
+        ],
+        "totalEstimatedCheck": "$71M of the $71M A+B rounds was led by a16z across the two rounds; exact check sizes not disclosed",
+        "fundStageFocus": "Multi-stage software, fintech and crypto",
+        "profileUrl": "https://a16z.com",
+        "firmDescription": "Angela Strange (fintech GP, Sardine board member) led the Series A; Growth partner Alex Immerman led the $51.5M Series B, framing Sardine as payments infrastructure across traditional and decentralized finance.",
+        "partnerName": "Angela Strange / Alex Immerman"
+      },
+      {
+        "firmName": "Activant Capital",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series B participant (2022)",
+          "Series C lead (Feb 2025)"
+        ],
+        "totalEstimatedCheck": "Led the $70M Series C",
+        "fundStageFocus": "Growth equity in fintech and vertical software",
+        "profileUrl": "https://activantcapital.com/companies/sardine",
+        "firmDescription": "Led Sardine's $70M Series C at a $660M valuation; partner Angela Strange-quoted thesis centers on fraud-fighting technology that lets companies move money faster without risk. Board seat represented (Angela Strange sits on the board as a16z GP per Sardine's about page).",
+        "investorType": "Venture capital"
+      },
+      {
+        "firmName": "National Bank of Canada (NAventures)",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series C participant (2025)",
+          "Series C extension lead (May 2026)"
+        ],
+        "totalEstimatedCheck": "Led the $25M extension",
+        "fundStageFocus": "Corporate venture — bank strategic",
+        "profileUrl": "https://www.nbc.ca",
+        "firmDescription": "Canada's sixth-largest bank (CAD 606B assets) both invested and signed a multi-year partnership to deploy Sardine device intelligence and risk scoring across retail, commercial and wealth lines — the clearest bank land-and-expand proof point to date.",
+        "investorType": "Corporate venture / strategic"
+      },
+      {
+        "firmName": "Visa",
+        "tier": "Tier 1",
+        "roundsParticipated": [
+          "Series B (2022)"
+        ],
+        "totalEstimatedCheck": "Not disclosed",
+        "fundStageFocus": "Payments strategic",
+        "profileUrl": "https://www.visa.com",
+        "firmDescription": "Strategic investor and Sonar consortium founding member. Notable tension: Visa also owns Featurespace (acquired 2024), a direct competitor in real-time fraud detection.",
+        "investorType": "Strategic"
+      },
+      {
+        "firmName": "Google Ventures (GV)",
+        "tier": "Tier 2",
+        "roundsParticipated": [
+          "Series B (2022)",
+          "Series C (2025)"
+        ],
+        "totalEstimatedCheck": "Not disclosed",
+        "fundStageFocus": "Multi-stage technology",
+        "profileUrl": "https://www.gv.com",
+        "firmDescription": "Backed Sardine from the 2022 growth rounds through the 2025 Series C."
+      },
+      {
+        "firmName": "Moody's Analytics / Experian Ventures / FIS",
+        "tier": "Tier 2",
+        "roundsParticipated": [
+          "Series C and earlier (exact rounds vary by investor)"
+        ],
+        "totalEstimatedCheck": "Not disclosed",
+        "fundStageFocus": "Financial-data and fintech strategics",
+        "profileUrl": "https://www.sardine.ai/about",
+        "firmDescription": "Three financial-crime and identity-data strategics on the cap table (Moody's joined at Series C; Experian since the Series A era; FIS listed by the company as a backer and customer). Their involvement doubles as distribution and data partnerships."
+      }
+    ],
+    "roundByRound": [
+      {
+        "round": "Seed (2020–2021)",
+        "investors": [
+          {
+            "name": "Not publicly disclosed",
+            "role": "Database reports ~$5M (March 2021, est.)"
+          }
+        ]
+      },
+      {
+        "round": "Series A ($19.5M, Feb 2022)",
+        "investors": [
+          {
+            "name": "Andreessen Horowitz (Angela Strange)",
+            "role": "Lead"
+          },
+          {
+            "name": "Nyca Partners",
+            "role": "Participant"
+          },
+          {
+            "name": "Experian Ventures",
+            "role": "Participant"
+          }
+        ]
+      },
+      {
+        "round": "Series B ($51.5M, Sep 2022)",
+        "investors": [
+          {
+            "name": "a16z Growth Fund (Alex Immerman)",
+            "role": "Lead"
+          },
+          {
+            "name": "XYZ Venture Capital",
+            "role": "Participant"
+          },
+          {
+            "name": "Visa",
+            "role": "Strategic"
+          },
+          {
+            "name": "Google Ventures",
+            "role": "Participant"
+          },
+          {
+            "name": "Activant Capital",
+            "role": "Participant"
+          },
+          {
+            "name": "Nyca Partners, Sound Ventures, ING Ventures, ConsenSys, Cross River Digital Ventures, Alloy Labs, Uniswap Labs Ventures, NAventures, The General Partnership",
+            "role": "Participants"
+          },
+          {
+            "name": "Eric Schmidt, Vikram Pandit",
+            "role": "Angel participants"
+          }
+        ]
+      },
+      {
+        "round": "Series C ($70M, Feb 2025)",
+        "investors": [
+          {
+            "name": "Activant Capital",
+            "role": "Lead"
+          },
+          {
+            "name": "Andreessen Horowitz, Nyca Partners, Google Ventures, Geodesic Capital, Cross Creek Capital",
+            "role": "Participants"
+          },
+          {
+            "name": "Moody's Analytics, Experian Ventures, NAventures",
+            "role": "Strategic participants"
+          }
+        ]
+      },
+      {
+        "round": "Series C extension ($25M, May 2026)",
+        "investors": [
+          {
+            "name": "National Bank of Canada (NAventures)",
+            "role": "Lead"
+          }
+        ]
+      }
+    ],
+    "notableAngels": [
+      {
+        "name": "Eric Schmidt",
+        "role": "Angel participant, Series B (2022)",
+        "knownFor": "Former Google CEO; joined the $51.5M Series B syndicate per the company's BusinessWire release."
+      },
+      {
+        "name": "Vikram Pandit",
+        "role": "Angel participant, Series B (2022)",
+        "knownFor": "Former Citigroup CEO; fintech angel who joined Sardine's Series B alongside Visa and GV."
+      },
+      {
+        "name": "Sound Ventures",
+        "role": "Micro-VC participant, Series B",
+        "knownFor": "Ashton Kutcher and Effie Epstein's firm; one of many fintech/crypto crossover investors in the 2022 round."
+      }
+    ],
+    "products": [
+      {
+        "name": "Device & Behavior Intelligence",
+        "description": "Proprietary device fingerprinting, behavioral biometrics and True Piercing™ network-location unmasking for real-time risk signals.",
+        "category": "Core data layer",
+        "deploymentStatus": "Generally Available",
+        "longDescription": "The original wedge: detect risky devices, emulators and bots; analyze interaction patterns for social-engineering cues; unmask VPN/proxy-obscured locations. Company reports 6.5B+ profiled devices and 441M consumer profiles (2026)."
+      },
+      {
+        "name": "Onboarding (KYC / KYB / IDV)",
+        "description": "Global KYC, KYB with beneficial-owner verification, identity verification (synthetic IDs, deepfakes), document verification and bank-account verification.",
+        "category": "Identity",
+        "deploymentStatus": "Generally Available",
+        "longDescription": "Automates consumer and business onboarding risk decisions; positioned against Alloy, Socure and Persona. Feeds the same risk profile used downstream for fraud and AML."
+      },
+      {
+        "name": "Fraud Prevention Suite",
+        "description": "Real-time payment fraud scoring across cards and bank rails (ACH, wires, SEPA, RTP, FedNow, Zelle, checks), card-issuing auth fraud, merchant monitoring, refund fraud and policy-abuse prevention.",
+        "category": "Fraud",
+        "deploymentStatus": "Generally Available",
+        "longDescription": "Covers the full customer journey from account opening to funding to payments. Includes account-takeover and bot-detection modules and a niche job-applicant-fraud product for deepfake candidates."
+      },
+      {
+        "name": "AML Compliance Suite",
+        "description": "Transaction monitoring, customer risk rating, sanctions/PEP/adverse-media screening, case management and sponsor-bank risk controls.",
+        "category": "Compliance",
+        "deploymentStatus": "Generally Available",
+        "longDescription": "The expansion beyond fraud into financial-crime operations; the sponsor-banking module targets banks that oversee fintech programs — the same banks Sardine now sells to directly."
+      },
+      {
+        "name": "Agentic Fraud & AML Ops + Agent Hub",
+        "description": "Ten named AI agents (SAR generation, sanctions/PEP screening, doc KYC, graph analyst, OSINT search, data analyst, rule assistant, transaction-monitoring agent, business due diligence, KYC docs) with a central Agent Hub and Sardine Flow no-code orchestration.",
+        "category": "AI agents",
+        "deploymentStatus": "Generally Available (agents in production per company, 2025–2026)",
+        "longDescription": "Company claims agents deliver 4x ROI and cut alert-resolution time from days to minutes; a KYC agent is reported (secondary source) to auto-resolve 88% of reviews — unverified. This is the current growth narrative and Series C thesis."
+      },
+      {
+        "name": "Sonar (fka SardineX)",
+        "description": "Independent, 314(b)-compliant fraud data consortium sharing anonymized first-party fraud and counterparty-risk signals across banks, fintechs and merchants.",
+        "category": "Data network",
+        "deploymentStatus": "Launched June 2023; rebranded to Sonar Feb 2024 with 20 members",
+        "longDescription": "Founding members included Visa, Square, Airbase, Novo, Pipe, Straddle, Blockchain.com, Alloy Labs, Chesapeake Bank and Spring Labs. Operated as SonarAI LLC using Sardine's foundational data; members receive a 25% revenue share for decisioning feedback. The closest thing Sardine has to a network-effect moat."
+      },
+      {
+        "name": "Credit Underwriting",
+        "description": "Build, test and deploy credit models without engineering support.",
+        "category": "Credit",
+        "deploymentStatus": "Generally Available",
+        "longDescription": "Extends the platform from fraud/AML into lending decisions, using the same identity, bank-transaction and device data — the 'credit underwriting' pillar named in the Series C announcement."
+      }
+    ],
+    "pricingModel": "Not publicly disclosed. Sardine sells through enterprise sales with API/decision-based and platform subscription pricing typical of the fraud/AML category; contract terms, per-check prices and minimums are not published. The Sonar consortium adds a revenue-share model (25% share to members for decisioning feedback). Earlier products (instant ACH/crypto on-ramp, NFT checkout) were also monetized via transaction economics; current footprint of those products is not disclosed.",
+    "integrationEcosystem": [
+      {
+        "name": "REST APIs & dashboard (docs.sardine.ai)",
+        "description": "Core delivery: risk-scoring, onboarding, AML and case-management APIs plus a SaaS dashboard; status page and developer docs are public."
+      },
+      {
+        "name": "Sardine Flow & Agent Hub (A2A protocol)",
+        "description": "No-code workflow orchestration that connects Sardine APIs, external data (e.g., Google Street View enrichment) and AI agents callable over the A2A protocol."
+      },
+      {
+        "name": "Sonar consortium",
+        "description": "API-based membership: query shared fraud signals across participating banks, fintechs, card networks and merchants under 314(b)/GLBA frameworks."
+      },
+      {
+        "name": "Sardine Protect (Android app)",
+        "description": "Mobile SDK/app for device-level protection signals on Android."
+      },
+      {
+        "name": "Strategic data partners",
+        "description": "Visa, Experian, Moody's Analytics and FIS are investors with natural data/distribution overlap; National Bank of Canada is deploying Sardine across its lines of business."
+      }
+    ],
+    "techStack": [
+      {
+        "category": "Real-time risk scoring",
+        "technologies": [
+          "Device fingerprinting",
+          "Behavioral biometrics",
+          "ML risk models",
+          "True Piercing™ network unmasking"
+        ],
+        "plainEnglishExplanation": "Every session is scored in real time from the device, the network and how the user behaves — not just what they type."
+      },
+      {
+        "category": "Graph & rules",
+        "technologies": [
+          "Connections Graph (entity/relationship mapping)",
+          "No-code rules engine",
+          "Sardine Flow workflows"
+        ],
+        "plainEnglishExplanation": "Links users, devices and transactions to expose fraud rings, then lets analysts encode decisions as rules without engineering tickets."
+      },
+      {
+        "category": "AML & case management",
+        "technologies": [
+          "Transaction monitoring",
+          "Sanctions/PEP/adverse-media screening",
+          "Customer risk rating",
+          "SAR workflow tooling"
+        ],
+        "plainEnglishExplanation": "The compliance back office: alerts, investigations, screening and regulatory reporting in one workspace."
+      },
+      {
+        "category": "AI agents",
+        "technologies": [
+          "LLM agents for OSINT, graph analysis, KYC docs, SAR drafting",
+          "Agent Hub command center",
+          "A2A protocol agent invocation"
+        ],
+        "plainEnglishExplanation": "AI analysts that read alert queues, pull external intelligence and draft the paperwork human reviewers used to do manually."
+      },
+      {
+        "category": "Data network",
+        "technologies": [
+          "Sonar 314(b) consortium infrastructure",
+          "Cross-institution anonymized feedback loops"
+        ],
+        "plainEnglishExplanation": "Institutions pool fraud signals under bank privacy law so a fraudster banned at one bank gets flagged at the next."
+      }
+    ],
+    "proprietaryTech": [
+      {
+        "name": "Device intelligence graph (6.5B+ devices)",
+        "description": "Proprietary, continually updated fingerprints of devices, emulators and bots linked to identities and transactions across customers.",
+        "category": "Data asset",
+        "keySpecs": "Company-reported 6.5B+ devices, 441M consumers, 3.4M businesses, $1.8T screened transaction volume (2026)",
+        "differentiators": "Scale of the cross-customer device graph is the primary switching cost; few point rivals see both bank-rail and card-rail behavior at this breadth",
+        "plainEnglishExplanation": "If a device showed up somewhere doing something shady, Sardine likely knows — even if the new customer doesn't."
+      },
+      {
+        "name": "True Piercing™",
+        "description": "Trademarked technique for unmasking the true location/network path of users hiding behind VPNs, proxies or other obfuscation.",
+        "category": "Detection IP",
+        "keySpecs": "Marketed as detecting fraudsters hiding actual location or IP address",
+        "differentiators": "Branded, differentiated answer to VPN/proxy evasion that degrades naive geolocation controls",
+        "plainEnglishExplanation": "Tells you where a transaction is really coming from, not where the fraudster wants you to think."
+      },
+      {
+        "name": "Behavior biometrics",
+        "description": "Interaction-behavior analysis (typing, navigation, device-handling patterns) to spot social engineering, remote-access scams and scripted bots.",
+        "category": "Detection IP",
+        "keySpecs": "Applied from onboarding through live payments sessions",
+        "differentiators": "Signals legitimate users without adding step-up friction; catches authorized-push-payment scams rules miss",
+        "plainEnglishExplanation": "A scammer driving a victim's phone behaves differently than the victim — Sardine watches for that."
+      },
+      {
+        "name": "Sonar consortium framework",
+        "description": "Legal and technical infrastructure for real-time, anonymized fraud-signal sharing among institutions under 314(b)/GLBA.",
+        "category": "Network",
+        "keySpecs": "Launched 2023; 20 members by Feb 2024; founding members include Visa and Square",
+        "differentiators": "Data-network effect that pure software rivals (Sift, Alloy, Unit21) do not have",
+        "plainEnglishExplanation": "A shared most-wanted list for fraudsters, refreshed in real time and legal for banks to use."
+      }
+    ],
+    "coreIP": {
+      "patents": "Not publicly quantified for Sardine itself. Co-founder Zahid Shaikh holds five patents from his PayPal device-intelligence work; Sardine's own patent portfolio is not disclosed in public materials.",
+      "proprietarySystems": [
+        "Cross-customer device and network intelligence graph",
+        "True Piercing™ location/VPN unmasking",
+        "Behavioral biometrics engine",
+        "Connections Graph entity-resolution and fraud-ring detection",
+        "Sonar 314(b) data-sharing utility",
+        "Agentic fraud/AML ops framework with Agent Hub"
+      ],
+      "keyClaims": [
+        "6.5B+ devices profiled; $1.8T transaction volume; 6.58B transactions (company-reported, 2026)",
+        "130% YoY ARR growth in 2024; customer base nearly doubled (company-reported)",
+        "450+ enterprise customers across 70+ countries (company-stated, 2026; '300+' in Feb 2025 press release)",
+        "Leader in The Forrester Wave: Financial Crime Management Solutions, Q3 2026 (company-cited)",
+        "AI agents claim 4x ROI in production (company-reported, unverified)"
+      ],
+      "plainLanguageSummary": "Sardine's moat is the combination of a very large proprietary device/behavior graph, a legally-compliant cross-institution data consortium, and a unified fraud+AML+credit platform — hard to replicate because it requires both data network effects and bank-grade compliance tooling."
+    },
+    "differentiationFlags": {
+      "technicallyNovel": [
+        "Unified platform spanning device intelligence, onboarding IDV, payments fraud, AML ops and credit underwriting on one data profile",
+        "True Piercing™ network-level unmasking of obfuscated users",
+        "314(b)-compliant Sonar consortium with card-network and bank members",
+        "Agentic fraud/AML ops (SAR drafting, screening, graph analysis) as first-class products rather than copilots"
+      ],
+      "commerciallyPositioned": [
+        "Bank proof point: National Bank of Canada both invested and deployed across retail, commercial and wealth",
+        "Forrester Wave Leader (Financial Crime Management, Q3 2026)",
+        "Strategic capital from Visa, Experian, Moody's, FIS and GV",
+        "130% 2024 ARR growth and 450+ enterprise customers (company-reported) after pivoting from crypto-heavy base"
+      ],
+      "summarySentence": "Sardine is the device-intelligence-first risk platform that spent 2020–2023 winning fintechs and crypto, then converted that data asset into a bank-grade fraud-plus-AML suite with AI agents — still valued well below the 2021 fraud-tech unicorns it now competes with."
+    },
+    "marketSize": {
+      "tam": "$10B+ (est.) for combined bank/fintech fraud detection, AML, identity verification and risk-decisioning software plus adjacent managed services; analyst estimates vary widely — est. only",
+      "sam": "$2–4B (est.) for API-delivered fraud, KYC/KYB and AML platforms sold to banks, fintechs, crypto platforms, sponsor banks and marketplaces — est. only",
+      "som": "Not derivable — Sardine does not disclose revenue. $170M raised and company-reported 130% 2024 ARR growth are the only anchors",
+      "marketGrowthRate": "Category growth commonly cited in the mid-teens percent annually (est.), driven by real-time payments fraud and AI-enabled attacks; not independently verified here"
+    },
+    "marketDrivers": [
+      {
+        "driver": "Real-time payment rails (FedNow, RTP, Zelle, SEPA) move money faster than fraud review",
+        "impact": "Creates demand for real-time scoring and bank-rail monitoring — Sardine's fastest-growing coverage area"
+      },
+      {
+        "driver": "AI-generated fraud: deepfakes, synthetic identities, agent-driven account-opening and ATO attacks",
+        "impact": "Raises enterprise willingness to pay for device/behavior intelligence and agentic defenses; also arms the competition"
+      },
+      {
+        "driver": "AML program modernization (FinCEN's 2024 AML program rule; EU AML package and AMLA)",
+        "impact": "Pushes transaction monitoring, risk rating and SAR automation budgets up — the suite Sardine expanded into"
+      },
+      {
+        "driver": "Sponsor-bank and third-party risk oversight",
+        "impact": "Banks that sponsor fintech programs need visibility into fintech risk — Sardine sells exactly that control layer"
+      },
+      {
+        "driver": "Consolidation of risk tooling",
+        "impact": "'One platform replaces dozens of tools' pitch lands with CFOs cutting vendor count; also motivates M&A (Visa/Featurespace, Mastercard/Recorded Future)"
+      }
+    ],
+    "competitiveMatrix": [
+      {
+        "name": "Sift",
+        "type": "direct",
+        "funding": "$50M Series E at >$1B (Apr 2021, Insight Partners); total disclosed ~$160M (Tracxn/Caplight, est.)",
+        "headcount": "~270 (Tracxn, est.)",
+        "keyDifferentiator": "Digital trust & safety for internet/marketplace companies; large cross-customer fraud network; merchant-first vs bank-first",
+        "moatSummary": "Network data and marketplace penetration; weaker AML/bank-rail story than Sardine"
+      },
+      {
+        "name": "Signifyd",
+        "type": "direct",
+        "funding": "$205M Series E at $1.34B (Apr 2021, Owl Rock, FIS, CPPIB); total ~$390–413M (Equitybee/Caplight, est.)",
+        "headcount": "Hundreds (est.)",
+        "keyDifferentiator": "Ecommerce commerce protection with chargeback guarantee; strong retail vertical",
+        "moatSummary": "Guarantee economics and retail installed base; not a bank/AML platform"
+      },
+      {
+        "name": "Featurespace (Visa)",
+        "type": "direct",
+        "funding": "Acquired by Visa — announced Sep 26, 2024, completed Dec 19, 2024; reported price ~£700M/~$935M per Sky News via Reuters (not confirmed by Visa)",
+        "headcount": "~283 pre-acquisition (Tracxn, est.)",
+        "keyDifferentiator": "Adaptive behavioral analytics (ARIC Risk Hub) now inside Visa's Risk and Identity Solutions; card-network distribution",
+        "moatSummary": "Network-scale distribution is the existential competitive fact for every independent fraud vendor, Sardine included"
+      },
+      {
+        "name": "Alloy",
+        "type": "direct",
+        "funding": "~$208–211M total; $100M Series C at $1.35B (Sep 2021, Lightspeed) plus $52M at $1.55B (Sep 2022)",
+        "headcount": "201–500 (SetterVC, est.)",
+        "keyDifferentiator": "Identity decisioning orchestration for banks/fintechs — strong onboarding, lighter on device intel and AML ops",
+        "moatSummary": "Bank/fintech decisioning workflow lock-in; overlaps Sardine's onboarding module"
+      },
+      {
+        "name": "Unit21",
+        "type": "direct",
+        "funding": "$45M Series C (Jun 2023, Tiger Global, South Park Commons); total ~$92M (CB Insights)",
+        "headcount": "101–250 (est.)",
+        "keyDifferentiator": "No-code AML transaction monitoring and case management; strong in fintech/compliance ops",
+        "moatSummary": "Compliance-workflow depth; lacks Sardine's device intelligence and payments-fraud breadth"
+      },
+      {
+        "name": "ComplyAdvantage",
+        "type": "indirect",
+        "funding": "~$171M total disclosed (Tracxn); $50M Series C (Jul 2020, total then $88M); database valuation mark ~$950M (2021, est.)",
+        "headcount": "~507 (Tracxn, est.)",
+        "keyDifferentiator": "Financial-crime data (sanctions, PEPs, adverse media) and screening — data vendor more than decisioning platform",
+        "moatSummary": "Data coverage in screening; competes with Sardine's sanctions module rather than the full stack"
+      },
+      {
+        "name": "Hummingbird",
+        "type": "indirect",
+        "funding": "$30M Series B (Dec 2021, Battery Ventures); total $41.8M as of that round",
+        "headcount": "51–200 (est.)",
+        "keyDifferentiator": "AML case-management 'CRM for risk and compliance'; design-led investigation workflows",
+        "moatSummary": "Investigator UX; much smaller data and detection footprint"
+      },
+      {
+        "name": "Socure",
+        "type": "direct",
+        "funding": "$4.5B valuation at Nov 2021 Series D (per TechCrunch, 2022); later-round totals not verified here",
+        "headcount": "Hundreds (est.)",
+        "keyDifferentiator": "Machine-learning identity verification and fraud scoring with strong US financial-institution penetration",
+        "moatSummary": "Identity/synthetic-ID depth; overlaps Sardine's onboarding and scoring modules"
+      },
+      {
+        "name": "In-house bank tooling / Early Warning, LexisNexis Risk, FICO, Feedzai",
+        "type": "indirect",
+        "funding": "Incumbents and bank-owned utilities (Early Warning is bank-owned; LexisNexis/FICO are public-company units)",
+        "headcount": "N/A",
+        "keyDifferentiator": "Bundled contracts, existing relationships, bank-owned data utilities (Zelle/RTP fraud controls)",
+        "moatSummary": "The default RFQ contender for tier-1 banks; Sardine's wedge is modern data plus speed of deployment"
+      }
+    ],
+    "riskRegister": [
+      {
+        "category": "Fraud-model arms race",
+        "description": "Generative AI lowers the cost of deepfakes, synthetic identities and agentic bot attacks; detection models decay faster and buyers expect continuous adaptation.",
+        "mitigation": "Device/behavior data scale, Sonar consortium signals, agentic ops to speed analyst response",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "Network-owned competition",
+        "description": "Visa absorbed Featurespace (Dec 2024) and Mastercard bought Recorded Future ($2.65B, Sep 2024); card networks can bundle fraud into scheme fees and own the richest transaction data.",
+        "mitigation": "Multi-rail coverage (ACH/RTP/FedNow/Zelle where networks are weaker), bank and fintech direct relationships, consortium data",
+        "severity": "High",
+        "confidence": "High"
+      },
+      {
+        "category": "Customer-segment cyclicality",
+        "description": "Early base skewed fintech and crypto (FTX was a named 2022 customer); fintech budget cuts and crypto blowups hit vendor revenue quickly.",
+        "mitigation": "Pivot to banks evidenced by National Bank of Canada, Live Oak, LHV and sponsor-bank products; 450+ enterprise mix",
+        "severity": "Medium",
+        "confidence": "High"
+      },
+      {
+        "category": "Long bank sales cycles and concentration risk",
+        "description": "Tier-1 bank deals take 12–24+ months (est.), and a single bank partnership (NBC) currently carries outsized proof-value; losing it would dent the bank narrative.",
+        "mitigation": "Strategic investors (FIS, Experian, Moody's) as warm channels; community-bank and sponsor-bank motion as faster path",
+        "severity": "Medium",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Financial opacity",
+        "description": "No disclosed revenue, margins or post-2025 valuation; secondary-market marks ($680M vs $894M) conflict, so employees and secondaries price on thin information.",
+        "mitigation": "Company-reported 130% 2024 ARR growth and continued strategic investment",
+        "severity": "Medium",
+        "confidence": "High"
+      },
+      {
+        "category": "Regulatory and privacy exposure of biometric/consortium data",
+        "description": "Behavior biometrics and cross-institution data sharing sit under GDPR, CCPA, Illinois BIPA and bank privacy law; misuse or a breach would be existential for a risk vendor.",
+        "mitigation": "314(b)/GLBA compliance frameworks, anonymization controls, SOC 2/security program (security.sardine.ai)",
+        "severity": "Medium",
+        "confidence": "Medium"
+      },
+      {
+        "category": "Key-person and execution risk on agentic pivot",
+        "description": "The growth story now rests on unproven-at-scale AI agents and founder-led execution; agent errors in regulated workflows create liability.",
+        "mitigation": "Audit-ready agent outputs, human-in-the-loop review design, deep operator bench (ex-Revolut, PayPal, Early Warning)",
+        "severity": "Medium",
+        "confidence": "Medium"
+      }
+    ],
+    "regulatoryEnvironment": {
+      "relevantLaws": [
+        "US Bank Secrecy Act: AML programs, CIP/KYC, SAR and CTR obligations (FinCEN)",
+        "USA PATRIOT Act Section 314(b) — legal safe harbor for the Sonar consortium's information sharing",
+        "Gramm-Leach-Bliley Act — privacy basis for fraud-signal sharing among financial institutions",
+        "Regulation E and network liability rules for authorized and unauthorized payment fraud (Zelle, RTP, FedNow)",
+        "FDIC/interagency third-party risk management guidance — applies to Sardine's sponsor-bank customers",
+        "EU AML package (AMLR, AMLA) and GDPR; Illinois BIPA and state biometric/privacy laws for behavior data",
+        "EU AI Act — potential high-risk classification for AI used in credit and compliance decisions"
+      ],
+      "oversightBodies": [
+        "FinCEN and federal banking agencies (OCC, FDIC, Fed) as customers' regulators",
+        "State financial regulators and money-transmitter licensing regimes",
+        "Data protection authorities (ICO, CNIL, Irish DPC) and state AGs for privacy",
+        "EU Anti-Money Laundering Authority (AMLA) from 2025–2027"
+      ],
+      "pendingLegislation": [
+        "Further FedNow/RTP liability-rule refinement in the US",
+        "EU AI Act phased obligations for risk-scoring and credit-decision systems",
+        "Evolving 314(b) registration and information-sharing guidance"
+      ],
+      "notes": "Regulation is a demand driver (banks must modernize AML) and an operating constraint (Sardine processes biometric, identity and transaction data and hosts SAR workflows). Its compliance posture — anonymized 314(b) sharing, audit-ready agent outputs — is part of the sales pitch, but a privacy incident or agent error in a regulated decision would carry outsized consequences.",
+      "overallRisk": "Medium"
+    },
+    "leadership": [
+      {
+        "name": "Soups Ranjan",
+        "title": "Co-Founder & CEO",
+        "initials": "SR",
+        "background": "Head of Financial Crime at Revolut (built fraud/compliance stack); Head of Risk at Coinbase (ML fraud/identity as platform scaled 1000x); PhD in ECE, Rice University (web-scale security/DoS research); 20+ years applying ML to fraud",
+        "linkedInUrl": "https://www.linkedin.com/in/soupsranjan/"
+      },
+      {
+        "name": "Aditya (Adi) Goel",
+        "title": "Co-Founder & COO",
+        "initials": "AG",
+        "background": "Ex-PIMCO fixed income, managed DB1 Ventures' $200M+ fintech/AI fund, built Revolut's US operations from zero; IIT Delhi and Wharton MBA",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Zahid Shaikh",
+        "title": "Co-Founder & Chief Product Officer",
+        "initials": "ZS",
+        "background": "Built PayPal's device-intelligence product (~$40M/yr fraud reduction, PayPal Top Inventor 2016, five patents); prior roles at Chase, Revolut and Uber",
+        "linkedInUrl": "https://www.linkedin.com/in/zahidshaikh/"
+      },
+      {
+        "name": "Kazuki Nishiura",
+        "title": "Chief Technology Officer",
+        "initials": "KN",
+        "background": "Engineering leader at Sardine (listed as Head of Engineering on the about page and CTO by Tracxn/Neuron); no 'Adish' CTO — this is the verified CTO",
+        "linkedInUrl": "https://www.linkedin.com/in/kazuki-nishiura/"
+      },
+      {
+        "name": "Ben Cook",
+        "title": "Chief Financial Officer",
+        "initials": "BC",
+        "background": "CFO during the Series C and 2026 extension; prior operating-finance background not detailed in public bios",
+        "linkedInUrl": "https://www.linkedin.com/in/benjamin-cook-58303621/"
+      },
+      {
+        "name": "Ravi Loganathan",
+        "title": "GM, Banking & Policy; President of Sonar",
+        "initials": "RL",
+        "background": "Former Chief Data Officer at Early Warning (helped launch Zelle, Account Validation Service and Alternative Credit Insights Utility); 30+ years in financial services",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Myles Blumberg",
+        "title": "Head of Global Revenue",
+        "initials": "MB",
+        "background": "Runs global sales/revenue (titled Head of Global Sales on earlier about page); scaled GTM through the fintech-to-bank pivot",
+        "linkedInUrl": ""
+      },
+      {
+        "name": "Alex Kushnir",
+        "title": "Head of Commercial Development",
+        "initials": "AK",
+        "background": "Commercial development and partnerships; previously co-founded real-estate tech startup Homey (acquired)",
+        "linkedInUrl": "https://www.linkedin.com/in/alkushnir/"
+      }
+    ],
+    "boardOfDirectors": [
+      {
+        "name": "Soups Ranjan",
+        "title": "Co-Founder & CEO",
+        "affiliation": "Sardine",
+        "isInvestorSeat": false
+      },
+      {
+        "name": "Angela Strange",
+        "title": "Board Member",
+        "affiliation": "Andreessen Horowitz (General Partner)",
+        "isInvestorSeat": true
+      },
+      {
+        "name": "Not publicly disclosed",
+        "title": "Remaining board seats",
+        "affiliation": "Activant Capital, National Bank of Canada and other majors likely hold observer/director seats; not confirmed in public sources",
+        "isInvestorSeat": true
+      }
+    ],
+    "keyHiresDepartures": {
+      "notableHires": [
+        {
+          "name": "Ben Cook",
+          "title": "CFO",
+          "date": "Pre-2025 (exact date not disclosed)",
+          "previousCompany": "Not disclosed"
+        },
+        {
+          "name": "Ravi Loganathan",
+          "title": "GM Banking & Policy / President of Sonar",
+          "date": "2023–2024 (exact date not disclosed)",
+          "previousCompany": "Early Warning (CDO; launched Zelle account validation)"
+        },
+        {
+          "name": "Kazuki Nishiura",
+          "title": "CTO / Head of Engineering",
+          "date": "2022+ (engineering leadership)",
+          "previousCompany": "Not disclosed"
+        },
+        {
+          "name": "Simon Taylor",
+          "title": "Head of Strategy and Content",
+          "date": "2024–2025 (exact date not disclosed)",
+          "previousCompany": "Blockchain.com / industry thought-leader background (KYC Not Required)"
+        }
+      ],
+      "notableDepartures": []
+    },
+    "orgSizeByFunction": [
+      {
+        "function": "Engineering & data science",
+        "percentage": "~50–60% (est.)"
+      },
+      {
+        "function": "Go-to-market (sales, marketing, partnerships)",
+        "percentage": "~20–30% (est.)"
+      },
+      {
+        "function": "Customer success & risk operations support",
+        "percentage": "~10–15% (est.)"
+      },
+      {
+        "function": "G&A (finance, legal, people)",
+        "percentage": "~10% (est.)"
+      }
+    ],
+    "gtmMotion": "Enterprise land-and-expand. Land with a specific pain — usually payment-fraud scoring or device intelligence at a fintech, crypto platform or community bank — then expand into onboarding (KYC/KYB), AML monitoring, case management and credit underwriting on the same customer profile. The 2025–2026 motion adds a bank-upsell path: sponsor-bank risk tooling plus strategic-investor channels (FIS, Experian, Moody's) and flagship proofs like National Bank of Canada's multi-line deployment. Community is a CAC-reducer: SardineCon conferences, the Fraudology podcast, and the Sonar consortium create peer networks that feed inbound. Buyers are heads of fraud/compliance and, increasingly, bank CROs and CFOs justifying agent-driven headcount leverage.",
+    "targetCustomerSegments": [
+      {
+        "segment": "Banks (community to tier-1)",
+        "tags": [
+          "Sponsor banking",
+          "AML",
+          "Device intelligence"
+        ],
+        "sizeEstimate": "Named customers include Live Oak Bank, National Bank of Canada, LHV Pank, Southern Bancorp, Haventree, Vault Bank, First Federal Bank of Kansas City"
+      },
+      {
+        "segment": "Fintechs and neobanks",
+        "tags": [
+          "KYC",
+          "Payment fraud",
+          "Card issuing"
+        ],
+        "sizeEstimate": "Checkout.com, Brex, bunq, Novo, Deel, Gusto among named users"
+      },
+      {
+        "segment": "Crypto and web3 platforms",
+        "tags": [
+          "Onboarding",
+          "Transaction monitoring"
+        ],
+        "sizeEstimate": "Early base included FTX (defunct), Blockchain.com; segment de-emphasized in current positioning"
+      },
+      {
+        "segment": "Marketplaces, ecommerce and gig/payroll",
+        "tags": [
+          "Merchant monitoring",
+          "Policy abuse",
+          "Refund fraud"
+        ],
+        "sizeEstimate": "GoDaddy, Nubank, Kalshi, Whop, SeatGeek, ZoomInfo, Intuit, Prezzee among named logos"
+      }
+    ],
+    "distributionChannels": [
+      {
+        "channel": "Direct enterprise sales",
+        "efficiency": "Primary motion; long bank cycles, land-and-expand across risk functions"
+      },
+      {
+        "channel": "Strategic investors as distribution",
+        "efficiency": "Visa, Experian, FIS, Moody's and NBC provide warm paths into financial institutions"
+      },
+      {
+        "channel": "Sonar consortium cross-sell",
+        "efficiency": "Consortium membership creates ongoing executive relationships with banks, networks and fintechs"
+      },
+      {
+        "channel": "Community and content",
+        "efficiency": "SardineCon, Fraudology podcast, Fraud Forward media and research whitepapers drive practitioner inbound"
+      }
+    ],
+    "salesCycleSignal": {
+      "estimatedCycleLength": "Fintechs/crypto: ~1–3 months (est.); community banks: ~3–6 months (est.); tier-1 banks: 12–24+ months (est.)",
+      "dealSizeRange": "Not disclosed; enterprise fraud/AML platform deals in this category commonly run low-six to seven figures ACV (est., not Sardine-specific)",
+      "winRate": "Not disclosed; expansion evidenced by customer growth from ~135 (Sep 2022, TechCrunch) to 300+ (Feb 2025) to 450+ (2026) company-stated"
+    },
+    "knownCustomers": [
+      {
+        "name": "National Bank of Canada",
+        "description": "Multi-year partnership (May 2026) deploying device intelligence and real-time risk scoring across retail, commercial and wealth; also led the $25M Series C extension via NAventures"
+      },
+      {
+        "name": "Checkout.com",
+        "description": "Payments platform; named on Sardine's LinkedIn profile as relying on Sardine to secure growth"
+      },
+      {
+        "name": "GoDaddy",
+        "description": "Named customer on Sardine's LinkedIn and homepage logo bar"
+      },
+      {
+        "name": "Deel",
+        "description": "Payroll/HR fintech named on LinkedIn and homepage"
+      },
+      {
+        "name": "Brex",
+        "description": "Corporate card/fintech named on Sardine's LinkedIn company profile"
+      },
+      {
+        "name": "Nubank",
+        "description": "Latin America's largest digital bank; homepage customer logo"
+      },
+      {
+        "name": "Kalshi",
+        "description": "Prediction-market exchange; homepage customer logo"
+      },
+      {
+        "name": "bunq",
+        "description": "Dutch neobank; published case study quote on Sardine customers page (alert-to-resolution under 20 minutes)"
+      },
+      {
+        "name": "Live Oak Bank",
+        "description": "US specialty bank; customers-page logo"
+      },
+      {
+        "name": "Prezzee",
+        "description": "Gift-card platform; case study claims up to 70% higher approval rates and card fraud 50% below industry average"
+      },
+      {
+        "name": "Novo",
+        "description": "Small-business neobank; case study claims 90% reduction in chargebacks"
+      },
+      {
+        "name": "Historical: FTX, Blockchain.com, Wealthsimple, Brave, Digit",
+        "description": "Named as customers at the September 2022 Series B (TechCrunch); FTX collapsed in November 2022 — useful marker of Sardine's early crypto concentration"
+      }
+    ],
+    "partnershipEcosystem": [
+      {
+        "partner": "National Bank of Canada",
+        "type": "Strategic customer + investor",
+        "description": "May 2026: multi-year deployment across retail, commercial and wealth plus $25M Series C extension led by NAventures"
+      },
+      {
+        "partner": "Sonar consortium members",
+        "type": "Data network",
+        "description": "Founding members: Visa, Square, Airbase, Novo, Pipe, Straddle, Blockchain.com, Alloy Labs, Chesapeake Bank, iLEX Consulting, Spring Labs; 20 members by Feb 2024"
+      },
+      {
+        "partner": "Visa",
+        "type": "Investor + consortium member (also competitor owner)",
+        "description": "Series B strategic investor and Sonar founder; Visa separately owns Featurespace, a direct rival — a deliberate dual relationship"
+      },
+      {
+        "partner": "Experian Ventures, Moody's Analytics, FIS",
+        "type": "Investors with data/GTM overlap",
+        "description": "Financial-data strategics on the cap table; natural co-sell and data-enrichment channels into banks"
+      },
+      {
+        "partner": "Google Ventures, a16z, Activant Capital, Nyca Partners",
+        "type": "Investors",
+        "description": "Core financial sponsors across Series A through C"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2020-04",
+        "event": "Sardine founded in San Francisco",
+        "description": "Soups Ranjan (ex-Revolut financial-crime lead, ex-Coinbase risk), Aditya Goel and Zahid Shaikh (ex-PayPal device intelligence) co-found the company"
+      },
+      {
+        "date": "2021",
+        "event": "Seed capital",
+        "description": "Amount not announced; databases report ~$5M around March 2021 (est.)"
+      },
+      {
+        "date": "2022-02",
+        "event": "$19.5M Series A led by a16z",
+        "description": "Angela Strange leads; a16z joins as new investor; ~50 customers at the time"
+      },
+      {
+        "date": "2022-09-20",
+        "event": "$51.5M Series B led by a16z Growth Fund",
+        "description": "Alex Immerman leads; Visa, GV, Eric Schmidt and Vikram Pandit among participants; ~135 customers including FTX, Blockchain.com, Wealthsimple"
+      },
+      {
+        "date": "2023-06-27",
+        "event": "SardineX (later Sonar) consortium launched",
+        "description": "314(b)-designated fraud data-sharing utility with Visa, Square and other founding members"
+      },
+      {
+        "date": "2024-02",
+        "event": "SardineX rebrands to Sonar; expands to 20 members",
+        "description": "Consortium becomes an independent SonarAI LLC using Sardine's foundational data"
+      },
+      {
+        "date": "2025-02-11",
+        "event": "$70M Series C at $660M valuation",
+        "description": "Activant Capital leads; total raised $145M; company reports 130% 2024 ARR growth and launches agentic fraud/AML positioning"
+      },
+      {
+        "date": "2026-05-20",
+        "event": "$25M Series C extension + National Bank of Canada partnership",
+        "description": "NBC leads extension (total $170M) and deploys Sardine across retail, commercial and wealth"
+      },
+      {
+        "date": "2026-Q3",
+        "event": "Forrester Wave Leader",
+        "description": "Named a Leader in The Forrester Wave: Financial Crime Management Solutions, Q3 2026"
+      },
+      {
+        "date": "2026-10",
+        "event": "Scale checkpoint",
+        "description": "Company reports 6.5B+ devices profiled, $1.8T transaction volume screened, 450+ enterprise customers; LinkedIn lists ~386 employees"
+      }
+    ],
+    "news": [
+      {
+        "headline": "National Bank of Canada leads $25M Sardine extension alongside multi-year deployment",
+        "source": "FinTech Futures",
+        "date": "2026-05-21",
+        "summary": "NBC (CAD 606B assets) will integrate Sardine's device intelligence and risk scoring across retail, commercial and wealth; NAventures leads the $25M Series C extension, taking total funding to $170M."
+      },
+      {
+        "headline": "Sardine named a Leader in The Forrester Wave: Financial Crime Management Solutions, Q3 2026",
+        "source": "Sardine (company announcement)",
+        "date": "2026-09",
+        "summary": "Company-cited Forrester recognition positioning Sardine among financial-crime platform leaders; also claims a 2026 Datos Insights FinCrime Convergence Impact Award."
+      },
+      {
+        "headline": "Sardine raises $70M Series C led by Activant Capital at $660M valuation",
+        "source": "Bloomberg via Techmeme / BusinessWire",
+        "date": "2025-02-11",
+        "summary": "Round brings total funding to $145M; company reports 130% YoY ARR growth in 2024, nearly doubled customer base, and announces AI agents for fraud and AML ops."
+      },
+      {
+        "headline": "Sonar (formerly SardineX) rebrands and expands to 20 consortium members",
+        "source": "Sonar newsroom",
+        "date": "2024-02-06",
+        "summary": "Real-time fraud data consortium for first-party fraud and counterparty risk formalizes as SonarAI LLC, sharing signals under 314(b)/GLBA with members including Visa and Square."
+      }
+    ],
+    "sources": [
+      {
+        "claim": "$70M Series C led by Activant Capital (Feb 11, 2025); total raised $145M; investors a16z, Nyca, GV, Geodesic, Cross Creek, Moody's Analytics, Experian Ventures, NAventures; 130% YoY ARR growth in 2024; 300+ enterprises in 70+ countries",
+        "sourceName": "Sardine press release via BusinessWire",
+        "url": "https://www.businesswire.com/news/home/20250211169372/en",
+        "reliability": "Primary — company announcement"
+      },
+      {
+        "claim": "$660M valuation at the Series C",
+        "sourceName": "Bloomberg (Emily Mason) via Techmeme",
+        "url": "https://www.techmeme.com/250211/p25",
+        "reliability": "High — Bloomberg reporting"
+      },
+      {
+        "claim": "$51.5M Series B led by a16z Growth Fund (Sept 20, 2022) with full investor list; $19.5M Series A earlier in 2022 led by a16z's Angela Strange; customers then included FTX, Blockchain.com, Wealthsimple, Brave, Digit; ~135 customers",
+        "sourceName": "TechCrunch (Anita Ramaswamy) + Sardine BusinessWire release",
+        "url": "https://techcrunch.com/2022/09/20/sardine-fintech-crypto-fraud-startup-a16z-series-b-funding/",
+        "reliability": "High — trade press plus primary release"
+      },
+      {
+        "claim": "$25M Series C extension led by National Bank of Canada (May 2026); multi-year partnership across retail, commercial and wealth; total funding $170M; NBC CAD 606B assets, ~2.7M clients",
+        "sourceName": "FinTech Futures",
+        "url": "https://www.fintechfutures.com/financial-crime-fraud-prevention/national-bank-of-canada-leads-25m-investment-in-sardine",
+        "reliability": "High — trade press (corroborated by Finextra)"
+      },
+      {
+        "claim": "Founders and founding date (April 2020: Soups Ranjan, Adi Goel, Zahid Shaikh); Zahid built PayPal device intelligence ($40M/yr fraud reduction, 5 patents); Soups ex-Revolut Head of Financial Crime and ex-Coinbase Head of Risk, Rice PhD",
+        "sourceName": "Sardine leadership bios (sardine.ai) + Activant portfolio page",
+        "url": "https://www.sardine.ai/leadership/zahid-shaikh",
+        "reliability": "Primary — company bios"
+      },
+      {
+        "claim": "Product suite (device intelligence, True Piercing, KYC/KYB, payment fraud across ACH/wires/RTP/FedNow/Zelle, card-issuing fraud, AML monitoring, sanctions screening, case management, credit underwriting, 10 AI agents, Agent Hub, Sardine Flow); platform stats 6.5B+ devices, 441M consumers, 3.4M businesses, $1.8T volume, 6.58B transactions; customer logos incl. FIS, GoDaddy, Nubank, Kalshi, Intuit, Gusto, Deel, LHV; Forrester Wave Leader Q3 2026",
+        "sourceName": "sardine.ai homepage and customers page",
+        "url": "https://www.sardine.ai/",
+        "reliability": "Primary — company marketing claims (self-reported metrics)"
+      },
+      {
+        "claim": "~386 employees, HQ San Francisco, founded 2020; customers cited: FIS, GoDaddy, Deel, Checkout, Brex",
+        "sourceName": "LinkedIn company page (Sardine)",
+        "url": "https://www.linkedin.com/company/sardineai",
+        "reliability": "Medium — self-reported company profile"
+      },
+      {
+        "claim": "Sonar launched June 27, 2023 as SardineX (314(b) utility); founding members Visa, Square, Airbase, Novo, Pipe, Straddle, Blockchain.com, Alloy Labs, Chesapeake Bank, iLEX, Spring Labs; rebranded to Sonar Feb 2024 with 20 members; members get 25% revenue share; Ravi Loganathan (ex-Early Warning CDO) is President",
+        "sourceName": "Sonar launch blog + BusinessWire release + Sonar operating rules",
+        "url": "https://www.joinsonar.com/blog/sonar-data-consortium-launch",
+        "reliability": "Primary — company/consortium materials"
+      },
+      {
+        "claim": "Visa completed its acquisition of Featurespace (announced Sep 26, 2024; completed Dec 19, 2024); reported price ~£700M (~$935M) per Sky News — not confirmed by Visa",
+        "sourceName": "Visa press release + Reuters",
+        "url": "https://corporate.visa.com/en/sites/visa-perspectives/newsroom/visa-completes-acquisition-featurespace.html",
+        "reliability": "Primary for the deal; secondary for the price"
+      },
+      {
+        "claim": "Peer funding for contrast: Sift $50M at >$1B (Apr 2021); Signifyd $205M Series E at $1.34B (Apr 2021); Alloy $100M at $1.35B then $52M at $1.55B; Unit21 $45M Series C (Jun 2023, ~$92M total); ComplyAdvantage ~$171M total; Hummingbird $30M Series B, $41.8M total",
+        "sourceName": "Company releases, TechCrunch, CB Insights, Tracxn/Caplight (totals est.)",
+        "url": "https://www.signifyd.com/news-releases/signifyd-closes-205-million-funding/",
+        "reliability": "High for round announcements; Medium for database totals"
+      },
+      {
+        "claim": "Seed: databases report ~$5M in March 2021; Series C extension valuation marks conflict ($680M Tracxn vs $894M Forge post-money)",
+        "sourceName": "Multiples.vc, Tracxn, Forge, CB Insights",
+        "url": "https://multiples.vc/private-comps/sardine",
+        "reliability": "Low-to-Medium — private-market database estimates, not company-confirmed"
+      }
+    ],
+    "jobs": "https://www.sardine.ai/careers"
+  },
+  "similarStartupIds": [
+    "plaid",
+    "stripe",
+    "abnormal-security",
+    "vanta",
+    "persona",
+    "ramp"
+  ]
+}
