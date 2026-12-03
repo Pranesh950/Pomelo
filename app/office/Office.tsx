@@ -14,8 +14,6 @@ type Tab = 'chat' | 'playbooks' | 'files'
 type Mode = 'agent' | 'hire' | 'channels'
 type ApiResult = { ok?: boolean; error?: string } & Record<string, unknown>
 
-const money = (value: number) => `$${value.toLocaleString('en-US')}`
-
 async function call(payload: Record<string, unknown>): Promise<ApiResult> {
   try {
     const response = await fetch('/api/action', {
@@ -49,7 +47,6 @@ export function Office({ data }: { data: OfficeData }) {
 
   const agent = data.agents.find((item) => item.id === selected) ?? null
   const role = agent ? ROLE_MAP[agent.role] ?? null : null
-  const payroll = data.agents.reduce((total, item) => total + (ROLE_MAP[item.role]?.rate ?? 0), 0)
   const signature = `${selected}:${data.messages.length}`
 
   const thread = useMemo(
@@ -192,7 +189,6 @@ export function Office({ data }: { data: OfficeData }) {
   }
 
   const hiring = hireRole ? ROLE_MAP[hireRole] ?? null : null
-  const level = agent ? Math.floor(agent.xp / 4) + 1 : 1
 
   return (
     <div className="office">
@@ -212,14 +208,6 @@ export function Office({ data }: { data: OfficeData }) {
           </div>
 
           <div className="stats">
-            <div className="stat">
-              <b className="gold">{money(data.me.budget)}</b>
-              <span>Budget</span>
-            </div>
-            <div className="stat">
-              <b>{money(payroll)}</b>
-              <span>Payroll</span>
-            </div>
             <div className="stat">
               <b>
                 {data.agents.length}/{ROLES.length}
@@ -258,9 +246,7 @@ export function Office({ data }: { data: OfficeData }) {
                       className={classes}
                       onClick={() => (hired ? openDesk(hired.id) : openHire(roleItem.slug))}
                       aria-label={
-                        hired
-                          ? `Talk to ${hired.name}, ${roleItem.title}`
-                          : `Hire a ${roleItem.title} for ${money(roleItem.rate)} a month`
+                        hired ? `Talk to ${hired.name}, ${roleItem.title}` : `Add a ${roleItem.title}`
                       }
                     >
                       <span className="station__art">
@@ -275,9 +261,7 @@ export function Office({ data }: { data: OfficeData }) {
                       </span>
                       <span className="station__plate">
                         <span className="station__name">{hired ? hired.name : 'Open desk'}</span>
-                        <span className="station__role">
-                          {hired ? roleItem.plate : `Hire · ${money(roleItem.rate)}`}
-                        </span>
+                        <span className="station__role">{hired ? roleItem.plate : 'Hire'}</span>
                       </span>
                     </button>
                   )
@@ -422,10 +406,6 @@ export function Office({ data }: { data: OfficeData }) {
               </div>
               <div className="rail__body">
                 <div className="hire">
-                  <p className="hire__price">
-                    <b>{money(hiring.rate)}</b>
-                    <span>per month</span>
-                  </p>
                   <p>{hiring.blurb}</p>
 
                   <p className="section-label">Focus</p>
@@ -444,18 +424,12 @@ export function Office({ data }: { data: OfficeData }) {
 
                   {error && <p className="form-error">{error}</p>}
 
-                  <button
-                    className="btn btn--full"
-                    onClick={() => hire(hiring.slug)}
-                    disabled={busy || data.me.budget < hiring.rate}
-                  >
-                    {data.me.budget < hiring.rate
-                      ? 'Not in the budget'
-                      : busy
-                        ? 'Hiring…'
-                        : `Hire for ${money(hiring.rate)}/mo`}
+                  <button className="btn btn--full" onClick={() => hire(hiring.slug)} disabled={busy}>
+                    {busy ? 'Adding…' : 'Add to the office'}
                   </button>
-                  <p className="panel-note">{money(data.me.budget)} left in the budget this quarter.</p>
+                  <p className="panel-note">
+                    Free to add. The floor holds nine, so it stays readable.
+                  </p>
                 </div>
               </div>
             </div>
@@ -467,11 +441,7 @@ export function Office({ data }: { data: OfficeData }) {
                 </div>
                 <div className="agent-head__text">
                   <h2>{agent.name}</h2>
-                  <p>
-                    {role.title} · Lv {level}
-                    <br />
-                    {role.rate === 0 ? 'Included' : `${money(role.rate)}/mo`}
-                  </p>
+                  <p>{role.title}</p>
                 </div>
                 <button
                   className="agent-head__close"

@@ -17,7 +17,6 @@ const SCHEMA_STATEMENTS = [
     email text not null,
     password_hash text not null,
     company text not null default 'Your Company',
-    budget integer not null default 3000,
     created_at timestamptz not null default now()
   )`,
   `create unique index if not exists users_email_unique on users (lower(email))`,
@@ -32,7 +31,6 @@ const SCHEMA_STATEMENTS = [
     user_id uuid not null references users(id) on delete cascade,
     role text not null,
     name text not null,
-    xp integer not null default 0,
     hired_at timestamptz not null default now(),
     unique (user_id, role)
   )`,

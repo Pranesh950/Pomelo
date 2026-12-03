@@ -35,7 +35,7 @@ export default async function OfficePage() {
   const sql = db()
 
   const agentRows = await sql`
-    select id, role, name, xp from agents
+    select id, role, name from agents
     where user_id = ${me.id}
     order by hired_at asc
   `
@@ -66,12 +66,11 @@ export default async function OfficePage() {
   `
 
   const data: OfficeData = {
-    me: { email: me.email, company: me.company, budget: me.budget },
+    me: { email: me.email, company: me.company },
     agents: agentRows.map((row) => ({
       id: String(row.id),
       role: String(row.role),
       name: String(row.name),
-      xp: Number(row.xp),
     })),
     messages: messageRows.map((row) => ({
       id: String(row.id),

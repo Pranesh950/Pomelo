@@ -12,7 +12,6 @@ export type Role = {
   title: string
   plate: string
   color: string
-  rate: number
   tagline: string
   blurb: string
   front: Front
@@ -26,7 +25,6 @@ export const ROLES: Role[] = [
     title: 'Chief Marketing Officer',
     plate: 'CMO',
     color: '#ffd98a',
-    rate: 0,
     tagline: 'Runs the department',
     blurb:
       'Your first hire. Positioning, budget, channel picks and the order to do things in. Ask before you spend a dollar.',
@@ -42,7 +40,6 @@ export const ROLES: Role[] = [
     title: 'Content Strategist',
     plate: 'CONTENT',
     color: '#9fe0c4',
-    rate: 700,
     tagline: 'Builds the content engine',
     blurb: 'Picks the topics worth owning, designs the pillar-and-cluster engine and keeps the calendar full.',
     front: 'growth',
@@ -57,7 +54,6 @@ export const ROLES: Role[] = [
     title: 'SEO Lead',
     plate: 'SEO',
     color: '#a3cdf5',
-    rate: 800,
     tagline: 'Wins the search results',
     blurb: 'Maps keywords to pages, fixes the technical floor and builds links that actually move rankings.',
     front: 'growth',
@@ -72,7 +68,6 @@ export const ROLES: Role[] = [
     title: 'Paid Media Buyer',
     plate: 'PAID',
     color: '#f9b0c1',
-    rate: 900,
     tagline: 'Buys attention profitably',
     blurb: 'Account structure, creative testing and CAC targets for Meta, Google and the rest.',
     front: 'growth',
@@ -87,7 +82,6 @@ export const ROLES: Role[] = [
     title: 'Email Marketer',
     plate: 'EMAIL',
     color: '#c9b4f0',
-    rate: 600,
     tagline: 'Owns the inbox',
     blurb: 'Lifecycle flows, welcome sequences and the retention work that compounds while you sleep.',
     front: 'growth',
@@ -102,7 +96,6 @@ export const ROLES: Role[] = [
     title: 'Social Manager',
     plate: 'SOCIAL',
     color: '#9fe0e0',
-    rate: 500,
     tagline: 'Runs the public voice',
     blurb: 'LinkedIn, X and short video: hooks that stop the scroll and a cadence you can keep.',
     front: 'growth',
@@ -117,7 +110,6 @@ export const ROLES: Role[] = [
     title: 'Brand Designer',
     plate: 'BRAND',
     color: '#ffc7a8',
-    rate: 750,
     tagline: 'Makes it look expensive',
     blurb: 'Identity, palette, type and voice — so everything you ship looks like it came from one company.',
     front: 'craft',
@@ -132,7 +124,6 @@ export const ROLES: Role[] = [
     title: 'Analytics Lead',
     plate: 'DATA',
     color: '#cfe7a1',
-    rate: 650,
     tagline: 'Tells you what worked',
     blurb: 'Instrumentation, attribution and a weekly report that fits on one screen.',
     front: 'data',
@@ -147,7 +138,6 @@ export const ROLES: Role[] = [
     title: 'Copywriter',
     plate: 'COPY',
     color: '#ffb0a0',
-    rate: 450,
     tagline: 'Writes the words',
     blurb: 'Landing pages, ads and subject lines. Short sentences, concrete claims, no fluff.',
     front: 'craft',
@@ -183,6 +173,3 @@ export function pickName(slug: string, taken: string[]): string {
   return options[Math.floor(Math.random() * options.length)]
 }
 
-export const STARTING_BUDGET = 3000
-
-export const STATIONS = 9

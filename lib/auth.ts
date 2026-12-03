@@ -16,7 +16,6 @@ export type User = {
   id: string
   email: string
   company: string
-  budget: number
 }
 
 export async function hashPassword(password: string): Promise<string> {
@@ -71,7 +70,7 @@ export async function currentUser(): Promise<User | null> {
     await ensureSchema()
     const sql = db()
     const rows = await sql`
-      select u.id, u.email, u.company, u.budget
+      select u.id, u.email, u.company
       from sessions s
       join users u on u.id = s.user_id
       where s.token = ${token} and s.expires_at > now()
@@ -79,7 +78,7 @@ export async function currentUser(): Promise<User | null> {
     `
     const row = rows[0]
     if (!row) return null
-    return { id: row.id as string, email: row.email as string, company: row.company as string, budget: Number(row.budget) }
+    return { id: row.id as string, email: row.email as string, company: row.company as string }
   } catch {
     return null
   }

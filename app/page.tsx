@@ -13,7 +13,7 @@ const STEPS = [
   },
   {
     title: 'Hire as work shows up',
-    body: 'Nine roles, each with a monthly rate and its own playbooks. Budget is finite, so the org chart becomes a real decision instead of a wish list.',
+    body: 'Nine roles, each with its own playbooks and a desk. Hiring is free — the floor just holds nine, so the department never turns into a wall of tabs.',
   },
   {
     title: 'Connect your channels',
@@ -81,7 +81,7 @@ export default async function Home() {
           <div>
             <p className="eyebrow">A marketing department of AI agents</p>
             <h1>
-              Hire the marketing department you <em>cannot afford</em>.
+              A marketing department that fits <em>in one room</em>.
             </h1>
             <p className="lede">
               Polema is a pixel-art office staffed by AI marketing agents. You start with one CMO who
@@ -132,7 +132,7 @@ export default async function Home() {
                         </span>
                         <span className="station__plate">
                           <span className="station__name">{hired ? station.name : 'Open desk'}</span>
-                          <span className="station__role">{hired ? role.plate : `Hire · $${role.rate}`}</span>
+                          <span className="station__role">{hired ? role.plate : 'Hire'}</span>
                         </span>
                       </div>
                     )
@@ -149,7 +149,7 @@ export default async function Home() {
           <div className="section__head">
             <div>
               <p className="eyebrow">How it works</p>
-              <h2>One room, one budget, nine specialists</h2>
+              <h2>One room, nine desks, no meetings</h2>
             </div>
             <p>
               No seats to buy in blocks, no onboarding calls. Every hire has a rate, a focus and a stack of
@@ -180,9 +180,6 @@ export default async function Home() {
               <article className="role-card panel" key={role.slug}>
                 <div className="role-card__top">
                   <AgentSprite roleSlug={role.slug} name={role.slug} size={2} />
-                  <span className={role.rate === 0 ? 'role-card__rate role-card__free' : 'role-card__rate'}>
-                    {role.rate === 0 ? 'Included' : `$${role.rate}/mo`}
-                  </span>
                 </div>
                 <h4>{role.title}</h4>
                 <p>{role.blurb}</p>

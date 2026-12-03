@@ -2,7 +2,6 @@ export type AgentData = {
   id: string
   role: string
   name: string
-  xp: number
 }
 
 export type MessageData = {
@@ -30,7 +29,6 @@ export type OfficeData = {
   me: {
     email: string
     company: string
-    budget: number
   }
   agents: AgentData[]
   messages: MessageData[]

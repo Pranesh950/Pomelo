@@ -4,7 +4,7 @@ import { CHANNEL_MAP } from '@/lib/channels'
 import { db, ensureSchema, hasDb } from '@/lib/db'
 import { intro, reply } from '@/lib/knowledge'
 import { buildPlaybook } from '@/lib/playbooks'
-import { pickName, ROLE_MAP, STARTING_BUDGET } from '@/lib/roles'
+import { pickName, ROLE_MAP } from '@/lib/roles'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -51,8 +51,8 @@ export async function POST(request: Request) {
 
       const hash = await hashPassword(password)
       const created = await sql`
-        insert into users (email, password_hash, company, budget)
-        values (${email}, ${hash}, ${company}, ${STARTING_BUDGET})
+        insert into users (email, password_hash, company)
+        values (${email}, ${hash}, ${company})
         returning id
       `
       const userId = String(created[0].id)
@@ -103,15 +103,6 @@ export async function POST(request: Request) {
       const already = await sql`select id from agents where user_id = ${me.id} and role = ${role.slug} limit 1`
       if (already.length) return bad(`${role.title} already has a desk.`)
 
-      if (role.rate > me.budget) return bad(`Not enough budget this quarter for a ${role.title}.`)
-
-      const charged = await sql`
-        update users set budget = budget - ${role.rate}
-        where id = ${me.id} and budget >= ${role.rate}
-        returning budget
-      `
-      if (!charged.length) return bad(`Not enough budget this quarter for a ${role.title}.`)
-
       const names = await sql`select name from agents where user_id = ${me.id}`
       const name = pickName(
         role.slug,
@@ -131,7 +122,6 @@ export async function POST(request: Request) {
         `
         return ok({ agentId, name })
       } catch {
-        await sql`update users set budget = budget + ${role.rate} where id = ${me.id}`
         return bad('That desk is already taken. Refresh and try again.')
       }
     }
@@ -164,7 +154,6 @@ export async function POST(request: Request) {
 
       await sql`insert into messages (agent_id, author, body) values (${String(agent.id)}, 'you', ${message})`
       await sql`insert into messages (agent_id, author, body) values (${String(agent.id)}, 'agent', ${body})`
-      await sql`update agents set xp = xp + 1 where id = ${String(agent.id)}`
 
       return ok({ body })
     }
