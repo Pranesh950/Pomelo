@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { decorPieces } from '@/lib/decor'
 
 /**
  * The office floor is drawn with the Pixel Agents art pack (MIT, pixel-agents-hq/pixel-agents):
@@ -8,20 +9,20 @@ import { useEffect, useRef } from 'react'
  * their wardrobe sheets. Polema's marketing agents sit at the nine desks.
  */
 
-export const OFFICE_W = 21 * 16
-export const OFFICE_H = 13 * 16
+export const OFFICE_W = 25 * 16
+export const OFFICE_H = 14 * 16
 
 /** Labels sit just above each character's head, in percent of the room. */
 export const SPOTS = [
-  { key: 'cmo', left: 11.905, top: 29.808 },
-  { key: 'bench-0', left: 35.714, top: 29.808 },
-  { key: 'bench-1', left: 59.524, top: 29.808 },
-  { key: 'bench-2', left: 83.333, top: 29.808 },
-  { key: 'bench-3', left: 11.905, top: 60.577 },
-  { key: 'bench-4', left: 30.952, top: 60.577 },
-  { key: 'bench-5', left: 50, top: 60.577 },
-  { key: 'bench-6', left: 69.048, top: 60.577 },
-  { key: 'bench-7', left: 88.095, top: 60.577 },
+  { key: 'cmo', left: 18, top: 34.821 },
+  { key: 'bench-0', left: 38, top: 34.821 },
+  { key: 'bench-1', left: 58, top: 34.821 },
+  { key: 'bench-2', left: 78, top: 34.821 },
+  { key: 'bench-3', left: 18, top: 63.393 },
+  { key: 'bench-4', left: 34, top: 63.393 },
+  { key: 'bench-5', left: 50, top: 63.393 },
+  { key: 'bench-6', left: 66, top: 63.393 },
+  { key: 'bench-7', left: 82, top: 63.393 },
 ]
 
 const BASE = '/pixel-agents'
@@ -75,9 +76,11 @@ type Scene = {
   furniture: Placed[]
   seats: Array<{ col: number; row: number }>
   characters: HTMLImageElement[]
+  catalog: Record<string, CatalogEntry>
+  images: Map<string, HTMLImageElement>
 }
 
-type AgentLike = { paused?: boolean; approved?: boolean }
+type AgentLike = { paused?: boolean; approved?: boolean; sprite?: number | null }
 
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -231,6 +234,13 @@ async function loadScene(): Promise<Scene> {
     }
     furniture.sort((a, b) => a.z - b.z)
 
+    await Promise.all(
+      Object.values(catalog).map(async (entry) => {
+        if (images.has(entry.src)) return
+        images.set(entry.src, await loadImage(entry.src))
+      }),
+    )
+
     const characters = await Promise.all(
       Array.from({ length: CHAR_COUNT }, (_, i) => loadImage(`${BASE}/characters/char-${i}.png`)),
     )
@@ -242,6 +252,8 @@ async function loadScene(): Promise<Scene> {
       furniture,
       seats: seats.slice(0, CHAR_COUNT),
       characters,
+      catalog,
+      images,
     }
   })()
   return scenePromise
@@ -257,6 +269,7 @@ function drawScene(
   scene: Scene,
   agents: AgentLike[],
   typingFrame: number,
+  decor: string[],
 ): void {
   const { layout } = scene
   ctx.clearRect(0, 0, OFFICE_W, OFFICE_H)
@@ -301,10 +314,19 @@ function drawScene(
     },
   }))
 
+  for (const piece of decorPieces(decor)) {
+    const entry = scene.catalog[piece.type]
+    const image = entry ? scene.images.get(entry.src) : undefined
+    if (!entry || !image) continue
+    const y = piece.row * TILE
+    const z = entry.category === 'chairs' ? (piece.row + 1) * TILE + 1 : y + entry.height
+    drawables.push({ z, draw: () => ctx.drawImage(image, piece.col * TILE, y) })
+  }
+
   scene.seats.forEach((seat, index) => {
     const agent = agents[index]
     if (!agent) return
-    const sheet = scene.characters[index % scene.characters.length]
+    const sheet = scene.characters[(agent.sprite ?? index) % scene.characters.length]
     const resting = agent.paused || agent.approved
     const frame = resting ? IDLE_FRAME : TYPE_FRAMES[typingFrame]
     const x = Math.round((seat.col + 0.5) * TILE - FRAME_W / 2)
@@ -320,9 +342,20 @@ function drawScene(
   for (const drawable of drawables) drawable.draw()
 }
 
-export function PixelOffice({ agents = [], animate = true }: { agents?: AgentLike[]; animate?: boolean }) {
+export function PixelOffice({
+  agents = [],
+  animate = true,
+  decor = [],
+}: {
+  agents?: AgentLike[]
+  animate?: boolean
+  decor?: string[]
+}) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
-  const agentsKey = agents.map((agent) => (agent.paused ? 'p' : agent.approved ? 'a' : 'w')).join('')
+  const agentsKey = agents
+    .map((agent) => (agent.paused ? 'p' : agent.approved ? 'a' : 'w') + (agent.sprite ?? ''))
+    .join('')
+  const decorKey = decor.join(',')
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -342,7 +375,7 @@ export function PixelOffice({ agents = [], animate = true }: { agents?: AgentLik
         if (cancelled) return
         const paint = () => {
           ctx.imageSmoothingEnabled = false
-          drawScene(ctx, scene, agents, still ? 0 : typingFrame)
+          drawScene(ctx, scene, agents, still ? 0 : typingFrame, decor)
         }
         paint()
         if (still || !animate) return
@@ -360,7 +393,7 @@ export function PixelOffice({ agents = [], animate = true }: { agents?: AgentLik
       if (timer) window.clearInterval(timer)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [agentsKey, animate])
+  }, [agentsKey, decorKey, animate])
 
   return (
     <canvas

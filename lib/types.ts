@@ -4,6 +4,7 @@ export type AgentData = {
   name: string
   approved: boolean
   paused: boolean
+  sprite: number | null
 }
 
 export type MessageData = {
@@ -36,4 +37,5 @@ export type OfficeData = {
   messages: MessageData[]
   channels: ChannelData[]
   documents: DocData[]
+  decor: string[]
 }

@@ -35,7 +35,7 @@ export default async function OfficePage() {
   const sql = db()
 
   const agentRows = await sql`
-    select id, role, name, approved, paused from agents
+    select id, role, name, approved, paused, sprite from agents
     where user_id = ${me.id}
     order by hired_at asc
   `
@@ -65,6 +65,17 @@ export default async function OfficePage() {
     limit 60
   `
 
+  const settingsRows = await sql`
+    select decor from office_settings where user_id = ${me.id} limit 1
+  `
+  let decor: string[] = []
+  try {
+    const parsed = JSON.parse(String(settingsRows[0]?.decor ?? '[]')) as unknown
+    if (Array.isArray(parsed)) decor = parsed.filter((item): item is string => typeof item === 'string')
+  } catch {
+    decor = []
+  }
+
   const data: OfficeData = {
     me: { email: me.email, company: me.company },
     agents: agentRows.map((row) => ({
@@ -73,6 +84,7 @@ export default async function OfficePage() {
       name: String(row.name),
       approved: Boolean(row.approved),
       paused: Boolean(row.paused),
+      sprite: row.sprite === null || row.sprite === undefined ? null : Number(row.sprite),
     })),
     messages: messageRows.map((row) => ({
       id: String(row.id),
@@ -92,6 +104,7 @@ export default async function OfficePage() {
       body: String(row.body),
       createdAt: new Date(String(row.created_at)).toISOString(),
     })),
+    decor,
   }
 
   return <Office data={data} />

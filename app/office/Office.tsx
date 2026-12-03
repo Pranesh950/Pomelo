@@ -3,14 +3,16 @@
 import { FormEvent, KeyboardEvent, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { AgentSprite } from '@/components/AgentSprite'
+import { OfficeRadio } from '@/components/OfficeRadio'
 import { PixelOffice, SPOTS } from '@/components/PixelOffice'
 import { Rich } from '@/components/Rich'
 import { CHANNELS, type Channel } from '@/lib/channels'
+import { DECOR_SETS } from '@/lib/decor'
 import { ROLES, ROLE_MAP } from '@/lib/roles'
 import type { AgentData, DocData, MessageData, OfficeData } from '@/lib/types'
 
 type Result = { ok: boolean; error?: string } & Record<string, unknown>
-type Tab = 'team' | 'desk' | 'inbox' | 'cmo'
+type Tab = 'team' | 'desk' | 'inbox' | 'cmo' | 'settings'
 
 const CHIPS = ['Audit our landing page', 'Write three launch tweets', 'Plan next week of content']
 
@@ -38,12 +40,32 @@ function statusText(agent: AgentData): string {
   return 'Working'
 }
 
+/** One idle frame of a character sheet, drawn as a CSS background. */
+function CharThumb({ sheet, size = 18 }: { sheet: number | null; size?: number }) {
+  const frame = sheet ?? 0
+  const scale = size / 16
+  return (
+    <span
+      className="hq__char"
+      aria-hidden="true"
+      style={{
+        width: size,
+        height: size * 2,
+        backgroundImage: `url(/pixel-agents/characters/char-${frame}.png)`,
+        backgroundSize: `${128 * scale}px ${96 * scale}px`,
+        backgroundPosition: `${-7 * 16 * scale}px 0`,
+      }}
+    />
+  )
+}
+
 export function Office({ data }: { data: OfficeData }) {
   const router = useRouter()
   const [agents, setAgents] = useState<AgentData[]>(data.agents)
   const [messages, setMessages] = useState<MessageData[]>(data.messages)
   const [documents, setDocuments] = useState<DocData[]>(data.documents)
   const [channels, setChannels] = useState(data.channels)
+  const [decor, setDecor] = useState<string[]>(data.decor)
   const [tab, setTab] = useState<Tab | null>(null)
   const [selected, setSelected] = useState<string | null>(null)
   const [preview, setPreview] = useState<string | null>(null)
@@ -166,8 +188,52 @@ export function Office({ data }: { data: OfficeData }) {
         name: String(result.name ?? ROLE_MAP[slug]?.title ?? 'Agent'),
         approved: false,
         paused: false,
+        sprite: result.sprite === undefined || result.sprite === null ? null : Number(result.sprite),
       },
     ])
+  }
+
+  async function styleAgent(agent: AgentData, patch: { name?: string; sprite?: number }) {
+    if (busy) return
+    setBusy(`style-${agent.id}`)
+    setError('')
+
+    const result = await call({ type: 'style', agentId: agent.id, ...patch })
+    setBusy(null)
+
+    if (!result.ok) {
+      setError(result.error ?? 'That change did not stick.')
+      return
+    }
+
+    setAgents((prev) =>
+      prev.map((item) =>
+        item.id === agent.id
+          ? {
+              ...item,
+              name: String(result.name ?? item.name),
+              sprite: result.sprite === null || result.sprite === undefined ? null : Number(result.sprite),
+            }
+          : item,
+      ),
+    )
+  }
+
+  async function toggleDecor(id: string) {
+    if (busy) return
+    const previous = decor
+    const next = decor.includes(id) ? decor.filter((item) => item !== id) : [...decor, id]
+    setDecor(next)
+    setBusy(`decor-${id}`)
+    setError('')
+
+    const result = await call({ type: 'decor', sets: next })
+    setBusy(null)
+
+    if (!result.ok) {
+      setDecor(previous)
+      setError(result.error ?? 'That set did not stick.')
+    }
   }
 
   async function runPlaybook(agentId: string, playbookId: string) {
@@ -292,6 +358,7 @@ export function Office({ data }: { data: OfficeData }) {
     ...(desk ? [{ id: 'desk' as Tab, label: desk.name }] : []),
     { id: 'inbox', label: 'Inbox' },
     { id: 'cmo', label: 'CMO' },
+    { id: 'settings', label: 'Settings' },
   ]
 
   const heading =
@@ -301,10 +368,20 @@ export function Office({ data }: { data: OfficeData }) {
         ? `${documents.length} ${documents.length === 1 ? 'deliverable' : 'deliverables'}`
         : tab === 'cmo'
           ? cmo?.name ?? 'CMO'
-          : desk?.name ?? 'Desk'
+          : tab === 'settings'
+            ? 'Customise the office'
+            : desk?.name ?? 'Desk'
 
   const eyebrow =
-    tab === 'team' ? 'The roster' : tab === 'inbox' ? 'Campaign inbox' : tab === 'cmo' ? 'Your CMO' : 'The desk'
+    tab === 'team'
+      ? 'The roster'
+      : tab === 'inbox'
+        ? 'Campaign inbox'
+        : tab === 'cmo'
+          ? 'Your CMO'
+          : tab === 'settings'
+            ? 'Office settings'
+            : 'The desk'
 
   return (
     <div className="hq">
@@ -346,6 +423,14 @@ export function Office({ data }: { data: OfficeData }) {
           </button>
         </nav>
 
+        <button
+          className={tab === 'settings' ? 'hq__tab hq__tab--on' : 'hq__tab hq__tab--icon'}
+          onClick={() => toggle('settings')}
+          aria-label="Office settings"
+        >
+          ⚙
+        </button>
+
         <button className="hq__quit" onClick={signOut} disabled={busy === 'logout'}>
           Sign out
         </button>
@@ -353,7 +438,7 @@ export function Office({ data }: { data: OfficeData }) {
 
       <main className="hq__stage">
         <div className="hq__room">
-          <PixelOffice agents={agents} />
+          <PixelOffice agents={agents} decor={decor} />
 
           <div className="hq__spots">
             {SPOTS.map((spot, index) => {
@@ -395,6 +480,17 @@ export function Office({ data }: { data: OfficeData }) {
 
           <button className="hq__fab" onClick={() => toggle('team')} aria-label="Hire an agent">
             +
+          </button>
+
+          <button
+            className="hq__settings"
+            onClick={() => setTab('settings')}
+            aria-label="Office settings"
+          >
+            <span className="hq__settings-gear" aria-hidden="true">
+              ⚙
+            </span>
+            <span className="hq__settings-label">Settings</span>
           </button>
         </div>
 
@@ -688,6 +784,80 @@ export function Office({ data }: { data: OfficeData }) {
                       </p>
                     )}
                   </div>
+                </>
+              )}
+
+              {tab === 'settings' && (
+                <>
+                  <p className="hq__muted">
+                    The floor plan is fixed. Everything here changes the people, what stands in the room and
+                    the music.
+                  </p>
+
+                  <p className="hq__label">People</p>
+                  {agents.map((agent) => (
+                    <div className="hq__person" key={agent.id}>
+                      <div className="hq__person-head">
+                        <CharThumb sheet={agent.sprite} size={20} />
+                        <div className="hq__card-text">
+                          <input
+                            key={agent.name}
+                            className="hq__rename"
+                            defaultValue={agent.name}
+                            maxLength={24}
+                            aria-label={`Name for ${agent.name}`}
+                            onBlur={(event) => {
+                              const value = event.target.value.trim()
+                              if (value && value !== agent.name) void styleAgent(agent, { name: value })
+                            }}
+                            onKeyDown={(event) => {
+                              if (event.key === 'Enter') event.currentTarget.blur()
+                            }}
+                          />
+                          <small>{ROLE_MAP[agent.role]?.title ?? agent.role}</small>
+                        </div>
+                      </div>
+
+                      <div className="hq__sprite-grid">
+                        {Array.from({ length: 9 }, (_, n) => (
+                          <button
+                            key={n}
+                            className={agent.sprite === n ? 'hq__sprite hq__sprite--on' : 'hq__sprite'}
+                            onClick={() => void styleAgent(agent, { sprite: n })}
+                            disabled={busy === `style-${agent.id}`}
+                            aria-label={`Character ${n + 1} for ${agent.name}`}
+                          >
+                            <CharThumb sheet={n} size={16} />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+
+                  <p className="hq__label">Furniture sets</p>
+                  <div className="hq__cards">
+                    {DECOR_SETS.map((set) => {
+                      const on = decor.includes(set.id)
+                      return (
+                        <article className="hq__set" key={set.id}>
+                          <div className="hq__card-text">
+                            <b>{set.name}</b>
+                            <small>{set.blurb}</small>
+                          </div>
+                          <button
+                            className={on ? 'hq__mini' : 'hq__mini hq__mini--ghost'}
+                            onClick={() => void toggleDecor(set.id)}
+                            disabled={busy === `decor-${set.id}`}
+                          >
+                            {on ? 'Added' : 'Add'}
+                          </button>
+                        </article>
+                      )
+                    })}
+                  </div>
+
+                  <p className="hq__label">Office radio</p>
+                  <OfficeRadio />
                 </>
               )}
             </div>

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { createSession, currentUser, destroySession, hashPassword, verifyPassword } from '@/lib/auth'
 import { CHANNEL_MAP } from '@/lib/channels'
 import { db, ensureSchema, hasDb } from '@/lib/db'
+import { DECOR_IDS } from '@/lib/decor'
 import { intro, reply } from '@/lib/knowledge'
 import { buildPlaybook } from '@/lib/playbooks'
 import { pickName, ROLE_MAP } from '@/lib/roles'
@@ -59,8 +60,8 @@ export async function POST(request: Request) {
 
       const name = pickName('cmo', [])
       const agentRows = await sql`
-        insert into agents (user_id, role, name)
-        values (${userId}, 'cmo', ${name})
+        insert into agents (user_id, role, name, sprite)
+        values (${userId}, 'cmo', ${name}, 0)
         returning id
       `
       await sql`
@@ -108,11 +109,12 @@ export async function POST(request: Request) {
         role.slug,
         names.map((row) => String(row.name)),
       )
+      const sprite = names.length % 9
 
       try {
         const agentRows = await sql`
-          insert into agents (user_id, role, name)
-          values (${me.id}, ${role.slug}, ${name})
+          insert into agents (user_id, role, name, sprite)
+          values (${me.id}, ${role.slug}, ${name}, ${sprite})
           returning id
         `
         const agentId = String(agentRows[0].id)
@@ -120,7 +122,7 @@ export async function POST(request: Request) {
           insert into messages (agent_id, author, body)
           values (${agentId}, 'agent', ${intro(role.slug, me.company)})
         `
-        return ok({ agentId, name })
+        return ok({ agentId, name, sprite })
       } catch {
         return bad('That desk is already taken. Refresh and try again.')
       }
@@ -231,6 +233,67 @@ export async function POST(request: Request) {
           createdAt: new Date(String(inserted[0].created_at)).toISOString(),
         },
       })
+    }
+
+    case 'style': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      const styleAgentId = String(payload.agentId ?? '')
+      if (!UUID_RE.test(styleAgentId)) return bad('That desk is empty.', 404)
+
+      const rows = await sql`
+        select id, name, sprite from agents
+        where id = ${styleAgentId} and user_id = ${me.id}
+        limit 1
+      `
+      const agent = rows[0]
+      if (!agent) return bad('That desk is empty.', 404)
+
+      let name = String(agent.name)
+      let sprite = agent.sprite === null || agent.sprite === undefined ? null : Number(agent.sprite)
+
+      if (payload.name !== undefined) {
+        const nextName = String(payload.name)
+          .replace(/[\u0000-\u001f]/g, '')
+          .trim()
+          .slice(0, 24)
+        if (nextName.length < 2) return bad('Give that agent a name of at least 2 characters.')
+        name = nextName
+      }
+
+      if (payload.sprite !== undefined) {
+        const nextSprite = Number(payload.sprite)
+        if (!Number.isInteger(nextSprite) || nextSprite < 0 || nextSprite > 8) {
+          return bad('Pick one of the nine characters.')
+        }
+        sprite = nextSprite
+      }
+
+      await sql`
+        update agents set name = ${name}, sprite = ${sprite}
+        where id = ${styleAgentId} and user_id = ${me.id}
+      `
+
+      return ok({ name, sprite })
+    }
+
+    case 'decor': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      const raw = Array.isArray(payload.sets) ? payload.sets : []
+      const sets = Array.from(
+        new Set(raw.map((item) => String(item)).filter((id) => DECOR_IDS.includes(id))),
+      )
+
+      await sql`
+        insert into office_settings (user_id, decor)
+        values (${me.id}, ${JSON.stringify(sets)})
+        on conflict (user_id) do update set decor = excluded.decor, updated_at = now()
+      `
+
+      return ok({ decor: sets })
     }
 
     case 'connect': {
