@@ -457,16 +457,72 @@ svg {
 }
 
 .landing__agent {
-  display: flex;
-  align-items: center;
-  gap: clamp(16px, 2.4vw, 28px);
-  padding: clamp(13px, 2.2vh, 20px) 4px;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
   border-bottom: 2px dashed var(--line);
-  text-decoration: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  perspective: 900px;
 }
 
 .landing__agent:first-child {
   border-top: 2px dashed var(--line);
+}
+
+.landing__agent:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 2px;
+}
+
+.landing__agent-inner {
+  position: relative;
+  display: block;
+  min-height: clamp(92px, 12vh, 116px);
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.landing__agent--open .landing__agent-inner {
+  transform: rotateX(180deg);
+}
+
+.landing__agent-face,
+.landing__agent-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 28px);
+  padding: clamp(13px, 2.2vh, 20px) 4px;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.landing__agent-back {
+  transform: rotateX(180deg);
+  gap: clamp(10px, 2vw, 26px);
+}
+
+.landing__agent-role {
+  flex: none;
+  color: var(--pink-deep);
+  font-family: var(--px);
+  font-size: clamp(10px, 1vw, 12px);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.landing__agent-blurb {
+  max-width: 68ch;
+  color: var(--ink-soft);
+  font-size: clamp(13px, 1.1vw, 15px);
+  line-height: 1.55;
 }
 
 .landing__agent svg {
@@ -490,6 +546,15 @@ svg {
 
 .landing__agent:hover .landing__agent-name {
   color: var(--pink-deep);
+}
+
+@media (max-width: 720px) {
+  .landing__agent-back {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
+  }
 }
 
 .landing__foot {
