@@ -1,4 +1,6 @@
 node_modules/
+.next/
+out/
 build/
 dist/
 coverage/
@@ -6,7 +8,6 @@ coverage/
 *.log
 .env*
 !.env.example
-firebase-service-account*.json
-startupwiki-*-firebase-adminsdk-*.json
-google-*.json
-*-service-account*.json
+.vercel
+next-env.d.ts
+tsconfig.tsbuildinfo

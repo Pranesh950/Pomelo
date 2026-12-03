@@ -1,0 +1,233 @@
+import { NextResponse } from 'next/server'
+import { createSession, currentUser, destroySession, hashPassword, verifyPassword } from '@/lib/auth'
+import { CHANNEL_MAP } from '@/lib/channels'
+import { db, hasDb } from '@/lib/db'
+import { intro, reply } from '@/lib/knowledge'
+import { buildPlaybook } from '@/lib/playbooks'
+import { pickName, ROLE_MAP, STARTING_BUDGET } from '@/lib/roles'
+
+export const runtime = 'nodejs'
+export const dynamic = 'force-dynamic'
+
+type Payload = Record<string, unknown> & { type?: string }
+
+const ok = (data: Record<string, unknown> = {}) => NextResponse.json({ ok: true, ...data })
+const bad = (error: string, status = 400) => NextResponse.json({ ok: false, error }, { status })
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+
+export async function POST(request: Request) {
+  let payload: Payload
+  try {
+    payload = (await request.json()) as Payload
+  } catch {
+    return bad('That request was malformed.')
+  }
+
+  if (!hasDb()) {
+    return bad('The office database is not configured yet (DATABASE_URL).', 503)
+  }
+
+  const sql = db()
+
+  switch (payload.type) {
+    case 'signup': {
+      const email = String(payload.email ?? '').trim().toLowerCase()
+      const password = String(payload.password ?? '')
+      const company = String(payload.company ?? '').trim().slice(0, 60) || 'Your Company'
+
+      if (!EMAIL_RE.test(email)) return bad('That email address does not look right.')
+      if (password.length < 8) return bad('Use at least 8 characters for the password.')
+
+      const existing = await sql`select id from users where lower(email) = ${email} limit 1`
+      if (existing.length) return bad('That email already has an office. Log in instead.')
+
+      const hash = await hashPassword(password)
+      const created = await sql`
+        insert into users (email, password_hash, company, budget)
+        values (${email}, ${hash}, ${company}, ${STARTING_BUDGET})
+        returning id
+      `
+      const userId = String(created[0].id)
+
+      const name = pickName('cmo', [])
+      const agentRows = await sql`
+        insert into agents (user_id, role, name)
+        values (${userId}, 'cmo', ${name})
+        returning id
+      `
+      await sql`
+        insert into messages (agent_id, author, body)
+        values (${String(agentRows[0].id)}, 'agent', ${intro('cmo', company)})
+      `
+
+      await createSession(userId)
+      return ok({ agentId: String(agentRows[0].id) })
+    }
+
+    case 'login': {
+      const email = String(payload.email ?? '').trim().toLowerCase()
+      const password = String(payload.password ?? '')
+      if (!email || !password) return bad('Fill in both fields.')
+
+      const rows = await sql`select id, password_hash from users where lower(email) = ${email} limit 1`
+      const row = rows[0]
+      if (!row) return bad('No office for that email. Sign up instead.')
+
+      const valid = await verifyPassword(password, String(row.password_hash))
+      if (!valid) return bad('That password does not match.')
+
+      await createSession(String(row.id))
+      return ok()
+    }
+
+    case 'logout': {
+      await destroySession()
+      return ok()
+    }
+
+    case 'hire': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      const role = ROLE_MAP[String(payload.role ?? '')]
+      if (!role) return bad('That is not a role in this department.')
+
+      const already = await sql`select id from agents where user_id = ${me.id} and role = ${role.slug} limit 1`
+      if (already.length) return bad(`${role.title} already has a desk.`)
+
+      if (role.rate > me.budget) return bad(`Not enough budget this quarter for a ${role.title}.`)
+
+      const charged = await sql`
+        update users set budget = budget - ${role.rate}
+        where id = ${me.id} and budget >= ${role.rate}
+        returning budget
+      `
+      if (!charged.length) return bad(`Not enough budget this quarter for a ${role.title}.`)
+
+      const names = await sql`select name from agents where user_id = ${me.id}`
+      const name = pickName(
+        role.slug,
+        names.map((row) => String(row.name)),
+      )
+
+      try {
+        const agentRows = await sql`
+          insert into agents (user_id, role, name)
+          values (${me.id}, ${role.slug}, ${name})
+          returning id
+        `
+        const agentId = String(agentRows[0].id)
+        await sql`
+          insert into messages (agent_id, author, body)
+          values (${agentId}, 'agent', ${intro(role.slug, me.company)})
+        `
+        return ok({ agentId, name })
+      } catch {
+        await sql`update users set budget = budget + ${role.rate} where id = ${me.id}`
+        return bad('That desk is already taken. Refresh and try again.')
+      }
+    }
+
+    case 'chat': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      const message = String(payload.message ?? '').trim().slice(0, 2000)
+      if (message.length < 2) return bad('Write a little more than that.')
+
+      const agents = await sql`
+        select id, role, name from agents
+        where id = ${String(payload.agentId ?? '')} and user_id = ${me.id}
+        limit 1
+      `
+      const agent = agents[0]
+      if (!agent) return bad('That desk is empty.', 404)
+
+      const channels = await sql`select provider from channels where user_id = ${me.id}`
+      const body = reply({
+        roleSlug: String(agent.role),
+        message,
+        company: me.company,
+        channels: channels.map((row) => String(row.provider)),
+      })
+
+      await sql`insert into messages (agent_id, author, body) values (${String(agent.id)}, 'you', ${message})`
+      await sql`insert into messages (agent_id, author, body) values (${String(agent.id)}, 'agent', ${body})`
+      await sql`update agents set xp = xp + 1 where id = ${String(agent.id)}`
+
+      return ok({ body })
+    }
+
+    case 'playbook': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      const agents = await sql`
+        select id, role, name from agents
+        where id = ${String(payload.agentId ?? '')} and user_id = ${me.id}
+        limit 1
+      `
+      const agent = agents[0]
+      if (!agent) return bad('That desk is empty.', 404)
+
+      const role = ROLE_MAP[String(agent.role)]
+      const playbook = role?.playbooks.find((item) => item.id === String(payload.playbookId ?? ''))
+      if (!role || !playbook) return bad('That playbook is not on this desk.')
+
+      const built = buildPlaybook(playbook.id, {
+        company: me.company,
+        agentName: String(agent.name),
+      })
+      if (!built) return bad('That playbook could not be pulled right now.')
+
+      const inserted = await sql`
+        insert into documents (user_id, agent_id, title, kind, body)
+        values (${me.id}, ${String(agent.id)}, ${playbook.title}, ${playbook.id}, ${built.body})
+        returning id, created_at
+      `
+
+      return ok({
+        doc: {
+          id: String(inserted[0].id),
+          agentId: String(agent.id),
+          title: playbook.title,
+          kind: playbook.id,
+          body: built.body,
+          createdAt: new Date(String(inserted[0].created_at)).toISOString(),
+        },
+      })
+    }
+
+    case 'connect': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      const channel = CHANNEL_MAP[String(payload.provider ?? '')]
+      if (!channel) return bad('That channel is not in the catalog.')
+
+      const account = String(payload.account ?? '').trim().slice(0, 120) || channel.placeholder
+
+      await sql`
+        insert into channels (user_id, provider, account)
+        values (${me.id}, ${channel.id}, ${account})
+        on conflict (user_id, provider) do update set account = excluded.account
+      `
+      return ok({ provider: channel.id, account })
+    }
+
+    case 'disconnect': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      const channel = CHANNEL_MAP[String(payload.provider ?? '')]
+      if (!channel) return bad('That channel is not in the catalog.')
+
+      await sql`delete from channels where user_id = ${me.id} and provider = ${channel.id}`
+      return ok()
+    }
+
+    default:
+      return bad('Unknown request.')
+  }
+}

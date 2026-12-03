@@ -1,62 +1,24 @@
 {
-  "name": "react-example",
+  "name": "pixel-dept",
   "private": true,
-  "version": "0.0.0",
-  "type": "module",
-  "engines": {
-    "node": "24.x"
-  },
+  "version": "1.0.0",
   "scripts": {
-    "dev": "tsx server.ts",
-    "build": "vite build && node scripts/prerender.mjs && node scripts/audit-links.mjs && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
-    "audit:links": "node scripts/audit-links.mjs",
-    "icons": "node scripts/generate-icons.mjs",
-    "submit:indexing": "node scripts/submit-indexing.mjs",
-    "submit:indexnow": "node scripts/submit-indexnow.mjs",
-    "submit:indexnow:changed": "node scripts/submit-indexnow.mjs --changed",
-    "backfill:similar": "node scripts/backfill-similar.mjs",
-    "vercel-build": "node scripts/sync-json-to-firestore.mjs && npm run build",
-    "start": "node dist/server.cjs",
-    "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "db:setup": "node scripts/db-setup.mjs"
   },
   "dependencies": {
-    "@google/genai": "^2.4.0",
-    "@langchain/community": "^1.1.29",
-    "@langchain/core": "^1.2.2",
-    "@langchain/google-genai": "^2.2.0",
-    "@langchain/openai": "^1.5.5",
-    "@tailwindcss/vite": "^4.1.14",
-    "@vercel/analytics": "^2.0.1",
-    "@vitejs/plugin-react": "^5.0.4",
-    "cheerio": "^1.2.0",
-    "dotenv": "^17.2.3",
-    "duck-duck-scrape": "^2.2.7",
-    "express": "^4.21.2",
-    "express-rate-limit": "^8.5.2",
-    "firebase": "^12.14.0",
-    "firebase-admin": "^13.10.0",
-    "gray-matter": "^4.0.3",
-    "helmet": "^8.2.0",
-    "lucide-react": "^0.546.0",
-    "marked": "^18.0.5",
-    "motion": "^12.23.24",
-    "multer": "^2.2.0",
-    "playwright": "^1.61.1",
-    "react": "^19.0.1",
-    "react-dom": "^19.0.1",
-    "react-router-dom": "^7.18.0",
-    "vite": "^6.2.3"
+    "@neondatabase/serverless": "^1.2.2",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@types/express": "^4.17.21",
-    "@types/multer": "^2.1.0",
     "@types/node": "^22.14.0",
-    "autoprefixer": "^10.4.21",
-    "esbuild": "^0.25.0",
-    "tailwindcss": "^4.1.14",
-    "tsx": "^4.21.0",
-    "typescript": "~5.8.2",
-    "vite": "^6.2.3"
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.8.2"
   }
 }
