@@ -9,65 +9,72 @@ function box(x: number, y: number, w: number, h: number, fill: string, outline: 
   ]
 }
 
-const FLAGS = ['#f9b9c8', '#9fe0c4', '#ffe4a8', '#cbb6ef', '#a9d6f5']
+const BULBS = ['#fff3d0', '#ffc7a8']
 
 export function RoomWall() {
   const rects: Rect[] = [
-    [0, 0, 300, 64, '#f8e3d6'],
-    [0, 0, 300, 1, '#fdeee3'],
-    [0, 56, 300, 8, '#edcdbb'],
-    [0, 56, 300, 2, '#f6dfcd'],
+    // warm cream wall with an oat stripe and a soft caramel baseboard
+    [0, 0, 300, 64, '#f9ecdf'],
+    [0, 0, 300, 1, '#fdf5ec'],
+    [0, 57, 300, 7, '#edd8c4'],
+    [0, 57, 300, 2, '#f7e6d3'],
   ]
 
-  // bunting across the top
-  for (let i = 0; i < 25; i += 1) {
-    const x = 4 + i * 12
-    const colour = FLAGS[i % FLAGS.length]
-    rects.push([x, 2, 8, 1, colour])
-    rects.push([x + 1, 3, 6, 1, colour])
-    rects.push([x + 2, 4, 4, 1, colour])
-    rects.push([x + 3, 5, 2, 1, colour])
+  // fairy lights: a sagging string of warm white and peach bulbs
+  const bulbs = 28
+  for (let i = 0; i <= bulbs; i += 1) {
+    const x = 2 + i * (296 / bulbs)
+    const sag = Math.round(Math.sin((i / bulbs) * Math.PI) * 4)
+    const y = 3 + sag
+    rects.push([Math.round(x), y, 2, 1, '#c9a382'])
   }
-  rects.push([0, 1, 300, 1, '#c9a7b6'])
+  for (let i = 1; i < bulbs; i += 2) {
+    const x = 2 + i * (296 / bulbs)
+    const sag = Math.round(Math.sin((i / bulbs) * Math.PI) * 4)
+    rects.push([Math.round(x) - 1, 3 + sag + 1, 4, 4, BULBS[(i >> 1) % BULBS.length]])
+    rects.push([Math.round(x) - 1, 3 + sag + 1, 2, 1, 'rgba(255, 255, 255, 0.5)'])
+  }
 
-  const windows = [18, 114, 210]
+  const windows = [16, 108, 200]
   windows.forEach((x, index) => {
-    rects.push(...box(x, 12, 76, 38, '#cbb6ef', '#9a82bf'))
-    rects.push([x + 5, 16, 66, 30, '#bfe2f6'])
-    rects.push([x + 5, 16, 66, 2, '#d8effb'])
-    rects.push([x + 5, 44, 66, 2, '#a7d2ec'])
-    rects.push([x + 37, 16, 2, 30, '#9a82bf'])
-    rects.push([x + 5, 30, 66, 2, '#9a82bf'])
+    rects.push(...box(x, 12, 76, 40, '#eecfaa', '#a2714f'))
+    // dusk sky: lavender up top, peach near the horizon
+    rects.push([x + 5, 16, 66, 13, '#c9b6e0'])
+    rects.push([x + 5, 29, 66, 8, '#f3c3ae'])
+    rects.push([x + 5, 37, 66, 9, '#ffd0a8'])
+    rects.push([x + 5, 16, 66, 2, '#d9cbe9'])
+    rects.push([x + 37, 16, 2, 30, '#a2714f'])
+    rects.push([x + 5, 30, 66, 2, '#a8846a'])
+    rects.push([x + 5, 44, 66, 2, '#a8846a'])
 
-    // clouds
-    rects.push([x + 12, 21, 16, 4, '#fffdf8'])
-    rects.push([x + 16, 19, 8, 3, '#fffdf8'])
-    rects.push([x + 44, 37, 14, 4, '#fffdf8'])
+    // a low butter sun and two little stars
+    rects.push([x + 46, 34, 10, 8, '#ffdca0'])
+    rects.push([x + 48, 32, 6, 2, '#ffdca0'])
+    rects.push([x + 12, 20, 2, 2, '#fff3d0'])
+    rects.push([x + 62, 24, 2, 2, '#fff3d0'])
 
-    if (index === 0) {
-      rects.push([x + 50, 20, 10, 8, '#ffe4a8'])
-      rects.push([x + 52, 18, 6, 2, '#ffe4a8'])
-    }
-    if (index === 1) {
-      rects.push([x + 10, 36, 2, 2, '#fff7ec'])
-      rects.push([x + 54, 22, 2, 2, '#fff7ec'])
-    }
-    rects.push([x - 5, 48, 86, 5, '#f6dccb'])
-    rects.push([x - 5, 48, 86, 2, '#fceadc'])
+    // a couple of cream clouds low in the window
+    rects.push([x + 12, 39, 16, 4, '#fdeee2'])
+    rects.push([x + 16, 37, 8, 2, '#fdeee2'])
+    rects.push([x + 50, 40, 14, 3, '#fdeee2'])
+
+    rects.push([x - 5, 50, 86, 5, '#f2ddc8'])
+    rects.push([x - 5, 50, 86, 2, '#fcecda'])
+    if (index === 1) rects.push([x + 8, 19, 1, 4, '#fff8ec'])
   })
 
-  // clock between the windows
-  rects.push(...box(99, 22, 16, 16, '#fff7ec', '#c9a7b6', 2))
-  rects.push([106, 25, 2, 6, '#6b5168'])
-  rects.push([107, 30, 5, 2, '#6b5168'])
-  rects.push([100, 23, 3, 1, '#ffffff'])
+  // cream clock between the first two windows
+  rects.push(...box(94, 20, 16, 16, '#fff8ec', '#b49a8a', 2))
+  rects.push([102, 23, 2, 6, '#8a6a68'])
+  rects.push([103, 28, 5, 2, '#8a6a68'])
+  rects.push([96, 21, 3, 1, '#ffffff'])
 
-  // a little framed chart on the wall
-  rects.push(...box(196, 18, 14, 18, '#fff7ec', '#c9a7b6', 2))
-  rects.push([198, 30, 2, 4, '#9fe0c4'])
-  rects.push([201, 27, 2, 7, '#f9b9c8'])
-  rects.push([204, 24, 2, 10, '#cbb6ef'])
-  rects.push([198, 20, 10, 2, '#e6d3e0'])
+  // tiny framed sprout between the last two windows
+  rects.push(...box(186, 18, 16, 20, '#fdf6ec', '#b49a8a', 2))
+  rects.push([193, 26, 2, 8, '#a9c9a4'])
+  rects.push([190, 29, 3, 3, '#a9c9a4'])
+  rects.push([195, 28, 3, 3, '#cbe0c4'])
+  rects.push([190, 34, 8, 3, '#e8a48a'])
 
   return (
     <svg viewBox="0 0 300 64" shapeRendering="crispEdges" aria-hidden="true">

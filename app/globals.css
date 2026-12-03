@@ -798,7 +798,7 @@ svg {
 .room__wall {
   position: relative;
   padding: 12px 12px 0;
-  background: repeating-linear-gradient(90deg, var(--wall) 0 30px, var(--wall-2) 30px 32px);
+  background: #f9ecdf;
 }
 
 .room__wall svg {
@@ -810,11 +810,12 @@ svg {
 .room__floor {
   position: relative;
   padding: 30px 16px 20px;
-  background-color: #f3d3b4;
+  background-color: #f0d2af;
   background-image:
-    repeating-linear-gradient(0deg, rgba(179, 130, 95, 0.16) 0 2px, transparent 2px 30px),
-    repeating-linear-gradient(90deg, rgba(179, 130, 95, 0.1) 0 2px, transparent 2px 58px),
-    radial-gradient(120% 70% at 50% 0%, rgba(255, 250, 244, 0.7), transparent 72%);
+    repeating-linear-gradient(0deg, rgba(138, 95, 69, 0.18) 0 2px, transparent 2px 30px),
+    repeating-linear-gradient(90deg, rgba(138, 95, 69, 0.11) 0 2px, transparent 2px 58px),
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 214, 140, 0.35), transparent 72%),
+    radial-gradient(100% 60% at 50% 108%, rgba(185, 202, 222, 0.3), transparent 70%);
 }
 
 @media (min-width: 640px) {
@@ -828,7 +829,9 @@ svg {
   inset: 0;
   pointer-events: none;
   z-index: 5;
-  background: radial-gradient(120% 55% at 50% 0%, rgba(255, 255, 255, 0.4), transparent 72%);
+  background:
+    radial-gradient(70% 45% at 18% 12%, rgba(255, 214, 140, 0.4), transparent 70%),
+    linear-gradient(180deg, rgba(255, 205, 140, 0.16), rgba(255, 255, 255, 0) 42%, rgba(185, 202, 222, 0.22));
 }
 
 .desks {
@@ -844,8 +847,9 @@ svg {
   position: absolute;
   inset: -12px -10px;
   border-radius: 30px;
-  background: #fdeee4;
-  border: 3px solid #f4dbe4;
+  background: #f7e6d4;
+  border: 3px solid #ead0c8;
+  box-shadow: inset 0 0 0 6px rgba(255, 249, 240, 0.7);
   z-index: 0;
 }
 
