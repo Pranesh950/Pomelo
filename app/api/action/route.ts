@@ -158,6 +158,38 @@ export async function POST(request: Request) {
       return ok({ body })
     }
 
+    case 'approve': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      const drivenId = String(payload.agentId ?? '')
+      if (!UUID_RE.test(drivenId)) return bad('That desk is empty.', 404)
+
+      const rows = await sql`
+        update agents set approved = ${payload.approved !== false}
+        where id = ${drivenId} and user_id = ${me.id}
+        returning approved
+      `
+      if (!rows.length) return bad('That desk is empty.', 404)
+      return ok({ approved: Boolean(rows[0].approved) })
+    }
+
+    case 'pause': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      const pausedId = String(payload.agentId ?? '')
+      if (!UUID_RE.test(pausedId)) return bad('That desk is empty.', 404)
+
+      const rows = await sql`
+        update agents set paused = ${payload.paused !== false}
+        where id = ${pausedId} and user_id = ${me.id}
+        returning paused
+      `
+      if (!rows.length) return bad('That desk is empty.', 404)
+      return ok({ paused: Boolean(rows[0].paused) })
+    }
+
     case 'playbook': {
       const me = await currentUser()
       if (!me) return bad('Your session expired. Log in again.', 401)

@@ -2,6 +2,8 @@ export type AgentData = {
   id: string
   role: string
   name: string
+  approved: boolean
+  paused: boolean
 }
 
 export type MessageData = {

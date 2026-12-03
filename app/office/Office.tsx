@@ -1,629 +1,656 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { FormEvent, useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { AgentSprite } from '@/components/AgentSprite'
-import { Desk, LockBadge } from '@/components/Desk'
-import { Rich } from '@/components/Rich'
-import { RoomWall } from '@/components/RoomWall'
-import { CHANNELS, CHANNEL_MAP } from '@/lib/channels'
+import { OfficeRoom, SPOTS } from '@/components/OfficeRoom'
+import { CHANNELS, type Channel } from '@/lib/channels'
 import { ROLES, ROLE_MAP } from '@/lib/roles'
-import type { DocData, OfficeData } from '@/lib/types'
+import type { AgentData, DocData, MessageData, OfficeData } from '@/lib/types'
 
-type Tab = 'chat' | 'playbooks' | 'files'
-type Mode = 'agent' | 'hire' | 'channels'
-type ApiResult = { ok?: boolean; error?: string } & Record<string, unknown>
+type Result = { ok: boolean; error?: string } & Record<string, unknown>
+type Drawer = 'roster' | 'inbox' | 'chat' | null
 
-async function call(payload: Record<string, unknown>): Promise<ApiResult> {
+const CHIPS = ['Audit our landing page', 'Write three launch tweets', 'Plan next week of content']
+
+async function call(payload: Record<string, unknown>): Promise<Result> {
   try {
     const response = await fetch('/api/action', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     })
-    return (await response.json()) as ApiResult
+    return (await response.json()) as Result
   } catch {
-    return { ok: false, error: 'The office is unreachable right now.' }
+    return { ok: false, error: 'The office is not reachable right now.' }
   }
+}
+
+function Status({ agent }: { agent: AgentData }) {
+  if (agent.approved) {
+    return (
+      <span className="badge badge--done" title="Approved">
+        ✓
+      </span>
+    )
+  }
+  if (agent.paused) {
+    return (
+      <span className="badge badge--wait" title="Paused">
+        ❙❙
+      </span>
+    )
+  }
+  return (
+    <span className="badge badge--busy" title="Working">
+      <i />
+      <i />
+      <i />
+    </span>
+  )
+}
+
+function statusText(agent: AgentData) {
+  if (agent.approved) return 'Approved and sent back to the CMO'
+  if (agent.paused) return 'Paused'
+  return 'Working on a CMO task'
 }
 
 export function Office({ data }: { data: OfficeData }) {
   const router = useRouter()
-  const cmo = data.agents.find((agent) => agent.role === 'cmo') ?? data.agents[0] ?? null
+  const [agents, setAgents] = useState<AgentData[]>(data.agents)
+  const [messages, setMessages] = useState<MessageData[]>(data.messages)
+  const [documents, setDocuments] = useState<DocData[]>(data.documents)
+  const [channels, setChannels] = useState(data.channels)
+  const [drawer, setDrawer] = useState<Drawer>(null)
+  const [selected, setSelected] = useState<string | null>(null)
+  const [preview, setPreview] = useState<string | null>(null)
+  const [input, setInput] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState<string | null>(null)
+  const [flight, setFlight] = useState(false)
 
-  const [selected, setSelected] = useState<string | null>(cmo?.id ?? null)
-  const [mode, setMode] = useState<Mode>('agent')
-  const [tab, setTab] = useState<Tab>('chat')
-  const [hireRole, setHireRole] = useState<string | null>(null)
-  const [draft, setDraft] = useState('')
-  const [pending, setPending] = useState<{ agentId: string; text: string } | null>(null)
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-  const [notice, setNotice] = useState<string | null>(null)
-  const [doc, setDoc] = useState<DocData | null>(null)
-  const [connecting, setConnecting] = useState<string | null>(null)
-  const [account, setAccount] = useState('')
-  const bodyRef = useRef<HTMLDivElement>(null)
-
-  const agent = data.agents.find((item) => item.id === selected) ?? null
-  const role = agent ? ROLE_MAP[agent.role] ?? null : null
-  const signature = `${selected}:${data.messages.length}`
-
-  const thread = useMemo(
-    () => data.messages.filter((message) => message.agentId === selected),
-    [data.messages, selected],
+  const cmo = useMemo(() => agents.find((agent) => agent.role === 'cmo') ?? null, [agents])
+  const specialists = useMemo(() => agents.filter((agent) => agent.role !== 'cmo'), [agents])
+  const cmoMessages = useMemo(
+    () => (cmo ? messages.filter((message) => message.agentId === cmo.id) : []),
+    [cmo, messages],
   )
-  const docs = useMemo(
-    () => data.documents.filter((item) => item.agentId === selected),
-    [data.documents, selected],
+  const desk = useMemo(
+    () => (selected ? agents.find((agent) => agent.id === selected) ?? null : null),
+    [agents, selected],
   )
+  const deskMessages = useMemo(
+    () => (desk ? messages.filter((message) => message.agentId === desk.id) : []),
+    [desk, messages],
+  )
+  const document = useMemo(
+    () => (preview ? documents.find((doc) => doc.id === preview) ?? null : null),
+    [documents, preview],
+  )
+  const online = agents.filter((agent) => !agent.paused).length
 
   useEffect(() => {
-    setPending(null)
-  }, [signature])
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setSelected(null)
+      setDrawer(null)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
 
   useEffect(() => {
-    const node = bodyRef.current
-    if (node && tab === 'chat' && !doc) node.scrollTop = node.scrollHeight
-  }, [signature, tab, doc])
+    if (!flight) return
+    const timer = window.setTimeout(() => setFlight(false), 1800)
+    return () => window.clearTimeout(timer)
+  }, [flight])
 
-  useEffect(() => {
-    if (selected && !data.agents.some((item) => item.id === selected)) {
-      setSelected(data.agents.find((item) => item.role === 'cmo')?.id ?? data.agents[0]?.id ?? null)
+  async function send(text: string) {
+    const value = text.trim()
+    if (!cmo || !value || busy) return
+
+    setBusy('chat')
+    setError('')
+    setInput('')
+    const optimistic: MessageData = {
+      id: `sent-${Date.now()}`,
+      agentId: cmo.id,
+      author: 'you',
+      body: value,
     }
-  }, [data.agents, selected])
+    setMessages((prev) => [...prev, optimistic])
 
-  function openDesk(agentId: string) {
-    setSelected(agentId)
-    setMode('agent')
-    setDoc(null)
-    setError(null)
-    setNotice(null)
-  }
+    const result = await call({ type: 'chat', agentId: cmo.id, message: value })
+    setBusy(null)
 
-  function openHire(roleSlug: string) {
-    const hired = data.agents.find((item) => item.role === roleSlug)
-    if (hired) {
-      openDesk(hired.id)
+    if (!result.ok) {
+      setMessages((prev) => prev.filter((message) => message.id !== optimistic.id))
+      setInput(value)
+      setError(result.error ?? 'That message did not send.')
       return
     }
-    setHireRole(roleSlug)
-    setMode('hire')
-    setDoc(null)
-    setError(null)
-    setNotice(null)
+
+    if (result.body) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `reply-${Date.now()}`,
+          agentId: cmo.id,
+          author: 'agent',
+          body: String(result.body),
+        },
+      ])
+    }
+    setFlight(true)
   }
 
-  function backToDesk() {
-    setMode('agent')
-    setDoc(null)
-    setError(null)
-  }
-
-  async function hire(roleSlug: string) {
+  async function hire(slug: string) {
     if (busy) return
-    setBusy(true)
-    setError(null)
-    const result = await call({ type: 'hire', role: roleSlug })
-    setBusy(false)
-    if (result.ok !== true) {
-      setError(String(result.error ?? 'That hire did not go through.'))
+    setBusy(`hire-${slug}`)
+    setError('')
+
+    const result = await call({ type: 'hire', role: slug })
+    setBusy(null)
+
+    if (!result.ok) {
+      setError(result.error ?? 'That desk is taken.')
       return
     }
-    setNotice(`${String(result.name ?? 'Your new hire')} is on the floor.`)
-    setSelected(String(result.agentId))
-    setMode('agent')
-    setTab('chat')
-    setDoc(null)
-    router.refresh()
+
+    setAgents((prev) => [
+      ...prev,
+      {
+        id: String(result.agentId),
+        role: slug,
+        name: String(result.name ?? ROLE_MAP[slug]?.title ?? 'Agent'),
+        approved: false,
+        paused: false,
+      },
+    ])
+    setDrawer(null)
   }
 
-  async function send() {
-    const text = draft.trim()
-    if (!text || !agent || busy) return
-    setBusy(true)
-    setError(null)
-    setDraft('')
-    setPending({ agentId: agent.id, text })
-    const result = await call({ type: 'chat', agentId: agent.id, message: text })
-    setBusy(false)
-    if (result.ok !== true) {
-      setPending(null)
-      setError(String(result.error ?? 'The message did not send.'))
-      setDraft(text)
-      return
-    }
-    router.refresh()
-  }
-
-  async function pullPlaybook(playbookId: string) {
-    if (!agent || busy) return
-    setBusy(true)
-    setError(null)
-    const result = await call({ type: 'playbook', agentId: agent.id, playbookId })
-    setBusy(false)
-    if (result.ok !== true) {
-      setError(String(result.error ?? 'That playbook did not come through.'))
-      return
-    }
-    const created = result.doc as DocData
-    setDoc(created)
-    setNotice(`${created.title} is filed under ${agent.name}.`)
-    router.refresh()
-  }
-
-  async function connect(provider: string) {
+  async function runPlaybook(agentId: string, playbookId: string) {
     if (busy) return
-    setBusy(true)
-    setError(null)
-    const result = await call({ type: 'connect', provider, account })
-    setBusy(false)
-    if (result.ok !== true) {
-      setError(String(result.error ?? 'That channel did not connect.'))
+    setBusy(`playbook-${playbookId}`)
+    setError('')
+
+    const result = await call({ type: 'playbook', agentId, playbookId })
+    setBusy(null)
+
+    if (!result.ok) {
+      setError(result.error ?? 'That playbook could not be pulled.')
       return
     }
-    setConnecting(null)
-    setAccount('')
-    setNotice(`${CHANNEL_MAP[provider]?.name ?? provider} connected.`)
-    router.refresh()
+
+    const doc = result.doc as DocData | undefined
+    if (doc) {
+      setDocuments((prev) => [doc, ...prev.filter((item) => item.id !== doc.id)])
+      setDrawer('inbox')
+      setPreview(doc.id)
+    }
   }
 
-  async function disconnect(provider: string) {
+  async function setFlag(kind: 'approve' | 'pause', agent: AgentData, value: boolean) {
     if (busy) return
-    setBusy(true)
-    setError(null)
-    const result = await call({ type: 'disconnect', provider })
-    setBusy(false)
-    if (result.ok !== true) {
-      setError(String(result.error ?? 'That channel did not disconnect.'))
+    setBusy(`${kind}-${agent.id}`)
+    setError('')
+
+    const result = await call({
+      type: kind,
+      agentId: agent.id,
+      ...(kind === 'approve' ? { approved: value } : { paused: value }),
+    })
+    setBusy(null)
+
+    if (!result.ok) {
+      setError(result.error ?? 'That change did not stick.')
       return
     }
-    setNotice(`${CHANNEL_MAP[provider]?.name ?? provider} disconnected.`)
-    router.refresh()
+
+    setAgents((prev) =>
+      prev.map((item) =>
+        item.id === agent.id
+          ? kind === 'approve'
+            ? { ...item, approved: value }
+            : { ...item, paused: value }
+          : item,
+      ),
+    )
+  }
+
+  async function connect(channel: Channel) {
+    if (busy) return
+    const account = channel.placeholder
+    setBusy(`channel-${channel.id}`)
+    setError('')
+
+    const result = await call({ type: 'connect', provider: channel.id, account })
+    setBusy(null)
+
+    if (!result.ok) {
+      setError(result.error ?? 'That channel did not connect.')
+      return
+    }
+
+    setChannels((prev) => [
+      ...prev.filter((item) => item.provider !== channel.id),
+      { provider: channel.id, account },
+    ])
+  }
+
+  async function disconnect(channel: Channel) {
+    if (busy) return
+    setBusy(`channel-${channel.id}`)
+    setError('')
+
+    const result = await call({ type: 'disconnect', provider: channel.id })
+    setBusy(null)
+
+    if (!result.ok) {
+      setError(result.error ?? 'That channel did not disconnect.')
+      return
+    }
+
+    setChannels((prev) => prev.filter((item) => item.provider !== channel.id))
   }
 
   async function signOut() {
     await call({ type: 'logout' })
-    router.replace('/')
+    router.push('/')
     router.refresh()
   }
 
-  const hiring = hireRole ? ROLE_MAP[hireRole] ?? null : null
+  function askRevision(agent: AgentData) {
+    setSelected(null)
+    setDrawer('chat')
+    setInput(`Ask ${agent.name} to revise the last draft, then resend it.`)
+  }
+
+  function onSubmit(event: FormEvent) {
+    event.preventDefault()
+    void send(input)
+  }
 
   return (
     <div className="office">
-      <header className="topbar">
-        <div className="topbar__in">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16, minWidth: 0 }}>
-            <span className="brand">
-              <span className="brand__mark" aria-hidden="true">
-                <i /> <i /> <i /> <i />
-                <i /> <i /> <i /> <i />
-                <i /> <i /> <i /> <i />
-                <i /> <i /> <i /> <i />
-              </span>
-              <span>POLEMA</span>
-            </span>
-            <span className="topbar__company">{data.me.company}</span>
-          </div>
-
-          <div className="stats">
-            <div className="stat">
-              <b>
-                {data.agents.length}/{ROLES.length}
-              </b>
-              <span>Desks</span>
-            </div>
-            <button className="signout" onClick={signOut}>
-              Sign out
-            </button>
-          </div>
-        </div>
+      <header className="pill pill--left">
+        <button className="pill__button" onClick={() => setDrawer(drawer === 'roster' ? null : 'roster')}>
+          <span className="pill__mark" aria-hidden="true">
+            <i /> <i /> <i /> <i />
+          </span>
+          <span>
+            POLEMA
+            <small>{data.me.company}</small>
+          </span>
+        </button>
+        <span className="pill__status">
+          <b className="live" aria-hidden="true" />
+          {online} {online === 1 ? 'agent' : 'agents'} online
+        </span>
+        <button className="pill__quit" onClick={signOut} disabled={busy === 'logout'}>
+          Sign out
+        </button>
       </header>
 
-      <div className="floorplan">
-        <div>
-          <div className="room">
-            <div className="room__wall">
-              <RoomWall />
-            </div>
-            <div className="room__floor">
-              <div className="desks">
-                {ROLES.map((roleItem) => {
-                  const hired = data.agents.find((item) => item.role === roleItem.slug) ?? null
-                  const active = hired !== null && hired.id === selected && mode === 'agent'
-                  const classes = [
-                    'station',
-                    hired ? '' : 'station--locked',
-                    active ? 'station--active' : '',
-                  ]
-                    .filter(Boolean)
-                    .join(' ')
+      <button
+        className="pill pill--right"
+        onClick={() => setDrawer(drawer === 'inbox' ? null : 'inbox')}
+      >
+        <span className="pill__inbox">Campaign inbox</span>
+        <span className="pill__count">{documents.length} ready</span>
+      </button>
 
-                  return (
-                    <button
-                      key={roleItem.slug}
-                      className={classes}
-                      onClick={() => (hired ? openDesk(hired.id) : openHire(roleItem.slug))}
-                      aria-label={
-                        hired ? `Talk to ${hired.name}, ${roleItem.title}` : `Add a ${roleItem.title}`
-                      }
-                    >
-                      <span className="station__art">
-                        <span className="station__sprite">
-                          {hired ? (
-                            <AgentSprite roleSlug={roleItem.slug} name={hired.name} size={3} />
-                          ) : (
-                            <LockBadge />
-                          )}
-                        </span>
-                        <Desk empty={!hired} />
-                      </span>
-                      <span className="station__plate">
-                        <span className="station__name">{hired ? hired.name : 'Open desk'}</span>
-                        <span className="station__role">{hired ? roleItem.plate : 'Hire'}</span>
-                      </span>
-                    </button>
-                  )
-                })}
-              </div>
-              <p className="room__hint">Click a desk to talk. Open desks are for hire.</p>
-            </div>
-            <div className="room__scan" />
-          </div>
+      <div className="office__scene">
+        <OfficeRoom />
+        <div className="office__spots">
+          {SPOTS.map((spot, index) => {
+            if (index === 0) {
+              if (!cmo) {
+                return (
+                  <span key={spot.key} className="spot" style={{ left: `${spot.left}%`, top: `${spot.top}%` }}>
+                    <span className="spot__empty">Your CMO</span>
+                  </span>
+                )
+              }
+              return (
+                <button
+                  key={spot.key}
+                  className="spot spot--cmo"
+                  style={{ left: `${spot.left}%`, top: `${spot.top}%` }}
+                  onClick={() => setDrawer('chat')}
+                  aria-label={`Talk to ${cmo.name}, your CMO`}
+                >
+                  <span className="spot__crown">CMO</span>
+                  <span className="spot__sprite">
+                    <AgentSprite roleSlug={cmo.role} name={cmo.name} size={3} />
+                  </span>
+                  <span className="spot__plate">
+                    {cmo.name}
+                    <Status agent={cmo} />
+                  </span>
+                  <span className="tip">
+                    <b>{cmo.name}</b>
+                    <small>{statusText(cmo)} · click to talk</small>
+                  </span>
+                </button>
+              )
+            }
 
-          <section className="channels panel">
-            <div className="channels__head">
-              <h3>Channels</h3>
+            const agent = specialists[index - 1]
+            if (!agent) {
+              return (
+                <span key={spot.key} className="spot" style={{ left: `${spot.left}%`, top: `${spot.top}%` }}>
+                  <button className="spot__empty" onClick={() => setDrawer('roster')}>
+                    Open desk
+                  </button>
+                </span>
+              )
+            }
+
+            const role = ROLE_MAP[agent.role] ?? null
+            const last = messages.find((message) => message.agentId === agent.id && message.author === 'agent')
+            return (
               <button
-                className="btn btn--sm btn--ghost"
-                onClick={() => {
-                  setMode('channels')
-                  setDoc(null)
-                  setError(null)
-                  setNotice(null)
-                }}
+                key={spot.key}
+                className="spot spot--pod"
+                style={{ left: `${spot.left}%`, top: `${spot.top}%` }}
+                onClick={() => setSelected(agent.id)}
+                aria-label={`Open ${agent.name}'s desk`}
               >
-                {data.channels.length ? 'Manage' : 'Connect'}
+                <span className="spot__sprite">
+                  <AgentSprite roleSlug={agent.role} name={agent.name} size={2} />
+                </span>
+                <span className="spot__plate">
+                  {agent.name}
+                  <Status agent={agent} />
+                </span>
+                <span className="tip">
+                  <b>
+                    {agent.name} · {role?.title ?? 'Specialist'}
+                  </b>
+                  <small>{last ? last.body.replace(/\s+/g, ' ').slice(0, 52) : 'Waiting for a brief'}</small>
+                </span>
               </button>
-            </div>
-            {data.channels.length ? (
-              <ul className="channels__list">
-                {data.channels.map((channel) => (
-                  <li className="chip chip--on" key={channel.provider}>
-                    <i className="dot" aria-hidden="true" />
-                    {CHANNEL_MAP[channel.provider]?.name ?? channel.provider}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="channels__empty">
-                No channels yet. Connect analytics, ads or email and your agents will answer against real
-                numbers.
-              </p>
-            )}
-          </section>
+            )
+          })}
         </div>
 
-        <aside className="rail">
-          {mode === 'channels' ? (
-            <div className="rail__card panel">
-              <div className="agent-head">
-                <div className="agent-head__text">
-                  <h2>Channels</h2>
-                  <p>
-                    {data.channels.length} of {CHANNELS.length} connected
-                  </p>
-                </div>
-                <button className="agent-head__close" onClick={backToDesk} aria-label="Close channels">
-                  ✕
-                </button>
-              </div>
-              <div className="rail__body">
-                {error && <p className="form-error">{error}</p>}
-                {notice && <div className="banner">{notice}</div>}
-                <div className="stack">
-                  {CHANNELS.map((channel) => {
-                    const linked = data.channels.find((item) => item.provider === channel.id)
-                    const editing = connecting === channel.id
+        {flight && (
+          <>
+            <span className="plane plane--a" aria-hidden="true" />
+            <span className="plane plane--b" aria-hidden="true" />
+          </>
+        )}
+      </div>
 
-                    return (
-                      <div
-                        className={linked ? 'provider provider--on' : 'provider'}
-                        key={channel.id}
-                      >
-                        <div className="provider__top">
-                          <div>
-                            <p className="provider__name">{channel.name}</p>
-                            <p className="provider__note">{channel.note}</p>
-                            {linked && (
-                              <span className="provider__account">
-                                <i className="dot" aria-hidden="true" />
-                                {linked.account}
-                              </span>
-                            )}
-                          </div>
-                          <span className="provider__cat">{channel.category}</span>
-                        </div>
+      <form className="bar" onSubmit={onSubmit}>
+        <div className="bar__chips">
+          {CHIPS.map((chip) => (
+            <button key={chip} type="button" className="chip" onClick={() => setInput(chip)}>
+              {chip}
+            </button>
+          ))}
+        </div>
+        <div className="bar__row">
+          <input
+            className="bar__input"
+            value={input}
+            onChange={(event) => setInput(event.target.value)}
+            placeholder="Tell your CMO what to launch next..."
+            aria-label="Message your CMO"
+          />
+          <button className="btn" type="submit" disabled={busy === 'chat' || !input.trim()}>
+            {busy === 'chat' ? 'Sending…' : 'Send'}
+          </button>
+        </div>
+      </form>
 
-                        {linked ? (
-                          <button
-                            className="btn btn--sm btn--ghost"
-                            style={{ marginTop: 12 }}
-                            onClick={() => disconnect(channel.id)}
-                            disabled={busy}
-                          >
-                            Disconnect
-                          </button>
-                        ) : editing ? (
-                          <div className="provider__form">
-                            <input
-                              value={account}
-                              onChange={(event) => setAccount(event.target.value)}
-                              placeholder={channel.placeholder}
-                              aria-label={channel.fieldLabel}
-                            />
-                            <button
-                              className="btn btn--sm btn--mint"
-                              onClick={() => connect(channel.id)}
-                              disabled={busy}
-                            >
-                              Save
-                            </button>
-                          </div>
-                        ) : (
-                          <button
-                            className="btn btn--sm btn--ghost"
-                            style={{ marginTop: 12 }}
-                            onClick={() => {
-                              setConnecting(channel.id)
-                              setAccount('')
-                            }}
-                            disabled={busy}
-                          >
-                            Connect
-                          </button>
-                        )}
-                      </div>
-                    )
-                  })}
-                </div>
-              </div>
+      {error && (
+        <p className="office__error" role="alert">
+          {error}
+        </p>
+      )}
+
+      {drawer && (
+        <aside className="drawer" aria-label={drawer === 'inbox' ? 'Campaign inbox' : drawer === 'chat' ? 'Your CMO' : 'The roster'}>
+          <div className="drawer__head">
+            <div>
+              <p className="eyebrow">
+                {drawer === 'inbox' ? 'Campaign inbox' : drawer === 'chat' ? 'Your CMO' : 'The roster'}
+              </p>
+              <h2>
+                {drawer === 'inbox'
+                  ? `${documents.length} ${documents.length === 1 ? 'deliverable' : 'deliverables'}`
+                  : drawer === 'chat'
+                    ? cmo?.name ?? 'CMO'
+                    : `${agents.length} on the floor`}
+              </h2>
             </div>
-          ) : mode === 'hire' && hiring ? (
-            <div className="rail__card panel">
-              <div className="agent-head">
-                <div className="agent-head__portrait">
-                  <AgentSprite roleSlug={hiring.slug} name={hiring.slug} size={2} dim />
-                </div>
-                <div className="agent-head__text">
-                  <h2>Hire a {hiring.title}</h2>
-                  <p>{hiring.tagline}</p>
-                </div>
-                <button className="agent-head__close" onClick={backToDesk} aria-label="Close">
-                  ✕
-                </button>
-              </div>
-              <div className="rail__body">
-                <div className="hire">
-                  <p>{hiring.blurb}</p>
+            <button className="drawer__close" onClick={() => setDrawer(null)} aria-label="Close">
+              ×
+            </button>
+          </div>
 
-                  <p className="section-label">Focus</p>
-                  <ul className="taglist">
-                    {hiring.focus.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-
-                  <p className="section-label">Playbooks on this desk</p>
-                  <ul className="taglist">
-                    {hiring.playbooks.map((item) => (
-                      <li key={item.id}>{item.title}</li>
-                    ))}
-                  </ul>
-
-                  {error && <p className="form-error">{error}</p>}
-
-                  <button className="btn btn--full" onClick={() => hire(hiring.slug)} disabled={busy}>
-                    {busy ? 'Adding…' : 'Add to the office'}
-                  </button>
-                  <p className="panel-note">
-                    Free to add. The floor holds nine, so it stays readable.
-                  </p>
-                </div>
-              </div>
-            </div>
-          ) : agent && role ? (
-            <div className="rail__card panel">
-              <div className="agent-head">
-                <div className="agent-head__portrait">
-                  <AgentSprite roleSlug={agent.role} name={agent.name} size={2} />
-                </div>
-                <div className="agent-head__text">
-                  <h2>{agent.name}</h2>
-                  <p>{role.title}</p>
-                </div>
-                <button
-                  className="agent-head__close"
-                  onClick={() => {
-                    setMode('channels')
-                    setDoc(null)
-                  }}
-                  aria-label="Open channels"
-                  title="Channels"
-                >
-                  ⌗
-                </button>
-              </div>
-
-              <div className="tabs">
-                {(
-                  [
-                    ['chat', 'Desk'],
-                    ['playbooks', 'Playbooks'],
-                    ['files', 'Files'],
-                  ] as [Tab, string][]
-                ).map(([key, label]) => (
+          {drawer === 'inbox' && (
+            <div className="drawer__body">
+              {documents.length === 0 && (
+                <p className="muted small">
+                  Nothing waiting. Ask your CMO for a playbook and the finished document lands here.
+                </p>
+              )}
+              {documents.map((doc) => {
+                const owner = agents.find((agent) => agent.id === doc.agentId) ?? null
+                return (
                   <button
-                    key={key}
-                    className={tab === key && !doc ? 'tab tab--on' : 'tab'}
-                    onClick={() => {
-                      setTab(key)
-                      setDoc(null)
-                    }}
+                    key={doc.id}
+                    className={preview === doc.id ? 'doc doc--open' : 'doc'}
+                    onClick={() => setPreview(preview === doc.id ? null : doc.id)}
                   >
-                    {label}
+                    <span className="doc__title">{doc.title}</span>
+                    <small>
+                      {owner ? owner.name : 'CMO'} · {new Date(doc.createdAt).toLocaleDateString()}
+                    </small>
                   </button>
-                ))}
-              </div>
-
-              <div className="rail__body" ref={bodyRef}>
-                {error && <p className="form-error">{error}</p>}
-                {notice && <div className="banner">{notice}</div>}
-
-                {doc ? (
-                  <>
-                    <button className="back" onClick={() => setDoc(null)}>
-                      ← Back to {tab === 'files' ? 'files' : 'the desk'}
-                    </button>
-                    <p className="section-label">{doc.title}</p>
-                    <Rich text={doc.body} />
-                  </>
-                ) : tab === 'chat' ? (
-                  <div className="thread">
-                    {thread.length === 0 && (
-                      <p className="channels__empty">
-                        {agent.name} has not said anything yet. Ask a question below.
-                      </p>
-                    )}
-                    {thread.map((message) => (
-                      <div
-                        className={message.author === 'you' ? 'msg msg--you' : 'msg msg--agent'}
-                        key={message.id}
-                      >
-                        <span className="msg__who">
-                          {message.author === 'you' ? 'You' : agent.name}
-                        </span>
-                        {message.author === 'you' ? (
-                          <div className="rich">
-                            <p>{message.body}</p>
-                          </div>
-                        ) : (
-                          <Rich text={message.body} />
-                        )}
-                      </div>
-                    ))}
-
-                    {pending && pending.agentId === agent.id && (
-                      <>
-                        <div className="msg msg--you">
-                          <span className="msg__who">You</span>
-                          <div className="rich">
-                            <p>{pending.text}</p>
-                          </div>
-                        </div>
-                        <div className="msg msg--agent">
-                          <span className="msg__who">{agent.name}</span>
-                          <span className="typing" aria-label="Typing">
-                            <i />
-                            <i />
-                            <i />
-                          </span>
-                        </div>
-                      </>
-                    )}
-                  </div>
-                ) : tab === 'playbooks' ? (
-                  <>
-                    <p className="section-label">Playbooks</p>
-                    <div className="stack">
-                      {role.playbooks.map((playbook) => (
-                        <button
-                          key={playbook.id}
-                          className="pb"
-                          onClick={() => pullPlaybook(playbook.id)}
-                          disabled={busy}
-                        >
-                          <span className="pb__icon" aria-hidden="true" />
-                          <span className="pb__text">
-                            <strong>{playbook.title}</strong>
-                            <span>{playbook.summary}</span>
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                    <p className="panel-note">
-                      Every playbook produces a document with {data.me.company}&apos;s name in it. It lands in
-                      Files.
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <p className="section-label">
-                      Files · {docs.length} {docs.length === 1 ? 'document' : 'documents'}
-                    </p>
-                    {docs.length ? (
-                      <div className="stack">
-                        {docs.map((item) => (
-                          <button key={item.id} className="doc-link" onClick={() => setDoc(item)}>
-                            <strong>{item.title}</strong>
-                            <span>{new Date(item.createdAt).toLocaleDateString('en-US')}</span>
-                          </button>
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="empty">
-                        <p>{agent.name} has not filed anything yet.</p>
-                        <button className="btn btn--sm" onClick={() => setTab('playbooks')}>
-                          Open playbooks
-                        </button>
-                      </div>
-                    )}
-                  </>
-                )}
-              </div>
-
-              {tab === 'chat' && !doc && (
-                <div className="rail__foot">
-                  <div className="composer">
-                    <textarea
-                      value={draft}
-                      onChange={(event) => setDraft(event.target.value)}
-                      onKeyDown={(event) => {
-                        if (event.key === 'Enter' && !event.shiftKey) {
-                          event.preventDefault()
-                          void send()
-                        }
+                )
+              })}
+              {document && (
+                <div className="drawer__paper">
+                  <div className="drawer__paper-head">
+                    <b>{document.title}</b>
+                    <button
+                      className="link"
+                      onClick={() => {
+                        setDrawer('chat')
+                        setInput(`Revise ${document.title}.`)
                       }}
-                      placeholder={`Ask ${agent.name} anything…`}
-                      rows={2}
-                      maxLength={2000}
-                      aria-label={`Message ${agent.name}`}
-                    />
-                    <button className="btn btn--sm" onClick={() => void send()} disabled={busy || !draft.trim()}>
-                      Send
+                    >
+                      Ask CMO to revise
                     </button>
                   </div>
+                  <pre className="drawer__doc">{document.body}</pre>
                 </div>
               )}
             </div>
-          ) : (
-            <div className="rail__card panel">
-              <div className="agent-head">
-                <div className="agent-head__text">
-                  <h2>No desk selected</h2>
-                  <p>Pick an agent on the floor</p>
-                </div>
+          )}
+
+          {drawer === 'chat' && cmo && (
+            <div className="drawer__chat">
+              <div className="drawer__thread">
+                {cmoMessages.length === 0 && <p className="muted small">Say what you want to launch.</p>}
+                {cmoMessages.map((message) => (
+                  <div key={message.id} className={message.author === 'you' ? 'msg msg--you' : 'msg'}>
+                    <span className="msg__who">{message.author === 'you' ? 'You' : cmo.name}</span>
+                    <p className="msg__body">{message.body}</p>
+                  </div>
+                ))}
               </div>
-              <div className="rail__body">
-                <div className="empty">
-                  <p>Click any agent at a desk to talk to them.</p>
-                </div>
+              <div className="drawer__playbooks">
+                {ROLE_MAP.cmo?.playbooks.map((playbook) => (
+                  <button
+                    key={playbook.id}
+                    className="chip chip--playbook"
+                    onClick={() => runPlaybook(cmo.id, playbook.id)}
+                    disabled={busy === `playbook-${playbook.id}`}
+                  >
+                    {busy === `playbook-${playbook.id}` ? 'Pulling…' : playbook.title}
+                  </button>
+                ))}
               </div>
+              <form className="drawer__compose" onSubmit={onSubmit}>
+                <input
+                  className="bar__input"
+                  value={input}
+                  onChange={(event) => setInput(event.target.value)}
+                  placeholder="Message your CMO..."
+                  aria-label="Message your CMO"
+                />
+                <button className="btn" type="submit" disabled={busy === 'chat' || !input.trim()}>
+                  Send
+                </button>
+              </form>
+            </div>
+          )}
+
+          {drawer === 'roster' && (
+            <div className="drawer__body">
+              <h3 className="drawer__label">On the floor</h3>
+              {agents.map((agent) => {
+                const role = ROLE_MAP[agent.role] ?? null
+                return (
+                  <button
+                    key={agent.id}
+                    className="row"
+                    onClick={() => {
+                      if (agent.role === 'cmo') setDrawer('chat')
+                      else setSelected(agent.id)
+                    }}
+                  >
+                    <AgentSprite roleSlug={agent.role} name={agent.name} size={1} />
+                    <span className="row__text">
+                      <b>{agent.name}</b>
+                      <small>{role?.title ?? agent.role}</small>
+                    </span>
+                    <Status agent={agent} />
+                  </button>
+                )
+              })}
+
+              <h3 className="drawer__label">Hire</h3>
+              {ROLES.filter((role) => !agents.some((agent) => agent.role === role.slug)).map((role) => (
+                <div className="row row--hire" key={role.slug}>
+                  <AgentSprite roleSlug={role.slug} name={role.slug} size={1} />
+                  <span className="row__text">
+                    <b>{role.title}</b>
+                    <small>{role.plate}</small>
+                  </span>
+                  <button
+                    className="mini"
+                    onClick={() => hire(role.slug)}
+                    disabled={busy === `hire-${role.slug}`}
+                  >
+                    {busy === `hire-${role.slug}` ? 'Adding…' : 'Hire'}
+                  </button>
+                </div>
+              ))}
+
+              <h3 className="drawer__label">Channels</h3>
+              {CHANNELS.map((channel) => {
+                const live = channels.find((item) => item.provider === channel.id)
+                return (
+                  <div className="row row--channel" key={channel.id}>
+                    <span className="row__text">
+                      <b>{channel.name}</b>
+                      <small>{live ? live.account : channel.note}</small>
+                    </span>
+                    {live ? (
+                      <button
+                        className="mini mini--ghost"
+                        onClick={() => disconnect(channel)}
+                        disabled={busy === `channel-${channel.id}`}
+                      >
+                        Remove
+                      </button>
+                    ) : (
+                      <button
+                        className="mini"
+                        onClick={() => connect(channel)}
+                        disabled={busy === `channel-${channel.id}`}
+                      >
+                        {busy === `channel-${channel.id}` ? 'Linking…' : 'Connect'}
+                      </button>
+                    )}
+                  </div>
+                )
+              })}
+
+              <h3 className="drawer__label">Account</h3>
+              <p className="small muted">{data.me.email}</p>
+              <button className="mini mini--ghost" onClick={signOut}>
+                Sign out
+              </button>
             </div>
           )}
         </aside>
-      </div>
+      )}
+
+      {desk && (
+        <div className="modal" role="dialog" aria-modal="true" aria-label={`${desk.name}'s desk`}>
+          <div className="modal__card">
+            <div className="modal__head">
+              <AgentSprite roleSlug={desk.role} name={desk.name} size={2} />
+              <div>
+                <h2>{desk.name}</h2>
+                <p className="small muted">{ROLE_MAP[desk.role]?.title ?? desk.role} · {statusText(desk)}</p>
+              </div>
+              <button className="drawer__close" onClick={() => setSelected(null)} aria-label="Close">
+                ×
+              </button>
+            </div>
+
+            <h3 className="drawer__label">Live output</h3>
+            <div className="modal__stream">
+              {deskMessages.length === 0 && <p className="muted small">No output yet.</p>}
+              {deskMessages.slice(-6).map((message) => (
+                <div key={message.id} className={message.author === 'you' ? 'msg msg--you' : 'msg'}>
+                  <span className="msg__who">{message.author === 'you' ? 'You' : desk.name}</span>
+                  <p className="msg__body">{message.body}</p>
+                </div>
+              ))}
+            </div>
+
+            <h3 className="drawer__label">Handoff log</h3>
+            <p className="small muted">
+              {deskMessages.some((message) => message.author === 'you')
+                ? 'Assigned by the CMO, with your note.'
+                : 'No brief from the CMO yet.'}
+            </p>
+
+            <div className="modal__controls">
+              {desk.approved ? (
+                <button className="btn btn--ghost" onClick={() => setFlag('approve', desk, false)}>
+                  Withdraw approval
+                </button>
+              ) : (
+                <button className="btn" onClick={() => setFlag('approve', desk, true)} disabled={busy === `approve-${desk.id}`}>
+                  Approve
+                </button>
+              )}
+              <button className="btn btn--ghost" onClick={() => askRevision(desk)}>
+                Ask CMO to revise
+              </button>
+              <button
+                className="btn btn--ghost"
+                onClick={() => setFlag('pause', desk, !desk.paused)}
+                disabled={busy === `pause-${desk.id}`}
+              >
+                {desk.paused ? 'Resume' : 'Pause'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

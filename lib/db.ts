@@ -31,6 +31,8 @@ const SCHEMA_STATEMENTS = [
     user_id uuid not null references users(id) on delete cascade,
     role text not null,
     name text not null,
+    approved boolean not null default false,
+    paused boolean not null default false,
     hired_at timestamptz not null default now(),
     unique (user_id, role)
   )`,

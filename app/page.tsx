@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { AgentSprite } from '@/components/AgentSprite'
-import { Diorama } from '@/components/Diorama'
+import { OfficeRoom } from '@/components/OfficeRoom'
 import { currentUser } from '@/lib/auth'
 import { CHANNELS } from '@/lib/channels'
 import { ROLES } from '@/lib/roles'
@@ -97,7 +97,7 @@ export default async function Home() {
           <div className="hero-art">
             <div className="hero-art__tag">Preview</div>
             <div className="diorama">
-              <Diorama />
+              <OfficeRoom />
               <p className="room__hint">Your first floor, on day one</p>
             </div>
           </div>
