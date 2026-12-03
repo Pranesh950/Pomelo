@@ -28,7 +28,7 @@ export function AgentRoll() {
                 <span className="landing__agent-name">{role.title}</span>
               </span>
               <span className="landing__agent-back" aria-hidden={!flipped}>
-                <span className="landing__agent-role">{role.tagline}</span>
+                <span className="landing__agent-role">{role.title}</span>
                 <span className="landing__agent-blurb">{role.blurb}</span>
               </span>
             </span>
