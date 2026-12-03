@@ -12,7 +12,7 @@ import { ROLES, ROLE_MAP } from '@/lib/roles'
 import type { AgentData, DocData, MessageData, OfficeData } from '@/lib/types'
 
 type Result = { ok: boolean; error?: string } & Record<string, unknown>
-type Panel = 'chat' | 'team' | 'inbox' | 'settings' | null
+type Panel = 'chat' | 'team' | 'settings' | null
 type Handoff = { agentId: string; role: string; message: string; doc?: DocData }
 
 async function call(payload: Record<string, unknown>): Promise<Result> {
@@ -226,7 +226,7 @@ export function Office({ data }: { data: OfficeData }) {
     if (doc) {
       setDocuments((prev) => [doc, ...prev.filter((item) => item.id !== doc.id)])
       setPreview(doc.id)
-      setPanel('inbox')
+      setPanel('chat')
     }
   }
 
@@ -362,12 +362,9 @@ export function Office({ data }: { data: OfficeData }) {
       ? cmo?.name ?? 'Your CMO'
       : panel === 'team'
         ? `${agents.length} on the floor`
-        : panel === 'inbox'
-          ? `${documents.length} ${documents.length === 1 ? 'deliverable' : 'deliverables'}`
-          : 'Customise the office'
+        : 'Customise the office'
 
-  const eyebrow =
-    panel === 'chat' ? 'Your CMO' : panel === 'team' ? 'The roster' : panel === 'inbox' ? 'Campaign inbox' : 'Office settings'
+  const eyebrow = panel === 'chat' ? 'Your CMO' : panel === 'team' ? 'The roster' : 'Office settings'
 
   return (
     <div className="hq">
@@ -431,16 +428,6 @@ export function Office({ data }: { data: OfficeData }) {
       </div>
 
       <header className="hq__bar">
-        <button className="hq__brand" onClick={() => togglePanel('team')} aria-label="Open the roster">
-          <span className="hq__mark" aria-hidden="true">
-            <i /> <i /> <i /> <i />
-          </span>
-          <span className="hq__title">
-            POLEMA
-            <small>{data.me.company} HQ</small>
-          </span>
-        </button>
-
         <div className="hq__bar-actions">
           <span className="hq__live">
             <b aria-hidden="true" /> {online} online
@@ -450,12 +437,6 @@ export function Office({ data }: { data: OfficeData }) {
             onClick={() => togglePanel('team')}
           >
             Team <span>{agents.length}</span>
-          </button>
-          <button
-            className={panel === 'inbox' ? 'hq__pill hq__pill--on' : 'hq__pill'}
-            onClick={() => togglePanel('inbox')}
-          >
-            Inbox <span>{documents.length}</span>
           </button>
           <button
             className={panel === 'settings' ? 'hq__icon hq__icon--on' : 'hq__icon'}
@@ -517,6 +498,20 @@ export function Office({ data }: { data: OfficeData }) {
                   <p className="hq__typing" aria-live="polite">
                     <i /> <i /> <i /> {cmo.name} is writing
                   </p>
+                )}
+
+                {document && (
+                  <article className="hq__paper hq__paper--chat">
+                    <div className="hq__paper-head">
+                      <b>{document.title}</b>
+                      <button className="hq__close" onClick={() => setPreview(null)} aria-label="Close deliverable">
+                        ×
+                      </button>
+                    </div>
+                    <div className="hq__paper-body">
+                      <Rich text={document.body} />
+                    </div>
+                  </article>
                 )}
               </div>
 
@@ -653,51 +648,6 @@ export function Office({ data }: { data: OfficeData }) {
             </div>
           )}
 
-          {panel === 'inbox' && (
-            <div className="hq__panel-body">
-              {documents.length === 0 && (
-                <p className="hq__muted">
-                  Nothing waiting. Ask your CMO for a playbook and the finished document lands here.
-                </p>
-              )}
-              {documents.map((doc) => {
-                const owner = agents.find((agent) => agent.id === doc.agentId) ?? null
-                return (
-                  <button
-                    key={doc.id}
-                    className={preview === doc.id ? 'hq__doc hq__doc--on' : 'hq__doc'}
-                    onClick={() => setPreview(preview === doc.id ? null : doc.id)}
-                  >
-                    <b>{doc.title}</b>
-                    <small>
-                      {owner?.name ?? 'Your CMO'} · {new Date(doc.createdAt).toLocaleDateString()} · {doc.kind}
-                    </small>
-                  </button>
-                )
-              })}
-
-              {document && (
-                <div className="hq__paper">
-                  <div className="hq__paper-head">
-                    <b>{document.title}</b>
-                    <button
-                      className="hq__link-button"
-                      onClick={() => {
-                        setPanel('chat')
-                        setInput(`Revise ${document.title}.`)
-                      }}
-                    >
-                      Ask CMO
-                    </button>
-                  </div>
-                  <div className="hq__paper-body">
-                    <Rich text={document.body} />
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
           {panel === 'settings' && (
             <div className="hq__panel-body">
               <p className="hq__muted">
@@ -792,19 +742,14 @@ export function Office({ data }: { data: OfficeData }) {
 
           <div className="hq__profile-body">
             {profileDoc && (
-              <p className="hq__profile-doc">
-                Latest: <b>{profileDoc.title}</b>
-                <button
-                  className="hq__link-button"
-                  onClick={() => {
-                    setPreview(profileDoc.id)
-                    setPanel('inbox')
-                    setProfileId(null)
-                  }}
-                >
-                  Open
-                </button>
-              </p>
+              <details className="hq__profile-doc">
+                <summary>
+                  Latest deliverable: <b>{profileDoc.title}</b>
+                </summary>
+                <div className="hq__profile-paper">
+                  <Rich text={profileDoc.body} />
+                </div>
+              </details>
             )}
             {profileMessages.length > 0 ? (
               <Rich text={profileMessages[profileMessages.length - 1].body} />

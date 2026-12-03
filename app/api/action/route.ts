@@ -182,7 +182,7 @@ export async function POST(request: Request) {
               insert into messages (agent_id, author, body)
               values (${String(specialist.id)}, 'agent', ${note})
             `
-            body += `\n\n_${String(agent.name)} is calling ${String(specialist.name)} in — the ${playbook.title.toLowerCase()} is in your inbox._`
+            body += `\n\n_${String(agent.name)} is calling ${String(specialist.name)} in — the ${playbook.title.toLowerCase()} is ready on their desk._`
             delegate = {
               agentId: String(specialist.id),
               role: needed,
