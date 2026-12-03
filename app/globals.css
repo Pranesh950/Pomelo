@@ -423,6 +423,89 @@ svg {
   position: relative;
 }
 
+.diorama {
+  padding: 16px 16px 10px;
+  border: 3px solid var(--line-2);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.diorama__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+@keyframes dio-cursor {
+  0%,
+  49.9% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes dio-steam {
+  0% {
+    opacity: 0.9;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translateY(-2px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes dio-bubble-a {
+  0%,
+  49.9% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes dio-bubble-b {
+  0%,
+  74.9% {
+    opacity: 0;
+  }
+  75%,
+  100% {
+    opacity: 1;
+  }
+}
+
+.dio-cursor {
+  animation: dio-cursor 1.6s linear infinite;
+}
+
+.dio-steam {
+  animation: dio-steam 4s linear infinite;
+}
+
+.dio-steam--b {
+  animation-delay: 1s;
+}
+
+.dio-bubble--a {
+  animation: dio-bubble-a 4s linear infinite;
+}
+
+.dio-bubble--b {
+  animation: dio-bubble-b 4s linear infinite;
+}
+
 .hero-art__tag {
   position: absolute;
   top: -14px;

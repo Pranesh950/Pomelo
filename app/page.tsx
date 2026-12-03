@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { AgentSprite } from '@/components/AgentSprite'
-import { Desk, LockBadge } from '@/components/Desk'
-import { RoomWall } from '@/components/RoomWall'
+import { Diorama } from '@/components/Diorama'
 import { currentUser } from '@/lib/auth'
 import { CHANNELS } from '@/lib/channels'
 import { ROLES } from '@/lib/roles'
@@ -19,15 +18,6 @@ const STEPS = [
     title: 'Connect your channels',
     body: 'Analytics, ads, email, CRM. Connected channels appear in the agent’s answers and unlock the playbooks that need real numbers.',
   },
-]
-
-const PREVIEW = [
-  { role: 'cmo', name: 'Mona' },
-  { role: 'content', name: '' },
-  { role: 'seo', name: '' },
-  { role: 'paid', name: '' },
-  { role: 'email', name: '' },
-  { role: 'brand', name: '' },
 ]
 
 export const dynamic = 'force-dynamic'
@@ -106,41 +96,9 @@ export default async function Home() {
 
           <div className="hero-art">
             <div className="hero-art__tag">Preview</div>
-            <div className="room">
-              <div className="room__wall">
-                <RoomWall />
-              </div>
-              <div className="room__floor">
-                <div className="desks">
-                  {PREVIEW.map((station) => {
-                    const role = ROLES.find((r) => r.slug === station.role)!
-                    const hired = Boolean(station.name)
-                    return (
-                      <div
-                        key={station.role}
-                        className={hired ? 'station station--active' : 'station station--locked'}
-                      >
-                        <span className="station__art">
-                          <span className="station__sprite">
-                            {hired ? (
-                              <AgentSprite roleSlug={station.role} name={station.name} size={3} />
-                            ) : (
-                              <LockBadge />
-                            )}
-                          </span>
-                          <Desk empty={!hired} />
-                        </span>
-                        <span className="station__plate">
-                          <span className="station__name">{hired ? station.name : 'Open desk'}</span>
-                          <span className="station__role">{hired ? role.plate : 'Hire'}</span>
-                        </span>
-                      </div>
-                    )
-                  })}
-                </div>
-                <p className="room__hint">Your first floor, on day one</p>
-              </div>
-              <div className="room__scan" />
+            <div className="diorama">
+              <Diorama />
+              <p className="room__hint">Your first floor, on day one</p>
             </div>
           </div>
         </section>
