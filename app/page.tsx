@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { AgentSprite } from '@/components/AgentSprite'
-import { OfficeRoom } from '@/components/OfficeRoom'
+import { PixelOffice } from '@/components/PixelOffice'
 import { currentUser } from '@/lib/auth'
 import { CHANNELS } from '@/lib/channels'
 import { ROLES } from '@/lib/roles'
@@ -97,7 +97,7 @@ export default async function Home() {
           <div className="hero-art">
             <div className="hero-art__tag">Preview</div>
             <div className="diorama">
-              <OfficeRoom />
+              <PixelOffice agents={[{}, {}, {}, {}]} />
               <p className="room__hint">Your first floor, on day one</p>
             </div>
           </div>
@@ -180,7 +180,12 @@ export default async function Home() {
       </main>
 
       <footer className="footer">
-        <span>POLEMA © {new Date().getFullYear()}</span>
+        <span>
+          POLEMA © {new Date().getFullYear()} ·{' '}
+          <a href="https://github.com/pixel-agents-hq/pixel-agents" rel="noreferrer" target="_blank">
+            Office art: Pixel Agents (MIT)
+          </a>
+        </span>
         <span>
           {me ? (
             <Link href="/office">Office</Link>

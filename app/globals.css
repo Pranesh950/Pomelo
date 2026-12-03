@@ -1747,22 +1747,22 @@ svg {
 
 .office__scene {
   position: relative;
-  width: min(1160px, calc((100vh - 210px) * 1.3333));
+  width: min(1160px, calc((100vh - 220px) * 1.6154));
   margin: 0 auto;
 }
 
-.office-room {
+.pixel-office {
   display: block;
   width: 100%;
   height: auto;
   image-rendering: pixelated;
   background: #ffffff;
-  border-radius: 18px;
-  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.09), 0 0 0 1px #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.1), 0 0 0 1px #e2e8f0;
 }
 
-.diorama .office-room {
-  border-radius: 12px;
+.diorama .pixel-office {
+  border-radius: 10px;
   box-shadow: none;
 }
 

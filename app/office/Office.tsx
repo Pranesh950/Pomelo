@@ -3,7 +3,7 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { AgentSprite } from '@/components/AgentSprite'
-import { OfficeRoom, SPOTS } from '@/components/OfficeRoom'
+import { PixelOffice, SPOTS } from '@/components/PixelOffice'
 import { CHANNELS, type Channel } from '@/lib/channels'
 import { ROLES, ROLE_MAP } from '@/lib/roles'
 import type { AgentData, DocData, MessageData, OfficeData } from '@/lib/types'
@@ -303,7 +303,7 @@ export function Office({ data }: { data: OfficeData }) {
       </button>
 
       <div className="office__scene">
-        <OfficeRoom />
+        <PixelOffice agents={agents} />
         <div className="office__spots">
           {SPOTS.map((spot, index) => {
             if (index === 0) {
@@ -323,9 +323,6 @@ export function Office({ data }: { data: OfficeData }) {
                   aria-label={`Talk to ${cmo.name}, your CMO`}
                 >
                   <span className="spot__crown">CMO</span>
-                  <span className="spot__sprite">
-                    <AgentSprite roleSlug={cmo.role} name={cmo.name} size={3} />
-                  </span>
                   <span className="spot__plate">
                     {cmo.name}
                     <Status agent={cmo} />
@@ -359,9 +356,6 @@ export function Office({ data }: { data: OfficeData }) {
                 onClick={() => setSelected(agent.id)}
                 aria-label={`Open ${agent.name}'s desk`}
               >
-                <span className="spot__sprite">
-                  <AgentSprite roleSlug={agent.role} name={agent.name} size={2} />
-                </span>
                 <span className="spot__plate">
                   {agent.name}
                   <Status agent={agent} />
