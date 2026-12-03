@@ -337,6 +337,44 @@ export function normalise(text: string): string {
   return ` ${text.toLowerCase().replace(/[^a-z0-9@$'. ]/g, ' ').replace(/\s+/g, ' ').trim()} `
 }
 
+/** Clear specialist asks, checked before the general topic scoring. */
+const ROLE_HINTS: Array<[RegExp, string]> = [
+  [/\b(tweets?|twitter|linkedin|instagram|tiktok|social|hooks?)\b/, 'social'],
+  [/\b(seo|keywords?|rankings?|serp|backlinks?|search console)\b/, 'seo'],
+  [/\b(ads?|paid|cac|roas|cpm|cpc|meta ads|google ads)\b/, 'paid'],
+  [/\b(emails?|newsletter|subject lines?|lifecycle|welcome flow|winback)\b/, 'email'],
+  [/\b(blog|articles?|editorial|content calendar|pillar)\b/, 'content'],
+  [/\b(brand|logo|palette|typeface|visual identity)\b/, 'brand'],
+  [/\b(analytics|dashboards?|tracking|attribution)\b/, 'analytics'],
+  [/\b(copy|headlines?|cta|tagline|rewrite)\b/, 'copy'],
+]
+
+/**
+ * The specialist a CMO request should hand off to, if any. Used to animate a call
+ * and a walk-in, and to produce that desk's first playbook.
+ */
+export function suggestedRole(message: string): string | null {
+  const haystack = normalise(message)
+
+  for (const [pattern, roleSlug] of ROLE_HINTS) {
+    if (pattern.test(haystack)) return roleSlug
+  }
+
+  let best: { role: string; score: number } | null = null
+  for (const entry of ENTRIES) {
+    for (const roleSlug of entry.roles) {
+      if (roleSlug === '*' || roleSlug === 'cmo') continue
+      let score = 0
+      for (const topic of entry.topics) {
+        if (haystack.includes(` ${topic.toLowerCase()}`)) score += 3 + topic.split(' ').length
+      }
+      if (score >= 6 && (!best || score > best.score)) best = { role: roleSlug, score }
+    }
+  }
+
+  return best?.role ?? null
+}
+
 type ReplyInput = {
   roleSlug: string
   message: string

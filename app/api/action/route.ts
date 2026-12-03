@@ -3,7 +3,7 @@ import { createSession, currentUser, destroySession, hashPassword, verifyPasswor
 import { CHANNEL_MAP } from '@/lib/channels'
 import { db, ensureSchema, hasDb } from '@/lib/db'
 import { DECOR_IDS } from '@/lib/decor'
-import { intro, reply } from '@/lib/knowledge'
+import { intro, reply, suggestedRole } from '@/lib/knowledge'
 import { buildPlaybook } from '@/lib/playbooks'
 import { pickName, ROLE_MAP } from '@/lib/roles'
 
@@ -147,17 +147,65 @@ export async function POST(request: Request) {
       if (!agent) return bad('That desk is empty.', 404)
 
       const channels = await sql`select provider from channels where user_id = ${me.id}`
-      const body = reply({
+      let body = reply({
         roleSlug: String(agent.role),
         message,
         company: me.company,
         channels: channels.map((row) => String(row.provider)),
       })
+      let delegate: Record<string, unknown> | null = null
+
+      const needed = String(agent.role) === 'cmo' ? suggestedRole(message) : null
+      if (needed) {
+        const role = ROLE_MAP[needed]
+        const playbook = role?.playbooks[0]
+        const specialists = await sql`
+          select id, name from agents
+          where user_id = ${me.id} and role = ${needed}
+          limit 1
+        `
+        const specialist = specialists[0]
+
+        if (specialist && role && playbook) {
+          const built = buildPlaybook(playbook.id, {
+            company: me.company,
+            agentName: String(specialist.name),
+          })
+          if (built) {
+            const note = `${String(specialist.name)} picked up the brief from ${String(agent.name)} and pulled the ${playbook.title.toLowerCase()}.`
+            const inserted = await sql`
+              insert into documents (user_id, agent_id, title, kind, body)
+              values (${me.id}, ${String(specialist.id)}, ${playbook.title}, ${playbook.id}, ${built.body})
+              returning id, created_at
+            `
+            await sql`
+              insert into messages (agent_id, author, body)
+              values (${String(specialist.id)}, 'agent', ${note})
+            `
+            body += `\n\n_${String(agent.name)} is calling ${String(specialist.name)} in — the ${playbook.title.toLowerCase()} is in your inbox._`
+            delegate = {
+              agentId: String(specialist.id),
+              role: needed,
+              message: note,
+              doc: {
+                id: String(inserted[0].id),
+                agentId: String(specialist.id),
+                title: playbook.title,
+                kind: playbook.id,
+                body: built.body,
+                createdAt: new Date(String(inserted[0].created_at)).toISOString(),
+              },
+            }
+          }
+        } else if (role) {
+          body += `\n\n_This one needs a ${role.title}. Hire that desk and I will hand it over._`
+        }
+      }
 
       await sql`insert into messages (agent_id, author, body) values (${String(agent.id)}, 'you', ${message})`
       await sql`insert into messages (agent_id, author, body) values (${String(agent.id)}, 'agent', ${body})`
 
-      return ok({ body })
+      return ok({ body, delegate })
     }
 
     case 'approve': {

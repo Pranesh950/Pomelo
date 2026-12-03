@@ -9,20 +9,20 @@ import { decorPieces } from '@/lib/decor'
  * their wardrobe sheets. Polema's marketing agents sit at the nine desks.
  */
 
-export const OFFICE_W = 25 * 16
-export const OFFICE_H = 14 * 16
+export const OFFICE_W = 27 * 16
+export const OFFICE_H = 15 * 16
 
 /** Labels sit just above each character's head, in percent of the room. */
 export const SPOTS = [
-  { key: 'cmo', left: 18, top: 34.821 },
-  { key: 'bench-0', left: 38, top: 34.821 },
-  { key: 'bench-1', left: 58, top: 34.821 },
-  { key: 'bench-2', left: 78, top: 34.821 },
-  { key: 'bench-3', left: 18, top: 63.393 },
-  { key: 'bench-4', left: 34, top: 63.393 },
-  { key: 'bench-5', left: 50, top: 63.393 },
-  { key: 'bench-6', left: 66, top: 63.393 },
-  { key: 'bench-7', left: 82, top: 63.393 },
+  { key: 'cmo', left: 50, top: 65.833 },
+  { key: 'bench-0', left: 16.667, top: 39.167 },
+  { key: 'bench-1', left: 38.889, top: 39.167 },
+  { key: 'bench-2', left: 61.111, top: 39.167 },
+  { key: 'bench-3', left: 83.333, top: 39.167 },
+  { key: 'bench-4', left: 16.667, top: 12.5 },
+  { key: 'bench-5', left: 38.889, top: 12.5 },
+  { key: 'bench-6', left: 61.111, top: 12.5 },
+  { key: 'bench-7', left: 83.333, top: 12.5 },
 ]
 
 const BASE = '/pixel-agents'
@@ -33,8 +33,19 @@ const CHAR_COUNT = 9
 const SITTING_OFFSET = 6
 const IDLE_FRAME = 7
 const TYPE_FRAMES = [3, 4]
+const PHONE_FRAMES = [5, 6]
+const WALK_ROW_SIDE = 64
+const WALK_ROW_BACK = 32
+const WALK_FRAMES = [0, 1, 2, 3]
 const TILE_VOID = 255
 const TILE_WALL = 0
+
+/** The door the CMO calls people in through, on the front wall. */
+const DOOR_X = 6 * TILE
+const DOOR_W = 28
+const WALK_START = { x: DOOR_X + DOOR_W / 2, y: 206 }
+export const CALL_MS = 1400
+export const WALK_MS = 2400
 
 type Color = { h: number; s: number; b: number; c: number }
 type CatalogEntry = {
@@ -80,7 +91,20 @@ type Scene = {
   images: Map<string, HTMLImageElement>
 }
 
-type AgentLike = { paused?: boolean; approved?: boolean; sprite?: number | null }
+type AgentLike = {
+  id?: string
+  role?: string
+  paused?: boolean
+  approved?: boolean
+  sprite?: number | null
+}
+
+type Anim = {
+  phase: 'call' | 'walk'
+  callerIndex: number
+  walkerIndex: number
+  t: number
+} | null
 
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -264,12 +288,45 @@ function isWallAt(layout: Layout, col: number, row: number): boolean {
   return layout.tiles[row * layout.cols + col] === TILE_WALL
 }
 
+function walkPoint(
+  seat: { col: number; row: number },
+  t: number,
+): { x: number; y: number; facing: 'up' | 'left' | 'right' } {
+  const seatX = Math.round((seat.col + 0.5) * TILE)
+  const seatY = Math.round((seat.row + 0.5) * TILE + SITTING_OFFSET)
+  const corridorY = Math.min(WALK_START.y, (seat.row + 1) * TILE + 14)
+
+  const up = Math.abs(WALK_START.y - corridorY)
+  const across = Math.abs(seatX - WALK_START.x)
+  const down = Math.abs(corridorY - seatY)
+  const total = up + across + down || 1
+  let distance = t * total
+
+  if (distance < up) {
+    return { x: WALK_START.x, y: WALK_START.y - distance, facing: 'up' }
+  }
+  distance -= up
+
+  if (distance < across) {
+    const dir = seatX >= WALK_START.x ? 1 : -1
+    return {
+      x: WALK_START.x + dir * distance,
+      y: corridorY,
+      facing: dir > 0 ? 'right' : 'left',
+    }
+  }
+  distance -= across
+
+  return { x: seatX, y: corridorY - distance, facing: 'up' }
+}
+
 function drawScene(
   ctx: CanvasRenderingContext2D,
   scene: Scene,
   agents: AgentLike[],
   typingFrame: number,
   decor: string[],
+  anim: Anim,
 ): void {
   const { layout } = scene
   ctx.clearRect(0, 0, OFFICE_W, OFFICE_H)
@@ -299,6 +356,19 @@ function drawScene(
     }
   }
 
+  // A door on the front wall, set into the skirting.
+  ctx.fillStyle = '#4e3323'
+  ctx.fillRect(DOOR_X - 2, 205, DOOR_W + 4, 35)
+  ctx.fillStyle = '#b6865d'
+  ctx.fillRect(DOOR_X - 2, 205, DOOR_W + 4, 3)
+  ctx.fillStyle = '#8a5f3f'
+  ctx.fillRect(DOOR_X, 208, DOOR_W, 32)
+  ctx.fillStyle = '#734d33'
+  ctx.fillRect(DOOR_X + 3, 212, DOOR_W - 6, 10)
+  ctx.fillRect(DOOR_X + 3, 226, DOOR_W - 6, 11)
+  ctx.fillStyle = '#ffd98a'
+  ctx.fillRect(DOOR_X + DOOR_W - 8, 226, 3, 3)
+
   const drawables: Array<{ z: number; draw: () => void }> = scene.furniture.map((piece) => ({
     z: piece.z,
     draw: () => {
@@ -326,9 +396,12 @@ function drawScene(
   scene.seats.forEach((seat, index) => {
     const agent = agents[index]
     if (!agent) return
+    if (anim?.phase === 'walk' && anim.walkerIndex === index) return
+
     const sheet = scene.characters[(agent.sprite ?? index) % scene.characters.length]
     const resting = agent.paused || agent.approved
-    const frame = resting ? IDLE_FRAME : TYPE_FRAMES[typingFrame]
+    const onPhone = anim?.phase === 'call' && anim.callerIndex === index
+    const frame = onPhone ? PHONE_FRAMES[typingFrame] : resting ? IDLE_FRAME : TYPE_FRAMES[typingFrame]
     const x = Math.round((seat.col + 0.5) * TILE - FRAME_W / 2)
     const y = Math.round((seat.row + 0.5) * TILE + SITTING_OFFSET - FRAME_H)
     const z = (seat.row + 1) * TILE + 0.5
@@ -338,6 +411,33 @@ function drawScene(
     })
   })
 
+  if (anim?.phase === 'walk') {
+    const seat = scene.seats[anim.walkerIndex]
+    const agent = agents[anim.walkerIndex]
+    if (seat && agent) {
+      const sheet = scene.characters[(agent.sprite ?? anim.walkerIndex) % scene.characters.length]
+      const point = walkPoint(seat, anim.t)
+      const frame = WALK_FRAMES[Math.floor(anim.t * 14) % WALK_FRAMES.length]
+      const row = point.facing === 'up' ? WALK_ROW_BACK : WALK_ROW_SIDE
+      const left = Math.round(point.x - FRAME_W / 2)
+      const top = Math.round(point.y - FRAME_H)
+      drawables.push({
+        z: point.y + 0.5,
+        draw: () => {
+          if (point.facing === 'left') {
+            ctx.save()
+            ctx.translate(left + FRAME_W, top)
+            ctx.scale(-1, 1)
+            ctx.drawImage(sheet, frame * FRAME_W, row, FRAME_W, FRAME_H, 0, 0, FRAME_W, FRAME_H)
+            ctx.restore()
+          } else {
+            ctx.drawImage(sheet, frame * FRAME_W, row, FRAME_W, FRAME_H, left, top, FRAME_W, FRAME_H)
+          }
+        },
+      })
+    }
+  }
+
   drawables.sort((a, b) => a.z - b.z)
   for (const drawable of drawables) drawable.draw()
 }
@@ -346,12 +446,17 @@ export function PixelOffice({
   agents = [],
   animate = true,
   decor = [],
+  delegate = null,
 }: {
   agents?: AgentLike[]
   animate?: boolean
   decor?: string[]
+  delegate?: { agentId: string; nonce: number } | null
 }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
+  const animRef = useRef<Anim>(null)
+  const sceneRef = useRef<Scene | null>(null)
+  const paintRef = useRef<() => void>(() => {})
   const agentsKey = agents
     .map((agent) => (agent.paused ? 'p' : agent.approved ? 'a' : 'w') + (agent.sprite ?? ''))
     .join('')
@@ -373,10 +478,13 @@ export function PixelOffice({
     loadScene()
       .then((scene) => {
         if (cancelled) return
+        sceneRef.current = scene
         const paint = () => {
+          if (animRef.current) return
           ctx.imageSmoothingEnabled = false
-          drawScene(ctx, scene, agents, still ? 0 : typingFrame, decor)
+          drawScene(ctx, scene, agents, still ? 0 : typingFrame, decor, null)
         }
+        paintRef.current = paint
         paint()
         if (still || !animate) return
         timer = window.setInterval(() => {
@@ -390,10 +498,65 @@ export function PixelOffice({
 
     return () => {
       cancelled = true
+      animRef.current = null
       if (timer) window.clearInterval(timer)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [agentsKey, decorKey, animate])
+
+  // A CMO call: the phone for a moment, then the specialist walks in from the door.
+  useEffect(() => {
+    if (!delegate) return
+    const walkerIndex = agents.findIndex((agent) => agent.id === delegate.agentId)
+    if (walkerIndex < 0) return
+    const callerIndex = agents.findIndex((agent) => agent.role === 'cmo')
+    const started = performance.now()
+    let cancelled = false
+    let raf = 0
+
+    const run = () => {
+      if (cancelled) return
+      const scene = sceneRef.current
+      const canvas = canvasRef.current
+      const ctx = canvas?.getContext('2d')
+
+      if (!scene || !ctx) {
+        raf = requestAnimationFrame(run)
+        return
+      }
+
+      const elapsed = performance.now() - started
+      if (elapsed < CALL_MS + WALK_MS) {
+        const anim: Anim =
+          elapsed < CALL_MS
+            ? {
+                phase: 'call',
+                callerIndex: callerIndex < 0 ? walkerIndex : callerIndex,
+                walkerIndex,
+                t: 0,
+              }
+            : { phase: 'walk', callerIndex, walkerIndex, t: (elapsed - CALL_MS) / WALK_MS }
+        animRef.current = anim
+        ctx.imageSmoothingEnabled = false
+        drawScene(ctx, scene, agents, Math.floor(elapsed / 200) % 2, decor, anim)
+        raf = requestAnimationFrame(run)
+        return
+      }
+
+      animRef.current = null
+      paintRef.current()
+    }
+
+    raf = requestAnimationFrame(run)
+
+    return () => {
+      cancelled = true
+      cancelAnimationFrame(raf)
+      animRef.current = null
+      paintRef.current()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [delegate?.nonce])
 
   return (
     <canvas
