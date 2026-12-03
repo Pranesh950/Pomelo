@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createSession, currentUser, destroySession, hashPassword, verifyPassword } from '@/lib/auth'
 import { CHANNEL_MAP } from '@/lib/channels'
-import { db, hasDb } from '@/lib/db'
+import { db, ensureSchema, hasDb } from '@/lib/db'
 import { intro, reply } from '@/lib/knowledge'
 import { buildPlaybook } from '@/lib/playbooks'
 import { pickName, ROLE_MAP, STARTING_BUDGET } from '@/lib/roles'
@@ -26,6 +26,12 @@ export async function POST(request: Request) {
 
   if (!hasDb()) {
     return bad('The office database is not configured yet (DATABASE_URL).', 503)
+  }
+
+  try {
+    await ensureSchema()
+  } catch {
+    return bad('The office database is not reachable yet. Try again in a moment.', 503)
   }
 
   const sql = db()

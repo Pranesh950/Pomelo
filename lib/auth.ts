@@ -1,7 +1,7 @@
 import { cookies } from 'next/headers'
 import { randomBytes, scrypt as scryptCb, timingSafeEqual } from 'node:crypto'
 import { promisify } from 'node:util'
-import { db, hasDb } from './db'
+import { db, ensureSchema, hasDb } from './db'
 
 const scrypt = promisify(scryptCb) as (
   password: string | Buffer,
@@ -68,6 +68,7 @@ export async function currentUser(): Promise<User | null> {
   const token = jar.get(SESSION_COOKIE)?.value
   if (!token) return null
   try {
+    await ensureSchema()
     const sql = db()
     const rows = await sql`
       select u.id, u.email, u.company, u.budget

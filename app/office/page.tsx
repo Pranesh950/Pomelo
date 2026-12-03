@@ -15,8 +15,8 @@ function SetupNeeded() {
         <p className="eyebrow">One thing missing</p>
         <h1>The office has no database</h1>
         <p className="muted">
-          Accounts and agents are stored in Postgres. Add <code>DATABASE_URL</code> to{' '}
-          <code>.env.local</code>, run <code>npm run db:setup</code>, then reload this page.
+          Accounts and agents live in Postgres. Add a <code>DATABASE_URL</code> to this project (Vercel →
+          Storage → Neon) and the office builds its own tables on the first visit.
         </p>
         <Link className="btn btn--full" href="/">
           Back to the site
