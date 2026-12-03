@@ -15,6 +15,7 @@ const ok = (data: Record<string, unknown> = {}) => NextResponse.json({ ok: true,
 const bad = (error: string, status = 400) => NextResponse.json({ ok: false, error }, { status })
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 export async function POST(request: Request) {
   let payload: Payload
@@ -142,9 +143,12 @@ export async function POST(request: Request) {
       const message = String(payload.message ?? '').trim().slice(0, 2000)
       if (message.length < 2) return bad('Write a little more than that.')
 
+      const agentId = String(payload.agentId ?? '')
+      if (!UUID_RE.test(agentId)) return bad('That desk is empty.', 404)
+
       const agents = await sql`
         select id, role, name from agents
-        where id = ${String(payload.agentId ?? '')} and user_id = ${me.id}
+        where id = ${agentId} and user_id = ${me.id}
         limit 1
       `
       const agent = agents[0]
@@ -169,9 +173,12 @@ export async function POST(request: Request) {
       const me = await currentUser()
       if (!me) return bad('Your session expired. Log in again.', 401)
 
+      const playbookAgentId = String(payload.agentId ?? '')
+      if (!UUID_RE.test(playbookAgentId)) return bad('That desk is empty.', 404)
+
       const agents = await sql`
         select id, role, name from agents
-        where id = ${String(payload.agentId ?? '')} and user_id = ${me.id}
+        where id = ${playbookAgentId} and user_id = ${me.id}
         limit 1
       `
       const agent = agents[0]
