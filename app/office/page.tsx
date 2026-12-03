@@ -6,7 +6,7 @@ import type { OfficeData } from '@/lib/types'
 import { Office } from './Office'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Your office — Pixel Dept.' }
+export const metadata = { title: 'Your office — Polema' }
 
 function SetupNeeded() {
   return (

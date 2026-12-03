@@ -206,7 +206,7 @@ export function Office({ data }: { data: OfficeData }) {
                 <i /> <i /> <i /> <i />
                 <i /> <i /> <i /> <i />
               </span>
-              <span>PIXEL DEPT.</span>
+              <span>POLEMA</span>
             </span>
             <span className="topbar__company">{data.me.company}</span>
           </div>

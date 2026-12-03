@@ -4,7 +4,7 @@ import { AuthForm } from '@/components/AuthForm'
 import { currentUser } from '@/lib/auth'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Log in — Pixel Dept.' }
+export const metadata = { title: 'Log in — Polema' }
 
 export default async function LoginPage() {
   const me = await currentUser()
@@ -21,7 +21,7 @@ export default async function LoginPage() {
             <i /> <i /> <i /> <i />
           </span>
           <span>
-            PIXEL DEPT.
+            POLEMA
             <br />
             <span className="brand__sub">MARKETING OFFICE</span>
           </span>

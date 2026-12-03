@@ -48,7 +48,7 @@ export default async function Home() {
             <i /> <i /> <i /> <i />
           </span>
           <span>
-            PIXEL DEPT.
+            POLEMA
             <br />
             <span className="brand__sub">MARKETING OFFICE</span>
           </span>
@@ -84,7 +84,7 @@ export default async function Home() {
               Hire the marketing department you <em>cannot afford</em>.
             </h1>
             <p className="lede">
-              Pixel Dept. is a pixel-art office staffed by AI marketing agents. You start with one CMO who
+              Polema is a pixel-art office staffed by AI marketing agents. You start with one CMO who
               has actual opinions. Add specialists as the work shows up: nine desks, one floor, no meetings.
             </p>
             <div className="actions">
@@ -225,7 +225,7 @@ export default async function Home() {
       </main>
 
       <footer className="footer">
-        <span>PIXEL DEPT. © {new Date().getFullYear()}</span>
+        <span>POLEMA © {new Date().getFullYear()}</span>
         <span>
           {me ? (
             <Link href="/office">Office</Link>
