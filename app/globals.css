@@ -1672,7 +1672,7 @@ svg {
   font: inherit;
   cursor: pointer;
   pointer-events: auto;
-  transform: translate(-50%, -100%);
+  transform: translate(-50%, 0);
 }
 
 .hq__hit {

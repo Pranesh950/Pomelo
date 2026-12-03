@@ -378,7 +378,7 @@ export function Office({ data }: { data: OfficeData }) {
         <div className="hq__spots">
           {SPOTS.map((spot, index) => {
             const agent = index === 0 ? cmo : specialists[index - 1]
-            const position = { left: `${spot.left}%`, top: `${spot.top}%` }
+            const position = { left: `${spot.left}%`, top: `${spot.top + 13.2}%` }
 
             if (!agent) {
               return (
