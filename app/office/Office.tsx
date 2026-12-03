@@ -429,7 +429,7 @@ export function Office({ data }: { data: OfficeData }) {
                     event.stopPropagation()
                     openAgent(agent)
                   }}
-                  aria-label={index === 0 ? `Talk to ${agent.name}` : `What ${agent.name} is doing`}
+                  aria-hidden="true"
                   tabIndex={-1}
                 />
               </Fragment>

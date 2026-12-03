@@ -363,7 +363,7 @@ svg {
 .landing__name {
   margin: 0;
   font-family: var(--px);
-  font-size: clamp(30px, 9vw, 74px);
+  font-size: clamp(34px, 8vw, 90px);
   font-weight: 700;
   letter-spacing: 0.2em;
   line-height: 1;
@@ -378,7 +378,7 @@ svg {
 }
 
 .landing__mascot svg {
-  width: clamp(96px, 21vw, 146px);
+  width: clamp(110px, 17vw, 200px);
   height: auto;
 }
 
@@ -1599,7 +1599,12 @@ svg {
   inset: 0;
   z-index: 1;
   overflow: hidden;
-  background: #f7e9da;
+  background-color: #f7e9da;
+  background-image:
+    radial-gradient(760px 420px at 18% 0%, rgba(255, 255, 255, 0.55), transparent 70%),
+    linear-gradient(rgba(123, 90, 110, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(123, 90, 110, 0.04) 1px, transparent 1px);
+  background-size: auto, 8px 8px, 8px 8px;
   color: var(--ink);
   font-family: var(--body);
   font-size: 14px;
@@ -2718,6 +2723,10 @@ svg {
 @media (max-aspect-ratio: 5 / 4) {
   .hq__room {
     width: 100%;
+    border-radius: 16px;
+    box-shadow:
+      0 0 0 1px rgba(120, 82, 100, 0.12),
+      0 30px 80px rgba(83, 52, 66, 0.16);
   }
 }
 
