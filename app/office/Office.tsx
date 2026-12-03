@@ -95,6 +95,9 @@ export function Office({ data }: { data: OfficeData }) {
     [documents, preview],
   )
   const online = agents.filter((agent) => !agent.paused).length
+  /** Agents hired before characters were pickable wear the sheet for their desk. */
+  const spriteOf = (agent: AgentData) =>
+    agent.sprite ?? agents.findIndex((item) => item.id === agent.id)
 
   useEffect(() => {
     const onKey = (event: globalThis.KeyboardEvent) => {
@@ -798,7 +801,7 @@ export function Office({ data }: { data: OfficeData }) {
                   {agents.map((agent) => (
                     <div className="hq__person" key={agent.id}>
                       <div className="hq__person-head">
-                        <CharThumb sheet={agent.sprite} size={20} />
+                        <CharThumb sheet={spriteOf(agent)} size={20} />
                         <div className="hq__card-text">
                           <input
                             key={agent.name}
@@ -822,7 +825,7 @@ export function Office({ data }: { data: OfficeData }) {
                         {Array.from({ length: 9 }, (_, n) => (
                           <button
                             key={n}
-                            className={agent.sprite === n ? 'hq__sprite hq__sprite--on' : 'hq__sprite'}
+                            className={spriteOf(agent) === n ? 'hq__sprite hq__sprite--on' : 'hq__sprite'}
                             onClick={() => void styleAgent(agent, { sprite: n })}
                             disabled={busy === `style-${agent.id}`}
                             aria-label={`Character ${n + 1} for ${agent.name}`}
