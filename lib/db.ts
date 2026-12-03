@@ -36,6 +36,8 @@ const SCHEMA_STATEMENTS = [
     hired_at timestamptz not null default now(),
     unique (user_id, role)
   )`,
+  `alter table agents add column if not exists approved boolean not null default false`,
+  `alter table agents add column if not exists paused boolean not null default false`,
   `create table if not exists messages (
     id bigserial primary key,
     agent_id uuid not null references agents(id) on delete cascade,
