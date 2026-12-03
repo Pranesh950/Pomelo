@@ -1,6 +1,6 @@
 {
  "CUSHIONED_BENCH": {
-  "src": "public/pixel-agents/furniture/CUSHIONED_BENCH/CUSHIONED_BENCH.png",
+  "src": "/pixel-agents/furniture/CUSHIONED_BENCH/CUSHIONED_BENCH.png",
   "width": 16,
   "height": 16,
   "footprintW": 1,
@@ -15,7 +15,7 @@
   "mirrorSide": false
  },
  "COFFEE": {
-  "src": "public/pixel-agents/furniture/COFFEE/COFFEE.png",
+  "src": "/pixel-agents/furniture/COFFEE/COFFEE.png",
   "width": 16,
   "height": 16,
   "footprintW": 1,
@@ -30,7 +30,7 @@
   "mirrorSide": false
  },
  "HANGING_PLANT": {
-  "src": "public/pixel-agents/furniture/HANGING_PLANT/HANGING_PLANT.png",
+  "src": "/pixel-agents/furniture/HANGING_PLANT/HANGING_PLANT.png",
   "width": 16,
   "height": 32,
   "footprintW": 1,
@@ -45,7 +45,7 @@
   "mirrorSide": false
  },
  "SOFA_FRONT": {
-  "src": "public/pixel-agents/furniture/SOFA/SOFA_FRONT.png",
+  "src": "/pixel-agents/furniture/SOFA/SOFA_FRONT.png",
   "width": 32,
   "height": 16,
   "footprintW": 2,
@@ -60,7 +60,7 @@
   "mirrorSide": false
  },
  "SOFA_BACK": {
-  "src": "public/pixel-agents/furniture/SOFA/SOFA_BACK.png",
+  "src": "/pixel-agents/furniture/SOFA/SOFA_BACK.png",
   "width": 32,
   "height": 16,
   "footprintW": 2,
@@ -75,7 +75,7 @@
   "mirrorSide": false
  },
  "SOFA_SIDE": {
-  "src": "public/pixel-agents/furniture/SOFA/SOFA_SIDE.png",
+  "src": "/pixel-agents/furniture/SOFA/SOFA_SIDE.png",
   "width": 16,
   "height": 32,
   "footprintW": 1,
@@ -90,7 +90,7 @@
   "mirrorSide": true
  },
  "SOFA_SIDE:left": {
-  "src": "public/pixel-agents/furniture/SOFA/SOFA_SIDE.png",
+  "src": "/pixel-agents/furniture/SOFA/SOFA_SIDE.png",
   "width": 16,
   "height": 32,
   "footprintW": 1,
@@ -106,7 +106,7 @@
   "mirrored": true
  },
  "PC_FRONT_ON_1": {
-  "src": "public/pixel-agents/furniture/PC/PC_FRONT_ON_1.png",
+  "src": "/pixel-agents/furniture/PC/PC_FRONT_ON_1.png",
   "width": 16,
   "height": 32,
   "footprintW": 1,
@@ -121,7 +121,7 @@
   "mirrorSide": false
  },
  "PC_FRONT_ON_2": {
-  "src": "public/pixel-agents/furniture/PC/PC_FRONT_ON_2.png",
+  "src": "/pixel-agents/furniture/PC/PC_FRONT_ON_2.png",
   "width": 16,
   "height": 32,
   "footprintW": 1,
@@ -136,7 +136,7 @@
   "mirrorSide": false
  },
  "PC_FRONT_ON_3": {
-  "src": "public/pixel-agents/furniture/PC/PC_FRONT_ON_3.png",
+  "src": "/pixel-agents/furniture/PC/PC_FRONT_ON_3.png",
   "width": 16,
   "height": 32,
   "footprintW": 1,
@@ -151,7 +151,7 @@
   "mirrorSide": false
  },
  "PC_FRONT_OFF": {
-  "src": "public/pixel-agents/furniture/PC/PC_FRONT_OFF.png",
+  "src": "/pixel-agents/furniture/PC/PC_FRONT_OFF.png",
   "width": 16,
   "height": 32,
   "footprintW": 1,
@@ -166,7 +166,7 @@
   "mirrorSide": false
  },
  "PC_BACK": {
-  "src": "public/pixel-agents/furniture/PC/PC_BACK.png",
+  "src": "/pixel-agents/furniture/PC/PC_BACK.png",
   "width": 16,
   "height": 32,
   "footprintW": 1,
@@ -181,7 +181,7 @@
   "mirrorSide": false
  },
  "PC_SIDE": {
-  "src": "public/pixel-agents/furniture/PC/PC_SIDE.png",
+  "src": "/pixel-agents/furniture/PC/PC_SIDE.png",
   "width": 16,
   "height": 32,
   "footprintW": 1,
@@ -196,7 +196,7 @@
   "mirrorSide": true
  },
  "PC_SIDE:left": {
-  "src": "public/pixel-agents/furniture/PC/PC_SIDE.png",
+  "src": "/pixel-agents/furniture/PC/PC_SIDE.png",
   "width": 16,
   "height": 32,
   "footprintW": 1,
@@ -212,7 +212,7 @@
   "mirrored": true
  },
  "SMALL_PAINTING": {
-  "src": "public/pixel-agents/furniture/SMALL_PAINTING/SMALL_PAINTING.png",
+  "src": "/pixel-agents/furniture/SMALL_PAINTING/SMALL_PAINTING.png",
   "width": 16,
   "height": 32,
   "footprintW": 1,
@@ -227,7 +227,7 @@
   "mirrorSide": false
  },
  "CLOCK": {
-  "src": "public/pixel-agents/furniture/CLOCK/CLOCK.png",
+  "src": "/pixel-agents/furniture/CLOCK/CLOCK.png",
   "width": 16,
   "height": 32,
   "footprintW": 1,
@@ -242,7 +242,7 @@
   "mirrorSide": false
  },
  "SMALL_TABLE_FRONT": {
-  "src": "public/pixel-agents/furniture/SMALL_TABLE/SMALL_TABLE_FRONT.png",
+  "src": "/pixel-agents/furniture/SMALL_TABLE/SMALL_TABLE_FRONT.png",
   "width": 32,
   "height": 32,
   "footprintW": 2,
@@ -257,7 +257,7 @@
   "mirrorSide": false
  },
  "SMALL_TABLE_SIDE": {
-  "src": "public/pixel-agents/furniture/SMALL_TABLE/SMALL_TABLE_SIDE.png",
+  "src": "/pixel-agents/furniture/SMALL_TABLE/SMALL_TABLE_SIDE.png",
   "width": 16,
   "height": 48,
   "footprintW": 1,
@@ -272,7 +272,7 @@
   "mirrorSide": false
  },
  "BOOKSHELF": {
-  "src": "public/pixel-agents/furniture/BOOKSHELF/BOOKSHELF.png",
+  "src": "/pixel-agents/furniture/BOOKSHELF/BOOKSHELF.png",
   "width": 32,
   "height": 16,
   "footprintW": 2,
@@ -287,7 +287,7 @@
   "mirrorSide": false
  },
  "WOODEN_CHAIR_FRONT": {
-  "src": "public/pixel-agents/furniture/WOODEN_CHAIR/WOODEN_CHAIR_FRONT.png",
+  "src": "/pixel-agents/furniture/WOODEN_CHAIR/WOODEN_CHAIR_FRONT.png",
   "width": 16,
   "height": 32,
   "footprintW": 1,
@@ -302,7 +302,7 @@
   "mirrorSide": false
  },
  "WOODEN_CHAIR_BACK": {
-  "src": "public/pixel-agents/furniture/WOODEN_CHAIR/WOODEN_CHAIR_BACK.png",
+  "src": "/pixel-agents/furniture/WOODEN_CHAIR/WOODEN_CHAIR_BACK.png",
   "width": 16,
   "height": 32,
   "footprintW": 1,
@@ -317,7 +317,7 @@
   "mirrorSide": false
  },
  "WOODEN_CHAIR_SIDE": {
-  "src": "public/pixel-agents/furniture/WOODEN_CHAIR/WOODEN_CHAIR_SIDE.png",
+  "src": "/pixel-agents/furniture/WOODEN_CHAIR/WOODEN_CHAIR_SIDE.png",
   "width": 16,
   "height": 32,
   "footprintW": 1,
@@ -332,7 +332,7 @@
   "mirrorSide": true
  },
  "WOODEN_CHAIR_SIDE:left": {
-  "src": "public/pixel-agents/furniture/WOODEN_CHAIR/WOODEN_CHAIR_SIDE.png",
+  "src": "/pixel-agents/furniture/WOODEN_CHAIR/WOODEN_CHAIR_SIDE.png",
   "width": 16,
   "height": 32,
   "footprintW": 1,
@@ -348,7 +348,7 @@
   "mirrored": true
  },
  "COFFEE_TABLE": {
-  "src": "public/pixel-agents/furniture/COFFEE_TABLE/COFFEE_TABLE.png",
+  "src": "/pixel-agents/furniture/COFFEE_TABLE/COFFEE_TABLE.png",
   "width": 32,
   "height": 32,
   "footprintW": 2,
@@ -363,7 +363,7 @@
   "mirrorSide": false
  },
  "DESK_FRONT": {
-  "src": "public/pixel-agents/furniture/DESK/DESK_FRONT.png",
+  "src": "/pixel-agents/furniture/DESK/DESK_FRONT.png",
   "width": 48,
   "height": 32,
   "footprintW": 3,
@@ -378,7 +378,7 @@
   "mirrorSide": false
  },
  "DESK_SIDE": {
-  "src": "public/pixel-agents/furniture/DESK/DESK_SIDE.png",
+  "src": "/pixel-agents/furniture/DESK/DESK_SIDE.png",
   "width": 16,
   "height": 64,
   "footprintW": 1,
@@ -393,7 +393,7 @@
   "mirrorSide": false
  },
  "POT": {
-  "src": "public/pixel-agents/furniture/POT/POT.png",
+  "src": "/pixel-agents/furniture/POT/POT.png",
   "width": 16,
   "height": 16,
   "footprintW": 1,
@@ -408,7 +408,7 @@
   "mirrorSide": false
  },
  "PLANT_2": {
-  "src": "public/pixel-agents/furniture/PLANT_2/PLANT_2.png",
+  "src": "/pixel-agents/furniture/PLANT_2/PLANT_2.png",
   "width": 16,
   "height": 32,
   "footprintW": 1,
@@ -423,7 +423,7 @@
   "mirrorSide": false
  },
  "SMALL_PAINTING_2": {
-  "src": "public/pixel-agents/furniture/SMALL_PAINTING_2/SMALL_PAINTING_2.png",
+  "src": "/pixel-agents/furniture/SMALL_PAINTING_2/SMALL_PAINTING_2.png",
   "width": 16,
   "height": 32,
   "footprintW": 1,
@@ -438,7 +438,7 @@
   "mirrorSide": false
  },
  "CUSHIONED_CHAIR_FRONT": {
-  "src": "public/pixel-agents/furniture/CUSHIONED_CHAIR/CUSHIONED_CHAIR_FRONT.png",
+  "src": "/pixel-agents/furniture/CUSHIONED_CHAIR/CUSHIONED_CHAIR_FRONT.png",
   "width": 16,
   "height": 16,
   "footprintW": 1,
@@ -453,7 +453,7 @@
   "mirrorSide": false
  },
  "CUSHIONED_CHAIR_BACK": {
-  "src": "public/pixel-agents/furniture/CUSHIONED_CHAIR/CUSHIONED_CHAIR_BACK.png",
+  "src": "/pixel-agents/furniture/CUSHIONED_CHAIR/CUSHIONED_CHAIR_BACK.png",
   "width": 16,
   "height": 16,
   "footprintW": 1,
@@ -468,7 +468,7 @@
   "mirrorSide": false
  },
  "CUSHIONED_CHAIR_SIDE": {
-  "src": "public/pixel-agents/furniture/CUSHIONED_CHAIR/CUSHIONED_CHAIR_SIDE.png",
+  "src": "/pixel-agents/furniture/CUSHIONED_CHAIR/CUSHIONED_CHAIR_SIDE.png",
   "width": 16,
   "height": 16,
   "footprintW": 1,
@@ -483,7 +483,7 @@
   "mirrorSide": true
  },
  "CUSHIONED_CHAIR_SIDE:left": {
-  "src": "public/pixel-agents/furniture/CUSHIONED_CHAIR/CUSHIONED_CHAIR_SIDE.png",
+  "src": "/pixel-agents/furniture/CUSHIONED_CHAIR/CUSHIONED_CHAIR_SIDE.png",
   "width": 16,
   "height": 16,
   "footprintW": 1,
@@ -499,7 +499,7 @@
   "mirrored": true
  },
  "CACTUS": {
-  "src": "public/pixel-agents/furniture/CACTUS/CACTUS.png",
+  "src": "/pixel-agents/furniture/CACTUS/CACTUS.png",
   "width": 16,
   "height": 32,
   "footprintW": 1,
@@ -514,7 +514,7 @@
   "mirrorSide": false
  },
  "PLANT": {
-  "src": "public/pixel-agents/furniture/PLANT/PLANT.png",
+  "src": "/pixel-agents/furniture/PLANT/PLANT.png",
   "width": 16,
   "height": 32,
   "footprintW": 1,
@@ -529,7 +529,7 @@
   "mirrorSide": false
  },
  "DOUBLE_BOOKSHELF": {
-  "src": "public/pixel-agents/furniture/DOUBLE_BOOKSHELF/DOUBLE_BOOKSHELF.png",
+  "src": "/pixel-agents/furniture/DOUBLE_BOOKSHELF/DOUBLE_BOOKSHELF.png",
   "width": 32,
   "height": 32,
   "footprintW": 2,
@@ -544,7 +544,7 @@
   "mirrorSide": false
  },
  "WHITEBOARD": {
-  "src": "public/pixel-agents/furniture/WHITEBOARD/WHITEBOARD.png",
+  "src": "/pixel-agents/furniture/WHITEBOARD/WHITEBOARD.png",
   "width": 32,
   "height": 32,
   "footprintW": 2,
@@ -559,7 +559,7 @@
   "mirrorSide": false
  },
  "LARGE_PAINTING": {
-  "src": "public/pixel-agents/furniture/LARGE_PAINTING/LARGE_PAINTING.png",
+  "src": "/pixel-agents/furniture/LARGE_PAINTING/LARGE_PAINTING.png",
   "width": 32,
   "height": 32,
   "footprintW": 2,
@@ -574,7 +574,7 @@
   "mirrorSide": false
  },
  "BIN": {
-  "src": "public/pixel-agents/furniture/BIN/BIN.png",
+  "src": "/pixel-agents/furniture/BIN/BIN.png",
   "width": 16,
   "height": 16,
   "footprintW": 1,
@@ -589,7 +589,7 @@
   "mirrorSide": false
  },
  "LARGE_PLANT": {
-  "src": "public/pixel-agents/furniture/LARGE_PLANT/LARGE_PLANT.png",
+  "src": "/pixel-agents/furniture/LARGE_PLANT/LARGE_PLANT.png",
   "width": 32,
   "height": 48,
   "footprintW": 2,
@@ -604,7 +604,7 @@
   "mirrorSide": false
  },
  "TABLE_FRONT": {
-  "src": "public/pixel-agents/furniture/TABLE_FRONT/TABLE_FRONT.png",
+  "src": "/pixel-agents/furniture/TABLE_FRONT/TABLE_FRONT.png",
   "width": 48,
   "height": 64,
   "footprintW": 3,
@@ -619,7 +619,7 @@
   "mirrorSide": false
  },
  "WOODEN_BENCH": {
-  "src": "public/pixel-agents/furniture/WOODEN_BENCH/WOODEN_BENCH.png",
+  "src": "/pixel-agents/furniture/WOODEN_BENCH/WOODEN_BENCH.png",
   "width": 16,
   "height": 16,
   "footprintW": 1,
