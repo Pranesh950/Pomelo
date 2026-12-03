@@ -99,7 +99,7 @@ export default async function Home() {
             </div>
             <ul className="facts">
               <li>CMO included</li>
-              <li>9 specialist roles</li>
+              <li>8 specialists to hire</li>
               <li>11 channels</li>
             </ul>
           </div>
