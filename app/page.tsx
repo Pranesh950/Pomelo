@@ -14,16 +14,12 @@ export default async function Home() {
 
   return (
     <div className="landing">
-      <nav className="landing__top" aria-label="Polema">
-        {me ? (
-          <Link href="/office">Office</Link>
-        ) : (
-          <>
-            <Link href="/login">Log in</Link>
-            <Link href={primary}>Sign up</Link>
-          </>
-        )}
-      </nav>
+      {!me && (
+        <nav className="landing__top" aria-label="Polema">
+          <Link href="/login">Log in</Link>
+          <Link href={primary}>Sign up</Link>
+        </nav>
+      )}
 
       <header className="landing__hero">
         <h1 className="landing__name">Polema</h1>
