@@ -365,7 +365,7 @@ export function Office({ data }: { data: OfficeData }) {
   const eyebrow = panel === 'chat' ? 'Your CMO' : panel === 'team' ? 'The roster' : 'Office settings'
 
   return (
-    <div className="hq">
+    <div className={panel ? 'hq hq--panel' : 'hq'}>
       <div
         className="hq__room"
         onClick={() => {

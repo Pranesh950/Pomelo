@@ -1704,6 +1704,22 @@ svg {
   height: 100%;
 }
 
+/* A side panel takes a column, so the floor steps aside instead of hiding under it. */
+@media (min-width: 1100px) {
+  .hq__room {
+    transition: width 0.3s ease, left 0.3s ease, border-radius 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hq--panel .hq__room {
+    left: calc((100vw - 452px) / 2);
+    width: min(calc(100vw - 452px), calc(100dvh * 1.8));
+    border-radius: 14px;
+    box-shadow:
+      0 0 0 1px rgba(120, 82, 100, 0.1),
+      0 24px 70px rgba(83, 52, 66, 0.16);
+  }
+}
+
 .hq__room::after {
   content: '';
   position: absolute;
