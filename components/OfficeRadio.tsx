@@ -221,7 +221,7 @@ export function OfficeRadio() {
       </label>
 
       <p className="hq__muted">
-        Only you can hear it — the radio plays in this browser and remembers your station.
+        Plays in this browser only.
       </p>
     </div>
   )

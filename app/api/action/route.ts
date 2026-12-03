@@ -172,7 +172,7 @@ export async function POST(request: Request) {
             agentName: String(specialist.name),
           })
           if (built) {
-            const note = `${String(specialist.name)} picked up the brief from ${String(agent.name)} and pulled the ${playbook.title.toLowerCase()}.`
+            const note = `${String(specialist.name)} picked up the brief from ${String(agent.name)} and pulled ${playbook.title}.`
             const inserted = await sql`
               insert into documents (user_id, agent_id, title, kind, body)
               values (${me.id}, ${String(specialist.id)}, ${playbook.title}, ${playbook.id}, ${built.body})
@@ -182,7 +182,7 @@ export async function POST(request: Request) {
               insert into messages (agent_id, author, body)
               values (${String(specialist.id)}, 'agent', ${note})
             `
-            body += `\n\n_${String(agent.name)} is calling ${String(specialist.name)} in — the ${playbook.title.toLowerCase()} is ready on their desk._`
+            body += `\n\n_${String(agent.name)} is calling ${String(specialist.name)} in to pull ${playbook.title}._`
             delegate = {
               agentId: String(specialist.id),
               role: needed,

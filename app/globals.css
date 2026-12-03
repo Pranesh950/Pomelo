@@ -324,7 +324,7 @@ svg {
 }
 
 .landing__top {
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
   right: 0;
@@ -352,8 +352,11 @@ svg {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: clamp(20px, 3.6vh, 38px);
-  padding: clamp(108px, 21vh, 210px) 16px 0;
+  width: 100%;
+  min-height: 100dvh;
+  padding: 0 16px;
   text-align: center;
 }
 
@@ -1596,7 +1599,7 @@ svg {
   inset: 0;
   z-index: 1;
   overflow: hidden;
-  background: #33262e;
+  background: #f7e9da;
   color: var(--ink);
   font-family: var(--body);
   font-size: 14px;
@@ -1726,6 +1729,12 @@ svg {
   box-shadow: 0 3px 12px rgba(213, 127, 151, 0.28);
 }
 
+.hq__spot--wait .hq__plate {
+  border-color: rgba(217, 176, 106, 0.65);
+  background: #fff6df;
+  color: #7a5a2c;
+}
+
 .hq__plate--cmo {
   border-color: rgba(217, 176, 106, 0.55);
   background: #fff8e8;
@@ -1733,11 +1742,18 @@ svg {
 }
 
 .hq__spot--ghost .hq__plate {
+  width: 22px;
+  height: 22px;
+  justify-content: center;
+  padding: 0;
   border-style: dashed;
   border-color: rgba(190, 160, 140, 0.85);
-  background: rgba(255, 251, 244, 0.66);
-  color: #a1866f;
-  font-weight: 600;
+  border-radius: 50%;
+  background: rgba(255, 251, 244, 0.55);
+  color: rgba(120, 82, 100, 0.6);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .hq__crown {
@@ -1749,31 +1765,6 @@ svg {
   background: var(--butter);
 }
 
-.hq__bubble {
-  position: relative;
-  padding: 2px 7px;
-  border: 1px solid rgba(180, 130, 95, 0.55);
-  border-radius: 999px;
-  background: #fff7e6;
-  color: #8a5a2f;
-  font-family: var(--px);
-  font-size: 8.5px;
-  font-weight: 700;
-  white-space: nowrap;
-  box-shadow: 0 3px 8px rgba(120, 82, 40, 0.16);
-  animation: hq-bob 1.6s ease-in-out infinite;
-}
-
-@keyframes hq-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-2px);
-  }
-}
-
 .hq__dot {
   flex: none;
   width: 6px;
@@ -1783,29 +1774,14 @@ svg {
 
 .hq__dot--busy {
   background: var(--pink-deep);
-  box-shadow: 0 0 0 2px rgba(213, 127, 151, 0.2);
-  animation: hq-pulse 1.4s ease-in-out infinite;
 }
 
 .hq__dot--wait {
   background: var(--butter-deep);
-  box-shadow: 0 0 0 2px rgba(217, 176, 106, 0.22);
-  animation: hq-pulse 1s ease-in-out infinite;
 }
 
 .hq__dot--done {
   background: var(--mint-deep);
-  box-shadow: 0 0 0 2px rgba(99, 183, 149, 0.22);
-}
-
-@keyframes hq-pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.45;
-  }
 }
 
 /* ---------- floating bar ---------- */
@@ -1831,30 +1807,6 @@ svg {
   align-items: center;
   gap: 6px;
   margin-left: auto;
-}
-
-.hq__live {
-  display: none;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border: 1px solid rgba(150, 110, 90, 0.16);
-  border-radius: 999px;
-  background: rgba(255, 251, 244, 0.8);
-  color: var(--ink-soft);
-  font-family: var(--px);
-  font-size: 9.5px;
-  font-weight: 700;
-  white-space: nowrap;
-  backdrop-filter: blur(10px);
-}
-
-.hq__live b {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--mint-deep);
-  box-shadow: 0 0 0 3px rgba(99, 183, 149, 0.18);
 }
 
 .hq__pill {
@@ -1897,80 +1849,6 @@ svg {
   border-color: rgba(213, 127, 151, 0.6);
   background: #fff3f6;
   color: #8f4a60;
-}
-
-.hq__icon {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 1px solid rgba(150, 110, 90, 0.18);
-  border-radius: 999px;
-  background: rgba(255, 251, 244, 0.86);
-  color: var(--ink-soft);
-  font-size: 14px;
-  line-height: 1;
-  cursor: pointer;
-  box-shadow: 0 6px 18px rgba(60, 35, 45, 0.12);
-  backdrop-filter: blur(10px);
-}
-
-.hq__icon:hover {
-  color: var(--pink-deep);
-  border-color: rgba(213, 127, 151, 0.5);
-}
-
-.hq__icon--on {
-  border-color: rgba(213, 127, 151, 0.6);
-  background: #fff3f6;
-  color: #8f4a60;
-}
-
-/* ---------- settings console on the wall ---------- */
-
-.hq__settings {
-  position: absolute;
-  top: 1.1%;
-  right: 1.4%;
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  gap: clamp(4px, 0.45vw, 8px);
-  padding: clamp(3px, 0.35vw, 6px) clamp(6px, 0.7vw, 12px);
-  border: 2px solid #6b4a35;
-  border-radius: 7px;
-  background: linear-gradient(180deg, #966d4c, #6b4a35);
-  color: #ffeecd;
-  font-family: var(--px);
-  font-size: clamp(9px, 0.72vw, 13px);
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  white-space: nowrap;
-  cursor: pointer;
-  box-shadow: 0 3px 0 rgba(74, 47, 33, 0.5), inset 0 2px 0 rgba(255, 230, 195, 0.35);
-  transition: transform 0.06s steps(2), filter 0.12s;
-}
-
-.hq__settings:hover {
-  filter: brightness(1.12);
-}
-
-.hq__settings:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 rgba(74, 47, 33, 0.5);
-}
-
-.hq__settings-gear {
-  display: grid;
-  place-items: center;
-  width: clamp(14px, 1.15vw, 22px);
-  height: clamp(14px, 1.15vw, 22px);
-  border-radius: 4px;
-  background: var(--butter);
-  color: #6b4a1e;
-  font-size: clamp(9px, 0.8vw, 14px);
-  line-height: 1;
 }
 
 /* ---------- panel ---------- */
@@ -2260,6 +2138,7 @@ svg {
 
 .hq__thread--panel {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 14px;
@@ -2381,6 +2260,7 @@ svg {
 }
 
 .hq__chat-tools {
+  flex: none;
   display: flex;
   gap: 6px;
   overflow-x: auto;
@@ -2416,6 +2296,7 @@ svg {
 }
 
 .hq__compose {
+  flex: none;
   display: flex;
   align-items: stretch;
   gap: 7px;
@@ -2426,10 +2307,11 @@ svg {
 .hq__input {
   flex: 1;
   min-width: 0;
-  height: 40px;
+  min-height: 40px;
   max-height: 92px;
   padding: 9px 12px;
   resize: none;
+  field-sizing: content;
   border: 1px solid rgba(150, 110, 90, 0.24);
   border-radius: 13px;
   background: #fffdf9;
@@ -2789,12 +2671,6 @@ svg {
 }
 
 
-@media (min-width: 760px) {
-  .hq__live {
-    display: inline-flex;
-  }
-}
-
 @media (max-width: 720px) {
   .hq__bar {
     top: 8px;
@@ -2812,21 +2688,6 @@ svg {
     display: none;
   }
 
-  .hq__icon {
-    width: 30px;
-    height: 30px;
-  }
-
-  .hq__settings {
-    top: 1%;
-    right: 1.5%;
-    padding: 2px 4px;
-  }
-
-  .hq__settings-label {
-    display: none;
-  }
-
   .hq__plate {
     max-width: 92px;
     padding: 1px 6px;
@@ -2839,7 +2700,7 @@ svg {
     bottom: 8px;
     left: 8px;
     width: auto;
-    max-height: 74vh;
+    max-height: min(74vh, 620px);
     border-radius: 16px;
   }
 

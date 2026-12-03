@@ -509,6 +509,10 @@ export function PixelOffice({
     if (!delegate) return
     const walkerIndex = agents.findIndex((agent) => agent.id === delegate.agentId)
     if (walkerIndex < 0) return
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      paintRef.current()
+      return
+    }
     const callerIndex = agents.findIndex((agent) => agent.role === 'cmo')
     const started = performance.now()
     let cancelled = false

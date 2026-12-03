@@ -35,7 +35,7 @@ function Dot({ agent }: { agent: AgentData }) {
 
 function statusText(agent: AgentData): string {
   if (agent.approved) return 'Approved'
-  if (agent.paused) return 'Needs you'
+  if (agent.paused) return 'Paused'
   return 'Working'
 }
 
@@ -97,8 +97,6 @@ export function Office({ data }: { data: OfficeData }) {
     () => (preview ? documents.find((doc) => doc.id === preview) ?? null : null),
     [documents, preview],
   )
-  const online = agents.filter((agent) => !agent.paused).length
-
   /** Agents hired before characters were pickable wear the sheet for their desk. */
   const spriteOf = (agent: AgentData) => agent.sprite ?? agents.findIndex((item) => item.id === agent.id)
 
@@ -116,7 +114,7 @@ export function Office({ data }: { data: OfficeData }) {
     if (panel !== 'chat') return
     const node = threadRef.current
     if (node) node.scrollTop = node.scrollHeight
-  }, [messages.length, panel, busy])
+  }, [messages.length, panel, busy, document?.id])
 
   function togglePanel(next: Exclude<Panel, null>) {
     setError('')
@@ -368,7 +366,13 @@ export function Office({ data }: { data: OfficeData }) {
 
   return (
     <div className="hq">
-      <div className="hq__room">
+      <div
+        className="hq__room"
+        onClick={() => {
+          setPanel(null)
+          setProfileId(null)
+        }}
+      >
         <PixelOffice agents={agents} decor={decor} delegate={delegate} />
 
         <div className="hq__spots">
@@ -382,9 +386,15 @@ export function Office({ data }: { data: OfficeData }) {
                   <button
                     className="hq__spot hq__spot--ghost"
                     style={position}
-                    onClick={() => togglePanel('team')}
+                    onClick={(event) => {
+                      event.stopPropagation()
+                      togglePanel('team')
+                    }}
+                    aria-label="Open a desk"
                   >
-                    <span className="hq__plate">{index === 0 ? 'Your CMO' : 'Open desk'}</span>
+                    <span className="hq__plate" aria-hidden="true">
+                      +
+                    </span>
                   </button>
                 </Fragment>
               )
@@ -395,22 +405,30 @@ export function Office({ data }: { data: OfficeData }) {
             return (
               <Fragment key={spot.key}>
                 <button
-                  className={active ? 'hq__spot hq__spot--on' : 'hq__spot'}
+                  className={[
+                    'hq__spot',
+                    active ? 'hq__spot--on' : '',
+                    agent.paused ? 'hq__spot--wait' : '',
+                  ].join(' ')}
                   style={position}
-                  onClick={() => openAgent(agent)}
+                  onClick={(event) => {
+                    event.stopPropagation()
+                    openAgent(agent)
+                  }}
                   aria-label={index === 0 ? `Talk to ${agent.name}` : `What ${agent.name} is doing`}
                 >
-                  {agent.paused && <span className="hq__bubble">needs you</span>}
                   <span className={index === 0 ? 'hq__plate hq__plate--cmo' : 'hq__plate'}>
                     {index === 0 && <span className="hq__crown" aria-hidden="true" />}
                     {agent.name}
-                    <Dot agent={agent} />
                   </span>
                 </button>
                 <button
                   className="hq__hit"
                   style={{ left: `${spot.left}%`, top: `${spot.top + 0.5}%` }}
-                  onClick={() => openAgent(agent)}
+                  onClick={(event) => {
+                    event.stopPropagation()
+                    openAgent(agent)
+                  }}
                   aria-label={index === 0 ? `Talk to ${agent.name}` : `What ${agent.name} is doing`}
                   tabIndex={-1}
                 />
@@ -419,19 +437,10 @@ export function Office({ data }: { data: OfficeData }) {
           })}
         </div>
 
-        <button className="hq__settings" onClick={() => togglePanel('settings')} aria-label="Office settings">
-          <span className="hq__settings-gear" aria-hidden="true">
-            ⚙
-          </span>
-          <span className="hq__settings-label">Settings</span>
-        </button>
       </div>
 
       <header className="hq__bar">
         <div className="hq__bar-actions">
-          <span className="hq__live">
-            <b aria-hidden="true" /> {online} online
-          </span>
           <button
             className={panel === 'team' ? 'hq__pill hq__pill--on' : 'hq__pill'}
             onClick={() => togglePanel('team')}
@@ -439,11 +448,10 @@ export function Office({ data }: { data: OfficeData }) {
             Team <span>{agents.length}</span>
           </button>
           <button
-            className={panel === 'settings' ? 'hq__icon hq__icon--on' : 'hq__icon'}
+            className={panel === 'settings' ? 'hq__pill hq__pill--on' : 'hq__pill'}
             onClick={() => togglePanel('settings')}
-            aria-label="Office settings"
           >
-            ⚙
+            Settings
           </button>
         </div>
       </header>
@@ -523,7 +531,7 @@ export function Office({ data }: { data: OfficeData }) {
                     onClick={() => runPlaybook(cmo.id, playbook.id)}
                     disabled={busy === `playbook-${playbook.id}`}
                   >
-                    {playbook.title}
+                    {busy === `playbook-${playbook.id}` ? 'Writing…' : playbook.title}
                   </button>
                 ))}
               </div>
@@ -566,6 +574,15 @@ export function Office({ data }: { data: OfficeData }) {
                         <button className="hq__mini" onClick={() => openAgent(agent)}>
                           {agent.role === 'cmo' ? 'Talk' : 'View'}
                         </button>
+                        {!agent.approved && (
+                          <button
+                            className="hq__mini hq__mini--ghost"
+                            onClick={() => setFlag('approve', agent, true)}
+                            disabled={busy === `approve-${agent.id}`}
+                          >
+                            Approve
+                          </button>
+                        )}
                         <button
                           className="hq__mini hq__mini--ghost"
                           onClick={() => setFlag('pause', agent, !agent.paused)}
@@ -581,7 +598,7 @@ export function Office({ data }: { data: OfficeData }) {
 
               <p className="hq__label">Hire · free</p>
               {ROLES.filter((role) => !agents.some((agent) => agent.role === role.slug)).length === 0 && (
-                <p className="hq__muted">All nine desks are full. The floor holds nine agents.</p>
+                <p className="hq__muted">All nine desks are full.</p>
               )}
               {ROLES.filter((role) => !agents.some((agent) => agent.role === role.slug)).map((role) => (
                 <div className="hq__channel" key={role.slug}>
@@ -650,9 +667,7 @@ export function Office({ data }: { data: OfficeData }) {
 
           {panel === 'settings' && (
             <div className="hq__panel-body">
-              <p className="hq__muted">
-                The floor plan is fixed. Everything here changes the people, what stands in the room and the music.
-              </p>
+              <p className="hq__muted">People, furniture and music. The floor plan stays put.</p>
 
               <p className="hq__label">People</p>
               {agents.map((agent) => (
@@ -705,11 +720,11 @@ export function Office({ data }: { data: OfficeData }) {
                         <small>{set.blurb}</small>
                       </div>
                       <button
-                        className={on ? 'hq__mini' : 'hq__mini hq__mini--ghost'}
+                        className={on ? 'hq__mini hq__mini--ghost' : 'hq__mini'}
                         onClick={() => void toggleDecor(set.id)}
                         disabled={busy === `decor-${set.id}`}
                       >
-                        {on ? 'Added' : 'Add'}
+                        {on ? 'Remove' : 'Add'}
                       </button>
                     </article>
                   )
@@ -754,7 +769,7 @@ export function Office({ data }: { data: OfficeData }) {
             {profileMessages.length > 0 ? (
               <Rich text={profileMessages[profileMessages.length - 1].body} />
             ) : (
-              <p className="hq__muted">Waiting for the CMO to hand over a brief. Ask the CMO for work and watch this desk.</p>
+              <p className="hq__muted">No brief yet. Ask your CMO for work.</p>
             )}
           </div>
         </section>
