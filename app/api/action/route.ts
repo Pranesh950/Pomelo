@@ -150,6 +150,10 @@ export async function POST(request: Request) {
       let body = ''
       let delegate: Record<string, unknown> | null = null
       let note: string | null = null
+      let usedAi = false
+      let aiMs: number | null = null
+      let handoff: { name: string; role: string; title: string } | null = null
+      const started = Date.now()
 
       // Live desks use the small Agents SDK (OpenRouter) + the marketing skill
       // pack. Without a key, or if the provider is down, the house replies
@@ -164,6 +168,7 @@ export async function POST(request: Request) {
             limit 12
           `
 
+          const aiStarted = Date.now()
           const ai = await aiChat({
             person: { id: String(agent.id), role: String(agent.role), name: String(agent.name) },
             company: me.company,
@@ -178,12 +183,15 @@ export async function POST(request: Request) {
               name: String(row.name),
             })),
           })
+          aiMs = Date.now() - aiStarted
 
           if (ai) {
+            usedAi = true
             body = ai.body
 
             if (ai.delegation) {
               const { agentId: specialistId, agentName, role, title, body: docBody } = ai.delegation
+              handoff = { name: agentName, role: ROLE_MAP[role]?.title ?? role, title }
               const inserted = await sql`
                 insert into documents (user_id, agent_id, title, kind, body)
                 values (${me.id}, ${specialistId}, ${title}, 'brief', ${docBody})
@@ -251,6 +259,7 @@ export async function POST(request: Request) {
                 values (${String(specialist.id)}, 'agent', ${note})
               `
               body += `\n\n_${String(agent.name)} is calling ${String(specialist.name)} in to pull ${playbook.title}._`
+              handoff = { name: String(specialist.name), role: role.title, title: playbook.title }
               delegate = {
                 agentId: String(specialist.id),
                 role: needed,
@@ -274,7 +283,30 @@ export async function POST(request: Request) {
       await sql`insert into messages (agent_id, author, body) values (${String(agent.id)}, 'you', ${message})`
       await sql`insert into messages (agent_id, author, body) values (${String(agent.id)}, 'agent', ${body})`
 
-      return ok({ body, delegate, note })
+      const words = message.split(/\s+/).filter(Boolean).length
+      const trail: { key: string; label: string; detail?: string }[] = [
+        { key: 'read', label: 'Read your brief', detail: `${words} word${words === 1 ? '' : 's'}` },
+      ]
+      if (usedAi) {
+        trail.push({
+          key: 'model',
+          label: 'Reasoned with the model',
+          detail: aiMs === null ? 'OpenRouter' : `${(aiMs / 1000).toFixed(1)} s · OpenRouter`,
+        })
+      }
+      if (handoff) {
+        trail.push({ key: 'handoff', label: `Handed to ${handoff.name}`, detail: `${handoff.role} · “${handoff.title}”` })
+      }
+      if (!usedAi) {
+        trail.push({
+          key: 'house',
+          label: 'House reply',
+          detail: note ? 'the model did not answer' : 'no model connected',
+        })
+      }
+      trail.push({ key: 'saved', label: 'Saved to the thread' })
+
+      return ok({ body, delegate, note, trail, usedAi, ms: Date.now() - started })
     }
 
     case 'video-brief': {

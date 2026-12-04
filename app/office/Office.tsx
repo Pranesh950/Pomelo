@@ -13,8 +13,11 @@ import { ROLES, ROLE_MAP } from '@/lib/roles'
 import type { AgentData, DocData, MediaData, MessageData, OfficeData } from '@/lib/types'
 
 type Result = { ok: boolean; error?: string } & Record<string, unknown>
-type Panel = 'chat' | 'studio' | 'team' | 'settings' | null
+type Panel = 'studio' | 'team' | 'settings' | null
+type View = 'office' | 'chat'
 type Handoff = { agentId: string; role: string; message: string; doc?: DocData }
+type TrailStep = { key: string; label: string; detail?: string }
+type ReplyMeta = { ms: number | null; usedAi: boolean; trail: TrailStep[]; note: string | null }
 type AiCheck = {
   ok: boolean
   provider: string | null
@@ -103,6 +106,31 @@ function CharThumb({ sheet, size = 18 }: { sheet: number | null; size?: number }
   )
 }
 
+/** The receipt under a CMO reply: what actually ran, in order. */
+function Trace({ meta, name }: { meta: ReplyMeta; name: string }) {
+  return (
+    <div className="trace" aria-label={`How ${name} answered`}>
+      <div className="trace__head">
+        <span className={meta.usedAi ? 'trace__badge trace__badge--live' : 'trace__badge'} aria-hidden="true" />
+        <b>{meta.usedAi ? 'Model run' : 'House reply'}</b>
+        {meta.ms !== null && <span className="trace__ms">{(meta.ms / 1000).toFixed(1)} s</span>}
+      </div>
+      <ol className="trace__steps">
+        {meta.trail.map((step, index) => (
+          <li key={`${step.key}-${index}`} className={step.key === 'handoff' ? 'trace__step trace__step--hand' : 'trace__step'}>
+            <span className="trace__mark" aria-hidden="true" />
+            <span className="trace__body">
+              <b>{step.label}</b>
+              {step.detail && <small>{step.detail}</small>}
+            </span>
+          </li>
+        ))}
+      </ol>
+      {meta.note && <p className="trace__note">Why the fallback: {meta.note}</p>}
+    </div>
+  )
+}
+
 export function Office({ data }: { data: OfficeData }) {
   const router = useRouter()
   const [agents, setAgents] = useState<AgentData[]>(data.agents)
@@ -118,6 +146,8 @@ export function Office({ data }: { data: OfficeData }) {
   const [toolsCheck, setToolsCheck] = useState<{ ok: boolean; called: boolean; ms: number | null; tried: AiCheck['tried'] } | null>(null)
   const [checking, setChecking] = useState(false)
   const [panel, setPanel] = useState<Panel>(null)
+  const [view, setView] = useState<View>('office')
+  const [meta, setMeta] = useState<Record<string, ReplyMeta>>({})
   const [profileId, setProfileId] = useState<string | null>(null)
   const [preview, setPreview] = useState<string | null>(null)
   const [input, setInput] = useState('')
@@ -162,10 +192,10 @@ export function Office({ data }: { data: OfficeData }) {
   }, [])
 
   useEffect(() => {
-    if (panel !== 'chat') return
+    if (view !== 'chat') return
     const node = threadRef.current
     if (node) node.scrollTop = node.scrollHeight
-  }, [messages.length, panel, busy, document?.id])
+  }, [messages.length, view, busy, document?.id])
 
   function togglePanel(next: Exclude<Panel, null>) {
     setError('')
@@ -173,14 +203,23 @@ export function Office({ data }: { data: OfficeData }) {
     setPanel((current) => (current === next ? null : next))
   }
 
+  function showView(next: View) {
+    setError('')
+    setPanel(null)
+    setProfileId(null)
+    setView(next)
+  }
+
   function openAgent(agent: AgentData) {
     setError('')
     if (agent.role === 'cmo') {
       setProfileId(null)
-      setPanel('chat')
+      setPanel(null)
+      setView('chat')
       return
     }
     setPanel(null)
+    setView('office')
     setProfileId((current) => (current === agent.id ? null : agent.id))
   }
 
@@ -191,7 +230,8 @@ export function Office({ data }: { data: OfficeData }) {
     setBusy('chat')
     setError('')
     setInput('')
-    setPanel('chat')
+    setPanel(null)
+    setView('chat')
 
     const optimistic: MessageData = {
       id: `sent-${Date.now()}`,
@@ -212,10 +252,21 @@ export function Office({ data }: { data: OfficeData }) {
     }
 
     if (result.body) {
+      const replyId = `reply-${Date.now()}`
       setMessages((prev) => [
         ...prev,
-        { id: `reply-${Date.now()}`, agentId: cmo.id, author: 'agent', body: String(result.body) },
+        { id: replyId, agentId: cmo.id, author: 'agent', body: String(result.body) },
       ])
+      const trail = Array.isArray(result.trail) ? (result.trail as TrailStep[]) : []
+      setMeta((prev) => ({
+        ...prev,
+        [replyId]: {
+          ms: typeof result.ms === 'number' ? result.ms : null,
+          usedAi: Boolean(result.usedAi),
+          trail,
+          note: typeof result.note === 'string' ? result.note : null,
+        },
+      }))
     }
 
     const handoff = result.delegate as Handoff | null | undefined
@@ -227,6 +278,7 @@ export function Office({ data }: { data: OfficeData }) {
       if (handoff.doc) {
         const doc = handoff.doc
         setDocuments((prev) => [doc, ...prev.filter((item) => item.id !== doc.id)])
+        setPreview(doc.id)
       }
       setDelegate({ agentId: handoff.agentId, nonce: Date.now() })
     }
@@ -275,7 +327,8 @@ export function Office({ data }: { data: OfficeData }) {
     if (doc) {
       setDocuments((prev) => [doc, ...prev.filter((item) => item.id !== doc.id)])
       setPreview(doc.id)
-      setPanel('chat')
+      setPanel(null)
+      setView('chat')
     }
   }
 
@@ -496,22 +549,14 @@ export function Office({ data }: { data: OfficeData }) {
   }
 
   const title =
-    panel === 'chat'
-      ? cmo?.name ?? 'Your CMO'
-      : panel === 'studio'
-        ? 'The studio'
-        : panel === 'team'
-          ? `${agents.length} on the floor`
-          : 'Customise the office'
+    panel === 'studio'
+      ? 'The studio'
+      : panel === 'team'
+        ? `${agents.length} on the floor`
+        : 'Customise the office'
 
   const eyebrow =
-    panel === 'chat'
-      ? 'Your CMO'
-      : panel === 'studio'
-        ? 'Clips & cuts'
-        : panel === 'team'
-          ? 'The roster'
-          : 'Office settings'
+    panel === 'studio' ? 'Clips & cuts' : panel === 'team' ? 'The roster' : 'Office settings'
 
   const editor = agents.find((agent) => agent.role === 'video') ?? null
 
@@ -524,6 +569,7 @@ export function Office({ data }: { data: OfficeData }) {
         setProfileId(null)
       }}
     >
+      {view === 'office' && (
       <div
         className="hq__room"
         onClick={() => {
@@ -571,8 +617,7 @@ export function Office({ data }: { data: OfficeData }) {
               )
             }
 
-            const active =
-              index === 0 ? panel === 'chat' : profileId === agent.id
+            const active = profileId === agent.id
             return (
               <Fragment key={spot.key}>
                 <button
@@ -609,8 +654,143 @@ export function Office({ data }: { data: OfficeData }) {
         </div>
 
       </div>
+      )}
+
+      {view === 'chat' && (
+        <section className="hq__chatview" aria-label={`Chat with ${cmo?.name ?? 'your CMO'}`}>
+          {cmo ? (
+            <div className="hq__chatview-inner">
+              <header className="hq__chatview-head">
+                <AgentSprite roleSlug="cmo" name={cmo.name} size={2} />
+                <div className="hq__chatview-id">
+                  <p className="hq__eyebrow">Your CMO · {data.me.company}</p>
+                  <h1 className="hq__chatview-title">{cmo.name}</h1>
+                </div>
+                <span className="hq__state">
+                  <Dot agent={cmo} />
+                  {statusText(cmo)}
+                </span>
+                <button
+                  className="hq__mini hq__mini--ghost hq__chatview-back"
+                  onClick={() => showView('office')}
+                >
+                  Back to the floor
+                </button>
+              </header>
+
+              <div className="hq__chatview-thread" ref={threadRef}>
+                <div className="hq__chatview-col">
+                  {cmoMessages.length === 0 && (
+                    <p className="hq__muted">Say what you want to launch. Your CMO answers and calls in help.</p>
+                  )}
+                  {cmoMessages.slice(-60).map((message) =>
+                    message.author === 'you' ? (
+                      <div key={message.id} className="hq__msg hq__msg--you">
+                        <span className="hq__who">You</span>
+                        <p>{message.body}</p>
+                      </div>
+                    ) : (
+                      <div key={message.id} className="hq__turn">
+                        <div className="hq__msg hq__msg--cmo">
+                          <span className="hq__who">{cmo.name}</span>
+                          <Rich text={message.body} />
+                        </div>
+                        {meta[message.id] && <Trace meta={meta[message.id]} name={cmo.name} />}
+                      </div>
+                    ),
+                  )}
+
+                  {busy === 'chat' && (
+                    <div className="hq__turn">
+                      <div className="hq__msg hq__msg--cmo hq__msg--live">
+                        <span className="hq__who">{cmo.name}</span>
+                        <Thinking
+                          label="Thinking"
+                          steps={[
+                            'reading the thread',
+                            'weighing who should cut it',
+                            'handing it to a specialist',
+                            'writing the reply',
+                          ]}
+                        />
+                        <p className="hq__live-note">
+                          One model run answers you. If a hired specialist fits the brief, your CMO hands the work over
+                          and waits for their document before replying.
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
+                  {document && (
+                    <article className="hq__paper hq__paper--chat">
+                      <div className="hq__paper-head">
+                        <b>{document.title}</b>
+                        <button className="hq__close" onClick={() => setPreview(null)} aria-label="Close deliverable">
+                          ×
+                        </button>
+                      </div>
+                      <div className="hq__paper-body">
+                        <Rich text={document.body} />
+                      </div>
+                    </article>
+                  )}
+                </div>
+              </div>
+
+              <footer className="hq__chatview-foot">
+                <div className="hq__chatview-col">
+                  <div className="hq__chat-tools">
+                    {(ROLE_MAP.cmo?.playbooks ?? []).map((playbook) => (
+                      <button
+                        key={playbook.id}
+                        className="hq__chip"
+                        onClick={() => runPlaybook(cmo.id, playbook.id)}
+                        disabled={busy === `playbook-${playbook.id}`}
+                      >
+                        {busy === `playbook-${playbook.id}` ? 'Writing…' : playbook.title}
+                      </button>
+                    ))}
+                  </div>
+                  <form className="hq__compose" onSubmit={onSubmit}>
+                    <textarea
+                      className="hq__input"
+                      value={input}
+                      onChange={(event) => setInput(event.target.value)}
+                      onKeyDown={onKeyDown}
+                      placeholder={`Ask ${cmo.name} what to do next…`}
+                      aria-label="Message your CMO"
+                      rows={1}
+                    />
+                    <button className="hq__send" type="submit" disabled={busy === 'chat' || !input.trim()}>
+                      {busy === 'chat' ? '…' : 'Send'}
+                    </button>
+                  </form>
+                </div>
+              </footer>
+            </div>
+          ) : (
+            <p className="hq__muted">No CMO on the floor yet.</p>
+          )}
+        </section>
+      )}
 
       <header className="hq__bar">
+        <div className="hq__views" role="group" aria-label="Switch view">
+          <button
+            className={view === 'office' ? 'hq__view hq__view--on' : 'hq__view'}
+            onClick={() => showView('office')}
+            aria-pressed={view === 'office'}
+          >
+            Office
+          </button>
+          <button
+            className={view === 'chat' ? 'hq__view hq__view--on' : 'hq__view'}
+            onClick={() => showView('chat')}
+            aria-pressed={view === 'chat'}
+          >
+            Chat <span>{cmo ? cmo.name : ''}</span>
+          </button>
+        </div>
         <div className="hq__bar-actions">
           <button
             className={panel === 'team' ? 'hq__pill hq__pill--on' : 'hq__pill'}
@@ -640,7 +820,7 @@ export function Office({ data }: { data: OfficeData }) {
       )}
 
       {panel && (
-        <aside className={panel === 'chat' ? 'hq__panel hq__panel--chat' : 'hq__panel'} aria-label={eyebrow}>
+        <aside className="hq__panel" aria-label={eyebrow}>
           <div className="hq__panel-head">
             <div>
               <p className="hq__eyebrow">{eyebrow}</p>
@@ -650,86 +830,6 @@ export function Office({ data }: { data: OfficeData }) {
               ×
             </button>
           </div>
-
-          {panel === 'chat' && cmo && (
-            <>
-              <div className="hq__chat-status">
-                <AgentSprite roleSlug="cmo" name={cmo.name} size={2} />
-                <span className="hq__state">
-                  <Dot agent={cmo} />
-                  {statusText(cmo)}
-                </span>
-                <span className="hq__chat-hint">Only your CMO can be briefed.</span>
-              </div>
-
-              <div className="hq__thread hq__thread--panel" ref={threadRef}>
-                {cmoMessages.length === 0 && (
-                  <p className="hq__muted">Say what you want to launch. Your CMO answers and calls in help.</p>
-                )}
-                {cmoMessages.slice(-40).map((message) =>
-                  message.author === 'you' ? (
-                    <div key={message.id} className="hq__msg hq__msg--you">
-                      <span className="hq__who">You</span>
-                      <p>{message.body}</p>
-                    </div>
-                  ) : (
-                    <div key={message.id} className="hq__msg">
-                      <span className="hq__who">{cmo.name}</span>
-                      <Rich text={message.body} />
-                    </div>
-                  ),
-                )}
-                {busy === 'chat' && (
-                  <Thinking
-                    label={`${cmo.name} is working`}
-                    steps={['reading the thread', 'checking the playbook', 'picking who cuts it', 'writing the reply']}
-                  />
-                )}
-
-                {document && (
-                  <article className="hq__paper hq__paper--chat">
-                    <div className="hq__paper-head">
-                      <b>{document.title}</b>
-                      <button className="hq__close" onClick={() => setPreview(null)} aria-label="Close deliverable">
-                        ×
-                      </button>
-                    </div>
-                    <div className="hq__paper-body">
-                      <Rich text={document.body} />
-                    </div>
-                  </article>
-                )}
-              </div>
-
-              <div className="hq__chat-tools">
-                {(ROLE_MAP.cmo?.playbooks ?? []).map((playbook) => (
-                  <button
-                    key={playbook.id}
-                    className="hq__chip"
-                    onClick={() => runPlaybook(cmo.id, playbook.id)}
-                    disabled={busy === `playbook-${playbook.id}`}
-                  >
-                    {busy === `playbook-${playbook.id}` ? 'Writing…' : playbook.title}
-                  </button>
-                ))}
-              </div>
-
-              <form className="hq__compose" onSubmit={onSubmit}>
-                <textarea
-                  className="hq__input"
-                  value={input}
-                  onChange={(event) => setInput(event.target.value)}
-                  onKeyDown={onKeyDown}
-                  placeholder={`Ask ${cmo.name} what to do next…`}
-                  aria-label="Message your CMO"
-                  rows={1}
-                />
-                <button className="hq__send" type="submit" disabled={busy === 'chat' || !input.trim()}>
-                  {busy === 'chat' ? '…' : 'Send'}
-                </button>
-              </form>
-            </>
-          )}
 
           {panel === 'team' && (
             <div className="hq__panel-body">
@@ -1039,7 +1139,7 @@ export function Office({ data }: { data: OfficeData }) {
         </aside>
       )}
 
-      {profile && (
+      {view === 'office' && profile && (
         <section className="hq__profile" aria-label={`${profile.name}, ${statusText(profile)}`}>
           <div className="hq__profile-head">
             <AgentSprite roleSlug={profile.role} name={profile.name} size={2} />
