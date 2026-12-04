@@ -115,6 +115,7 @@ export function Office({ data }: { data: OfficeData }) {
   const [studioDoc, setStudioDoc] = useState<DocData | null>(null)
   const [check, setCheck] = useState<AiCheck | null>(null)
   const [sdkCheck, setSdkCheck] = useState<{ ok: boolean; ms: number | null; sample: string | null; tried: AiCheck['tried'] } | null>(null)
+  const [toolsCheck, setToolsCheck] = useState<{ ok: boolean; called: boolean; ms: number | null; tried: AiCheck['tried'] } | null>(null)
   const [checking, setChecking] = useState(false)
   const [panel, setPanel] = useState<Panel>(null)
   const [profileId, setProfileId] = useState<string | null>(null)
@@ -455,6 +456,7 @@ export function Office({ data }: { data: OfficeData }) {
     setChecking(true)
     setCheck(null)
     setSdkCheck(null)
+    setToolsCheck(null)
     setError('')
     try {
       const response = await fetch('/api/ai-check', { cache: 'no-store' })
@@ -462,11 +464,13 @@ export function Office({ data }: { data: OfficeData }) {
         ok: boolean
         check?: AiCheck
         sdk?: { ok: boolean; ms: number | null; sample: string | null; tried: AiCheck['tried'] }
+        tools?: { ok: boolean; called: boolean; ms: number | null; tried: AiCheck['tried'] }
         error?: string
       }
       if (!data.ok || !data.check) throw new Error(data.error ?? 'That check did not run.')
       setCheck(data.check)
       setSdkCheck(data.sdk ?? null)
+      setToolsCheck(data.tools ?? null)
     } catch (error) {
       setError(error instanceof Error ? error.message : 'That check did not run.')
     } finally {
@@ -946,6 +950,16 @@ export function Office({ data }: { data: OfficeData }) {
                       ? sdkCheck.ok
                         ? `answering in ${sdkCheck.ms} ms (“${sdkCheck.sample}”)`
                         : sdkCheck.tried.map((item) => `${item.provider}: ${item.message}`).join(' · ')
+                      : 'not checked'}
+                  </p>
+                )}
+                {check && (
+                  <p className="hq__muted">
+                    Delegation tool:{' '}
+                    {toolsCheck
+                      ? toolsCheck.called
+                        ? `calling through in ${toolsCheck.ms} ms`
+                        : 'the model answered without calling it'
                       : 'not checked'}
                   </p>
                 )}

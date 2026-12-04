@@ -463,21 +463,31 @@ async function cmoReply(
             if (!person || !role) return 'That desk is empty. Answer without delegating.'
 
             const specialist = buildAgent(person, input.company, 'document')
-            const result = await run(
-              specialist,
-              [
-                `Brief from ${input.person.name}, the CMO at ${input.company}:`,
-                brief,
-                '',
-                'Write the document for this brief now.',
-              ].join('\n'),
-              { signal, maxTurns: 3 },
-            )
+            const prompt = [
+              `Brief from ${input.person.name}, the CMO at ${input.company}:`,
+              brief,
+              '',
+              'Write the document for this brief now.',
+            ].join('\n')
+            const fallbackTitle = role.playbooks[0]?.title ?? `${role.title} brief`
 
-            const text = asText(result.finalOutput)
-            if (!text) return 'That specialist did not return a document. Answer without delegating.'
+            // Free routers occasionally answer with nothing; one retry is cheaper
+            // than telling the user a handoff happened when no document exists.
+            let doc: { title: string; body: string } | null = null
+            for (let pass = 0; pass < 2 && !doc; pass += 1) {
+              if (signal.aborted) break
+              try {
+                const result = await run(specialist, prompt, { signal, maxTurns: 3 })
+                const text = asText(result.finalOutput)
+                if (text) doc = parseDocument(text, fallbackTitle)
+              } catch (error) {
+                console.error(`Delegation to ${roleSlug} failed: ${describe(error)}`)
+              }
+            }
 
-            const doc = parseDocument(text, role.playbooks[0]?.title ?? `${role.title} brief`)
+            if (!doc) {
+              return `The document did not arrive. Tell the user in one line that ${person.name} could not finish it just now and they can ask again; do not say it is ready.`
+            }
             delegation = {
               agentId: person.id,
               agentName: person.name,
