@@ -60,6 +60,24 @@ const SCHEMA_STATEMENTS = [
     created_at timestamptz not null default now(),
     unique (user_id, provider)
   )`,
+  `create table if not exists media (
+    id uuid primary key default gen_random_uuid(),
+    user_id uuid not null references users(id) on delete cascade,
+    name text not null,
+    mime text not null,
+    size integer not null,
+    seconds numeric,
+    width integer,
+    height integer,
+    complete boolean not null default false,
+    created_at timestamptz not null default now()
+  )`,
+  `create table if not exists media_chunks (
+    media_id uuid not null references media(id) on delete cascade,
+    idx integer not null,
+    data text not null,
+    primary key (media_id, idx)
+  )`,
   `create table if not exists documents (
     id uuid primary key default gen_random_uuid(),
     user_id uuid not null references users(id) on delete cascade,

@@ -134,6 +134,21 @@ export const ROLES: Role[] = [
     ],
   },
   {
+    slug: 'video',
+    title: 'Video Editor',
+    plate: 'VIDEO',
+    color: '#b7a5f0',
+    tagline: 'Cuts the clip that sells',
+    blurb:
+      'Turns raw footage into a cut that holds attention: hook, rhythm, captions and the right aspect ratio for each feed. Works from the studio.',
+    front: 'craft',
+    focus: ['Hook & first frame', 'Cut rhythm', 'Captions & sound', 'Aspect ratios & exports'],
+    playbooks: [
+      { id: 'edit-plan', title: 'Edit plan for a raw clip', summary: 'Hook, cut list, captions and delivery specs.' },
+      { id: 'cutdown-pack', title: 'Short-form cutdown pack', summary: 'One clip, four cuts, with the first three seconds written.' },
+    ],
+  },
+  {
     slug: 'copy',
     title: 'Copywriter',
     plate: 'COPY',
@@ -165,6 +180,7 @@ const FIRST_NAMES: Record<string, string[]> = {
   brand: ['Bette', 'Cove', 'Otto', 'Lux'],
   analytics: ['Ada', 'Cris', 'Noor', 'Pax'],
   copy: ['Wes', 'Hazel', 'Bo', 'Cleo'],
+  video: ['Nico', 'Rae', 'Jules', 'Mika'],
 }
 
 export function pickName(slug: string, taken: string[]): string {

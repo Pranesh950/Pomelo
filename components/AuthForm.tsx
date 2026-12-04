@@ -67,7 +67,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
             name="company"
             value={company}
             onChange={(event) => setCompany(event.target.value)}
-            placeholder="Acme Labs"
+            placeholder="Your company"
             autoComplete="organization"
             maxLength={60}
           />

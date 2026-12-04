@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { currentUser } from '@/lib/auth'
-import { db, hasDb } from '@/lib/db'
+import { db, ensureSchema, hasDb } from '@/lib/db'
 import type { OfficeData } from '@/lib/types'
 import { Office } from './Office'
 
@@ -33,6 +33,7 @@ export default async function OfficePage() {
   if (!me) redirect('/login')
 
   const sql = db()
+  await ensureSchema()
 
   const agentRows = await sql`
     select id, role, name, approved, paused, sprite from agents
@@ -50,6 +51,13 @@ export default async function OfficePage() {
       limit 400
     ) recent
     order by id asc
+  `
+
+  const mediaRows = await sql`
+    select id, name, mime, size, seconds, width, height, created_at from media
+    where user_id = ${me.id} and complete = true
+    order by created_at desc
+    limit 24
   `
 
   const documentRows = await sql`
@@ -85,6 +93,16 @@ export default async function OfficePage() {
       agentId: String(row.agent_id),
       author: row.author === 'you' ? 'you' : 'agent',
       body: String(row.body),
+    })),
+    media: mediaRows.map((row) => ({
+      id: String(row.id),
+      name: String(row.name),
+      mime: String(row.mime),
+      size: Number(row.size),
+      seconds: row.seconds === null || row.seconds === undefined ? null : Number(row.seconds),
+      width: row.width === null || row.width === undefined ? null : Number(row.width),
+      height: row.height === null || row.height === undefined ? null : Number(row.height),
+      createdAt: new Date(String(row.created_at)).toISOString(),
     })),
     documents: documentRows.map((row) => ({
       id: String(row.id),

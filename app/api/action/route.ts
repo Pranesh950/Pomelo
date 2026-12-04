@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server'
-import { aiChat, aiEnabled } from '@/lib/ai'
+import { aiChat, aiDocument, aiEnabled } from '@/lib/ai'
 import { createSession, currentUser, destroySession, hashPassword, verifyPassword } from '@/lib/auth'
 import { db, ensureSchema, hasDb } from '@/lib/db'
 import { DECOR_IDS } from '@/lib/decor'
 import { intro, reply, suggestedRole } from '@/lib/knowledge'
 import { buildPlaybook } from '@/lib/playbooks'
 import { pickName, ROLE_MAP } from '@/lib/roles'
+import { buildEditBrief } from '@/lib/video'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -184,7 +185,7 @@ export async function POST(request: Request) {
               const { agentId: specialistId, agentName, role, title, body: docBody } = ai.delegation
               const inserted = await sql`
                 insert into documents (user_id, agent_id, title, kind, body)
-                values (${me.id}, ${specialistId}, ${title}, 'ai-brief', ${docBody})
+                values (${me.id}, ${specialistId}, ${title}, 'brief', ${docBody})
                 returning id, created_at
               `
               const note = `${agentName} picked up the brief from ${String(agent.name)} and pulled ${title}.`
@@ -200,7 +201,7 @@ export async function POST(request: Request) {
                   id: String(inserted[0].id),
                   agentId: specialistId,
                   title,
-                  kind: 'ai-brief',
+                  kind: 'brief',
                   body: docBody,
                   createdAt: new Date(String(inserted[0].created_at)).toISOString(),
                 },
@@ -271,6 +272,87 @@ export async function POST(request: Request) {
       await sql`insert into messages (agent_id, author, body) values (${String(agent.id)}, 'agent', ${body})`
 
       return ok({ body, delegate })
+    }
+
+    case 'video-brief': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      const editorId = String(payload.agentId ?? '')
+      const mediaId = String(payload.mediaId ?? '')
+      if (!UUID_RE.test(editorId) || !UUID_RE.test(mediaId)) return bad('That clip is not in the studio.', 404)
+
+      const editorRows = await sql`
+        select id, role, name from agents
+        where id = ${editorId} and user_id = ${me.id}
+        limit 1
+      `
+      const editor = editorRows[0]
+      if (!editor || String(editor.role) !== 'video') return bad('Hire the Video Editor before briefing a clip.')
+
+      const clipRows = await sql`
+        select name, seconds, width, height from media
+        where id = ${mediaId} and user_id = ${me.id} and complete = true
+        limit 1
+      `
+      const clip = clipRows[0]
+      if (!clip) return bad('That clip is not in the studio.', 404)
+
+      const facts = {
+        name: String(clip.name),
+        seconds: clip.seconds === null || clip.seconds === undefined ? null : Number(clip.seconds),
+        width: clip.width === null || clip.width === undefined ? null : Number(clip.width),
+        height: clip.height === null || clip.height === undefined ? null : Number(clip.height),
+      }
+
+      let doc = buildEditBrief({ company: me.company, agentName: String(editor.name), clip: facts })
+
+      // The editor never sees the file itself, so the brief works from its real
+      // length and shape and never claims what happens inside a shot.
+      if (aiEnabled()) {
+        try {
+          const ai = await aiDocument({
+            person: { id: String(editor.id), role: 'video', name: String(editor.name) },
+            company: me.company,
+            prompt: [
+              `A client uploaded a clip called "${facts.name}".`,
+              facts.seconds ? `It runs ${Math.round(facts.seconds)} seconds.` : 'Its length could not be read.',
+              facts.width && facts.height ? `It is ${facts.width}×${facts.height}.` : 'Its dimensions could not be read.',
+              'You cannot watch the file, so never describe what happens inside a shot.',
+              'Write the edit plan the client can run against this clip: what to do with the first three seconds, the cut structure with timecodes for a clip this long, captions, sound, deliverables and a pre-export checklist.',
+              `Start with one H1 title, for example "Edit plan · ${facts.name}".`,
+            ].join(' '),
+            fallbackTitle: doc.title,
+          })
+          if (ai) doc = ai
+        } catch (error) {
+          console.error('Video brief failed:', error instanceof Error ? error.message : 'unknown error')
+        }
+      }
+
+      const inserted = await sql`
+        insert into documents (user_id, agent_id, title, kind, body)
+        values (${me.id}, ${String(editor.id)}, ${doc.title}, 'video-brief', ${doc.body})
+        returning id, created_at
+      `
+      const note = `${String(editor.name)} cut a plan for ${facts.name} and left it in the studio.`
+      await sql`
+        insert into messages (agent_id, author, body)
+        values (${String(editor.id)}, 'agent', ${note})
+      `
+
+      return ok({
+        message: note,
+        agent: { id: String(editor.id), name: String(editor.name) },
+        doc: {
+          id: String(inserted[0].id),
+          agentId: String(editor.id),
+          title: doc.title,
+          kind: 'video-brief',
+          body: doc.body,
+          createdAt: new Date(String(inserted[0].created_at)).toISOString(),
+        },
+      })
     }
 
     case 'approve': {

@@ -393,12 +393,12 @@ One number moved, one hypothesis, one test queued. A report without a decision i
 ### The six numbers
 | Metric | This week | Last week | Note |
 | --- | --- | --- | --- |
-| Qualified signups | | | |
-| Traffic by channel | | | |
-| Conversion by step | | | |
-| CAC (blended) | | | |
-| Flow revenue | | | |
-| Payback (months) | | | |
+| Qualified signups | Pull from the CRM | Compare to the same weekday last week | The only number the team is judged on |
+| Traffic by channel | Top two sources only | Same two sources | Name the source that moved |
+| Conversion by step | Worst step in the funnel | Same step | One step, one owner |
+| CAC (blended) | Spend divided by qualified signups | Same method | Say if a channel is still learning |
+| Flow revenue | Email and lifecycle only | Same flows | Exclude one-off launches |
+| Payback (months) | CAC divided by monthly gross margin | Same method | Flag anything over the ceiling |
 
 ### Three notes, one screen
 1. **What moved** and the most likely cause.
@@ -441,7 +441,7 @@ One CTA, repeated. No newsletter box in the footer fighting with it.
 **Subject:** your Monday report is ready
 **Preview:** six numbers, one screen, 30 seconds.
 
-Hi [first name],
+Hi there,
 
 Last week you spent Friday assembling numbers. This week they are already in one place.
 
@@ -454,7 +454,7 @@ Here is what ${ctx.company} pulled together for you:
 
 If a number looks wrong, reply and tell me. I read every one.
 
-— [name], ${ctx.agentName}
+— ${ctx.agentName}, ${ctx.company}
 
 ### Ten subject lines
 1. your Monday report is ready
@@ -469,6 +469,57 @@ If a number looks wrong, reply and tell me. I read every one.
 10. your numbers, without the export
 
 Test two against a 10% sample. Six words or fewer, lowercase often wins.
+`,
+  'edit-plan': (ctx) =>
+    `${head(ctx, 'Edit plan')}
+### The shape
+| Slot | Share of runtime | Job |
+| --- | --- | --- |
+| Hook | First 3 seconds | Movement, a face or the product working. No logo, no title card. |
+| Problem | 3–8 seconds | Name the cost in one sentence a buyer would repeat. |
+| Proof | 8–70% | Demo or result. Cut on movement, not on coverage. |
+| Outcome | 70–90% | The change: before and after, or the number. |
+| Ask | Last 10% | One line, one action, held long enough to read. |
+
+### Three hooks to test
+1. The cost, stated plainly.
+2. The contrarian line a buyer already believes.
+3. The result first, then how ${ctx.company} got there.
+
+### Cuts
+- Cut on movement or on a beat; if a cut lands on neither, move it.
+- Remove every pause, filler and repeated sentence. Keep one room-tone bed under the dialogue.
+- Hold the last frame for half a second so players do not clip the CTA.
+
+### Captions
+Two lines, about six words a line, timed to the spoken word. Burn them in for social, ship an SRT everywhere else.
+
+### Deliverables
+A 16:9 master, a 9:16 cutdown and a 15-second cut, all opening on the same first frame. One thumbnail still, exported from the hook.
+`,
+
+  'cutdown-pack': (ctx) =>
+    `${head(ctx, 'Short-form cutdown pack')}
+### Cut A · 30 seconds
+- **0–3s:** the strongest frame in the file, motion first.
+- **3–10s:** the problem in one sentence over the working shot.
+- **10–24s:** the demo, cut tight, no narration over a static screen.
+- **24–30s:** the result and one line from ${ctx.company}.
+
+### Cut B · 15 seconds
+- **0–3s:** the same first frame, so the two cuts feel like one campaign.
+- **3–11s:** one proof point, captioned.
+- **11–15s:** the ask.
+
+### Cut C · 6 seconds
+- No dialogue. One number, one caption, one action.
+- Built to loop: the last frame matches the first.
+
+### Cut D · silent
+- Every claim as a caption. This is the version most people actually watch.
+
+### Export notes
+Same first frame across all four. Name each file with the cut length and aspect. Deliver a still from the hook as the thumbnail for every cut.
 `,
 }
 

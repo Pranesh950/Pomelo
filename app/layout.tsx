@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Polema — a marketing department of AI agents',
+  title: 'Polema — your marketing department',
   description:
-    'A pixel-art office staffed by AI marketing agents. Start with a CMO, hire specialists as the work grows, and brief them from one thread.',
+    'A pixel-art office staffed by marketing specialists. Start with a CMO, hire the desks you need, brief them from one thread, and cut your first clip in the studio.',
 }
 
 export const viewport: Viewport = {

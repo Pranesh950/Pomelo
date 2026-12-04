@@ -130,7 +130,7 @@ function houseRules(): string {
     'Answer as a sharp colleague, not a report generator.',
     'Plain markdown, short paragraphs, no top-level heading for a normal chat reply.',
     'Be specific to the company and the conversation. Do not explain basic marketing vocabulary.',
-    'Never invent numbers, customers, benchmarks, competitors or platform data. If a number is missing, name what you need or label it MISSING.',
+    'Never invent numbers, customers, benchmarks, competitors or platform data. If a number is missing, say plainly what you need instead of leaving a blank or a placeholder.',
     'Ask at most one clarifying question; otherwise end with the most useful next move.',
   ].join('\n- ')
 }
@@ -297,6 +297,33 @@ async function cmoReply(
   if (!body) return null
 
   return { body, delegation }
+}
+
+export type AiDocumentInput = {
+  person: Person
+  company: string
+  prompt: string
+  fallbackTitle: string
+}
+
+/** One working document from a single desk, used by the studio and the CMO. */
+export async function aiDocument(
+  input: AiDocumentInput,
+): Promise<{ title: string; body: string } | null> {
+  if (!config()) return null
+
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 55_000)
+
+  try {
+    const agent = buildAgent(input.person, input.company, 'document')
+    const result = await run(agent, input.prompt, { signal: controller.signal, maxTurns: 3 })
+    const text = asText(result.finalOutput)
+    if (!text) return null
+    return parseDocument(text, input.fallbackTitle)
+  } finally {
+    clearTimeout(timer)
+  }
 }
 
 export async function aiChat(input: {

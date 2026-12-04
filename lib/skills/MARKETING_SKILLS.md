@@ -22,3 +22,4 @@ Copyright (c) 2025 Corey Haines.
 | Brand Designer | `brand` | `skills/image` |
 | Analytics Lead | `analytics` | `skills/analytics` |
 | Copywriter | `copy` | `skills/copywriting` |
+| Video Editor | `video` | `skills/social` + `skills/ads` (video sections), condensed for cutting |

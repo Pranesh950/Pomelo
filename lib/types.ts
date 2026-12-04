@@ -14,6 +14,17 @@ export type MessageData = {
   body: string
 }
 
+export type MediaData = {
+  id: string
+  name: string
+  mime: string
+  size: number
+  seconds: number | null
+  width: number | null
+  height: number | null
+  createdAt: string
+}
+
 export type DocData = {
   id: string
   agentId: string | null
@@ -30,6 +41,7 @@ export type OfficeData = {
   }
   agents: AgentData[]
   messages: MessageData[]
+  media: MediaData[]
   documents: DocData[]
   decor: string[]
 }
