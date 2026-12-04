@@ -4,7 +4,7 @@ import './globals.css'
 export const metadata: Metadata = {
   title: 'Polema — a marketing department of AI agents',
   description:
-    'A pixel-art office staffed by AI marketing agents. Start with a CMO, hire specialists as the work grows, and connect the channels they work from.',
+    'A pixel-art office staffed by AI marketing agents. Start with a CMO, hire specialists as the work grows, and brief them from one thread.',
 }
 
 export const viewport: Viewport = {

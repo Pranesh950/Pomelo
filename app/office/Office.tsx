@@ -6,7 +6,6 @@ import { AgentSprite } from '@/components/AgentSprite'
 import { OfficeRadio } from '@/components/OfficeRadio'
 import { PixelOffice, SPOTS } from '@/components/PixelOffice'
 import { Rich } from '@/components/Rich'
-import { CHANNELS, type Channel } from '@/lib/channels'
 import { DECOR_SETS } from '@/lib/decor'
 import { ROLES, ROLE_MAP } from '@/lib/roles'
 import type { AgentData, DocData, MessageData, OfficeData } from '@/lib/types'
@@ -63,13 +62,11 @@ export function Office({ data }: { data: OfficeData }) {
   const [agents, setAgents] = useState<AgentData[]>(data.agents)
   const [messages, setMessages] = useState<MessageData[]>(data.messages)
   const [documents, setDocuments] = useState<DocData[]>(data.documents)
-  const [channels, setChannels] = useState(data.channels)
   const [decor, setDecor] = useState<string[]>(data.decor)
   const [panel, setPanel] = useState<Panel>(null)
   const [profileId, setProfileId] = useState<string | null>(null)
   const [preview, setPreview] = useState<string | null>(null)
   const [input, setInput] = useState('')
-  const [handles, setHandles] = useState<Record<string, string>>({})
   const [error, setError] = useState('')
   const [busy, setBusy] = useState<string | null>(null)
   const [delegate, setDelegate] = useState<{ agentId: string; nonce: number } | null>(null)
@@ -297,45 +294,6 @@ export function Office({ data }: { data: OfficeData }) {
       setDecor(previous)
       setError(result.error ?? 'That set did not stick.')
     }
-  }
-
-  async function connect(channel: Channel) {
-    if (busy) return
-    const account = (handles[channel.id] ?? '').trim()
-    if (!account) {
-      setError(`Add your ${channel.fieldLabel.toLowerCase()} for ${channel.name} first.`)
-      return
-    }
-
-    setBusy(`channel-${channel.id}`)
-    setError('')
-
-    const result = await call({ type: 'connect', provider: channel.id, account })
-    setBusy(null)
-
-    if (!result.ok) {
-      setError(result.error ?? 'That channel did not connect.')
-      return
-    }
-
-    setChannels((prev) => [...prev.filter((item) => item.provider !== channel.id), { provider: channel.id, account }])
-    setHandles((prev) => ({ ...prev, [channel.id]: '' }))
-  }
-
-  async function disconnect(channel: Channel) {
-    if (busy) return
-    setBusy(`channel-${channel.id}`)
-    setError('')
-
-    const result = await call({ type: 'disconnect', provider: channel.id })
-    setBusy(null)
-
-    if (!result.ok) {
-      setError(result.error ?? 'That channel did not disconnect.')
-      return
-    }
-
-    setChannels((prev) => prev.filter((item) => item.provider !== channel.id))
   }
 
   async function signOut() {
@@ -621,48 +579,6 @@ export function Office({ data }: { data: OfficeData }) {
                   </button>
                 </div>
               ))}
-
-              <p className="hq__label">Channels</p>
-              {CHANNELS.map((channel) => {
-                const live = channels.find((item) => item.provider === channel.id)
-                return (
-                  <div className="hq__channel hq__channel--stack" key={channel.id}>
-                    <div className="hq__channel-row">
-                      <div className="hq__card-text">
-                        <b>{channel.name}</b>
-                        <small>{live ? live.account : channel.note}</small>
-                      </div>
-                      {live && (
-                        <button
-                          className="hq__mini hq__mini--ghost"
-                          onClick={() => disconnect(channel)}
-                          disabled={busy === `channel-${channel.id}`}
-                        >
-                          Remove
-                        </button>
-                      )}
-                    </div>
-                    {!live && (
-                      <div className="hq__link">
-                        <input
-                          className="hq__link-input"
-                          value={handles[channel.id] ?? ''}
-                          onChange={(event) => setHandles((prev) => ({ ...prev, [channel.id]: event.target.value }))}
-                          placeholder={channel.placeholder}
-                          aria-label={channel.fieldLabel}
-                        />
-                        <button
-                          className="hq__mini"
-                          onClick={() => connect(channel)}
-                          disabled={busy === `channel-${channel.id}` || !(handles[channel.id] ?? '').trim()}
-                        >
-                          {busy === `channel-${channel.id}` ? 'Linking…' : 'Link'}
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                )
-              })}
 
               <p className="hq__label">Account</p>
               <p className="hq__muted">{data.me.email}</p>

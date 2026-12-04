@@ -14,11 +14,6 @@ export type MessageData = {
   body: string
 }
 
-export type ChannelData = {
-  provider: string
-  account: string
-}
-
 export type DocData = {
   id: string
   agentId: string | null
@@ -35,7 +30,6 @@ export type OfficeData = {
   }
   agents: AgentData[]
   messages: MessageData[]
-  channels: ChannelData[]
   documents: DocData[]
   decor: string[]
 }

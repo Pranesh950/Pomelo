@@ -52,12 +52,6 @@ export default async function OfficePage() {
     order by id asc
   `
 
-  const channelRows = await sql`
-    select provider, account from channels
-    where user_id = ${me.id}
-    order by created_at asc
-  `
-
   const documentRows = await sql`
     select id, agent_id, title, kind, body, created_at from documents
     where user_id = ${me.id}
@@ -91,10 +85,6 @@ export default async function OfficePage() {
       agentId: String(row.agent_id),
       author: row.author === 'you' ? 'you' : 'agent',
       body: String(row.body),
-    })),
-    channels: channelRows.map((row) => ({
-      provider: String(row.provider),
-      account: String(row.account),
     })),
     documents: documentRows.map((row) => ({
       id: String(row.id),

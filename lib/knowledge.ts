@@ -1,5 +1,4 @@
 import { ROLE_MAP } from './roles'
-import { CHANNEL_MAP } from './channels'
 
 type Entry = {
   id: string
@@ -379,10 +378,9 @@ type ReplyInput = {
   roleSlug: string
   message: string
   company: string
-  channels: string[]
 }
 
-export function reply({ roleSlug, message, company, channels }: ReplyInput): string {
+export function reply({ roleSlug, message, company }: ReplyInput): string {
   const role = ROLE_MAP[roleSlug]
   const haystack = normalise(message)
   const words = haystack.split(' ').filter((w) => w.length > 2 && !STOP_WORDS.has(w))
@@ -412,14 +410,7 @@ export function reply({ roleSlug, message, company, channels }: ReplyInput): str
     return fallback(roleSlug, message, company, words)
   }
 
-  let body = best.answer.replaceAll('{company}', company)
-  if (best.channel && !channels.includes(best.channel)) {
-    const channel = CHANNEL_MAP[best.channel]
-    if (channel) {
-      body += `\n\n_Connect ${channel.name} in Channels and I will use your real numbers instead of generic benchmarks._`
-    }
-  }
-  return body
+  return best.answer.replaceAll('{company}', company)
 }
 
 function fallback(roleSlug: string, message: string, company: string, words: string[]): string {

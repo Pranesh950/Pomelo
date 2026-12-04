@@ -39,31 +39,79 @@ const SKILLS = (skillPack as { skills: Record<string, Skill> }).skills
 const MAX_REPLY_CHARS = 12_000
 const MAX_HISTORY_CHARS = 1_200
 
+const DEFAULT_OPENROUTER_MODEL = 'openai/gpt-4o-mini'
+
+type AiConfig = {
+  apiKey: string
+  baseURL?: string
+  model?: string
+  headers?: Record<string, string>
+}
+
 let clientReady = false
+let cachedConfig: AiConfig | null = null
 
 /**
- * The OpenAI Agents SDK is deliberately small: one agent per desk, one
- * delegation tool for the CMO, and the skills are markdown instructions.
- * Never called without a key; the route falls back to the house replies.
+ * OpenRouter is the desk brain: it speaks the OpenAI API, so one key covers
+ * every desk and the Agents SDK talks Chat Completions to it. A plain OpenAI
+ * key still works when no OpenRouter key is set.
  */
-function ready(): boolean {
+function readConfig(): AiConfig | null {
+  const openrouter = process.env.OPENROUTER_API_KEY?.trim()
+  if (openrouter) {
+    return {
+      apiKey: openrouter,
+      baseURL: process.env.OPENROUTER_BASE_URL?.trim() || 'https://openrouter.ai/api/v1',
+      model: process.env.OPENROUTER_MODEL?.trim() || DEFAULT_OPENROUTER_MODEL,
+      headers: {
+        'HTTP-Referer': process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://startupwiki.tech',
+        'X-Title': 'Polema',
+      },
+    }
+  }
+
   const key = process.env.OPENAI_API_KEY?.trim()
-  if (!key) return false
+  if (!key) return null
+  return {
+    apiKey: key,
+    baseURL: process.env.OPENAI_BASE_URL?.trim() || undefined,
+    model: process.env.OPENAI_MODEL?.trim() || undefined,
+  }
+}
+
+export function aiEnabled(): boolean {
+  return Boolean(process.env.OPENROUTER_API_KEY?.trim() || process.env.OPENAI_API_KEY?.trim())
+}
+
+/**
+ * The Agents SDK is deliberately small: one agent per desk, one delegation
+ * tool for the CMO, and the skills are markdown instructions. Never called
+ * without a key; the route falls back to the house replies.
+ */
+function config(): AiConfig | null {
+  if (!cachedConfig) cachedConfig = readConfig()
+  const current = cachedConfig
+  if (!current) return null
 
   if (!clientReady) {
     setTracingDisabled(true)
-    const baseURL = process.env.OPENAI_BASE_URL?.trim()
-    setDefaultOpenAIClient(new OpenAI({ apiKey: key, ...(baseURL ? { baseURL } : {}) }))
-    // OpenAI-compatible gateways commonly expose Chat Completions only.
-    if (baseURL) setOpenAIAPI('chat_completions')
+    setDefaultOpenAIClient(
+      new OpenAI({
+        apiKey: current.apiKey,
+        ...(current.baseURL ? { baseURL: current.baseURL } : {}),
+        ...(current.headers ? { defaultHeaders: current.headers } : {}),
+      }),
+    )
+    // OpenRouter and other compatible gateways expose Chat Completions only.
+    if (current.baseURL) setOpenAIAPI('chat_completions')
     clientReady = true
   }
 
-  return true
+  return current
 }
 
 function modelSettings() {
-  const model = process.env.OPENAI_MODEL?.trim()
+  const model = config()?.model
   return model ? { model } : {}
 }
 
@@ -90,7 +138,6 @@ function houseRules(): string {
 function buildAgent(
   person: Person,
   company: string,
-  channels: string[],
   mode: 'chat' | 'document',
   extra = '',
   tools: Tool[] = [],
@@ -101,7 +148,6 @@ function buildAgent(
     `You are ${person.name}, ${title} at ${company}.`,
     role?.blurb ?? '',
     role ? `Your strongest ground: ${role.focus.join(', ')}.` : '',
-    `Connected channels: ${channels.length ? channels.join(', ') : 'none'}.`,
     '',
     'Use this marketing method as your house playbook:',
     skillBlock(person.role),
@@ -163,7 +209,6 @@ async function cmoReply(
   input: {
     person: Person
     company: string
-    channels: string[]
     message: string
     history: HistoryMessage[]
     team: Person[]
@@ -204,14 +249,13 @@ async function cmoReply(
             const role = ROLE_MAP[roleSlug]
             if (!person || !role) return 'That desk is empty. Answer without delegating.'
 
-            const specialist = buildAgent(person, input.company, input.channels, 'document')
+            const specialist = buildAgent(person, input.company, 'document')
             const result = await run(
               specialist,
               [
                 `Brief from ${input.person.name}, the CMO at ${input.company}:`,
                 brief,
                 '',
-                `Connected channels: ${input.channels.length ? input.channels.join(', ') : 'none'}.`,
                 'Write the document for this brief now.',
               ].join('\n'),
               { signal, maxTurns: 3 },
@@ -235,7 +279,7 @@ async function cmoReply(
       ]
     : []
 
-  const agent = buildAgent(input.person, input.company, input.channels, 'chat', roster, tools)
+  const agent = buildAgent(input.person, input.company, 'chat', roster, tools)
 
   const result = await run(
     agent,
@@ -258,12 +302,11 @@ async function cmoReply(
 export async function aiChat(input: {
   person: Person
   company: string
-  channels: string[]
   message: string
   history: HistoryMessage[]
   team: Person[]
 }): Promise<AiReply | null> {
-  if (!ready()) return null
+  if (!config()) return null
 
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 55_000)
@@ -271,7 +314,7 @@ export async function aiChat(input: {
   try {
     if (input.person.role === 'cmo') return await cmoReply(input, controller.signal)
 
-    const agent = buildAgent(input.person, input.company, input.channels, 'chat')
+    const agent = buildAgent(input.person, input.company, 'chat')
     const result = await run(
       agent,
       [

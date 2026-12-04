@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server'
-import { aiChat } from '@/lib/ai'
+import { aiChat, aiEnabled } from '@/lib/ai'
 import { createSession, currentUser, destroySession, hashPassword, verifyPassword } from '@/lib/auth'
-import { CHANNEL_MAP } from '@/lib/channels'
 import { db, ensureSchema, hasDb } from '@/lib/db'
 import { DECOR_IDS } from '@/lib/decor'
 import { intro, reply, suggestedRole } from '@/lib/knowledge'
@@ -147,15 +146,13 @@ export async function POST(request: Request) {
       const agent = agents[0]
       if (!agent) return bad('That desk is empty.', 404)
 
-      const channels = await sql`select provider from channels where user_id = ${me.id}`
-      const connected = channels.map((row) => String(row.provider))
       let body = ''
       let delegate: Record<string, unknown> | null = null
 
-      // Live desks use the small OpenAI Agents SDK + the marketing skill pack.
-      // Without a key, or if the provider is down, the house replies below keep
-      // the office usable instead of turning a chat into a 500.
-      if (process.env.OPENAI_API_KEY) {
+      // Live desks use the small Agents SDK (OpenRouter) + the marketing skill
+      // pack. Without a key, or if the provider is down, the house replies
+      // below keep the office usable instead of turning a chat into a 500.
+      if (aiEnabled()) {
         try {
           const teamRows = await sql`select id, role, name from agents where user_id = ${me.id}`
           const historyRows = await sql`
@@ -168,7 +165,6 @@ export async function POST(request: Request) {
           const ai = await aiChat({
             person: { id: String(agent.id), role: String(agent.role), name: String(agent.name) },
             company: me.company,
-            channels: connected,
             message,
             history: historyRows.reverse().map((row) => ({
               author: String(row.author),
@@ -221,7 +217,6 @@ export async function POST(request: Request) {
           roleSlug: String(agent.role),
           message,
           company: me.company,
-          channels: connected,
         })
 
         const needed = String(agent.role) === 'cmo' ? suggestedRole(message) : null
@@ -412,34 +407,6 @@ export async function POST(request: Request) {
       `
 
       return ok({ decor: sets })
-    }
-
-    case 'connect': {
-      const me = await currentUser()
-      if (!me) return bad('Your session expired. Log in again.', 401)
-
-      const channel = CHANNEL_MAP[String(payload.provider ?? '')]
-      if (!channel) return bad('That channel is not in the catalog.')
-
-      const account = String(payload.account ?? '').trim().slice(0, 120) || channel.placeholder
-
-      await sql`
-        insert into channels (user_id, provider, account)
-        values (${me.id}, ${channel.id}, ${account})
-        on conflict (user_id, provider) do update set account = excluded.account
-      `
-      return ok({ provider: channel.id, account })
-    }
-
-    case 'disconnect': {
-      const me = await currentUser()
-      if (!me) return bad('Your session expired. Log in again.', 401)
-
-      const channel = CHANNEL_MAP[String(payload.provider ?? '')]
-      if (!channel) return bad('That channel is not in the catalog.')
-
-      await sql`delete from channels where user_id = ${me.id} and provider = ${channel.id}`
-      return ok()
     }
 
     default:
