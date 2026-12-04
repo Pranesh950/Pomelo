@@ -15,6 +15,15 @@ import type { AgentData, DocData, MediaData, MessageData, OfficeData } from '@/l
 type Result = { ok: boolean; error?: string } & Record<string, unknown>
 type Panel = 'chat' | 'studio' | 'team' | 'settings' | null
 type Handoff = { agentId: string; role: string; message: string; doc?: DocData }
+type AiCheck = {
+  ok: boolean
+  provider: string | null
+  model: string | null
+  ms: number | null
+  sample: string | null
+  error: string | null
+  tried: { provider: string; message: string }[]
+}
 
 function toBase64(buffer: ArrayBuffer): string {
   const bytes = new Uint8Array(buffer)
@@ -104,6 +113,8 @@ export function Office({ data }: { data: OfficeData }) {
   const [uploading, setUploading] = useState<{ name: string; pct: number } | null>(null)
   const [dropping, setDropping] = useState(false)
   const [studioDoc, setStudioDoc] = useState<DocData | null>(null)
+  const [check, setCheck] = useState<AiCheck | null>(null)
+  const [checking, setChecking] = useState(false)
   const [panel, setPanel] = useState<Panel>(null)
   const [profileId, setProfileId] = useState<string | null>(null)
   const [preview, setPreview] = useState<string | null>(null)
@@ -435,6 +446,23 @@ export function Office({ data }: { data: OfficeData }) {
     if (doc) {
       setDocuments((prev) => [doc, ...prev.filter((item) => item.id !== doc.id)])
       setStudioDoc(doc)
+    }
+  }
+
+  async function checkConnection() {
+    if (checking) return
+    setChecking(true)
+    setCheck(null)
+    setError('')
+    try {
+      const response = await fetch('/api/ai-check', { cache: 'no-store' })
+      const data = (await response.json()) as { ok: boolean; check?: AiCheck; error?: string }
+      if (!data.ok || !data.check) throw new Error(data.error ?? 'That check did not run.')
+      setCheck(data.check)
+    } catch (error) {
+      setError(error instanceof Error ? error.message : 'That check did not run.')
+    } finally {
+      setChecking(false)
     }
   }
 
@@ -885,6 +913,30 @@ export function Office({ data }: { data: OfficeData }) {
           {panel === 'settings' && (
             <div className="hq__panel-body">
               <p className="hq__muted">People, furniture and music. The floor plan stays put.</p>
+
+              <p className="hq__label">AI connection</p>
+              <div className="hq__channel hq__channel--stack">
+                <div className="hq__channel-row">
+                  <div className="hq__card-text">
+                    <b>{check ? (check.ok ? 'Live' : 'Not answering') : 'OpenRouter'}</b>
+                    <small>
+                      {check
+                        ? check.ok
+                          ? `${check.provider} · ${check.model} · ${check.ms} ms · “${check.sample}”`
+                          : check.error
+                        : 'Sends one real request and reports exactly what came back.'}
+                    </small>
+                  </div>
+                  <button className="hq__mini" onClick={() => void checkConnection()} disabled={checking}>
+                    {checking ? 'Checking…' : 'Test'}
+                  </button>
+                </div>
+                {check && !check.ok && check.tried.length > 1 && (
+                  <p className="hq__muted">
+                    {check.tried.map((item) => `${item.provider}: ${item.message}`).join(' · ')}
+                  </p>
+                )}
+              </div>
 
               <p className="hq__label">People</p>
               {agents.map((agent) => (

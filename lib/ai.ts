@@ -42,77 +42,194 @@ const MAX_HISTORY_CHARS = 1_200
 const DEFAULT_OPENROUTER_MODEL = 'openai/gpt-4o-mini'
 
 type AiConfig = {
+  label: string
   apiKey: string
   baseURL?: string
   model?: string
   headers?: Record<string, string>
 }
 
-let clientReady = false
-let cachedConfig: AiConfig | null = null
+export type AiAttemptFailure = { provider: string; message: string }
+
+export type AiProbeResult = {
+  ok: boolean
+  provider: string | null
+  model: string | null
+  ms: number | null
+  sample: string | null
+  error: string | null
+  tried: AiAttemptFailure[]
+}
+
+let configs: AiConfig[] | null = null
+let active: AiConfig | null = null
+let activeMode: 'responses' | 'chat_completions' | null = null
+let failures: AiAttemptFailure[] = []
 
 /**
  * OpenRouter is the desk brain: it speaks the OpenAI API, so one key covers
- * every desk and the Agents SDK talks Chat Completions to it. A plain OpenAI
- * key still works when no OpenRouter key is set.
+ * every desk and the Agents SDK talks Chat Completions to it. A second key
+ * (OPENROUTER_API_KEY_2) answers when the first refuses or runs dry, and a
+ * plain OpenAI key still works when no OpenRouter key is set.
  */
-function readConfig(): AiConfig | null {
-  const openrouter = process.env.OPENROUTER_API_KEY?.trim()
-  if (openrouter) {
-    return {
-      apiKey: openrouter,
-      baseURL: process.env.OPENROUTER_BASE_URL?.trim() || 'https://openrouter.ai/api/v1',
-      model: process.env.OPENROUTER_MODEL?.trim() || DEFAULT_OPENROUTER_MODEL,
-      headers: {
-        'HTTP-Referer': process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://startupwiki.tech',
-        'X-Title': 'Polema',
-      },
-    }
+function allConfigs(): AiConfig[] {
+  if (configs) return configs
+
+  const list: AiConfig[] = []
+  const seen = new Set<string>()
+  const baseURL = process.env.OPENROUTER_BASE_URL?.trim() || 'https://openrouter.ai/api/v1'
+  const model = process.env.OPENROUTER_MODEL?.trim() || DEFAULT_OPENROUTER_MODEL
+  const headers = {
+    'HTTP-Referer': process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://startupwiki.tech',
+    'X-Title': 'Polema',
   }
 
-  const key = process.env.OPENAI_API_KEY?.trim()
-  if (!key) return null
-  return {
-    apiKey: key,
-    baseURL: process.env.OPENAI_BASE_URL?.trim() || undefined,
-    model: process.env.OPENAI_MODEL?.trim() || undefined,
+  const openrouter = [process.env.OPENROUTER_API_KEY, process.env.OPENROUTER_API_KEY_2]
+    .map((value) => value?.trim())
+    .filter((value): value is string => Boolean(value))
+
+  for (const [index, key] of openrouter.entries()) {
+    if (seen.has(key)) continue
+    seen.add(key)
+    list.push({ label: `OpenRouter ${index + 1}`, apiKey: key, baseURL, model, headers })
   }
+
+  const openai = process.env.OPENAI_API_KEY?.trim()
+  if (openai && !seen.has(openai)) {
+    list.push({
+      label: 'OpenAI',
+      apiKey: openai,
+      baseURL: process.env.OPENAI_BASE_URL?.trim() || undefined,
+      model: process.env.OPENAI_MODEL?.trim() || undefined,
+    })
+  }
+
+  configs = list
+  return list
 }
 
 export function aiEnabled(): boolean {
-  return Boolean(process.env.OPENROUTER_API_KEY?.trim() || process.env.OPENAI_API_KEY?.trim())
+  return allConfigs().length > 0
+}
+
+/** What each key said on the last attempt, for diagnostics. */
+export function aiFailures(): AiAttemptFailure[] {
+  return failures
+}
+
+/** Point the Agents SDK at one key. */
+function activate(config: AiConfig) {
+  if (active === config) return
+  setTracingDisabled(true)
+  setDefaultOpenAIClient(
+    new OpenAI({
+      apiKey: config.apiKey,
+      ...(config.baseURL ? { baseURL: config.baseURL } : {}),
+      ...(config.headers ? { defaultHeaders: config.headers } : {}),
+    }),
+  )
+  // OpenRouter and other compatible gateways expose Chat Completions only.
+  const mode = config.baseURL ? 'chat_completions' : 'responses'
+  if (activeMode !== mode) {
+    setOpenAIAPI(mode)
+    activeMode = mode
+  }
+  active = config
+}
+
+function describe(error: unknown): string {
+  if (error instanceof Error) {
+    const status = (error as { status?: number }).status
+    return `${status ? `${status} ` : ''}${error.message}`.slice(0, 300)
+  }
+  return 'unknown error'
 }
 
 /**
- * The Agents SDK is deliberately small: one agent per desk, one delegation
- * tool for the CMO, and the skills are markdown instructions. Never called
- * without a key; the route falls back to the house replies.
+ * Try each configured key in order. The first real answer wins; a refusal, a
+ * bad key or an empty completion moves on to the next one.
  */
-function config(): AiConfig | null {
-  if (!cachedConfig) cachedConfig = readConfig()
-  const current = cachedConfig
-  if (!current) return null
+async function attempt<T>(
+  work: (signal: AbortSignal) => Promise<T | null>,
+  budget: number,
+): Promise<T | null> {
+  failures = []
 
-  if (!clientReady) {
-    setTracingDisabled(true)
-    setDefaultOpenAIClient(
-      new OpenAI({
-        apiKey: current.apiKey,
-        ...(current.baseURL ? { baseURL: current.baseURL } : {}),
-        ...(current.headers ? { defaultHeaders: current.headers } : {}),
-      }),
-    )
-    // OpenRouter and other compatible gateways expose Chat Completions only.
-    if (current.baseURL) setOpenAIAPI('chat_completions')
-    clientReady = true
+  for (const config of allConfigs()) {
+    activate(config)
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), budget)
+    try {
+      const result = await work(controller.signal)
+      if (result) return result
+      failures.push({ provider: config.label, message: 'empty response' })
+    } catch (error) {
+      const message = describe(error)
+      failures.push({ provider: config.label, message })
+      console.error(`AI attempt failed on ${config.label}: ${message}`)
+    } finally {
+      clearTimeout(timer)
+    }
   }
 
-  return current
+  return null
 }
 
 function modelSettings() {
-  const model = config()?.model
+  const model = active?.model
   return model ? { model } : {}
+}
+
+/** A live round trip to the provider, for the connection check in settings. */
+export async function aiProbe(): Promise<AiProbeResult> {
+  const list = allConfigs()
+  if (!list.length) {
+    return { ok: false, provider: null, model: null, ms: null, sample: null, error: 'No AI key is set.', tried: [] }
+  }
+
+  const tried: AiAttemptFailure[] = []
+  for (const config of list) {
+    const started = Date.now()
+    try {
+      const client = new OpenAI({
+        apiKey: config.apiKey,
+        ...(config.baseURL ? { baseURL: config.baseURL } : {}),
+        ...(config.headers ? { defaultHeaders: config.headers } : {}),
+      })
+      const response = await client.chat.completions.create({
+        model: config.model ?? DEFAULT_OPENROUTER_MODEL,
+        max_tokens: 12,
+        messages: [{ role: 'user', content: 'Reply with one word: ready' }],
+      })
+      const sample = (response.choices[0]?.message?.content ?? '').trim()
+      if (sample) {
+        return {
+          ok: true,
+          provider: config.label,
+          model: config.model ?? DEFAULT_OPENROUTER_MODEL,
+          ms: Date.now() - started,
+          sample: sample.slice(0, 40),
+          error: null,
+          tried,
+        }
+      }
+      tried.push({ provider: config.label, message: 'empty response' })
+    } catch (error) {
+      const message = describe(error)
+      tried.push({ provider: config.label, message })
+      console.error(`AI probe failed on ${config.label}: ${message}`)
+    }
+  }
+
+  return {
+    ok: false,
+    provider: null,
+    model: null,
+    ms: null,
+    sample: null,
+    error: tried[tried.length - 1]?.message ?? 'No key answered.',
+    tried,
+  }
 }
 
 function skillFor(roleSlug: string): Skill | null {
@@ -310,20 +427,12 @@ export type AiDocumentInput = {
 export async function aiDocument(
   input: AiDocumentInput,
 ): Promise<{ title: string; body: string } | null> {
-  if (!config()) return null
-
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), 55_000)
-
-  try {
+  return attempt(async (signal) => {
     const agent = buildAgent(input.person, input.company, 'document')
-    const result = await run(agent, input.prompt, { signal: controller.signal, maxTurns: 3 })
+    const result = await run(agent, input.prompt, { signal, maxTurns: 3 })
     const text = asText(result.finalOutput)
-    if (!text) return null
-    return parseDocument(text, input.fallbackTitle)
-  } finally {
-    clearTimeout(timer)
-  }
+    return text ? parseDocument(text, input.fallbackTitle) : null
+  }, 55_000)
 }
 
 export async function aiChat(input: {
@@ -333,13 +442,8 @@ export async function aiChat(input: {
   history: HistoryMessage[]
   team: Person[]
 }): Promise<AiReply | null> {
-  if (!config()) return null
-
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), 55_000)
-
-  try {
-    if (input.person.role === 'cmo') return await cmoReply(input, controller.signal)
+  return attempt(async (signal) => {
+    if (input.person.role === 'cmo') return cmoReply(input, signal)
 
     const agent = buildAgent(input.person, input.company, 'chat')
     const result = await run(
@@ -351,12 +455,10 @@ export async function aiChat(input: {
         'New message from the user:',
         input.message,
       ].join('\n'),
-      { signal: controller.signal, maxTurns: 3 },
+      { signal, maxTurns: 3 },
     )
 
     const body = asText(result.finalOutput)
     return body ? { body, delegation: null } : null
-  } finally {
-    clearTimeout(timer)
-  }
+  }, 55_000)
 }
