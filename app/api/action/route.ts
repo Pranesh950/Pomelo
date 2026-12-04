@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { aiChat, aiDocument, aiEnabled } from '@/lib/ai'
+import { aiChat, aiDocument, aiEnabled, aiFailures, describe as describeAiError } from '@/lib/ai'
 import { createSession, currentUser, destroySession, hashPassword, verifyPassword } from '@/lib/auth'
 import { db, ensureSchema, hasDb } from '@/lib/db'
 import { DECOR_IDS } from '@/lib/decor'
@@ -149,6 +149,7 @@ export async function POST(request: Request) {
 
       let body = ''
       let delegate: Record<string, unknown> | null = null
+      let note: string | null = null
 
       // Live desks use the small Agents SDK (OpenRouter) + the marketing skill
       // pack. Without a key, or if the provider is down, the house replies
@@ -209,11 +210,13 @@ export async function POST(request: Request) {
             }
           }
         } catch (error) {
-          console.error('AI chat failed:', error instanceof Error ? error.message : 'unknown error')
+          console.error('AI chat failed:', describeAiError(error))
         }
       }
 
       if (!body) {
+        const why = aiEnabled() ? aiFailures() : []
+        if (why.length) note = why.map((item) => `${item.provider}: ${item.message}`).join(' · ')
         body = reply({
           roleSlug: String(agent.role),
           message,
@@ -271,7 +274,7 @@ export async function POST(request: Request) {
       await sql`insert into messages (agent_id, author, body) values (${String(agent.id)}, 'you', ${message})`
       await sql`insert into messages (agent_id, author, body) values (${String(agent.id)}, 'agent', ${body})`
 
-      return ok({ body, delegate })
+      return ok({ body, delegate, note })
     }
 
     case 'video-brief': {

@@ -161,7 +161,7 @@ function redact(text: string): string {
     .slice(0, 240)
 }
 
-function describe(error: unknown): string {
+export function describe(error: unknown): string {
   if (error instanceof Error) {
     const status = (error as { status?: number }).status
     return redact(`${status ? `${status} ` : ''}${error.message}`)
