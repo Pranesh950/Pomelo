@@ -204,6 +204,50 @@ function modelSettings() {
   return model ? { model } : {}
 }
 
+export type AiToolsProbeResult = {
+  ok: boolean
+  called: boolean
+  ms: number | null
+  sample: string | null
+  tried: AiAttemptFailure[]
+}
+
+/** Can the model this router picks actually call the CMO's delegation tool? */
+export async function aiToolsProbe(): Promise<AiToolsProbeResult> {
+  const started = Date.now()
+  let called = false
+
+  const value = await attempt(async (signal) => {
+    const record = tool({
+      name: 'record_ready',
+      description: 'Call this once when you are ready. Nothing else will do.',
+      parameters: z.object({ word: z.string().describe('The word you are ready with.') }),
+      execute: async ({ word }) => {
+        called = true
+        return `recorded ${word}`
+      },
+    })
+
+    const agent = new Agent({
+      name: 'Tool check',
+      instructions: 'You must call record_ready with the word ready, then answer with the word done.',
+      tools: [record],
+      ...modelSettings(),
+    })
+
+    const result = await run(agent, 'Call record_ready with the word ready.', { signal, maxTurns: 3 })
+    return asText(result.finalOutput) || null
+  }, 60_000)
+
+  return {
+    ok: Boolean(value),
+    called,
+    ms: value ? Date.now() - started : null,
+    sample: value ? value.slice(0, 40) : null,
+    tried: aiFailures(),
+  }
+}
+
 export type AiSdkProbeResult = {
   ok: boolean
   ms: number | null
@@ -250,7 +294,7 @@ export async function aiProbe(): Promise<AiProbeResult> {
       })
       const response = await client.chat.completions.create({
         model: config.model ?? DEFAULT_OPENROUTER_MODEL,
-        max_tokens: 12,
+        max_tokens: 256,
         messages: [{ role: 'user', content: 'Reply with one word: ready' }],
       })
       const sample = (response.choices[0]?.message?.content ?? '').trim()
