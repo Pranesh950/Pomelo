@@ -283,7 +283,7 @@ Send me your site and I will tell you which of the four is weakest.`,
     topics: ['copy', 'headline', 'landing page', 'cta', 'subject line', 'rewrite', 'hero', 'words', 'write this'],
     answer: `### Write the promise, then the proof
 
-**Hero formula:** [outcome] for [audience], without [the painful alternative]. Under twelve words. Then a subhead that says how, in one line.
+**Hero formula:** the outcome, named for the reader, without the painful alternative they use today. Under twelve words. Then a subhead that says how, in one line.
 
 **Landing page order:** promise → three concrete benefits (each with a number or a name) → proof (logos, quotes, a screenshot) → the objection you hear most → one CTA repeated.
 

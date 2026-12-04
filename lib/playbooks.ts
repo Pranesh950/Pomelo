@@ -53,10 +53,12 @@ One audience, one promise, one channel for the quarter. Everything below is desi
   'positioning-doc': (ctx) =>
     `${head(ctx, 'Positioning one-pager')}
 ### The sentence
-For **[who]**, who **[situation]**, ${ctx.company} is the **[category]** that **[promise]** — unlike **[alternative]**, we **[proof]**.
+Our buyer is the team that already sells and is tired of guessing what works. Their alternatives are a spreadsheet, an agency, or nothing at all. ${ctx.company} is the straight answer to "what is working", and the proof is that the number and the next move arrive together.
+
+Write your own version in that shape — buyer, alternative, promise, proof — and cut any clause you cannot demonstrate this quarter.
 
 ### Category
-We are not a better version of an old category. We are the first **[category]** that **[new capability]**. Pick the frame the buyer already has, then change one thing about it.
+We are not a better version of an old category. We are the first place the whole team looks for the answer, so the frame the buyer already has stays the same and one thing changes: nobody assembles the number by hand.
 
 ### The alternative
 | They use today | What it costs them | Our answer |
@@ -317,7 +319,7 @@ First line is the post: a specific number, a contrarian claim, or a before/after
   'brand-basics': (ctx) =>
     `${head(ctx, 'Brand basics')}
 ### The one idea
-${ctx.company} stands for **[one claim]**. Every headline, email and screen should be a version of it.
+${ctx.company} stands for one claim the team can repeat without notes — the thing you would be glad to be known for in three years. Write that claim down once, then make every headline, email and screen a version of it.
 
 ### Palette
 | Role | Hex | Use |

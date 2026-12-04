@@ -11,3 +11,4 @@ coverage/
 .vercel
 next-env.d.ts
 tsconfig.tsbuildinfo
+shots/
