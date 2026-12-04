@@ -39,7 +39,8 @@ const SKILLS = (skillPack as { skills: Record<string, Skill> }).skills
 const MAX_REPLY_CHARS = 12_000
 const MAX_HISTORY_CHARS = 1_200
 
-const DEFAULT_OPENROUTER_MODEL = 'openai/gpt-4o-mini'
+/** OpenRouter's free auto-router: it picks a free model per request. */
+const DEFAULT_OPENROUTER_MODEL = 'openrouter/free'
 
 type AiConfig = {
   label: string
@@ -221,7 +222,7 @@ export async function aiSdkProbe(): Promise<AiSdkProbeResult> {
     })
     const result = await run(agent, 'Reply with one word: ready', { signal, maxTurns: 1 })
     return asText(result.finalOutput) || null
-  }, 30_000)
+  }, 60_000)
 
   return {
     ok: Boolean(value),
@@ -483,7 +484,7 @@ export async function aiDocument(
     const result = await run(agent, input.prompt, { signal, maxTurns: 3 })
     const text = asText(result.finalOutput)
     return text ? parseDocument(text, input.fallbackTitle) : null
-  }, 55_000)
+  }, 80_000)
 }
 
 export async function aiChat(input: {
@@ -511,5 +512,5 @@ export async function aiChat(input: {
 
     const body = asText(result.finalOutput)
     return body ? { body, delegation: null } : null
-  }, 55_000)
+  }, 80_000)
 }
