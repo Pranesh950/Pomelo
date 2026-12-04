@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { aiChat } from '@/lib/ai'
 import { createSession, currentUser, destroySession, hashPassword, verifyPassword } from '@/lib/auth'
 import { CHANNEL_MAP } from '@/lib/channels'
 import { db, ensureSchema, hasDb } from '@/lib/db'
@@ -147,58 +148,127 @@ export async function POST(request: Request) {
       if (!agent) return bad('That desk is empty.', 404)
 
       const channels = await sql`select provider from channels where user_id = ${me.id}`
-      let body = reply({
-        roleSlug: String(agent.role),
-        message,
-        company: me.company,
-        channels: channels.map((row) => String(row.provider)),
-      })
+      const connected = channels.map((row) => String(row.provider))
+      let body = ''
       let delegate: Record<string, unknown> | null = null
 
-      const needed = String(agent.role) === 'cmo' ? suggestedRole(message) : null
-      if (needed) {
-        const role = ROLE_MAP[needed]
-        const playbook = role?.playbooks[0]
-        const specialists = await sql`
-          select id, name from agents
-          where user_id = ${me.id} and role = ${needed}
-          limit 1
-        `
-        const specialist = specialists[0]
+      // Live desks use the small OpenAI Agents SDK + the marketing skill pack.
+      // Without a key, or if the provider is down, the house replies below keep
+      // the office usable instead of turning a chat into a 500.
+      if (process.env.OPENAI_API_KEY) {
+        try {
+          const teamRows = await sql`select id, role, name from agents where user_id = ${me.id}`
+          const historyRows = await sql`
+            select author, body from messages
+            where agent_id = ${agentId}
+            order by id desc
+            limit 12
+          `
 
-        if (specialist && role && playbook) {
-          const built = buildPlaybook(playbook.id, {
+          const ai = await aiChat({
+            person: { id: String(agent.id), role: String(agent.role), name: String(agent.name) },
             company: me.company,
-            agentName: String(specialist.name),
+            channels: connected,
+            message,
+            history: historyRows.reverse().map((row) => ({
+              author: String(row.author),
+              body: String(row.body),
+            })),
+            team: teamRows.map((row) => ({
+              id: String(row.id),
+              role: String(row.role),
+              name: String(row.name),
+            })),
           })
-          if (built) {
-            const note = `${String(specialist.name)} picked up the brief from ${String(agent.name)} and pulled ${playbook.title}.`
-            const inserted = await sql`
-              insert into documents (user_id, agent_id, title, kind, body)
-              values (${me.id}, ${String(specialist.id)}, ${playbook.title}, ${playbook.id}, ${built.body})
-              returning id, created_at
-            `
-            await sql`
-              insert into messages (agent_id, author, body)
-              values (${String(specialist.id)}, 'agent', ${note})
-            `
-            body += `\n\n_${String(agent.name)} is calling ${String(specialist.name)} in to pull ${playbook.title}._`
-            delegate = {
-              agentId: String(specialist.id),
-              role: needed,
-              message: note,
-              doc: {
-                id: String(inserted[0].id),
-                agentId: String(specialist.id),
-                title: playbook.title,
-                kind: playbook.id,
-                body: built.body,
-                createdAt: new Date(String(inserted[0].created_at)).toISOString(),
-              },
+
+          if (ai) {
+            body = ai.body
+
+            if (ai.delegation) {
+              const { agentId: specialistId, agentName, role, title, body: docBody } = ai.delegation
+              const inserted = await sql`
+                insert into documents (user_id, agent_id, title, kind, body)
+                values (${me.id}, ${specialistId}, ${title}, 'ai-brief', ${docBody})
+                returning id, created_at
+              `
+              const note = `${agentName} picked up the brief from ${String(agent.name)} and pulled ${title}.`
+              await sql`
+                insert into messages (agent_id, author, body)
+                values (${specialistId}, 'agent', ${note})
+              `
+              delegate = {
+                agentId: specialistId,
+                role,
+                message: note,
+                doc: {
+                  id: String(inserted[0].id),
+                  agentId: specialistId,
+                  title,
+                  kind: 'ai-brief',
+                  body: docBody,
+                  createdAt: new Date(String(inserted[0].created_at)).toISOString(),
+                },
+              }
             }
           }
-        } else if (role) {
-          body += `\n\n_This one needs a ${role.title}. Hire that desk and I will hand it over._`
+        } catch (error) {
+          console.error('AI chat failed:', error instanceof Error ? error.message : 'unknown error')
+        }
+      }
+
+      if (!body) {
+        body = reply({
+          roleSlug: String(agent.role),
+          message,
+          company: me.company,
+          channels: connected,
+        })
+
+        const needed = String(agent.role) === 'cmo' ? suggestedRole(message) : null
+        if (needed) {
+          const role = ROLE_MAP[needed]
+          const playbook = role?.playbooks[0]
+          const specialists = await sql`
+            select id, name from agents
+            where user_id = ${me.id} and role = ${needed}
+            limit 1
+          `
+          const specialist = specialists[0]
+
+          if (specialist && role && playbook) {
+            const built = buildPlaybook(playbook.id, {
+              company: me.company,
+              agentName: String(specialist.name),
+            })
+            if (built) {
+              const note = `${String(specialist.name)} picked up the brief from ${String(agent.name)} and pulled ${playbook.title}.`
+              const inserted = await sql`
+                insert into documents (user_id, agent_id, title, kind, body)
+                values (${me.id}, ${String(specialist.id)}, ${playbook.title}, ${playbook.id}, ${built.body})
+                returning id, created_at
+              `
+              await sql`
+                insert into messages (agent_id, author, body)
+                values (${String(specialist.id)}, 'agent', ${note})
+              `
+              body += `\n\n_${String(agent.name)} is calling ${String(specialist.name)} in to pull ${playbook.title}._`
+              delegate = {
+                agentId: String(specialist.id),
+                role: needed,
+                message: note,
+                doc: {
+                  id: String(inserted[0].id),
+                  agentId: String(specialist.id),
+                  title: playbook.title,
+                  kind: playbook.id,
+                  body: built.body,
+                  createdAt: new Date(String(inserted[0].created_at)).toISOString(),
+                },
+              }
+            }
+          } else if (role) {
+            body += `\n\n_This one needs a ${role.title}. Hire that desk and I will hand it over._`
+          }
         }
       }
 

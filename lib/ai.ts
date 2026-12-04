@@ -1,0 +1,292 @@
+import OpenAI from 'openai'
+import { Agent, run, setDefaultOpenAIClient, setOpenAIAPI, setTracingDisabled, tool, type Tool } from '@openai/agents'
+import { z } from 'zod'
+import { ROLE_MAP } from './roles'
+import skillPack from './skills/marketingskills.json'
+
+type Skill = {
+  slug: string
+  title: string
+  when: string
+  body: string
+}
+
+type Person = {
+  id: string
+  role: string
+  name: string
+}
+
+type HistoryMessage = {
+  author: string
+  body: string
+}
+
+export type Delegation = {
+  agentId: string
+  agentName: string
+  role: string
+  title: string
+  body: string
+}
+
+export type AiReply = {
+  body: string
+  delegation: Delegation | null
+}
+
+const SKILLS = (skillPack as { skills: Record<string, Skill> }).skills
+const MAX_REPLY_CHARS = 12_000
+const MAX_HISTORY_CHARS = 1_200
+
+let clientReady = false
+
+/**
+ * The OpenAI Agents SDK is deliberately small: one agent per desk, one
+ * delegation tool for the CMO, and the skills are markdown instructions.
+ * Never called without a key; the route falls back to the house replies.
+ */
+function ready(): boolean {
+  const key = process.env.OPENAI_API_KEY?.trim()
+  if (!key) return false
+
+  if (!clientReady) {
+    setTracingDisabled(true)
+    const baseURL = process.env.OPENAI_BASE_URL?.trim()
+    setDefaultOpenAIClient(new OpenAI({ apiKey: key, ...(baseURL ? { baseURL } : {}) }))
+    // OpenAI-compatible gateways commonly expose Chat Completions only.
+    if (baseURL) setOpenAIAPI('chat_completions')
+    clientReady = true
+  }
+
+  return true
+}
+
+function modelSettings() {
+  const model = process.env.OPENAI_MODEL?.trim()
+  return model ? { model } : {}
+}
+
+function skillFor(roleSlug: string): Skill | null {
+  return SKILLS[roleSlug] ?? null
+}
+
+function skillBlock(roleSlug: string): string {
+  const skill = skillFor(roleSlug)
+  if (!skill) return 'No packaged skill is attached to this desk; use your role description.'
+  return `### ${skill.title}\n${skill.body}`
+}
+
+function houseRules(): string {
+  return [
+    'Answer as a sharp colleague, not a report generator.',
+    'Plain markdown, short paragraphs, no top-level heading for a normal chat reply.',
+    'Be specific to the company and the conversation. Do not explain basic marketing vocabulary.',
+    'Never invent numbers, customers, benchmarks, competitors or platform data. If a number is missing, name what you need or label it MISSING.',
+    'Ask at most one clarifying question; otherwise end with the most useful next move.',
+  ].join('\n- ')
+}
+
+function buildAgent(
+  person: Person,
+  company: string,
+  channels: string[],
+  mode: 'chat' | 'document',
+  extra = '',
+  tools: Tool[] = [],
+): Agent {
+  const role = ROLE_MAP[person.role]
+  const title = role?.title ?? 'Marketing specialist'
+  const instructions = [
+    `You are ${person.name}, ${title} at ${company}.`,
+    role?.blurb ?? '',
+    role ? `Your strongest ground: ${role.focus.join(', ')}.` : '',
+    `Connected channels: ${channels.length ? channels.join(', ') : 'none'}.`,
+    '',
+    'Use this marketing method as your house playbook:',
+    skillBlock(person.role),
+    '',
+    mode === 'document'
+      ? [
+          'Write one complete working document for the desk.',
+          'Start with a single markdown H1 title, then 350–650 words of concrete sections, checklists or tables.',
+          'Make it useful without asking follow-up questions. Put missing facts in an explicit "Open questions" or "Missing data" line instead of inventing them.',
+          'Do not wrap the document in code fences.',
+        ].join('\n')
+      : ['- ', houseRules(), 'Keep a normal reply under roughly 220 words unless the user asks for more.'].join('\n'),
+    extra,
+  ]
+    .filter(Boolean)
+    .join('\n')
+
+  return new Agent({
+    name: `${person.name} · ${title}`,
+    instructions,
+    tools,
+    ...modelSettings(),
+  })
+}
+
+function transcript(history: HistoryMessage[]): string {
+  if (!history.length) return 'No earlier messages.'
+  return history
+    .slice(-10)
+    .map((message) => {
+      const who = message.author === 'you' ? 'User' : 'You'
+      return `${who}: ${message.body.slice(0, MAX_HISTORY_CHARS)}`
+    })
+    .join('\n\n')
+}
+
+function asText(value: unknown): string {
+  return typeof value === 'string' ? value.trim() : ''
+}
+
+function parseDocument(raw: string, fallbackTitle: string): { title: string; body: string } {
+  const clean = raw
+    .replace(/^```(?:markdown|md)?\s*/i, '')
+    .replace(/\s*```\s*$/, '')
+    .trim()
+
+  const lines = clean.split('\n')
+  const heading = lines.findIndex((line) => /^#\s+\S/.test(line))
+  if (heading >= 0) {
+    const title = lines[heading].replace(/^#\s+/, '').trim().slice(0, 100)
+    const body = lines.slice(heading + 1).join('\n').trim().slice(0, MAX_REPLY_CHARS)
+    if (title && body) return { title, body }
+  }
+
+  return { title: fallbackTitle.slice(0, 100), body: clean.slice(0, MAX_REPLY_CHARS) }
+}
+
+async function cmoReply(
+  input: {
+    person: Person
+    company: string
+    channels: string[]
+    message: string
+    history: HistoryMessage[]
+    team: Person[]
+  },
+  signal: AbortSignal,
+): Promise<AiReply | null> {
+  const hired = input.team.filter((person) => person.role !== 'cmo')
+  let delegation: Delegation | null = null
+
+  const roster = hired.length
+    ? [
+        'Hired specialists you can hand work to:',
+        ...hired.map((person) => {
+          const role = ROLE_MAP[person.role]
+          return `- ${person.name}: ${role?.title ?? person.role} (role "${person.role}") — ${role?.focus.join(', ') ?? 'marketing'}`
+        }),
+        'Only delegate when the request clearly belongs to a specialist. Use delegate_to_specialist with their exact role and a specific brief. Otherwise answer it yourself.',
+        'When you delegate, reply to the user in one or two sentences: who you are calling in and what you asked them for. The specialist writes the document separately.',
+      ].join('\n')
+    : 'No specialists are hired yet. Answer what you can yourself. If the request needs a specialist, say which desk to hire and why; do not pretend someone is working on it.'
+
+  const tools: Tool[] = hired.length
+    ? [
+        tool({
+          name: 'delegate_to_specialist',
+          description: `Hand a piece of work to one of the CMO's hired specialists. They write a document on their desk. Use this only when the request clearly matches that specialist's role: ${hired
+            .map((person) => `${person.name} (${person.role})`)
+            .join(', ')}.`,
+          parameters: z.object({
+            role: z.enum(hired.map((person) => person.role) as [string, ...string[]]),
+            brief: z
+              .string()
+              .min(3)
+              .describe('A specific brief: what to produce, for whom, and any constraints.'),
+          }),
+          execute: async ({ role: roleSlug, brief }) => {
+            const person = hired.find((item) => item.role === roleSlug)
+            const role = ROLE_MAP[roleSlug]
+            if (!person || !role) return 'That desk is empty. Answer without delegating.'
+
+            const specialist = buildAgent(person, input.company, input.channels, 'document')
+            const result = await run(
+              specialist,
+              [
+                `Brief from ${input.person.name}, the CMO at ${input.company}:`,
+                brief,
+                '',
+                `Connected channels: ${input.channels.length ? input.channels.join(', ') : 'none'}.`,
+                'Write the document for this brief now.',
+              ].join('\n'),
+              { signal, maxTurns: 3 },
+            )
+
+            const text = asText(result.finalOutput)
+            if (!text) return 'That specialist did not return a document. Answer without delegating.'
+
+            const doc = parseDocument(text, role.playbooks[0]?.title ?? `${role.title} brief`)
+            delegation = {
+              agentId: person.id,
+              agentName: person.name,
+              role: roleSlug,
+              title: doc.title,
+              body: doc.body,
+            }
+
+            return `The document "${doc.title}" is ready on ${person.name}'s desk. Tell the user briefly that ${person.name} has it; do not repeat the document.`
+          },
+        }),
+      ]
+    : []
+
+  const agent = buildAgent(input.person, input.company, input.channels, 'chat', roster, tools)
+
+  const result = await run(
+    agent,
+    [
+      'Conversation so far:',
+      transcript(input.history),
+      '',
+      'New message from the user:',
+      input.message,
+    ].join('\n'),
+    { signal, maxTurns: 6 },
+  )
+
+  const body = asText(result.finalOutput)
+  if (!body) return null
+
+  return { body, delegation }
+}
+
+export async function aiChat(input: {
+  person: Person
+  company: string
+  channels: string[]
+  message: string
+  history: HistoryMessage[]
+  team: Person[]
+}): Promise<AiReply | null> {
+  if (!ready()) return null
+
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 55_000)
+
+  try {
+    if (input.person.role === 'cmo') return await cmoReply(input, controller.signal)
+
+    const agent = buildAgent(input.person, input.company, input.channels, 'chat')
+    const result = await run(
+      agent,
+      [
+        'Conversation so far:',
+        transcript(input.history),
+        '',
+        'New message from the user:',
+        input.message,
+      ].join('\n'),
+      { signal: controller.signal, maxTurns: 3 },
+    )
+
+    const body = asText(result.finalOutput)
+    return body ? { body, delegation: null } : null
+  } finally {
+    clearTimeout(timer)
+  }
+}
