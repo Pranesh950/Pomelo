@@ -19,6 +19,8 @@ export function buildEditBrief(input: { company: string; agentName: string; clip
   const total = clip.seconds && clip.seconds > 0 ? clip.seconds : 30
   const stamp = (fraction: number) => {
     const seconds = Math.min(total, Math.max(0, total * fraction))
+    // Short clips read better in tenths than in three identical 0:00 stamps.
+    if (total < 20) return `${seconds.toFixed(1)}s`
     const whole = Math.floor(seconds)
     return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`
   }

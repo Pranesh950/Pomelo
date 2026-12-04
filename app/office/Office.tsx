@@ -493,6 +493,19 @@ export function Office({ data }: { data: OfficeData }) {
       >
         <PixelOffice agents={agents} decor={decor} delegate={delegate} />
 
+        <button
+          className="hq__studio-door"
+          onClick={(event) => {
+            event.stopPropagation()
+            setPanel('studio')
+            setProfileId(null)
+          }}
+          aria-label={`Open the studio, ${clips.length} clips`}
+        >
+          <span>Studio</span>
+          <small>{clips.length === 0 ? 'no clips yet' : `${clips.length} clip${clips.length === 1 ? '' : 's'}`}</small>
+        </button>
+
         <div className="hq__spots">
           {SPOTS.map((spot, index) => {
             const agent = index === 0 ? cmo : specialists[index - 1]

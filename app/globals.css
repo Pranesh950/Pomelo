@@ -3257,3 +3257,44 @@ body {
     animation: none;
   }
 }
+
+/* ---------- studio door on the floor ---------- */
+
+.hq__studio-door {
+  position: absolute;
+  z-index: 6;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(255, 252, 247, 0.94);
+  color: var(--ink);
+  font-family: var(--px);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 12px 26px -20px rgba(34, 30, 25, 0.7);
+  backdrop-filter: blur(6px);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.hq__studio-door:hover {
+  border-color: var(--pink-deep);
+  color: var(--pink-deep);
+}
+
+.hq__studio-door small {
+  color: var(--muted);
+  font-family: var(--body);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
