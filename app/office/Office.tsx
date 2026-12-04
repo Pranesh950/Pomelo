@@ -114,6 +114,7 @@ export function Office({ data }: { data: OfficeData }) {
   const [dropping, setDropping] = useState(false)
   const [studioDoc, setStudioDoc] = useState<DocData | null>(null)
   const [check, setCheck] = useState<AiCheck | null>(null)
+  const [sdkCheck, setSdkCheck] = useState<{ ok: boolean; ms: number | null; sample: string | null; tried: AiCheck['tried'] } | null>(null)
   const [checking, setChecking] = useState(false)
   const [panel, setPanel] = useState<Panel>(null)
   const [profileId, setProfileId] = useState<string | null>(null)
@@ -453,12 +454,19 @@ export function Office({ data }: { data: OfficeData }) {
     if (checking) return
     setChecking(true)
     setCheck(null)
+    setSdkCheck(null)
     setError('')
     try {
       const response = await fetch('/api/ai-check', { cache: 'no-store' })
-      const data = (await response.json()) as { ok: boolean; check?: AiCheck; error?: string }
+      const data = (await response.json()) as {
+        ok: boolean
+        check?: AiCheck
+        sdk?: { ok: boolean; ms: number | null; sample: string | null; tried: AiCheck['tried'] }
+        error?: string
+      }
       if (!data.ok || !data.check) throw new Error(data.error ?? 'That check did not run.')
       setCheck(data.check)
+      setSdkCheck(data.sdk ?? null)
     } catch (error) {
       setError(error instanceof Error ? error.message : 'That check did not run.')
     } finally {
@@ -931,6 +939,16 @@ export function Office({ data }: { data: OfficeData }) {
                     {checking ? 'Checking…' : 'Test'}
                   </button>
                 </div>
+                {check && (
+                  <p className="hq__muted">
+                    Agents runtime:{' '}
+                    {sdkCheck
+                      ? sdkCheck.ok
+                        ? `answering in ${sdkCheck.ms} ms (“${sdkCheck.sample}”)`
+                        : sdkCheck.tried.map((item) => `${item.provider}: ${item.message}`).join(' · ')
+                      : 'not checked'}
+                  </p>
+                )}
                 {check && check.tried.length > 0 && (
                   <p className="hq__muted">
                     {check.tried.map((item) => `${item.provider}: ${item.message}`).join(' · ')}

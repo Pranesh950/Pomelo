@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { aiProbe } from '@/lib/ai'
+import { aiProbe, aiSdkProbe } from '@/lib/ai'
 import { currentUser } from '@/lib/auth'
 
 export const runtime = 'nodejs'
@@ -13,8 +13,9 @@ export async function GET() {
   }
 
   const check = await aiProbe()
+  const sdk = await aiSdkProbe()
   return NextResponse.json(
-    { ok: true, check },
+    { ok: true, check, sdk },
     { headers: { 'Cache-Control': 'no-store' } },
   )
 }

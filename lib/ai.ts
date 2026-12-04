@@ -203,6 +203,34 @@ function modelSettings() {
   return model ? { model } : {}
 }
 
+export type AiSdkProbeResult = {
+  ok: boolean
+  ms: number | null
+  sample: string | null
+  tried: AiAttemptFailure[]
+}
+
+/** The same agent runtime the desks use, asked for one word. */
+export async function aiSdkProbe(): Promise<AiSdkProbeResult> {
+  const started = Date.now()
+  const value = await attempt(async (signal) => {
+    const agent = new Agent({
+      name: 'Connection check',
+      instructions: 'Answer with one word.',
+      ...modelSettings(),
+    })
+    const result = await run(agent, 'Reply with one word: ready', { signal, maxTurns: 1 })
+    return asText(result.finalOutput) || null
+  }, 30_000)
+
+  return {
+    ok: Boolean(value),
+    ms: value ? Date.now() - started : null,
+    sample: value ? value.slice(0, 40) : null,
+    tried: aiFailures(),
+  }
+}
+
 /** A live round trip to the provider, for the connection check in settings. */
 export async function aiProbe(): Promise<AiProbeResult> {
   const list = allConfigs()
