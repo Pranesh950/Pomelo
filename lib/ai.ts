@@ -65,6 +65,10 @@ let configs: AiConfig[] | null = null
 let active: AiConfig | null = null
 let activeMode: 'responses' | 'chat_completions' | null = null
 let failures: AiAttemptFailure[] = []
+let rejected: AiAttemptFailure[] = []
+
+/** A usable key is one token: no spaces, no line breaks, no pasted prose. */
+const KEY_RE = /^[A-Za-z0-9._:-]{20,}$/
 
 /**
  * OpenRouter is the desk brain: it speaks the OpenAI API, so one key covers
@@ -77,6 +81,7 @@ function allConfigs(): AiConfig[] {
 
   const list: AiConfig[] = []
   const seen = new Set<string>()
+  rejected = []
   const baseURL = process.env.OPENROUTER_BASE_URL?.trim() || 'https://openrouter.ai/api/v1'
   const model = process.env.OPENROUTER_MODEL?.trim() || DEFAULT_OPENROUTER_MODEL
   const headers = {
@@ -91,11 +96,18 @@ function allConfigs(): AiConfig[] {
   for (const [index, key] of openrouter.entries()) {
     if (seen.has(key)) continue
     seen.add(key)
+    if (!KEY_RE.test(key)) {
+      rejected.push({
+        provider: `OpenRouter ${index + 1}`,
+        message: 'not a single key value — check that variable for pasted text or a line break',
+      })
+      continue
+    }
     list.push({ label: `OpenRouter ${index + 1}`, apiKey: key, baseURL, model, headers })
   }
 
   const openai = process.env.OPENAI_API_KEY?.trim()
-  if (openai && !seen.has(openai)) {
+  if (openai && !seen.has(openai) && KEY_RE.test(openai)) {
     list.push({
       label: 'OpenAI',
       apiKey: openai,
@@ -137,10 +149,21 @@ function activate(config: AiConfig) {
   active = config
 }
 
+/** Provider errors can quote the request headers, so strip anything key-like. */
+function redact(text: string): string {
+  return text
+    .replace(/sk-[A-Za-z0-9._-]+/g, 'sk-…')
+    .replace(/Bearer\s+[^\s"']+/gi, 'Bearer …')
+    .replace(/[A-Za-z0-9_-]{40,}/g, '…')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 240)
+}
+
 function describe(error: unknown): string {
   if (error instanceof Error) {
     const status = (error as { status?: number }).status
-    return `${status ? `${status} ` : ''}${error.message}`.slice(0, 300)
+    return redact(`${status ? `${status} ` : ''}${error.message}`)
   }
   return 'unknown error'
 }
@@ -187,7 +210,7 @@ export async function aiProbe(): Promise<AiProbeResult> {
     return { ok: false, provider: null, model: null, ms: null, sample: null, error: 'No AI key is set.', tried: [] }
   }
 
-  const tried: AiAttemptFailure[] = []
+  const tried: AiAttemptFailure[] = [...rejected]
   for (const config of list) {
     const started = Date.now()
     try {

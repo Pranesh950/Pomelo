@@ -931,7 +931,7 @@ export function Office({ data }: { data: OfficeData }) {
                     {checking ? 'Checking…' : 'Test'}
                   </button>
                 </div>
-                {check && !check.ok && check.tried.length > 1 && (
+                {check && check.tried.length > 0 && (
                   <p className="hq__muted">
                     {check.tried.map((item) => `${item.provider}: ${item.message}`).join(' · ')}
                   </p>
