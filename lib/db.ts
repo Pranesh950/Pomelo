@@ -39,6 +39,17 @@ const SCHEMA_STATEMENTS = [
   `alter table agents add column if not exists approved boolean not null default false`,
   `alter table agents add column if not exists paused boolean not null default false`,
   `alter table agents add column if not exists sprite integer`,
+  `create table if not exists conversations (
+    id uuid primary key default gen_random_uuid(),
+    user_id uuid not null references users(id) on delete cascade,
+    agent_id uuid not null references agents(id) on delete cascade,
+    title text not null default 'New chat',
+    nanobot_chat_id text,
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now()
+  )`,
+  `alter table conversations add column if not exists nanobot_chat_id text`,
+  `create index if not exists conversations_agent_idx on conversations (agent_id, updated_at desc)`,
   `create table if not exists office_settings (
     user_id uuid primary key references users(id) on delete cascade,
     decor text not null default '[]',
@@ -52,6 +63,17 @@ const SCHEMA_STATEMENTS = [
     created_at timestamptz not null default now()
   )`,
   `create index if not exists messages_agent_idx on messages (agent_id, id)`,
+  `alter table messages add column if not exists conversation_id uuid references conversations(id) on delete cascade`,
+  `create index if not exists messages_conversation_idx on messages (conversation_id, id)`,
+  `insert into conversations (user_id, agent_id, title, created_at, updated_at)
+   select a.user_id, a.id, 'Earlier chat', coalesce(min(m.created_at), now()), coalesce(max(m.created_at), now())
+   from agents a
+   left join messages m on m.agent_id = a.id and m.conversation_id is null
+   where not exists (select 1 from conversations c where c.agent_id = a.id)
+   group by a.user_id, a.id`,
+  `update messages m set conversation_id = c.id
+   from conversations c
+   where c.agent_id = m.agent_id and m.conversation_id is null`,
   `create table if not exists channels (
     id uuid primary key default gen_random_uuid(),
     user_id uuid not null references users(id) on delete cascade,

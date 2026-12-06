@@ -10,7 +10,7 @@ import { Thinking } from '@/components/Thinking'
 import { DECOR_SETS } from '@/lib/decor'
 import { MAX_CLIP_BYTES, CHUNK_BYTES, aspectLabel, formatBytes, formatSeconds } from '@/lib/media'
 import { ROLES, ROLE_MAP } from '@/lib/roles'
-import type { AgentData, DocData, MediaData, MessageData, OfficeData } from '@/lib/types'
+import type { AgentData, ConversationData, DocData, MediaData, MessageData, OfficeData } from '@/lib/types'
 
 type Result = { ok: boolean; error?: string } & Record<string, unknown>
 type Panel = 'studio' | 'team' | 'settings' | null
@@ -87,6 +87,18 @@ function statusText(agent: AgentData): string {
   return 'Working'
 }
 
+function timeAgo(value: string): string {
+  const seconds = Math.max(0, Math.round((Date.now() - new Date(value).getTime()) / 1000))
+  if (seconds < 60) return 'just now'
+  const minutes = Math.round(seconds / 60)
+  if (minutes < 60) return `${minutes}m ago`
+  const hours = Math.round(minutes / 60)
+  if (hours < 24) return `${hours}h ago`
+  const days = Math.round(hours / 24)
+  if (days < 7) return `${days}d ago`
+  return new Date(value).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
+}
+
 /** One idle frame of a character sheet, drawn as a CSS background. */
 function CharThumb({ sheet, size = 18 }: { sheet: number | null; size?: number }) {
   const frame = sheet ?? 0
@@ -138,6 +150,14 @@ export function Office({ data }: { data: OfficeData }) {
   const [documents, setDocuments] = useState<DocData[]>(data.documents)
   const [decor, setDecor] = useState<string[]>(data.decor)
   const [clips, setClips] = useState<MediaData[]>(data.media)
+  const [conversations, setConversations] = useState<ConversationData[]>(data.conversations)
+  const [activeConversationId, setActiveConversationId] = useState<string | null>(() => {
+    const cmoId = data.agents.find((agent) => agent.role === 'cmo')?.id
+    return data.conversations.find((conversation) => conversation.agentId === cmoId)?.id ?? null
+  })
+  const [clipPreview, setClipPreview] = useState<MediaData | null>(null)
+  const [sideOpen, setSideOpen] = useState(false)
+  const chatUploadRef = useRef<HTMLInputElement | null>(null)
   const [uploading, setUploading] = useState<{ name: string; pct: number } | null>(null)
   const [dropping, setDropping] = useState(false)
   const [studioDoc, setStudioDoc] = useState<DocData | null>(null)
@@ -158,9 +178,25 @@ export function Office({ data }: { data: OfficeData }) {
 
   const cmo = useMemo(() => agents.find((agent) => agent.role === 'cmo') ?? null, [agents])
   const specialists = useMemo(() => agents.filter((agent) => agent.role !== 'cmo'), [agents])
+  const cmoConversations = useMemo(
+    () =>
+      conversations
+        .filter((conversation) => conversation.agentId === cmo?.id)
+        .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)),
+    [cmo, conversations],
+  )
   const cmoMessages = useMemo(
-    () => (cmo ? messages.filter((message) => message.agentId === cmo.id) : []),
-    [cmo, messages],
+    () =>
+      cmo
+        ? messages.filter(
+            (message) =>
+              message.agentId === cmo.id &&
+              (activeConversationId
+                ? message.conversationId === activeConversationId
+                : !message.conversationId),
+          )
+        : [],
+    [cmo, messages, activeConversationId],
   )
   const profile = useMemo(
     () => (profileId ? agents.find((agent) => agent.id === profileId) ?? null : null),
@@ -195,7 +231,16 @@ export function Office({ data }: { data: OfficeData }) {
     if (view !== 'chat') return
     const node = threadRef.current
     if (node) node.scrollTop = node.scrollHeight
-  }, [messages.length, view, busy, document?.id])
+  }, [messages.length, view, busy, document?.id, activeConversationId])
+
+  useEffect(() => {
+    if (!cmo) return
+    if (activeConversationId && cmoConversations.some((conversation) => conversation.id === activeConversationId)) {
+      return
+    }
+    const latest = cmoConversations[0]
+    if (latest) setActiveConversationId(latest.id)
+  }, [cmo, cmoConversations, activeConversationId])
 
   function togglePanel(next: Exclude<Panel, null>) {
     setError('')
@@ -216,6 +261,7 @@ export function Office({ data }: { data: OfficeData }) {
       setProfileId(null)
       setPanel(null)
       setView('chat')
+      setSideOpen(false)
       return
     }
     setPanel(null)
@@ -223,9 +269,54 @@ export function Office({ data }: { data: OfficeData }) {
     setProfileId((current) => (current === agent.id ? null : agent.id))
   }
 
+  async function newChat() {
+    if (!cmo || busy) return
+    setBusy('new-chat')
+    setError('')
+    const result = await call({ type: 'new-chat', agentId: cmo.id })
+    setBusy(null)
+    if (!result.ok) {
+      setError(result.error ?? 'That chat could not start.')
+      return
+    }
+    const conversation = result.conversation as ConversationData
+    setConversations((prev) => [conversation, ...prev])
+    setActiveConversationId(conversation.id)
+    setInput('')
+    setPreview(null)
+    setPanel(null)
+    setProfileId(null)
+    setSideOpen(false)
+    setView('chat')
+  }
+
+  function openConversation(conversation: ConversationData) {
+    setActiveConversationId(conversation.id)
+    setPreview(null)
+    setPanel(null)
+    setProfileId(null)
+    setSideOpen(false)
+    setView('chat')
+  }
+
   async function send() {
     const value = input.trim()
     if (!cmo || !value || busy) return
+
+    let conversationId = activeConversationId
+    if (!conversationId) {
+      setBusy('new-chat')
+      const created = await call({ type: 'new-chat', agentId: cmo.id })
+      if (!created.ok) {
+        setBusy(null)
+        setError(created.error ?? 'That chat could not start.')
+        return
+      }
+      const conversation = created.conversation as ConversationData
+      conversationId = conversation.id
+      setConversations((prev) => [conversation, ...prev])
+      setActiveConversationId(conversation.id)
+    }
 
     setBusy('chat')
     setError('')
@@ -236,12 +327,13 @@ export function Office({ data }: { data: OfficeData }) {
     const optimistic: MessageData = {
       id: `sent-${Date.now()}`,
       agentId: cmo.id,
+      conversationId,
       author: 'you',
       body: value,
     }
     setMessages((prev) => [...prev, optimistic])
 
-    const result = await call({ type: 'chat', agentId: cmo.id, message: value })
+    const result = await call({ type: 'chat', agentId: cmo.id, conversationId, message: value })
     setBusy(null)
 
     if (!result.ok) {
@@ -251,11 +343,26 @@ export function Office({ data }: { data: OfficeData }) {
       return
     }
 
+    setConversations((prev) =>
+      prev
+        .map((conversation) =>
+          conversation.id === conversationId
+            ? {
+                ...conversation,
+                title:
+                  conversation.title === 'New chat' ? value.slice(0, 60) : conversation.title,
+                updatedAt: new Date().toISOString(),
+              }
+            : conversation,
+        )
+        .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)),
+    )
+
     if (result.body) {
       const replyId = `reply-${Date.now()}`
       setMessages((prev) => [
         ...prev,
-        { id: replyId, agentId: cmo.id, author: 'agent', body: String(result.body) },
+        { id: replyId, agentId: cmo.id, conversationId, author: 'agent', body: String(result.body) },
       ])
       const trail = Array.isArray(result.trail) ? (result.trail as TrailStep[]) : []
       setMeta((prev) => ({
@@ -273,7 +380,13 @@ export function Office({ data }: { data: OfficeData }) {
     if (handoff) {
       setMessages((prev) => [
         ...prev,
-        { id: `handoff-${Date.now()}`, agentId: handoff.agentId, author: 'agent', body: handoff.message },
+        {
+          id: `handoff-${Date.now()}`,
+          agentId: handoff.agentId,
+          conversationId,
+          author: 'agent',
+          body: handoff.message,
+        },
       ])
       if (handoff.doc) {
         const doc = handoff.doc
@@ -657,117 +770,252 @@ export function Office({ data }: { data: OfficeData }) {
       )}
 
       {view === 'chat' && (
-        <section className="hq__chatview" aria-label={`Chat with ${cmo?.name ?? 'your CMO'}`}>
+        <section
+          className={sideOpen ? 'hq__chatview hq__chatview--side' : 'hq__chatview'}
+          aria-label={`Chat with ${cmo?.name ?? 'your CMO'}`}
+        >
           {cmo ? (
-            <div className="hq__chatview-inner">
-              <header className="hq__chatview-head">
-                <AgentSprite roleSlug="cmo" name={cmo.name} size={2} />
-                <div className="hq__chatview-id">
-                  <p className="hq__eyebrow">Your CMO · {data.me.company}</p>
-                  <h1 className="hq__chatview-title">{cmo.name}</h1>
+            <>
+              <aside className={sideOpen ? 'hq__chat-side hq__chat-side--open' : 'hq__chat-side'}>
+                <div className="hq__chat-brand">
+                  <span className="hq__chat-mark" aria-hidden="true">P</span>
+                  <div>
+                    <b>Polema</b>
+                    <small>{data.me.company}</small>
+                  </div>
+                  <button className="hq__chat-close" onClick={() => setSideOpen(false)} aria-label="Close menu">
+                    ×
+                  </button>
                 </div>
-                <span className="hq__state">
-                  <Dot agent={cmo} />
-                  {statusText(cmo)}
-                </span>
-                <button
-                  className="hq__mini hq__mini--ghost hq__chatview-back"
-                  onClick={() => showView('office')}
-                >
-                  Back to the floor
+
+                <button className="hq__newchat" onClick={() => void newChat()} disabled={Boolean(busy)}>
+                  <span aria-hidden="true">+</span> New chat
                 </button>
-              </header>
 
-              <div className="hq__chatview-thread" ref={threadRef}>
-                <div className="hq__chatview-col">
-                  {cmoMessages.length === 0 && (
-                    <p className="hq__muted">Say what you want to launch. Your CMO answers and calls in help.</p>
-                  )}
-                  {cmoMessages.slice(-60).map((message) =>
-                    message.author === 'you' ? (
-                      <div key={message.id} className="hq__msg hq__msg--you">
-                        <span className="hq__who">You</span>
-                        <p>{message.body}</p>
-                      </div>
-                    ) : (
-                      <div key={message.id} className="hq__turn">
-                        <div className="hq__msg hq__msg--cmo">
-                          <span className="hq__who">{cmo.name}</span>
-                          <Rich text={message.body} />
-                        </div>
-                        {meta[message.id] && <Trace meta={meta[message.id]} name={cmo.name} />}
-                      </div>
-                    ),
-                  )}
+                <div className="hq__chat-mini">
+                  <div className="hq__chat-mini-head">
+                    <span>Pixel Office</span>
+                    <button onClick={() => showView('office')}>Expand</button>
+                  </div>
+                  <button
+                    className="hq__chat-mini-canvas"
+                    onClick={() => showView('office')}
+                    aria-label="Open the Pixel Office"
+                  >
+                    <PixelOffice agents={agents} decor={decor} delegate={delegate} />
+                  </button>
+                  <p>
+                    {agents.length} on the floor · {clips.length} clip{clips.length === 1 ? '' : 's'}
+                  </p>
+                </div>
 
-                  {busy === 'chat' && (
-                    <div className="hq__turn">
-                      <div className="hq__msg hq__msg--cmo hq__msg--live">
-                        <span className="hq__who">{cmo.name}</span>
-                        <Thinking
-                          label="Thinking"
-                          steps={[
-                            'reading the thread',
-                            'weighing who should cut it',
-                            'handing it to a specialist',
-                            'writing the reply',
-                          ]}
-                        />
-                        <p className="hq__live-note">
-                          One model run answers you. If a hired specialist fits the brief, your CMO hands the work over
-                          and waits for their document before replying.
+                <div className="hq__chat-group">
+                  <p className="hq__label">Previous chats</p>
+                  {cmoConversations.length === 0 && <p className="hq__muted">No chats yet.</p>}
+                  {cmoConversations.map((conversation) => (
+                    <button
+                      key={conversation.id}
+                      className={
+                        conversation.id === activeConversationId
+                          ? 'hq__chat-thread hq__chat-thread--on'
+                          : 'hq__chat-thread'
+                      }
+                      onClick={() => openConversation(conversation)}
+                    >
+                      <span>{conversation.title}</span>
+                      <small>{timeAgo(conversation.updatedAt)}</small>
+                    </button>
+                  ))}
+                </div>
+
+                <div className="hq__chat-group hq__chat-library">
+                  <div className="hq__chat-group-head">
+                    <p className="hq__label">Media library</p>
+                    <button className="hq__chat-link" onClick={() => chatUploadRef.current?.click()}>
+                      Upload
+                    </button>
+                  </div>
+                  <input
+                    ref={chatUploadRef}
+                    type="file"
+                    accept="video/*"
+                    hidden
+                    onChange={(event) => {
+                      const file = event.target.files?.[0]
+                      event.currentTarget.value = ''
+                      if (file) void uploadClip(file)
+                    }}
+                  />
+                  {clips.length === 0 && <p className="hq__muted">Uploaded clips land here.</p>}
+                  {clips.map((clip) => (
+                    <button key={clip.id} className="hq__media-item" onClick={() => setClipPreview(clip)}>
+                      <video src={`/api/media/${clip.id}`} muted preload="metadata" playsInline />
+                      <span>
+                        <b>{clip.name}</b>
+                        <small>
+                          {formatSeconds(clip.seconds)} · {formatBytes(clip.size)}
+                        </small>
+                      </span>
+                    </button>
+                  ))}
+                  <button className="hq__chat-link hq__chat-studio-link" onClick={() => setPanel('studio')}>
+                    Open the studio
+                  </button>
+                </div>
+
+                <div className="hq__chat-side-foot">
+                  <span>{data.me.email}</span>
+                  <button onClick={() => setPanel('settings')}>Settings</button>
+                </div>
+              </aside>
+
+              {sideOpen && (
+                <button
+                  className="hq__chat-scrim"
+                  onClick={() => setSideOpen(false)}
+                  aria-label="Close menu"
+                />
+              )}
+
+              <div className="hq__chat-main">
+                <header className="hq__chatview-head">
+                  <button className="hq__chat-menu" onClick={() => setSideOpen(true)} aria-label="Open chats">
+                    ☰
+                  </button>
+                  <AgentSprite roleSlug="cmo" name={cmo.name} size={2} />
+                  <div className="hq__chatview-id">
+                    <p className="hq__eyebrow">Your CMO · {data.me.company}</p>
+                    <h1 className="hq__chatview-title">{cmo.name}</h1>
+                  </div>
+                  <span className="hq__state">
+                    <Dot agent={cmo} />
+                    {statusText(cmo)}
+                  </span>
+                  <button
+                    className="hq__mini hq__mini--ghost hq__chatview-back"
+                    onClick={() => showView('office')}
+                  >
+                    Back to the floor
+                  </button>
+                </header>
+
+                <div className="hq__chatview-thread" ref={threadRef}>
+                  <div className="hq__chatview-col hq__chat-col">
+                    {cmoMessages.length === 0 && (
+                      <div className="hq__chat-empty">
+                        <span className="hq__chat-empty-mark" aria-hidden="true">
+                          ✦
+                        </span>
+                        <h2>What are we launching?</h2>
+                        <p>
+                          Your CMO has the whole office behind it. Ask for a plan, a brief, a campaign — or hand over a
+                          clip from the media library.
                         </p>
                       </div>
-                    </div>
-                  )}
+                    )}
+                    {cmoMessages.slice(-60).map((message) =>
+                      message.author === 'you' ? (
+                        <div key={message.id} className="hq__msg hq__msg--you">
+                          <span className="hq__who">You</span>
+                          <p>{message.body}</p>
+                        </div>
+                      ) : (
+                        <div key={message.id} className="hq__turn">
+                          <div className="hq__msg hq__msg--cmo">
+                            <span className="hq__who">{cmo.name}</span>
+                            <Rich text={message.body} />
+                          </div>
+                          {meta[message.id] && <Trace meta={meta[message.id]} name={cmo.name} />}
+                        </div>
+                      ),
+                    )}
 
-                  {document && (
-                    <article className="hq__paper hq__paper--chat">
-                      <div className="hq__paper-head">
-                        <b>{document.title}</b>
-                        <button className="hq__close" onClick={() => setPreview(null)} aria-label="Close deliverable">
-                          ×
-                        </button>
+                    {busy === 'chat' && (
+                      <div className="hq__turn">
+                        <div className="hq__msg hq__msg--cmo hq__msg--live">
+                          <span className="hq__who">{cmo.name}</span>
+                          <Thinking
+                            label="Thinking"
+                            steps={[
+                              'reading the thread',
+                              'checking the office',
+                              'writing the reply',
+                            ]}
+                          />
+                          <p className="hq__live-note">Your CMO is working in the connected nanobot.</p>
+                        </div>
                       </div>
-                      <div className="hq__paper-body">
-                        <Rich text={document.body} />
-                      </div>
-                    </article>
-                  )}
+                    )}
+
+                    {document && (
+                      <article className="hq__paper hq__paper--chat">
+                        <div className="hq__paper-head">
+                          <b>{document.title}</b>
+                          <button className="hq__close" onClick={() => setPreview(null)} aria-label="Close deliverable">
+                            ×
+                          </button>
+                        </div>
+                        <div className="hq__paper-body">
+                          <Rich text={document.body} />
+                        </div>
+                      </article>
+                    )}
+                  </div>
                 </div>
+
+                <footer className="hq__chatview-foot">
+                  <div className="hq__chatview-col hq__chat-col">
+                    <div className="hq__chat-tools">
+                      {(ROLE_MAP.cmo?.playbooks ?? []).map((playbook) => (
+                        <button
+                          key={playbook.id}
+                          className="hq__chip"
+                          onClick={() => runPlaybook(cmo.id, playbook.id)}
+                          disabled={busy === `playbook-${playbook.id}`}
+                        >
+                          {busy === `playbook-${playbook.id}` ? 'Writing…' : playbook.title}
+                        </button>
+                      ))}
+                    </div>
+                    <form className="hq__compose hq__chat-compose" onSubmit={onSubmit}>
+                      <textarea
+                        className="hq__input"
+                        value={input}
+                        onChange={(event) => setInput(event.target.value)}
+                        onKeyDown={onKeyDown}
+                        placeholder={`Ask ${cmo.name} what to do next…`}
+                        aria-label="Message your CMO"
+                        rows={1}
+                      />
+                      <button className="hq__send" type="submit" disabled={busy === 'chat' || !input.trim()}>
+                        {busy === 'chat' ? '…' : 'Send'}
+                      </button>
+                    </form>
+                    <p className="hq__chat-foot-note">
+                      Chats, uploads and deliverables stay with your office.
+                    </p>
+                  </div>
+                </footer>
               </div>
 
-              <footer className="hq__chatview-foot">
-                <div className="hq__chatview-col">
-                  <div className="hq__chat-tools">
-                    {(ROLE_MAP.cmo?.playbooks ?? []).map((playbook) => (
-                      <button
-                        key={playbook.id}
-                        className="hq__chip"
-                        onClick={() => runPlaybook(cmo.id, playbook.id)}
-                        disabled={busy === `playbook-${playbook.id}`}
-                      >
-                        {busy === `playbook-${playbook.id}` ? 'Writing…' : playbook.title}
+              {clipPreview && (
+                <div className="hq__clipmodal" role="dialog" aria-label={clipPreview.name} onClick={() => setClipPreview(null)}>
+                  <div className="hq__clipmodal-inner" onClick={(event) => event.stopPropagation()}>
+                    <div className="hq__clipmodal-head">
+                      <b>{clipPreview.name}</b>
+                      <button className="hq__close" onClick={() => setClipPreview(null)} aria-label="Close clip">
+                        ×
                       </button>
-                    ))}
+                    </div>
+                    <video src={`/api/media/${clipPreview.id}`} controls autoPlay playsInline />
+                    <small>
+                      {formatSeconds(clipPreview.seconds)} · {aspectLabel(clipPreview.width, clipPreview.height)} ·{' '}
+                      {formatBytes(clipPreview.size)}
+                    </small>
                   </div>
-                  <form className="hq__compose" onSubmit={onSubmit}>
-                    <textarea
-                      className="hq__input"
-                      value={input}
-                      onChange={(event) => setInput(event.target.value)}
-                      onKeyDown={onKeyDown}
-                      placeholder={`Ask ${cmo.name} what to do next…`}
-                      aria-label="Message your CMO"
-                      rows={1}
-                    />
-                    <button className="hq__send" type="submit" disabled={busy === 'chat' || !input.trim()}>
-                      {busy === 'chat' ? '…' : 'Send'}
-                    </button>
-                  </form>
                 </div>
-              </footer>
-            </div>
+              )}
+            </>
           ) : (
             <p className="hq__muted">No CMO on the floor yet.</p>
           )}

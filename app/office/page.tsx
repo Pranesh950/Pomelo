@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { currentUser } from '@/lib/auth'
 import { db, ensureSchema, hasDb } from '@/lib/db'
-import type { OfficeData } from '@/lib/types'
+import type { ConversationData, OfficeData } from '@/lib/types'
 import { Office } from './Office'
 
 export const dynamic = 'force-dynamic'
@@ -41,9 +41,16 @@ export default async function OfficePage() {
     order by hired_at asc
   `
 
+  const conversationRows = await sql`
+    select id, agent_id, title, created_at, updated_at from conversations
+    where user_id = ${me.id}
+    order by updated_at desc
+    limit 100
+  `
+
   const messageRows = await sql`
     select * from (
-      select m.id, m.agent_id, m.author, m.body
+      select m.id, m.agent_id, m.conversation_id, m.author, m.body
       from messages m
       join agents a on a.id = m.agent_id
       where a.user_id = ${me.id}
@@ -78,6 +85,14 @@ export default async function OfficePage() {
     decor = []
   }
 
+  const conversations: ConversationData[] = conversationRows.map((row) => ({
+    id: String(row.id),
+    agentId: String(row.agent_id),
+    title: String(row.title),
+    createdAt: new Date(String(row.created_at)).toISOString(),
+    updatedAt: new Date(String(row.updated_at)).toISOString(),
+  }))
+
   const data: OfficeData = {
     me: { email: me.email, company: me.company },
     agents: agentRows.map((row) => ({
@@ -91,9 +106,11 @@ export default async function OfficePage() {
     messages: messageRows.map((row) => ({
       id: String(row.id),
       agentId: String(row.agent_id),
+      conversationId: row.conversation_id ? String(row.conversation_id) : null,
       author: row.author === 'you' ? 'you' : 'agent',
       body: String(row.body),
     })),
+    conversations,
     media: mediaRows.map((row) => ({
       id: String(row.id),
       name: String(row.name),

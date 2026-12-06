@@ -10,8 +10,17 @@ export type AgentData = {
 export type MessageData = {
   id: string
   agentId: string
+  conversationId?: string | null
   author: 'agent' | 'you'
   body: string
+}
+
+export type ConversationData = {
+  id: string
+  agentId: string
+  title: string
+  createdAt: string
+  updatedAt: string
 }
 
 export type MediaData = {
@@ -41,6 +50,7 @@ export type OfficeData = {
   }
   agents: AgentData[]
   messages: MessageData[]
+  conversations: ConversationData[]
   media: MediaData[]
   documents: DocData[]
   decor: string[]

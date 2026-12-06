@@ -4,12 +4,15 @@ import { createSession, currentUser, destroySession, hashPassword, verifyPasswor
 import { db, ensureSchema, hasDb } from '@/lib/db'
 import { DECOR_IDS } from '@/lib/decor'
 import { intro, reply, suggestedRole } from '@/lib/knowledge'
+import { nanobotChat, nanobotEnabled } from '@/lib/nanobot'
 import { buildPlaybook } from '@/lib/playbooks'
 import { pickName, ROLE_MAP } from '@/lib/roles'
 import { buildEditBrief } from '@/lib/video'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
+// A nanobot turn can take most of a minute when the gateway is cold.
+export const maxDuration = 120
 
 type Payload = Record<string, unknown> & { type?: string }
 
@@ -129,6 +132,37 @@ export async function POST(request: Request) {
       }
     }
 
+    case 'new-chat': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      const agentId = String(payload.agentId ?? '')
+      if (!UUID_RE.test(agentId)) return bad('That desk is empty.', 404)
+
+      const agents = await sql`
+        select id from agents
+        where id = ${agentId} and user_id = ${me.id}
+        limit 1
+      `
+      if (!agents[0]) return bad('That desk is empty.', 404)
+
+      const created = await sql`
+        insert into conversations (user_id, agent_id, title)
+        values (${me.id}, ${agentId}, 'New chat')
+        returning id, agent_id, title, created_at, updated_at
+      `
+      const row = created[0]
+      return ok({
+        conversation: {
+          id: String(row.id),
+          agentId: String(row.agent_id),
+          title: String(row.title),
+          createdAt: new Date(String(row.created_at)).toISOString(),
+          updatedAt: new Date(String(row.updated_at)).toISOString(),
+        },
+      })
+    }
+
     case 'chat': {
       const me = await currentUser()
       if (!me) return bad('Your session expired. Log in again.', 401)
@@ -147,6 +181,35 @@ export async function POST(request: Request) {
       const agent = agents[0]
       if (!agent) return bad('That desk is empty.', 404)
 
+      const requestedConversationId = String(payload.conversationId ?? '')
+      const existingConversations = UUID_RE.test(requestedConversationId)
+        ? await sql`
+            select id, title, nanobot_chat_id from conversations
+            where id = ${requestedConversationId} and user_id = ${me.id} and agent_id = ${agentId}
+            limit 1
+          `
+        : []
+      let conversation = existingConversations[0] as
+        | { id: string; title: string; nanobot_chat_id: string | null }
+        | undefined
+      if (!conversation) {
+        const created = await sql`
+          insert into conversations (user_id, agent_id, title)
+          values (${me.id}, ${agentId}, 'New chat')
+          returning id, title, nanobot_chat_id
+        `
+        conversation = created[0] as { id: string; title: string; nanobot_chat_id: string | null }
+      }
+      const conversationId = String(conversation.id)
+      const nanobotChatId =
+        conversation.nanobot_chat_id || `polema_${conversationId.replace(/-/g, '')}`
+      if (!conversation.nanobot_chat_id) {
+        await sql`
+          update conversations set nanobot_chat_id = ${nanobotChatId}
+          where id = ${conversationId} and user_id = ${me.id}
+        `
+      }
+
       let body = ''
       let delegate: Record<string, unknown> | null = null
       let note: string | null = null
@@ -154,29 +217,46 @@ export async function POST(request: Request) {
       let aiMs: number | null = null
       let handoff: { name: string; role: string; title: string } | null = null
       const started = Date.now()
+      const historyRows = await sql`
+        select author, body from messages
+        where conversation_id = ${conversationId}
+        order by id desc
+        limit 12
+      `
+      const history = historyRows
+        .slice()
+        .reverse()
+        .map((row) => ({ author: String(row.author), body: String(row.body) }))
 
-      // Live desks use the small Agents SDK (OpenRouter) + the marketing skill
-      // pack. Without a key, or if the provider is down, the house replies
-      // below keep the office usable instead of turning a chat into a 500.
-      if (aiEnabled()) {
+      // The deployed nanobot is the CMO's brain when it is configured. Other
+      // desks still use the small Agents SDK (OpenRouter) + marketing skill
+      // pack, and the house replies below keep the office usable if either is
+      // down instead of turning a chat into a 500.
+      let modelLabel = 'OpenRouter'
+      if (String(agent.role) === 'cmo' && nanobotEnabled()) {
+        try {
+          const nanobot = await nanobotChat({ chatId: nanobotChatId, message, history })
+          if (nanobot) {
+            usedAi = true
+            modelLabel = 'Nanobot'
+            body = nanobot.text
+            aiMs = nanobot.ms
+          }
+        } catch (error) {
+          console.error('Nanobot chat failed:', describeAiError(error))
+        }
+      }
+
+      if (!body && aiEnabled()) {
         try {
           const teamRows = await sql`select id, role, name from agents where user_id = ${me.id}`
-          const historyRows = await sql`
-            select author, body from messages
-            where agent_id = ${agentId}
-            order by id desc
-            limit 12
-          `
 
           const aiStarted = Date.now()
           const ai = await aiChat({
             person: { id: String(agent.id), role: String(agent.role), name: String(agent.name) },
             company: me.company,
             message,
-            history: historyRows.reverse().map((row) => ({
-              author: String(row.author),
-              body: String(row.body),
-            })),
+            history,
             team: teamRows.map((row) => ({
               id: String(row.id),
               role: String(row.role),
@@ -280,8 +360,20 @@ export async function POST(request: Request) {
         }
       }
 
-      await sql`insert into messages (agent_id, author, body) values (${String(agent.id)}, 'you', ${message})`
-      await sql`insert into messages (agent_id, author, body) values (${String(agent.id)}, 'agent', ${body})`
+      await sql`
+        insert into messages (agent_id, conversation_id, author, body)
+        values (${String(agent.id)}, ${conversationId}, 'you', ${message})
+      `
+      await sql`
+        insert into messages (agent_id, conversation_id, author, body)
+        values (${String(agent.id)}, ${conversationId}, 'agent', ${body})
+      `
+      await sql`
+        update conversations
+        set title = case when title = 'New chat' then ${message.slice(0, 60)} else title end,
+            updated_at = now()
+        where id = ${conversationId} and user_id = ${me.id}
+      `
 
       const words = message.split(/\s+/).filter(Boolean).length
       const trail: { key: string; label: string; detail?: string }[] = [
@@ -291,7 +383,7 @@ export async function POST(request: Request) {
         trail.push({
           key: 'model',
           label: 'Reasoned with the model',
-          detail: aiMs === null ? 'OpenRouter' : `${(aiMs / 1000).toFixed(1)} s · OpenRouter`,
+          detail: aiMs === null ? modelLabel : `${(aiMs / 1000).toFixed(1)} s · ${modelLabel}`,
         })
       }
       if (handoff) {
@@ -306,7 +398,7 @@ export async function POST(request: Request) {
       }
       trail.push({ key: 'saved', label: 'Saved to the thread' })
 
-      return ok({ body, delegate, note, trail, usedAi, ms: Date.now() - started })
+      return ok({ body, delegate, note, trail, usedAi, ms: Date.now() - started, conversationId })
     }
 
     case 'video-brief': {
