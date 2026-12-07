@@ -54,7 +54,7 @@ function briefing(office: NanobotOffice): string {
       ? `The office team is ${team.map((member) => `${member.name} (${member.title})`).join(', ')}.`
       : '',
     'Answer directly and concretely as a senior marketing lead who already knows this company; do not ask who they are or what the company does.',
-    'You cannot hand work to those teammates from this chat and you have no tools that change the office. Never say you called, briefed, tasked or handed anything to a teammate. Name the desk that should pick the work up and give the user the next step yourself.',
+    'You cannot hand work to those teammates from this chat and you have no tools that change the office. Never say you called, briefed, tasked or handed anything to a teammate, and never name a desk that is not in the team list. If specialist work is needed, name one of those teammates; otherwise give the user the next step yourself.',
     'Never narrate tool calls, session changes or internal plumbing. Reply with the finished work only.',
   ]
   if (office.recent.length) {
