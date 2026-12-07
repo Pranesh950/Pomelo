@@ -67,7 +67,11 @@ function briefing(office: NanobotOffice): string {
   return lines.filter(Boolean).join('\n')
 }
 
-const HOUSEKEEPING = [/\bmcp_[a-z0-9_]+\b/i, /^session (renamed|title)\b/i]
+const HOUSEKEEPING = [
+  /\bmcp_[a-z0-9_]+\b/i,
+  // "Session renamed to …", "(Session title updated to …)", "Session titled …"
+  /\bsession\b[^\n]{0,60}\b(renamed|title|titled|updated|set to)\b/i,
+]
 
 /** Strip tool/session chatter that nanobot streams into the answer text. */
 function cleanReply(raw: string): string {
