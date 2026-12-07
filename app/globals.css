@@ -1326,6 +1326,28 @@ svg {
   font-size: 13px;
 }
 
+/* One number sequence across lists a model splits into separate blocks. */
+.rich {
+  counter-reset: rich-ordered;
+}
+
+.rich ol {
+  list-style: none;
+}
+
+.rich ol > li {
+  position: relative;
+  counter-increment: rich-ordered;
+}
+
+.rich ol > li::before {
+  content: counter(rich-ordered) '. ';
+  position: absolute;
+  left: -1.45em;
+  color: var(--pink-deep);
+  font-weight: 700;
+}
+
 .rich code {
   font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
   font-size: 12px;

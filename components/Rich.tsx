@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 
 function inline(text: string, key: string): ReactNode[] {
   const nodes: ReactNode[] = []
-  const regex = /(\*\*[^*]+\*\*|`[^`]+`|_[^_]+_)/g
+  const regex = /(\*\*[^*]+\*\*|`[^`]+`|\b_[^_\n]+_\b|\*[^*\n]+\*)/g
   let last = 0
   let match: RegExpExecArray | null
   let index = 0

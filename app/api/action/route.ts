@@ -235,7 +235,39 @@ export async function POST(request: Request) {
       let modelLabel = 'OpenRouter'
       if (String(agent.role) === 'cmo' && nanobotEnabled()) {
         try {
-          const nanobot = await nanobotChat({ chatId: nanobotChatId, message, history })
+          // Nanobot keeps its own session per chat, but a brand-new thread has
+          // no idea which company it works for. Send a compact office brief,
+          // plus a digest of the other threads when this one is still empty.
+          const rosterRows = await sql`
+            select role, name from agents where user_id = ${me.id} order by hired_at asc
+          `
+          const recentRows = history.length === 0
+            ? await sql`
+                select author, body from messages
+                where agent_id = ${agentId} and conversation_id is distinct from ${conversationId}
+                order by id desc
+                limit 8
+              `
+            : []
+          const nanobot = await nanobotChat({
+            chatId: nanobotChatId,
+            message,
+            history,
+            office: {
+              company: me.company,
+              cmoName: String(agent.name),
+              team: rosterRows
+                .filter((row) => String(row.role) !== 'cmo')
+                .map((row) => ({
+                  name: String(row.name),
+                  title: ROLE_MAP[String(row.role)]?.title ?? String(row.role),
+                })),
+              recent: recentRows
+                .slice()
+                .reverse()
+                .map((row) => ({ author: String(row.author), body: String(row.body) })),
+            },
+          })
           if (nanobot) {
             usedAi = true
             modelLabel = 'Nanobot'

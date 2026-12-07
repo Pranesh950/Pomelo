@@ -9,7 +9,7 @@
 
 const CHAT_ID_RE = /^[A-Za-z0-9_:-]{1,64}$/
 const READY_TIMEOUT_MS = 15_000
-const REPLY_TIMEOUT_MS = 55_000
+const REPLY_TIMEOUT_MS = 75_000
 
 type Bootstrap = {
   token?: string
@@ -22,6 +22,15 @@ type WireEvent = {
   text?: string
   detail?: string
   outcome?: string
+  resuming?: boolean
+  merge_next?: boolean
+}
+
+export type NanobotOffice = {
+  company: string
+  cmoName: string
+  team: { name: string; title: string }[]
+  recent: { author: string; body: string }[]
 }
 
 export function nanobotEnabled(): boolean {
@@ -33,12 +42,54 @@ function gatewayUrl(): string {
 }
 
 /**
+ * A short standing brief so the CMO answers like it knows this company. A new
+ * nanobot chat starts with no memory of the office, so every turn carries the
+ * company, the team, and (for a fresh thread) what happened elsewhere.
+ */
+function briefing(office: NanobotOffice): string {
+  const team = office.team.filter((member) => member.name && member.title)
+  const lines = [
+    `You are ${office.cmoName}, the CMO of ${office.company}, working inside Polema, the company's marketing office.`,
+    team.length
+      ? `The office team is ${team.map((member) => `${member.name} (${member.title})`).join(', ')}.`
+      : '',
+    'Answer directly and concretely as a senior marketing lead who already knows this company; do not ask who they are or what the company does.',
+    'You cannot hand work to those teammates from this chat and you have no tools that change the office. Never say you called, briefed, tasked or handed anything to a teammate. Name the desk that should pick the work up and give the user the next step yourself.',
+    'Never narrate tool calls, session changes or internal plumbing. Reply with the finished work only.',
+  ]
+  if (office.recent.length) {
+    lines.push(
+      `Recent activity elsewhere in this office, for context only:\n${office.recent
+        .map((entry) => `${entry.author === 'you' ? 'User' : 'CMO'}: ${entry.body.slice(0, 500)}`)
+        .join('\n')}`,
+    )
+  }
+  return lines.filter(Boolean).join('\n')
+}
+
+const HOUSEKEEPING = [/\bmcp_[a-z0-9_]+\b/i, /^session (renamed|title)\b/i]
+
+/** Strip tool/session chatter that nanobot streams into the answer text. */
+function cleanReply(raw: string): string {
+  const kept = raw
+    .replace(/\r/g, '')
+    .split('\n')
+    .filter((line) => {
+      const text = line.trim()
+      if (!text) return true
+      return !HOUSEKEEPING.some((pattern) => pattern.test(text))
+    })
+  return kept.join('\n').replace(/\n{3,}/g, '\n\n').trim()
+}
+
+/**
  * One complete CMO turn. Returns null when the gateway is not configured, is
  * unreachable, rejects the token, or ends without any text.
  */
 export async function nanobotChat(input: {
   chatId: string
   message: string
+  office: NanobotOffice
   history?: { author: string; body: string }[]
 }): Promise<{ text: string; ms: number } | null> {
   if (!nanobotEnabled() || !CHAT_ID_RE.test(input.chatId)) return null
@@ -110,7 +161,8 @@ export async function nanobotChat(input: {
       } catch {
         // The socket is already gone.
       }
-      resolve(value)
+      const cleaned = value ? cleanReply(value.text) : ''
+      resolve(cleaned ? { text: cleaned, ms: value!.ms } : null)
     }
 
     const deadline = setTimeout(() => {
@@ -137,9 +189,13 @@ export async function nanobotChat(input: {
           .slice(-10)
           .map((entry) => `${entry.author === 'you' ? 'User' : 'CMO'}: ${entry.body.slice(0, 800)}`)
           .join('\n\n')
-        const content = history
-          ? `Polema conversation so far:\n${history}\n\nNew message from the user:\n${input.message}`
-          : input.message
+        const content = [
+          briefing(input.office),
+          history ? `Polema conversation so far:\n${history}` : '',
+          `New message from the user:\n${input.message}`,
+        ]
+          .filter(Boolean)
+          .join('\n\n')
         socket.send(
           JSON.stringify({
             type: 'message',
@@ -152,21 +208,33 @@ export async function nanobotChat(input: {
       }
 
       if (data.event === 'delta' && typeof data.text === 'string') {
+        // A late chunk means the segment is still going; keep waiting.
+        if (settleTimer) {
+          clearTimeout(settleTimer)
+          settleTimer = undefined
+        }
         text += data.text
         return
       }
 
       if (data.event === 'message' && typeof data.text === 'string') {
+        if (settleTimer) {
+          clearTimeout(settleTimer)
+          settleTimer = undefined
+        }
         if (!text) text = data.text
         return
       }
 
       if (data.event === 'stream_end') {
+        // Tools and follow-up model segments can close one stream and continue
+        // the turn, so a resuming segment must not settle the reply.
+        if (data.resuming || data.merge_next) return
         if (settleTimer) clearTimeout(settleTimer)
         settleTimer = setTimeout(() => {
           const trimmed = text.trim()
           if (trimmed) finish({ text: trimmed, ms: Date.now() - started })
-        }, 300)
+        }, 800)
         return
       }
 

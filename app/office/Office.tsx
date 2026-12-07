@@ -173,6 +173,7 @@ export function Office({ data }: { data: OfficeData }) {
   const [input, setInput] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState<string | null>(null)
+  const [elapsed, setElapsed] = useState(0)
   const [delegate, setDelegate] = useState<{ agentId: string; nonce: number } | null>(null)
   const threadRef = useRef<HTMLDivElement | null>(null)
 
@@ -232,6 +233,16 @@ export function Office({ data }: { data: OfficeData }) {
     const node = threadRef.current
     if (node) node.scrollTop = node.scrollHeight
   }, [messages.length, view, busy, document?.id, activeConversationId])
+
+  useEffect(() => {
+    if (busy !== 'chat') {
+      setElapsed(0)
+      return
+    }
+    const started = Date.now()
+    const timer = window.setInterval(() => setElapsed(Math.floor((Date.now() - started) / 1000)), 1000)
+    return () => window.clearInterval(timer)
+  }, [busy])
 
   useEffect(() => {
     if (!cmo) return
@@ -942,7 +953,9 @@ export function Office({ data }: { data: OfficeData }) {
                               'writing the reply',
                             ]}
                           />
-                          <p className="hq__live-note">Your CMO is working in the connected nanobot.</p>
+                          <p className="hq__live-note">
+                            Working in the connected nanobot{elapsed > 0 ? ` · ${elapsed}s` : '…'}
+                          </p>
                         </div>
                       </div>
                     )}
