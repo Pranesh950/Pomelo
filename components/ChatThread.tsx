@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import {
   ActionBarPrimitive,
   AssistantRuntimeProvider,
@@ -102,6 +102,18 @@ export function ChatThread({
     [messages],
   )
 
+  // Keep the newest message in view when a reply lands. The library's own
+  // follow misses the swap from the working card to the finished reply.
+  const rootRef = useRef<HTMLDivElement | null>(null)
+  useEffect(() => {
+    const node = rootRef.current?.querySelector<HTMLElement>('.hq__chatview-thread')
+    if (!node) return
+    const frame = requestAnimationFrame(() => {
+      node.scrollTop = node.scrollHeight
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [converted.length, busy])
+
   const runtime = useExternalStoreRuntime({
     messages: converted,
     convertMessage: (message) => message,
@@ -118,7 +130,8 @@ export function ChatThread({
 
   return (
     <AssistantRuntimeProvider runtime={runtime}>
-      <ThreadPrimitive.Root className="hq__chat-root">
+      <div className="hq__chat-root" ref={rootRef}>
+      <ThreadPrimitive.Root className="hq__chat-root-inner">
         <ThreadPrimitive.Viewport className="hq__chatview-thread">
           <div className="hq__chatview-col hq__chat-col">
             <ThreadPrimitive.Empty>
@@ -180,6 +193,7 @@ export function ChatThread({
           </div>
         </footer>
       </ThreadPrimitive.Root>
+      </div>
     </AssistantRuntimeProvider>
   )
 }
