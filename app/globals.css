@@ -5341,12 +5341,6 @@ body {
   margin-bottom: 12px;
 }
 
-.home__claim {
-  margin: 14px 0 0;
-  color: var(--ink-soft);
-  font-size: 14px;
-}
-
 .home__chans {
   display: flex;
   flex-wrap: wrap;
@@ -6059,30 +6053,6 @@ body {
   text-transform: none;
 }
 
-/* One honest line of proof. No logo wall, no invented quote. */
-.home__proofline {
-  padding: clamp(20px, 3vw, 30px) 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.home__proofline p {
-  margin: 0;
-  max-width: 68ch;
-  color: var(--ink-soft);
-  font-size: 14px;
-  line-height: 1.55;
-}
-
-.home__proofline b {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.home__proofline + .home__networks {
-  border-top: 0;
-}
-
 .home__desks {
   padding-top: clamp(42px, 6vw, 76px);
 }
@@ -6194,7 +6164,6 @@ body {
 }
 
 .home__who,
-.home__pricing,
 .home__faq {
   padding: clamp(38px, 5vw, 62px) 0;
   border-top: 1px solid var(--line);
@@ -6234,49 +6203,6 @@ body {
   color: var(--ink-soft);
   font-size: 13.5px;
   line-height: 1.55;
-}
-
-.price-list {
-  margin-top: clamp(20px, 3vw, 30px);
-}
-
-.price-row {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.8fr) minmax(0, 1.6fr);
-  align-items: baseline;
-  gap: 6px clamp(16px, 3vw, 40px);
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
-}
-
-.price-row:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.price-row__name {
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.price-row__num {
-  color: var(--ink-soft);
-  font-size: 12.5px;
-  white-space: nowrap;
-}
-
-.price-row__num b {
-  margin-right: 4px;
-  color: var(--ink);
-  font-family: var(--body);
-  font-size: clamp(22px, 2.6vw, 30px);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.price-row__note {
-  color: var(--ink-soft);
-  font-size: 13px;
-  line-height: 1.5;
 }
 
 .faq {
@@ -6394,15 +6320,6 @@ body {
 
   .desk {
     padding: 15px 0 16px;
-  }
-
-  .price-row {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .price-row__note {
-    grid-column: 1 / -1;
-    margin-top: 6px;
   }
 
   .home__end h2 {

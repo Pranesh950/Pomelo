@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 import { AgentSprite } from '@/components/AgentSprite'
 import { PixelOffice } from '@/components/PixelOffice'
 import { currentUser } from '@/lib/auth'
-import { ROLE_MAP, ROLES } from '@/lib/roles'
+import { ROLES } from '@/lib/roles'
 
 export const dynamic = 'force-dynamic'
 
@@ -21,7 +21,7 @@ const CHANNELS = [
 const DESK_CLAIMS: Record<string, string> = {
   content: 'Fills four weeks of posts from one brief.',
   seo: 'Fixes the pages that already get traffic.',
-  paid: 'Runs Meta and Google to a $40 CAC target.',
+  paid: 'Tests four ad hooks a week on Meta and Google.',
   email: 'Writes the five-email welcome flow in one pass.',
   social: 'Writes hooks for eight posts a month.',
   brand: 'Gives you a palette, two fonts and logo rules.',
@@ -32,43 +32,18 @@ const DESK_CLAIMS: Record<string, string> = {
 
 const OTHER_DESKS = ROLES.filter((role) => role.slug !== 'cmo')
 
-const BUDGET = [
-  {
-    name: 'The team',
-    number: '$5k+',
-    unit: 'a month',
-    note: 'The CMO, all nine desks and the studio. It is what our first client pays.',
-  },
-  {
-    name: 'Creator budget',
-    number: 'from $1k',
-    unit: 'a month',
-    note: 'You set the ceiling. Pay per 1,000 views, or a flat price at a view target.',
-  },
-  {
-    name: 'Network fee',
-    number: '10%',
-    unit: 'per payment',
-    note: 'Our cut when money moves to a creator. The creator keeps 90%.',
-  },
-]
-
 const FAQ = [
   {
     q: 'What happens after I sign up?',
-    a: 'Four quick picks: what you sell, who buys it, your goal and your budget. Then your CMO writes the first plan.',
+    a: 'Four quick picks about your product, your buyer and your goal. Then your CMO writes the first plan.',
   },
   {
     q: 'Who does the work?',
     a: 'Your CMO plans it. The nine desks write the copy, the ads, the calendar and the report. You approve before anything goes out.',
   },
   {
-    q: 'How do creators get paid?',
-    a: 'You name a budget. Pay a price per 1,000 views, or one price at a view target. Polema takes 10%. The creator keeps 90%.',
-  },
-  {
-    q: 'What does it cost?',
-    a: '$5k+ a month for the team, which is what our first client pays. Creator budgets start at $1k a month. The network fee is 10%.',
+    q: 'How do I pick a creator?',
+    a: 'You name the format and the audience. Your CMO brings one creator from the roster, or creators apply to your brief. You see the idea before anything is filmed.',
   },
 ]
 
@@ -126,7 +101,6 @@ export default async function Home({
   const peek = (await searchParams).from === 'office'
   if (me && !peek) redirect('/office')
 
-  const cmo = ROLE_MAP.cmo
   const deskCta = me ? '/office' : '/signup'
   const deskCtaLabel = me ? 'Open your office' : 'Sign up free'
 
@@ -145,7 +119,6 @@ export default async function Home({
         <nav className="home__links" aria-label="Sections">
           <Link href="/networks">Networks</Link>
           <a href="#desks">Desks</a>
-          <a href="#pricing">Pricing</a>
         </nav>
         <div className="home__nav-actions">
           {me ? (
@@ -188,10 +161,13 @@ export default async function Home({
                 <i className="home__live-dot" aria-hidden="true" /> Vera is working on your brief
               </span>
             </div>
-            <div className="home__bubble home__bubble--you">We have $2k a month. What next?</div>
+            <div className="home__bubble home__bubble--you">
+              Nobody signs up after the trial. What next?
+            </div>
             <div className="home__bubble home__bubble--cmo">
               <span className="home__bubble-who">Vera · CMO</span>
-              Fix the install-to-paid leak first. Then put $1,400 behind the page that works.
+              Fix the onboarding. Show the first win in five minutes, then send the day-two email that
+              asks them back.
             </div>
             <ol className="home__mini-steps">
               <li className="is-done">
@@ -210,18 +186,10 @@ export default async function Home({
           </div>
         </section>
 
-        <section className="home__proofline" aria-label="Proof">
-          <p>
-            <b>One client.</b> $5k a month, started in November. We will put their name here when
-            they agree to it.
-          </p>
-        </section>
-
         <section className="home__networks" id="networks">
           <div className="home__section-head">
             <h2>Ads on channels people watch.</h2>
           </div>
-          <p className="home__claim">Pay per 1,000 views, or a flat price at a view target.</p>
           <div className="home__chans">
             {CHANNELS.map((channel) => (
               <span className="home__chan" key={channel.name}>
@@ -239,8 +207,11 @@ export default async function Home({
                 <AgentSprite roleSlug="cmo" name="Chief Marketing Officer" size={3} />
                 Chief Marketing Officer
               </p>
-              <h2 className="desk-peak__claim">Sets the budget, the channel and the order.</h2>
-              <p className="desk-peak__body">{cmo.blurb}</p>
+              <h2 className="desk-peak__claim">Sets the channel, the plan and the order.</h2>
+              <p className="desk-peak__body">
+                Your first hire. Positioning, channel picks and the order to do things in. Ask
+                before the team starts.
+              </p>
             </div>
             <figure className="desk-peak__art">
               <PixelOffice agents={DESKS} />
@@ -264,7 +235,7 @@ export default async function Home({
           <div className="home__connect-copy">
             <h2>Your team writes the ads. Creators post them.</h2>
             <p className="home__connect-lede">
-              Set a price per view, or get matched with one creator.
+              Set the brief, or get matched with one creator.
             </p>
             <Link className="home__connect-cta" href="/networks">
               See the networks
@@ -278,7 +249,7 @@ export default async function Home({
               <b>Business</b>
             </span>
             <span className="home__wire">
-              <i className="home__wire-coin">$</i>
+              <i className="home__wire-coin">&#9679;</i>
             </span>
             <span className="home__person">
               <AgentSprite roleSlug="social" name="Creator" size={5} />
@@ -302,24 +273,9 @@ export default async function Home({
               </p>
             </article>
             <article>
-              <h3>A studio that ships for clients.</h3>
-              <p>More briefs than you can staff. Each client gets a plan and a calendar.</p>
+              <h3>A studio with more briefs than staff.</h3>
+              <p>More briefs than you can staff. Each one gets a plan and a calendar.</p>
             </article>
-          </div>
-        </section>
-
-        <section className="home__pricing" id="pricing">
-          <h2 className="home__h2">What it costs.</h2>
-          <div className="price-list">
-            {BUDGET.map((row) => (
-              <div className="price-row" key={row.name}>
-                <span className="price-row__name">{row.name}</span>
-                <span className="price-row__num">
-                  <b>{row.number}</b> {row.unit}
-                </span>
-                <span className="price-row__note">{row.note}</span>
-              </div>
-            ))}
           </div>
         </section>
 
@@ -339,7 +295,7 @@ export default async function Home({
           <h2>
             Four picks. Then <em>your CMO</em> writes.
           </h2>
-          <p>No card needed. Your CMO writes first.</p>
+          <p>Your CMO writes first.</p>
           <div className="home__ctas">
             <Link className="home__button" href={deskCta}>
               {deskCtaLabel}
