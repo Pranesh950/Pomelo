@@ -737,19 +737,6 @@ export function Office({ data }: { data: OfficeData }) {
       >
         <PixelOffice agents={agents} decor={decor} delegate={delegate} />
 
-        <button
-          className="hq__studio-door"
-          onClick={(event) => {
-            event.stopPropagation()
-            setPanel('studio')
-            setProfileId(null)
-          }}
-          aria-label={`Open the studio, ${clips.length} clips`}
-        >
-          <span>Studio</span>
-          <small>{clips.length === 0 ? 'no clips yet' : `${clips.length} clip${clips.length === 1 ? '' : 's'}`}</small>
-        </button>
-
         <div className="hq__spots">
           {SPOTS.map((spot, index) => {
             const agent = index === 0 ? cmo : specialists[index - 1]
@@ -842,7 +829,6 @@ export function Office({ data }: { data: OfficeData }) {
                     <span>
                       <i className="hq__live-dot" aria-hidden="true" /> The office
                     </span>
-                    <button onClick={() => showView('office')}>Expand</button>
                   </div>
                   <button
                     className="hq__chat-mini-canvas"
@@ -851,9 +837,6 @@ export function Office({ data }: { data: OfficeData }) {
                   >
                     <PixelOffice agents={agents} decor={decor} delegate={delegate} />
                   </button>
-                  <p>
-                    {agents.length} on the floor · {clips.length} clip{clips.length === 1 ? '' : 's'}
-                  </p>
                 </div>
 
                 <div className="hq__chat-group">
@@ -905,15 +888,8 @@ export function Office({ data }: { data: OfficeData }) {
                       </span>
                     </button>
                   ))}
-                  <button className="hq__chat-link hq__chat-studio-link" onClick={() => setPanel('studio')}>
-                    Open the studio
-                  </button>
                 </div>
 
-                <div className="hq__chat-side-foot">
-                  <span>{data.me.email}</span>
-                  <button onClick={() => setPanel('settings')}>Settings</button>
-                </div>
               </aside>
 
               {sideOpen && (
@@ -934,16 +910,7 @@ export function Office({ data }: { data: OfficeData }) {
                     <p className="hq__eyebrow">Your CMO · {data.me.company}</p>
                     <h1 className="hq__chatview-title">{cmo.name}</h1>
                   </div>
-                  <span className="hq__state">
-                    <Dot agent={cmo} />
-                    {statusText(cmo)}
-                  </span>
-                  <button
-                    className="hq__mini hq__mini--ghost hq__chatview-back"
-                    onClick={() => showView('office')}
-                  >
-                    Back to the floor
-                  </button>
+
                 </header>
 
                 <div className="hq__chatview-thread" ref={threadRef}>
@@ -954,10 +921,6 @@ export function Office({ data }: { data: OfficeData }) {
                           ✦
                         </span>
                         <h2>What are we launching?</h2>
-                        <p>
-                          Your CMO has the whole office behind it. Ask for a plan, a brief, a campaign — or hand over a
-                          clip from the media library.
-                        </p>
                         {!company?.complete && (
                           <button className="btn btn--sm" onClick={() => setBrief('first')}>
                             Add your company brief
@@ -1061,9 +1024,6 @@ export function Office({ data }: { data: OfficeData }) {
                         {busy === 'chat' ? '…' : 'Send'}
                       </button>
                     </form>
-                    <p className="hq__chat-foot-note">
-                      Chats, uploads and deliverables stay with your office.
-                    </p>
                   </div>
                 </footer>
               </div>
@@ -1106,7 +1066,7 @@ export function Office({ data }: { data: OfficeData }) {
             onClick={() => showView('chat')}
             aria-pressed={view === 'chat'}
           >
-            Chat <span>{cmo ? cmo.name : ''}</span>
+            Chat
           </button>
         </div>
         <div className="hq__bar-actions">
@@ -1194,7 +1154,7 @@ export function Office({ data }: { data: OfficeData }) {
 
               <p className="hq__label">Hire · free</p>
               {ROLES.filter((role) => !agents.some((agent) => agent.role === role.slug)).length === 0 && (
-                <p className="hq__muted">Every desk is taken. The studio is always open.</p>
+                <p className="hq__muted">Every desk is taken.</p>
               )}
               {ROLES.filter((role) => !agents.some((agent) => agent.role === role.slug)).map((role) => (
                 <div className="hq__channel" key={role.slug}>
@@ -1226,9 +1186,7 @@ export function Office({ data }: { data: OfficeData }) {
                 <div className="hq__card-text">
                   <b>{editor ? editor.name : 'No Video Editor yet'}</b>
                   <small>
-                    {editor
-                      ? 'Works from the studio · edit plans, cutdowns and delivery specs'
-                      : 'Hire the desk and it will cut from the studio'}
+                    {editor ? 'Edit plans and cutdowns' : 'Hire to cut from the studio'}
                   </small>
                 </div>
                 {editor ? (
@@ -1270,7 +1228,7 @@ export function Office({ data }: { data: OfficeData }) {
                 <span className="studio__drop-title">
                   {uploading ? `Uploading ${uploading.name}` : 'Drop a clip, or choose one'}
                 </span>
-                <span className="studio__drop-note">MP4, WebM or MOV · up to 60 MB · stored with your office</span>
+                <span className="studio__drop-note">MP4, WebM or MOV · up to 60 MB</span>
                 {uploading && (
                   <span className="studio__bar" aria-hidden="true">
                     <i style={{ width: `${uploading.pct}%` }} />
@@ -1279,16 +1237,10 @@ export function Office({ data }: { data: OfficeData }) {
               </label>
 
               {uploading && (
-                <p className="studio__progress">
-                  {uploading.pct}% sent. You can keep this panel open while it finishes.
-                </p>
+                <p className="studio__progress">{uploading.pct}% sent</p>
               )}
 
-              {clips.length === 0 && !uploading && (
-                <p className="hq__muted">
-                  No clips yet. A rough first cut is fine — the plan is where the work starts.
-                </p>
-              )}
+              {clips.length === 0 && !uploading && <p className="hq__muted">No clips yet.</p>}
 
               {clips.map((clip) => (
                 <article className="studio__clip" key={clip.id}>
@@ -1342,7 +1294,7 @@ export function Office({ data }: { data: OfficeData }) {
 
           {panel === 'settings' && (
             <div className="hq__panel-body">
-              <p className="hq__muted">People, furniture and music. The floor plan stays put.</p>
+              
 
               <p className="hq__label">Company brief</p>
               <div className="hq__channel hq__channel--stack">
@@ -1371,33 +1323,13 @@ export function Office({ data }: { data: OfficeData }) {
                         ? check.ok
                           ? `${check.provider} · ${check.model} · ${check.ms} ms · “${check.sample}”`
                           : check.error
-                        : 'Sends one real request and reports exactly what came back.'}
+                        : 'Sends one real request.'}
                     </small>
                   </div>
                   <button className="hq__mini" onClick={() => void checkConnection()} disabled={checking}>
                     {checking ? 'Checking…' : 'Test'}
                   </button>
                 </div>
-                {check && (
-                  <p className="hq__muted">
-                    Agents runtime:{' '}
-                    {sdkCheck
-                      ? sdkCheck.ok
-                        ? `answering in ${sdkCheck.ms} ms (“${sdkCheck.sample}”)`
-                        : sdkCheck.tried.map((item) => `${item.provider}: ${item.message}`).join(' · ')
-                      : 'not checked'}
-                  </p>
-                )}
-                {check && (
-                  <p className="hq__muted">
-                    Delegation tool:{' '}
-                    {toolsCheck
-                      ? toolsCheck.called
-                        ? `calling through in ${toolsCheck.ms} ms`
-                        : 'the model answered without calling it'
-                      : 'not checked'}
-                  </p>
-                )}
                 {check && check.tried.length > 0 && (
                   <p className="hq__muted">
                     {check.tried.map((item) => `${item.provider}: ${item.message}`).join(' · ')}
@@ -1440,10 +1372,7 @@ export function Office({ data }: { data: OfficeData }) {
                     {data.tools.browser ? 'On' : 'Off'}
                   </span>
                 </div>
-                <p className="hq__muted">
-                  Agents call these when a brief needs a real page. The nanobot can use the same
-                  tools at <code>/api/mcp</code> with a bearer token.
-                </p>
+                <p className="hq__muted">The nanobot can use the same tools at /api/mcp.</p>
               </div>
 
               <p className="hq__label">People</p>

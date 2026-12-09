@@ -5266,8 +5266,7 @@ body {
   margin-top: 34px;
   overflow: hidden;
   border-radius: 16px;
-  background: rgba(248, 242, 232, 0.22);
-  background-color: var(--ink);
+  background: var(--ink);
   color: #f8f2e8;
 }
 
@@ -5506,6 +5505,27 @@ body {
   .home__strip {
     grid-template-columns: 1fr;
   }
+}
+
+/* Flat workspace: no washes, no gradient chrome. */
+body {
+  background: var(--paper);
+}
+
+.hq__chatview,
+.hq__chatview-foot,
+.hq__chat-main .hq__chatview-head {
+  background: #faf6ef;
+  backdrop-filter: none;
+}
+
+.hq__chat-side,
+.hq__chat-mini-head {
+  background: #fffaf3;
+}
+
+.hq__thread--panel {
+  background: var(--card);
 }
 
 @media (max-width: 760px) {

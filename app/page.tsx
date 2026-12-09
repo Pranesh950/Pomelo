@@ -110,9 +110,6 @@ export default async function Home() {
             <Link className="home__button" href={primary}>
               Open your office
             </Link>
-            <a className="home__button home__button--ghost" href="#networks">
-              See the networks
-            </a>
           </div>
 
           <div className="home__stage">
