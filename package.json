@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@assistant-ui/react": "^0.15.38",
     "@neondatabase/serverless": "^1.2.2",
     "@openai/agents": "^0.23.1",
     "next": "16.5.0",

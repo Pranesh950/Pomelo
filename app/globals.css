@@ -3994,6 +3994,13 @@ body {
   margin: 0 auto;
 }
 
+.hq__chat-root {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
 .hq__chat-main .hq__chatview-thread {
   padding: 24px 24px 12px;
 }

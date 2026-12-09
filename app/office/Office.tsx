@@ -1,8 +1,9 @@
 'use client'
 
-import { FormEvent, Fragment, KeyboardEvent, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { AgentSprite } from '@/components/AgentSprite'
+import { ChatThread } from '@/components/ChatThread'
 import { OfficeRadio } from '@/components/OfficeRadio'
 import { Onboarding } from '@/components/Onboarding'
 import { PixelOffice, SPOTS } from '@/components/PixelOffice'
@@ -191,14 +192,11 @@ export function Office({ data }: { data: OfficeData }) {
   const [meta, setMeta] = useState<Record<string, ReplyMeta>>({})
   const [profileId, setProfileId] = useState<string | null>(null)
   const [preview, setPreview] = useState<string | null>(null)
-  const [input, setInput] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState<string | null>(null)
   const [elapsed, setElapsed] = useState(0)
-  const [copied, setCopied] = useState<string | null>(null)
   const [workMode, setWorkMode] = useState<WorkMode>('brief')
   const [delegate, setDelegate] = useState<{ agentId: string; nonce: number } | null>(null)
-  const threadRef = useRef<HTMLDivElement | null>(null)
 
   const cmo = useMemo(() => agents.find((agent) => agent.role === 'cmo') ?? null, [agents])
   const specialists = useMemo(() => agents.filter((agent) => agent.role !== 'cmo'), [agents])
@@ -250,12 +248,6 @@ export function Office({ data }: { data: OfficeData }) {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
-
-  useEffect(() => {
-    if (view !== 'chat') return
-    const node = threadRef.current
-    if (node) node.scrollTop = node.scrollHeight
-  }, [messages.length, view, busy, document?.id, activeConversationId])
 
   useEffect(() => {
     if (busy !== 'chat') {
@@ -316,7 +308,6 @@ export function Office({ data }: { data: OfficeData }) {
     const conversation = result.conversation as ConversationData
     setConversations((prev) => [conversation, ...prev])
     setActiveConversationId(conversation.id)
-    setInput('')
     setPreview(null)
     setPanel(null)
     setProfileId(null)
@@ -333,8 +324,8 @@ export function Office({ data }: { data: OfficeData }) {
     setView('chat')
   }
 
-  async function send() {
-    const value = input.trim()
+  async function send(raw: string) {
+    const value = raw.trim()
     if (!cmo || !value || busy) return
 
     let conversationId = activeConversationId
@@ -354,7 +345,6 @@ export function Office({ data }: { data: OfficeData }) {
 
     setBusy('chat')
     setError('')
-    setInput('')
     setWorkMode(RESEARCH_RE.test(value) ? 'research' : 'brief')
     setPanel(null)
     setView('chat')
@@ -373,7 +363,6 @@ export function Office({ data }: { data: OfficeData }) {
 
     if (!result.ok) {
       setMessages((prev) => prev.filter((message) => message.id !== optimistic.id))
-      setInput(value)
       setError(result.error ?? 'That message did not send.')
       return
     }
@@ -679,31 +668,10 @@ export function Office({ data }: { data: OfficeData }) {
     }
   }
 
-  async function copyReply(id: string, body: string) {
-    try {
-      await navigator.clipboard.writeText(body)
-      setCopied(id)
-      window.setTimeout(() => setCopied((current) => (current === id ? null : current)), 1600)
-    } catch {
-      setError('This browser would not let the reply be copied.')
-    }
-  }
-
   async function signOut() {
     await call({ type: 'logout' })
     router.push('/')
     router.refresh()
-  }
-
-  function onSubmit(event: FormEvent) {
-    event.preventDefault()
-    void send()
-  }
-
-  function onKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
-    if (event.key !== 'Enter' || event.shiftKey) return
-    event.preventDefault()
-    void send()
   }
 
   const title =
@@ -913,74 +881,23 @@ export function Office({ data }: { data: OfficeData }) {
 
                 </header>
 
-                <div className="hq__chatview-thread" ref={threadRef}>
-                  <div className="hq__chatview-col hq__chat-col">
-                    {cmoMessages.length === 0 && (
-                      <div className="hq__chat-empty">
-                        <span className="hq__chat-empty-mark" aria-hidden="true">
-                          ✦
-                        </span>
-                        <h2>What are we launching?</h2>
-                        {!company?.complete && (
-                          <button className="btn btn--sm" onClick={() => setBrief('first')}>
-                            Add your company brief
-                          </button>
-                        )}
-                      </div>
-                    )}
-                    {cmoMessages.slice(-60).map((message) =>
-                      message.author === 'you' ? (
-                        <div key={message.id} className="hq__msg hq__msg--you">
-                          <span className="hq__who">You</span>
-                          <p>{message.body}</p>
-                        </div>
-                      ) : (
-                        <div key={message.id} className="hq__turn">
-                          <div className="hq__msg hq__msg--cmo">
-                            <div className="hq__msg-head">
-                              <span className="hq__who">{cmo.name}</span>
-                              <button className="hq__copy" onClick={() => void copyReply(message.id, message.body)}>
-                                {copied === message.id ? 'Copied' : 'Copy'}
-                              </button>
-                            </div>
-                            <Rich text={message.body} />
-                          </div>
-                          {meta[message.id] && <Trace meta={meta[message.id]} name={cmo.name} />}
-                        </div>
-                      ),
-                    )}
-
-                    {busy === 'chat' && (
-                      <div className="hq__turn">
-                        <div className="hq__msg hq__msg--cmo hq__msg--live">
-                          <span className="hq__who">{cmo.name}</span>
-                          <Thinking
-                            label="Working on it"
-                            steps={
-                              workMode === 'research'
-                                ? [
-                                    'Reading your brief',
-                                    'Searching the web',
-                                    'Reading the pages',
-                                    'Writing the reply',
-                                  ]
-                                : [
-                                    'Reading your brief',
-                                    'Searching the office',
-                                    'Thinking through it',
-                                    'Writing the reply',
-                                  ]
-                            }
-                          />
-                          <p className="hq__live-note">
-                            {elapsed >= 45 ? 'Still going — a backup model is on it' : 'Working'}
-                            {elapsed > 0 ? ` · ${elapsed}s` : '…'}
-                          </p>
-                        </div>
-                      </div>
-                    )}
-
-                    {document && (
+                <ChatThread
+                  name={cmo.name}
+                  messages={cmoMessages}
+                  busy={busy === 'chat'}
+                  elapsed={elapsed}
+                  research={workMode === 'research'}
+                  onSend={send}
+                  renderTrace={(id) => (meta[id] ? <Trace meta={meta[id]} name={cmo.name} /> : null)}
+                  emptyAction={
+                    !company?.complete ? (
+                      <button className="btn btn--sm" onClick={() => setBrief('first')}>
+                        Add your company brief
+                      </button>
+                    ) : null
+                  }
+                  documentNode={
+                    document ? (
                       <article className="hq__paper hq__paper--chat">
                         <div className="hq__paper-head">
                           <b>{document.title}</b>
@@ -992,12 +909,9 @@ export function Office({ data }: { data: OfficeData }) {
                           <Rich text={document.body} />
                         </div>
                       </article>
-                    )}
-                  </div>
-                </div>
-
-                <footer className="hq__chatview-foot">
-                  <div className="hq__chatview-col hq__chat-col">
+                    ) : null
+                  }
+                  beforeComposer={
                     <div className="hq__chat-tools">
                       {(ROLE_MAP.cmo?.playbooks ?? []).map((playbook) => (
                         <button
@@ -1010,22 +924,8 @@ export function Office({ data }: { data: OfficeData }) {
                         </button>
                       ))}
                     </div>
-                    <form className="hq__compose hq__chat-compose" onSubmit={onSubmit}>
-                      <textarea
-                        className="hq__input"
-                        value={input}
-                        onChange={(event) => setInput(event.target.value)}
-                        onKeyDown={onKeyDown}
-                        placeholder={`Ask ${cmo.name} what to do next…`}
-                        aria-label="Message your CMO"
-                        rows={1}
-                      />
-                      <button className="hq__send" type="submit" disabled={busy === 'chat' || !input.trim()}>
-                        {busy === 'chat' ? '…' : 'Send'}
-                      </button>
-                    </form>
-                  </div>
-                </footer>
+                  }
+                />
               </div>
 
               {clipPreview && (
