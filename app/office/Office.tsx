@@ -1,6 +1,7 @@
 'use client'
 
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { AgentSprite } from '@/components/AgentSprite'
 import { ChatThread } from '@/components/ChatThread'
@@ -988,6 +989,9 @@ export function Office({ data }: { data: OfficeData }) {
           >
             Settings
           </button>
+          <Link className="hq__pill hq__pill--site" href="/?from=office" aria-label="Back to the landing page">
+            Site
+          </Link>
         </div>
       </header>
 

@@ -111,7 +111,7 @@ export const ROLES: Role[] = [
     plate: 'BRAND',
     color: '#ffc7a8',
     tagline: 'Makes it look expensive',
-    blurb: 'Identity, palette, type and voice — so everything you ship looks like it came from one company.',
+    blurb:       'Identity, palette, type and voice, so everything you ship looks like it came from one company.',
     front: 'craft',
     focus: ['Visual identity', 'Palette & type', 'Voice & tone', 'Design system'],
     playbooks: [
