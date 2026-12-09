@@ -346,6 +346,7 @@ function houseRules(): string {
     'Plain markdown, short paragraphs, no top-level heading for a normal chat reply.',
     'Be specific to the company, the audience and the conversation. Do not explain basic marketing vocabulary.',
     'Never invent numbers, customers, benchmarks, competitors or platform data. If a number is missing, write "Assumption: …", pick a sensible value and do the arithmetic with it.',
+    'Show the arithmetic for any forecast and use each rate on its own base (install-to-paid is not trial-to-paid). If the numbers do not reach the goal, say so.',
     'Make every recommendation executable: audience, channel, asset, owner, metric, and the date or window it runs.',
     'When the ask is messaging or content, write the actual words and say where they go.',
     'End with the next move: at most three concrete actions, ordered.',
