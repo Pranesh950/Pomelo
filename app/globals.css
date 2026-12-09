@@ -5156,6 +5156,7 @@ body {
   display: block;
   width: 100%;
   height: auto;
+  margin-block: auto;
 }
 
 .home__stage-office figcaption {
