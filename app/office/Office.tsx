@@ -970,7 +970,8 @@ export function Office({ data }: { data: OfficeData }) {
                             ]}
                           />
                           <p className="hq__live-note">
-                            Working in the connected nanobot{elapsed > 0 ? ` · ${elapsed}s` : '…'}
+                            {elapsed >= 45 ? 'Nanobot is slow, a backup model is on it' : 'Working'}
+                            {elapsed > 0 ? ` · ${elapsed}s` : '…'}
                           </p>
                         </div>
                       </div>

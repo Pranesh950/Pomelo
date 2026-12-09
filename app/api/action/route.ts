@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { aiChat, aiDocument, aiEnabled, aiFailures, describe as describeAiError } from '@/lib/ai'
+import { aiChat, aiDocument, aiEnabled, aiFailures, describe as describeAiError, type AiReply } from '@/lib/ai'
 import { createSession, currentUser, destroySession, hashPassword, verifyPassword } from '@/lib/auth'
 import { db, ensureSchema, hasDb } from '@/lib/db'
 import { DECOR_IDS } from '@/lib/decor'
@@ -19,6 +19,30 @@ type Payload = Record<string, unknown> & { type?: string }
 
 const ok = (data: Record<string, unknown> = {}) => NextResponse.json({ ok: true, ...data })
 const bad = (error: string, status = 400) => NextResponse.json({ ok: false, error }, { status })
+
+/** A slow nanobot must not cost its deadline plus a full backup run. */
+const HEDGE_DELAY_MS = 45_000
+
+function delayed<T>(ms: number, work: () => Promise<T>): { promise: Promise<T | null>; cancel: () => void } {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  let cancelled = false
+  const promise = new Promise<T | null>((resolve) => {
+    timer = setTimeout(() => {
+      if (cancelled) {
+        resolve(null)
+        return
+      }
+      work().then(resolve).catch(() => resolve(null))
+    }, ms)
+  })
+  return {
+    promise,
+    cancel: () => {
+      cancelled = true
+      if (timer) clearTimeout(timer)
+    },
+  }
+}
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -277,6 +301,32 @@ export async function POST(request: Request) {
       // pack, and the house replies below keep the office usable if either is
       // down instead of turning a chat into a 500.
       let modelLabel = 'OpenRouter'
+
+      // A stalled nanobot turn used to wait out its deadline and then start a
+      // backup model, which is how one chat spent 109 s. The backup now starts
+      // after 45 s in the background and is dropped if nanobot answers first.
+      let hedge: { promise: Promise<AiReply | null>; cancel: () => void } | null = null
+      let hedgeMs: number | null = null
+      if (String(agent.role) === 'cmo' && nanobotEnabled() && aiEnabled()) {
+        const teamRows = await sql`select id, role, name from agents where user_id = ${me.id}`
+        hedge = delayed(HEDGE_DELAY_MS, async () => {
+          const startedAt = Date.now()
+          const answer = await aiChat({
+            person: { id: String(agent.id), role: String(agent.role), name: String(agent.name) },
+            company: me.company,
+            message,
+            history,
+            profile,
+            team: teamRows.map((row) => ({
+              id: String(row.id),
+              role: String(row.role),
+              name: String(row.name),
+            })),
+          })
+          hedgeMs = Date.now() - startedAt
+          return answer
+        })
+      }
       if (String(agent.role) === 'cmo' && nanobotEnabled()) {
         try {
           // Nanobot keeps its own session per chat, but a brand-new thread has
@@ -322,30 +372,36 @@ export async function POST(request: Request) {
             modelLabel = 'Nanobot'
             body = nanobot.text
             aiMs = nanobot.ms
+            hedge?.cancel()
           }
         } catch (error) {
           console.error('Nanobot chat failed:', describeAiError(error))
         }
       }
 
-      if (!body && aiEnabled()) {
+      if (!body && (hedge || aiEnabled())) {
         try {
-          const teamRows = await sql`select id, role, name from agents where user_id = ${me.id}`
-
           const aiStarted = Date.now()
-          const ai = await aiChat({
-            person: { id: String(agent.id), role: String(agent.role), name: String(agent.name) },
-            company: me.company,
-            message,
-            history,
-            profile,
-            team: teamRows.map((row) => ({
-              id: String(row.id),
-              role: String(row.role),
-              name: String(row.name),
-            })),
-          })
-          aiMs = Date.now() - aiStarted
+          let ai: AiReply | null = null
+          if (hedge) {
+            ai = await hedge.promise
+            aiMs = hedgeMs ?? Date.now() - aiStarted
+          } else {
+            const teamRows = await sql`select id, role, name from agents where user_id = ${me.id}`
+            ai = await aiChat({
+              person: { id: String(agent.id), role: String(agent.role), name: String(agent.name) },
+              company: me.company,
+              message,
+              history,
+              profile,
+              team: teamRows.map((row) => ({
+                id: String(row.id),
+                role: String(row.role),
+                name: String(row.name),
+              })),
+            })
+            aiMs = Date.now() - aiStarted
+          }
 
           if (ai) {
             usedAi = true
