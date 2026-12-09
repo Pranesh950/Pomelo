@@ -104,18 +104,24 @@ export function ChatThread({
     }
   }, [messages, busy])
 
-  useEffect(() => {
+  function fitInput() {
     const element = area.current
     if (!element) return
     element.style.height = 'auto'
     element.style.height = `${Math.min(element.scrollHeight, 160)}px`
-  }, [draft])
+  }
+
+  useEffect(fitInput, [draft])
+
+  // The placeholder wraps on narrow screens; size the box to it before typing.
+  useEffect(fitInput, [])
 
   // A keyboard that opens shrinks the window. Stay pinned if the reader was at the bottom.
   useEffect(() => {
     const onResize = () => {
       const element = scroll.current
       if (element && stick.current) element.scrollTop = element.scrollHeight
+      fitInput()
     }
     window.addEventListener('resize', onResize)
     return () => window.removeEventListener('resize', onResize)

@@ -6642,6 +6642,10 @@ body {
   text-align: left;
 }
 
+.chat__text .rich th {
+  white-space: nowrap;
+}
+
 .chat__actions {
   display: flex;
   align-items: center;
@@ -7031,6 +7035,10 @@ body {
 @media (max-width: 720px) {
   .chat__col {
     padding: 0 16px;
+  }
+
+  .hq__chatview {
+    padding-top: 76px;
   }
 
   .hq__chat-main .hq__chatview-head {
