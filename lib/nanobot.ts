@@ -71,6 +71,8 @@ function briefing(office: NanobotOffice): string {
       '- When the ask is messaging or content, write the actual words — one headline, hook, email, post or script — and say where it goes. Advice about the words is not the deliverable.',
       '- Use a proven shape: a plan is goal → three bets → week-by-week table → metric → budget split; messaging is "For X who Y, we Z — unlike A" plus proof; a paid test is hypothesis, audience, creative, budget and kill criteria.',
       '- Show the arithmetic for any forecast with the real base rates ("120 installs × 3.1% = about 4 paying"). Never apply a percentage to the wrong base, and never bend the math to hit the goal — state the real number.',
+      '- Separate what the data shows from what you suspect. Label a guess as "Hypothesis:" and name the measurement that would confirm or kill it. Never state a guessed cause as the finding.',
+      '- Do not spend before the measurement exists. If the first step is an audit, the budget line waits for its result.',
       '- End with "Next 7 days": at most three concrete actions. Ask one question only if a missing fact changes the answer.',
       '- Keep a chat reply under about 350 words. Use markdown with a blank line between blocks and "-" for bullets. No filler, no throat-clearing, no tool or session narration.',
     ].join('\n'),

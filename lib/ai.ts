@@ -348,6 +348,7 @@ function houseRules(): string {
     'Never invent numbers, customers, benchmarks, competitors or platform data. If a number is missing, write "Assumption: …", pick a sensible value and do the arithmetic with it.',
     'Show the arithmetic for any forecast and use each rate on its own base (install-to-paid is not trial-to-paid). If the numbers do not reach the goal, say so.',
     'Check the arithmetic before you send: the parts add up to the budget, and the plan fits the time and the money.',
+    'Separate what the data shows from what you suspect. Label a guess as "Hypothesis:" and name the measurement that confirms or kills it. Do not spend before that measurement exists.',
     'Use at least one real fact from the company file (a number, a competitor, a live channel) whenever the file has one.',
     'Make every recommendation executable: audience, channel, asset, owner, metric, and the date or window it runs.',
     'When the ask is messaging or content, write the actual words and say where they go.',
