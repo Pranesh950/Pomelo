@@ -195,12 +195,12 @@ export default async function Home() {
           <p className="home__eyebrow">Already running</p>
           <div className="home__traction-row">
             <div>
-              <b>2</b>
-              <span>clients on Polema</span>
+              <b>1</b>
+              <span>client on Polema</span>
             </div>
             <div>
               <b>$5k+</b>
-              <span>MRR each, every month</span>
+              <span>MRR every month</span>
             </div>
           </div>
         </section>
