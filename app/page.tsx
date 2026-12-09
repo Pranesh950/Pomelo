@@ -80,22 +80,13 @@ export default async function Home() {
           <a href="#networks">Networks</a>
           <a href="#desks">Desks</a>
         </nav>
-        <div className="home__nav-actions">
-          {me ? (
-            <Link className="home__button home__button--small" href={primary}>
-              Open your office
+        {!me && (
+          <div className="home__nav-actions">
+            <Link className="home__quiet" href="/login">
+              Log in
             </Link>
-          ) : (
-            <>
-              <Link className="home__quiet" href="/login">
-                Log in
-              </Link>
-              <Link className="home__button home__button--small" href={primary}>
-                Start free
-              </Link>
-            </>
-          )}
-        </div>
+          </div>
+        )}
       </header>
 
       <main>
