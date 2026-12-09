@@ -46,11 +46,19 @@ export type DocData = {
 export type { OfficeProfileData } from './profile'
 import type { OfficeProfileData } from './profile'
 
+export type OfficeToolsData = {
+  search: boolean
+  fetch: boolean
+  browser: boolean
+  searchProvider: string | null
+}
+
 export type OfficeData = {
   me: {
     email: string
     company: string
   }
+  tools: OfficeToolsData
   profile: OfficeProfileData | null
   agents: AgentData[]
   messages: MessageData[]

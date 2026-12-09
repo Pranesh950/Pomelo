@@ -7,6 +7,7 @@ import { intro, reply, suggestedRole } from '@/lib/knowledge'
 import { nanobotChat, nanobotEnabled } from '@/lib/nanobot'
 import { buildPlaybook } from '@/lib/playbooks'
 import { profileComplete, profileFromRow, sanitiseProfile } from '@/lib/profile'
+import { toolStatus } from '@/lib/web'
 import { pickName, ROLE_MAP } from '@/lib/roles'
 import { buildEditBrief } from '@/lib/video'
 
@@ -46,6 +47,10 @@ function delayed<T>(ms: number, work: () => Promise<T>): { promise: Promise<T | 
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+/** A link, a lookup or a live page: the turn needs the web tools, not memory. */
+const RESEARCH_RE =
+  /(https?:\/\/\S+|\b(look up|search the web|google|browse|visit|open the (site|page|link)|check (their|the|our) (site|website|pricing|page)|competitor'?s? site|current pricing|latest pricing|what does .{1,40} charge)\b)/i
 
 export async function POST(request: Request) {
   let payload: Payload
@@ -301,13 +306,17 @@ export async function POST(request: Request) {
       // pack, and the house replies below keep the office usable if either is
       // down instead of turning a chat into a 500.
       let modelLabel = 'OpenRouter'
+      // If the ask needs a real page, the tool runtime answers even when the
+      // nanobot is up: the nanobot cannot see the live web from this bridge.
+      const tools = toolStatus()
+      const useToolRuntime = RESEARCH_RE.test(message) && (tools.search || tools.fetch || tools.browser)
 
       // A stalled nanobot turn used to wait out its deadline and then start a
       // backup model, which is how one chat spent 109 s. The backup now starts
       // after 45 s in the background and is dropped if nanobot answers first.
       let hedge: { promise: Promise<AiReply | null>; cancel: () => void } | null = null
       let hedgeMs: number | null = null
-      if (String(agent.role) === 'cmo' && nanobotEnabled() && aiEnabled()) {
+      if (String(agent.role) === 'cmo' && nanobotEnabled() && aiEnabled() && !useToolRuntime) {
         const teamRows = await sql`select id, role, name from agents where user_id = ${me.id}`
         hedge = delayed(HEDGE_DELAY_MS, async () => {
           const startedAt = Date.now()
@@ -327,7 +336,7 @@ export async function POST(request: Request) {
           return answer
         })
       }
-      if (String(agent.role) === 'cmo' && nanobotEnabled()) {
+      if (String(agent.role) === 'cmo' && nanobotEnabled() && !useToolRuntime) {
         try {
           // Nanobot keeps its own session per chat, but a brand-new thread has
           // no idea which company it works for. Send a compact office brief,
@@ -409,6 +418,7 @@ export async function POST(request: Request) {
 
           if (ai) {
             usedAi = true
+            modelLabel = useToolRuntime ? 'OpenRouter + web' : 'OpenRouter'
             body = ai.body
 
             if (ai.delegation) {

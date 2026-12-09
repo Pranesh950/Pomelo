@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import { currentUser } from '@/lib/auth'
 import { db, ensureSchema, hasDb } from '@/lib/db'
 import { profileFromRow } from '@/lib/profile'
+import { toolStatus } from '@/lib/web'
 import type { ConversationData, OfficeData } from '@/lib/types'
 import { Office } from './Office'
 
@@ -101,6 +102,7 @@ export default async function OfficePage() {
 
   const data: OfficeData = {
     me: { email: me.email, company: me.company },
+    tools: toolStatus(),
     profile: profileFromRow(profileRows[0]),
     agents: agentRows.map((row) => ({
       id: String(row.id),

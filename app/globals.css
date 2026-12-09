@@ -4758,6 +4758,25 @@ body {
   border-color: var(--line-2);
 }
 
+.hq__tool {
+  flex: none;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-family: var(--px);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hq__tool--on {
+  border-color: rgba(47, 86, 69, 0.35);
+  background: #eaf3ed;
+  color: var(--mint-deep);
+}
+
 @media (hover: none) {
   .hq__copy {
     opacity: 1;

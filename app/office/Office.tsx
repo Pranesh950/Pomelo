@@ -22,6 +22,10 @@ import type {
 } from '@/lib/types'
 
 type Result = { ok: boolean; error?: string } & Record<string, unknown>
+type WorkMode = 'brief' | 'research'
+
+/** Mirrors the server rule: a link or a lookup gets the web tools. */
+const RESEARCH_RE = /(https?:\/\/\S+|\b(look up|search the web|google|browse|visit|open the (site|page|link)|check (their|the|our) (site|website|pricing|page))\b)/i
 type Panel = 'studio' | 'team' | 'settings' | null
 type View = 'office' | 'chat'
 type Handoff = { agentId: string; role: string; message: string; doc?: DocData }
@@ -192,6 +196,7 @@ export function Office({ data }: { data: OfficeData }) {
   const [busy, setBusy] = useState<string | null>(null)
   const [elapsed, setElapsed] = useState(0)
   const [copied, setCopied] = useState<string | null>(null)
+  const [workMode, setWorkMode] = useState<WorkMode>('brief')
   const [delegate, setDelegate] = useState<{ agentId: string; nonce: number } | null>(null)
   const threadRef = useRef<HTMLDivElement | null>(null)
 
@@ -350,6 +355,7 @@ export function Office({ data }: { data: OfficeData }) {
     setBusy('chat')
     setError('')
     setInput('')
+    setWorkMode(RESEARCH_RE.test(value) ? 'research' : 'brief')
     setPanel(null)
     setView('chat')
 
@@ -987,12 +993,21 @@ export function Office({ data }: { data: OfficeData }) {
                           <span className="hq__who">{cmo.name}</span>
                           <Thinking
                             label="Working on it"
-                            steps={[
-                              'Reading your brief',
-                              'Searching the office',
-                              'Thinking through it',
-                              'Writing the reply',
-                            ]}
+                            steps={
+                              workMode === 'research'
+                                ? [
+                                    'Reading your brief',
+                                    'Searching the web',
+                                    'Reading the pages',
+                                    'Writing the reply',
+                                  ]
+                                : [
+                                    'Reading your brief',
+                                    'Searching the office',
+                                    'Thinking through it',
+                                    'Writing the reply',
+                                  ]
+                            }
                           />
                           <p className="hq__live-note">
                             {elapsed >= 45 ? 'Still going — a backup model is on it' : 'Working'}
@@ -1388,6 +1403,47 @@ export function Office({ data }: { data: OfficeData }) {
                     {check.tried.map((item) => `${item.provider}: ${item.message}`).join(' · ')}
                   </p>
                 )}
+              </div>
+
+              <p className="hq__label">Agent tools</p>
+              <div className="hq__channel hq__channel--stack">
+                <div className="hq__channel-row">
+                  <div className="hq__card-text">
+                    <b>Web search</b>
+                    <small>
+                      {data.tools.search
+                        ? `${data.tools.searchProvider} key is live`
+                        : 'Off · add TAVILY_API_KEY, BRAVE_SEARCH_API_KEY or SERPER_API_KEY'}
+                    </small>
+                  </div>
+                  <span className={data.tools.search ? 'hq__tool hq__tool--on' : 'hq__tool'}>
+                    {data.tools.search ? 'On' : 'Off'}
+                  </span>
+                </div>
+                <div className="hq__channel-row">
+                  <div className="hq__card-text">
+                    <b>Page fetch</b>
+                    <small>Reads a public page as text. No key needed.</small>
+                  </div>
+                  <span className="hq__tool hq__tool--on">On</span>
+                </div>
+                <div className="hq__channel-row">
+                  <div className="hq__card-text">
+                    <b>Headless browser</b>
+                    <small>
+                      {data.tools.browser
+                        ? 'Connected · click, type and read JS-heavy pages'
+                        : 'Off · set BROWSER_WS_ENDPOINT to a CDP WebSocket'}
+                    </small>
+                  </div>
+                  <span className={data.tools.browser ? 'hq__tool hq__tool--on' : 'hq__tool'}>
+                    {data.tools.browser ? 'On' : 'Off'}
+                  </span>
+                </div>
+                <p className="hq__muted">
+                  Agents call these when a brief needs a real page. The nanobot can use the same
+                  tools at <code>/api/mcp</code> with a bearer token.
+                </p>
               </div>
 
               <p className="hq__label">People</p>

@@ -3,6 +3,7 @@ import { Agent, run, setDefaultOpenAIClient, setOpenAIAPI, setTracingDisabled, t
 import { z } from 'zod'
 import { profileLines, type OfficeProfile } from './profile'
 import { ROLE_MAP } from './roles'
+import { runWebTool, webTools } from './web'
 import skillPack from './skills/marketingskills.json'
 
 type Skill = {
@@ -339,6 +340,59 @@ function skillBlock(roleSlug: string): string {
   return `### ${skill.title}\n${skill.body}`
 }
 
+/** Run a web tool and turn a hard failure into words the model can use. */
+async function safeWebTool(name: string, args: Record<string, unknown>): Promise<string> {
+  try {
+    return await runWebTool(name, args)
+  } catch (error) {
+    const message = error instanceof Error ? error.message.split('\n')[0] : 'unknown error'
+    return `The ${name} tool failed: ${message}`
+  }
+}
+
+const browseAction = z.object({
+  do: z.enum(['click', 'type', 'press', 'wait', 'goto']),
+  selector: z.string().optional(),
+  text: z.string().optional(),
+  key: z.string().optional(),
+  ms: z.number().optional(),
+  url: z.string().optional(),
+})
+
+/** Native web tools: search, fetch and a real browser, when configured. */
+function webToolset(): Tool[] {
+  return webTools().map((spec) => {
+    if (spec.name === 'web_search') {
+      return tool({
+        name: 'web_search',
+        description: spec.description,
+        parameters: z.object({ query: z.string(), limit: z.number().min(1).max(8).optional() }),
+        execute: async ({ query, limit }) => safeWebTool('web_search', { query, limit }),
+      })
+    }
+    if (spec.name === 'fetch_page') {
+      return tool({
+        name: 'fetch_page',
+        description: spec.description,
+        parameters: z.object({ url: z.string() }),
+        execute: async ({ url }) => safeWebTool('fetch_page', { url }),
+      })
+    }
+    return tool({
+      name: 'browse_page',
+      description: spec.description,
+      parameters: z.object({ url: z.string(), actions: z.array(browseAction).max(12).optional() }),
+      execute: async ({ url, actions }) => safeWebTool('browse_page', { url, actions }),
+    })
+  })
+}
+
+function toolLine(): string {
+  const names = webTools().map((item) => item.name)
+  if (!names.length) return ''
+  return `Web tools you can call: ${names.join(', ')}. Use them for current facts, real pages and live sites; do not guess what a page says. Cite the URL and the date you read it. Never claim a tool call you did not make.`
+}
+
 function houseRules(): string {
   return [
     'Answer as a sharp colleague, not a report generator.',
@@ -350,6 +404,7 @@ function houseRules(): string {
     'Check the arithmetic before you send: the parts add up to the budget, and the plan fits the time and the money.',
     'Separate what the data shows from what you suspect. Label a guess as "Hypothesis:" and name the measurement that confirms or kills it. Do not spend before that measurement exists.',
     'Use at least one real fact from the company file (a number, a competitor, a live channel) whenever the file has one.',
+    'When a fact must be current, or the user gives a link, call the web tools instead of guessing. Cite the URL and the date.',
     'Make every recommendation executable: audience, channel, asset, owner, metric, and the date or window it runs.',
     'When the ask is messaging or content, write the actual words and say where they go.',
     'End with the next move: at most three concrete actions, ordered.',
@@ -389,6 +444,7 @@ function buildAgent(
           'Do not wrap the document in code fences.',
         ].join('\n')
       : ['- ', houseRules(), 'Keep a normal reply under roughly 220 words unless the user asks for more.'].join('\n'),
+    toolLine(),
     extra,
   ]
     .filter(Boolean)
@@ -397,7 +453,7 @@ function buildAgent(
   return new Agent({
     name: `${person.name} · ${title}`,
     instructions,
-    tools,
+    tools: [...webToolset(), ...tools],
     ...modelSettings(),
   })
 }
@@ -494,7 +550,7 @@ async function cmoReply(
             for (let pass = 0; pass < 2 && !doc; pass += 1) {
               if (signal.aborted) break
               try {
-                const result = await run(specialist, prompt, { signal, maxTurns: 3 })
+                const result = await run(specialist, prompt, { signal, maxTurns: 5 })
                 const text = asText(result.finalOutput)
                 if (text) doc = parseDocument(text, fallbackTitle)
               } catch (error) {
@@ -536,7 +592,7 @@ async function cmoReply(
       'New message from the user:',
       input.message,
     ].join('\n'),
-    { signal, maxTurns: 6 },
+    { signal, maxTurns: 8 },
   )
 
   const body = asText(result.finalOutput)
@@ -558,7 +614,7 @@ export async function aiDocument(
 ): Promise<{ title: string; body: string } | null> {
   return attempt(async (signal) => {
     const agent = buildAgent(input.person, input.company, 'document')
-    const result = await run(agent, input.prompt, { signal, maxTurns: 3 })
+    const result = await run(agent, input.prompt, { signal, maxTurns: 5 })
     const text = asText(result.finalOutput)
     return text ? parseDocument(text, input.fallbackTitle) : null
   }, 80_000)
@@ -585,7 +641,7 @@ export async function aiChat(input: {
         'New message from the user:',
         input.message,
       ].join('\n'),
-      { signal, maxTurns: 3 },
+      { signal, maxTurns: 6 },
     )
 
     const body = asText(result.finalOutput)
