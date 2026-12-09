@@ -97,13 +97,18 @@ export default async function Home({
         </nav>
         <div className="home__nav-actions">
           {me ? (
-            <Link className="home__quiet" href="/office">
+            <Link className="home__button home__button--small" href="/office">
               Your office
             </Link>
           ) : (
-            <Link className="home__quiet" href="/login">
-              Log in
-            </Link>
+            <>
+              <Link className="home__quiet" href="/login">
+                Log in
+              </Link>
+              <Link className="home__button home__button--small" href="/signup">
+                Sign up
+              </Link>
+            </>
           )}
         </div>
       </header>
@@ -111,16 +116,17 @@ export default async function Home({
       <main>
         <section className="home__hero">
           <h1 className="home__title">
-            Marketing that ships
+            A marketing team
             <br />
-            from <em>one chat.</em>
+            you <em>talk to.</em>
           </h1>
-          <p className="home__lede">Your marketing department, in one thread.</p>
+          <p className="home__lede">A CMO answers your messages. Specialists do the work.</p>
           <div className="home__ctas">
             <Link className="home__button" href={me ? '/office' : '/signup'}>
-              Open your office
+              {me ? 'Open your office' : 'Sign up free'}
             </Link>
           </div>
+          <p className="home__cta-note">Four quick picks. Then your CMO writes to you.</p>
 
           <div className="home__stage">
             <div className="home__stage-chat" aria-label="A CMO reply">
@@ -155,7 +161,7 @@ export default async function Home({
             <figure className="home__stage-office">
               <PixelOffice agents={DESKS} />
               <figcaption>
-                <i className="home__live-dot" aria-hidden="true" /> The office, always on
+                <i className="home__live-dot" aria-hidden="true" /> The office
               </figcaption>
             </figure>
           </div>
@@ -177,9 +183,9 @@ export default async function Home({
         <section className="home__networks" id="networks">
           <div className="home__section-head">
             <p className="home__eyebrow">Ad networks</p>
-            <h2>Real audiences, not the auction.</h2>
+            <h2>Ads on channels people watch.</h2>
           </div>
-          <p className="home__claim">Ultra-low CPMs. Great conversion.</p>
+          <p className="home__claim">Pay per 1,000 views, or a flat price at a view target.</p>
           <div className="home__chans">
             {CHANNELS.map((channel) => (
               <span className="home__chan" key={channel.name}>
@@ -193,7 +199,7 @@ export default async function Home({
         <section className="home__desks" id="desks">
           <div className="home__section-head">
             <p className="home__eyebrow">The desks</p>
-            <h2>One specialist per job.</h2>
+            <h2>One specialist for each job.</h2>
           </div>
           <FlipList rows={DESK_ROWS} />
         </section>
@@ -201,8 +207,8 @@ export default async function Home({
         <section className="home__connect" id="creators">
           <div className="home__connect-copy">
             <p className="home__eyebrow">Creators and businesses</p>
-            <h2>Agents make the ads. Creators run them.</h2>
-            <p className="home__connect-lede">Set a bounty, or get matched one on one.</p>
+            <h2>Your team writes the ads. Creators post them.</h2>
+            <p className="home__connect-lede">Set a price per view, or get matched with one creator.</p>
             <Link className="home__connect-cta" href="/networks">
               See the networks
               <span aria-hidden="true">&#8594;</span>

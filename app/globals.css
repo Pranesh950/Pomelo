@@ -6018,3 +6018,11 @@ body {
     justify-content: flex-end;
   }
 }
+
+/* ---------- landing CTA note ---------- */
+
+.home__cta-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
