@@ -149,6 +149,12 @@ export default async function Home() {
 
           <div className="home__stage">
             <div className="home__stage-chat" aria-label="A CMO reply">
+              <div className="home__stage-head">
+                <span>
+                  <i className="home__live-dot" aria-hidden="true" /> The CMO is working
+                </span>
+                <span className="home__stage-time">12s</span>
+              </div>
               <div className="home__bubble home__bubble--you">
                 We have $2k a month. What is the next 30 days?
               </div>
@@ -156,11 +162,25 @@ export default async function Home() {
                 <span className="home__bubble-who">Vera · CMO</span>
                 Fix the install-to-paid leak first. Then put $1,400 behind the page that already
                 converts.
-                <span className="home__working" aria-hidden="true">
-                  <i /> Reading your brief
-                  <i /> Searching the office
-                </span>
               </div>
+              <ol className="home__mini-steps" aria-hidden="true">
+                <li className="is-done">
+                  <i>&#10003;</i>
+                  Reading your brief
+                </li>
+                <li className="is-done">
+                  <i>&#10003;</i>
+                  Searching the office
+                </li>
+                <li className="is-on">
+                  <i />
+                  Thinking through it
+                </li>
+                <li>
+                  <i />
+                  Writing the reply
+                </li>
+              </ol>
             </div>
             <figure className="home__stage-office">
               <PixelOffice agents={DESKS} />

@@ -4686,6 +4686,27 @@ body {
   box-shadow: 0 1px 2px rgba(34, 30, 25, 0.04);
 }
 
+.hq__chatview .hq__turn {
+  max-width: 680px;
+}
+
+.hq__chatview .hq__msg--you {
+  max-width: 560px;
+}
+
+.hq__chatview .hq__msg .rich,
+.hq__chatview .hq__msg .rich p {
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+@media (max-width: 720px) {
+  .hq__chatview .hq__turn,
+  .hq__chatview .hq__msg--you {
+    max-width: 92%;
+  }
+}
+
 .hq__chatview .hq__msg--cmo {
   background: #fffdf9;
 }
@@ -5023,6 +5044,85 @@ body {
   border-top: 1px dashed var(--line-2);
   color: var(--muted);
   font-size: 10.5px;
+}
+
+.home__stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font-family: var(--px);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.home__stage-head span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.home__stage-time {
+  color: var(--muted);
+  font-family: var(--body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.home__mini-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 2px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px dashed var(--line-2);
+  list-style: none;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.home__mini-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home__mini-steps i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  font-size: 8px;
+  font-style: normal;
+  line-height: 1;
+}
+
+.home__mini-steps .is-done {
+  color: var(--ink-soft);
+}
+
+.home__mini-steps .is-done i {
+  border-color: rgba(47, 86, 69, 0.4);
+  background: #eaf3ed;
+  color: var(--mint-deep);
+}
+
+.home__mini-steps .is-on {
+  color: var(--ink);
+}
+
+.home__mini-steps .is-on i {
+  border-color: var(--pink-deep);
+  background: #fff4ee;
+  box-shadow: 0 0 0 3px rgba(160, 69, 38, 0.08);
+  animation: working-pulse 1.5s ease-in-out infinite;
 }
 
 .home__working i {
@@ -5366,7 +5466,7 @@ body {
   }
 
   .home__title br {
-    display: none;
+    display: block;
   }
 
   .home__claims {
