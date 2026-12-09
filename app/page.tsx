@@ -1,7 +1,10 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { AgentSprite } from '@/components/AgentSprite'
+import { FlipList } from '@/components/FlipList'
+import { InView } from '@/components/InView'
 import { PixelOffice } from '@/components/PixelOffice'
+import { VeraChat } from '@/components/VeraChat'
 import { currentUser } from '@/lib/auth'
 import { ROLES } from '@/lib/roles'
 
@@ -17,35 +20,7 @@ const CHANNELS = [
   { name: 'Newsletters', icon: 'mail' },
 ]
 
-/** One concrete claim per desk. A buyer can check each of these against the work. */
-const DESK_CLAIMS: Record<string, string> = {
-  content: 'Fills four weeks of posts from one brief.',
-  seo: 'Fixes the pages that already get traffic.',
-  paid: 'Tests four ad hooks a week on Meta and Google.',
-  email: 'Writes the five-email welcome flow in one pass.',
-  social: 'Writes hooks for eight posts a month.',
-  brand: 'Gives you a palette, two fonts and logo rules.',
-  analytics: 'One page a week: six numbers, three notes.',
-  video: 'Cuts one clip into four formats.',
-  copy: 'Writes the page, the ad and the subject line.',
-}
-
-const OTHER_DESKS = ROLES.filter((role) => role.slug !== 'cmo')
-
-const FAQ = [
-  {
-    q: 'What happens after I sign up?',
-    a: 'Four quick picks about your product, your buyer and your goal. Then your CMO writes the first plan.',
-  },
-  {
-    q: 'Who does the work?',
-    a: 'Your CMO plans it. The nine desks write the copy, the ads, the calendar and the report. You approve before anything goes out.',
-  },
-  {
-    q: 'How do I pick a creator?',
-    a: 'You name the format and the audience. Your CMO brings one creator from the roster, or creators apply to your brief. You see the idea before anything is filmed.',
-  },
-]
+const DESK_ROWS = ROLES.map((role) => ({ id: role.slug, title: role.title, plate: role.plate }))
 
 function NetworkIcon({ name }: { name: string }) {
   const stroke = {
@@ -101,8 +76,8 @@ export default async function Home({
   const peek = (await searchParams).from === 'office'
   if (me && !peek) redirect('/office')
 
-  const deskCta = me ? '/office' : '/signup'
-  const deskCtaLabel = me ? 'Open your office' : 'Sign up free'
+  const cta = me ? '/office' : '/signup'
+  const ctaLabel = me ? 'Open your office' : 'Sign up free'
 
   return (
     <div className="home">
@@ -148,48 +123,17 @@ export default async function Home({
             </h1>
             <p className="home__lede">A CMO answers your messages. Specialists do the work.</p>
             <div className="home__ctas">
-              <Link className="home__button" href={deskCta}>
-                {deskCtaLabel}
+              <Link className="home__button" href={cta}>
+                {ctaLabel}
               </Link>
             </div>
-            <p className="home__cta-note">Four quick picks. Then your CMO writes to you.</p>
           </div>
 
-          <div className="home__stage-chat" aria-label="A CMO reply">
-            <div className="home__stage-head">
-              <span>
-                <i className="home__live-dot" aria-hidden="true" /> Vera is working on your brief
-              </span>
-            </div>
-            <div className="home__bubble home__bubble--you">
-              Nobody signs up after the trial. What next?
-            </div>
-            <div className="home__bubble home__bubble--cmo">
-              <span className="home__bubble-who">Vera · CMO</span>
-              Fix the onboarding. Show the first win in five minutes, then send the day-two email that
-              asks them back.
-            </div>
-            <ol className="home__mini-steps">
-              <li className="is-done">
-                <i>&#10003;</i>
-                Reading your brief
-              </li>
-              <li className="is-done">
-                <i>&#10003;</i>
-                Checking the office
-              </li>
-              <li className="is-on">
-                <i />
-                Writing the reply
-              </li>
-            </ol>
-          </div>
+          <VeraChat />
         </section>
 
         <section className="home__networks" id="networks">
-          <div className="home__section-head">
-            <h2>Ads on channels people watch.</h2>
-          </div>
+          <h2 className="home__h2">Ads on channels people watch.</h2>
           <div className="home__chans">
             {CHANNELS.map((channel) => (
               <span className="home__chan" key={channel.name}>
@@ -201,104 +145,37 @@ export default async function Home({
         </section>
 
         <section className="home__desks" id="desks">
-          <div className="desk-peak">
-            <div className="desk-peak__copy">
-              <p className="desk-peak__who">
-                <AgentSprite roleSlug="cmo" name="Chief Marketing Officer" size={3} />
-                Chief Marketing Officer
-              </p>
-              <h2 className="desk-peak__claim">Sets the channel, the plan and the order.</h2>
-              <p className="desk-peak__body">
-                Your first hire. Positioning, channel picks and the order to do things in. Ask
-                before the team starts.
-              </p>
-            </div>
-            <figure className="desk-peak__art">
+          <div className="desk-top">
+            <h2 className="home__h2">The desks.</h2>
+            <figure className="desk-top__art">
               <PixelOffice agents={DESKS} />
-              <figcaption>Vera sits in the middle. The nine desks work around her.</figcaption>
             </figure>
           </div>
-
-          <h2 className="desk-grid__title">The nine desks.</h2>
-          <ul className="desk-grid">
-            {OTHER_DESKS.map((role) => (
-              <li className="desk" key={role.slug}>
-                <AgentSprite roleSlug={role.slug} name={role.title} size={2} />
-                <span className="desk__name">{role.title}</span>
-                <span className="desk__claim">{DESK_CLAIMS[role.slug]}</span>
-              </li>
-            ))}
-          </ul>
+          <FlipList rows={DESK_ROWS} />
         </section>
 
         <section className="home__connect" id="creators">
-          <div className="home__connect-copy">
-            <h2>Your team writes the ads. Creators post them.</h2>
-            <p className="home__connect-lede">
-              Set the brief, or get matched with one creator.
-            </p>
-            <Link className="home__connect-cta" href="/networks">
-              See the networks
-              <span aria-hidden="true">&#8594;</span>
-            </Link>
-          </div>
-
-          <div className="home__connect-art" aria-hidden="true">
-            <span className="home__person">
+          <h2>Your team writes the ads. Creators post them.</h2>
+          <InView className="home__connect-art" ariaHidden>
+            <span className="home__person home__person--l">
               <AgentSprite roleSlug="brand" name="Business" size={5} />
-              <b>Business</b>
             </span>
             <span className="home__wire">
-              <i className="home__wire-coin">&#9679;</i>
+              <i className="home__packet" />
             </span>
-            <span className="home__person">
+            <span className="home__person home__person--r">
               <AgentSprite roleSlug="social" name="Creator" size={5} />
-              <b>Creator</b>
             </span>
-          </div>
-        </section>
-
-        <section className="home__who" id="for">
-          <h2 className="home__h2">Who this is for.</h2>
-          <div className="who">
-            <article>
-              <h3>A founder with no marketing hire.</h3>
-              <p>You sell and you build. Marketing happens at night. The CMO is your first hire.</p>
-            </article>
-            <article>
-              <h3>A team of two to twenty.</h3>
-              <p>
-                One person runs marketing part time. The desks take the writing, the calendar and
-                the report.
-              </p>
-            </article>
-            <article>
-              <h3>A studio with more briefs than staff.</h3>
-              <p>More briefs than you can staff. Each one gets a plan and a calendar.</p>
-            </article>
-          </div>
-        </section>
-
-        <section className="home__faq" id="faq">
-          <h2 className="home__h2">Questions.</h2>
-          <div className="faq">
-            {FAQ.map((item) => (
-              <details key={item.q}>
-                <summary>{item.q}</summary>
-                <p>{item.a}</p>
-              </details>
-            ))}
-          </div>
+          </InView>
         </section>
 
         <section className="home__end">
           <h2>
             Four picks. Then <em>your CMO</em> writes.
           </h2>
-          <p>Your CMO writes first.</p>
           <div className="home__ctas">
-            <Link className="home__button" href={deskCta}>
-              {deskCtaLabel}
+            <Link className="home__button" href={cta}>
+              {ctaLabel}
             </Link>
           </div>
         </section>

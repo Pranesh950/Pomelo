@@ -5408,35 +5408,40 @@ body {
   line-height: 1.55;
 }
 
-/* The desks: one row each, flipping to the detail. No boxes. */
+/* The desks: a stack of cards. Each card flips to its typing scene. */
 
 .flip {
-  margin-top: 26px;
-  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: clamp(22px, 3vw, 32px);
 }
 
 .flip__row {
   display: block;
   width: 100%;
   padding: 0;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  background: none;
+  border: 1px solid var(--edge-soft);
+  border-radius: 0;
+  background: var(--paper-2);
+  box-shadow: 5px 5px 0 #e7cdd8;
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
-  perspective: 1000px;
+  perspective: 1200px;
 }
 
 .flip__inner {
   position: relative;
   display: block;
-  height: 108px;
+  height: 96px;
   transform-style: preserve-3d;
-  transition: transform 0.5s cubic-bezier(0.2, 0.75, 0.25, 1);
+  transition: transform 400ms cubic-bezier(0.45, 0.05, 0.55, 0.95);
 }
 
+.flip__row:hover .flip__inner,
+.flip__row:focus-visible .flip__inner,
 .flip__row.is-open .flip__inner {
   transform: rotateX(180deg);
 }
@@ -5447,13 +5452,18 @@ body {
   inset: 0;
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 16px 2px;
+  padding: 0 22px;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }
 
+.flip__face {
+  gap: 16px;
+}
+
 .flip__back {
+  justify-content: center;
+  padding: 0 12px;
   transform: rotateX(180deg);
 }
 
@@ -5470,43 +5480,195 @@ body {
   color: var(--pink-deep);
 }
 
-.flip__meta {
+.flip__plate {
   margin-left: auto;
   color: var(--muted);
   font-family: var(--px);
   font-size: 9.5px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
-.flip__text {
-  color: var(--ink-soft);
-  font-size: 13.5px;
-  line-height: 1.55;
-}
-
 .flip__row:focus-visible {
-  outline: none;
-}
-
-.flip__row:focus-visible .flip__inner {
   outline: 2px solid var(--pink);
-  outline-offset: -4px;
+  outline-offset: 3px;
 }
 
-@media (max-width: 720px) {
-  .flip__inner {
-    height: 128px;
+/* The back of a card: one person at a desk, typing. */
+.desk-anim {
+  position: relative;
+  display: block;
+  width: 176px;
+  height: 84px;
+  image-rendering: pixelated;
+}
+
+.desk-anim__agent {
+  position: absolute;
+  left: 26px;
+  bottom: 22px;
+}
+
+.desk-anim__monitor {
+  position: absolute;
+  right: 30px;
+  bottom: 38px;
+  width: 42px;
+  height: 30px;
+  border: 3px solid #4b3a52;
+  background: #c9c2c9;
+}
+
+.desk-anim__screen {
+  position: absolute;
+  inset: 3px;
+  background: #dfe9d2;
+  animation: screen-flicker 1.2s steps(1, end) infinite;
+  animation-play-state: paused;
+}
+
+.desk-anim__line {
+  position: absolute;
+  left: 3px;
+  height: 2px;
+  background: #8d9a80;
+  animation-play-state: paused;
+}
+
+.desk-anim__line--a {
+  top: 4px;
+  width: 18px;
+  animation: line-a 1.8s steps(2, end) infinite;
+}
+
+.desk-anim__line--b {
+  top: 9px;
+  width: 12px;
+  animation: line-b 2.2s steps(2, end) infinite;
+}
+
+.desk-anim__cursor {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  background: var(--pink-deep);
+  animation: cursor-blink 1s steps(1, end) infinite;
+  animation-play-state: paused;
+}
+
+.desk-anim__desk {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 12px;
+  height: 20px;
+  border-top: 4px solid #b3825f;
+  border-bottom: 3px solid #4e3323;
+  background: #8a5f3f;
+}
+
+.desk-anim__keyboard {
+  position: absolute;
+  left: 48px;
+  top: -3px;
+  width: 30px;
+  height: 3px;
+  background: #d9cfc4;
+}
+
+.desk-anim__hand {
+  position: absolute;
+  bottom: 32px;
+  width: 8px;
+  height: 6px;
+  border: 2px solid #a9755c;
+  background: #f7c8a6;
+  animation: hand-type 0.32s steps(1, end) infinite;
+  animation-play-state: paused;
+}
+
+.desk-anim__hand--l {
+  left: 64px;
+}
+
+.desk-anim__hand--r {
+  left: 78px;
+  animation-delay: 0.16s;
+}
+
+.flip__row:hover .desk-anim *,
+.flip__row:focus-visible .desk-anim *,
+.flip__row.is-open .desk-anim * {
+  animation-play-state: running;
+}
+
+@keyframes screen-flicker {
+  0%,
+  49% {
+    background: #dfe9d2;
   }
 
-  .flip__face {
-    gap: 10px;
+  50%,
+  100% {
+    background: #eef4e4;
+  }
+}
+
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
   }
 
-  .flip__text {
-    font-size: 12.5px;
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes hand-type {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(2px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes line-a {
+  0% {
+    width: 18px;
+  }
+
+  50% {
+    width: 14px;
+  }
+
+  100% {
+    width: 18px;
+  }
+}
+
+@keyframes line-b {
+  0% {
+    width: 12px;
+  }
+
+  50% {
+    width: 16px;
+  }
+
+  100% {
+    width: 12px;
   }
 }
 
@@ -6043,6 +6205,25 @@ body {
   gap: 11px;
 }
 
+/* The reply types into a fixed box, so nothing jumps. */
+.home__bubble--cmo {
+  min-height: 92px;
+}
+
+.home__mini-steps li {
+  opacity: 0;
+}
+
+.home__mini-steps li.is-shown {
+  opacity: 1;
+}
+
+/* The chat holds still while it is off screen. */
+.home__stage-chat.is-off .home__live-dot,
+.home__stage-chat.is-off .home__mini-steps .is-on i {
+  animation-play-state: paused;
+}
+
 /* A status line, not a label in caps above a section. */
 .home__stage-head {
   color: var(--muted);
@@ -6057,48 +6238,25 @@ body {
   padding-top: clamp(42px, 6vw, 76px);
 }
 
-/* The peak: the CMO, with the office art beside the copy. */
-.desk-peak {
+/* The desks: the room sits above the stack of cards. */
+.desk-top {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  align-items: center;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
   gap: clamp(24px, 4vw, 54px);
-  padding-bottom: clamp(26px, 3.5vw, 40px);
-  border-bottom: 1px solid var(--line);
+  padding-bottom: clamp(18px, 2.5vw, 28px);
 }
 
-.desk-peak__who {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0 0 14px;
-  color: var(--ink-soft);
-  font-size: 13.5px;
-  font-weight: 600;
+.desk-top .home__h2 {
+  font-size: clamp(32px, 4.6vw, 54px);
+  letter-spacing: -0.03em;
 }
 
-.desk-peak__claim {
-  margin: 0;
-  font-family: var(--body);
-  font-size: clamp(26px, 3.4vw, 40px);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
-}
-
-.desk-peak__body {
-  margin: 16px 0 0;
-  max-width: 46ch;
-  color: var(--ink-soft);
-  font-size: 14.5px;
-  line-height: 1.6;
-}
-
-.desk-peak__art {
+.desk-top__art {
   margin: 0;
 }
 
-.desk-peak__art .pixel-office {
+.desk-top__art .pixel-office {
   display: block;
   width: 100%;
   height: auto;
@@ -6107,66 +6265,94 @@ body {
   image-rendering: pixelated;
 }
 
-.desk-peak__art figcaption {
-  margin-top: 10px;
-  color: var(--muted);
-  font-size: 12px;
+/* A packet crosses the dashed wire. Each side nods when it lands. */
+.home__wire {
+  position: relative;
+  flex: 1;
+  min-width: 54px;
+  max-width: 140px;
+  height: 2px;
+  border-top: 2px dashed var(--line-2);
+  background: none;
 }
 
-.desk-grid__title {
-  margin: clamp(30px, 4vw, 44px) 0 0;
-  color: var(--ink-soft);
-  font-family: var(--body);
-  font-size: 13.5px;
-  font-weight: 600;
+.home__packet {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background: var(--pink-deep);
+  animation: packet-run 4.8s steps(30, end) infinite;
+  animation-play-state: paused;
 }
 
-.desk-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0;
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
+.home__person--l svg {
+  animation: nod-l 4.8s steps(1, end) infinite;
+  animation-play-state: paused;
 }
 
-.desk {
-  display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
-  column-gap: 12px;
-  align-items: start;
-  padding: 16px 22px 18px 0;
-  border-top: 1px solid var(--line);
+.home__person--r svg {
+  animation: nod-r 4.8s steps(1, end) infinite;
+  animation-play-state: paused;
 }
 
-.desk svg {
-  grid-row: 1 / span 2;
-  margin-top: 2px;
+.home__connect-art.is-on .home__packet,
+.home__connect-art.is-on .home__person--l svg,
+.home__connect-art.is-on .home__person--r svg {
+  animation-play-state: running;
 }
 
-.desk__name {
-  color: var(--ink);
-  font-size: 13.5px;
-  font-weight: 600;
-  line-height: 1.35;
+@keyframes packet-run {
+  0% {
+    left: 2%;
+  }
+
+  45% {
+    left: 94%;
+  }
+
+  55% {
+    left: 94%;
+  }
+
+  100% {
+    left: 2%;
+  }
 }
 
-.desk__claim {
-  margin-top: 3px;
-  color: var(--ink-soft);
-  font-size: 12.5px;
-  line-height: 1.45;
+@keyframes nod-l {
+  0%,
+  5% {
+    transform: translateY(3px);
+  }
+
+  6%,
+  92% {
+    transform: translateY(0);
+  }
+
+  93%,
+  100% {
+    transform: translateY(3px);
+  }
 }
 
-/* Sprites sit still. Motion is not proof of anything. */
-.home__person svg {
-  animation: none;
-}
+@keyframes nod-r {
+  0%,
+  42% {
+    transform: translateY(0);
+  }
 
-.home__who,
-.home__faq {
-  padding: clamp(38px, 5vw, 62px) 0;
-  border-top: 1px solid var(--line);
+  43%,
+  50% {
+    transform: translateY(3px);
+  }
+
+  51%,
+  100% {
+    transform: translateY(0);
+  }
 }
 
 .home__h2 {
@@ -6176,80 +6362,6 @@ body {
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.12;
-}
-
-.who {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(22px, 4vw, 48px);
-  margin-top: clamp(22px, 3vw, 32px);
-}
-
-.who article {
-  padding-top: 16px;
-  border-top: 1px solid var(--line-2);
-}
-
-.who h3 {
-  margin: 0 0 6px;
-  font-family: var(--body);
-  font-size: 14.5px;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.who p {
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 13.5px;
-  line-height: 1.55;
-}
-
-.faq {
-  margin-top: clamp(12px, 2vw, 18px);
-  border-top: 1px solid var(--line);
-}
-
-.faq details {
-  border-bottom: 1px solid var(--line);
-}
-
-.faq summary {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px 0;
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.45;
-  list-style: none;
-  cursor: pointer;
-}
-
-.faq summary::-webkit-details-marker {
-  display: none;
-}
-
-.faq summary::after {
-  content: '+';
-  flex: none;
-  color: var(--pink-deep);
-  font-family: var(--px);
-  font-size: 15px;
-}
-
-.faq details[open] summary::after {
-  content: '\2212';
-}
-
-.faq p {
-  margin: 0 0 18px;
-  max-width: 64ch;
-  color: var(--ink-soft);
-  font-size: 13.5px;
-  line-height: 1.6;
 }
 
 .home__end {
@@ -6274,38 +6386,17 @@ body {
   font-weight: 400;
 }
 
-.home__end p {
-  margin: 16px 0 0;
-  max-width: 46ch;
-  color: var(--ink-soft);
-  font-size: 14.5px;
-  line-height: 1.55;
-}
-
 @media (max-width: 980px) {
   .home__hero {
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    gap: 34px;
+    gap: 30px;
   }
 
-  .desk-peak {
+  .desk-top {
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    gap: 26px;
-  }
-
-  .who {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-
-  .who article {
-    padding: 18px 0 20px;
-  }
-
-  .desk-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
   }
 }
 
@@ -6314,15 +6405,44 @@ body {
     padding-top: 32px;
   }
 
-  .desk-grid {
-    grid-template-columns: minmax(0, 1fr);
+  .flip__face {
+    gap: 12px;
+    padding: 0 16px;
   }
 
-  .desk {
-    padding: 15px 0 16px;
+  .flip__plate {
+    font-size: 8.5px;
+    letter-spacing: 0.1em;
+  }
+
+  .home__bubble--cmo {
+    min-height: 116px;
   }
 
   .home__end h2 {
     font-size: clamp(30px, 8.4vw, 40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip__inner {
+    transition: none;
+  }
+
+  .flip__row:hover .flip__inner,
+  .flip__row:focus-visible .flip__inner,
+  .flip__row.is-open .flip__inner {
+    transform: none;
+  }
+
+  .desk-anim *,
+  .home__person svg,
+  .home__packet,
+  .home__live-dot {
+    animation: none !important;
+  }
+
+  .home__packet {
+    left: 50%;
   }
 }

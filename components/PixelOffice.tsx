@@ -75,6 +75,7 @@ type Placed = {
   y: number
   z: number
   mirrored: boolean
+  type: string
   category: string
   isDesk: boolean
   footprintW: number
@@ -250,6 +251,7 @@ async function loadScene(): Promise<Scene> {
         y,
         z,
         mirrored: Boolean(entry.mirrored),
+        type: item.type,
         category: entry.category,
         isDesk: entry.isDesk,
         footprintW: entry.footprintW,
@@ -327,6 +329,7 @@ function drawScene(
   typingFrame: number,
   decor: string[],
   anim: Anim,
+  lean = -1,
 ): void {
   const { layout } = scene
   ctx.clearRect(0, 0, OFFICE_W, OFFICE_H)
@@ -381,6 +384,11 @@ function drawScene(
       } else {
         ctx.drawImage(piece.img, piece.x, piece.y)
       }
+      // A small lit pixel on each monitor, so the screens blink while people type.
+      if (piece.type.startsWith('PC')) {
+        ctx.fillStyle = typingFrame === 0 ? '#f2f7e9' : '#dfe9d2'
+        ctx.fillRect(piece.x + 6, piece.y + 6, 2, 2)
+      }
     },
   }))
 
@@ -399,7 +407,7 @@ function drawScene(
     if (anim?.phase === 'walk' && anim.walkerIndex === index) return
 
     const sheet = scene.characters[(agent.sprite ?? index) % scene.characters.length]
-    const resting = agent.paused || agent.approved
+    const resting = agent.paused || agent.approved || lean === index
     const onPhone = anim?.phase === 'call' && anim.callerIndex === index
     const frame = onPhone ? PHONE_FRAMES[typingFrame] : resting ? IDLE_FRAME : TYPE_FRAMES[typingFrame]
     const x = Math.round((seat.col + 0.5) * TILE - FRAME_W / 2)
@@ -471,7 +479,10 @@ export function PixelOffice({
 
     let cancelled = false
     let timer: number | undefined
+    let observer: IntersectionObserver | undefined
     let typingFrame = 0
+    let ticks = 0
+    let lean = -1
 
     const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
 
@@ -482,15 +493,37 @@ export function PixelOffice({
         const paint = () => {
           if (animRef.current) return
           ctx.imageSmoothingEnabled = false
-          drawScene(ctx, scene, agents, still ? 0 : typingFrame, decor, null)
+          drawScene(ctx, scene, agents, still ? 0 : typingFrame, decor, null, still ? -1 : lean)
         }
         paintRef.current = paint
         paint()
         if (still || !animate) return
-        timer = window.setInterval(() => {
+
+        const advance = () => {
           typingFrame = typingFrame === 0 ? 1 : 0
+          ticks += 1
+          // One person sits back for a moment, every ten seconds or so.
+          lean = ticks % 32 < 4 ? 1 + (Math.floor(ticks / 32) % 4) : -1
           paint()
-        }, 320)
+        }
+        const start = () => {
+          if (timer !== undefined) return
+          timer = window.setInterval(advance, 320)
+        }
+        const stop = () => {
+          if (timer !== undefined) window.clearInterval(timer)
+          timer = undefined
+        }
+
+        // The room does no work while it is off screen.
+        observer = new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting) start()
+            else stop()
+          },
+          { threshold: 0 },
+        )
+        observer.observe(canvas)
       })
       .catch(() => {
         // A missing asset pack leaves the room empty rather than breaking the office.
@@ -499,7 +532,8 @@ export function PixelOffice({
     return () => {
       cancelled = true
       animRef.current = null
-      if (timer) window.clearInterval(timer)
+      observer?.disconnect()
+      if (timer !== undefined) window.clearInterval(timer)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [agentsKey, decorKey, animate])
