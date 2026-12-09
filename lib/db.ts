@@ -50,6 +50,23 @@ const SCHEMA_STATEMENTS = [
   )`,
   `alter table conversations add column if not exists nanobot_chat_id text`,
   `create index if not exists conversations_agent_idx on conversations (agent_id, updated_at desc)`,
+  `create table if not exists office_profiles (
+    user_id uuid primary key references users(id) on delete cascade,
+    website text not null default '',
+    sells text not null default '',
+    audience text not null default '',
+    pain text not null default '',
+    stage text not null default '',
+    goal text not null default '',
+    channels text not null default '',
+    budget text not null default '',
+    traction text not null default '',
+    voice text not null default '',
+    competitors text not null default '',
+    complete boolean not null default false,
+    updated_at timestamptz not null default now()
+  )`,
+  `alter table office_profiles add column if not exists complete boolean not null default false`,
   `create table if not exists office_settings (
     user_id uuid primary key references users(id) on delete cascade,
     decor text not null default '[]',

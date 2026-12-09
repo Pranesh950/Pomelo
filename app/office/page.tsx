@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { currentUser } from '@/lib/auth'
 import { db, ensureSchema, hasDb } from '@/lib/db'
+import { profileFromRow } from '@/lib/profile'
 import type { ConversationData, OfficeData } from '@/lib/types'
 import { Office } from './Office'
 
@@ -74,6 +75,11 @@ export default async function OfficePage() {
     limit 60
   `
 
+  const profileRows = await sql`
+    select website, sells, audience, pain, stage, goal, channels, budget, traction, voice, competitors, complete, updated_at
+    from office_profiles where user_id = ${me.id} limit 1
+  `
+
   const settingsRows = await sql`
     select decor from office_settings where user_id = ${me.id} limit 1
   `
@@ -95,6 +101,7 @@ export default async function OfficePage() {
 
   const data: OfficeData = {
     me: { email: me.email, company: me.company },
+    profile: profileFromRow(profileRows[0]),
     agents: agentRows.map((row) => ({
       id: String(row.id),
       role: String(row.role),

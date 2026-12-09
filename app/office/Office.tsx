@@ -4,13 +4,22 @@ import { FormEvent, Fragment, KeyboardEvent, useEffect, useMemo, useRef, useStat
 import { useRouter } from 'next/navigation'
 import { AgentSprite } from '@/components/AgentSprite'
 import { OfficeRadio } from '@/components/OfficeRadio'
+import { Onboarding } from '@/components/Onboarding'
 import { PixelOffice, SPOTS } from '@/components/PixelOffice'
 import { Rich } from '@/components/Rich'
 import { Thinking } from '@/components/Thinking'
 import { DECOR_SETS } from '@/lib/decor'
 import { MAX_CLIP_BYTES, CHUNK_BYTES, aspectLabel, formatBytes, formatSeconds } from '@/lib/media'
 import { ROLES, ROLE_MAP } from '@/lib/roles'
-import type { AgentData, ConversationData, DocData, MediaData, MessageData, OfficeData } from '@/lib/types'
+import type {
+  AgentData,
+  ConversationData,
+  DocData,
+  MediaData,
+  MessageData,
+  OfficeData,
+  OfficeProfileData,
+} from '@/lib/types'
 
 type Result = { ok: boolean; error?: string } & Record<string, unknown>
 type Panel = 'studio' | 'team' | 'settings' | null
@@ -151,6 +160,8 @@ export function Office({ data }: { data: OfficeData }) {
   const [decor, setDecor] = useState<string[]>(data.decor)
   const [clips, setClips] = useState<MediaData[]>(data.media)
   const [conversations, setConversations] = useState<ConversationData[]>(data.conversations)
+  const [company, setCompany] = useState<OfficeProfileData | null>(data.profile ?? null)
+  const [brief, setBrief] = useState<'first' | 'edit' | null>(data.profile?.complete ? null : 'first')
   const [activeConversationId, setActiveConversationId] = useState<string | null>(() => {
     const cmoId = data.agents.find((agent) => agent.role === 'cmo')?.id
     return data.conversations.find((conversation) => conversation.agentId === cmoId)?.id ?? null
@@ -922,6 +933,11 @@ export function Office({ data }: { data: OfficeData }) {
                           Your CMO has the whole office behind it. Ask for a plan, a brief, a campaign — or hand over a
                           clip from the media library.
                         </p>
+                        {!company?.complete && (
+                          <button className="btn btn--sm" onClick={() => setBrief('first')}>
+                            Add your company brief
+                          </button>
+                        )}
                       </div>
                     )}
                     {cmoMessages.slice(-60).map((message) =>
@@ -1287,6 +1303,23 @@ export function Office({ data }: { data: OfficeData }) {
             <div className="hq__panel-body">
               <p className="hq__muted">People, furniture and music. The floor plan stays put.</p>
 
+              <p className="hq__label">Company brief</p>
+              <div className="hq__channel hq__channel--stack">
+                <div className="hq__channel-row">
+                  <div className="hq__card-text">
+                    <b>{company?.complete ? 'Your CMO knows the company' : 'Not written yet'}</b>
+                    <small>
+                      {company?.sells
+                        ? company.sells
+                        : 'Four short screens: what you sell, who buys it, the quarter goal and your numbers.'}
+                    </small>
+                  </div>
+                  <button className="hq__mini" onClick={() => setBrief('edit')}>
+                    Edit
+                  </button>
+                </div>
+              </div>
+
               <p className="hq__label">AI connection</p>
               <div className="hq__channel hq__channel--stack">
                 <div className="hq__channel-row">
@@ -1398,6 +1431,19 @@ export function Office({ data }: { data: OfficeData }) {
             </div>
           )}
         </aside>
+      )}
+
+      {brief && (
+        <Onboarding
+          mode={brief}
+          initial={company}
+          company={data.me.company}
+          onClose={() => setBrief(null)}
+          onSaved={(next) => {
+            setCompany(next)
+            setBrief(null)
+          }}
+        />
       )}
 
       {view === 'office' && profile && (

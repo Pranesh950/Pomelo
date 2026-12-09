@@ -6,6 +6,7 @@ import { DECOR_IDS } from '@/lib/decor'
 import { intro, reply, suggestedRole } from '@/lib/knowledge'
 import { nanobotChat, nanobotEnabled } from '@/lib/nanobot'
 import { buildPlaybook } from '@/lib/playbooks'
+import { profileComplete, profileFromRow, sanitiseProfile } from '@/lib/profile'
 import { pickName, ROLE_MAP } from '@/lib/roles'
 import { buildEditBrief } from '@/lib/video'
 
@@ -132,6 +133,41 @@ export async function POST(request: Request) {
       }
     }
 
+    case 'profile-save': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      const profile = sanitiseProfile(payload)
+      const complete = payload.complete === false ? false : profileComplete(profile)
+      const rows = await sql`
+        insert into office_profiles (
+          user_id, website, sells, audience, pain, stage, goal, channels, budget, traction, voice, competitors, complete
+        )
+        values (
+          ${me.id}, ${profile.website}, ${profile.sells}, ${profile.audience}, ${profile.pain}, ${profile.stage},
+          ${profile.goal}, ${profile.channels}, ${profile.budget}, ${profile.traction}, ${profile.voice},
+          ${profile.competitors}, ${complete}
+        )
+        on conflict (user_id) do update set
+          website = excluded.website,
+          sells = excluded.sells,
+          audience = excluded.audience,
+          pain = excluded.pain,
+          stage = excluded.stage,
+          goal = excluded.goal,
+          channels = excluded.channels,
+          budget = excluded.budget,
+          traction = excluded.traction,
+          voice = excluded.voice,
+          competitors = excluded.competitors,
+          complete = excluded.complete,
+          updated_at = now()
+        returning website, sells, audience, pain, stage, goal, channels, budget, traction, voice, competitors, complete, updated_at
+      `
+      const saved = profileFromRow(rows[0])
+      return ok({ profile: saved })
+    }
+
     case 'new-chat': {
       const me = await currentUser()
       if (!me) return bad('Your session expired. Log in again.', 401)
@@ -228,6 +264,14 @@ export async function POST(request: Request) {
         .reverse()
         .map((row) => ({ author: String(row.author), body: String(row.body) }))
 
+      // The company file rides along with every turn. It is what turns generic
+      // marketing advice into work aimed at this company's buyer and stage.
+      const profileRows = await sql`
+        select website, sells, audience, pain, stage, goal, channels, budget, traction, voice, competitors, complete, updated_at
+        from office_profiles where user_id = ${me.id} limit 1
+      `
+      const profile = profileFromRow(profileRows[0])
+
       // The deployed nanobot is the CMO's brain when it is configured. Other
       // desks still use the small Agents SDK (OpenRouter) + marketing skill
       // pack, and the house replies below keep the office usable if either is
@@ -249,6 +293,9 @@ export async function POST(request: Request) {
                 limit 8
               `
             : []
+          const workRows = await sql`
+            select title from documents where user_id = ${me.id} order by created_at desc limit 8
+          `
           const nanobot = await nanobotChat({
             chatId: nanobotChatId,
             message,
@@ -256,6 +303,8 @@ export async function POST(request: Request) {
             office: {
               company: me.company,
               cmoName: String(agent.name),
+              profile,
+              work: workRows.map((row) => ({ title: String(row.title), kind: 'doc' })),
               team: rosterRows
                 .filter((row) => String(row.role) !== 'cmo')
                 .map((row) => ({
@@ -289,6 +338,7 @@ export async function POST(request: Request) {
             company: me.company,
             message,
             history,
+            profile,
             team: teamRows.map((row) => ({
               id: String(row.id),
               role: String(row.role),

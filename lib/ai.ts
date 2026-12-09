@@ -1,6 +1,7 @@
 import OpenAI from 'openai'
 import { Agent, run, setDefaultOpenAIClient, setOpenAIAPI, setTracingDisabled, tool, type Tool } from '@openai/agents'
 import { z } from 'zod'
+import { profileLines, type OfficeProfile } from './profile'
 import { ROLE_MAP } from './roles'
 import skillPack from './skills/marketingskills.json'
 
@@ -341,11 +342,22 @@ function skillBlock(roleSlug: string): string {
 function houseRules(): string {
   return [
     'Answer as a sharp colleague, not a report generator.',
+    'Lead with the answer in the first two sentences. Put the reasoning after it.',
     'Plain markdown, short paragraphs, no top-level heading for a normal chat reply.',
-    'Be specific to the company and the conversation. Do not explain basic marketing vocabulary.',
-    'Never invent numbers, customers, benchmarks, competitors or platform data. If a number is missing, say plainly what you need instead of leaving a blank or a placeholder.',
-    'Ask at most one clarifying question; otherwise end with the most useful next move.',
+    'Be specific to the company, the audience and the conversation. Do not explain basic marketing vocabulary.',
+    'Never invent numbers, customers, benchmarks, competitors or platform data. If a number is missing, write "Assumption: …", pick a sensible value and do the arithmetic with it.',
+    'Make every recommendation executable: audience, channel, asset, owner, metric, and the date or window it runs.',
+    'When the ask is messaging or content, write the actual words and say where they go.',
+    'End with the next move: at most three concrete actions, ordered.',
+    'Ask at most one clarifying question, and only if a missing fact changes the answer.',
   ].join('\n- ')
+}
+
+/** Facts about the company, so a desk never starts from zero. */
+function companyFile(profile?: OfficeProfile | null): string {
+  const lines = profileLines(profile)
+  if (!lines.length) return ''
+  return ['Company file, use it in every answer:', ...lines.map((line) => `- ${line}`)].join('\n')
 }
 
 function buildAgent(
@@ -425,6 +437,7 @@ async function cmoReply(
     message: string
     history: HistoryMessage[]
     team: Person[]
+    profile?: OfficeProfile | null
   },
   signal: AbortSignal,
 ): Promise<AiReply | null> {
@@ -462,7 +475,7 @@ async function cmoReply(
             const role = ROLE_MAP[roleSlug]
             if (!person || !role) return 'That desk is empty. Answer without delegating.'
 
-            const specialist = buildAgent(person, input.company, 'document')
+            const specialist = buildAgent(person, input.company, 'document', companyFile(input.profile))
             const prompt = [
               `Brief from ${input.person.name}, the CMO at ${input.company}:`,
               brief,
@@ -502,7 +515,13 @@ async function cmoReply(
       ]
     : []
 
-  const agent = buildAgent(input.person, input.company, 'chat', roster, tools)
+  const agent = buildAgent(
+    input.person,
+    input.company,
+    'chat',
+    [companyFile(input.profile), roster].filter(Boolean).join('\n\n'),
+    tools,
+  )
 
   const result = await run(
     agent,
@@ -547,11 +566,12 @@ export async function aiChat(input: {
   message: string
   history: HistoryMessage[]
   team: Person[]
+  profile?: OfficeProfile | null
 }): Promise<AiReply | null> {
   return attempt(async (signal) => {
     if (input.person.role === 'cmo') return cmoReply(input, signal)
 
-    const agent = buildAgent(input.person, input.company, 'chat')
+    const agent = buildAgent(input.person, input.company, 'chat', companyFile(input.profile))
     const result = await run(
       agent,
       [

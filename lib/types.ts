@@ -43,11 +43,15 @@ export type DocData = {
   createdAt: string
 }
 
+export type { OfficeProfileData } from './profile'
+import type { OfficeProfileData } from './profile'
+
 export type OfficeData = {
   me: {
     email: string
     company: string
   }
+  profile: OfficeProfileData | null
   agents: AgentData[]
   messages: MessageData[]
   conversations: ConversationData[]

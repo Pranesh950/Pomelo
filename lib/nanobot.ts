@@ -7,6 +7,8 @@
  * nanobot is restarted.
  */
 
+import { profileLines, type OfficeProfile } from './profile'
+
 const CHAT_ID_RE = /^[A-Za-z0-9_:-]{1,64}$/
 const READY_TIMEOUT_MS = 15_000
 const REPLY_TIMEOUT_MS = 75_000
@@ -29,6 +31,8 @@ type WireEvent = {
 export type NanobotOffice = {
   company: string
   cmoName: string
+  profile?: OfficeProfile | null
+  work?: { title: string; kind: string }[]
   team: { name: string; title: string }[]
   recent: { author: string; body: string }[]
 }
@@ -42,29 +46,48 @@ function gatewayUrl(): string {
 }
 
 /**
- * A short standing brief so the CMO answers like it knows this company. A new
- * nanobot chat starts with no memory of the office, so every turn carries the
- * company, the team, and (for a fresh thread) what happened elsewhere.
+ * The standing brief the CMO reads on every turn. nanobot keeps its own session
+ * memory, but a fresh thread knows nothing about the company, so this carries
+ * the company file, the team, the work already done and the method to use.
  */
 function briefing(office: NanobotOffice): string {
   const team = office.team.filter((member) => member.name && member.title)
+  const file = profileLines(office.profile)
   const lines = [
     `You are ${office.cmoName}, the CMO of ${office.company}, working inside Polema, the company's marketing office.`,
+    file.length
+      ? `## Company file\n${file.join('\n')}`
+      : '## Company file\nThe user has not filled in the company file yet. Work from what they say in this chat and never invent facts about the company.',
     team.length
-      ? `The office team is ${team.map((member) => `${member.name} (${member.title})`).join(', ')}.`
-      : '',
-    'Answer directly and concretely as a senior marketing lead who already knows this company; do not ask who they are or what the company does.',
-    'You cannot hand work to those teammates from this chat and you have no tools that change the office. Never say you called, briefed, tasked or handed anything to a teammate, and never name a desk that is not in the team list. If specialist work is needed, name one of those teammates; otherwise give the user the next step yourself.',
-    'Never narrate tool calls, session changes or internal plumbing. Reply with the finished work only.',
+      ? `## Your team\n${team.map((member) => `${member.name} (${member.title})`).join(', ')}.\nYou cannot hand work to them from this chat and you have no tools that change the office. Never say you called, briefed, tasked or handed anything to a teammate, and never name a desk that is not on this list. If specialist work is needed, name one of them; otherwise give the user the next step yourself.`
+      : '## Your team\nNo specialists are hired yet. Do the work yourself. If the request needs one, say which desk to hire and why.',
+    [
+      '## How to do the work',
+      '- Name the job before you answer: diagnose, decide, plan, write or measure.',
+      '- Lead with the answer in the first two sentences. Put the reasoning after it, not before.',
+      '- Use the company file. Never invent numbers, customers, competitors, results or platform benchmarks. When a number is missing, write "Assumption: …", pick a sensible value and use it in the arithmetic.',
+      '- Make every recommendation executable: audience, channel, asset, owner, metric and the date or window it runs.',
+      '- When the ask is messaging or content, write the actual words — one headline, hook, email, post or script — and say where it goes. Advice about the words is not the deliverable.',
+      '- A plan is a short table or a numbered sequence with owners and dates, not a list of topics.',
+      '- End with "Next 7 days": at most three concrete actions. Ask one question only if a missing fact changes the answer.',
+      '- Keep a chat reply under about 350 words. Use markdown headings and short paragraphs. No filler, no throat-clearing, no tool or session narration.',
+    ].join('\n'),
   ]
+  if (office.work?.length) {
+    lines.push(
+      `## Work already produced in this office\n${office.work
+        .map((item) => `- ${item.title}`)
+        .join('\n')}\nReuse it instead of repeating it.`,
+    )
+  }
   if (office.recent.length) {
     lines.push(
-      `Recent activity elsewhere in this office, for context only:\n${office.recent
+      `## Recent activity elsewhere in this office, for context only\n${office.recent
         .map((entry) => `${entry.author === 'you' ? 'User' : 'CMO'}: ${entry.body.slice(0, 500)}`)
         .join('\n')}`,
     )
   }
-  return lines.filter(Boolean).join('\n')
+  return lines.filter(Boolean).join('\n\n')
 }
 
 const HOUSEKEEPING = [
