@@ -5164,6 +5164,7 @@ body {
 .home__stage-office {
   display: flex;
   flex-direction: column;
+  align-self: start;
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -5175,7 +5176,6 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  margin-block: auto;
 }
 
 .home__stage-office figcaption {
