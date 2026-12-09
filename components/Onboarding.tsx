@@ -266,9 +266,9 @@ export function Onboarding({ mode, initial, company, onClose, onSaved }: Props) 
   function pick(key: keyof OfficeProfile, value: string) {
     setDraft((current) => ({ ...current, [key]: value }))
     setError('')
-    if (step < STEPS.length - 1) {
+    if (step < STEPS.length) {
       if (timer.current) window.clearTimeout(timer.current)
-      timer.current = window.setTimeout(() => setStep((current) => Math.min(current + 1, STEPS.length - 1)), 180)
+      timer.current = window.setTimeout(() => setStep((current) => Math.min(current + 1, STEPS.length)), 180)
     }
   }
 
@@ -295,7 +295,7 @@ export function Onboarding({ mode, initial, company, onClose, onSaved }: Props) 
     }
   }
 
-  const last = step === STEPS.length - 1
+  const last = step === STEPS.length
   const ready = draft.sells.length > 2 && draft.audience.length > 2 && draft.goal.length > 2
 
   return (
