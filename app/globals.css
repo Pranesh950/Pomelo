@@ -4659,6 +4659,15 @@ body {
   width: 280px;
 }
 
+/* Long chat lists used to shrink and draw over the media library. */
+.hq__chat-side > * {
+  flex: none;
+}
+
+.hq__chatview .hq__msg--live {
+  width: min(440px, 100%);
+}
+
 .hq__chat-mini-canvas {
   aspect-ratio: 27 / 13;
 }
@@ -4674,7 +4683,7 @@ body {
 }
 
 .hq__chat-main .hq__chatview-thread {
-  padding: 30px 28px 16px;
+  padding: 30px 28px 28px;
 }
 
 .hq__chat-main .hq__chatview-foot {
