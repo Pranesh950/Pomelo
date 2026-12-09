@@ -191,6 +191,20 @@ export default async function Home() {
           </div>
         </section>
 
+        <section className="home__traction" aria-label="Clients">
+          <p className="home__eyebrow">Already running</p>
+          <div className="home__traction-row">
+            <div>
+              <b>2</b>
+              <span>clients on Polema</span>
+            </div>
+            <div>
+              <b>$5k+</b>
+              <span>MRR each, every month</span>
+            </div>
+          </div>
+        </section>
+
         <section className="home__networks" id="networks">
           <div className="home__section-head">
             <p className="home__eyebrow">Built-in ad networks</p>

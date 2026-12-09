@@ -5170,6 +5170,45 @@ body {
   font-size: 10.5px;
 }
 
+.home__traction {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px clamp(28px, 5vw, 64px);
+  padding: clamp(28px, 4vw, 44px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.home__traction .home__eyebrow {
+  margin: 0;
+}
+
+.home__traction-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px clamp(28px, 5vw, 64px);
+}
+
+.home__traction-row div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.home__traction-row b {
+  font-family: var(--body);
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.home__traction-row span {
+  color: var(--ink-soft);
+  font-size: 13.5px;
+}
+
 .home__networks,
 .home__how,
 .home__desks {
