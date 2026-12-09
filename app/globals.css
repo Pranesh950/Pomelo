@@ -7002,6 +7002,8 @@ body {
 }
 
 .hq__chat-main .hq__chatview-head {
+  padding-left: max(24px, calc((100% - 720px) / 2 + 24px));
+  padding-right: max(24px, calc((100% - 720px) / 2 + 24px));
   background: var(--paper);
   border-bottom: 1px solid var(--line);
   backdrop-filter: none;
@@ -7029,6 +7031,10 @@ body {
 @media (max-width: 720px) {
   .chat__col {
     padding: 0 16px;
+  }
+
+  .hq__chat-main .hq__chatview-head {
+    padding: 10px 16px;
   }
 
   .chat__scroll {
