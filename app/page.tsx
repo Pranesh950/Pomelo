@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { redirect } from 'next/navigation'
 import { AgentSprite } from '@/components/AgentSprite'
 import { PixelOffice } from '@/components/PixelOffice'
 import { currentUser } from '@/lib/auth'
@@ -62,7 +63,9 @@ function NetworkIcon({ name }: { name: string }) {
 
 export default async function Home() {
   const me = await currentUser()
-  const primary = me ? '/office' : '/signup'
+  // The product is the chat. Signed-in visitors skip the pitch.
+  if (me) redirect('/office')
+  const primary = '/signup'
 
   return (
     <div className="home">
@@ -80,13 +83,11 @@ export default async function Home() {
           <a href="#networks">Networks</a>
           <a href="#desks">Desks</a>
         </nav>
-        {!me && (
-          <div className="home__nav-actions">
-            <Link className="home__quiet" href="/login">
-              Log in
-            </Link>
-          </div>
-        )}
+        <div className="home__nav-actions">
+          <Link className="home__quiet" href="/login">
+            Log in
+          </Link>
+        </div>
       </header>
 
       <main>
