@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Polema — your marketing department',
+  title: 'Polema — marketing that ships from one chat',
   description:
-    'A pixel-art office staffed by marketing specialists. Start with a CMO, hire the desks you need, brief them from one thread, and cut your first clip in the studio.',
+    'A CMO who plans and ships the work, nine specialist desks, and built-in creator networks: podcasts, Reels, YouTube, LinkedIn and newsletters. Ultra-low CPMs, great conversion.',
 }
 
 export const viewport: Viewport = {

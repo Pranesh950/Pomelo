@@ -130,25 +130,30 @@ function CharThumb({ sheet, size = 18 }: { sheet: number | null; size?: number }
 /** The receipt under a CMO reply: what actually ran, in order. */
 function Trace({ meta, name }: { meta: ReplyMeta; name: string }) {
   return (
-    <div className="trace" aria-label={`How ${name} answered`}>
-      <div className="trace__head">
+    <details className="trace" aria-label={`How ${name} answered`}>
+      <summary className="trace__head">
         <span className={meta.usedAi ? 'trace__badge trace__badge--live' : 'trace__badge'} aria-hidden="true" />
         <b>{meta.usedAi ? 'Model run' : 'House reply'}</b>
         {meta.ms !== null && <span className="trace__ms">{(meta.ms / 1000).toFixed(1)} s</span>}
+        <span className="trace__count">
+          {meta.trail.length} steps <i aria-hidden="true">⌄</i>
+        </span>
+      </summary>
+      <div className="trace__body">
+        <ol className="trace__steps">
+          {meta.trail.map((step, index) => (
+            <li key={`${step.key}-${index}`} className={step.key === 'handoff' ? 'trace__step trace__step--hand' : 'trace__step'}>
+              <span className="trace__mark" aria-hidden="true" />
+              <span className="trace__body-text">
+                <b>{step.label}</b>
+                {step.detail && <small>{step.detail}</small>}
+              </span>
+            </li>
+          ))}
+        </ol>
+        {meta.note && <p className="trace__note">Why the fallback: {meta.note}</p>}
       </div>
-      <ol className="trace__steps">
-        {meta.trail.map((step, index) => (
-          <li key={`${step.key}-${index}`} className={step.key === 'handoff' ? 'trace__step trace__step--hand' : 'trace__step'}>
-            <span className="trace__mark" aria-hidden="true" />
-            <span className="trace__body">
-              <b>{step.label}</b>
-              {step.detail && <small>{step.detail}</small>}
-            </span>
-          </li>
-        ))}
-      </ol>
-      {meta.note && <p className="trace__note">Why the fallback: {meta.note}</p>}
-    </div>
+    </details>
   )
 }
 
@@ -177,7 +182,8 @@ export function Office({ data }: { data: OfficeData }) {
   const [toolsCheck, setToolsCheck] = useState<{ ok: boolean; called: boolean; ms: number | null; tried: AiCheck['tried'] } | null>(null)
   const [checking, setChecking] = useState(false)
   const [panel, setPanel] = useState<Panel>(null)
-  const [view, setView] = useState<View>('office')
+  // Chat is the product. The floor is one click away, not the front door.
+  const [view, setView] = useState<View>('chat')
   const [meta, setMeta] = useState<Record<string, ReplyMeta>>({})
   const [profileId, setProfileId] = useState<string | null>(null)
   const [preview, setPreview] = useState<string | null>(null)
@@ -185,6 +191,7 @@ export function Office({ data }: { data: OfficeData }) {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState<string | null>(null)
   const [elapsed, setElapsed] = useState(0)
+  const [copied, setCopied] = useState<string | null>(null)
   const [delegate, setDelegate] = useState<{ agentId: string; nonce: number } | null>(null)
   const threadRef = useRef<HTMLDivElement | null>(null)
 
@@ -666,6 +673,16 @@ export function Office({ data }: { data: OfficeData }) {
     }
   }
 
+  async function copyReply(id: string, body: string) {
+    try {
+      await navigator.clipboard.writeText(body)
+      setCopied(id)
+      window.setTimeout(() => setCopied((current) => (current === id ? null : current)), 1600)
+    } catch {
+      setError('This browser would not let the reply be copied.')
+    }
+  }
+
   async function signOut() {
     await call({ type: 'logout' })
     router.push('/')
@@ -816,7 +833,9 @@ export function Office({ data }: { data: OfficeData }) {
 
                 <div className="hq__chat-mini">
                   <div className="hq__chat-mini-head">
-                    <span>Pixel Office</span>
+                    <span>
+                      <i className="hq__live-dot" aria-hidden="true" /> The office
+                    </span>
                     <button onClick={() => showView('office')}>Expand</button>
                   </div>
                   <button
@@ -949,7 +968,12 @@ export function Office({ data }: { data: OfficeData }) {
                       ) : (
                         <div key={message.id} className="hq__turn">
                           <div className="hq__msg hq__msg--cmo">
-                            <span className="hq__who">{cmo.name}</span>
+                            <div className="hq__msg-head">
+                              <span className="hq__who">{cmo.name}</span>
+                              <button className="hq__copy" onClick={() => void copyReply(message.id, message.body)}>
+                                {copied === message.id ? 'Copied' : 'Copy'}
+                              </button>
+                            </div>
                             <Rich text={message.body} />
                           </div>
                           {meta[message.id] && <Trace meta={meta[message.id]} name={cmo.name} />}
@@ -962,15 +986,16 @@ export function Office({ data }: { data: OfficeData }) {
                         <div className="hq__msg hq__msg--cmo hq__msg--live">
                           <span className="hq__who">{cmo.name}</span>
                           <Thinking
-                            label="Thinking"
+                            label="Working on it"
                             steps={[
-                              'reading the thread',
-                              'checking the office',
-                              'writing the reply',
+                              'Reading your brief',
+                              'Searching the office',
+                              'Thinking through it',
+                              'Writing the reply',
                             ]}
                           />
                           <p className="hq__live-note">
-                            {elapsed >= 45 ? 'Nanobot is slow, a backup model is on it' : 'Working'}
+                            {elapsed >= 45 ? 'Still going — a backup model is on it' : 'Working'}
                             {elapsed > 0 ? ` · ${elapsed}s` : '…'}
                           </p>
                         </div>
