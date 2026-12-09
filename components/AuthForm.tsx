@@ -50,15 +50,17 @@ export function AuthForm({ mode }: { mode: Mode }) {
 
   return (
     <form className="auth__card panel" onSubmit={submit}>
-      <p className="eyebrow">{isSignup ? 'New office' : 'Back to work'}</p>
-      <h1>{isSignup ? 'Sign up for a pixel dept.' : 'Log in to your office'}</h1>
+      <p className="eyebrow">{isSignup ? 'New account' : 'Welcome back'}</p>
+      <h1>{isSignup ? 'Create your account' : 'Log in'}</h1>
       <p className="muted">
-        {isSignup
-          ? 'Your CMO is waiting on the first floor. One desk is included.'
-          : 'Your agents have been sitting at their desks.'}
+        {isSignup ? 'Four quick picks and your CMO starts.' : 'Back to your office and your threads.'}
       </p>
 
-      {error && <p className="form-error">{error}</p>}
+      {error && (
+        <p className="form-error" role="alert">
+          {error}
+        </p>
+      )}
 
       {isSignup && (
         <label className="field">
@@ -67,9 +69,11 @@ export function AuthForm({ mode }: { mode: Mode }) {
             name="company"
             value={company}
             onChange={(event) => setCompany(event.target.value)}
-            placeholder="Your company"
+            placeholder="Acme"
             autoComplete="organization"
+            autoFocus
             maxLength={60}
+            required
           />
         </label>
       )}
@@ -83,6 +87,8 @@ export function AuthForm({ mode }: { mode: Mode }) {
           onChange={(event) => setEmail(event.target.value)}
           placeholder="you@company.com"
           autoComplete="email"
+          inputMode="email"
+          autoFocus={!isSignup}
           required
         />
       </label>
@@ -99,10 +105,11 @@ export function AuthForm({ mode }: { mode: Mode }) {
           minLength={8}
           required
         />
+        {isSignup && <small className="field__hint">8 characters or more.</small>}
       </label>
 
-      <button className="btn btn--full" type="submit" disabled={busy}>
-        {busy ? 'Opening…' : isSignup ? 'Open my office' : 'Log in'}
+      <button className="btn btn--full" type="submit" disabled={busy} aria-busy={busy}>
+        {busy ? 'Opening…' : isSignup ? 'Create account' : 'Log in'}
       </button>
 
       <p className="auth__foot">
