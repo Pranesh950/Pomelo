@@ -346,6 +346,9 @@ export async function POST(request: Request) {
           const workRows = await sql`
             select title from documents where user_id = ${me.id} order by created_at desc limit 8
           `
+          const mediaRows = await sql`
+            select name from media where user_id = ${me.id} and complete = true order by created_at desc limit 6
+          `
           const nanobot = await nanobotChat({
             chatId: nanobotChatId,
             message,
@@ -355,6 +358,7 @@ export async function POST(request: Request) {
               cmoName: String(agent.name),
               profile,
               work: workRows.map((row) => ({ title: String(row.title), kind: 'doc' })),
+              media: mediaRows.map((row) => String(row.name)),
               team: rosterRows
                 .filter((row) => String(row.role) !== 'cmo')
                 .map((row) => ({

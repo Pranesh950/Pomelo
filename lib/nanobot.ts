@@ -33,6 +33,7 @@ export type NanobotOffice = {
   cmoName: string
   profile?: OfficeProfile | null
   work?: { title: string; kind: string }[]
+  media?: string[]
   team: { name: string; title: string }[]
   recent: { author: string; body: string }[]
 }
@@ -79,6 +80,11 @@ function briefing(office: NanobotOffice): string {
       `## Work already produced in this office\n${office.work
         .map((item) => `- ${item.title}`)
         .join('\n')}\nReuse it instead of repeating it.`,
+    )
+  }
+  if (office.media?.length) {
+    lines.push(
+      `## Clips in the studio\n${office.media.map((name) => `- ${name}`).join('\n')}\nYou cannot watch them; plan around their names and lengths, not their content.`,
     )
   }
   if (office.recent.length) {
