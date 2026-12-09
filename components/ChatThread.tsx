@@ -1,17 +1,8 @@
 'use client'
 
-import { useEffect, useMemo, useRef, type ReactNode } from 'react'
-import {
-  ActionBarPrimitive,
-  AssistantRuntimeProvider,
-  ComposerPrimitive,
-  MessagePrimitive,
-  ThreadPrimitive,
-  useAuiState,
-  useExternalStoreRuntime,
-  type AppendMessage,
-  type ThreadMessageLike,
-} from '@assistant-ui/react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { AgentSprite } from '@/components/AgentSprite'
+import { ChatActions } from '@/components/ChatActions'
 import { Rich } from '@/components/Rich'
 import { Thinking } from '@/components/Thinking'
 
@@ -19,181 +10,303 @@ export type ChatThreadMessage = { id: string; author: 'you' | 'agent'; body: str
 
 type Props = {
   name: string
+  role?: string
   messages: ChatThreadMessage[]
   busy: boolean
-  elapsed: number
   research: boolean
+  starters?: string[]
+  failedIds?: string[]
+  error?: string | null
   emptyAction?: ReactNode
   beforeComposer?: ReactNode
   documentNode?: ReactNode
   renderTrace?: (id: string) => ReactNode
   onSend: (text: string) => void | Promise<void>
+  onStop?: () => void
+  onRetry?: (text: string) => void
 }
 
-/** Plain text part, rendered with the office's own formatter. */
-function TextPart({ text }: { text: string }) {
-  return <Rich text={text} />
-}
+type Group = { author: 'you' | 'agent'; items: ChatThreadMessage[] }
 
-function UserRow() {
-  return (
-    <MessagePrimitive.Root className="hq__msg hq__msg--you">
-      <span className="hq__who">You</span>
-      <MessagePrimitive.Parts components={{ Text: TextPart }} />
-    </MessagePrimitive.Root>
-  )
-}
-
-function AssistantRow({
-  id,
-  name,
-  renderTrace,
-}: {
-  id: string
-  name: string
-  renderTrace?: (id: string) => ReactNode
-}) {
-  // While a run is live the runtime holds an empty assistant message.
-  // The working card below the list stands in for it.
-  const hasText = useAuiState((state) => {
-    const content =
-      (state.message as { content?: readonly { type?: string; text?: string }[] }).content ?? []
-    return content.some((part) => (part.type === 'text' ? Boolean(part.text?.trim()) : true))
-  })
-  const running = useAuiState((state) => state.thread.isRunning)
-  if (!hasText && running) return null
-
-  return (
-    <MessagePrimitive.Root className="hq__turn">
-      <div className="hq__msg hq__msg--cmo">
-        <div className="hq__msg-head">
-          <span className="hq__who">{name}</span>
-          <ActionBarPrimitive.Copy className="hq__copy">
-            <MessagePrimitive.If copied={false}>Copy</MessagePrimitive.If>
-            <MessagePrimitive.If copied={true}>Copied</MessagePrimitive.If>
-          </ActionBarPrimitive.Copy>
-        </div>
-        <MessagePrimitive.Parts components={{ Text: TextPart }} />
-      </div>
-      {renderTrace?.(id)}
-    </MessagePrimitive.Root>
-  )
+function groupMessages(messages: ChatThreadMessage[]): Group[] {
+  const groups: Group[] = []
+  for (const message of messages) {
+    const last = groups[groups.length - 1]
+    if (last && last.author === message.author) last.items.push(message)
+    else groups.push({ author: message.author, items: [message] })
+  }
+  return groups
 }
 
 export function ChatThread({
   name,
+  role = 'CMO',
   messages,
   busy,
-  elapsed,
   research,
+  starters = [],
+  failedIds = [],
+  error,
   emptyAction,
   beforeComposer,
   documentNode,
   renderTrace,
   onSend,
+  onStop,
+  onRetry,
 }: Props) {
-  const converted = useMemo<ThreadMessageLike[]>(
-    () =>
-      messages.slice(-60).map((message) => ({
-        id: message.id,
-        role: message.author === 'you' ? 'user' : 'assistant',
-        content: [{ type: 'text', text: message.body }],
-      })),
-    [messages],
-  )
+  const scroll = useRef<HTMLDivElement | null>(null)
+  const stick = useRef(true)
+  const area = useRef<HTMLTextAreaElement | null>(null)
+  const wasBusy = useRef(busy)
+  const [jump, setJump] = useState(false)
+  const [draft, setDraft] = useState('')
+  const [note, setNote] = useState('')
 
-  // Keep the newest message in view when a reply lands. The library's own
-  // follow misses the swap from the working card to the finished reply.
-  const rootRef = useRef<HTMLDivElement | null>(null)
+  const groups = useMemo(() => groupMessages(messages), [messages])
+  const lastPrompt = useMemo(() => {
+    for (let i = messages.length - 1; i >= 0; i -= 1) {
+      if (messages[i].author === 'you') return messages[i].body
+    }
+    return null
+  }, [messages])
+
+  const steps = research
+    ? ['Reading your brief', 'Searching the web', 'Reading the pages', 'Writing the reply']
+    : ['Reading your brief', 'Searching the office', 'Thinking through it', 'Writing the reply']
+
   useEffect(() => {
-    const node = rootRef.current?.querySelector<HTMLElement>('.hq__chatview-thread')
-    if (!node) return
+    if (busy && !wasBusy.current) setNote('Generating an answer')
+    if (!busy && wasBusy.current) setNote('Answer ready')
+    wasBusy.current = busy
+  }, [busy])
+
+  // Open at the newest turn.
+  useEffect(() => {
+    const element = scroll.current
+    if (!element) return
+    element.scrollTop = element.scrollHeight
     const frame = requestAnimationFrame(() => {
-      node.scrollTop = node.scrollHeight
+      element.scrollTop = element.scrollHeight
     })
     return () => cancelAnimationFrame(frame)
-  }, [converted.length, busy])
+  }, [])
 
-  const runtime = useExternalStoreRuntime({
-    messages: converted,
-    convertMessage: (message) => message,
-    isRunning: busy,
-    onNew: async (message: AppendMessage) => {
-      const text = message.content
-        .filter((part): part is Extract<typeof part, { type: 'text' }> => part.type === 'text')
-        .map((part) => part.text)
-        .join('\n')
-        .trim()
-      if (text) await onSend(text)
-    },
-  })
+  // Keep the newest turn in view only while the reader is at the bottom.
+  useEffect(() => {
+    const element = scroll.current
+    if (!element) return
+    if (stick.current) {
+      element.scrollTop = element.scrollHeight
+      setJump(false)
+    } else if (messages.length > 0) {
+      setJump(true)
+    }
+  }, [messages, busy])
+
+  useEffect(() => {
+    const element = area.current
+    if (!element) return
+    element.style.height = 'auto'
+    element.style.height = `${Math.min(element.scrollHeight, 160)}px`
+  }, [draft])
+
+  // A keyboard that opens shrinks the window. Stay pinned if the reader was at the bottom.
+  useEffect(() => {
+    const onResize = () => {
+      const element = scroll.current
+      if (element && stick.current) element.scrollTop = element.scrollHeight
+    }
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
+  function onScroll() {
+    const element = scroll.current
+    if (!element) return
+    const nearBottom = element.scrollHeight - element.scrollTop - element.clientHeight < 80
+    stick.current = nearBottom
+    if (nearBottom) setJump(false)
+  }
+
+  function jumpToLatest() {
+    const element = scroll.current
+    if (!element) return
+    stick.current = true
+    element.scrollTop = element.scrollHeight
+    setJump(false)
+  }
+
+  function submit() {
+    const value = draft.trim()
+    if (!value || busy) return
+    setDraft('')
+    void onSend(value)
+  }
+
+  function retry(text: string) {
+    if (busy || !onRetry) return
+    onRetry(text)
+  }
 
   return (
-    <AssistantRuntimeProvider runtime={runtime}>
-      <div className="hq__chat-root" ref={rootRef}>
-      <ThreadPrimitive.Root className="hq__chat-root-inner">
-        <ThreadPrimitive.Viewport className="hq__chatview-thread">
-          <div className="hq__chatview-col hq__chat-col">
-            <ThreadPrimitive.Empty>
-              <div className="hq__chat-empty">
-                <span className="hq__chat-empty-mark" aria-hidden="true">
-                  ✦
-                </span>
-                <h2>What are we launching?</h2>
-                {emptyAction}
-              </div>
-            </ThreadPrimitive.Empty>
-
-            <ThreadPrimitive.Messages>
-              {({ message }) =>
-                message.role === 'user' ? (
-                  <UserRow />
-                ) : (
-                  <AssistantRow id={message.id} name={name} renderTrace={renderTrace} />
-                )
-              }
-            </ThreadPrimitive.Messages>
-
-            {busy && (
-              <div className="hq__turn">
-                <div className="hq__msg hq__msg--cmo hq__msg--live">
-                  <span className="hq__who">{name}</span>
-                  <Thinking
-                    label="Working on it"
-                    steps={
-                      research
-                        ? ['Reading your brief', 'Searching the web', 'Reading the pages', 'Writing the reply']
-                        : ['Reading your brief', 'Searching the office', 'Thinking through it', 'Writing the reply']
-                    }
-                  />
-                  <p className="hq__live-note">
-                    {elapsed >= 45 ? 'Still going — a backup model is on it' : 'Working'}
-                    {elapsed > 0 ? ` · ${elapsed}s` : '…'}
-                  </p>
+    <div className="chat">
+      <div className="chat__scroll" ref={scroll} onScroll={onScroll}>
+        <div className="chat__col">
+          {messages.length === 0 && !busy ? (
+            <div className="chat__empty">
+              <p className="chat__empty-line">Ask about your ads, posts or the plan.</p>
+              {starters.length > 0 && (
+                <div className="chat__starters">
+                  {starters.map((starter) => (
+                    <button
+                      key={starter}
+                      type="button"
+                      className="chat__starter"
+                      onClick={() => void onSend(starter)}
+                    >
+                      {starter}
+                    </button>
+                  ))}
                 </div>
+              )}
+              {emptyAction && <div className="chat__empty-action">{emptyAction}</div>}
+            </div>
+          ) : null}
+
+          {groups.map((group, groupIndex) => {
+            const prompt = (() => {
+              for (let i = groupIndex - 1; i >= 0; i -= 1) {
+                if (groups[i].author === 'you') return groups[i].items[groups[i].items.length - 1].body
+              }
+              return null
+            })()
+
+            return (
+              <div key={group.items[0].id} className={`chat__group chat__group--${group.author}`}>
+                {group.author === 'agent' && (
+                  <div className="chat__meta">
+                    <AgentSprite roleSlug="cmo" name={name} size={2} />
+                    <span className="chat__name">{name}</span>
+                    <span className="chat__role">{role}</span>
+                  </div>
+                )}
+
+                {group.items.map((message) =>
+                  group.author === 'you' ? (
+                    <div key={message.id} className="chat__mine">
+                      <div className={failedIds.includes(message.id) ? 'chat__bubble chat__bubble--failed' : 'chat__bubble'}>
+                        {message.body}
+                      </div>
+                      {failedIds.includes(message.id) && (
+                        <div className="chat__failed">
+                          <span>Not sent.</span>
+                          {onRetry && (
+                            <button type="button" onClick={() => retry(message.body)}>
+                              Retry
+                            </button>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <div key={message.id} className="chat__answer">
+                      <div className="chat__text">
+                        <Rich text={message.body} />
+                      </div>
+                      <ChatActions
+                        text={message.body}
+                        onRetry={onRetry ? () => prompt && retry(prompt) : undefined}
+                      />
+                      {renderTrace?.(message.id)}
+                    </div>
+                  ),
+                )}
               </div>
-            )}
+            )
+          })}
 
-            {documentNode}
-          </div>
-        </ThreadPrimitive.Viewport>
+          {busy && (
+            <div className="chat__group chat__group--agent">
+              <div className="chat__meta">
+                <AgentSprite roleSlug="cmo" name={name} size={2} />
+                <span className="chat__name">{name}</span>
+                <span className="chat__role">{role}</span>
+              </div>
+              <Thinking steps={steps} />
+            </div>
+          )}
 
-        <footer className="hq__chatview-foot">
-          <div className="hq__chatview-col hq__chat-col">
-            {beforeComposer}
-            <ComposerPrimitive.Root className="hq__compose hq__chat-compose">
-              <ComposerPrimitive.Input
-                className="hq__input"
-                placeholder={`Ask ${name} what to do next…`}
-                aria-label="Message your CMO"
-                rows={1}
-              />
-              <ComposerPrimitive.Send className="hq__send">Send</ComposerPrimitive.Send>
-            </ComposerPrimitive.Root>
-          </div>
-        </footer>
-      </ThreadPrimitive.Root>
+          {error && (
+            <div className="chat__error" role="alert">
+              <span>{error}</span>
+              {lastPrompt && onRetry && (
+                <button type="button" onClick={() => retry(lastPrompt)}>
+                  Retry
+                </button>
+              )}
+            </div>
+          )}
+
+          {documentNode}
+        </div>
       </div>
-    </AssistantRuntimeProvider>
+
+      {jump && (
+        <button type="button" className="chat__jump" onClick={jumpToLatest}>
+          Jump to latest
+        </button>
+      )}
+
+      <p className="sr-only" role="status" aria-live="polite">
+        {note}
+      </p>
+
+      <footer className="chat__foot">
+        <div className="chat__col">
+          {beforeComposer}
+          <form
+            className="chat__composer"
+            onSubmit={(event) => {
+              event.preventDefault()
+              submit()
+            }}
+          >
+            <label className="sr-only" htmlFor="chat-input">
+              Message {name}
+            </label>
+            <textarea
+              id="chat-input"
+              ref={area}
+              className="chat__input"
+              rows={1}
+              value={draft}
+              placeholder={`Ask ${name} about your ads, posts or the plan`}
+              onChange={(event) => setDraft(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+                  event.preventDefault()
+                  submit()
+                }
+              }}
+            />
+            {busy ? (
+              <button
+                type="button"
+                className="chat__send chat__send--stop"
+                onClick={onStop}
+                aria-label="Stop the answer"
+              >
+                Stop
+              </button>
+            ) : (
+              <button type="submit" className="chat__send" disabled={!draft.trim()}>
+                Send
+              </button>
+            )}
+          </form>
+        </div>
+      </footer>
+    </div>
   )
 }

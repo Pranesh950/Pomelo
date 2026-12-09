@@ -1,106 +1,108 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { AgentSprite } from '@/components/AgentSprite'
+import { ChatActions } from '@/components/ChatActions'
+import { Rich } from '@/components/Rich'
+import { Thinking } from '@/components/Thinking'
 
 const REPLY =
   'Fix the onboarding. Show the first win in five minutes, then send the day-two email that asks them back.'
 const STEPS = ['Reading your brief', 'Checking the office', 'Writing the reply']
 
 /**
- * The hero chat. Vera's reply types once, when the chat is on screen. The steps
- * tick in after her. Motion stops when the chat leaves the screen.
+ * The hero chat, built from the same pieces as the office chat: one column,
+ * a named wait, then the answer. The composer is a link into sign up.
  */
 export function VeraChat() {
-  const box = useRef<HTMLDivElement | null>(null)
-  const [typed, setTyped] = useState(REPLY.length)
-  const [steps, setSteps] = useState(STEPS.length)
-  const [live, setLive] = useState(false)
-  const [here, setHere] = useState(true)
+  const scroll = useRef<HTMLDivElement | null>(null)
+  const [phase, setPhase] = useState<'wait' | 'type' | 'done'>('done')
+  const [shown, setShown] = useState(REPLY.length)
+  const [run, setRun] = useState(0)
 
-  // The reply ships complete in the HTML. On a motion-friendly screen it rewinds
-  // before the first paint, then types in view.
+  // The answer ships complete. On a motion-friendly screen it rewinds before paint.
   useLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    setTyped(0)
-    setSteps(0)
-    setLive(true)
-  }, [])
+    setPhase('wait')
+    setShown(0)
+  }, [run])
 
   useEffect(() => {
-    const element = box.current
-    if (!element || !live) return
+    if (phase !== 'wait') return
+    const timer = window.setTimeout(() => setPhase('type'), 1400)
+    return () => window.clearTimeout(timer)
+  }, [phase, run])
 
-    let timer: number | undefined
-    let stepTimers: number[] = []
+  useEffect(() => {
+    if (phase !== 'type') return
     let index = 0
-    let running = false
-    let finished = false
-
-    const finish = () => {
-      window.clearInterval(timer)
-      running = false
-      finished = true
-      stepTimers = STEPS.map((_, i) =>
-        window.setTimeout(() => setSteps(i + 1), 140 + i * 240),
-      )
-    }
-
-    const step = () => {
+    const timer = window.setInterval(() => {
+      index += 1
       if (index >= REPLY.length) {
-        finish()
+        window.clearInterval(timer)
+        setShown(REPLY.length)
+        setPhase('done')
         return
       }
-      index += 1
-      setTyped(index)
-    }
+      setShown(index)
+    }, 20)
+    return () => window.clearInterval(timer)
+  }, [phase, run])
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setHere(entry.isIntersecting)
-        if (finished) return
-        if (entry.isIntersecting && !running) {
-          running = true
-          timer = window.setInterval(step, 22)
-        } else if (!entry.isIntersecting && running) {
-          running = false
-          window.clearInterval(timer)
-        }
-      },
-      { threshold: 0.25 },
-    )
+  useEffect(() => {
+    const element = scroll.current
+    if (element) element.scrollTop = element.scrollHeight
+  }, [shown, phase])
 
-    observer.observe(element)
-    return () => {
-      observer.disconnect()
-      window.clearInterval(timer)
-      stepTimers.forEach((id) => window.clearTimeout(id))
-    }
-  }, [live])
+  const text = shown >= REPLY.length ? REPLY : REPLY.slice(0, shown)
 
   return (
-    <div
-      className={here ? 'home__stage-chat' : 'home__stage-chat is-off'}
-      aria-label="A CMO reply"
-      ref={box}
-    >
-      <div className="home__stage-head">
-        <span>
-          <i className="home__live-dot" aria-hidden="true" /> Vera is working on your brief
-        </span>
+    <div className="chat chat--mock">
+      <div className="chat__scroll" ref={scroll}>
+        <div className="chat__col">
+          <div className="chat__group chat__group--you">
+            <div className="chat__bubble">Nobody signs up after the trial. What next?</div>
+          </div>
+
+          <div className="chat__group chat__group--agent">
+            <div className="chat__meta">
+              <AgentSprite roleSlug="cmo" name="Vera" size={2} />
+              <span className="chat__name">Vera</span>
+              <span className="chat__role">CMO</span>
+            </div>
+            {phase === 'wait' ? (
+              <Thinking steps={STEPS} />
+            ) : (
+              <div className="chat__answer">
+                <div className="chat__text">
+                  <Rich text={text} />
+                </div>
+                <ChatActions text={REPLY} onRetry={() => setRun((value) => value + 1)} />
+              </div>
+            )}
+          </div>
+        </div>
       </div>
-      <div className="home__bubble home__bubble--you">Nobody signs up after the trial. What next?</div>
-      <div className="home__bubble home__bubble--cmo" aria-label={REPLY}>
-        <span className="home__bubble-who">Vera · CMO</span>
-        <span aria-hidden="true">{typed >= REPLY.length ? REPLY : REPLY.slice(0, typed)}</span>
-      </div>
-      <ol className="home__mini-steps">
-        {STEPS.map((label, index) => (
-          <li key={label} className={index < steps ? (index === STEPS.length - 1 ? 'is-shown is-on' : 'is-shown is-done') : ''}>
-            <i>{index === STEPS.length - 1 ? '' : '\u2713'}</i>
-            {label}
-          </li>
-        ))}
-      </ol>
+
+      <footer className="chat__foot">
+        <div className="chat__col">
+          <Link
+            className="chat__composer chat__composer--link"
+            href="/signup"
+            aria-label="Sign up to ask Vera"
+          >
+            <span className="chat__placeholder">Ask Vera about your ads, posts or the plan</span>
+            <span className="chat__send" aria-hidden="true">
+              Send
+            </span>
+          </Link>
+        </div>
+      </footer>
+
+      <p className="sr-only" role="status" aria-live="polite">
+        {phase === 'done' ? 'Answer ready' : 'Vera is writing'}
+      </p>
     </div>
   )
 }

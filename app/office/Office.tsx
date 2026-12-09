@@ -78,15 +78,17 @@ function probeVideo(file: File): Promise<{ seconds: number | null; width: number
   })
 }
 
-async function call(payload: Record<string, unknown>): Promise<Result> {
+async function call(payload: Record<string, unknown>, signal?: AbortSignal): Promise<Result> {
   try {
     const response = await fetch('/api/action', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
+      signal,
     })
     return (await response.json()) as Result
   } catch {
+    if (signal?.aborted) return { ok: false, aborted: true, error: 'Stopped.' }
     return { ok: false, error: 'The office is not reachable right now.' }
   }
 }
@@ -180,6 +182,7 @@ export function Office({ data }: { data: OfficeData }) {
   const [clipPreview, setClipPreview] = useState<MediaData | null>(null)
   const [sideOpen, setSideOpen] = useState(false)
   const chatUploadRef = useRef<HTMLInputElement | null>(null)
+  const stopRef = useRef<AbortController | null>(null)
   const [uploading, setUploading] = useState<{ name: string; pct: number } | null>(null)
   const [dropping, setDropping] = useState(false)
   const [studioDoc, setStudioDoc] = useState<DocData | null>(null)
@@ -194,8 +197,9 @@ export function Office({ data }: { data: OfficeData }) {
   const [profileId, setProfileId] = useState<string | null>(null)
   const [preview, setPreview] = useState<string | null>(null)
   const [error, setError] = useState('')
+  const [chatError, setChatError] = useState('')
+  const [failed, setFailed] = useState<{ id: string; text: string } | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
-  const [elapsed, setElapsed] = useState(0)
   const [workMode, setWorkMode] = useState<WorkMode>('brief')
   const [delegate, setDelegate] = useState<{ agentId: string; nonce: number } | null>(null)
 
@@ -249,16 +253,6 @@ export function Office({ data }: { data: OfficeData }) {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
-
-  useEffect(() => {
-    if (busy !== 'chat') {
-      setElapsed(0)
-      return
-    }
-    const started = Date.now()
-    const timer = window.setInterval(() => setElapsed(Math.floor((Date.now() - started) / 1000)), 1000)
-    return () => window.clearInterval(timer)
-  }, [busy])
 
   useEffect(() => {
     if (!cmo) return
@@ -328,6 +322,8 @@ export function Office({ data }: { data: OfficeData }) {
   async function send(raw: string) {
     const value = raw.trim()
     if (!cmo || !value || busy) return
+    setChatError('')
+    setFailed(null)
 
     let conversationId = activeConversationId
     if (!conversationId) {
@@ -346,6 +342,7 @@ export function Office({ data }: { data: OfficeData }) {
 
     setBusy('chat')
     setError('')
+    setChatError('')
     setWorkMode(RESEARCH_RE.test(value) ? 'research' : 'brief')
     setPanel(null)
     setView('chat')
@@ -359,12 +356,18 @@ export function Office({ data }: { data: OfficeData }) {
     }
     setMessages((prev) => [...prev, optimistic])
 
-    const result = await call({ type: 'chat', agentId: cmo.id, conversationId, message: value })
+    const controller = new AbortController()
+    stopRef.current = controller
+    const result = await call(
+      { type: 'chat', agentId: cmo.id, conversationId, message: value },
+      controller.signal,
+    )
+    stopRef.current = null
     setBusy(null)
 
     if (!result.ok) {
-      setMessages((prev) => prev.filter((message) => message.id !== optimistic.id))
-      setError(result.error ?? 'That message did not send.')
+      // The message stays in the thread, dimmed, with Retry beside it.
+      setFailed({ id: optimistic.id, text: value })
       return
     }
 
@@ -420,6 +423,20 @@ export function Office({ data }: { data: OfficeData }) {
       }
       setDelegate({ agentId: handoff.agentId, nonce: Date.now() })
     }
+  }
+
+  function stopChat() {
+    stopRef.current?.abort()
+  }
+
+  function retryChat(text: string) {
+    if (busy) return
+    setChatError('')
+    if (failed) {
+      setMessages((prev) => prev.filter((message) => message.id !== failed.id))
+      setFailed(null)
+    }
+    void send(text)
   }
 
   async function hire(slug: string) {
@@ -884,11 +901,21 @@ export function Office({ data }: { data: OfficeData }) {
 
                 <ChatThread
                   name={cmo.name}
+                  role="CMO"
                   messages={cmoMessages}
                   busy={busy === 'chat'}
-                  elapsed={elapsed}
                   research={workMode === 'research'}
+                  starters={[
+                    'Plan my next 30 days',
+                    'Write the launch post',
+                    'Pick my best channel',
+                    'Review last week',
+                  ]}
+                  error={chatError || null}
+                  failedIds={failed ? [failed.id] : []}
                   onSend={send}
+                  onStop={stopChat}
+                  onRetry={retryChat}
                   renderTrace={(id) => (meta[id] ? <Trace meta={meta[id]} name={cmo.name} /> : null)}
                   emptyAction={
                     !company?.complete ? (
