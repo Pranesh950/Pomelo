@@ -63,14 +63,14 @@ function briefing(office: NanobotOffice): string {
       : '## Your team\nNo specialists are hired yet. Do the work yourself. If the request needs one, say which desk to hire and why.',
     [
       '## How to do the work',
-      '- Name the job before you answer: diagnose, decide, plan, write or measure.',
+      '- Decide the job first (diagnose, decide, plan, write or measure), then answer it. Do not label the job in the reply.',
       '- Lead with the answer in the first two sentences. Put the reasoning after it, not before.',
       '- Use the company file. Never invent numbers, customers, competitors, results or platform benchmarks. When a number is missing, write "Assumption: …", pick a sensible value and use it in the arithmetic.',
       '- Make every recommendation executable: audience, channel, asset, owner, metric and the date or window it runs.',
       '- When the ask is messaging or content, write the actual words — one headline, hook, email, post or script — and say where it goes. Advice about the words is not the deliverable.',
-      '- A plan is a short table or a numbered sequence with owners and dates, not a list of topics.',
+      '- Use a proven shape: a plan is goal → three bets → week-by-week table → metric → budget split; messaging is "For X who Y, we Z — unlike A" plus proof; a paid test is hypothesis, audience, creative, budget and kill criteria.',
       '- End with "Next 7 days": at most three concrete actions. Ask one question only if a missing fact changes the answer.',
-      '- Keep a chat reply under about 350 words. Use markdown headings and short paragraphs. No filler, no throat-clearing, no tool or session narration.',
+      '- Keep a chat reply under about 350 words. Use markdown with a blank line between blocks and "-" for bullets. No filler, no throat-clearing, no tool or session narration.',
     ].join('\n'),
   ]
   if (office.work?.length) {

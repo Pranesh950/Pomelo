@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 
 function inline(text: string, key: string): ReactNode[] {
   const nodes: ReactNode[] = []
@@ -28,7 +28,7 @@ function inline(text: string, key: string): ReactNode[] {
 
 type Block =
   | { kind: 'h'; text: string }
-  | { kind: 'p'; text: string }
+  | { kind: 'p'; lines: string[] }
   | { kind: 'ul'; items: string[] }
   | { kind: 'ol'; items: string[] }
   | { kind: 'table'; head: string[]; rows: string[][] }
@@ -118,7 +118,7 @@ function parse(text: string): Block[] {
       paragraph.push(lines[i].trim())
       i += 1
     }
-    blocks.push({ kind: 'p', text: paragraph.join(' ') })
+    blocks.push({ kind: 'p', lines: paragraph })
   }
 
   return blocks
@@ -132,7 +132,20 @@ export function Rich({ text }: { text: string }) {
       {blocks.map((block, index) => {
         const key = `b${index}`
         if (block.kind === 'h') return <h3 key={key}>{inline(block.text, key)}</h3>
-        if (block.kind === 'p') return <p key={key}>{inline(block.text, key)}</p>
+        if (block.kind === 'p') {
+          // Models break lines inside a block (headline, subhead, bullets they
+          // forgot to mark). Keep those breaks; a space makes the reply soup.
+          return (
+            <p key={key}>
+              {block.lines.map((line, j) => (
+                <Fragment key={`${key}-${j}`}>
+                  {j > 0 && <br />}
+                  {inline(line, `${key}-${j}`)}
+                </Fragment>
+              ))}
+            </p>
+          )
+        }
         if (block.kind === 'ul') {
           return (
             <ul key={key}>
