@@ -160,13 +160,15 @@ export default async function Home() {
         </section>
 
         <section className="home__traction" aria-label="Clients">
-          <div>
-            <b>1</b>
-            <span>client on Polema</span>
-          </div>
-          <div>
-            <b>$5k+</b>
-            <span>MRR every month</span>
+          <div className="home__traction-row">
+            <div>
+              <b>1</b>
+              <span>client on Polema</span>
+            </div>
+            <div>
+              <b>$5k+</b>
+              <span>MRR every month</span>
+            </div>
           </div>
         </section>
 
