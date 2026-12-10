@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Archivo } from 'next/font/google'
+import { Archivo, Source_Serif_4 } from 'next/font/google'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -22,9 +22,17 @@ const archivo = Archivo({
   display: 'swap',
 })
 
+// The greeting is the one serif line on the page.
+const serif = Source_Serif_4({
+  subsets: ['latin'],
+  weight: 'variable',
+  variable: '--font-serif',
+  display: 'swap',
+})
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={archivo.variable}>
+    <html lang="en" className={`${archivo.variable} ${serif.variable}`}>
       <body>{children}</body>
     </html>
   )

@@ -4,7 +4,7 @@ import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { AgentSprite } from '@/components/AgentSprite'
-import { ChatThread } from '@/components/ChatThread'
+import { OfficeChat } from '@/components/OfficeChat'
 import { OfficeRadio } from '@/components/OfficeRadio'
 import { Onboarding } from '@/components/Onboarding'
 import { PixelOffice, SPOTS } from '@/components/PixelOffice'
@@ -179,9 +179,7 @@ export function Office({ data }: { data: OfficeData }) {
     const cmoId = data.agents.find((agent) => agent.role === 'cmo')?.id
     return data.conversations.find((conversation) => conversation.agentId === cmoId)?.id ?? null
   })
-  const [clipPreview, setClipPreview] = useState<MediaData | null>(null)
   const [sideOpen, setSideOpen] = useState(false)
-  const chatUploadRef = useRef<HTMLInputElement | null>(null)
   const stopRef = useRef<AbortController | null>(null)
   const [uploading, setUploading] = useState<{ name: string; pct: number } | null>(null)
   const [dropping, setDropping] = useState(false)
@@ -802,212 +800,66 @@ export function Office({ data }: { data: OfficeData }) {
       )}
 
       {view === 'chat' && (
-        <section
-          className={sideOpen ? 'hq__chatview hq__chatview--side' : 'hq__chatview'}
-          aria-label={`Chat with ${cmo?.name ?? 'your CMO'}`}
-        >
-          {cmo ? (
-            <>
-              <aside className={sideOpen ? 'hq__chat-side hq__chat-side--open' : 'hq__chat-side'}>
-                <div className="hq__chat-brand">
-                  <span className="hq__chat-mark" aria-hidden="true">P</span>
-                  <div>
-                    <b>Polema</b>
-                    <small>{data.me.company}</small>
-                  </div>
-                  <button className="hq__chat-close" onClick={() => setSideOpen(false)} aria-label="Close menu">
+        <OfficeChat
+          name={cmo?.name ?? 'Your CMO'}
+          company={data.me.company}
+          messages={cmoMessages}
+          conversations={cmoConversations}
+          activeId={activeConversationId}
+          busy={busy === 'chat'}
+          failedIds={failed ? [failed.id] : []}
+          error={chatError || null}
+          documents={documents}
+          uploading={uploading}
+          renderTrace={(id) => (meta[id] && cmo ? <Trace meta={meta[id]} name={cmo.name} /> : null)}
+          documentNode={
+            document ? (
+              <article className="hq__paper hq__paper--chat">
+                <div className="hq__paper-head">
+                  <b>{document.title}</b>
+                  <button className="hq__close" onClick={() => setPreview(null)} aria-label="Close deliverable">
                     ×
                   </button>
                 </div>
-
-                <button className="hq__newchat" onClick={() => void newChat()} disabled={Boolean(busy)}>
-                  <span aria-hidden="true">+</span> New chat
-                </button>
-
-                <div className="hq__chat-mini">
-                  <div className="hq__chat-mini-head">
-                    <span>
-                      <i className="hq__live-dot" aria-hidden="true" /> The office
-                    </span>
-                  </div>
-                  <button
-                    className="hq__chat-mini-canvas"
-                    onClick={() => showView('office')}
-                    aria-label="Open the Pixel Office"
-                  >
-                    <PixelOffice agents={floorAgents} decor={decor} delegate={delegate} />
-                  </button>
+                <div className="hq__paper-body">
+                  <Rich text={document.body} />
                 </div>
-
-                <div className="hq__chat-group">
-                  <p className="hq__label">Previous chats</p>
-                  {cmoConversations.length === 0 && <p className="hq__muted">No chats yet.</p>}
-                  {cmoConversations.map((conversation) => (
-                    <button
-                      key={conversation.id}
-                      className={
-                        conversation.id === activeConversationId
-                          ? 'hq__chat-thread hq__chat-thread--on'
-                          : 'hq__chat-thread'
-                      }
-                      onClick={() => openConversation(conversation)}
-                    >
-                      <span>{conversation.title}</span>
-                      <small>{timeAgo(conversation.updatedAt)}</small>
-                    </button>
-                  ))}
-                </div>
-
-                <div className="hq__chat-group hq__chat-library">
-                  <div className="hq__chat-group-head">
-                    <p className="hq__label">Media library</p>
-                    <button className="hq__chat-link" onClick={() => chatUploadRef.current?.click()}>
-                      Upload
-                    </button>
-                  </div>
-                  <input
-                    ref={chatUploadRef}
-                    type="file"
-                    accept="video/*"
-                    hidden
-                    onChange={(event) => {
-                      const file = event.target.files?.[0]
-                      event.currentTarget.value = ''
-                      if (file) void uploadClip(file)
-                    }}
-                  />
-                  {clips.length === 0 && <p className="hq__muted">Uploaded clips land here.</p>}
-                  {clips.map((clip) => (
-                    <button key={clip.id} className="hq__media-item" onClick={() => setClipPreview(clip)}>
-                      <video src={`/api/media/${clip.id}`} muted preload="metadata" playsInline />
-                      <span>
-                        <b>{clip.name}</b>
-                        <small>
-                          {formatSeconds(clip.seconds)} · {formatBytes(clip.size)}
-                        </small>
-                      </span>
-                    </button>
-                  ))}
-                </div>
-
-              </aside>
-
-              {sideOpen && (
-                <button
-                  className="hq__chat-scrim"
-                  onClick={() => setSideOpen(false)}
-                  aria-label="Close menu"
-                />
-              )}
-
-              <div className="hq__chat-main">
-                <header className="hq__chatview-head">
-                  <button className="hq__chat-menu" onClick={() => setSideOpen(true)} aria-label="Open chats">
-                    ☰
-                  </button>
-                  <AgentSprite roleSlug="cmo" name={cmo.name} size={2} />
-                  <div className="hq__chatview-id">
-                    <p className="hq__eyebrow">Your CMO · {data.me.company}</p>
-                    <h1 className="hq__chatview-title">{cmo.name}</h1>
-                  </div>
-
-                </header>
-
-                <ChatThread
-                  name={cmo.name}
-                  role="CMO"
-                  messages={cmoMessages}
-                  busy={busy === 'chat'}
-                  research={workMode === 'research'}
-                  starters={[
-                    'Plan my next 30 days',
-                    'Write the launch post',
-                    'Pick my best channel',
-                    'Review last week',
-                  ]}
-                  error={chatError || null}
-                  failedIds={failed ? [failed.id] : []}
-                  onSend={send}
-                  onStop={stopChat}
-                  onRetry={retryChat}
-                  renderTrace={(id) => (meta[id] ? <Trace meta={meta[id]} name={cmo.name} /> : null)}
-                  emptyAction={
-                    !company?.complete ? (
-                      <button className="btn btn--sm" onClick={() => setBrief('first')}>
-                        Add your company brief
-                      </button>
-                    ) : null
-                  }
-                  documentNode={
-                    document ? (
-                      <article className="hq__paper hq__paper--chat">
-                        <div className="hq__paper-head">
-                          <b>{document.title}</b>
-                          <button className="hq__close" onClick={() => setPreview(null)} aria-label="Close deliverable">
-                            ×
-                          </button>
-                        </div>
-                        <div className="hq__paper-body">
-                          <Rich text={document.body} />
-                        </div>
-                      </article>
-                    ) : null
-                  }
-                  beforeComposer={
-                    <div className="hq__chat-tools">
-                      {(ROLE_MAP.cmo?.playbooks ?? []).map((playbook) => (
-                        <button
-                          key={playbook.id}
-                          className="hq__chip"
-                          onClick={() => runPlaybook(cmo.id, playbook.id)}
-                          disabled={busy === `playbook-${playbook.id}`}
-                        >
-                          {busy === `playbook-${playbook.id}` ? 'Writing…' : playbook.title}
-                        </button>
-                      ))}
-                    </div>
-                  }
-                />
-              </div>
-
-              {clipPreview && (
-                <div className="hq__clipmodal" role="dialog" aria-label={clipPreview.name} onClick={() => setClipPreview(null)}>
-                  <div className="hq__clipmodal-inner" onClick={(event) => event.stopPropagation()}>
-                    <div className="hq__clipmodal-head">
-                      <b>{clipPreview.name}</b>
-                      <button className="hq__close" onClick={() => setClipPreview(null)} aria-label="Close clip">
-                        ×
-                      </button>
-                    </div>
-                    <video src={`/api/media/${clipPreview.id}`} controls autoPlay playsInline />
-                    <small>
-                      {formatSeconds(clipPreview.seconds)} · {aspectLabel(clipPreview.width, clipPreview.height)} ·{' '}
-                      {formatBytes(clipPreview.size)}
-                    </small>
-                  </div>
-                </div>
-              )}
-            </>
-          ) : (
-            <p className="hq__muted">No CMO on the floor yet.</p>
-          )}
-        </section>
+              </article>
+            ) : null
+          }
+          onSend={send}
+          onStop={stopChat}
+          onRetry={retryChat}
+          onNewChat={() => void newChat()}
+          onOpenConversation={(id) => {
+            const next = cmoConversations.find((item) => item.id === id)
+            if (next) openConversation(next)
+          }}
+          onOpenOffice={() => showView('office')}
+          onOpenTeam={() => {
+            setView('chat')
+            togglePanel('team')
+          }}
+          onOpenStudio={() => {
+            setView('chat')
+            togglePanel('studio')
+          }}
+          onOpenSettings={() => {
+            setView('chat')
+            togglePanel('settings')
+          }}
+          onOpenDoc={(id) => {
+            setPreview(id)
+            setView('chat')
+          }}
+          onUpload={(file) => void uploadClip(file)}
+        />
       )}
 
+      {view === 'office' && (
       <header className="hq__bar">
         <div className="hq__views" role="group" aria-label="Switch view">
-          <button
-            className={view === 'office' ? 'hq__view hq__view--on' : 'hq__view'}
-            onClick={() => showView('office')}
-            aria-pressed={view === 'office'}
-          >
-            Office
-          </button>
-          <button
-            className={view === 'chat' ? 'hq__view hq__view--on' : 'hq__view'}
-            onClick={() => showView('chat')}
-            aria-pressed={view === 'chat'}
-          >
+          <button className="hq__view hq__view--on" onClick={() => showView('chat')}>
             Chat
           </button>
         </div>
@@ -1035,6 +887,7 @@ export function Office({ data }: { data: OfficeData }) {
           </Link>
         </div>
       </header>
+      )}
 
       {error && (
         <p className="hq__error" role="alert">
