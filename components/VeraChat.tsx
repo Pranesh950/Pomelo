@@ -20,6 +20,12 @@ export function VeraChat() {
 
           <div className="chat__group chat__group--agent">
             <div className="chat__meta">
+              <span className="chat__avatar" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+                <i />
+              </span>
               <span className="chat__name">Vera</span>
               <span className="chat__role">CMO</span>
             </div>
@@ -56,6 +62,7 @@ export function VeraChat() {
               </svg>
             </span>
           </AuthTrigger>
+          <p className="chat__note">Vera can make mistakes. Check the work.</p>
         </div>
       </footer>
     </div>

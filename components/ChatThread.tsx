@@ -195,6 +195,12 @@ export function ChatThread({
               <div key={group.items[0].id} className={`chat__group chat__group--${group.author}`}>
                 {group.author === 'agent' && (
                   <div className="chat__meta">
+                    <span className="chat__avatar" aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                    </span>
                     <span className="chat__name">{name}</span>
                     <span className="chat__role">{role}</span>
                   </div>
@@ -237,6 +243,12 @@ export function ChatThread({
           {busy && (
             <div className="chat__group chat__group--agent">
               <div className="chat__meta">
+                <span className="chat__avatar" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                </span>
                 <span className="chat__name">{name}</span>
                 <span className="chat__role">{role}</span>
               </div>
@@ -326,6 +338,7 @@ export function ChatThread({
               </button>
             )}
           </form>
+          <p className="chat__note">{name} can make mistakes. Check the work.</p>
         </div>
       </footer>
     </div>
