@@ -1,8 +1,8 @@
-const CREAM = '#fdf3e8'
+const INK = '#111'
 
 const line = {
   fill: 'none',
-  stroke: CREAM,
+  stroke: INK,
   strokeWidth: 2,
   strokeLinecap: 'round' as const,
   strokeLinejoin: 'round' as const,
@@ -32,7 +32,7 @@ export function AgreeScene() {
     <svg viewBox="0 0 120 80" shapeRendering="crispEdges" aria-hidden="true" focusable="false">
       <g className="cf-agree-tag">
         <path d="M14 24h46l8 16-8 16H14z" {...line} />
-        <rect x="17" y="27" width="4" height="4" fill={CREAM} />
+        <rect x="17" y="27" width="4" height="4" fill={INK} />
         <path d="M26 36h28M26 44h20" {...line} opacity=".55" />
       </g>
       <g className="cf-agree-coins">

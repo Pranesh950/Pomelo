@@ -5048,14 +5048,6 @@ body {
   line-height: 1.04;
 }
 
-.home__title em {
-  color: var(--pink-deep);
-  font-family: Georgia, 'Times New Roman', serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-}
-
 .home__lede {
   max-width: 580px;
   margin: 22px 0 0;
@@ -7454,22 +7446,26 @@ body {
 }
 
 /* ================================================================== */
-/* Landing page: display serif, one centred spine, one dark block.    */
+/* Landing page: one Archivo family, one centred spine.               */
 /* ================================================================== */
 
 :root {
-  --display: var(--font-instrument), Georgia, 'Times New Roman', serif;
-  --sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
-  --label: var(--font-geist-mono), ui-monospace, 'SFMono-Regular', monospace;
-  --rust: #b4552f;
-  --night: #111;
+  --display: var(--font-archivo), 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --sans: var(--font-archivo), 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --label: var(--font-archivo), 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --navy: #0b1e3a;
 }
 
 .home {
+  --ink: #111;
   max-width: none;
   padding: 0;
   color: var(--ink);
   font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 400;
+  font-stretch: 100%;
+  line-height: 1.55;
 }
 
 /* Nav: logo left, links and one button right, a single ink rule below. */
@@ -7489,8 +7485,10 @@ body {
 }
 
 .home .home__brand {
-  font-size: 13px;
-  letter-spacing: 0.1em;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .home .home__mark {
@@ -7506,17 +7504,19 @@ body {
 .home .home__links a {
   color: var(--ink-soft);
   font-family: var(--sans);
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 400;
 }
 
 .home .home__links a:hover,
 .home .home__quiet:hover {
-  color: var(--rust);
+  color: var(--navy);
 }
 
 .home .home__quiet {
   font-family: var(--sans);
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 400;
 }
 
 .home .home__button {
@@ -7525,13 +7525,14 @@ body {
   border-radius: 6px;
   font-family: var(--sans);
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
+  font-stretch: 100%;
 }
 
 .home .home__button--small {
   min-height: 38px;
   padding: 0 16px;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 /* Hero: one centred column, then the chat as the hero image. */
@@ -7549,30 +7550,33 @@ body {
   color: var(--ink-soft);
   font-family: var(--label);
   font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.14em;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   line-height: 1.5;
   text-transform: uppercase;
 }
 
 .home .home__kicker span {
-  color: var(--rust);
+  color: var(--navy);
 }
 
 .home .home__title {
   font-family: var(--display);
-  font-size: clamp(52px, 7.4vw, 96px);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 0.95;
+  font-size: clamp(44px, 6.6vw, 84px);
+  font-weight: 700;
+  font-stretch: 118%;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  white-space: nowrap;
 }
 
 .home .home__title em {
-  color: var(--rust);
+  color: var(--navy);
   font-family: var(--display);
   font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  font-stretch: 118%;
+  letter-spacing: -0.025em;
 }
 
 .home .home__lede {
@@ -7581,7 +7585,9 @@ body {
   color: var(--ink-soft);
   font-family: var(--sans);
   font-size: 17px;
-  line-height: 1.5;
+  font-weight: 400;
+  font-stretch: 100%;
+  line-height: 1.55;
 }
 
 .home .home__hero-copy > .home__button {
@@ -7620,26 +7626,31 @@ body {
 
 .home .chat--mock .chat__text {
   font-family: var(--sans);
-  font-size: 16px;
+  font-size: 17px;
+  font-weight: 400;
+  font-stretch: 100%;
   line-height: 1.55;
 }
 
 .home .chat--mock .chat__bubble {
   font-family: var(--sans);
   font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
 }
 
 .home .chat--mock .chat__name {
   font-family: var(--sans);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .home .chat--mock .chat__role {
   font-family: var(--label);
-  font-size: 10px;
-  font-weight: 400;
-  letter-spacing: 0.14em;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 .home .chat--mock .chat__foot {
@@ -7667,10 +7678,11 @@ body {
   max-width: 20ch;
   margin: 0 auto;
   font-family: var(--display);
-  font-size: clamp(40px, 5.4vw, 64px);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 1;
+  font-size: clamp(30px, 3.44vw, 44px);
+  font-weight: 700;
+  font-stretch: 118%;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
 }
 
 .home__channels {
@@ -7683,7 +7695,10 @@ body {
   margin: 44px auto 0;
   font-family: var(--display);
   font-size: 30px;
-  line-height: 1.2;
+  font-weight: 700;
+  font-stretch: 118%;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
 }
 
 .home__channel {
@@ -7698,7 +7713,7 @@ body {
   height: 5px;
   margin-right: 14px;
   border-radius: 50%;
-  background: var(--rust);
+  background: var(--navy);
 }
 
 /* The room, centred, then ten rows with a rule above each. */
@@ -7734,7 +7749,7 @@ body {
 }
 
 .home .flip__row:focus-visible {
-  outline: 1px solid var(--rust);
+  outline: 1px solid var(--navy);
   outline-offset: 4px;
 }
 
@@ -7761,18 +7776,18 @@ body {
 }
 
 .home .flip__num {
-  color: var(--rust);
+  color: var(--navy);
   font-family: var(--label);
   font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.14em;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   line-height: 1;
 }
 
 .home .flip__title {
   font-family: var(--sans);
   font-size: 19px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 
@@ -7796,9 +7811,9 @@ body {
 .home .flip__hand-label {
   color: var(--muted);
   font-family: var(--label);
-  font-size: 10px;
-  font-weight: 400;
-  letter-spacing: 0.14em;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
@@ -7838,13 +7853,14 @@ body {
   margin-left: auto;
 }
 
-/* Creators: the one dark moment, edge to edge. The scenes are cream lines. */
+/* Creators: cream, with an ink rule above and below. Ink line scenes. */
 .home .home__connect {
   margin: 80px 0 0;
   padding: 112px 0;
-  border: 0;
-  background: var(--night);
-  color: var(--paper);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
   text-align: center;
 }
 
@@ -7854,32 +7870,27 @@ body {
   padding: 0 28px;
 }
 
-.home .home__connect .home__kicker {
-  color: rgba(253, 243, 232, 0.55);
-}
-
-.home .home__connect .home__kicker span {
-  color: #d07b52;
-}
-
 .home .home__connect h2 {
   max-width: 22ch;
   margin: 0 auto;
-  color: var(--paper);
+  color: var(--ink);
   font-family: var(--display);
-  font-size: clamp(40px, 5.4vw, 64px);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 1;
+  font-size: clamp(30px, 3.44vw, 44px);
+  font-weight: 700;
+  font-stretch: 118%;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
 }
 
 .home .home__connect-lede {
   max-width: 52ch;
   margin: 22px auto 0;
-  color: rgba(253, 243, 232, 0.68);
+  color: var(--ink-soft);
   font-family: var(--sans);
   font-size: 17px;
-  line-height: 1.5;
+  font-weight: 400;
+  font-stretch: 100%;
+  line-height: 1.55;
 }
 
 .home .home__connect-steps {
@@ -7889,12 +7900,12 @@ body {
   margin: 64px auto 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid rgba(253, 243, 232, 0.18);
+  border-top: 1px solid var(--line);
 }
 
 .home .home__connect-steps li {
   padding: 30px 30px 0;
-  border-right: 1px solid rgba(253, 243, 232, 0.18);
+  border-right: 1px solid var(--line);
   border-bottom: 0;
 }
 
@@ -7913,20 +7924,23 @@ body {
 }
 
 .home .home__connect-step-label {
-  color: var(--paper);
+  color: var(--ink);
   font-family: var(--label);
   font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.14em;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 .home .home__connect-step-line {
   max-width: 26ch;
   margin: 8px auto 0;
-  color: rgba(253, 243, 232, 0.7);
+  color: var(--ink-soft);
   font-family: var(--sans);
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 17px;
+  font-weight: 400;
+  font-stretch: 100%;
+  line-height: 1.55;
 }
 
 /* Footer: the logo and three quiet links, no second button. */
@@ -7954,7 +7968,7 @@ body {
 }
 
 .home .home__brand--foot {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 @media (max-width: 900px) {
@@ -7972,7 +7986,7 @@ body {
   .home .home__connect-steps li {
     padding: 28px 0;
     border-right: 0;
-    border-bottom: 1px solid rgba(253, 243, 232, 0.18);
+    border-bottom: 1px solid var(--line);
   }
 
   .home .home__connect-steps li:last-child {
@@ -7999,12 +8013,13 @@ body {
   }
 
   .home .home__title {
-    font-size: clamp(44px, 12vw, 52px);
+    font-size: 44px;
+    white-space: normal;
   }
 
   .home .home__lede {
     margin-top: 20px;
-    font-size: 16px;
+    font-size: 17px;
   }
 
   .home__chat-wrap {
@@ -8025,7 +8040,7 @@ body {
   }
 
   .home .home__h2 {
-    font-size: clamp(34px, 9vw, 46px);
+    font-size: 30px;
   }
 
   .home__channels {
@@ -8098,12 +8113,12 @@ body {
   }
 
   .home .home__connect h2 {
-    font-size: clamp(28px, 7.8vw, 38px);
+    font-size: 30px;
   }
 
   .home .home__connect-lede {
     margin-top: 18px;
-    font-size: 16px;
+    font-size: 17px;
   }
 
   .home .home__connect-step-art {
