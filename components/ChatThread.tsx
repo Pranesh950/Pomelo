@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { AgentSprite } from '@/components/AgentSprite'
 import { ChatActions } from '@/components/ChatActions'
 import { Rich } from '@/components/Rich'
 import { Thinking } from '@/components/Thinking'
@@ -157,7 +156,11 @@ export function ChatThread({
 
   return (
     <div className="chat">
-      <div className="chat__scroll" ref={scroll} onScroll={onScroll}>
+      <div
+        className={messages.length === 0 && !busy ? 'chat__scroll chat__scroll--empty' : 'chat__scroll'}
+        ref={scroll}
+        onScroll={onScroll}
+      >
         <div className="chat__col">
           {messages.length === 0 && !busy ? (
             <div className="chat__empty">
@@ -192,7 +195,6 @@ export function ChatThread({
               <div key={group.items[0].id} className={`chat__group chat__group--${group.author}`}>
                 {group.author === 'agent' && (
                   <div className="chat__meta">
-                    <AgentSprite roleSlug="cmo" name={name} size={2} />
                     <span className="chat__name">{name}</span>
                     <span className="chat__role">{role}</span>
                   </div>
@@ -235,7 +237,6 @@ export function ChatThread({
           {busy && (
             <div className="chat__group chat__group--agent">
               <div className="chat__meta">
-                <AgentSprite roleSlug="cmo" name={name} size={2} />
                 <span className="chat__name">{name}</span>
                 <span className="chat__role">{role}</span>
               </div>
@@ -287,7 +288,7 @@ export function ChatThread({
               className="chat__input"
               rows={1}
               value={draft}
-              placeholder={`Ask ${name} about your ads, posts or the plan`}
+              placeholder="Ask about your ads, posts or the plan"
               onChange={(event) => setDraft(event.target.value)}
               onKeyDown={(event) => {
                 if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
@@ -303,11 +304,25 @@ export function ChatThread({
                 onClick={onStop}
                 aria-label="Stop the answer"
               >
-                Stop
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor" />
+                </svg>
               </button>
             ) : (
-              <button type="submit" className="chat__send" disabled={!draft.trim()}>
-                Send
+              <button type="submit" className="chat__send" disabled={!draft.trim()} aria-label="Send message">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 19V5M6 11l6-6 6 6" />
+                </svg>
               </button>
             )}
           </form>
