@@ -28,7 +28,6 @@ type Props = {
   onNewChat: () => void
   onOpenConversation: (id: string) => void
   onOpenOffice: () => void
-  onOpenTeam: () => void
   onOpenStudio: () => void
   onOpenSettings: () => void
   onOpenDoc: (id: string) => void
@@ -56,16 +55,6 @@ function IconSearch() {
   )
 }
 
-function IconAgents() {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" {...S} aria-hidden="true">
-      <circle cx="9" cy="8" r="3.2" />
-      <path d="M3.5 19.5a5.5 5.5 0 0 1 11 0" />
-      <path d="M16 6.2a3 3 0 0 1 0 5.6M17.4 19.5a5 5 0 0 0-2.2-4.2" />
-    </svg>
-  )
-}
-
 function IconOffice() {
   return (
     <svg viewBox="0 0 24 24" width="18" height="18" {...S} aria-hidden="true">
@@ -84,15 +73,6 @@ function IconNetwork() {
       <circle cx="5" cy="18" r="2" />
       <circle cx="19" cy="18" r="2" />
       <path d="M6.6 7.2l3.4 3.2M17.4 7.2L14 10.4M6.6 16.8L10 13.6M17.4 16.8L14 13.6" />
-    </svg>
-  )
-}
-
-function IconCreators() {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" {...S} aria-hidden="true">
-      <path d="M15 4.5l4.5 4.5-9 9H6v-4.5z" />
-      <path d="M4 20h16" />
     </svg>
   )
 }
@@ -228,7 +208,6 @@ export function OfficeChat({
   onNewChat,
   onOpenConversation,
   onOpenOffice,
-  onOpenTeam,
   onOpenStudio,
   onOpenSettings,
   onOpenDoc,
@@ -415,17 +394,11 @@ export function OfficeChat({
               autoFocus
             />
           )}
-          <button type="button" className="oc__row" onClick={onOpenTeam}>
-            <IconAgents /> Agents
-          </button>
           <button type="button" className="oc__row" onClick={onOpenOffice}>
             <IconOffice /> Office
           </button>
-          <a className="oc__row" href="/?from=office#network">
+          <a className="oc__row" href="/network">
             <IconNetwork /> Ad network <span className="oc__beta">Beta</span>
-          </a>
-          <a className="oc__row" href="/?from=office#creators">
-            <IconCreators /> Creators
           </a>
         </nav>
 

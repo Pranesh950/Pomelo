@@ -836,10 +836,6 @@ export function Office({ data }: { data: OfficeData }) {
             if (next) openConversation(next)
           }}
           onOpenOffice={() => showView('office')}
-          onOpenTeam={() => {
-            setView('chat')
-            togglePanel('team')
-          }}
           onOpenStudio={() => {
             setView('chat')
             togglePanel('studio')

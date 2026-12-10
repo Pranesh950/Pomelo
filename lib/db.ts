@@ -117,6 +117,12 @@ const SCHEMA_STATEMENTS = [
     data text not null,
     primary key (media_id, idx)
   )`,
+  `create table if not exists network_waitlist (
+    id uuid primary key default gen_random_uuid(),
+    email text not null,
+    created_at timestamptz not null default now()
+  )`,
+  `create unique index if not exists network_waitlist_email_unique on network_waitlist (lower(email))`,
   `create table if not exists documents (
     id uuid primary key default gen_random_uuid(),
     user_id uuid not null references users(id) on delete cascade,

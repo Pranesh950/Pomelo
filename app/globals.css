@@ -10787,3 +10787,193 @@ body {
     margin-top: 24px;
   }
 }
+
+/* ---------- the ad network: coming later, flat on the page ---------- */
+
+.net {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.net__main {
+  flex: 1;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 64px 28px 72px;
+}
+
+.net__flag {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+}
+
+.net__beta {
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: rgba(17, 17, 17, 0.06);
+  color: var(--ink);
+  font-family: var(--label);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.net__soon {
+  color: var(--ink-soft);
+  font-family: var(--label);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.net__title {
+  max-width: 19ch;
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(34px, 4.6vw, 56px);
+  font-weight: 700;
+  font-stretch: 116%;
+  letter-spacing: -0.025em;
+  line-height: 1.03;
+}
+
+.net__lede {
+  max-width: 44ch;
+  margin: 20px 0 0;
+  color: var(--ink-soft);
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.net__body {
+  max-width: 54ch;
+  margin: 14px 0 0;
+  font-size: 17px;
+}
+
+.net__cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px 56px;
+  margin: 44px 0 0;
+}
+
+.net__h2 {
+  margin: 0 0 12px;
+  color: var(--ink-soft);
+  font-family: var(--label);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.net__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 17px;
+}
+
+.net__list li + li {
+  margin-top: 6px;
+}
+
+.net__text {
+  margin: 0;
+  font-size: 17px;
+}
+
+.net__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 480px;
+  margin: 40px 0 0;
+}
+
+.net__input {
+  flex: 1 1 240px;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+.net__input::placeholder {
+  color: var(--muted);
+}
+
+.net__input:focus {
+  outline: none;
+  box-shadow: inset 0 -2px 0 var(--ink);
+}
+
+.net__submit {
+  min-height: 46px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fffdf8;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.net__submit:hover {
+  background: var(--navy);
+}
+
+.net__submit[disabled] {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.net__note {
+  width: 100%;
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.net__note--ok {
+  margin: 56px 0 0;
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .net__main {
+    padding: 56px 20px 64px;
+  }
+
+  .net__cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    margin-top: 44px;
+  }
+
+  .net__form {
+    margin-top: 40px;
+  }
+
+  .net__note--ok {
+    margin-top: 40px;
+  }
+}

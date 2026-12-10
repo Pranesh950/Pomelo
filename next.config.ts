@@ -6,7 +6,9 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ['playwright-core'],
   async redirects() {
     return [
-      { source: '/networks', destination: '/', permanent: true },
+      { source: '/networks', destination: '/network', permanent: true },
+      { source: '/agents', destination: '/office', permanent: true },
+      { source: '/creators', destination: '/network', permanent: true },
       { source: '/login', destination: '/', permanent: true },
       { source: '/signup', destination: '/', permanent: true },
     ]
