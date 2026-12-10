@@ -113,11 +113,11 @@ function IconChevron() {
   )
 }
 
-function IconSidebar() {
+function IconUser() {
   return (
-    <svg viewBox="0 0 24 24" width="18" height="18" {...S} aria-hidden="true">
-      <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
-      <path d="M9.5 4.5v15" />
+    <svg viewBox="0 0 24 24" width="20" height="20" {...S} aria-hidden="true">
+      <circle cx="12" cy="8.5" r="3.4" />
+      <path d="M5.5 20a6.5 6.5 0 0 1 13 0" />
     </svg>
   )
 }
@@ -236,7 +236,6 @@ export function OfficeChat({
 }: Props) {
   const [draft, setDraft] = useState('')
   const [drawer, setDrawer] = useState(false)
-  const [collapsed, setCollapsed] = useState(false)
   const [query, setQuery] = useState('')
   const [searchOpen, setSearchOpen] = useState(false)
   const [hello, setHello] = useState('Hello')
@@ -294,11 +293,6 @@ export function OfficeChat({
     const near = element.scrollHeight - element.scrollTop - element.clientHeight < 90
     stick.current = near
     setJump(!near)
-  }
-
-  function toggleSidebar() {
-    if (window.matchMedia('(max-width: 900px)').matches) setDrawer(false)
-    else setCollapsed((value) => !value)
   }
 
   const composer = (
@@ -388,13 +382,7 @@ export function OfficeChat({
 
   return (
     <div
-      className={[
-        'oc',
-        drawer ? 'oc--drawer' : '',
-        collapsed ? 'oc--collapsed' : '',
-      ]
-        .join(' ')
-        .trim()}
+      className={['oc', drawer ? 'oc--drawer' : ''].join(' ').trim()}
     >
       <aside className="oc__side" aria-label="Chat menu">
         <div className="oc__brand">
@@ -402,9 +390,6 @@ export function OfficeChat({
             P
           </span>
           <span className="oc__word">Polema</span>
-          <button type="button" className="oc__icon" onClick={toggleSidebar} aria-label="Hide the menu">
-            <IconSidebar />
-          </button>
         </div>
 
         <button type="button" className="oc__new" onClick={onNewChat} disabled={busy}>
@@ -508,13 +493,16 @@ export function OfficeChat({
           <p className="oc__plan">
             Free office · <a href="/?from=office">Upgrade</a>
           </p>
+          <button type="button" className="oc__account" onClick={onOpenSettings} aria-label="Open settings">
+            <IconUser />
+          </button>
         </header>
 
         {!threadMode ? (
           <div className="oc__hero">
             <div className="oc__hero-inner">
               <h1 className="oc__greeting">
-                <Spark />
+                <Spark size={26} />
                 <span>
                   {hello}, {company}
                 </span>
@@ -528,14 +516,16 @@ export function OfficeChat({
                 </p>
               )}
 
-              {documents.length > 0 && (
-                <section className="oc__artifacts" aria-label="Recent deliverables">
-                  <div className="oc__artifacts-head">
-                    <h2>Recent deliverables</h2>
-                    <button type="button" className="oc__link" onClick={onOpenStudio}>
-                      View all
-                    </button>
-                  </div>
+              <section className="oc__artifacts" aria-label="Recent deliverables">
+                <div className="oc__artifacts-head">
+                  <h2>Recent deliverables</h2>
+                  <button type="button" className="oc__link" onClick={onOpenStudio}>
+                    View all
+                  </button>
+                </div>
+                {documents.length === 0 ? (
+                  <p className="oc__empty-line">Nothing yet. Ask the team and the first deliverable lands here.</p>
+                ) : (
                   <div className="oc__cards">
                     {documents.slice(0, 3).map((doc) => (
                       <button type="button" key={doc.id} className="oc__card" onClick={() => onOpenDoc(doc.id)}>
@@ -553,8 +543,8 @@ export function OfficeChat({
                       </button>
                     ))}
                   </div>
-                </section>
-              )}
+                )}
+              </section>
 
               <input
                 ref={file}

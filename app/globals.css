@@ -9842,14 +9842,10 @@ body {
   display: flex;
   flex-direction: column;
   width: 287px;
-  padding: 10px 12px 12px;
+  padding: 10px 8px 12px;
   background: var(--oc-side);
   border-right: 1px solid rgba(120, 82, 66, 0.07);
   overflow: hidden;
-}
-
-.oc--collapsed .oc__side {
-  display: none;
 }
 
 .oc__brand {
@@ -9857,7 +9853,7 @@ body {
   align-items: center;
   gap: 8px;
   height: 36px;
-  padding: 0 4px;
+  padding: 0 8px;
 }
 
 .oc__mark {
@@ -9906,12 +9902,12 @@ body {
   align-items: center;
   gap: 8px;
   width: 100%;
-  height: 33px;
+  height: 28px;
   margin-top: 8px;
-  padding: 0 10px;
+  padding: 0 8px;
   border: 0;
   border-radius: 8px;
-  background: #fffaf3;
+  background: #f1dfcd;
   color: var(--ink);
   font-family: inherit;
   font-size: 14px;
@@ -9921,7 +9917,7 @@ body {
 }
 
 .oc__new:hover {
-  background: #fffdf9;
+  background: #ecd7c1;
 }
 
 .oc__new[disabled] {
@@ -9939,15 +9935,15 @@ body {
 .oc__row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  height: 30px;
+  gap: 6px;
+  height: 32px;
   padding: 0 8px;
   border: 0;
   border-radius: 7px;
   background: none;
   color: var(--ink-soft);
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 400;
   text-align: left;
   text-decoration: none;
@@ -10032,14 +10028,14 @@ body {
   align-items: center;
   gap: 9px;
   width: 100%;
-  height: 30px;
+  height: 26px;
   padding: 0 8px;
   border: 0;
   border-radius: 7px;
   background: none;
   color: var(--ink-soft);
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: 14px;
   text-align: left;
   cursor: pointer;
 }
@@ -10123,14 +10119,35 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 88px;
-  padding: 36px 18px 0;
+  height: 96px;
+  padding: 44px 18px 0;
+}
+
+.oc__account {
+  position: absolute;
+  right: 14px;
+  top: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.oc__account:hover {
+  background: rgba(120, 82, 66, 0.08);
+  color: var(--ink);
 }
 
 .oc__menu {
+  display: none;
   position: absolute;
   left: 14px;
-  display: none;
   place-items: center;
   width: 32px;
   height: 32px;
@@ -10164,7 +10181,7 @@ body {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: clamp(24px, 24vh, 210px) 24px 40px;
+  padding: clamp(24px, calc(24vh - 8px), 200px) 24px 40px;
 }
 
 .oc__hero-inner {
@@ -10176,10 +10193,10 @@ body {
 .oc__greeting {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   margin: 0 0 30px;
   font-family: var(--serif);
-  font-size: 44px;
+  font-size: 40px;
   font-weight: 400;
   letter-spacing: -0.015em;
   line-height: 1.14;
@@ -10199,7 +10216,7 @@ body {
 .oc__composer {
   display: flex;
   flex-direction: column;
-  padding: 12px 10px 8px 16px;
+  padding: 15px 10px 13px 12px;
   border: 1px solid var(--oc-line);
   border-radius: 16px;
   background: #fffdf9;
@@ -10212,9 +10229,9 @@ body {
 
 .oc__input {
   width: 100%;
-  min-height: 56px;
+  min-height: 48px;
   max-height: 200px;
-  padding: 2px 4px 12px 0;
+  padding: 0 4px 0 0;
   border: 0;
   background: none;
   color: var(--ink);
@@ -10343,6 +10360,13 @@ body {
 
 .oc__link:hover {
   color: var(--ink);
+}
+
+.oc__empty-line {
+  margin: 0;
+  padding: 2px 0 0;
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .oc__cards {
@@ -10691,10 +10715,6 @@ body {
     visibility: visible;
   }
 
-  .oc--collapsed .oc__side {
-    display: flex;
-  }
-
   .oc--drawer .oc__side {
     transform: none;
   }
@@ -10712,6 +10732,10 @@ body {
 
   .oc__menu {
     display: grid;
+  }
+
+  .oc__account {
+    display: none;
   }
 
   .oc__top {
