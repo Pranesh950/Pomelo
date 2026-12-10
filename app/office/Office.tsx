@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { AgentSprite } from '@/components/AgentSprite'
 import { OfficeChat } from '@/components/OfficeChat'
+import { RunTrace } from '@/components/RunTrace'
 import { OfficeRadio } from '@/components/OfficeRadio'
 import { Onboarding } from '@/components/Onboarding'
 import { PixelOffice, SPOTS } from '@/components/PixelOffice'
@@ -132,36 +133,6 @@ function CharThumb({ sheet, size = 18 }: { sheet: number | null; size?: number }
         backgroundPosition: `${-7 * 16 * scale}px 0`,
       }}
     />
-  )
-}
-
-/** The receipt under a CMO reply: what actually ran, in order. */
-function Trace({ meta, name }: { meta: ReplyMeta; name: string }) {
-  return (
-    <details className="trace" aria-label={`How ${name} answered`}>
-      <summary className="trace__head">
-        <span className={meta.usedAi ? 'trace__badge trace__badge--live' : 'trace__badge'} aria-hidden="true" />
-        <b>{meta.usedAi ? 'Model run' : 'House reply'}</b>
-        {meta.ms !== null && <span className="trace__ms">{(meta.ms / 1000).toFixed(1)} s</span>}
-        <span className="trace__count">
-          {meta.trail.length} steps <i aria-hidden="true">⌄</i>
-        </span>
-      </summary>
-      <div className="trace__body">
-        <ol className="trace__steps">
-          {meta.trail.map((step, index) => (
-            <li key={`${step.key}-${index}`} className={step.key === 'handoff' ? 'trace__step trace__step--hand' : 'trace__step'}>
-              <span className="trace__mark" aria-hidden="true" />
-              <span className="trace__body-text">
-                <b>{step.label}</b>
-                {step.detail && <small>{step.detail}</small>}
-              </span>
-            </li>
-          ))}
-        </ol>
-        {meta.note && <p className="trace__note">Why the fallback: {meta.note}</p>}
-      </div>
-    </details>
   )
 }
 
@@ -811,7 +782,7 @@ export function Office({ data }: { data: OfficeData }) {
           error={chatError || null}
           documents={documents}
           uploading={uploading}
-          renderTrace={(id) => (meta[id] && cmo ? <Trace meta={meta[id]} name={cmo.name} /> : null)}
+          renderTrace={(id) => (meta[id] && cmo ? <RunTrace meta={meta[id]} name={cmo.name} /> : null)}
           documentNode={
             document ? (
               <article className="hq__paper hq__paper--chat">

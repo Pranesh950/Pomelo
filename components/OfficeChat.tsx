@@ -544,6 +544,7 @@ export function OfficeChat({
                         {name}
                       </p>
                     )}
+                    {group.author === 'agent' && renderTrace?.(group.items[0].id)}
                     {group.items.map((message) =>
                       group.author === 'you' ? (
                         <div key={message.id} className="oc__mine">
@@ -568,7 +569,6 @@ export function OfficeChat({
                             text={message.body}
                             onRetry={onRetry ? () => onRetry(group.items[0].body) : undefined}
                           />
-                          {renderTrace?.(message.id)}
                         </div>
                       ),
                     )}

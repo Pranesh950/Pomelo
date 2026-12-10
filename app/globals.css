@@ -10977,3 +10977,96 @@ body {
     margin-top: 40px;
   }
 }
+
+/* ---------- the run line: what an agent did, in one quiet row ---------- */
+
+.oc__run {
+  margin: 0;
+}
+
+.oc__who + .oc__run {
+  margin-top: -8px;
+}
+
+.oc__run-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.oc__run-line:hover {
+  color: var(--ink-soft);
+}
+
+.oc__run-chev {
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: transform 140ms ease;
+}
+
+.oc__run-chev--open {
+  transform: rotate(90deg);
+}
+
+.oc__run-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.oc__run-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.oc__run-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  color: var(--muted);
+}
+
+.oc__run-mark svg {
+  display: block;
+}
+
+.oc__run-mark--live {
+  animation: oc-run-spin 900ms linear infinite;
+}
+
+@keyframes oc-run-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oc__run-mark--live {
+    animation: none;
+  }
+
+  .oc__run-chev {
+    transition: none;
+  }
+}
