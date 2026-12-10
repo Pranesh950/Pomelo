@@ -24,9 +24,9 @@ const COPY: Record<string, { line: string; back: string }> = {
 }
 
 /**
- * A stack of cards, one per desk. A row flips on hover, and on a phone each row
- * flips in turn when the stack scrolls into view. Only an open row on screen
- * runs its scene.
+ * A list of desks, one hairline row each. A row flips on hover, and on a phone
+ * each row flips in turn when the list scrolls into view. Only an open row on
+ * screen runs its scene.
  */
 export function FlipList({ rows }: { rows: FlipRow[] }) {
   const stack = useRef<HTMLDivElement | null>(null)
@@ -109,9 +109,10 @@ export function FlipList({ rows }: { rows: FlipRow[] }) {
 
   return (
     <div className="flip" ref={stack}>
-      {rows.map((row) => {
+      {rows.map((row, index) => {
         const isOpen = open.includes(row.id)
         const copy = COPY[row.id] ?? { line: '', back: '' }
+        const num = String(index + 1).padStart(2, '0')
         const className = [
           'flip__row',
           isOpen ? 'is-open' : '',
@@ -134,19 +135,28 @@ export function FlipList({ rows }: { rows: FlipRow[] }) {
           >
             <span className="flip__inner">
               <span className="flip__face">
+                <span className="flip__num">{num}</span>
                 <AgentSprite roleSlug={row.id} name={row.title} size={2} />
                 <span className="flip__front">
                   <span className="flip__title">{row.title}</span>
                   <span className="flip__line">{copy.line}</span>
                 </span>
-              </span>
-              <span className="flip__back">
-                <span className="flip__scene">
-                  <DeskScene id={row.id} />
-                </span>
                 <span className="flip__hand">
                   <span className="flip__hand-label">Hands back</span>
                   <span className="flip__hand-line">{copy.back}</span>
+                </span>
+              </span>
+              <span className="flip__back">
+                <span className="flip__back-copy">
+                  <span className="flip__back-head">
+                    <span className="flip__num">{num}</span>
+                    <span className="flip__title">{row.title}</span>
+                  </span>
+                  <span className="flip__hand-label">Hands back</span>
+                  <span className="flip__hand-line">{copy.back}</span>
+                </span>
+                <span className="flip__scene">
+                  <DeskScene id={row.id} />
                 </span>
               </span>
             </span>
