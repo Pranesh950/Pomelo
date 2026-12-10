@@ -6766,28 +6766,6 @@ body {
   line-height: 1.12;
 }
 
-.home__end {
-  padding: clamp(56px, 7vw, 92px) 0 clamp(36px, 5vw, 56px);
-  border-top: 1px solid var(--line);
-}
-
-.home__end h2 {
-  max-width: 20ch;
-  margin: 0;
-  font-family: var(--body);
-  font-size: clamp(32px, 4.6vw, 54px);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-}
-
-.home__end h2 em {
-  color: var(--pink-deep);
-  font-family: Georgia, 'Times New Roman', serif;
-  font-style: italic;
-  font-weight: 400;
-}
-
 @media (max-width: 980px) {
   .home__hero {
     grid-template-columns: minmax(0, 1fr);
@@ -6841,9 +6819,6 @@ body {
     min-height: 116px;
   }
 
-  .home__end h2 {
-    font-size: clamp(30px, 8.4vw, 40px);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

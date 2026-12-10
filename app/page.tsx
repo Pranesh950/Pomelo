@@ -174,17 +174,6 @@ export default async function Home({
             <p className="home__connect-line">Vera sends the brief. The creator gets paid to post it.</p>
           </div>
         </section>
-
-        <section className="home__end">
-          <h2>
-            Answer four questions. <em>Your CMO</em> writes the plan.
-          </h2>
-          <div className="home__ctas">
-            <Link className="home__button" href={cta}>
-              {ctaLabel}
-            </Link>
-          </div>
-        </section>
       </main>
 
       <footer className="home__foot">
