@@ -115,6 +115,7 @@ export function FlipList({ rows }: { rows: FlipRow[] }) {
         const num = String(index + 1).padStart(2, '0')
         const className = [
           'flip__row',
+          index === 0 ? 'flip__row--lead' : '',
           isOpen ? 'is-open' : '',
           inView.includes(row.id) ? 'is-live' : '',
         ]

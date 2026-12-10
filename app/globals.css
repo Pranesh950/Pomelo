@@ -8112,6 +8112,24 @@ body {
   height: 36px;
 }
 
+/* The CMO leads the list: a bigger sprite, bigger name, taller row. */
+.home .flip__row--lead .flip__inner {
+  height: 196px;
+}
+
+.home .flip__row--lead .flip__face > svg {
+  width: 44px;
+  height: 50px;
+}
+
+.home .flip__row--lead .flip__title {
+  font-size: 26px;
+}
+
+.home .flip__row--lead .flip__line {
+  font-size: 16px;
+}
+
 .home .flip__num {
   color: var(--navy);
   font-family: var(--label);
@@ -8692,6 +8710,19 @@ body {
 
   .home .flip__inner {
     height: 216px;
+  }
+
+  .home .flip__row--lead .flip__inner {
+    height: 240px;
+  }
+
+  .home .flip__row--lead .flip__face > svg {
+    width: 40px;
+    height: 45px;
+  }
+
+  .home .flip__row--lead .flip__title {
+    font-size: 22px;
   }
 
   .home .flip__face {
