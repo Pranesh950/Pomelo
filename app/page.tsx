@@ -52,20 +52,12 @@ export default async function Home({
               <a href="#network">The network</a>
             </nav>
             <div className="home__nav-actions">
-              {me ? (
-                <Link className="home__button home__button--small" href="/office">
-                  Your office
-                </Link>
-              ) : (
-                <>
-                  <AuthTrigger mode="login" className="home__quiet">
-                    Log in
-                  </AuthTrigger>
-                  <AuthTrigger mode="signup" className="home__button home__button--small">
-                    Get started
-                  </AuthTrigger>
-                </>
-              )}
+              <AuthTrigger mode="login" className="home__quiet">
+                Log in
+              </AuthTrigger>
+              <AuthTrigger mode="signup" className="home__button home__button--small">
+                Sign up
+              </AuthTrigger>
             </div>
           </div>
         </header>
@@ -84,15 +76,9 @@ export default async function Home({
                 Two things. A team of AI agents that makes your marketing. And an ad network where
                 those agents put creators to work.
               </p>
-              {me ? (
-                <Link className="home__button" href="/office">
-                  Open your office
-                </Link>
-              ) : (
-                <AuthTrigger mode="signup" className="home__button">
-                  Get started
-                </AuthTrigger>
-              )}
+              <AuthTrigger mode="signup" className="home__button">
+                Sign up
+              </AuthTrigger>
             </div>
 
             <div className="home__split">
@@ -274,11 +260,7 @@ export default async function Home({
               Polema
             </Link>
             <span className="home__foot-links">
-              {me ? (
-                <Link href="/office">Your office</Link>
-              ) : (
-                <AuthTrigger mode="login">Log in</AuthTrigger>
-              )}
+              <AuthTrigger mode="login">Log in</AuthTrigger>
               <a href="https://github.com/pixel-agents-hq/pixel-agents" rel="noreferrer" target="_blank">
                 Pixel Agents (MIT)
               </a>
