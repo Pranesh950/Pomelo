@@ -9,6 +9,7 @@ import { buildPlaybook } from '@/lib/playbooks'
 import { profileComplete, profileFromRow, sanitiseProfile } from '@/lib/profile'
 import { toolStatus } from '@/lib/web'
 import { pickName, ROLE_MAP } from '@/lib/roles'
+import { ensureRoster } from '@/lib/roster'
 import { buildEditBrief } from '@/lib/video'
 
 export const runtime = 'nodejs'
@@ -102,6 +103,8 @@ export async function POST(request: Request) {
         insert into messages (agent_id, author, body)
         values (${String(agentRows[0].id)}, 'agent', ${intro('cmo', company)})
       `
+      // The whole team is already on the floor.
+      await ensureRoster(sql, userId)
 
       await createSession(userId)
       return ok({ agentId: String(agentRows[0].id) })
@@ -126,40 +129,6 @@ export async function POST(request: Request) {
     case 'logout': {
       await destroySession()
       return ok()
-    }
-
-    case 'hire': {
-      const me = await currentUser()
-      if (!me) return bad('Your session expired. Log in again.', 401)
-
-      const role = ROLE_MAP[String(payload.role ?? '')]
-      if (!role) return bad('That is not a role in this department.')
-
-      const already = await sql`select id from agents where user_id = ${me.id} and role = ${role.slug} limit 1`
-      if (already.length) return bad(`${role.title} already has a desk.`)
-
-      const names = await sql`select name from agents where user_id = ${me.id}`
-      const name = pickName(
-        role.slug,
-        names.map((row) => String(row.name)),
-      )
-      const sprite = names.length % 9
-
-      try {
-        const agentRows = await sql`
-          insert into agents (user_id, role, name, sprite)
-          values (${me.id}, ${role.slug}, ${name}, ${sprite})
-          returning id
-        `
-        const agentId = String(agentRows[0].id)
-        await sql`
-          insert into messages (agent_id, author, body)
-          values (${agentId}, 'agent', ${intro(role.slug, me.company)})
-        `
-        return ok({ agentId, name, sprite })
-      } catch {
-        return bad('That desk is already taken. Refresh and try again.')
-      }
     }
 
     case 'profile-save': {
@@ -507,7 +476,7 @@ export async function POST(request: Request) {
               }
             }
           } else if (role) {
-            body += `\n\n_This one needs a ${role.title}. Hire that desk and I will hand it over._`
+            body += `\n\n_This one needs a ${role.title}. Say the word and I will hand it over._`
           }
         }
       }
@@ -567,7 +536,7 @@ export async function POST(request: Request) {
         limit 1
       `
       const editor = editorRows[0]
-      if (!editor || String(editor.role) !== 'video') return bad('Hire the Video Editor before briefing a clip.')
+      if (!editor || String(editor.role) !== 'video') return bad('This clip needs the Video Editor.')
 
       const clipRows = await sql`
         select name, seconds, width, height from media

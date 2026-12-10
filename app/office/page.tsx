@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import { currentUser } from '@/lib/auth'
 import { db, ensureSchema, hasDb } from '@/lib/db'
 import { profileFromRow } from '@/lib/profile'
+import { ensureRoster } from '@/lib/roster'
 import { toolStatus } from '@/lib/web'
 import type { ConversationData, OfficeData } from '@/lib/types'
 import { Office } from './Office'
@@ -36,6 +37,8 @@ export default async function OfficePage() {
 
   const sql = db()
   await ensureSchema()
+  // Every desk is staffed: fill any gap before the floor is drawn.
+  await ensureRoster(sql, me.id)
 
   const agentRows = await sql`
     select id, role, name, approved, paused, sprite from agents

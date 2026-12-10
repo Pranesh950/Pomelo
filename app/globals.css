@@ -9665,3 +9665,154 @@ body {
     animation: none;
   }
 }
+
+/* ================================================================== */
+/* Office: full floor, calm light. Every desk is staffed, so the room  */
+/* reads as a quiet place to work, not a wall of chrome.               */
+/* ================================================================== */
+
+.hq__room .pixel-office,
+.hq__chat-mini-canvas .pixel-office {
+  filter: saturate(0.82) contrast(0.94) brightness(1.03);
+}
+
+.hq__room::after {
+  box-shadow:
+    inset 0 0 0 1px rgba(120, 82, 100, 0.05),
+    inset 0 36px 60px rgba(255, 246, 234, 0.14),
+    inset 0 -40px 60px rgba(120, 82, 100, 0.07);
+}
+
+.hq__plate {
+  border-color: rgba(120, 82, 100, 0.12);
+  background: rgba(255, 252, 246, 0.8);
+  box-shadow: 0 1px 3px rgba(83, 52, 66, 0.08);
+  backdrop-filter: blur(2px);
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.hq__spot:hover .hq__plate {
+  transform: none;
+  border-color: rgba(213, 127, 151, 0.28);
+  background: #fffdf9;
+  color: #6a5348;
+}
+
+.hq__spot--on .hq__plate {
+  border-color: rgba(213, 127, 151, 0.36);
+  background: #fffaf8;
+  color: #6a5348;
+  box-shadow: 0 1px 4px rgba(213, 127, 151, 0.12);
+}
+
+.hq__spot--wait .hq__plate {
+  border-color: rgba(217, 176, 106, 0.4);
+  background: #fffdf6;
+  color: #7a6a4c;
+}
+
+.hq__plate--cmo {
+  border-color: rgba(217, 176, 106, 0.32);
+  background: #fffdf4;
+  color: #6f5f40;
+}
+
+.hq__pill {
+  border-color: rgba(150, 110, 90, 0.14);
+  background: rgba(255, 252, 246, 0.84);
+  box-shadow: 0 2px 8px rgba(60, 35, 45, 0.06);
+}
+
+.hq__pill:hover {
+  border-color: rgba(213, 127, 151, 0.32);
+}
+
+.hq__dot--busy {
+  background: var(--mint-deep);
+}
+
+.hq__dot--idle {
+  background: #cdc2b6;
+}
+
+.hq__card,
+.hq__channel {
+  border-color: rgba(150, 110, 90, 0.11);
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.hq__mini {
+  border-color: rgba(150, 110, 90, 0.18);
+  background: #fffdf9;
+  color: var(--ink-soft);
+}
+
+.hq__mini:hover {
+  filter: none;
+  background: #faf3e9;
+}
+
+.hq__mini--ghost {
+  background: transparent;
+}
+
+.hq__mini--ghost:hover {
+  background: #faf3e9;
+}
+
+.hq__state {
+  color: var(--muted);
+}
+
+/* A resting agent: three small z's that drift, so the floor reads at a glance. */
+.hq__sleep {
+  position: absolute;
+  right: -8px;
+  top: calc(100% - 2px);
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  padding: 1px 3px;
+  border-radius: 7px;
+  background: rgba(255, 252, 246, 0.7);
+  color: #9c8d92;
+  font-family: var(--px);
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.hq__sleep i {
+  font-style: normal;
+  opacity: 0.5;
+  animation: hq-sleep 3.6s ease-in-out infinite;
+}
+
+.hq__sleep i:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.hq__sleep i:nth-child(3) {
+  animation-delay: 1s;
+}
+
+@keyframes hq-sleep {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+
+  40% {
+    opacity: 0.9;
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hq__sleep i {
+    animation: none;
+    opacity: 0.55;
+  }
+}

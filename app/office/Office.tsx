@@ -12,7 +12,7 @@ import { Rich } from '@/components/Rich'
 import { Thinking } from '@/components/Thinking'
 import { DECOR_SETS } from '@/lib/decor'
 import { MAX_CLIP_BYTES, CHUNK_BYTES, aspectLabel, formatBytes, formatSeconds } from '@/lib/media'
-import { ROLES, ROLE_MAP } from '@/lib/roles'
+import { ROLE_MAP } from '@/lib/roles'
 import type {
   AgentData,
   ConversationData,
@@ -93,15 +93,15 @@ async function call(payload: Record<string, unknown>, signal?: AbortSignal): Pro
   }
 }
 
-function Dot({ agent }: { agent: AgentData }) {
-  const tone = agent.approved ? 'done' : agent.paused ? 'wait' : 'busy'
+function Dot({ agent, working }: { agent: AgentData; working: boolean }) {
+  const tone = agent.paused ? 'wait' : working ? 'busy' : 'idle'
   return <span className={`hq__dot hq__dot--${tone}`} aria-hidden="true" />
 }
 
-function statusText(agent: AgentData): string {
-  if (agent.approved) return 'Approved'
+/** Only a live task counts as work. Everything else rests. */
+function statusText(agent: AgentData, working: boolean): string {
   if (agent.paused) return 'Paused'
-  return 'Working'
+  return working ? 'Working' : 'Not working'
 }
 
 function timeAgo(value: string): string {
@@ -202,6 +202,29 @@ export function Office({ data }: { data: OfficeData }) {
   const [busy, setBusy] = useState<string | null>(null)
   const [workMode, setWorkMode] = useState<WorkMode>('brief')
   const [delegate, setDelegate] = useState<{ agentId: string; nonce: number } | null>(null)
+  // Who is on a task right now. The CMO does the work; a specialist is shown while a handoff runs.
+  const [workingIds, setWorkingIds] = useState<string[]>([])
+  const workingTimer = useRef<number | null>(null)
+
+  function setWorking(ids: string[], holdMs = 0) {
+    if (workingTimer.current) window.clearTimeout(workingTimer.current)
+    workingTimer.current = null
+    setWorkingIds(ids)
+    if (holdMs > 0) {
+      workingTimer.current = window.setTimeout(() => setWorkingIds([]), holdMs)
+    }
+  }
+
+  useEffect(() => () => {
+    if (workingTimer.current) window.clearTimeout(workingTimer.current)
+  }, [])
+
+  const isWorking = (agent: AgentData) => workingIds.includes(agent.id)
+  // The room sits any agent with no task in the rest frame; the floor paints z's over them.
+  const floorAgents = useMemo(
+    () => agents.map((agent) => ({ ...agent, approved: agent.approved || !workingIds.includes(agent.id) })),
+    [agents, workingIds],
+  )
 
   const cmo = useMemo(() => agents.find((agent) => agent.role === 'cmo') ?? null, [agents])
   const specialists = useMemo(() => agents.filter((agent) => agent.role !== 'cmo'), [agents])
@@ -241,7 +264,7 @@ export function Office({ data }: { data: OfficeData }) {
     () => (preview ? documents.find((doc) => doc.id === preview) ?? null : null),
     [documents, preview],
   )
-  /** Agents hired before characters were pickable wear the sheet for their desk. */
+  /** Agents added before characters were pickable wear the sheet for their desk. */
   const spriteOf = (agent: AgentData) => agent.sprite ?? agents.findIndex((item) => item.id === agent.id)
 
   useEffect(() => {
@@ -341,6 +364,7 @@ export function Office({ data }: { data: OfficeData }) {
     }
 
     setBusy('chat')
+    setWorking([cmo.id])
     setError('')
     setChatError('')
     setWorkMode(RESEARCH_RE.test(value) ? 'research' : 'brief')
@@ -367,6 +391,7 @@ export function Office({ data }: { data: OfficeData }) {
 
     if (!result.ok) {
       // The message stays in the thread, dimmed, with Retry beside it.
+      setWorking([])
       setFailed({ id: optimistic.id, text: value })
       return
     }
@@ -422,6 +447,10 @@ export function Office({ data }: { data: OfficeData }) {
         setPreview(doc.id)
       }
       setDelegate({ agentId: handoff.agentId, nonce: Date.now() })
+      // The specialist just did the work. Show it for a short, real window, then let them rest.
+      setWorking([handoff.agentId], 45000)
+    } else {
+      setWorking([])
     }
   }
 
@@ -439,39 +468,15 @@ export function Office({ data }: { data: OfficeData }) {
     void send(text)
   }
 
-  async function hire(slug: string) {
-    if (busy) return
-    setBusy(`hire-${slug}`)
-    setError('')
-
-    const result = await call({ type: 'hire', role: slug })
-    setBusy(null)
-
-    if (!result.ok) {
-      setError(result.error ?? 'That desk is taken.')
-      return
-    }
-
-    setAgents((prev) => [
-      ...prev,
-      {
-        id: String(result.agentId),
-        role: slug,
-        name: String(result.name ?? ROLE_MAP[slug]?.title ?? 'Agent'),
-        approved: false,
-        paused: false,
-        sprite: result.sprite === undefined || result.sprite === null ? null : Number(result.sprite),
-      },
-    ])
-  }
-
   async function runPlaybook(agentId: string, playbookId: string) {
     if (busy) return
     setBusy(`playbook-${playbookId}`)
+    setWorking([agentId])
     setError('')
 
     const result = await call({ type: 'playbook', agentId, playbookId })
     setBusy(null)
+    setWorking([])
 
     if (!result.ok) {
       setError(result.error ?? 'That playbook could not be pulled.')
@@ -634,18 +639,20 @@ export function Office({ data }: { data: OfficeData }) {
   async function briefClip(clip: MediaData) {
     const editor = agents.find((agent) => agent.role === 'video')
     if (!editor) {
-      setError('Hire the Video Editor first — the studio needs a pair of hands.')
+      setError('The studio has no editor yet.')
       return
     }
     if (busy) return
 
     setBusy(`brief-${clip.id}`)
+    setWorking([editor.id])
     setError('')
     setPanel('studio')
     setStudioDoc(null)
 
     const result = await call({ type: 'video-brief', agentId: editor.id, mediaId: clip.id })
     setBusy(null)
+    setWorking([])
 
     if (!result.ok) {
       setError(result.error ?? 'The editor could not pick that up.')
@@ -721,7 +728,7 @@ export function Office({ data }: { data: OfficeData }) {
           setProfileId(null)
         }}
       >
-        <PixelOffice agents={agents} decor={decor} delegate={delegate} />
+        <PixelOffice agents={floorAgents} decor={decor} delegate={delegate} />
 
         <div className="hq__spots">
           {SPOTS.map((spot, index) => {
@@ -768,6 +775,13 @@ export function Office({ data }: { data: OfficeData }) {
                     {index === 0 && <span className="hq__crown" aria-hidden="true" />}
                     {agent.name}
                   </span>
+                  {!agent.paused && !isWorking(agent) && (
+                    <span className="hq__sleep" aria-hidden="true">
+                      <i>z</i>
+                      <i>z</i>
+                      <i>z</i>
+                    </span>
+                  )}
                 </button>
                 <button
                   className="hq__hit"
@@ -821,7 +835,7 @@ export function Office({ data }: { data: OfficeData }) {
                     onClick={() => showView('office')}
                     aria-label="Open the Pixel Office"
                   >
-                    <PixelOffice agents={agents} decor={decor} delegate={delegate} />
+                    <PixelOffice agents={floorAgents} decor={decor} delegate={delegate} />
                   </button>
                 </div>
 
@@ -1053,8 +1067,8 @@ export function Office({ data }: { data: OfficeData }) {
                         <b>{agent.name}</b>
                         <small>{role?.title ?? agent.role}</small>
                         <span className="hq__state">
-                          <Dot agent={agent} />
-                          {statusText(agent)}
+                          <Dot agent={agent} working={isWorking(agent)} />
+                          {statusText(agent, isWorking(agent))}
                         </span>
                       </div>
                       <div className="hq__card-actions">
@@ -1083,25 +1097,6 @@ export function Office({ data }: { data: OfficeData }) {
                 })}
               </div>
 
-              <p className="hq__label">Hire · free</p>
-              {ROLES.filter((role) => !agents.some((agent) => agent.role === role.slug)).length === 0 && (
-                <p className="hq__muted">Every desk is taken.</p>
-              )}
-              {ROLES.filter((role) => !agents.some((agent) => agent.role === role.slug)).map((role) => (
-                <div className="hq__channel" key={role.slug}>
-                  <AgentSprite roleSlug={role.slug} name={role.slug} size={2} />
-                  <div className="hq__card-text">
-                    <b>{role.title}</b>
-                    <small>
-                      {role.plate} · {role.focus.slice(0, 2).join(', ')}
-                    </small>
-                  </div>
-                  <button className="hq__mini" onClick={() => hire(role.slug)} disabled={busy === `hire-${role.slug}`}>
-                    {busy === `hire-${role.slug}` ? 'Hiring…' : 'Hire'}
-                  </button>
-                </div>
-              ))}
-
               <p className="hq__label">Account</p>
               <p className="hq__muted">{data.me.email}</p>
               <button className="hq__mini hq__mini--ghost" onClick={signOut}>
@@ -1116,19 +1111,15 @@ export function Office({ data }: { data: OfficeData }) {
                 <AgentSprite roleSlug="video" name={editor?.name ?? 'Video Editor'} size={2} />
                 <div className="hq__card-text">
                   <b>{editor ? editor.name : 'No Video Editor yet'}</b>
-                  <small>
-                    {editor ? 'Edit plans and cutdowns' : 'Hire to cut from the studio'}
-                  </small>
+                  <small>{editor ? 'Edit plans and cutdowns' : 'No editor on the floor'}</small>
                 </div>
                 {editor ? (
                   <span className="hq__state">
-                    <Dot agent={editor} />
-                    {statusText(editor)}
+                    <Dot agent={editor} working={isWorking(editor)} />
+                    {statusText(editor, isWorking(editor))}
                   </span>
                 ) : (
-                  <button className="hq__mini" onClick={() => hire('video')} disabled={busy === 'hire-video'}>
-                    {busy === 'hire-video' ? 'Hiring…' : 'Hire'}
-                  </button>
+                  <span className="hq__muted">—</span>
                 )}
               </div>
 
@@ -1389,7 +1380,7 @@ export function Office({ data }: { data: OfficeData }) {
       )}
 
       {view === 'office' && profile && (
-        <section className="hq__profile" aria-label={`${profile.name}, ${statusText(profile)}`}>
+        <section className="hq__profile" aria-label={`${profile.name}, ${statusText(profile, isWorking(profile))}`}>
           <div className="hq__profile-head">
             <AgentSprite roleSlug={profile.role} name={profile.name} size={2} />
             <div className="hq__card-text">
@@ -1397,8 +1388,8 @@ export function Office({ data }: { data: OfficeData }) {
               <small>{ROLE_MAP[profile.role]?.title ?? profile.role}</small>
             </div>
             <span className="hq__state">
-              <Dot agent={profile} />
-              {statusText(profile)}
+              <Dot agent={profile} working={isWorking(profile)} />
+              {statusText(profile, isWorking(profile))}
             </span>
             <button className="hq__close" onClick={() => setProfileId(null)} aria-label="Close">
               ×

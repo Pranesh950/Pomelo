@@ -506,7 +506,7 @@ async function cmoReply(
 
   const roster = hired.length
     ? [
-        'Hired specialists you can hand work to:',
+        'Your specialists, all on the floor:',
         ...hired.map((person) => {
           const role = ROLE_MAP[person.role]
           return `- ${person.name}: ${role?.title ?? person.role} (role "${person.role}") — ${role?.focus.join(', ') ?? 'marketing'}`
@@ -514,13 +514,13 @@ async function cmoReply(
         'Only delegate when the request clearly belongs to a specialist. Use delegate_to_specialist with their exact role and a specific brief. Otherwise answer it yourself.',
         'When you delegate, reply to the user in one or two sentences: who you are calling in and what you asked them for. The specialist writes the document separately.',
       ].join('\n')
-    : 'No specialists are hired yet. Answer what you can yourself. If the request needs a specialist, say which desk to hire and why; do not pretend someone is working on it.'
+    : 'The floor has no specialists yet. Answer what you can yourself; do not pretend someone is working on it.'
 
   const tools: Tool[] = hired.length
     ? [
         tool({
           name: 'delegate_to_specialist',
-          description: `Hand a piece of work to one of the CMO's hired specialists. They write a document on their desk. Use this only when the request clearly matches that specialist's role: ${hired
+          description: `Hand a piece of work to a specialist on the floor. They write a document on their desk. Use this only when the request clearly matches that specialist's role: ${hired
             .map((person) => `${person.name} (${person.role})`)
             .join(', ')}.`,
           parameters: z.object({

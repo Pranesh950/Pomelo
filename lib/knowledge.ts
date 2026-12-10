@@ -438,7 +438,7 @@ My strongest ground is ${focus.join(', ')}. Ask me about one of those, or genera
 
 const INTROS: Record<string, (company: string) => string> = {
   cmo: (company: string) =>
-    `I am the CMO at ${company}. Before we hire anyone else, we answer four questions: who this is for, what we promise, where we reach them, and what number proves it worked.\n\nI would start with one audience, one promise, one channel. Ask me **positioning**, **ICP**, **budget** or **metrics** — or pull the 90-day plan and we will put dates on it.`,
+    `I am the CMO at ${company}. Before we spend anything, we answer four questions: who this is for, what we promise, where we reach them, and what number proves it worked.\n\nI would start with one audience, one promise, one channel. Ask me **positioning**, **ICP**, **budget** or **metrics** — or pull the 90-day plan and we will put dates on it.`,
   content: (company: string) =>
     `Content Strategist, on the desk. My job is the engine, not the blog: three pillars, one cluster each, and a cadence ${company} can keep in a busy month.\n\nAsk me **content**, **calendar** or **what should we write**, or pull the content engine blueprint.`,
   seo: (company: string) =>

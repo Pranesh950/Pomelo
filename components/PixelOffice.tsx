@@ -330,7 +330,6 @@ function drawScene(
   typingFrame: number,
   decor: string[],
   anim: Anim,
-  lean = -1,
 ): void {
   const { layout } = scene
   ctx.clearRect(0, 0, OFFICE_W, OFFICE_H)
@@ -408,7 +407,7 @@ function drawScene(
     if (anim?.phase === 'walk' && anim.walkerIndex === index) return
 
     const sheet = scene.characters[(agent.sprite ?? index) % scene.characters.length]
-    const resting = agent.paused || agent.approved || lean === index
+    const resting = agent.paused || agent.approved
     const onPhone = anim?.phase === 'call' && anim.callerIndex === index
     const frame = onPhone ? PHONE_FRAMES[typingFrame] : resting ? IDLE_FRAME : TYPE_FRAMES[typingFrame]
     const x = Math.round((seat.col + 0.5) * TILE - FRAME_W / 2)
@@ -482,8 +481,6 @@ export function PixelOffice({
     let timer: number | undefined
     let observer: IntersectionObserver | undefined
     let typingFrame = 0
-    let ticks = 0
-    let lean = -1
 
     const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
 
@@ -494,7 +491,7 @@ export function PixelOffice({
         const paint = () => {
           if (animRef.current) return
           ctx.imageSmoothingEnabled = false
-          drawScene(ctx, scene, agents, still ? 0 : typingFrame, decor, null, still ? -1 : lean)
+          drawScene(ctx, scene, agents, still ? 0 : typingFrame, decor, null)
         }
         paintRef.current = paint
         paint()
@@ -502,9 +499,6 @@ export function PixelOffice({
 
         const advance = () => {
           typingFrame = typingFrame === 0 ? 1 : 0
-          ticks += 1
-          // One person sits back for a moment, every ten seconds or so.
-          lean = ticks % 32 < 4 ? 1 + (Math.floor(ticks / 32) % 4) : -1
           paint()
         }
         const start = () => {

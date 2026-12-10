@@ -61,7 +61,7 @@ function briefing(office: NanobotOffice): string {
       : '## Company file\nThe user has not filled in the company file yet. Work from what they say in this chat and never invent facts about the company.',
     team.length
       ? `## Your team\n${team.map((member) => `${member.name} (${member.title})`).join(', ')}.\nYou cannot hand work to them from this chat and you have no tools that change the office. Never say you called, briefed, tasked or handed anything to a teammate, and never name a desk that is not on this list. If specialist work is needed, name one of them; otherwise give the user the next step yourself.`
-      : '## Your team\nNo specialists are hired yet. Do the work yourself. If the request needs one, say which desk to hire and why.',
+      : '## Your team\nThe floor has no specialists yet. Do the work yourself.',
     [
       '## How to do the work',
       '- Decide the job first (diagnose, decide, plan, write or measure), then answer it. Do not label the job in the reply.',

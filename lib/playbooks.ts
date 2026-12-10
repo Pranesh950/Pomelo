@@ -39,7 +39,7 @@ One audience, one promise, one channel for the quarter. Everything below is desi
 ### Weeks 11–13 · lock the playbook
 - Write down what worked as a checklist someone else could run.
 - Set next quarter's target from this quarter's actuals.
-- Hire the second specialist: ${ctx.company}'s bottleneck decides which.
+- Add the next specialist when a bottleneck shows: ${ctx.company}'s numbers decide which.
 
 ### The numbers
 | Week | Metric | Target |

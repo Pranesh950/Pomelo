@@ -27,7 +27,7 @@ export const ROLES: Role[] = [
     color: '#ffd98a',
     tagline: 'Runs the department',
     blurb:
-      'Your first hire. Positioning, budget, channel picks and the order to do things in. Ask before you spend a dollar.',
+      'Runs the department. Positioning, budget, channel picks and the order to do things in. Ask before you spend a dollar.',
     front: 'strategy',
     focus: ['Positioning', 'Budget & channel mix', '90-day planning', 'Metrics'],
     playbooks: [

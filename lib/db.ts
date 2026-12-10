@@ -2,7 +2,7 @@ import { neon } from '@neondatabase/serverless'
 
 type Row = Record<string, any>
 
-type Sql = ((strings: TemplateStringsArray, ...values: any[]) => Promise<Row[]>) & {
+export type Sql = ((strings: TemplateStringsArray, ...values: any[]) => Promise<Row[]>) & {
   query: (text: string, params?: any[]) => Promise<Row[]>
 }
 
