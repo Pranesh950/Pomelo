@@ -7665,7 +7665,7 @@ body {
 }
 
 .home .chat--mock .chat__foot {
-  padding: 10px 26px 16px;
+  padding: 10px 0 16px;
   border-top: 0;
   background: transparent;
 }
@@ -8634,7 +8634,7 @@ body {
   }
 
   .home .chat--mock .chat__foot {
-    padding: 10px 18px 14px;
+    padding: 10px 0 14px;
   }
 
   .home .home__team {
@@ -9329,15 +9329,15 @@ body {
 }
 
 .chat__actions {
-  gap: 2px;
-  margin: 4px 0 0 -8px;
+  gap: 4px;
+  margin: 6px 0 0 -8px;
 }
 
 .chat__act {
   width: 32px;
   height: 32px;
-  border-radius: 8px;
-  color: var(--muted);
+  border-radius: 6px;
+  color: #7a6d5f;
 }
 
 .chat__act svg {
@@ -9414,9 +9414,13 @@ body {
 }
 
 .chat__send--stop {
-  border-color: var(--line-2);
-  background: transparent;
-  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fffdf8;
+}
+
+.chat__send--stop:hover {
+  background: #3a3229;
 }
 
 .chat__note {
@@ -9443,16 +9447,41 @@ body {
 }
 
 .chat__starter {
-  padding: 12px 14px;
+  padding: 11px 18px;
   border: 1px solid #dbd0bf;
-  border-radius: 12px;
+  border-radius: 999px;
   background: transparent;
   font-size: 14px;
+  text-align: center;
 }
 
 .chat__starter:hover {
   border-color: var(--ink-soft);
   background: #fffdf8;
+}
+
+/* The quick actions above the composer: the same pill as a starter. */
+.chat__foot .hq__chat-tools {
+  padding: 0 0 8px;
+  gap: 8px;
+}
+
+.chat__foot .hq__chip {
+  padding: 8px 14px;
+  border: 1px solid #dbd0bf;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--body);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.chat__foot .hq__chip:hover {
+  border-color: var(--ink-soft);
+  background: #f3e9dd;
 }
 
 /* The waiting row: a turning spark, a shimmer and the real stage. */
@@ -9552,6 +9581,25 @@ body {
   }
 }
 
+/* Scroll to the newest turn: a small round button, as in the reference. */
+.chat__jump {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 1px solid #dbd0bf;
+  border-radius: 50%;
+  background: #fffdf8;
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(17, 17, 17, 0.06);
+}
+
+.chat__jump:hover {
+  background: #f3e9dd;
+}
+
 /* The hero mock: the same chat inside its window frame. */
 .home .chat--mock .chat__scroll {
   padding: 22px 0 0;
@@ -9582,7 +9630,7 @@ body {
 }
 
 .home .chat--mock .chat__foot {
-  padding: 10px 26px 16px;
+  padding: 10px 0 16px;
 }
 
 @media (max-width: 720px) {
@@ -9601,7 +9649,7 @@ body {
   }
 
   .home .chat--mock .chat__foot {
-    padding: 10px 18px 14px;
+    padding: 10px 0 14px;
   }
 }
 
