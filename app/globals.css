@@ -9907,7 +9907,7 @@ body {
   padding: 0 8px;
   border: 0;
   border-radius: 8px;
-  background: #f1dfcd;
+  background: rgba(77, 58, 84, 0.055);
   color: var(--ink);
   font-family: inherit;
   font-size: 14px;
@@ -9917,7 +9917,7 @@ body {
 }
 
 .oc__new:hover {
-  background: #ecd7c1;
+  background: rgba(77, 58, 84, 0.09);
 }
 
 .oc__new[disabled] {
@@ -10060,7 +10060,8 @@ body {
 
 .oc__pin--on,
 .oc__recent--on {
-  background: var(--oc-lime-soft);
+  background: rgba(169, 195, 63, 0.13);
+  box-shadow: inset 2px 0 0 #a9c33f;
   color: var(--ink);
 }
 
@@ -10125,7 +10126,7 @@ body {
 
 .oc__account {
   position: absolute;
-  right: 14px;
+  right: 8px;
   top: 8px;
   display: grid;
   place-items: center;
@@ -10734,14 +10735,10 @@ body {
     display: grid;
   }
 
-  .oc__account {
-    display: none;
-  }
-
   .oc__top {
     justify-content: flex-end;
     height: 58px;
-    padding: 14px 16px 0;
+    padding: 14px 52px 0 16px;
   }
 
   .oc__plan {
