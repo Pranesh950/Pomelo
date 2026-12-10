@@ -1,7 +1,10 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
+import { ChannelRun } from '@/components/ChannelRun'
+import { BountyScene, SponsorScene } from '@/components/ConnectScenes'
 import { AgreeScene, FindScene, RunScene } from '@/components/CreatorScenes'
 import { FlipList } from '@/components/FlipList'
+import { BriefScene, ChannelScene, ClaimScene } from '@/components/HowScenes'
 import { InView } from '@/components/InView'
 import { PixelOffice } from '@/components/PixelOffice'
 import { VeraChat } from '@/components/VeraChat'
@@ -11,8 +14,6 @@ import { ROLES } from '@/lib/roles'
 export const dynamic = 'force-dynamic'
 
 const DESKS = [{ sprite: 4 }, { sprite: 1 }, { sprite: 2 }, { sprite: 3 }]
-
-const CHANNELS = ['Podcasts', 'Reels', 'YouTube', 'LinkedIn', 'Newsletters']
 
 const DESK_ROWS = ROLES.map((role) => ({ id: role.slug, title: role.title }))
 
@@ -86,16 +87,33 @@ export default async function Home({
 
         <section className="home__networks" id="networks">
           <p className="home__kicker">
-            <span>01</span> — Where the ads run
+            <span>01</span> — How it works
           </p>
-          <h2 className="home__h2">One brief. Ads where people watch.</h2>
-          <p className="home__channels">
-            {CHANNELS.map((channel) => (
-              <span className="home__channel" key={channel}>
-                {channel}
-              </span>
-            ))}
+          <h2 className="home__h2">Post a brief. A creator makes the ad.</h2>
+          <p className="home__networks-lede">
+            You say what you need. A creator says yes. The ad runs.
           </p>
+          <ol className="home__how">
+            <li>
+              <InView className="home__how-art" ariaHidden>
+                <BriefScene />
+              </InView>
+              <span className="home__how-title">You post the brief.</span>
+            </li>
+            <li>
+              <InView className="home__how-art" ariaHidden>
+                <ClaimScene />
+              </InView>
+              <span className="home__how-title">A creator claims it.</span>
+            </li>
+            <li>
+              <InView className="home__how-art" ariaHidden>
+                <ChannelScene />
+              </InView>
+              <span className="home__how-title">The ad runs.</span>
+            </li>
+          </ol>
+          <ChannelRun />
         </section>
 
         <section className="home__desks" id="desks">
@@ -145,6 +163,43 @@ export default async function Home({
                 </p>
               </li>
             </ol>
+          </div>
+        </section>
+
+        <section className="home__connect home__ways" id="ways">
+          <div className="home__connect-inner">
+            <p className="home__kicker">
+              <span>04</span> — Two ways to connect
+            </p>
+            <h2>Pick a bounty or a sponsor.</h2>
+            <div className="home__ways-grid">
+              <article className="home__way">
+                <p className="home__way-label">Bounty — short term</p>
+                <p className="home__way-line">One brief, one ad, one payment.</p>
+                <InView className="home__way-art" ariaHidden>
+                  <BountyScene />
+                </InView>
+                <ul className="home__way-list">
+                  <li>You post the brief and the budget.</li>
+                  <li>Creators claim it. You pick one.</li>
+                  <li>It goes out and you pay once.</li>
+                </ul>
+              </article>
+              <article className="home__way">
+                <p className="home__way-label">Sponsor — long term</p>
+                <p className="home__way-line">
+                  One creator, a set number of posts, paid each month.
+                </p>
+                <InView className="home__way-art" ariaHidden>
+                  <SponsorScene />
+                </InView>
+                <ul className="home__way-list">
+                  <li>You take a slot on a creator&apos;s calendar.</li>
+                  <li>Your brand goes in the post, every time.</li>
+                  <li>You pay each month. Cancel with notice.</li>
+                </ul>
+              </article>
+            </div>
           </div>
         </section>
       </main>
