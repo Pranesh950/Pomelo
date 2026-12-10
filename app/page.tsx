@@ -13,14 +13,14 @@ export const dynamic = 'force-dynamic'
 const DESKS = [{ sprite: 4 }, { sprite: 1 }, { sprite: 2 }, { sprite: 3 }]
 
 const CHANNELS = [
-  { name: 'Podcasts', icon: 'mic' },
-  { name: 'Reels', icon: 'reel' },
-  { name: 'YouTube', icon: 'play' },
-  { name: 'LinkedIn', icon: 'in' },
-  { name: 'Newsletters', icon: 'mail' },
+  { name: 'Podcasts', note: 'host reads', icon: 'mic' },
+  { name: 'Reels', note: 'short video', icon: 'reel' },
+  { name: 'YouTube', note: 'pre-roll', icon: 'play' },
+  { name: 'LinkedIn', note: 'sponsored post', icon: 'in' },
+  { name: 'Newsletters', note: 'slot in the mail', icon: 'mail' },
 ]
 
-const DESK_ROWS = ROLES.map((role) => ({ id: role.slug, title: role.title, plate: role.plate }))
+const DESK_ROWS = ROLES.map((role) => ({ id: role.slug, title: role.title }))
 
 function NetworkIcon({ name }: { name: string }) {
   const stroke = {
@@ -93,7 +93,7 @@ export default async function Home({
         </Link>
         <nav className="home__links" aria-label="Sections">
           <Link href="/networks">Networks</Link>
-          <a href="#desks">Desks</a>
+          <a href="#desks">Agents</a>
         </nav>
         <div className="home__nav-actions">
           {me ? (
@@ -133,12 +133,15 @@ export default async function Home({
         </section>
 
         <section className="home__networks" id="networks">
-          <h2 className="home__h2">Ads on channels people watch.</h2>
+          <h2 className="home__h2">One brief. Ads where people watch.</h2>
           <div className="home__chans">
             {CHANNELS.map((channel) => (
               <span className="home__chan" key={channel.name}>
                 <NetworkIcon name={channel.icon} />
-                {channel.name}
+                <span className="home__chan-text">
+                  <span className="home__chan-name">{channel.name}</span>
+                  <span className="home__chan-note">{channel.note}</span>
+                </span>
               </span>
             ))}
           </div>
@@ -146,7 +149,7 @@ export default async function Home({
 
         <section className="home__desks" id="desks">
           <div className="desk-top">
-            <h2 className="home__h2">The desks.</h2>
+            <h2 className="home__h2">Manage your agents from one view.</h2>
             <figure className="desk-top__art">
               <PixelOffice agents={DESKS} />
             </figure>
@@ -155,23 +158,26 @@ export default async function Home({
         </section>
 
         <section className="home__connect" id="creators">
-          <h2>Your team writes the ads. Creators post them.</h2>
-          <InView className="home__connect-art" ariaHidden>
-            <span className="home__person home__person--l">
-              <AgentSprite roleSlug="brand" name="Business" size={5} />
-            </span>
-            <span className="home__wire">
-              <i className="home__packet" />
-            </span>
-            <span className="home__person home__person--r">
-              <AgentSprite roleSlug="social" name="Creator" size={5} />
-            </span>
-          </InView>
+          <h2>Your team writes the ad. A creator posts it to their people.</h2>
+          <div className="home__connect-side">
+            <InView className="home__connect-art" ariaHidden>
+              <span className="home__person home__person--l">
+                <AgentSprite roleSlug="brand" name="Business" size={5} />
+              </span>
+              <span className="home__wire">
+                <i className="home__packet" />
+              </span>
+              <span className="home__person home__person--r">
+                <AgentSprite roleSlug="social" name="Creator" size={5} />
+              </span>
+            </InView>
+            <p className="home__connect-line">Vera sends the brief. The creator gets paid to post it.</p>
+          </div>
         </section>
 
         <section className="home__end">
           <h2>
-            Four picks. Then <em>your CMO</em> writes.
+            Answer four questions. <em>Your CMO</em> writes the plan.
           </h2>
           <div className="home__ctas">
             <Link className="home__button" href={cta}>

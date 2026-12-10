@@ -2,44 +2,67 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { AgentSprite } from '@/components/AgentSprite'
+import { DeskScene } from '@/components/DeskScenes'
 
 export type FlipRow = {
   id: string
   title: string
-  plate: string
 }
 
-/** One desk typing at a monitor. All of it is CSS: hands, screen and cursor. */
-function DeskScene({ id, title }: { id: string; title: string }) {
-  return (
-    <span className="desk-anim" aria-hidden="true">
-      <span className="desk-anim__agent">
-        <AgentSprite roleSlug={id} name={title} size={3} />
-      </span>
-      <span className="desk-anim__monitor">
-        <span className="desk-anim__screen">
-          <i className="desk-anim__line desk-anim__line--a" />
-          <i className="desk-anim__line desk-anim__line--b" />
-          <i className="desk-anim__cursor" />
-        </span>
-      </span>
-      <span className="desk-anim__desk">
-        <i className="desk-anim__keyboard" />
-      </span>
-      <i className="desk-anim__hand desk-anim__hand--l" />
-      <i className="desk-anim__hand desk-anim__hand--r" />
-    </span>
-  )
+/** The line on each front and what the agent hands back on the back. */
+const COPY: Record<string, { line: string; back: string }> = {
+  cmo: { line: 'Runs the team. Answers you.', back: 'A plan you can read.' },
+  content: { line: 'Plans the week.', back: 'A calendar with topics.' },
+  seo: { line: 'Finds what people search.', back: 'Pages ranked to a keyword.' },
+  paid: { line: 'Buys the placements.', back: 'Ads live, spend in check.' },
+  email: { line: 'Writes and sends the email.', back: 'A mail that gets opened.' },
+  social: { line: 'Posts and replies.', back: 'Posts out on schedule.' },
+  brand: { line: 'Sets the look.', back: 'One look, everywhere.' },
+  analytics: { line: 'Measures what worked.', back: 'A clear read on results.' },
+  video: { line: 'Cuts the clips.', back: 'Short video, cut and ready.' },
+  copy: { line: 'Writes the words.', back: 'Copy you can post.' },
 }
 
 /**
  * A stack of cards, one per desk. A row flips on hover, and on a phone each row
- * flips in turn when the stack scrolls into view.
+ * flips in turn when the stack scrolls into view. Only an open row on screen
+ * runs its scene.
  */
 export function FlipList({ rows }: { rows: FlipRow[] }) {
   const stack = useRef<HTMLDivElement | null>(null)
   const timers = useRef<number[]>([])
   const [open, setOpen] = useState<string[]>([])
+  const [inView, setInView] = useState<string[]>([])
+
+  // Each row reports when it is on screen, so its scene can stop when it leaves.
+  useEffect(() => {
+    const element = stack.current
+    if (!element) return
+    const items = Array.from(element.querySelectorAll<HTMLElement>('.flip__row'))
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setInView((prev) => {
+          let next = prev
+          for (const entry of entries) {
+            const id = (entry.target as HTMLElement).dataset.id
+            if (!id) continue
+            const has = next.includes(id)
+            if (entry.isIntersecting && !has) {
+              if (next === prev) next = [...prev]
+              next = [...next, id]
+            } else if (!entry.isIntersecting && has) {
+              if (next === prev) next = [...prev]
+              next = next.filter((item) => item !== id)
+            }
+          }
+          return next
+        })
+      },
+      { threshold: 0.3 },
+    )
+    items.forEach((item) => observer.observe(item))
+    return () => observer.disconnect()
+  }, [rows])
 
   useEffect(() => {
     const element = stack.current
@@ -88,11 +111,20 @@ export function FlipList({ rows }: { rows: FlipRow[] }) {
     <div className="flip" ref={stack}>
       {rows.map((row) => {
         const isOpen = open.includes(row.id)
+        const copy = COPY[row.id] ?? { line: '', back: '' }
+        const className = [
+          'flip__row',
+          isOpen ? 'is-open' : '',
+          inView.includes(row.id) ? 'is-live' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')
         return (
           <button
             key={row.id}
             type="button"
-            className={isOpen ? 'flip__row is-open' : 'flip__row'}
+            className={className}
+            data-id={row.id}
             aria-expanded={isOpen}
             onClick={() =>
               setOpen((prev) =>
@@ -103,11 +135,19 @@ export function FlipList({ rows }: { rows: FlipRow[] }) {
             <span className="flip__inner">
               <span className="flip__face">
                 <AgentSprite roleSlug={row.id} name={row.title} size={2} />
-                <span className="flip__title">{row.title}</span>
-                <span className="flip__plate">{row.plate}</span>
+                <span className="flip__front">
+                  <span className="flip__title">{row.title}</span>
+                  <span className="flip__line">{copy.line}</span>
+                </span>
               </span>
               <span className="flip__back">
-                <DeskScene id={row.id} title={row.title} />
+                <span className="flip__scene">
+                  <DeskScene id={row.id} />
+                </span>
+                <span className="flip__hand">
+                  <span className="flip__hand-label">Hands back</span>
+                  <span className="flip__hand-line">{copy.back}</span>
+                </span>
               </span>
             </span>
           </button>

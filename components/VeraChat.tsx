@@ -9,7 +9,7 @@ import { Thinking } from '@/components/Thinking'
 
 const REPLY =
   'Fix the onboarding. Show the first win in five minutes, then send the day-two email that asks them back.'
-const STEPS = ['Reading your brief', 'Checking the office', 'Writing the reply']
+const STEPS = ['Reading your brief', 'Briefing the specialists', 'Writing the reply']
 
 /**
  * The hero chat, built from the same pieces as the office chat: one column,
@@ -101,7 +101,7 @@ export function VeraChat() {
       </footer>
 
       <p className="sr-only" role="status" aria-live="polite">
-        {phase === 'done' ? 'Answer ready' : 'Vera is writing'}
+        {phase === 'done' ? 'Reply ready' : 'Vera is writing'}
       </p>
     </div>
   )

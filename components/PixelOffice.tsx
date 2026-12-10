@@ -2,11 +2,12 @@
 
 import { useEffect, useRef } from 'react'
 import { decorPieces } from '@/lib/decor'
+import { ROLES } from '@/lib/roles'
 
 /**
  * The office floor is drawn with the Pixel Agents art pack (MIT, pixel-agents-hq/pixel-agents):
  * a 21x13 tilemap, auto-tiled walls, furniture from their manifests, and characters made from
- * their wardrobe sheets. Polema's marketing agents sit at the nine desks.
+ * their wardrobe sheets. Polema's marketing agents sit at the desks.
  */
 
 export const OFFICE_W = 27 * 16
@@ -603,7 +604,7 @@ export function PixelOffice({
       width={OFFICE_W}
       height={OFFICE_H}
       role="img"
-      aria-label="A pixel-art marketing studio: nine desks with monitors, plants, wall art and a clock."
+      aria-label={`A pixel-art marketing studio: ${ROLES.length} desks with monitors, plants, wall art and a clock.`}
     />
   )
 }

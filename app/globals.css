@@ -5352,15 +5352,32 @@ body {
 
 .home__chan {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 9px;
+}
+
+.home__chan-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.home__chan-name {
   color: var(--ink-soft);
   font-size: 14px;
+  line-height: 1.4;
+}
+
+.home__chan-note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.3;
 }
 
 .home__net-icon {
   display: grid;
   place-items: center;
+  margin-top: 2px;
   color: var(--pink-deep);
 }
 
@@ -5435,7 +5452,7 @@ body {
 .flip__inner {
   position: relative;
   display: block;
-  height: 96px;
+  height: 116px;
   transform-style: preserve-3d;
   transition: transform 400ms cubic-bezier(0.45, 0.05, 0.55, 0.95);
 }
@@ -5463,7 +5480,8 @@ body {
 
 .flip__back {
   justify-content: center;
-  padding: 0 12px;
+  gap: 32px;
+  padding: 0 22px;
   transform: rotateX(180deg);
 }
 
@@ -5480,15 +5498,17 @@ body {
   color: var(--pink-deep);
 }
 
-.flip__plate {
-  margin-left: auto;
-  color: var(--muted);
-  font-family: var(--px);
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  white-space: nowrap;
+.flip__front {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.flip__line {
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.35;
 }
 
 .flip__row:focus-visible {
@@ -5496,129 +5516,379 @@ body {
   outline-offset: 3px;
 }
 
-/* The back of a card: one person at a desk, typing. */
-.desk-anim {
-  position: relative;
+/* Each back is a small pixel scene of the work. The still is the finished
+   frame; motion runs only while the row is open and on screen. */
+.flip__scene {
   display: block;
-  width: 176px;
-  height: 84px;
+  flex: none;
+  width: 360px;
+  height: 108px;
+}
+
+.desk-scene {
+  display: block;
+  width: 100%;
+  height: 100%;
   image-rendering: pixelated;
 }
 
-.desk-anim__agent {
-  position: absolute;
-  left: 26px;
-  bottom: 22px;
+.flip__hand {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  max-width: 230px;
 }
 
-.desk-anim__monitor {
-  position: absolute;
-  right: 30px;
-  bottom: 38px;
-  width: 42px;
-  height: 30px;
-  border: 3px solid #4b3a52;
-  background: #c9c2c9;
+.flip__hand-label {
+  color: var(--muted);
+  font-family: var(--px);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-.desk-anim__screen {
-  position: absolute;
-  inset: 3px;
-  background: #dfe9d2;
-  animation: screen-flicker 1.2s steps(1, end) infinite;
-  animation-play-state: paused;
+.flip__hand-line {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
-.desk-anim__line {
-  position: absolute;
-  left: 3px;
-  height: 2px;
-  background: #8d9a80;
-  animation-play-state: paused;
+/* Still frames: the base state is the end of the work. */
+.sc-vid-a {
+  opacity: 0;
 }
 
-.desk-anim__line--a {
-  top: 4px;
-  width: 18px;
-  animation: line-a 1.8s steps(2, end) infinite;
+.sc-vid-b {
+  opacity: 1;
 }
 
-.desk-anim__line--b {
-  top: 9px;
-  width: 12px;
-  animation: line-b 2.2s steps(2, end) infinite;
+.sc-copy-b {
+  opacity: 0.4;
 }
 
-.desk-anim__cursor {
-  position: absolute;
-  right: 4px;
-  bottom: 4px;
-  width: 4px;
-  height: 4px;
-  background: var(--pink-deep);
-  animation: cursor-blink 1s steps(1, end) infinite;
-  animation-play-state: paused;
+.sc-paid-fill,
+.sc-paid-bar,
+.sc-an-bar,
+.sc-an-circle,
+.sc-brand-type,
+.sc-copy-line,
+.sc-copy-tick {
+  transform-box: fill-box;
 }
 
-.desk-anim__desk {
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 12px;
-  height: 20px;
-  border-top: 4px solid #b3825f;
-  border-bottom: 3px solid #4e3323;
-  background: #8a5f3f;
+.sc-paid-fill,
+.sc-paid-bar,
+.sc-an-bar {
+  transform-origin: 50% 100%;
 }
 
-.desk-anim__keyboard {
-  position: absolute;
-  left: 48px;
-  top: -3px;
-  width: 30px;
-  height: 3px;
-  background: #d9cfc4;
+.sc-brand-type,
+.sc-copy-line {
+  transform-origin: 0 50%;
 }
 
-.desk-anim__hand {
-  position: absolute;
-  bottom: 32px;
-  width: 8px;
-  height: 6px;
-  border: 2px solid #a9755c;
-  background: #f7c8a6;
-  animation: hand-type 0.32s steps(1, end) infinite;
-  animation-play-state: paused;
+.sc-an-circle,
+.sc-copy-tick {
+  transform-origin: 50% 50%;
 }
 
-.desk-anim__hand--l {
-  left: 64px;
+/* Staggered starts. */
+.sc-content-card--1 {
+  animation-delay: 0.05s;
 }
 
-.desk-anim__hand--r {
-  left: 78px;
-  animation-delay: 0.16s;
+.sc-content-card--2 {
+  animation-delay: 0.3s;
 }
 
-.flip__row:hover .desk-anim *,
-.flip__row:focus-visible .desk-anim *,
-.flip__row.is-open .desk-anim * {
-  animation-play-state: running;
+.sc-content-card--3 {
+  animation-delay: 0.55s;
 }
 
-@keyframes screen-flicker {
-  0%,
-  49% {
-    background: #dfe9d2;
+.sc-seo-row--2 {
+  animation-delay: 0.12s;
+}
+
+.sc-seo-row--3 {
+  animation-delay: 0.24s;
+}
+
+.sc-seo-row--1 {
+  animation-delay: 0.36s;
+}
+
+.sc-paid-bar--2 {
+  animation-delay: 0.12s;
+}
+
+.sc-paid-bar--3 {
+  animation-delay: 0.24s;
+}
+
+.sc-mail-seg--2 {
+  animation-delay: 0.1s;
+}
+
+.sc-mail-seg--3 {
+  animation-delay: 0.2s;
+}
+
+.sc-mail-seg--4 {
+  animation-delay: 0.3s;
+}
+
+.sc-social-b1 {
+  animation-delay: 0.5s;
+}
+
+.sc-social-b2 {
+  animation-delay: 0.8s;
+}
+
+.sc-brand-chip--1 {
+  animation-delay: 0.05s;
+}
+
+.sc-brand-chip--2 {
+  animation-delay: 0.15s;
+}
+
+.sc-brand-chip--3 {
+  animation-delay: 0.25s;
+}
+
+.sc-brand-chip--4 {
+  animation-delay: 0.35s;
+}
+
+.sc-brand-chip--5 {
+  animation-delay: 0.45s;
+}
+
+.sc-brand-block--1 {
+  --sx: -8px;
+  --sy: -8px;
+}
+
+.sc-brand-block--2 {
+  --sx: 8px;
+  --sy: -8px;
+}
+
+.sc-brand-block--3 {
+  --sx: -8px;
+  --sy: 8px;
+}
+
+.sc-brand-block--4 {
+  --sx: 8px;
+  --sy: 8px;
+}
+
+.sc-an-bar:nth-of-type(2) {
+  animation-delay: 0.1s;
+}
+
+.sc-an-bar:nth-of-type(3) {
+  animation-delay: 0.2s;
+}
+
+.sc-an-bar:nth-of-type(4) {
+  animation-delay: 0.3s;
+}
+
+.sc-an-circle {
+  animation-delay: 1s;
+}
+
+.sc-vid-split {
+  animation-delay: 0.5s;
+}
+
+.sc-copy-line--2 {
+  animation-delay: 0.3s;
+}
+
+.sc-copy-line--3 {
+  animation-delay: 0.6s;
+}
+
+.sc-copy-tick {
+  animation-delay: 1s;
+}
+
+/* Only an open row on screen runs its work. */
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-cmo-plan {
+  animation: sc-cmo-plan 2.8s steps(6, end) infinite;
+}
+
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-cmo-nod {
+  animation: sc-cmo-nod 2.8s steps(1, end) infinite;
+}
+
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-content-card {
+  animation: sc-drop 2.6s steps(4, end) infinite;
+}
+
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-seo-row {
+  animation: sc-rise 2.4s steps(4, end) infinite;
+}
+
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-seo-row--1 {
+  animation: sc-seo-win 2.8s steps(4, end) infinite;
+  animation-delay: 0.36s;
+}
+
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-seo-caret {
+  animation: sc-caret 1s steps(1, end) infinite;
+}
+
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-paid-fill {
+  animation: sc-scale-y 2.6s steps(5, end) infinite;
+}
+
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-paid-bar {
+  animation: sc-scale-y 2.6s steps(4, end) infinite;
+}
+
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-paid-dot {
+  animation: sc-dot 2.6s steps(6, end) infinite;
+}
+
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-mail-env {
+  animation: sc-mail 2.8s steps(8, end) infinite;
+}
+
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-mail-seg {
+  animation: sc-seg 2.8s steps(1, end) infinite;
+}
+
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-social-post {
+  animation: sc-drop 2.6s steps(4, end) infinite;
+}
+
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-social-b1,
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-social-b2 {
+  animation: sc-pop 2.6s steps(3, end) infinite;
+}
+
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-brand-chip {
+  animation: sc-drop 2.6s steps(4, end) infinite;
+}
+
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-brand-block {
+  animation: sc-snap 2.6s steps(3, end) infinite;
+}
+
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-brand-type {
+  animation: sc-grow 2.6s steps(5, end) infinite;
+}
+
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-an-bar {
+  animation: sc-scale-y 2.6s steps(4, end) infinite;
+}
+
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-an-line {
+  animation: sc-draw 3s steps(6, end) infinite;
+}
+
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-an-circle {
+  animation: sc-pop 3s steps(2, end) infinite;
+}
+
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-vid-head {
+  animation: sc-sweep 2.8s steps(8, end) infinite;
+}
+
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-vid-split {
+  animation: sc-split 2.8s steps(4, end) infinite;
+}
+
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-vid-a {
+  animation: sc-fade-a 2.8s steps(1, end) infinite;
+}
+
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-vid-b {
+  animation: sc-fade-b 2.8s steps(1, end) infinite;
+}
+
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-copy-line {
+  animation: sc-grow 2.8s steps(5, end) infinite;
+}
+
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-copy-tick {
+  animation: sc-pop 2.8s steps(2, end) infinite;
+}
+
+.flip__row.is-live:is(.is-open, :hover, :focus-visible) .sc-copy-b {
+  animation: sc-copy-fade 2.8s steps(4, end) infinite;
+}
+
+@keyframes sc-cmo-plan {
+  0% {
+    opacity: 0.6;
+    transform: translateY(28px);
   }
 
-  50%,
+  35%,
   100% {
-    background: #eef4e4;
+    opacity: 1;
+    transform: none;
   }
 }
 
-@keyframes cursor-blink {
+@keyframes sc-cmo-nod {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  50% {
+    transform: translateY(2px);
+  }
+}
+
+@keyframes sc-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+
+  25%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sc-rise {
+  0% {
+    opacity: 0.4;
+    transform: translateY(8px);
+  }
+
+  30%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sc-seo-win {
+  0% {
+    transform: translateY(24px);
+  }
+
+  45%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes sc-caret {
   0%,
   49% {
     opacity: 1;
@@ -5630,45 +5900,160 @@ body {
   }
 }
 
-@keyframes hand-type {
+@keyframes sc-scale-y {
   0% {
-    transform: translateY(0);
+    transform: scaleY(0);
   }
 
-  50% {
-    transform: translateY(2px);
-  }
-
+  45%,
   100% {
-    transform: translateY(0);
+    transform: scaleY(1);
   }
 }
 
-@keyframes line-a {
+@keyframes sc-dot {
   0% {
-    width: 18px;
+    opacity: 0;
+    transform: translateY(52px);
   }
 
-  50% {
-    width: 14px;
-  }
-
+  45%,
   100% {
-    width: 18px;
+    opacity: 1;
+    transform: none;
   }
 }
 
-@keyframes line-b {
+@keyframes sc-mail {
   0% {
-    width: 12px;
+    opacity: 0;
+    transform: translateX(-64px);
   }
 
-  50% {
-    width: 16px;
+  15% {
+    opacity: 1;
   }
 
+  55%,
   100% {
-    width: 12px;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sc-seg {
+  0%,
+  8% {
+    opacity: 0;
+  }
+
+  28%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes sc-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  35%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sc-snap {
+  0% {
+    transform: translate(var(--sx), var(--sy));
+  }
+
+  35%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes sc-grow {
+  0% {
+    transform: scaleX(0);
+  }
+
+  35%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes sc-draw {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  55%,
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes sc-sweep {
+  0% {
+    transform: translateX(-176px);
+  }
+
+  65%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes sc-split {
+  0% {
+    transform: translateX(-46px);
+  }
+
+  45%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes sc-fade-a {
+  0%,
+  45% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes sc-fade-b {
+  0%,
+  45% {
+    opacity: 0;
+  }
+
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes sc-copy-fade {
+  0%,
+  55% {
+    opacity: 1;
+  }
+
+  70%,
+  100% {
+    opacity: 0.4;
   }
 }
 
@@ -5760,11 +6145,28 @@ body {
   color: var(--pink-deep);
 }
 
+.home__connect-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
 .home__connect-art {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+}
+
+.home__connect-line {
+  margin: 0;
+  max-width: 36ch;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+  text-align: center;
 }
 
 .home__person {
@@ -6184,7 +6586,7 @@ body {
 }
 
 /* ------------------------------------------------------------------ */
-/* Landing: one peak. The CMO leads, nine desks follow in a grid.      */
+/* Landing: one peak. The CMO leads, ten desks follow in a grid.       */
 /* ------------------------------------------------------------------ */
 
 .home__hero {
@@ -6410,9 +6812,29 @@ body {
     padding: 0 16px;
   }
 
-  .flip__plate {
-    font-size: 8.5px;
-    letter-spacing: 0.1em;
+  .flip__back {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 16px;
+  }
+
+  .flip__inner {
+    height: 168px;
+  }
+
+  .flip__scene {
+    width: 100%;
+    height: 84px;
+  }
+
+  .flip__hand {
+    max-width: none;
+  }
+
+  .flip__hand-line {
+    font-size: 14px;
   }
 
   .home__bubble--cmo {
@@ -6429,13 +6851,7 @@ body {
     transition: none;
   }
 
-  .flip__row:hover .flip__inner,
-  .flip__row:focus-visible .flip__inner,
-  .flip__row.is-open .flip__inner {
-    transform: none;
-  }
-
-  .desk-anim *,
+  .desk-scene *,
   .home__person svg,
   .home__packet,
   .home__live-dot {
