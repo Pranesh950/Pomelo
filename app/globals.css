@@ -7610,13 +7610,13 @@ body {
   text-align: left;
 }
 
-/* The mock is a finished exchange, so it is never a fixed, clipped box. */
+/* The mock is a finished exchange, flat on the page, never a clipped box. */
 .home .chat--mock {
   height: auto;
-  border: 1px solid var(--ink);
-  border-radius: 12px;
-  background: var(--paper-2);
-  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
 }
 
 .home .chat--mock .chat__scroll {
@@ -7885,16 +7885,17 @@ body {
 .home__how {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
+  gap: 40px;
   max-width: 980px;
   margin: 56px auto 0;
   padding: 0;
+  border: 0;
   list-style: none;
 }
 
 .home__how li {
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
+  padding-top: 0;
+  border: 0;
 }
 
 .home__how-art {
@@ -8057,7 +8058,7 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--ink);
+  border: 0;
   background: #f6e7d8;
   image-rendering: pixelated;
 }
@@ -8073,12 +8074,13 @@ body {
   gap: 10px;
 }
 
+/* Flat rows: no box. The padding on the faces is the only breathing room. */
 .home .flip__row {
-  width: auto;
-  margin-inline: 24px;
-  border: 1px solid var(--ink);
-  border-radius: 12px;
-  background: var(--paper);
+  width: 100%;
+  margin-inline: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   box-shadow: none;
 }
 
@@ -8187,13 +8189,12 @@ body {
   margin-left: auto;
 }
 
-/* Creators: cream, with an ink rule above and below. Ink line scenes. */
+/* Creators: flat on the page, space above and below. Ink line scenes. */
 .home .home__connect {
   margin: 80px 0 0;
   padding: 112px 0;
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
-  background: var(--paper);
+  border: 0;
+  background: none;
   color: var(--ink);
   text-align: center;
 }
@@ -8230,26 +8231,17 @@ body {
 .home .home__connect-steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px;
   max-width: 980px;
   margin: 64px auto 0;
   padding: 0;
+  border: 0;
   list-style: none;
-  border-top: 1px solid var(--line);
 }
 
 .home .home__connect-steps li {
-  padding: 30px 30px 0;
-  border-right: 1px solid var(--line);
-  border-bottom: 0;
-}
-
-.home .home__connect-steps li:first-child {
-  padding-left: 0;
-}
-
-.home .home__connect-steps li:last-child {
-  padding-right: 0;
-  border-right: 0;
+  padding: 0;
+  border: 0;
 }
 
 .home .home__connect-step-art {
@@ -8277,7 +8269,7 @@ body {
   line-height: 1.55;
 }
 
-/* Section 04: two cream panels, one ink border each, no dark block. */
+/* Section 04: two flat columns, no box. Space and type split them. */
 .home .home__ways {
   margin-top: 0;
   padding: 112px 0 96px;
@@ -8288,16 +8280,16 @@ body {
 .home__ways-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: 56px;
   max-width: 980px;
   margin: 56px auto 0;
   text-align: left;
 }
 
 .home__way {
-  padding: 28px;
-  border: 1px solid var(--ink);
-  background: var(--paper);
+  padding: 0;
+  border: 0;
+  background: none;
 }
 
 .home__way-label {
@@ -8570,18 +8562,14 @@ body {
 
   .home .home__connect-steps {
     grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
     max-width: 560px;
     margin-top: 48px;
   }
 
   .home .home__connect-steps li {
-    padding: 28px 0;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .home .home__connect-steps li:last-child {
-    border-bottom: 0;
+    padding: 0;
+    border: 0;
   }
 
   .home__ways-grid {
@@ -8661,18 +8649,13 @@ body {
 
   .home__how {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+    gap: 40px;
     max-width: 420px;
     margin-top: 40px;
   }
 
   .home__how li {
-    padding: 24px 0;
-  }
-
-  .home__how li:first-child {
-    padding-top: 0;
-    border-top: 0;
+    padding: 0;
   }
 
   .home__how-art {
@@ -8684,12 +8667,12 @@ body {
   }
 
   .home__ways-grid {
-    gap: 20px;
+    gap: 40px;
     margin-top: 40px;
   }
 
   .home__way {
-    padding: 22px;
+    padding: 0;
   }
 
   .home__way-art {
@@ -8981,7 +8964,7 @@ body {
 .home__split {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: 56px;
   max-width: 980px;
   margin: 56px auto 0;
   text-align: left;
@@ -8990,17 +8973,16 @@ body {
 .home__card {
   display: flex;
   flex-direction: column;
-  padding: 28px;
-  border: 1px solid var(--ink);
-  border-radius: 12px;
-  background: var(--paper-2);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
   color: var(--ink);
   text-decoration: none;
-  transition: border-color 0.15s ease;
 }
 
-.home__card:hover {
-  border-color: var(--navy);
+.home__card:hover .home__card-title {
+  color: var(--navy);
 }
 
 .home__card:focus-visible {
@@ -9192,12 +9174,12 @@ body {
   .home__split {
     grid-template-columns: minmax(0, 1fr);
     max-width: 560px;
-    gap: 20px;
+    gap: 48px;
     margin-top: 40px;
   }
 
   .home__card {
-    padding: 22px;
+    padding: 0;
   }
 
   .home__card-art {
@@ -9221,12 +9203,6 @@ body {
 
   .home .home__team .home__half-line {
     margin-top: 28px;
-  }
-}
-
-@media (max-width: 540px) {
-  .home .flip__row {
-    margin-inline: 16px;
   }
 }
 
