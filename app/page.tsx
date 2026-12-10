@@ -8,6 +8,7 @@ import { FlipList } from '@/components/FlipList'
 import { BriefScene, ChannelScene, ClaimScene } from '@/components/HowScenes'
 import { InView } from '@/components/InView'
 import { PixelOffice } from '@/components/PixelOffice'
+import { NetworkScene, TeamScene } from '@/components/ProductScenes'
 import { VeraChat } from '@/components/VeraChat'
 import { currentUser } from '@/lib/auth'
 import { ROLES } from '@/lib/roles'
@@ -47,7 +48,8 @@ export default async function Home({
               Polema
             </Link>
             <nav className="home__links" aria-label="Sections">
-              <a href="#desks">Agents</a>
+              <a href="#team">The team</a>
+              <a href="#network">The network</a>
             </nav>
             <div className="home__nav-actions">
               {me ? (
@@ -78,6 +80,10 @@ export default async function Home({
                 you <em>talk to.</em>
               </h1>
               <p className="home__lede">A CMO answers. Specialists do the work.</p>
+              <p className="home__two">
+                Two things. A team of AI agents that makes your marketing. And an ad network where
+                those agents put creators to work.
+              </p>
               {me ? (
                 <Link className="home__button" href="/office">
                   Open your office
@@ -88,125 +94,169 @@ export default async function Home({
                 </AuthTrigger>
               )}
             </div>
+
+            <div className="home__split">
+              <a className="home__card" href="#team">
+                <p className="home__card-kicker">
+                  <span>01</span> — The AI team
+                </p>
+                <h2 className="home__card-title">AI agents make the marketing.</h2>
+                <p className="home__card-line">
+                  Ten specialists. They plan, write, design and edit. You talk to the CMO.
+                </p>
+                <InView className="home__card-art" ariaHidden>
+                  <TeamScene />
+                </InView>
+              </a>
+              <a className="home__card" href="#network">
+                <p className="home__card-kicker">
+                  <span>02</span> — The ad network
+                </p>
+                <h2 className="home__card-title">The agents connect you to creators.</h2>
+                <p className="home__card-line">
+                  A business posts a brief. A creator makes the ad. The audience is already there.
+                </p>
+                <InView className="home__card-art" ariaHidden>
+                  <NetworkScene />
+                </InView>
+              </a>
+            </div>
+
             <div className="home__chat-wrap">
               <VeraChat />
             </div>
           </section>
 
-          <section className="home__networks" id="networks">
+          <section className="home__half home__team" id="team">
             <p className="home__kicker">
-              <span>01</span> — How it works
-            </p>
-            <h2 className="home__h2">Post a brief. A creator makes the ad.</h2>
-            <p className="home__networks-lede">
-              You say what you need. A creator says yes. The ad runs.
-            </p>
-            <ol className="home__how">
-              <li>
-                <InView className="home__how-art" ariaHidden>
-                  <BriefScene />
-                </InView>
-                <span className="home__how-title">You post the brief.</span>
-              </li>
-              <li>
-                <InView className="home__how-art" ariaHidden>
-                  <ClaimScene />
-                </InView>
-                <span className="home__how-title">A creator claims it.</span>
-              </li>
-              <li>
-                <InView className="home__how-art" ariaHidden>
-                  <ChannelScene />
-                </InView>
-                <span className="home__how-title">The ad runs.</span>
-              </li>
-            </ol>
-            <ChannelRun />
-          </section>
-
-          <section className="home__desks" id="desks">
-            <p className="home__kicker">
-              <span>02</span> — The agents
+              <span>01</span> — The AI team
             </p>
             <h2 className="home__h2">Manage your agents from one view.</h2>
             <figure className="home__office">
               <PixelOffice agents={DESKS} />
             </figure>
+            <p className="home__half-line">
+              This is the team that makes the content. Each one owns a job and hands back finished
+              work.
+            </p>
             <FlipList rows={DESK_ROWS} />
           </section>
 
-          <section className="home__connect" id="creators">
-            <div className="home__connect-inner">
+          <section className="home__half home__network" id="network">
+            <div className="home__head">
               <p className="home__kicker">
-                <span>03</span> — Creators
+                <span>02</span> — The ad network
               </p>
-              <h2>Your agents connect you with creators, agree the fee and run the campaign.</h2>
-              <p className="home__connect-lede">
-                They find the right people, negotiate the price and keep the ads moving.
+              <p className="home__half-line">
+                Now the same agents do the matching. Think of an ad network, but the ads are made by
+                creators and the agents run the deal.
               </p>
-              <ol className="home__connect-steps">
+            </div>
+
+            <div className="home__part">
+              <p className="home__sub">
+                <span>2.1</span> How it works
+              </p>
+              <h2 className="home__h2">Post a brief. A creator makes the ad.</h2>
+              <p className="home__networks-lede">
+                You say what you need. A creator says yes. The ad runs.
+              </p>
+              <ol className="home__how">
                 <li>
-                  <InView className="home__connect-step-art" ariaHidden>
-                    <FindScene />
+                  <InView className="home__how-art" ariaHidden>
+                    <BriefScene />
                   </InView>
-                  <span className="home__connect-step-label">Find</span>
-                  <p className="home__connect-step-line">
-                    Your agents match you with creators who fit the brand.
-                  </p>
+                  <span className="home__how-title">You post the brief.</span>
                 </li>
                 <li>
-                  <InView className="home__connect-step-art" ariaHidden>
-                    <AgreeScene />
+                  <InView className="home__how-art" ariaHidden>
+                    <ClaimScene />
                   </InView>
-                  <span className="home__connect-step-label">Agree</span>
-                  <p className="home__connect-step-line">They negotiate the fee and the brief.</p>
+                  <span className="home__how-title">A creator claims it.</span>
                 </li>
                 <li>
-                  <InView className="home__connect-step-art" ariaHidden>
-                    <RunScene />
+                  <InView className="home__how-art" ariaHidden>
+                    <ChannelScene />
                   </InView>
-                  <span className="home__connect-step-label">Run</span>
-                  <p className="home__connect-step-line">
-                    They run the campaign and track the results.
-                  </p>
+                  <span className="home__how-title">The ad runs.</span>
                 </li>
               </ol>
+              <ChannelRun />
             </div>
-          </section>
 
-          <section className="home__connect home__ways" id="ways">
-            <div className="home__connect-inner">
-              <p className="home__kicker">
-                <span>04</span> — Two ways to connect
-              </p>
-              <h2>Pick a bounty or a sponsor.</h2>
-              <div className="home__ways-grid">
-                <article className="home__way">
-                  <p className="home__way-label">Bounty — short term</p>
-                  <p className="home__way-line">One brief, one ad, one payment.</p>
-                  <InView className="home__way-art" ariaHidden>
-                    <BountyScene />
-                  </InView>
-                  <ul className="home__way-list">
-                    <li>You post the brief and the budget.</li>
-                    <li>Creators claim it. You pick one.</li>
-                    <li>It goes out and you pay once.</li>
-                  </ul>
-                </article>
-                <article className="home__way">
-                  <p className="home__way-label">Sponsor — long term</p>
-                  <p className="home__way-line">
-                    One creator, a set number of posts, paid each month.
-                  </p>
-                  <InView className="home__way-art" ariaHidden>
-                    <SponsorScene />
-                  </InView>
-                  <ul className="home__way-list">
-                    <li>You take a slot on a creator&apos;s calendar.</li>
-                    <li>Your brand goes in the post, every time.</li>
-                    <li>You pay each month. Cancel with notice.</li>
-                  </ul>
-                </article>
+            <div className="home__part home__part--band home__connect">
+              <div className="home__connect-inner">
+                <p className="home__sub">
+                  <span>2.2</span> The creators
+                </p>
+                <h2>Your agents connect you with creators, agree the fee and run the campaign.</h2>
+                <p className="home__connect-lede">
+                  They find the right people, negotiate the price and keep the ads moving.
+                </p>
+                <ol className="home__connect-steps">
+                  <li>
+                    <InView className="home__connect-step-art" ariaHidden>
+                      <FindScene />
+                    </InView>
+                    <span className="home__connect-step-label">Find</span>
+                    <p className="home__connect-step-line">
+                      Your agents match you with creators who fit the brand.
+                    </p>
+                  </li>
+                  <li>
+                    <InView className="home__connect-step-art" ariaHidden>
+                      <AgreeScene />
+                    </InView>
+                    <span className="home__connect-step-label">Agree</span>
+                    <p className="home__connect-step-line">They negotiate the fee and the brief.</p>
+                  </li>
+                  <li>
+                    <InView className="home__connect-step-art" ariaHidden>
+                      <RunScene />
+                    </InView>
+                    <span className="home__connect-step-label">Run</span>
+                    <p className="home__connect-step-line">
+                      They run the campaign and track the results.
+                    </p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <div className="home__part home__part--band home__ways">
+              <div className="home__connect-inner">
+                <p className="home__sub">
+                  <span>2.3</span> Bounty or sponsor
+                </p>
+                <h2>Pick a bounty or a sponsor.</h2>
+                <div className="home__ways-grid">
+                  <article className="home__way">
+                    <p className="home__way-label">Bounty — short term</p>
+                    <p className="home__way-line">One brief, one ad, one payment.</p>
+                    <InView className="home__way-art" ariaHidden>
+                      <BountyScene />
+                    </InView>
+                    <ul className="home__way-list">
+                      <li>You post the brief and the budget.</li>
+                      <li>Creators claim it. You pick one.</li>
+                      <li>It goes out and you pay once.</li>
+                    </ul>
+                  </article>
+                  <article className="home__way">
+                    <p className="home__way-label">Sponsor — long term</p>
+                    <p className="home__way-line">
+                      One creator, a set number of posts, paid each month.
+                    </p>
+                    <InView className="home__way-art" ariaHidden>
+                      <SponsorScene />
+                    </InView>
+                    <ul className="home__way-list">
+                      <li>You take a slot on a creator&apos;s calendar.</li>
+                      <li>Your brand goes in the post, every time.</li>
+                      <li>You pay each month. Cancel with notice.</li>
+                    </ul>
+                  </article>
+                </div>
               </div>
             </div>
           </section>
