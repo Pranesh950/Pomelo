@@ -1,12 +1,11 @@
 'use client'
 
-import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState, type FormEvent } from 'react'
 
-type Mode = 'login' | 'signup'
+export type AuthMode = 'login' | 'signup'
 
-export function AuthForm({ mode }: { mode: Mode }) {
+export function AuthForm({ mode, onSwitch }: { mode: AuthMode; onSwitch: (mode: AuthMode) => void }) {
   const router = useRouter()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -108,18 +107,24 @@ export function AuthForm({ mode }: { mode: Mode }) {
         {isSignup && <small className="field__hint">8 characters or more.</small>}
       </label>
 
-      <button className="btn btn--full" type="submit" disabled={busy} aria-busy={busy}>
+      <button className="home__button auth__submit" type="submit" disabled={busy} aria-busy={busy}>
         {busy ? 'Opening…' : isSignup ? 'Create account' : 'Log in'}
       </button>
 
       <p className="auth__foot">
         {isSignup ? (
           <>
-            Already have an office? <Link href="/login">Log in</Link>
+            Already have an office?{' '}
+            <button className="auth__switch" type="button" onClick={() => onSwitch('login')}>
+              Log in
+            </button>
           </>
         ) : (
           <>
-            No office yet? <Link href="/signup">Sign up free</Link>
+            No office yet?{' '}
+            <button className="auth__switch" type="button" onClick={() => onSwitch('signup')}>
+              Sign up free
+            </button>
           </>
         )}
       </p>

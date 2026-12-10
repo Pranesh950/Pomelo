@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { AuthTrigger } from '@/components/AuthPanel'
 import { ChatActions } from '@/components/ChatActions'
 import { Rich } from '@/components/Rich'
 
@@ -7,7 +7,7 @@ const REPLY =
 
 /**
  * The hero chat. The answer is complete on first paint, so the panel reads as
- * a finished reply, not a cut-off one. The composer is a link into sign up.
+ * a finished reply, not a cut-off one. The composer opens the sign-up panel.
  */
 export function VeraChat() {
   return (
@@ -35,10 +35,10 @@ export function VeraChat() {
 
       <footer className="chat__foot">
         <div className="chat__col">
-          <Link
+          <AuthTrigger
+            mode="signup"
             className="chat__composer chat__composer--link"
-            href="/signup"
-            aria-label="Sign up to ask Vera"
+            ariaLabel="Sign up to ask Vera"
           >
             <span className="chat__placeholder">Ask about your ads, posts or the plan</span>
             <span className="chat__send" aria-hidden="true">
@@ -55,7 +55,7 @@ export function VeraChat() {
                 <path d="M12 19V5M6 11l6-6 6 6" />
               </svg>
             </span>
-          </Link>
+          </AuthTrigger>
         </div>
       </footer>
     </div>

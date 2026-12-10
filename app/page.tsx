@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
+import { AuthPanelProvider, AuthTrigger } from '@/components/AuthPanel'
 import { ChannelRun } from '@/components/ChannelRun'
 import { BountyScene, SponsorScene } from '@/components/ConnectScenes'
 import { AgreeScene, FindScene, RunScene } from '@/components/CreatorScenes'
@@ -20,210 +21,221 @@ const DESK_ROWS = ROLES.map((role) => ({ id: role.slug, title: role.title }))
 export default async function Home({
   searchParams,
 }: {
-  searchParams: Promise<{ from?: string | string[] }>
+  searchParams: Promise<{ from?: string | string[]; auth?: string | string[] }>
 }) {
   const me = await currentUser()
+  const params = await searchParams
   // The product is the chat. Signed-in visitors skip the pitch, unless they came back to read the site.
-  const peek = (await searchParams).from === 'office'
+  const peek = params.from === 'office'
   if (me && !peek) redirect('/office')
 
-  const cta = me ? '/office' : '/signup'
-  const ctaLabel = me ? 'Open your office' : 'Get started'
+  const authParam = typeof params.auth === 'string' ? params.auth : null
+  const initialAuth = authParam === 'login' || authParam === 'signup' ? authParam : null
 
   return (
-    <div className="home">
-      <header className="home__nav">
-        <div className="home__nav-inner">
-          <Link className="home__brand" href="/">
-            <span className="home__mark" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <i />
-            </span>
-            Polema
-          </Link>
-          <nav className="home__links" aria-label="Sections">
-            <Link href="/networks">Networks</Link>
-            <a href="#desks">Agents</a>
-          </nav>
-          <div className="home__nav-actions">
-            {me ? (
-              <Link className="home__button home__button--small" href="/office">
-                Your office
-              </Link>
-            ) : (
-              <>
-                <Link className="home__quiet" href="/login">
-                  Log in
-                </Link>
-                <Link className="home__button home__button--small" href="/signup">
-                  Get started
-                </Link>
-              </>
-            )}
-          </div>
-        </div>
-      </header>
-
-      <main>
-        <section className="home__hero">
-          <div className="home__hero-copy">
-            <p className="home__kicker">Ten specialists. One chat.</p>
-            <h1 className="home__title">
-              A marketing team
-              <br />
-              you <em>talk to.</em>
-            </h1>
-            <p className="home__lede">A CMO answers. Specialists do the work.</p>
-            <Link className="home__button" href={cta}>
-              {ctaLabel}
+    <AuthPanelProvider initialMode={initialAuth}>
+      <div className="home">
+        <header className="home__nav">
+          <div className="home__nav-inner">
+            <Link className="home__brand" href="/">
+              <span className="home__mark" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+                <i />
+              </span>
+              Polema
             </Link>
-          </div>
-          <div className="home__chat-wrap">
-            <VeraChat />
-          </div>
-        </section>
-
-        <section className="home__networks" id="networks">
-          <p className="home__kicker">
-            <span>01</span> — How it works
-          </p>
-          <h2 className="home__h2">Post a brief. A creator makes the ad.</h2>
-          <p className="home__networks-lede">
-            You say what you need. A creator says yes. The ad runs.
-          </p>
-          <ol className="home__how">
-            <li>
-              <InView className="home__how-art" ariaHidden>
-                <BriefScene />
-              </InView>
-              <span className="home__how-title">You post the brief.</span>
-            </li>
-            <li>
-              <InView className="home__how-art" ariaHidden>
-                <ClaimScene />
-              </InView>
-              <span className="home__how-title">A creator claims it.</span>
-            </li>
-            <li>
-              <InView className="home__how-art" ariaHidden>
-                <ChannelScene />
-              </InView>
-              <span className="home__how-title">The ad runs.</span>
-            </li>
-          </ol>
-          <ChannelRun />
-        </section>
-
-        <section className="home__desks" id="desks">
-          <p className="home__kicker">
-            <span>02</span> — The agents
-          </p>
-          <h2 className="home__h2">Manage your agents from one view.</h2>
-          <figure className="home__office">
-            <PixelOffice agents={DESKS} />
-          </figure>
-          <FlipList rows={DESK_ROWS} />
-        </section>
-
-        <section className="home__connect" id="creators">
-          <div className="home__connect-inner">
-            <p className="home__kicker">
-              <span>03</span> — Creators
-            </p>
-            <h2>Your agents connect you with creators, agree the fee and run the campaign.</h2>
-            <p className="home__connect-lede">
-              They find the right people, negotiate the price and keep the ads moving.
-            </p>
-            <ol className="home__connect-steps">
-              <li>
-                <InView className="home__connect-step-art" ariaHidden>
-                  <FindScene />
-                </InView>
-                <span className="home__connect-step-label">Find</span>
-                <p className="home__connect-step-line">
-                  Your agents match you with creators who fit the brand.
-                </p>
-              </li>
-              <li>
-                <InView className="home__connect-step-art" ariaHidden>
-                  <AgreeScene />
-                </InView>
-                <span className="home__connect-step-label">Agree</span>
-                <p className="home__connect-step-line">They negotiate the fee and the brief.</p>
-              </li>
-              <li>
-                <InView className="home__connect-step-art" ariaHidden>
-                  <RunScene />
-                </InView>
-                <span className="home__connect-step-label">Run</span>
-                <p className="home__connect-step-line">
-                  They run the campaign and track the results.
-                </p>
-              </li>
-            </ol>
-          </div>
-        </section>
-
-        <section className="home__connect home__ways" id="ways">
-          <div className="home__connect-inner">
-            <p className="home__kicker">
-              <span>04</span> — Two ways to connect
-            </p>
-            <h2>Pick a bounty or a sponsor.</h2>
-            <div className="home__ways-grid">
-              <article className="home__way">
-                <p className="home__way-label">Bounty — short term</p>
-                <p className="home__way-line">One brief, one ad, one payment.</p>
-                <InView className="home__way-art" ariaHidden>
-                  <BountyScene />
-                </InView>
-                <ul className="home__way-list">
-                  <li>You post the brief and the budget.</li>
-                  <li>Creators claim it. You pick one.</li>
-                  <li>It goes out and you pay once.</li>
-                </ul>
-              </article>
-              <article className="home__way">
-                <p className="home__way-label">Sponsor — long term</p>
-                <p className="home__way-line">
-                  One creator, a set number of posts, paid each month.
-                </p>
-                <InView className="home__way-art" ariaHidden>
-                  <SponsorScene />
-                </InView>
-                <ul className="home__way-list">
-                  <li>You take a slot on a creator&apos;s calendar.</li>
-                  <li>Your brand goes in the post, every time.</li>
-                  <li>You pay each month. Cancel with notice.</li>
-                </ul>
-              </article>
+            <nav className="home__links" aria-label="Sections">
+              <a href="#desks">Agents</a>
+            </nav>
+            <div className="home__nav-actions">
+              {me ? (
+                <Link className="home__button home__button--small" href="/office">
+                  Your office
+                </Link>
+              ) : (
+                <>
+                  <AuthTrigger mode="login" className="home__quiet">
+                    Log in
+                  </AuthTrigger>
+                  <AuthTrigger mode="signup" className="home__button home__button--small">
+                    Get started
+                  </AuthTrigger>
+                </>
+              )}
             </div>
           </div>
-        </section>
-      </main>
+        </header>
 
-      <footer className="home__foot">
-        <div className="home__foot-inner">
-          <Link className="home__brand home__brand--foot" href="/">
-            <span className="home__mark" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <i />
+        <main>
+          <section className="home__hero">
+            <div className="home__hero-copy">
+              <p className="home__kicker">Ten specialists. One chat.</p>
+              <h1 className="home__title">
+                A marketing team
+                <br />
+                you <em>talk to.</em>
+              </h1>
+              <p className="home__lede">A CMO answers. Specialists do the work.</p>
+              {me ? (
+                <Link className="home__button" href="/office">
+                  Open your office
+                </Link>
+              ) : (
+                <AuthTrigger mode="signup" className="home__button">
+                  Get started
+                </AuthTrigger>
+              )}
+            </div>
+            <div className="home__chat-wrap">
+              <VeraChat />
+            </div>
+          </section>
+
+          <section className="home__networks" id="networks">
+            <p className="home__kicker">
+              <span>01</span> — How it works
+            </p>
+            <h2 className="home__h2">Post a brief. A creator makes the ad.</h2>
+            <p className="home__networks-lede">
+              You say what you need. A creator says yes. The ad runs.
+            </p>
+            <ol className="home__how">
+              <li>
+                <InView className="home__how-art" ariaHidden>
+                  <BriefScene />
+                </InView>
+                <span className="home__how-title">You post the brief.</span>
+              </li>
+              <li>
+                <InView className="home__how-art" ariaHidden>
+                  <ClaimScene />
+                </InView>
+                <span className="home__how-title">A creator claims it.</span>
+              </li>
+              <li>
+                <InView className="home__how-art" ariaHidden>
+                  <ChannelScene />
+                </InView>
+                <span className="home__how-title">The ad runs.</span>
+              </li>
+            </ol>
+            <ChannelRun />
+          </section>
+
+          <section className="home__desks" id="desks">
+            <p className="home__kicker">
+              <span>02</span> — The agents
+            </p>
+            <h2 className="home__h2">Manage your agents from one view.</h2>
+            <figure className="home__office">
+              <PixelOffice agents={DESKS} />
+            </figure>
+            <FlipList rows={DESK_ROWS} />
+          </section>
+
+          <section className="home__connect" id="creators">
+            <div className="home__connect-inner">
+              <p className="home__kicker">
+                <span>03</span> — Creators
+              </p>
+              <h2>Your agents connect you with creators, agree the fee and run the campaign.</h2>
+              <p className="home__connect-lede">
+                They find the right people, negotiate the price and keep the ads moving.
+              </p>
+              <ol className="home__connect-steps">
+                <li>
+                  <InView className="home__connect-step-art" ariaHidden>
+                    <FindScene />
+                  </InView>
+                  <span className="home__connect-step-label">Find</span>
+                  <p className="home__connect-step-line">
+                    Your agents match you with creators who fit the brand.
+                  </p>
+                </li>
+                <li>
+                  <InView className="home__connect-step-art" ariaHidden>
+                    <AgreeScene />
+                  </InView>
+                  <span className="home__connect-step-label">Agree</span>
+                  <p className="home__connect-step-line">They negotiate the fee and the brief.</p>
+                </li>
+                <li>
+                  <InView className="home__connect-step-art" ariaHidden>
+                    <RunScene />
+                  </InView>
+                  <span className="home__connect-step-label">Run</span>
+                  <p className="home__connect-step-line">
+                    They run the campaign and track the results.
+                  </p>
+                </li>
+              </ol>
+            </div>
+          </section>
+
+          <section className="home__connect home__ways" id="ways">
+            <div className="home__connect-inner">
+              <p className="home__kicker">
+                <span>04</span> — Two ways to connect
+              </p>
+              <h2>Pick a bounty or a sponsor.</h2>
+              <div className="home__ways-grid">
+                <article className="home__way">
+                  <p className="home__way-label">Bounty — short term</p>
+                  <p className="home__way-line">One brief, one ad, one payment.</p>
+                  <InView className="home__way-art" ariaHidden>
+                    <BountyScene />
+                  </InView>
+                  <ul className="home__way-list">
+                    <li>You post the brief and the budget.</li>
+                    <li>Creators claim it. You pick one.</li>
+                    <li>It goes out and you pay once.</li>
+                  </ul>
+                </article>
+                <article className="home__way">
+                  <p className="home__way-label">Sponsor — long term</p>
+                  <p className="home__way-line">
+                    One creator, a set number of posts, paid each month.
+                  </p>
+                  <InView className="home__way-art" ariaHidden>
+                    <SponsorScene />
+                  </InView>
+                  <ul className="home__way-list">
+                    <li>You take a slot on a creator&apos;s calendar.</li>
+                    <li>Your brand goes in the post, every time.</li>
+                    <li>You pay each month. Cancel with notice.</li>
+                  </ul>
+                </article>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <footer className="home__foot">
+          <div className="home__foot-inner">
+            <Link className="home__brand home__brand--foot" href="/">
+              <span className="home__mark" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+                <i />
+              </span>
+              Polema
+            </Link>
+            <span className="home__foot-links">
+              {me ? (
+                <Link href="/office">Your office</Link>
+              ) : (
+                <AuthTrigger mode="login">Log in</AuthTrigger>
+              )}
+              <a href="https://github.com/pixel-agents-hq/pixel-agents" rel="noreferrer" target="_blank">
+                Pixel Agents (MIT)
+              </a>
             </span>
-            Polema
-          </Link>
-          <span className="home__foot-links">
-            <Link href="/networks">Networks</Link>
-            <Link href="/login">Log in</Link>
-            <a href="https://github.com/pixel-agents-hq/pixel-agents" rel="noreferrer" target="_blank">
-              Pixel Agents (MIT)
-            </a>
-          </span>
-        </div>
-      </footer>
-    </div>
+          </div>
+        </footer>
+      </div>
+    </AuthPanelProvider>
   )
 }

@@ -32,7 +32,7 @@ export default async function OfficePage() {
   if (!hasDb()) return <SetupNeeded />
 
   const me = await currentUser()
-  if (!me) redirect('/login')
+  if (!me) redirect('/?auth=login')
 
   const sql = db()
   await ensureSchema()
