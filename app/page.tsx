@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
-import { AgentSprite } from '@/components/AgentSprite'
+import { AgreeScene, FindScene, RunScene } from '@/components/CreatorScenes'
 import { FlipList } from '@/components/FlipList'
 import { InView } from '@/components/InView'
 import { PixelOffice } from '@/components/PixelOffice'
@@ -158,21 +158,33 @@ export default async function Home({
         </section>
 
         <section className="home__connect" id="creators">
-          <h2>Your team writes the ad. A creator posts it to their people.</h2>
-          <div className="home__connect-side">
-            <InView className="home__connect-art" ariaHidden>
-              <span className="home__person home__person--l">
-                <AgentSprite roleSlug="brand" name="Business" size={5} />
-              </span>
-              <span className="home__wire">
-                <i className="home__packet" />
-              </span>
-              <span className="home__person home__person--r">
-                <AgentSprite roleSlug="social" name="Creator" size={5} />
-              </span>
-            </InView>
-            <p className="home__connect-line">Vera sends the brief. The creator gets paid to post it.</p>
-          </div>
+          <h2>Your agents connect you with creators, agree the fee and run the campaign.</h2>
+          <p className="home__connect-lede">
+            They find the right people, negotiate the price and keep the ads moving.
+          </p>
+          <ol className="home__connect-steps">
+            <li>
+              <InView className="home__connect-step-art" ariaHidden>
+                <FindScene />
+              </InView>
+              <span className="home__connect-step-label">Find</span>
+              <p className="home__connect-step-line">Your agents match you with creators who fit the brand.</p>
+            </li>
+            <li>
+              <InView className="home__connect-step-art" ariaHidden>
+                <AgreeScene />
+              </InView>
+              <span className="home__connect-step-label">Agree</span>
+              <p className="home__connect-step-line">They negotiate the fee and the brief.</p>
+            </li>
+            <li>
+              <InView className="home__connect-step-art" ariaHidden>
+                <RunScene />
+              </InView>
+              <span className="home__connect-step-label">Run</span>
+              <p className="home__connect-step-line">They run the campaign and track the results.</p>
+            </li>
+          </ol>
         </section>
       </main>
 

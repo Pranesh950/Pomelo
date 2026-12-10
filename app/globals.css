@@ -6101,125 +6101,174 @@ body {
 /* ---------- landing: creators and businesses ---------- */
 
 .home__connect {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  align-items: center;
-  gap: clamp(24px, 4vw, 48px);
   padding: clamp(34px, 5vw, 56px) 0 clamp(48px, 6vw, 72px);
   border-top: 1px solid var(--line);
 }
 
 .home__connect h2 {
+  max-width: 24ch;
   margin: 0 0 12px;
   font-family: var(--body);
-  font-size: clamp(23px, 2.8vw, 32px);
+  font-size: clamp(26px, 3.2vw, 38px);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.14;
 }
 
 .home__connect-lede {
-  margin: 0 0 18px;
-  max-width: 42ch;
+  max-width: 58ch;
+  margin: 0;
   color: var(--ink-soft);
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.6;
 }
 
-.home__connect-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding-bottom: 2px;
-  border-bottom: 1px solid var(--line-2);
-  color: var(--ink);
-  font-size: 13.5px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: color 0.12s ease, border-color 0.12s ease, gap 0.12s ease;
+.home__connect-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
 }
 
-.home__connect-cta:hover {
-  gap: 12px;
-  border-color: var(--pink-deep);
+.home__connect-steps li {
+  padding: 22px 26px 0 0;
+  border-right: 1px solid var(--line);
+}
+
+.home__connect-steps li + li {
+  padding-left: 26px;
+}
+
+.home__connect-steps li:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.home__connect-step-art {
+  height: 110px;
+  margin-bottom: 14px;
+}
+
+.home__connect-step-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.home__connect-step-label {
+  display: block;
   color: var(--pink-deep);
-}
-
-.home__connect-side {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  min-width: 0;
-}
-
-.home__connect-art {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.home__connect-line {
-  margin: 0;
-  max-width: 36ch;
-  color: var(--muted);
-  font-size: 13.5px;
-  line-height: 1.5;
-  text-align: center;
-}
-
-.home__person {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
-.home__person svg {
-  animation: landing-bob 3.2s ease-in-out infinite;
-}
-
-.home__person:last-child svg {
-  animation-delay: 1.5s;
-}
-
-.home__person b {
-  color: var(--muted);
   font-family: var(--px);
-  font-size: 9.5px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-.home__wire {
-  position: relative;
-  flex: 1;
-  min-width: 54px;
-  max-width: 120px;
-  height: 2px;
-  background-image: repeating-linear-gradient(90deg, var(--line-2) 0 5px, transparent 5px 10px);
+.home__connect-step-line {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.55;
 }
 
-.home__wire-coin {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border: 1px solid var(--line-2);
-  border-radius: 50%;
-  background: #fffdf8;
-  color: var(--pink-deep);
-  font-family: var(--px);
-  font-size: 12px;
-  font-style: normal;
-  font-weight: 700;
-  line-height: 1;
-  transform: translate(-50%, -50%);
+/* The three scenes run only while they are on screen. The base frame is the
+   finished step, so reduced motion still shows the point. */
+.cf-find-check,
+.cf-agree-check,
+.cf-run-post {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.cf-run-bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.home__connect-step-art.is-on .cf-find-card {
+  animation: cf-slide 3s steps(4, end) infinite;
+}
+
+.home__connect-step-art.is-on .cf-find-check {
+  animation: cf-pop 3s steps(2, end) infinite;
+  animation-delay: 0.6s;
+}
+
+.home__connect-step-art.is-on .cf-agree-tag {
+  animation: cf-drop 3s steps(4, end) infinite;
+}
+
+.home__connect-step-art.is-on .cf-agree-check {
+  animation: cf-pop 3s steps(2, end) infinite;
+  animation-delay: 0.7s;
+}
+
+.home__connect-step-art.is-on .cf-run-post {
+  animation: cf-pop 3s steps(3, end) infinite;
+}
+
+.home__connect-step-art.is-on .cf-run-bar {
+  animation: cf-rise 3s steps(4, end) infinite;
+}
+
+.home__connect-step-art.is-on .cf-run-bar--2 {
+  animation-delay: 0.15s;
+}
+
+.home__connect-step-art.is-on .cf-run-bar--3 {
+  animation-delay: 0.3s;
+}
+
+@keyframes cf-slide {
+  0% {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+
+  30%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cf-drop {
+  0% {
+    transform: translateY(-8px);
+  }
+
+  30%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes cf-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  35%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes cf-rise {
+  0% {
+    transform: scaleY(0);
+  }
+
+  40%,
+  100% {
+    transform: scaleY(1);
+  }
 }
 
 /* ---------- networks page ---------- */
@@ -6428,7 +6477,6 @@ body {
 }
 
 @media (max-width: 900px) {
-  .home__connect,
   .nets__band,
   .nets__sides {
     grid-template-columns: 1fr;
@@ -6438,8 +6486,22 @@ body {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .home__connect-art {
-    padding-top: 8px;
+  .home__connect-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .home__connect-steps li {
+    padding: 20px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .home__connect-steps li + li {
+    padding-left: 0;
+  }
+
+  .home__connect-steps li:last-child {
+    border-bottom: 0;
   }
 }
 
@@ -6667,96 +6729,6 @@ body {
   image-rendering: pixelated;
 }
 
-/* A packet crosses the dashed wire. Each side nods when it lands. */
-.home__wire {
-  position: relative;
-  flex: 1;
-  min-width: 54px;
-  max-width: 140px;
-  height: 2px;
-  border-top: 2px dashed var(--line-2);
-  background: none;
-}
-
-.home__packet {
-  position: absolute;
-  top: -4px;
-  left: 0;
-  width: 6px;
-  height: 6px;
-  background: var(--pink-deep);
-  animation: packet-run 4.8s steps(30, end) infinite;
-  animation-play-state: paused;
-}
-
-.home__person--l svg {
-  animation: nod-l 4.8s steps(1, end) infinite;
-  animation-play-state: paused;
-}
-
-.home__person--r svg {
-  animation: nod-r 4.8s steps(1, end) infinite;
-  animation-play-state: paused;
-}
-
-.home__connect-art.is-on .home__packet,
-.home__connect-art.is-on .home__person--l svg,
-.home__connect-art.is-on .home__person--r svg {
-  animation-play-state: running;
-}
-
-@keyframes packet-run {
-  0% {
-    left: 2%;
-  }
-
-  45% {
-    left: 94%;
-  }
-
-  55% {
-    left: 94%;
-  }
-
-  100% {
-    left: 2%;
-  }
-}
-
-@keyframes nod-l {
-  0%,
-  5% {
-    transform: translateY(3px);
-  }
-
-  6%,
-  92% {
-    transform: translateY(0);
-  }
-
-  93%,
-  100% {
-    transform: translateY(3px);
-  }
-}
-
-@keyframes nod-r {
-  0%,
-  42% {
-    transform: translateY(0);
-  }
-
-  43%,
-  50% {
-    transform: translateY(3px);
-  }
-
-  51%,
-  100% {
-    transform: translateY(0);
-  }
-}
-
 .home__h2 {
   margin: 0;
   font-family: var(--body);
@@ -6827,14 +6799,9 @@ body {
   }
 
   .desk-scene *,
-  .home__person svg,
-  .home__packet,
+  .home__connect-step-art *,
   .home__live-dot {
     animation: none !important;
-  }
-
-  .home__packet {
-    left: 50%;
   }
 }
 
