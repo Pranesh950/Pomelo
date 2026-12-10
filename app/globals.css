@@ -8063,19 +8063,22 @@ body {
 }
 
 .home .home__team .flip {
-  margin-top: 24px;
+  max-width: 1180px;
+  margin: 24px auto 0;
+  padding-inline: 28px;
   text-align: left;
 }
 
 .home .flip {
-  gap: 0;
+  gap: 10px;
 }
 
 .home .flip__row {
-  border: 0;
-  border-top: 1px solid var(--ink);
-  border-radius: 0;
-  background: transparent;
+  width: auto;
+  margin-inline: 24px;
+  border: 1px solid var(--ink);
+  border-radius: 12px;
+  background: var(--paper);
   box-shadow: none;
 }
 
@@ -8085,12 +8088,12 @@ body {
 }
 
 .home .flip__inner {
-  height: 112px;
+  height: 148px;
 }
 
 .home .flip__face,
 .home .flip__back {
-  padding: 0;
+  padding: 18px 20px;
 }
 
 .home .flip__face {
@@ -8700,10 +8703,11 @@ body {
 
   .home .home__team .flip {
     margin-top: 24px;
+    padding-inline: 20px;
   }
 
   .home .flip__inner {
-    height: 212px;
+    height: 216px;
   }
 
   .home .flip__face {
@@ -8713,7 +8717,6 @@ body {
       'num sprite hand';
     align-content: center;
     gap: 4px 14px;
-    padding: 16px 0;
   }
 
   .home .flip__face > .flip__num {
@@ -8738,7 +8741,7 @@ body {
     grid-template-columns: minmax(0, 1fr);
     align-content: center;
     gap: 16px;
-    padding: 16px 0;
+    padding: 18px 20px;
   }
 
   .home .flip__scene {
@@ -9218,6 +9221,12 @@ body {
 
   .home .home__team .home__half-line {
     margin-top: 28px;
+  }
+}
+
+@media (max-width: 540px) {
+  .home .flip__row {
+    margin-inline: 16px;
   }
 }
 
