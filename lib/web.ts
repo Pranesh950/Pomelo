@@ -27,7 +27,7 @@ export type ToolStatus = {
 }
 
 export type SearchHit = { title: string; url: string; snippet: string }
-export type PageResult = { url: string; title: string; text: string }
+export type PageResult = { url: string; title: string; text: string; links?: { href: string; text: string }[] }
 export type BrowseAction = {
   do: 'click' | 'type' | 'press' | 'wait' | 'goto'
   selector?: string
@@ -226,6 +226,29 @@ function htmlToText(html: string): string {
     .slice(0, MAX_TEXT)
 }
 
+/** The links on a page, absolute and safe. Used to find an about page. */
+function extractLinks(html: string, base: URL): { href: string; text: string }[] {
+  const links: { href: string; text: string }[] = []
+  const pattern = /<a\s[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi
+  let match: RegExpExecArray | null
+  while ((match = pattern.exec(html)) && links.length < 60) {
+    const raw = match[1].trim()
+    if (!raw || raw.startsWith('#') || /^(mailto|tel|javascript):/i.test(raw)) continue
+    let href: string
+    try {
+      href = publicUrl(new URL(decodeEntities(raw), base).toString()).toString()
+    } catch {
+      continue
+    }
+    const text = decodeEntities(match[2].replace(/<[^>]+>/g, ' '))
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 80)
+    links.push({ href, text })
+  }
+  return links
+}
+
 async function readCapped(response: Response): Promise<string> {
   const reader = response.body?.getReader()
   if (!reader) return ''
@@ -289,7 +312,7 @@ export async function fetchPage(raw: string): Promise<PageResult> {
     : body.trim().slice(0, MAX_TEXT)
 
   if (!text) throw new Error('That page had no readable text.')
-  return { url: url.toString(), title, text }
+  return { url: url.toString(), title, text, links: extractLinks(body, url) }
 }
 
 /* ------------------------------- browser ------------------------------ */

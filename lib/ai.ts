@@ -770,6 +770,60 @@ export async function aiDocument(
   }, 80_000)
 }
 
+/** Parse the first JSON object in a model answer. Tolerant on purpose. */
+function extractJson(text: string): Record<string, unknown> | null {
+  const start = text.indexOf('{')
+  const end = text.lastIndexOf('}')
+  if (start < 0 || end <= start) return null
+  try {
+    const parsed = JSON.parse(text.slice(start, end + 1)) as unknown
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null
+    return parsed as Record<string, unknown>
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Read a site and write a first draft brief. Nothing is saved here: the owner
+ * checks it in the Brand panel and presses Save.
+ */
+export async function aiBrandBrief(input: {
+  company: string
+  source: string
+}): Promise<Record<string, unknown> | null> {
+  return attempt(async (signal) => {
+    const agent = buildAgent(
+      { id: 'brand-reader', role: 'cmo', name: 'Brand reader' },
+      input.company,
+      'chat',
+      'You turn a company website into a short brand brief. Answer with one JSON object and nothing else: no heading, no code fence, no notes.',
+    )
+    const prompt = [
+      'Here is the visible text of a company website. Write its brand brief from this text only.',
+      [
+        'Return one JSON object with these string keys:',
+        '- name: the company name.',
+        '- does: what it does, in one sentence.',
+        '- audience: who it serves, in one or two sentences.',
+        '- voice: two or three short rules about tone, one per line.',
+        '- offer: what it sells.',
+        '- proof: numbers or named results that appear in the text, one per line. Empty string when there are none.',
+        '- banned: up to five words this brand should avoid, comma separated. Empty string when unclear.',
+        '- sample: one short sentence copied from the text that shows the voice.',
+        '- channelNotes: one line per channel, written as "linkedin: ...", "x: ...", "email: ..." or "substack: ...". Only where the text makes the choice clear.',
+      ].join('\n'),
+      'Never invent a number that is not in the text. Keep every field short.',
+      `Company: ${input.company}`,
+      'Text:',
+      input.source,
+    ].join('\n\n')
+
+    const result = await run(agent, prompt, { signal, maxTurns: 1 })
+    return extractJson(asText(result.finalOutput))
+  }, 60_000)
+}
+
 export async function aiChat(input: {
   person: Person
   company: string

@@ -81,6 +81,14 @@ export type BrandData = {
   proof: string
   banned: string
   sample: string
+  channelNotes: string
+}
+
+/** One saved brief, as the Brand panel history shows it. */
+export type BrandVersionData = {
+  id: string
+  savedAt: string
+  snapshot: BrandData
 }
 
 /** One publish channel, as the Connections panel shows it. */
@@ -143,5 +151,6 @@ export type OfficeData = {
   drafts: DraftData[]
   connections: ConnectionData[]
   brand: BrandData | null
+  brandVersions: BrandVersionData[]
   decor: string[]
 }

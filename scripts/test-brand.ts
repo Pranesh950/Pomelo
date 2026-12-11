@@ -3,7 +3,12 @@
  * 1. the prompt carries voice and audience, and is empty when no profile exists;
  * 2. banned words and the no-invented-number rule reach the prompt;
  * 3. a draft keeps the exact brief it was written with;
- * 4. another user_id cannot read or edit the profile.
+ * 4. another user_id cannot read or edit the profile;
+ * 5. the helpers hold (credit line, complete, thin, cut fields);
+ * 6. the writing sample reaches the prompt, cut to its first 600 characters;
+ * 7. a channel note appears only for its own channel;
+ * 8. history keeps every save, and a restore adds a fourth version;
+ * 9. a failed import leaves the form untouched.
  *
  *   npm run test:brand
  */
@@ -14,11 +19,18 @@ import {
   brandComplete,
   brandCredit,
   brandPrompt,
+  brandThin,
+  channelNote,
+  cutFields,
   EMPTY_BRAND,
-  saveBrand,
+  mergeImportedBrief,
+  restoreBrand,
+  SAMPLE_PROMPT_CHARS,
   sanitiseBrand,
+  saveBrand,
   type BrandProfile,
   type BrandStore,
+  type BrandVersion,
 } from '../lib/brand.ts'
 import { createDraftFromRun, type DraftRecord, type DraftStore } from '../lib/drafts.ts'
 import type { JobRecord } from '../lib/jobs.ts'
@@ -35,6 +47,7 @@ const BRAND: BrandProfile = {
   proof: '1,250 jobs booked last month.\nAverage arrival under 40 minutes.',
   banned: 'game-changing, revolutionary, disrupt',
   sample: 'Your pipe is leaking. We can have someone there tonight.',
+  channelNotes: 'linkedin: 2 short paragraphs, no hashtags.\nx: one line, no thread.',
 }
 
 const JOB: JobRecord = {
@@ -56,17 +69,36 @@ const JOB: JobRecord = {
 
 function memoryBrand() {
   const rows = new Map<string, BrandProfile>()
+  const saved: BrandVersion[] = []
+
   const store: BrandStore = {
     async get(userId) {
       const row = rows.get(userId)
       return row ? { ...row } : null
     },
-    async save(userId, profile) {
+    async save(userId, profile, at) {
       rows.set(userId, { ...profile })
+      saved.push({
+        id: `version-${saved.length + 1}`,
+        savedAt: at.toISOString(),
+        snapshot: { ...profile },
+      })
       return { ...profile }
     },
+    async versions(userId) {
+      return saved
+        .filter((version) => rows.has(userId))
+        .slice()
+        .reverse()
+        .map((version) => ({ ...version, snapshot: { ...version.snapshot } }))
+    },
+    async getVersion(userId, id) {
+      if (!rows.has(userId)) return null
+      const version = saved.find((item) => item.id === id)
+      return version ? { ...version, snapshot: { ...version.snapshot } } : null
+    },
   }
-  return { store, rows }
+  return { store, rows, saved }
 }
 
 /** A draft store that keeps the fields the test cares about. */
@@ -172,7 +204,7 @@ async function main() {
     })
 
     assert.equal(draft.brandName, 'Northwind', 'the draft records the brand name')
-    assert.equal(draft.brandSnapshot, brandBlock(brand), 'the draft keeps the exact brief text')
+    assert.equal(draft.brandSnapshot, brandBlock(brand, 'substack'), 'the draft keeps the exact brief text')
     assert.match(draft.brandSnapshot ?? '', /Audience: Homeowners/, 'the snapshot carries the audience')
 
     // The owner rewrites the profile later. History does not change.
@@ -180,7 +212,7 @@ async function main() {
     assert.notEqual(brandBlock(changed), draft.brandSnapshot, 'the new brief differs')
     assert.equal(
       (await drafts.store.get(OWNER, draft.id))?.brandSnapshot,
-      brandBlock(brand),
+      brandBlock(brand, 'substack'),
       'the stored snapshot is unchanged',
     )
 
@@ -226,10 +258,117 @@ async function main() {
     const cleaned = sanitiseBrand({ name: '  Acme  ', voice: 'Line one\r\nLine two' })
     assert.equal(cleaned.name, 'Acme', 'fields are trimmed')
     assert.equal(cleaned.voice, 'Line one\nLine two', 'line endings are normalised')
+
+    // A long paste is named as cut, not trimmed in silence.
+    assert.deepEqual(cutFields({ name: 'x'.repeat(81) }), ['name'], 'an over-long field is named')
+    assert.deepEqual(cutFields({ name: 'x'.repeat(80) }), [], 'a field at the cap is not named')
+    assert.equal(sanitiseBrand({ name: 'x'.repeat(200) }).name.length, 80, 'the field is cut at its cap')
+
+    // A thin brief still saves, but the panel says so.
+    const thin = sanitiseBrand({ name: 'Acme', audience: 'Short', voice: BRAND.voice })
+    assert.equal(brandThin(thin), true, 'a short audience makes the brief thin')
+    assert.equal(brandThin(sanitiseBrand(BRAND)), false, 'a full brief is not thin')
     console.log('ok 5: the helpers hold')
   }
 
-  console.log('PASS: 5 checks')
+  // 6. The writing sample reaches the prompt, cut to its first 600 characters.
+  {
+    const tail = 'TAILMARKER-' + 'y'.repeat(200)
+    const longSample = 'x'.repeat(SAMPLE_PROMPT_CHARS + 40) + tail
+    const filled = sanitiseBrand({ ...BRAND, sample: longSample })
+    const prompt = brandPrompt(filled)
+
+    assert.match(prompt, /Style sample: "/, 'the sample is in the prompt')
+    assert.ok(prompt.includes('x'.repeat(SAMPLE_PROMPT_CHARS)), 'the first 600 characters are kept')
+    assert.doesNotMatch(prompt, /TAILMARKER/, 'the rest of the sample is cut')
+    assert.match(prompt, /Copy that, never its topic/, 'the rule says to copy rhythm, not topic')
+    assert.match(prompt, /…/, 'the cut is marked')
+
+    const short = brandPrompt(BRAND)
+    assert.match(short, /Your pipe is leaking/, 'a short sample is kept whole')
+    assert.doesNotMatch(brandBlock(BRAND), /Your pipe is leaking/, 'the stored snapshot stays free of the sample')
+    console.log('ok 6: the sample is in the prompt and capped')
+  }
+
+  // 7. A channel note appears only for its own channel.
+  {
+    const brand = sanitiseBrand(BRAND)
+    const linkedin = brandPrompt(brand, 'linkedin')
+    assert.match(linkedin, /Channel note \(LinkedIn\): 2 short paragraphs/, 'the LinkedIn note is used')
+    assert.doesNotMatch(linkedin, /no thread/, 'the X note stays out of the LinkedIn prompt')
+    assert.doesNotMatch(brandPrompt(brand, 'email'), /Channel note/, 'a channel with no note adds nothing')
+    assert.doesNotMatch(brandPrompt(brand), /Channel note/, 'a prompt with no channel adds nothing')
+    assert.equal(channelNote(brand, 'substack_note'), null, 'a note for another channel is not returned')
+    assert.equal(channelNote(brand, 'linkedin')?.channel, 'linkedin', 'the channel is matched, not guessed')
+
+    // A draft with a channel keeps that channel's line in its snapshot.
+    const drafts = memoryDrafts()
+    const linkedinJob: JobRecord = { ...JOB, title: 'Write a LinkedIn post · 9:00 AM' }
+    const post = await createDraftFromRun(drafts.store, {
+      userId: OWNER,
+      job: linkedinJob,
+      output: '# Two paragraphs\n\nFixed fee, booked in ten minutes.',
+      plannedAt: new Date('2026-12-11T09:00:00.000Z'),
+      brand,
+    })
+    assert.equal(post.channel, 'linkedin', 'the draft has the LinkedIn channel')
+    assert.match(post.brandSnapshot ?? '', /Channel note \(LinkedIn\)/, 'the draft keeps its channel note')
+    assert.doesNotMatch(post.brandSnapshot ?? '', /no thread/, 'another channel note is not kept')
+
+    const substack = await createDraftFromRun(drafts.store, {
+      userId: OWNER,
+      job: JOB,
+      output: '# A note\n\nFixed fee.',
+      plannedAt: new Date('2026-12-11T09:00:00.000Z'),
+      brand,
+    })
+    assert.doesNotMatch(substack.brandSnapshot ?? '', /Channel note/, 'a channel with no note keeps none')
+    console.log('ok 7: a channel note appears only for its channel')
+  }
+
+  // 8. History keeps every save, and a restore is a new version.
+  {
+    const brands = memoryBrand()
+    await saveBrand(brands.store, OWNER, { ...BRAND, name: 'First' }, new Date('2026-12-01T10:00:00.000Z'))
+    await saveBrand(brands.store, OWNER, { ...BRAND, name: 'Second' }, new Date('2026-12-02T10:00:00.000Z'))
+    await saveBrand(brands.store, OWNER, { ...BRAND, name: 'Third' }, new Date('2026-12-03T10:00:00.000Z'))
+
+    const versions = await brands.store.versions(OWNER)
+    assert.equal(versions.length, 3, 'three saves make three versions')
+    assert.equal(versions[0].snapshot.name, 'Third', 'the newest version is first')
+    assert.equal(versions[2].snapshot.name, 'First', 'the oldest version is still here')
+    assert.equal(versions[2].savedAt, '2026-12-01T10:00:00.000Z', 'a version keeps its saved time')
+
+    assert.equal(await brands.store.getVersion(OTHER, versions[2].id), null, 'another owner cannot open a version')
+
+    const restored = await restoreBrand(brands.store, OWNER, versions[2].id, new Date('2026-12-04T10:00:00.000Z'))
+    assert.equal(restored?.name, 'First', 'restore writes the old brief back')
+    assert.equal((await brands.store.versions(OWNER)).length, 4, 'restore makes a fourth version')
+    assert.equal((await brands.store.get(OWNER))?.name, 'First', 'the profile is the restored brief')
+    assert.equal(await restoreBrand(brands.store, OWNER, 'missing-version'), null, 'an unknown version restores nothing')
+    console.log('ok 8: history keeps 3 versions and restore makes a 4th')
+  }
+
+  // 9. A failed import leaves the form untouched.
+  {
+    const form = sanitiseBrand(BRAND)
+
+    // A failed read passes null, and the form comes back by reference.
+    const after = mergeImportedBrief(form, null)
+    assert.equal(after, form, 'a failed import returns the same form object')
+    assert.deepEqual(after, form, 'a failed import changes no field')
+
+    // A successful read fills only what it found.
+    const filled = mergeImportedBrief(form, { name: 'Imported Co', audience: '', voice: 'Brisk and plain.' })
+    assert.equal(filled.name, 'Imported Co', 'a read field replaces the form value')
+    assert.equal(filled.voice, 'Brisk and plain.', 'a second read field replaces its value')
+    assert.equal(filled.audience, form.audience, 'an empty imported field keeps what the owner typed')
+    assert.equal(filled.does, form.does, 'a field the model left out is unchanged')
+    assert.notEqual(filled, form, 'a successful import returns a new form')
+    console.log('ok 9: a failed import leaves the form untouched')
+  }
+
+  console.log('PASS: 9 checks')
 }
 
 main().catch((error) => {

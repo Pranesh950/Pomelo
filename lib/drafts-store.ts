@@ -127,14 +127,15 @@ export function draftToolkit(sql: Sql, userId: string): DraftToolkit {
       if (!cleanBody) throw new Error('A draft needs some text.')
       // Keep the brief the CMO was reading, so the draft records its source.
       const brand = await brandStore(sql).get(userId)
+      const cleanChannel = validChannel(channel) as DraftChannel
       return store.create({
         userId,
         role: 'cmo',
         title: cleanTitle,
         body: cleanBody,
-        channel: validChannel(channel) as DraftChannel,
+        channel: cleanChannel,
         brandName: brand?.name?.trim() || null,
-        brandSnapshot: brandBlock(brand) || null,
+        brandSnapshot: brandBlock(brand, cleanChannel) || null,
       })
     },
   }

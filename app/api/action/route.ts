@@ -15,7 +15,8 @@ import { approveDraft, reopenDraft, type CreatedDraft, type DraftStatus } from '
 import { queueDraft } from '@/lib/publish/queue'
 import { publishStore } from '@/lib/publish/store'
 import { tickNow } from '@/lib/tick'
-import { saveBrand } from '@/lib/brand'
+import { restoreBrand, saveBrand } from '@/lib/brand'
+import { importBrandFromSite } from '@/lib/brand-import'
 import { brandStore } from '@/lib/brand-store'
 import { pickName, ROLE_MAP } from '@/lib/roles'
 import { ensureRoster } from '@/lib/roster'
@@ -846,7 +847,8 @@ export async function POST(request: Request) {
       const me = await currentUser()
       if (!me) return bad('Your session expired. Log in again.', 401)
 
-      const saved = await saveBrand(brandStore(sql), me.id, {
+      const store = brandStore(sql)
+      const saved = await saveBrand(store, me.id, {
         name: payload.name,
         does: payload.does,
         audience: payload.audience,
@@ -855,8 +857,36 @@ export async function POST(request: Request) {
         proof: payload.proof,
         banned: payload.banned,
         sample: payload.sample,
+        channelNotes: payload.channelNotes,
       })
-      return ok({ brand: saved })
+      return ok({ brand: saved, versions: await store.versions(me.id) })
+    }
+
+    /** An old brief comes back as a new version. Nothing is deleted. */
+    case 'brand-restore': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      const versionId = String(payload.versionId ?? '')
+      if (!UUID_RE.test(versionId)) return bad('That version is not here.', 404)
+
+      const store = brandStore(sql)
+      const brand = await restoreBrand(store, me.id, versionId)
+      if (!brand) return bad('That version is not here.', 404)
+      return ok({ brand, versions: await store.versions(me.id) })
+    }
+
+    /** Read a site into the form. Never saves. */
+    case 'brand-import': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      try {
+        const draft = await importBrandFromSite(String(payload.url ?? ''))
+        return ok({ draft })
+      } catch (error) {
+        return bad(error instanceof Error ? error.message : 'The site could not be read.')
+      }
     }
 
     /** Queue one approved draft, then send it through the same tick. */

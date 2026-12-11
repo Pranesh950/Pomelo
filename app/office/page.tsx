@@ -8,7 +8,7 @@ import { ensureRoster } from '@/lib/roster'
 import { loadDrafts } from '@/lib/drafts-store'
 import { loadJobsWithRuns } from '@/lib/jobs-store'
 import { connectionStates } from '@/lib/publish/senders'
-import { loadBrand } from '@/lib/brand-store'
+import { brandStore, loadBrand } from '@/lib/brand-store'
 import { tickOnUse } from '@/lib/tick'
 import { toolStatus } from '@/lib/web'
 import type { ConversationData, DraftData, JobData, OfficeData } from '@/lib/types'
@@ -96,6 +96,7 @@ export default async function OfficePage() {
   // Every query for drafts carries user_id, here and in lib/drafts-store.ts.
   const draftRows = await loadDrafts(sql, me.id)
   const brand = await loadBrand(sql, me.id)
+  const brandVersions = await brandStore(sql).versions(me.id).catch(() => [])
 
   const settingsRows = await sql`
     select decor from office_settings where user_id = ${me.id} limit 1
@@ -207,8 +208,24 @@ export default async function OfficePage() {
           proof: brand.proof,
           banned: brand.banned,
           sample: brand.sample,
+          channelNotes: brand.channelNotes,
         }
       : null,
+    brandVersions: brandVersions.map((version) => ({
+      id: version.id,
+      savedAt: version.savedAt,
+      snapshot: {
+        name: version.snapshot.name,
+        does: version.snapshot.does,
+        audience: version.snapshot.audience,
+        voice: version.snapshot.voice,
+        offer: version.snapshot.offer,
+        proof: version.snapshot.proof,
+        banned: version.snapshot.banned,
+        sample: version.snapshot.sample,
+        channelNotes: version.snapshot.channelNotes,
+      },
+    })),
     decor,
   }
 

@@ -124,16 +124,17 @@ export function createDraftFromRun(
   },
 ): Promise<DraftRecord> {
   const { title, body } = splitDraftOutput(input.output, input.job.title)
+  const channel = channelFromText(`${input.job.title} ${input.job.instruction}`)
   return store.create({
     userId: input.userId,
     jobId: input.job.id,
     role: input.job.role,
     title,
     body,
-    channel: channelFromText(`${input.job.title} ${input.job.instruction}`),
+    channel,
     plannedAt: input.plannedAt,
     brandName: input.brand?.name?.trim() || null,
-    brandSnapshot: brandBlock(input.brand) || null,
+    brandSnapshot: brandBlock(input.brand, channel) || null,
   })
 }
 

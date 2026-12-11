@@ -2,7 +2,7 @@ import { aiDocument, aiEnabled, describe as describeAiError } from './ai'
 import { db, ensureSchema, hasDb } from './db'
 import { brandPrompt } from './brand'
 import { brandStore } from './brand-store'
-import { createDraftFromRun } from './drafts'
+import { channelFromText, createDraftFromRun } from './drafts'
 import { draftStore } from './drafts-store'
 import { publishNow } from './publish/store'
 import { cadenceWords, runDueJobs, type JobRecord } from './jobs'
@@ -120,7 +120,7 @@ export async function tickNow(options: { limit?: number; publishOnly?: boolean }
           prompt: [
             jobPrompt(job),
             file.length ? `Company file:\n${file.map((line) => `- ${line}`).join('\n')}` : '',
-            brandPrompt(brand),
+            brandPrompt(brand, channelFromText(`${job.title} ${job.instruction}`)),
           ]
             .filter(Boolean)
             .join('\n\n'),

@@ -17,7 +17,16 @@ import { ROLE_MAP } from '@/lib/roles'
 import { cadenceWords, plainTime, zonedWords } from '@/lib/jobs'
 import { channelLabel, csvFromMarkdown, draftFileName, type DraftChannel } from '@/lib/drafts'
 import { publishChannelLabel } from '@/lib/publish/types'
-import { brandComplete, brandCredit, EMPTY_BRAND, type BrandProfile } from '@/lib/brand'
+import {
+  BRAND_LIMITS,
+  brandComplete,
+  brandCredit,
+  brandThin,
+  cutFields,
+  EMPTY_BRAND,
+  mergeImportedBrief,
+  type BrandProfile,
+} from '@/lib/brand'
 import type {
   AgentData,
   ConversationData,
@@ -152,10 +161,23 @@ const BRAND_FIELDS: { key: keyof BrandProfile; label: string; help: string; rows
   {
     key: 'sample',
     label: 'A sample of good writing',
-    help: 'A short example of the voice, kept in this panel for reference.',
+    help: 'Every agent copies its rhythm and length. The first 600 characters go into the prompt.',
+    rows: 4,
+  },
+  {
+    key: 'channelNotes',
+    label: 'Channel notes',
+    help: 'One line per channel, e.g. “linkedin: 2 short paragraphs, no hashtags”. Only the line for the channel is used.',
     rows: 4,
   },
 ]
+
+/** History rows are short: 11 Mar, 14:20. */
+function savedWords(value: string): string {
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return 'Saved'
+  return date.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+}
 
 /** A created time in the owner's own zone, short and plain. */
 function whenWords(iso: string | null): string {
@@ -270,6 +292,11 @@ export function Office({ data }: { data: OfficeData }) {
   const [brandForm, setBrandForm] = useState<BrandProfile>(data.brand ?? EMPTY_BRAND)
   const [brandNote, setBrandNote] = useState('')
   const [brandBusy, setBrandBusy] = useState(false)
+  const [brandVersions, setBrandVersions] = useState(data.brandVersions ?? [])
+  const [brandView, setBrandView] = useState<string | null>(null)
+  const [importUrl, setImportUrl] = useState('')
+  const [importError, setImportError] = useState('')
+  const [importBusy, setImportBusy] = useState(false)
   const [decor, setDecor] = useState<string[]>(data.decor)
   const [clips, setClips] = useState<MediaData[]>(data.media)
   const [conversations, setConversations] = useState<ConversationData[]>(data.conversations)
@@ -747,6 +774,8 @@ export function Office({ data }: { data: OfficeData }) {
     setEditingDraft(null)
     setBrandForm(brand ?? EMPTY_BRAND)
     setBrandNote('')
+    setBrandView(null)
+    setImportError('')
   }
 
   /** One save for the whole form. No wizard, no partial step. */
@@ -766,6 +795,7 @@ export function Office({ data }: { data: OfficeData }) {
       proof: brandForm.proof,
       banned: brandForm.banned,
       sample: brandForm.sample,
+      channelNotes: brandForm.channelNotes,
     })
     setBrandBusy(false)
     if (!result.ok) {
@@ -776,12 +806,57 @@ export function Office({ data }: { data: OfficeData }) {
     const saved = (result.brand as BrandProfile | undefined) ?? brandForm
     setBrand(saved)
     setBrandForm(saved)
+    setBrandVersions((result.versions as typeof brandVersions | undefined) ?? brandVersions)
+    setBrandView(null)
     setBrandNote('Saved. Every agent reads it from the next message.')
   }
 
   function cancelBrand() {
     setBrandForm(brand ?? EMPTY_BRAND)
     setBrandNote('')
+    setBrandView(null)
+    setImportError('')
+  }
+
+  /** Read a site into the form. The form changes only when the read worked. */
+  async function readSite() {
+    if (importBusy) return
+    setImportBusy(true)
+    setImportError('')
+    setBrandNote('')
+
+    const result = await call({ type: 'brand-import', url: importUrl })
+    setImportBusy(false)
+    if (!result.ok) {
+      setImportError(result.error ?? 'The site could not be read.')
+      return
+    }
+
+    const draft = (result.draft ?? null) as Partial<Record<keyof BrandProfile, unknown>> | null
+    setBrandForm((prev) => mergeImportedBrief(prev, draft))
+    setBrandNote(draft ? 'Filled from the site. Check it, then Save.' : '')
+  }
+
+  /** An old brief comes back as a new version. Nothing is deleted. */
+  async function restoreBrandVersion(id: string) {
+    if (brandBusy) return
+    setBrandBusy(true)
+    setError('')
+    setBrandNote('')
+
+    const result = await call({ type: 'brand-restore', versionId: id })
+    setBrandBusy(false)
+    if (!result.ok) {
+      setError(result.error ?? 'That version was not restored.')
+      return
+    }
+
+    const saved = result.brand as BrandProfile
+    setBrand(saved)
+    setBrandForm(saved)
+    setBrandVersions((result.versions as typeof brandVersions | undefined) ?? brandVersions)
+    setBrandView(null)
+    setBrandNote('Restored as a new version. The older versions are still here.')
   }
 
   function openDraftById(id: string) {
@@ -1463,34 +1538,71 @@ export function Office({ data }: { data: OfficeData }) {
                     : 'No brief yet · agents work without one'}
               </p>
               <div className="hq__form">
-                {BRAND_FIELDS.map((field) => (
-                  <div className="hq__form-field" key={field.key}>
-                    <label className="hq__label" htmlFor={`brand-${field.key}`}>
-                      {field.label}
-                    </label>
-                    {field.rows > 0 ? (
-                      <textarea
-                        id={`brand-${field.key}`}
-                        className="hq__form-text"
-                        rows={field.rows}
-                        value={brandForm[field.key]}
-                        onChange={(event) =>
-                          setBrandForm((prev) => ({ ...prev, [field.key]: event.target.value }))
-                        }
-                      />
-                    ) : (
-                      <input
-                        id={`brand-${field.key}`}
-                        className="hq__rename"
-                        value={brandForm[field.key]}
-                        onChange={(event) =>
-                          setBrandForm((prev) => ({ ...prev, [field.key]: event.target.value }))
-                        }
-                      />
-                    )}
-                    <p className="hq__draft-note">{field.help}</p>
+                <div className="hq__form-field">
+                  <label className="hq__label" htmlFor="brand-website">
+                    Website
+                  </label>
+                  <div className="hq__form-inline">
+                    <input
+                      id="brand-website"
+                      className="hq__rename"
+                      placeholder="yourcompany.com"
+                      value={importUrl}
+                      onChange={(event) => {
+                        setImportUrl(event.target.value)
+                        setImportError('')
+                      }}
+                    />
+                    <button
+                      className="hq__mini hq__mini--ghost"
+                      onClick={() => void readSite()}
+                      disabled={importBusy || !importUrl.trim()}
+                    >
+                      {importBusy ? 'Reading…' : 'Read site'}
+                    </button>
                   </div>
-                ))}
+                  <p className="hq__draft-note">
+                    Reads the page and one about page, then fills the fields below. Nothing is saved until you press Save.
+                  </p>
+                  {importError && <p className="hq__draft-note">{importError}</p>}
+                </div>
+
+                {BRAND_FIELDS.map((field) => {
+                  const cut = cutFields(brandForm).includes(field.key)
+                  return (
+                    <div className="hq__form-field" key={field.key}>
+                      <label className="hq__label" htmlFor={`brand-${field.key}`}>
+                        {field.label}
+                      </label>
+                      {field.rows > 0 ? (
+                        <textarea
+                          id={`brand-${field.key}`}
+                          className="hq__form-text"
+                          rows={field.rows}
+                          value={brandForm[field.key]}
+                          onChange={(event) =>
+                            setBrandForm((prev) => ({ ...prev, [field.key]: event.target.value }))
+                          }
+                        />
+                      ) : (
+                        <input
+                          id={`brand-${field.key}`}
+                          className="hq__rename"
+                          value={brandForm[field.key]}
+                          onChange={(event) =>
+                            setBrandForm((prev) => ({ ...prev, [field.key]: event.target.value }))
+                          }
+                        />
+                      )}
+                      <p className="hq__draft-note">{field.help}</p>
+                      {cut && (
+                        <p className="hq__draft-note">
+                          Cut at {BRAND_LIMITS[field.key]} characters. The rest is not saved.
+                        </p>
+                      )}
+                    </div>
+                  )
+                })}
               </div>
 
               <div className="hq__card-actions hq__job-actions">
@@ -1502,6 +1614,69 @@ export function Office({ data }: { data: OfficeData }) {
                 </button>
               </div>
               {brandNote && <p className="hq__draft-note">{brandNote}</p>}
+
+              {brandThin(brandForm) &&
+                Boolean(
+                  brandForm.name.trim() ||
+                    brandForm.does.trim() ||
+                    brandForm.audience.trim() ||
+                    brandForm.voice.trim(),
+                ) && (
+                  <p className="hq__draft-note">
+                    This brief is thin: audience or voice is under 20 characters. You can still save.
+                  </p>
+                )}
+
+              <div className="hq__form-field">
+                <p className="hq__label">History</p>
+                {brandVersions.length === 0 ? (
+                  <p className="hq__draft-note">No saved brief yet. Save once and it shows here.</p>
+                ) : (
+                  <ul className="hq__form-list">
+                    {brandVersions.map((version) => (
+                      <li className="hq__form-row" key={version.id}>
+                        <span className="hq__draft-note">{savedWords(version.savedAt)}</span>
+                        <button
+                          className="hq__mini hq__mini--ghost"
+                          onClick={() => setBrandView(brandView === version.id ? null : version.id)}
+                        >
+                          {brandView === version.id ? 'Hide' : 'View'}
+                        </button>
+                        <button
+                          className="hq__mini hq__mini--ghost"
+                          onClick={() => void restoreBrandVersion(version.id)}
+                          disabled={brandBusy}
+                        >
+                          Restore
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {brandVersions
+                  .filter((version) => version.id === brandView)
+                  .map((version) => (
+                    <div className="hq__form-view" key={version.id}>
+                      {(
+                        [
+                          ['Brand name', version.snapshot.name],
+                          ['What the company does', version.snapshot.does],
+                          ['Audience', version.snapshot.audience],
+                          ['Voice', version.snapshot.voice],
+                          ['Offer', version.snapshot.offer],
+                          ['Proof points', version.snapshot.proof],
+                          ['Banned words', version.snapshot.banned],
+                          ['Channel notes', version.snapshot.channelNotes],
+                          ['Sample', version.snapshot.sample],
+                        ] as [string, string][]
+                      ).map(([label, value]) => (
+                        <p className="hq__draft-note" key={label}>
+                          <span className="hq__form-key">{label}</span> {value || '—'}
+                        </p>
+                      ))}
+                    </div>
+                  ))}
+              </div>
             </div>
           )}
 

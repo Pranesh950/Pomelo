@@ -206,9 +206,18 @@ const SCHEMA_STATEMENTS = [
     proof text not null default '',
     banned text not null default '',
     sample text not null default '',
+    channel_notes text not null default '',
     created_at timestamptz not null default now(),
     updated_at timestamptz not null default now()
   )`,
+  `alter table brand_profiles add column if not exists channel_notes text not null default ''`,
+  `create table if not exists brand_profile_versions (
+    id uuid primary key default gen_random_uuid(),
+    user_id uuid not null references users(id) on delete cascade,
+    snapshot jsonb not null,
+    saved_at timestamptz not null default now()
+  )`,
+  `create index if not exists brand_versions_user_idx on brand_profile_versions (user_id, saved_at desc)`,
   `create index if not exists drafts_publish_idx on drafts (publish_status, next_attempt_at)`,
   `create index if not exists drafts_user_idx on drafts (user_id, created_at desc)`,
   `create index if not exists drafts_job_idx on drafts (job_id)`,

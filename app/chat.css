@@ -2254,3 +2254,57 @@
   outline: 2px solid var(--lime);
   outline-offset: 1px;
 }
+
+.hq__form-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hq__form-inline .hq__rename {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.hq__form-list {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hq__form-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.hq__form-row span {
+  flex: 1 1 auto;
+}
+
+.hq__form-view {
+  margin-top: 8px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--cream);
+}
+
+.hq__form-view .hq__draft-note {
+  margin: 0 0 3px;
+  white-space: pre-wrap;
+}
+
+.hq__form-key {
+  color: var(--ink);
+}
+
+/* The History block sits under Save, so it needs air above it. */
+.hq__card-actions + .hq__form-field,
+.hq__draft-note + .hq__form-field {
+  margin-top: 12px;
+}
