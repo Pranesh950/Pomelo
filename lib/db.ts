@@ -280,6 +280,96 @@ export function hasDb(): boolean {
   return Boolean(process.env.DATABASE_URL)
 }
 
+/* ---------------------------- failure report ---------------------------- */
+
+/**
+ * What a failed connection may say out loud: the error name, its code, the
+ * database host, and a scrubbed message. Never the URL, the user or a password.
+ */
+export type DbFailure = {
+  name: string
+  code: string
+  host: string
+  message: string
+}
+
+const SECRET_KEY = /^(DATABASE_URL|DATABASE_URL_UNPOOLED|POSTGRES_[A-Z_]+|PG[A-Z]+|NEON_[A-Z_]+|CRON_SECRET)$/
+
+/** Env values that must not appear in a report. Host keys are left out: the host is shown. */
+function secretValues(): string[] {
+  const out: string[] = []
+  for (const key of Object.keys(process.env)) {
+    if (!SECRET_KEY.test(key) || /HOST/.test(key)) continue
+    const value = process.env[key]
+    if (value && value.length >= 4) out.push(value)
+  }
+  // Longest first: the whole URL goes before one of its parts.
+  return out.sort((a, b) => b.length - a.length)
+}
+
+/** The database host on its own: no URL, no user, no password. */
+export function dbHost(): string {
+  const named = process.env.POSTGRES_HOST || process.env.PGHOST || ''
+  if (named) return named
+  const url = process.env.DATABASE_URL
+  if (!url) return ''
+  try {
+    return new URL(url).hostname
+  } catch {
+    return ''
+  }
+}
+
+/** Remove every value and pattern that could carry a credential. */
+export function scrubDbText(text: string): string {
+  let out = text
+  for (const value of secretValues()) out = out.split(value).join('…')
+  return out
+    .replace(/postgres(ql)?:\/\/[^\s"'`]+/gi, 'postgresql://…')
+    .replace(/\b(password|passwd|pwd)=[^\s&"'`]+/gi, '$1=…')
+    .replace(/\b(user|username)=[^\s&"'`]+/gi, '$1=…')
+    .replace(/[A-Za-z0-9._-]{40,}/g, '…')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 300)
+}
+
+/** The code the driver or Postgres gave, the network cause, or the word quota. */
+function errorCode(error: unknown): string {
+  const seen = new Set<string>()
+  let cursor: unknown = error
+  for (let depth = 0; cursor && typeof cursor === 'object' && depth < 4; depth += 1) {
+    const code = (cursor as { code?: unknown }).code
+    if (typeof code === 'string' && code.trim()) seen.add(code.trim())
+    cursor = (cursor as { cause?: unknown }).cause
+  }
+  if (seen.size) return [...seen].join('/')
+  const message = error instanceof Error ? error.message : String(error ?? '')
+  if (/quota|limit (reached|exceeded)|data transfer|storage limit|usage limit/i.test(message)) return 'quota'
+  return 'none'
+}
+
+export function dbFailure(error: unknown): DbFailure {
+  const name =
+    error instanceof Error && error.name
+      ? scrubDbText(error.name)
+      : error && typeof error === 'object' && typeof (error as { name?: unknown }).name === 'string'
+        ? scrubDbText(String((error as { name?: unknown }).name))
+        : 'unknown'
+  const raw = error instanceof Error ? error.message : String(error ?? 'unknown error')
+  return {
+    name,
+    code: scrubDbText(errorCode(error)),
+    host: dbHost(),
+    message: scrubDbText(raw) || 'no message',
+  }
+}
+
+/** One line for a log or a JSON body. */
+export function dbFailureText(failure: DbFailure): string {
+  return `name=${failure.name} code=${failure.code} host=${failure.host || 'unknown'} message=${failure.message}`
+}
+
 export function ensureSchema(): Promise<void> {
   const cached = globalForDb.pixelDeptSchema
   if (cached) return cached

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { aiChat, aiDocument, aiEnabled, aiFailures, describe as describeAiError, type AiReply } from '@/lib/ai'
 import { createSession, currentUser, destroySession, hashPassword, verifyPassword } from '@/lib/auth'
-import { db, ensureSchema, hasDb } from '@/lib/db'
+import { db, dbFailure, dbFailureText, ensureSchema, hasDb } from '@/lib/db'
 import { DECOR_IDS } from '@/lib/decor'
 import { intro, reply, suggestedRole } from '@/lib/knowledge'
 import { nanobotChat, nanobotEnabled } from '@/lib/nanobot'
@@ -109,7 +109,9 @@ export async function POST(request: Request) {
 
   try {
     await ensureSchema()
-  } catch {
+  } catch (error) {
+    // The client keeps the plain message. The server log gets the cause.
+    console.error(`action: the database schema check failed: ${dbFailureText(dbFailure(error))}`)
     return bad('The office database is not reachable yet. Try again in a moment.', 503)
   }
 

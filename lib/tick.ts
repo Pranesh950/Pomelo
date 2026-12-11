@@ -1,5 +1,5 @@
 import { aiDocument, aiEnabled, describe as describeAiError } from './ai'
-import { db, ensureSchema, hasDb } from './db'
+import { db, dbFailure, dbFailureText, ensureSchema, hasDb } from './db'
 import { brandPrompt } from './brand'
 import { brandStore } from './brand-store'
 import { channelFromText, createDraftFromRun } from './drafts'
@@ -36,6 +36,8 @@ export type TickReport = {
   retrying: number
   ms: number
   error?: string
+  /** The underlying database error, scrubbed, when the schema check failed. */
+  dbError?: string
 }
 
 function jobPrompt(job: JobRecord): string {
@@ -77,8 +79,12 @@ export async function tickNow(options: { limit?: number; publishOnly?: boolean }
   if (!hasDb()) return { ...empty, error: 'DATABASE_URL is not set.' }
   try {
     await ensureSchema()
-  } catch {
-    return { ...empty, error: 'The database is not reachable.' }
+  } catch (error) {
+    // The wrapped message hides the cause, so the cause goes to the log and to
+    // the 503 body behind CRON_SECRET. No URL, user or password, ever.
+    const detail = dbFailureText(dbFailure(error))
+    console.error(`tick: the database schema check failed: ${detail}`)
+    return { ...empty, error: 'The database is not reachable.', dbError: detail }
   }
 
   const sql = db()
