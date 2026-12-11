@@ -49,6 +49,8 @@ A tick claims a job with one `UPDATE` before it runs, so two overlapping ticks c
 
 **Real for text, narrow.** One row per user in `office_profiles` (`lib/db.ts`): website, sells, audience, pain, stage, goal, channels, budget, traction, voice, competitors, complete. It is read by `profileFromRow` and sent on every CMO turn (`profileLines` in `lib/profile.ts`; `companyFile` in `lib/ai.ts`).
 
+A second row per user in `brand_profiles` holds the brand brief: name, what the company does, audience, voice rules, offer, proof points and banned words (`docs/brand-memory.md`). `brandPrompt` in `lib/brand.ts` puts it into the system prompt of the CMO, every delegated specialist, a specialist chat and every desk document, with the rule that no number may be invented. A draft keeps the brief text it was written with (`drafts.brand_name`, `drafts.brand_snapshot`), so a later edit does not rewrite history. The Brand panel edits the whole brief in one form. One profile per owner: no per-agent voice, no version history.
+
 Chats persist in `conversations` and `messages`. Each CMO conversation stores a `nanobot_chat_id`, so nanobot keeps its own session memory (`lib/nanobot.ts`). The CMO brief also gets the last 8 document titles and, when the thread is empty, recent messages from other threads (`chat` case).
 
 Not stored: a separate voice guide, a positioning doc, past campaign results, or anything learned from a reply. Only the brief fields persist.

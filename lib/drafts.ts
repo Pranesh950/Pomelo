@@ -6,6 +6,8 @@
 
 import type { JobRecord } from './jobs'
 import type { PublishStatus } from './publish/types'
+import type { BrandProfile } from './brand'
+import { brandBlock } from './brand.ts'
 
 export type DraftChannel = 'substack_note' | 'substack_post' | 'linkedin' | 'email' | 'other'
 export type DraftStatus = 'draft' | 'approved' | 'archived'
@@ -32,6 +34,9 @@ export type DraftRecord = {
   destination: string | null
   attempts: number
   nextAttemptAt: string | null
+  /** The brand brief this draft was written with. Kept forever. */
+  brandName: string | null
+  brandSnapshot: string | null
 }
 
 export type DraftCreate = {
@@ -42,6 +47,8 @@ export type DraftCreate = {
   body: string
   channel: DraftChannel
   plannedAt?: Date | null
+  brandName?: string | null
+  brandSnapshot?: string | null
 }
 
 export type DraftStore = {
@@ -107,7 +114,14 @@ export function splitDraftOutput(output: string, fallbackTitle: string): { title
 /** A job run turns its document into one draft, linked to the job and the run. */
 export function createDraftFromRun(
   store: DraftStore,
-  input: { userId: string; job: Pick<JobRecord, 'id' | 'role' | 'title' | 'instruction'>; output: string; plannedAt: Date },
+  input: {
+    userId: string
+    job: Pick<JobRecord, 'id' | 'role' | 'title' | 'instruction'>
+    output: string
+    plannedAt: Date
+    /** The brief the agent read. Its text is kept on the draft. */
+    brand?: BrandProfile | null
+  },
 ): Promise<DraftRecord> {
   const { title, body } = splitDraftOutput(input.output, input.job.title)
   return store.create({
@@ -118,6 +132,8 @@ export function createDraftFromRun(
     body,
     channel: channelFromText(`${input.job.title} ${input.job.instruction}`),
     plannedAt: input.plannedAt,
+    brandName: input.brand?.name?.trim() || null,
+    brandSnapshot: brandBlock(input.brand) || null,
   })
 }
 

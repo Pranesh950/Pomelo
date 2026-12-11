@@ -1,6 +1,8 @@
 import type { Sql } from './db'
 import type { DraftChannel, DraftRecord, DraftStatus, DraftStore, DraftToolkit } from './drafts'
 import { PUBLISH_STATUSES, type PublishStatus } from './publish/types'
+import { brandBlock } from './brand'
+import { brandStore } from './brand-store'
 import { validChannel } from './drafts'
 
 type Row = Record<string, any>
@@ -31,6 +33,8 @@ function draftFromRow(row: Row): DraftRecord {
     destination: row.destination === null || row.destination === undefined ? null : String(row.destination),
     attempts: Number(row.publish_attempts ?? 0),
     nextAttemptAt: row.next_attempt_at ? iso(row.next_attempt_at) : null,
+    brandName: row.brand_name ? String(row.brand_name) : null,
+    brandSnapshot: row.brand_snapshot === null || row.brand_snapshot === undefined ? null : String(row.brand_snapshot),
   }
 }
 
@@ -41,9 +45,9 @@ function publishStatus(value: unknown): PublishStatus {
 
 export function draftStore(sql: Sql): DraftStore {
   return {
-    async create({ userId, jobId, role, title, body, channel, plannedAt }) {
+    async create({ userId, jobId, role, title, body, channel, plannedAt, brandName, brandSnapshot }) {
       const rows = await sql`
-        insert into drafts (user_id, job_id, role, title, body, channel, planned_at)
+        insert into drafts (user_id, job_id, role, title, body, channel, planned_at, brand_name, brand_snapshot)
         values (
           ${userId},
           ${jobId ?? null},
@@ -51,16 +55,18 @@ export function draftStore(sql: Sql): DraftStore {
           ${title},
           ${body},
           ${channel},
-          ${plannedAt ? plannedAt.toISOString() : null}
+          ${plannedAt ? plannedAt.toISOString() : null},
+          ${brandName ?? null},
+          ${brandSnapshot ?? null}
         )
-        returning id, user_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at, publish_status, publish_error, published_at, sent_copy, destination, publish_attempts, next_attempt_at
+        returning id, user_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at, brand_name, brand_snapshot, publish_status, publish_error, published_at, sent_copy, destination, publish_attempts, next_attempt_at
       `
       return draftFromRow(rows[0])
     },
 
     async list(userId) {
       const rows = await sql`
-        select id, user_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at, publish_status, publish_error, published_at, sent_copy, destination, publish_attempts, next_attempt_at from drafts
+        select id, user_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at, brand_name, brand_snapshot, publish_status, publish_error, published_at, sent_copy, destination, publish_attempts, next_attempt_at from drafts
         where user_id = ${userId} and status <> 'archived'
         order by created_at desc
         limit 80
@@ -70,7 +76,7 @@ export function draftStore(sql: Sql): DraftStore {
 
     async get(userId, id) {
       const rows = await sql`
-        select id, user_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at, publish_status, publish_error, published_at, sent_copy, destination, publish_attempts, next_attempt_at from drafts
+        select id, user_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at, brand_name, brand_snapshot, publish_status, publish_error, published_at, sent_copy, destination, publish_attempts, next_attempt_at from drafts
         where user_id = ${userId} and id = ${id}
         limit 1
       `
@@ -86,7 +92,7 @@ export function draftStore(sql: Sql): DraftStore {
           body = coalesce(${body}, body),
           updated_at = ${at.toISOString()}
         where user_id = ${userId} and id = ${id}
-        returning id, user_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at, publish_status, publish_error, published_at, sent_copy, destination, publish_attempts, next_attempt_at
+        returning id, user_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at, brand_name, brand_snapshot, publish_status, publish_error, published_at, sent_copy, destination, publish_attempts, next_attempt_at
       `
       return rows[0] ? draftFromRow(rows[0]) : null
     },
@@ -99,7 +105,7 @@ export function draftStore(sql: Sql): DraftStore {
           approved_at = ${approvedAt},
           updated_at = ${at.toISOString()}
         where user_id = ${userId} and id = ${id}
-        returning id, user_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at, publish_status, publish_error, published_at, sent_copy, destination, publish_attempts, next_attempt_at
+        returning id, user_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at, brand_name, brand_snapshot, publish_status, publish_error, published_at, sent_copy, destination, publish_attempts, next_attempt_at
       `
       return rows[0] ? draftFromRow(rows[0]) : null
     },
@@ -119,12 +125,16 @@ export function draftToolkit(sql: Sql, userId: string): DraftToolkit {
       const cleanTitle = String(title ?? '').trim().slice(0, 120) || 'Untitled draft'
       const cleanBody = String(body ?? '').trim().slice(0, 20_000)
       if (!cleanBody) throw new Error('A draft needs some text.')
+      // Keep the brief the CMO was reading, so the draft records its source.
+      const brand = await brandStore(sql).get(userId)
       return store.create({
         userId,
         role: 'cmo',
         title: cleanTitle,
         body: cleanBody,
         channel: validChannel(channel) as DraftChannel,
+        brandName: brand?.name?.trim() || null,
+        brandSnapshot: brandBlock(brand) || null,
       })
     },
   }

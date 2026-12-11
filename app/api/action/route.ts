@@ -15,6 +15,8 @@ import { approveDraft, reopenDraft, type CreatedDraft, type DraftStatus } from '
 import { queueDraft } from '@/lib/publish/queue'
 import { publishStore } from '@/lib/publish/store'
 import { tickNow } from '@/lib/tick'
+import { saveBrand } from '@/lib/brand'
+import { brandStore } from '@/lib/brand-store'
 import { pickName, ROLE_MAP } from '@/lib/roles'
 import { ensureRoster } from '@/lib/roster'
 import { buildEditBrief } from '@/lib/video'
@@ -230,6 +232,9 @@ export async function POST(request: Request) {
       const agent = agents[0]
       if (!agent) return bad('That desk is empty.', 404)
 
+      // One brief for this turn: the CMO and any specialist it calls read it.
+      const brand = await brandStore(sql).get(me.id)
+
       const requestedConversationId = String(payload.conversationId ?? '')
       const existingConversations = UUID_RE.test(requestedConversationId)
         ? await sql`
@@ -318,6 +323,7 @@ export async function POST(request: Request) {
             message,
             history,
             profile,
+            brand,
             jobTools,
             draftTools,
             team: teamRows.map((row) => ({
@@ -401,6 +407,7 @@ export async function POST(request: Request) {
               message,
               history,
               profile,
+              brand,
               jobTools,
               draftTools,
               team: teamRows.map((row) => ({
@@ -603,6 +610,7 @@ export async function POST(request: Request) {
           const ai = await aiDocument({
             person: { id: String(editor.id), role: 'video', name: String(editor.name) },
             company: me.company,
+            brand: await brandStore(sql).get(me.id),
             prompt: [
               `A client uploaded a clip called "${facts.name}".`,
               facts.seconds ? `It runs ${Math.round(facts.seconds)} seconds.` : 'Its length could not be read.',
@@ -690,6 +698,9 @@ export async function POST(request: Request) {
       `
       const agent = agents[0]
       if (!agent) return bad('That desk is empty.', 404)
+
+      // One brief for this turn: the CMO and any specialist it calls read it.
+      const brand = await brandStore(sql).get(me.id)
 
       const role = ROLE_MAP[String(agent.role)]
       const playbook = role?.playbooks.find((item) => item.id === String(payload.playbookId ?? ''))
@@ -828,6 +839,24 @@ export async function POST(request: Request) {
         draft = (await reopenDraft(store, me.id, draftId)) ?? draft
       }
       return ok({ draft })
+    }
+
+    /** One brief per owner. The panel saves the whole form at once. */
+    case 'brand-save': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      const saved = await saveBrand(brandStore(sql), me.id, {
+        name: payload.name,
+        does: payload.does,
+        audience: payload.audience,
+        voice: payload.voice,
+        offer: payload.offer,
+        proof: payload.proof,
+        banned: payload.banned,
+        sample: payload.sample,
+      })
+      return ok({ brand: saved })
     }
 
     /** Queue one approved draft, then send it through the same tick. */

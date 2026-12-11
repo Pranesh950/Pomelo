@@ -60,6 +60,8 @@ export type DraftData = {
   createdAt: string
   updatedAt: string
   approvedAt: string | null
+  brandName: string | null
+  brandSnapshot: string | null
   publishStatus: 'not_queued' | 'queued' | 'sending' | 'sent' | 'failed'
   publishError: string | null
   publishedAt: string | null
@@ -67,6 +69,18 @@ export type DraftData = {
   destination: string | null
   attempts: number
   nextAttemptAt: string | null
+}
+
+/** The owner's brand brief, as the Brand panel edits it. */
+export type BrandData = {
+  name: string
+  does: string
+  audience: string
+  voice: string
+  offer: string
+  proof: string
+  banned: string
+  sample: string
 }
 
 /** One publish channel, as the Connections panel shows it. */
@@ -128,5 +142,6 @@ export type OfficeData = {
   jobs: JobData[]
   drafts: DraftData[]
   connections: ConnectionData[]
+  brand: BrandData | null
   decor: string[]
 }

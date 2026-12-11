@@ -67,6 +67,8 @@ function memoryDrafts() {
         destination: null,
         attempts: 0,
         nextAttemptAt: null,
+        brandName: null,
+        brandSnapshot: null,
       }
       rows.unshift(row)
       return { ...row }

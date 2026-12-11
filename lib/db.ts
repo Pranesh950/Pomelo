@@ -183,7 +183,9 @@ const SCHEMA_STATEMENTS = [
     sent_copy text,
     destination text,
     publish_attempts integer not null default 0,
-    next_attempt_at timestamptz
+    next_attempt_at timestamptz,
+    brand_name text,
+    brand_snapshot text
   )`,
   `alter table drafts add column if not exists publish_status text not null default 'not_queued'`,
   `alter table drafts add column if not exists publish_error text`,
@@ -192,6 +194,21 @@ const SCHEMA_STATEMENTS = [
   `alter table drafts add column if not exists destination text`,
   `alter table drafts add column if not exists publish_attempts integer not null default 0`,
   `alter table drafts add column if not exists next_attempt_at timestamptz`,
+  `alter table drafts add column if not exists brand_name text`,
+  `alter table drafts add column if not exists brand_snapshot text`,
+  `create table if not exists brand_profiles (
+    user_id uuid primary key references users(id) on delete cascade,
+    name text not null default '',
+    "does" text not null default '',
+    audience text not null default '',
+    voice text not null default '',
+    offer text not null default '',
+    proof text not null default '',
+    banned text not null default '',
+    sample text not null default '',
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now()
+  )`,
   `create index if not exists drafts_publish_idx on drafts (publish_status, next_attempt_at)`,
   `create index if not exists drafts_user_idx on drafts (user_id, created_at desc)`,
   `create index if not exists drafts_job_idx on drafts (job_id)`,

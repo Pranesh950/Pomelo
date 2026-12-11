@@ -1,5 +1,7 @@
 import { aiDocument, aiEnabled, describe as describeAiError } from './ai'
 import { db, ensureSchema, hasDb } from './db'
+import { brandPrompt } from './brand'
+import { brandStore } from './brand-store'
 import { createDraftFromRun } from './drafts'
 import { draftStore } from './drafts-store'
 import { publishNow } from './publish/store'
@@ -108,16 +110,22 @@ export async function tickNow(options: { limit?: number; publishOnly?: boolean }
       `
       const profile = profileFromRow(profileRows[0])
       const file = profileLines(profile)
+      const brand = await brandStore(sql).get(job.userId)
 
       let doc: { title: string; body: string } | null = null
       try {
         doc = await aiDocument({
           person: { id: String(desk.id), role: String(desk.role), name: String(desk.name) },
           company,
-          prompt: [jobPrompt(job), file.length ? `Company file:\n${file.map((line) => `- ${line}`).join('\n')}` : '']
+          prompt: [
+            jobPrompt(job),
+            file.length ? `Company file:\n${file.map((line) => `- ${line}`).join('\n')}` : '',
+            brandPrompt(brand),
+          ]
             .filter(Boolean)
             .join('\n\n'),
           fallbackTitle: job.title,
+          brand,
         })
       } catch (error) {
         throw new Error(describeAiError(error))
@@ -133,6 +141,7 @@ export async function tickNow(options: { limit?: number; publishOnly?: boolean }
         job: { id: job.id, role: job.role, title: job.title, instruction: job.instruction },
         output,
         plannedAt: context.plannedAt,
+        brand,
       })
 
       return { output, draftId: draft.id }

@@ -17,6 +17,7 @@ import { ROLE_MAP } from '@/lib/roles'
 import { cadenceWords, plainTime, zonedWords } from '@/lib/jobs'
 import { channelLabel, csvFromMarkdown, draftFileName, type DraftChannel } from '@/lib/drafts'
 import { publishChannelLabel } from '@/lib/publish/types'
+import { brandComplete, brandCredit, EMPTY_BRAND, type BrandProfile } from '@/lib/brand'
 import type {
   AgentData,
   ConversationData,
@@ -35,7 +36,7 @@ type WorkMode = 'brief' | 'research'
 
 /** Mirrors the server rule: a link or a lookup gets the web tools. */
 const RESEARCH_RE = /(https?:\/\/\S+|\b(look up|search the web|google|browse|visit|open the (site|page|link)|check (their|the|our) (site|website|pricing|page))\b)/i
-type Panel = 'studio' | 'team' | 'settings' | 'jobs' | 'drafts' | 'connections' | null
+type Panel = 'studio' | 'team' | 'settings' | 'jobs' | 'drafts' | 'connections' | 'brand' | null
 /** A job line under a reply, in the shape the chat card needs. */
 type JobCard = { id: string; title: string; when: string }
 type DraftCard = { id: string; title: string; channel: string }
@@ -103,6 +104,58 @@ async function call(payload: Record<string, unknown>, signal?: AbortSignal): Pro
     return { ok: false, error: 'The office is not reachable right now.' }
   }
 }
+
+/** The brand form: one field at a time, each with the line that explains it. */
+const BRAND_FIELDS: { key: keyof BrandProfile; label: string; help: string; rows: number }[] = [
+  {
+    key: 'name',
+    label: 'Brand name',
+    help: 'Used on every draft: “Written with …’s brief”.',
+    rows: 0,
+  },
+  {
+    key: 'does',
+    label: 'What the company does',
+    help: 'One line. Every agent opens with this.',
+    rows: 0,
+  },
+  {
+    key: 'audience',
+    label: 'Audience (ICP)',
+    help: 'Who the writing is for. Agents use it to decide what matters.',
+    rows: 0,
+  },
+  {
+    key: 'voice',
+    label: 'Voice rules',
+    help: 'Do’s and don’ts, one per line. Every agent follows them.',
+    rows: 3,
+  },
+  {
+    key: 'offer',
+    label: 'Offer or products',
+    help: 'What the brand sells. Drives every call to action.',
+    rows: 3,
+  },
+  {
+    key: 'proof',
+    label: 'Proof points',
+    help: 'The only numbers an agent may quote. One per line.',
+    rows: 3,
+  },
+  {
+    key: 'banned',
+    label: 'Banned words',
+    help: 'Words and phrases no agent may use. Comma separated.',
+    rows: 2,
+  },
+  {
+    key: 'sample',
+    label: 'A sample of good writing',
+    help: 'A short example of the voice, kept in this panel for reference.',
+    rows: 4,
+  },
+]
 
 /** A created time in the owner's own zone, short and plain. */
 function whenWords(iso: string | null): string {
@@ -213,6 +266,10 @@ export function Office({ data }: { data: OfficeData }) {
   const [openConnection, setOpenConnection] = useState<string | null>(null)
   const [publishFor, setPublishFor] = useState<string | null>(null)
   const [destination, setDestination] = useState('')
+  const [brand, setBrand] = useState<BrandProfile | null>(data.brand)
+  const [brandForm, setBrandForm] = useState<BrandProfile>(data.brand ?? EMPTY_BRAND)
+  const [brandNote, setBrandNote] = useState('')
+  const [brandBusy, setBrandBusy] = useState(false)
   const [decor, setDecor] = useState<string[]>(data.decor)
   const [clips, setClips] = useState<MediaData[]>(data.media)
   const [conversations, setConversations] = useState<ConversationData[]>(data.conversations)
@@ -682,6 +739,51 @@ export function Office({ data }: { data: OfficeData }) {
     setEditingDraft(null)
   }
 
+  function openBrand() {
+    setView('chat')
+    setProfileId(null)
+    setPanel('brand')
+    setOpenDraft(null)
+    setEditingDraft(null)
+    setBrandForm(brand ?? EMPTY_BRAND)
+    setBrandNote('')
+  }
+
+  /** One save for the whole form. No wizard, no partial step. */
+  async function saveBrandForm() {
+    if (brandBusy) return
+    setBrandBusy(true)
+    setError('')
+    setBrandNote('')
+
+    const result = await call({
+      type: 'brand-save',
+      name: brandForm.name,
+      does: brandForm.does,
+      audience: brandForm.audience,
+      voice: brandForm.voice,
+      offer: brandForm.offer,
+      proof: brandForm.proof,
+      banned: brandForm.banned,
+      sample: brandForm.sample,
+    })
+    setBrandBusy(false)
+    if (!result.ok) {
+      setError(result.error ?? 'The brief was not saved.')
+      return
+    }
+
+    const saved = (result.brand as BrandProfile | undefined) ?? brandForm
+    setBrand(saved)
+    setBrandForm(saved)
+    setBrandNote('Saved. Every agent reads it from the next message.')
+  }
+
+  function cancelBrand() {
+    setBrandForm(brand ?? EMPTY_BRAND)
+    setBrandNote('')
+  }
+
   function openDraftById(id: string) {
     setView('chat')
     setProfileId(null)
@@ -953,8 +1055,10 @@ export function Office({ data }: { data: OfficeData }) {
   }
 
   const title =
-    panel === 'connections'
-      ? 'Connections'
+    panel === 'brand'
+      ? 'Brand'
+      : panel === 'connections'
+        ? 'Connections'
       : panel === 'drafts'
         ? 'Drafts'
         : panel === 'jobs'
@@ -966,8 +1070,10 @@ export function Office({ data }: { data: OfficeData }) {
           : 'Customise the office'
 
   const eyebrow =
-    panel === 'connections'
-      ? 'Where drafts can go'
+    panel === 'brand'
+      ? 'The brief every agent reads'
+      : panel === 'connections'
+        ? 'Where drafts can go'
       : panel === 'drafts'
         ? 'Written by agents'
         : panel === 'jobs'
@@ -1130,6 +1236,7 @@ export function Office({ data }: { data: OfficeData }) {
           onOpenDrafts={openDrafts}
           onOpenDraft={openDraftById}
           onOpenConnections={openConnections}
+          onOpenBrand={openBrand}
           draftCards={draftCards}
           onUpload={(file) => void uploadClip(file)}
         />
@@ -1346,6 +1453,58 @@ export function Office({ data }: { data: OfficeData }) {
             </div>
           )}
 
+          {panel === 'brand' && (
+            <div className="hq__panel-body">
+              <p className="hq__draft-note">
+                {brandComplete(brand)
+                  ? 'Complete · every agent reads this brief'
+                  : brand
+                    ? 'Partial · agents use what is here'
+                    : 'No brief yet · agents work without one'}
+              </p>
+              <div className="hq__form">
+                {BRAND_FIELDS.map((field) => (
+                  <div className="hq__form-field" key={field.key}>
+                    <label className="hq__label" htmlFor={`brand-${field.key}`}>
+                      {field.label}
+                    </label>
+                    {field.rows > 0 ? (
+                      <textarea
+                        id={`brand-${field.key}`}
+                        className="hq__form-text"
+                        rows={field.rows}
+                        value={brandForm[field.key]}
+                        onChange={(event) =>
+                          setBrandForm((prev) => ({ ...prev, [field.key]: event.target.value }))
+                        }
+                      />
+                    ) : (
+                      <input
+                        id={`brand-${field.key}`}
+                        className="hq__rename"
+                        value={brandForm[field.key]}
+                        onChange={(event) =>
+                          setBrandForm((prev) => ({ ...prev, [field.key]: event.target.value }))
+                        }
+                      />
+                    )}
+                    <p className="hq__draft-note">{field.help}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="hq__card-actions hq__job-actions">
+                <button className="hq__mini" onClick={() => void saveBrandForm()} disabled={brandBusy}>
+                  {brandBusy ? 'Saving…' : 'Save'}
+                </button>
+                <button className="hq__mini hq__mini--ghost" onClick={cancelBrand} disabled={brandBusy}>
+                  Cancel
+                </button>
+              </div>
+              {brandNote && <p className="hq__draft-note">{brandNote}</p>}
+            </div>
+          )}
+
           {panel === 'connections' && (
             <div className="hq__panel-body">
               <p className="hq__muted">
@@ -1540,6 +1699,9 @@ export function Office({ data }: { data: OfficeData }) {
                       </div>
                     </article>
                   )}
+                  {openDraftRow.brandName ? (
+                    <p className="hq__draft-note">{brandCredit(openDraftRow.brandName)}</p>
+                  ) : null}
                 </>
               ) : (
                 <>

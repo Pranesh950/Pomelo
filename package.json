@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "test:jobs": "node scripts/test-jobs.ts",
     "test:drafts": "node scripts/test-drafts.ts",
-    "test:publish": "node scripts/test-publish.ts"
+    "test:publish": "node scripts/test-publish.ts",
+    "test:brand": "node scripts/test-brand.ts"
   },
   "dependencies": {
     "@assistant-ui/react": "^0.15.38",

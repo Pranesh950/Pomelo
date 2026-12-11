@@ -8,6 +8,7 @@ import { ensureRoster } from '@/lib/roster'
 import { loadDrafts } from '@/lib/drafts-store'
 import { loadJobsWithRuns } from '@/lib/jobs-store'
 import { connectionStates } from '@/lib/publish/senders'
+import { loadBrand } from '@/lib/brand-store'
 import { tickOnUse } from '@/lib/tick'
 import { toolStatus } from '@/lib/web'
 import type { ConversationData, DraftData, JobData, OfficeData } from '@/lib/types'
@@ -94,6 +95,7 @@ export default async function OfficePage() {
   const jobRows = await loadJobsWithRuns(sql, me.id)
   // Every query for drafts carries user_id, here and in lib/drafts-store.ts.
   const draftRows = await loadDrafts(sql, me.id)
+  const brand = await loadBrand(sql, me.id)
 
   const settingsRows = await sql`
     select decor from office_settings where user_id = ${me.id} limit 1
@@ -183,6 +185,8 @@ export default async function OfficePage() {
         createdAt: entry.createdAt,
         updatedAt: entry.updatedAt,
         approvedAt: entry.approvedAt,
+        brandName: entry.brandName,
+        brandSnapshot: entry.brandSnapshot,
         publishStatus: entry.publishStatus,
         publishError: entry.publishError,
         publishedAt: entry.publishedAt,
@@ -193,6 +197,18 @@ export default async function OfficePage() {
       }),
     ),
     connections: connectionStates(),
+    brand: brand
+      ? {
+          name: brand.name,
+          does: brand.does,
+          audience: brand.audience,
+          voice: brand.voice,
+          offer: brand.offer,
+          proof: brand.proof,
+          banned: brand.banned,
+          sample: brand.sample,
+        }
+      : null,
     decor,
   }
 

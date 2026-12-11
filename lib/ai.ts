@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { profileLines, type OfficeProfile } from './profile'
 import { ROLE_MAP } from './roles'
 import { runWebTool, webTools } from './web'
+import { brandPrompt, type BrandProfile } from './brand'
 import { channelLabel, type CreatedDraft, type DraftToolkit } from './drafts'
 import { cadenceWords, parseTime, zonedWords, type CreatedJob, type JobRecord, type JobToolkit } from './jobs'
 import skillPack from './skills/marketingskills.json'
@@ -528,10 +529,13 @@ async function cmoReply(
     profile?: OfficeProfile | null
     jobTools?: JobToolkit
     draftTools?: DraftToolkit
+    brand?: BrandProfile | null
   },
   signal: AbortSignal,
 ): Promise<AiReply | null> {
   const hired = input.team.filter((person) => person.role !== 'cmo')
+  // The same brief reaches the CMO and every specialist it calls.
+  const brandText = brandPrompt(input.brand)
   let delegation: Delegation | null = null
   const createdJobs: CreatedJob[] = []
   const createdDrafts: CreatedDraft[] = []
@@ -567,7 +571,12 @@ async function cmoReply(
             const role = ROLE_MAP[roleSlug]
             if (!person || !role) return 'That desk is empty. Answer without delegating.'
 
-            const specialist = buildAgent(person, input.company, 'document', companyFile(input.profile))
+            const specialist = buildAgent(
+              person,
+              input.company,
+              'document',
+              [companyFile(input.profile), brandText].filter(Boolean).join('\n\n'),
+            )
             const prompt = [
               `Brief from ${input.person.name}, the CMO at ${input.company}:`,
               brief,
@@ -713,7 +722,7 @@ async function cmoReply(
     input.person,
     input.company,
     'chat',
-    [companyFile(input.profile), roster, jobLineText, draftLineText].filter(Boolean).join('\n\n'),
+    [companyFile(input.profile), roster, jobLineText, draftLineText, brandText].filter(Boolean).join('\n\n'),
     tools,
   )
 
@@ -745,6 +754,8 @@ export type AiDocumentInput = {
   company: string
   prompt: string
   fallbackTitle: string
+  /** The owner's brand brief, when one exists. */
+  brand?: BrandProfile | null
 }
 
 /** One working document from a single desk, used by the studio and the CMO. */
@@ -752,7 +763,7 @@ export async function aiDocument(
   input: AiDocumentInput,
 ): Promise<{ title: string; body: string } | null> {
   return attempt(async (signal) => {
-    const agent = buildAgent(input.person, input.company, 'document')
+    const agent = buildAgent(input.person, input.company, 'document', brandPrompt(input.brand))
     const result = await run(agent, input.prompt, { signal, maxTurns: 5 })
     const text = asText(result.finalOutput)
     return text ? parseDocument(text, input.fallbackTitle) : null
@@ -768,11 +779,17 @@ export async function aiChat(input: {
   profile?: OfficeProfile | null
   jobTools?: JobToolkit
   draftTools?: DraftToolkit
+  brand?: BrandProfile | null
 }): Promise<AiReply | null> {
   return attempt(async (signal) => {
     if (input.person.role === 'cmo') return cmoReply(input, signal)
 
-    const agent = buildAgent(input.person, input.company, 'chat', companyFile(input.profile))
+    const agent = buildAgent(
+      input.person,
+      input.company,
+      'chat',
+      [companyFile(input.profile), brandPrompt(input.brand)].filter(Boolean).join('\n\n'),
+    )
     const result = await run(
       agent,
       [

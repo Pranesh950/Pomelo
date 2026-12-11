@@ -2221,3 +2221,36 @@
   font-size: 15px;
   line-height: 1.65;
 }
+
+/* ---------- brand brief: one plain form, one line per field ---------- */
+
+.hq__form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 8px 0 14px;
+}
+
+.hq__form-field .hq__label {
+  margin: 0 0 3px;
+}
+
+.hq__form-text {
+  width: 100%;
+  min-height: 70px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--cream);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.hq__form-text:focus-visible {
+  border-color: var(--ink);
+  outline: 2px solid var(--lime);
+  outline-offset: 1px;
+}
