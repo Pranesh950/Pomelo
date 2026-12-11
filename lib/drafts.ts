@@ -17,6 +17,8 @@ export const DRAFT_CHANNELS: DraftChannel[] = ['substack_note', 'substack_post',
 export type DraftRecord = {
   id: string
   userId: string
+  /** The brand this draft belongs to. */
+  brandId: string | null
   jobId: string | null
   role: string
   title: string
@@ -41,6 +43,7 @@ export type DraftRecord = {
 
 export type DraftCreate = {
   userId: string
+  brandId?: string | null
   jobId?: string | null
   role?: string
   title: string
@@ -53,7 +56,7 @@ export type DraftCreate = {
 
 export type DraftStore = {
   create(input: DraftCreate): Promise<DraftRecord>
-  list(userId: string): Promise<DraftRecord[]>
+  list(userId: string, brandId: string): Promise<DraftRecord[]>
   get(userId: string, id: string): Promise<DraftRecord | null>
   update(userId: string, id: string, patch: { title?: string; body?: string }, at: Date): Promise<DraftRecord | null>
   setStatus(userId: string, id: string, status: DraftStatus, at: Date): Promise<DraftRecord | null>
@@ -116,7 +119,7 @@ export function createDraftFromRun(
   store: DraftStore,
   input: {
     userId: string
-    job: Pick<JobRecord, 'id' | 'role' | 'title' | 'instruction'>
+    job: Pick<JobRecord, 'id' | 'role' | 'title' | 'instruction' | 'brandId'>
     output: string
     plannedAt: Date
     /** The brief the agent read. Its text is kept on the draft. */
@@ -127,6 +130,7 @@ export function createDraftFromRun(
   const channel = channelFromText(`${input.job.title} ${input.job.instruction}`)
   return store.create({
     userId: input.userId,
+    brandId: input.job.brandId ?? null,
     jobId: input.job.id,
     role: input.job.role,
     title,

@@ -84,6 +84,14 @@ export type BrandData = {
   channelNotes: string
 }
 
+/** One brand in the switcher. */
+export type BrandSwitchData = {
+  id: string
+  name: string
+  current: boolean
+  archivedAt: string | null
+}
+
 /** One saved brief, as the Brand panel history shows it. */
 export type BrandVersionData = {
   id: string
@@ -150,6 +158,9 @@ export type OfficeData = {
   jobs: JobData[]
   drafts: DraftData[]
   connections: ConnectionData[]
+  currentBrandId: string | null
+  brands: BrandSwitchData[]
+  archivedBrands: BrandSwitchData[]
   brand: BrandData | null
   brandVersions: BrandVersionData[]
   decor: string[]

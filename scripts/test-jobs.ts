@@ -13,6 +13,7 @@ import { nextRunAt, runDueJobs, type JobRecord, type JobRunRecord, type JobStore
 const JOB: JobRecord = {
   id: 'job-1',
   userId: 'user-1',
+  brandId: 'brand-1',
   title: 'Post a Substack note · 9:00 AM',
   instruction: 'Write one short Substack note about the trial.',
   role: 'content',

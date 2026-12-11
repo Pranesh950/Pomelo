@@ -294,6 +294,7 @@ export function Office({ data }: { data: OfficeData }) {
   const [brandBusy, setBrandBusy] = useState(false)
   const [brandVersions, setBrandVersions] = useState(data.brandVersions ?? [])
   const [brandView, setBrandView] = useState<string | null>(null)
+  const [brandMode, setBrandMode] = useState<'edit' | 'new'>('edit')
   const [importUrl, setImportUrl] = useState('')
   const [importError, setImportError] = useState('')
   const [importBusy, setImportBusy] = useState(false)
@@ -776,17 +777,76 @@ export function Office({ data }: { data: OfficeData }) {
     setBrandNote('')
     setBrandView(null)
     setImportError('')
+    setBrandMode('edit')
+  }
+
+  /** A second brand: name first, brief later if the owner wants. */
+  function openNewBrand() {
+    setView('chat')
+    setProfileId(null)
+    setPanel('brand')
+    setOpenDraft(null)
+    setEditingDraft(null)
+    setBrandMode('new')
+    setBrandForm(EMPTY_BRAND)
+    setBrandNote('')
+    setBrandView(null)
+    setImportError('')
+  }
+
+  /** Switch, archive and restore all reload the page for that brand. */
+  async function pickBrand(brandId: string) {
+    if (brandBusy) return
+    setBrandBusy(true)
+    setError('')
+    const result = await call({ type: 'brand-select', brandId })
+    setBrandBusy(false)
+    if (!result.ok) {
+      setError(result.error ?? 'That brand did not open.')
+      return
+    }
+    window.location.reload()
+  }
+
+  async function archiveBrand(brandId: string) {
+    if (brandBusy) return
+    setBrandBusy(true)
+    setError('')
+    const result = await call({ type: 'brand-archive', brandId })
+    setBrandBusy(false)
+    if (!result.ok) {
+      setError(result.error ?? 'That brand was not archived.')
+      return
+    }
+    window.location.reload()
+  }
+
+  async function restoreBrandRow(brandId: string) {
+    if (brandBusy) return
+    setBrandBusy(true)
+    setError('')
+    const result = await call({ type: 'brand-unarchive', brandId })
+    setBrandBusy(false)
+    if (!result.ok) {
+      setError(result.error ?? 'That brand was not restored.')
+      return
+    }
+    window.location.reload()
   }
 
   /** One save for the whole form. No wizard, no partial step. */
   async function saveBrandForm() {
     if (brandBusy) return
+    if (brandMode === 'new' && !brandForm.name.trim()) {
+      setBrandNote('Add a name first.')
+      return
+    }
     setBrandBusy(true)
     setError('')
     setBrandNote('')
 
     const result = await call({
-      type: 'brand-save',
+      type: brandMode === 'new' ? 'brand-create' : 'brand-save',
       name: brandForm.name,
       does: brandForm.does,
       audience: brandForm.audience,
@@ -799,7 +859,13 @@ export function Office({ data }: { data: OfficeData }) {
     })
     setBrandBusy(false)
     if (!result.ok) {
-      setError(result.error ?? 'The brief was not saved.')
+      setError(result.error ?? (brandMode === 'new' ? 'The brand was not made.' : 'The brief was not saved.'))
+      return
+    }
+
+    // A new brand changes the brand on screen, so the page reloads for it.
+    if (brandMode === 'new') {
+      window.location.reload()
       return
     }
 
@@ -816,6 +882,7 @@ export function Office({ data }: { data: OfficeData }) {
     setBrandNote('')
     setBrandView(null)
     setImportError('')
+    setBrandMode('edit')
   }
 
   /** Read a site into the form. The form changes only when the read worked. */
@@ -1131,7 +1198,9 @@ export function Office({ data }: { data: OfficeData }) {
 
   const title =
     panel === 'brand'
-      ? 'Brand'
+      ? brandMode === 'new'
+        ? 'New brand'
+        : 'Brand'
       : panel === 'connections'
         ? 'Connections'
       : panel === 'drafts'
@@ -1146,7 +1215,9 @@ export function Office({ data }: { data: OfficeData }) {
 
   const eyebrow =
     panel === 'brand'
-      ? 'The brief every agent reads'
+      ? brandMode === 'new'
+        ? 'One brand, one brief'
+        : 'The brief every agent reads'
       : panel === 'connections'
         ? 'Where drafts can go'
       : panel === 'drafts'
@@ -1312,6 +1383,13 @@ export function Office({ data }: { data: OfficeData }) {
           onOpenDraft={openDraftById}
           onOpenConnections={openConnections}
           onOpenBrand={openBrand}
+          brands={data.brands.map((row) => ({ id: row.id, name: row.name, current: row.current }))}
+          archivedBrands={data.archivedBrands.map((row) => ({ id: row.id, name: row.name }))}
+          currentBrand={brand?.name || 'No brand'}
+          onSelectBrand={(id) => void pickBrand(id)}
+          onNewBrand={openNewBrand}
+          onArchiveBrand={(id) => void archiveBrand(id)}
+          onRestoreBrand={(id) => void restoreBrandRow(id)}
           draftCards={draftCards}
           onUpload={(file) => void uploadClip(file)}
         />
@@ -1607,7 +1685,7 @@ export function Office({ data }: { data: OfficeData }) {
 
               <div className="hq__card-actions hq__job-actions">
                 <button className="hq__mini" onClick={() => void saveBrandForm()} disabled={brandBusy}>
-                  {brandBusy ? 'Saving…' : 'Save'}
+                  {brandBusy ? 'Saving…' : brandMode === 'new' ? 'Create brand' : 'Save'}
                 </button>
                 <button className="hq__mini hq__mini--ghost" onClick={cancelBrand} disabled={brandBusy}>
                   Cancel
@@ -1627,6 +1705,7 @@ export function Office({ data }: { data: OfficeData }) {
                   </p>
                 )}
 
+              {brandMode === 'edit' && (
               <div className="hq__form-field">
                 <p className="hq__label">History</p>
                 {brandVersions.length === 0 ? (
@@ -1677,6 +1756,7 @@ export function Office({ data }: { data: OfficeData }) {
                     </div>
                   ))}
               </div>
+              )}
             </div>
           )}
 

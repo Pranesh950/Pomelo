@@ -185,7 +185,8 @@ const SCHEMA_STATEMENTS = [
     publish_attempts integer not null default 0,
     next_attempt_at timestamptz,
     brand_name text,
-    brand_snapshot text
+    brand_snapshot text,
+    brand_id uuid
   )`,
   `alter table drafts add column if not exists publish_status text not null default 'not_queued'`,
   `alter table drafts add column if not exists publish_error text`,
@@ -211,6 +212,48 @@ const SCHEMA_STATEMENTS = [
     updated_at timestamptz not null default now()
   )`,
   `alter table brand_profiles add column if not exists channel_notes text not null default ''`,
+
+  // More than one brand per owner. The brief lives on the brand row.
+  `create table if not exists brands (
+    id uuid primary key default gen_random_uuid(),
+    user_id uuid not null references users(id) on delete cascade,
+    name text not null default '',
+    "does" text not null default '',
+    audience text not null default '',
+    voice text not null default '',
+    offer text not null default '',
+    proof text not null default '',
+    banned text not null default '',
+    sample text not null default '',
+    channel_notes text not null default '',
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now(),
+    archived_at timestamptz
+  )`,
+  `create index if not exists brands_user_idx on brands (user_id, created_at)`,
+  `alter table users add column if not exists current_brand_id uuid`,
+  `alter table jobs add column if not exists brand_id uuid references brands(id) on delete set null`,
+  `alter table drafts add column if not exists brand_id uuid references brands(id) on delete set null`,
+  `alter table brand_profile_versions add column if not exists brand_id uuid references brands(id) on delete set null`,
+
+  // The old single profile becomes the owner's first brand, once.
+  `insert into brands (user_id, name, "does", audience, voice, offer, proof, banned, sample, channel_notes, created_at, updated_at)
+   select p.user_id,
+          coalesce(nullif(trim(p.name), ''), 'My brand'),
+          p."does", p.audience, p.voice, p.offer, p.proof, p.banned, p.sample, p.channel_notes,
+          p.created_at, p.updated_at
+   from brand_profiles p
+   where not exists (select 1 from brands b where b.user_id = p.user_id)`,
+  `update brand_profile_versions v set brand_id = b.id
+   from brands b
+   where v.brand_id is null and b.user_id = v.user_id
+     and b.id = (select b2.id from brands b2 where b2.user_id = v.user_id order by b2.created_at asc limit 1)`,
+  `update jobs set brand_id = (select b.id from brands b where b.user_id = jobs.user_id order by b.created_at asc limit 1)
+   where brand_id is null`,
+  `update drafts set brand_id = (select b.id from brands b where b.user_id = drafts.user_id order by b.created_at asc limit 1)
+   where brand_id is null`,
+  `update users set current_brand_id = (select b.id from brands b where b.user_id = users.id order by b.created_at asc limit 1)
+   where current_brand_id is null`,
   `create table if not exists brand_profile_versions (
     id uuid primary key default gen_random_uuid(),
     user_id uuid not null references users(id) on delete cascade,

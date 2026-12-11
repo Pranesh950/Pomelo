@@ -8,7 +8,8 @@ import { ensureRoster } from '@/lib/roster'
 import { loadDrafts } from '@/lib/drafts-store'
 import { loadJobsWithRuns } from '@/lib/jobs-store'
 import { connectionStates } from '@/lib/publish/senders'
-import { brandStore, loadBrand } from '@/lib/brand-store'
+import { brandListStore, brandStore, currentBrand } from '@/lib/brand-store'
+import { switchRows } from '@/lib/brands'
 import { tickOnUse } from '@/lib/tick'
 import { toolStatus } from '@/lib/web'
 import type { ConversationData, DraftData, JobData, OfficeData } from '@/lib/types'
@@ -92,11 +93,15 @@ export default async function OfficePage() {
     from office_profiles where user_id = ${me.id} limit 1
   `
 
-  const jobRows = await loadJobsWithRuns(sql, me.id)
+  // One brand on screen. Its jobs, drafts and brief are the only ones loaded,
+  // and every query still carries the owner.
+  const brand = await currentBrand(sql, me.id)
+  const brands = await brandListStore(sql).list(me.id)
+  const archivedBrands = await brandListStore(sql).list(me.id, { archived: true })
+  const jobRows = brand ? await loadJobsWithRuns(sql, me.id, brand.id) : []
   // Every query for drafts carries user_id, here and in lib/drafts-store.ts.
-  const draftRows = await loadDrafts(sql, me.id)
-  const brand = await loadBrand(sql, me.id)
-  const brandVersions = await brandStore(sql).versions(me.id).catch(() => [])
+  const draftRows = brand ? await loadDrafts(sql, me.id, brand.id) : []
+  const brandVersions = brand ? await brandStore(sql).versions(me.id, brand.id).catch(() => []) : []
 
   const settingsRows = await sql`
     select decor from office_settings where user_id = ${me.id} limit 1
@@ -198,6 +203,19 @@ export default async function OfficePage() {
       }),
     ),
     connections: connectionStates(),
+    currentBrandId: brand?.id ?? null,
+    brands: switchRows(brands, brand?.id ?? null).map((row) => ({
+      id: row.id,
+      name: row.name || 'Untitled brand',
+      current: row.current,
+      archivedAt: row.archivedAt,
+    })),
+    archivedBrands: archivedBrands.map((row) => ({
+      id: row.id,
+      name: row.name || 'Untitled brand',
+      current: row.id === brand?.id,
+      archivedAt: row.archivedAt,
+    })),
     brand: brand
       ? {
           name: brand.name,

@@ -18,12 +18,14 @@ import {
 } from '../lib/drafts.ts'
 import { runDueJobs, type JobRecord, type JobRunRecord, type JobStore } from '../lib/jobs.ts'
 
+const BRAND_ID = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'
 const OWNER = '11111111-1111-1111-1111-111111111111'
 const OTHER = '22222222-2222-2222-2222-222222222222'
 
 const JOB: JobRecord = {
   id: 'job-note',
   userId: OWNER,
+  brandId: BRAND_ID,
   title: 'Post a Substack note · 9:00 AM',
   instruction: 'Write one short note about the private beta.',
   role: 'content',
@@ -44,12 +46,13 @@ function memoryDrafts() {
   let seq = 0
 
   const store: DraftStore = {
-    async create({ userId, jobId, role, title, body, channel, plannedAt }) {
+    async create({ userId, brandId, jobId, role, title, body, channel, plannedAt }) {
       seq += 1
       const at = new Date('2026-12-11T09:05:00.000Z').toISOString()
       const row: DraftRecord = {
         id: `draft-${seq}`,
         userId,
+        brandId: brandId ?? null,
         jobId: jobId ?? null,
         role: role ?? '',
         title,
@@ -235,12 +238,12 @@ async function main() {
       channel: 'linkedin',
     })
 
-    assert.equal((await store.list(OTHER)).length, 0, 'the other owner lists nothing')
+    assert.equal((await store.list(OTHER, BRAND_ID)).length, 0, 'the other owner lists nothing')
     assert.equal(await store.get(OTHER, draft.id), null, 'the other owner cannot read it by id')
     assert.equal(await approveDraft(store, OTHER, draft.id), null, 'the other owner cannot approve it')
     assert.equal(await store.update(OTHER, draft.id, { body: 'changed' }, new Date()), null, 'the other owner cannot edit it')
     assert.equal((await store.get(OWNER, draft.id))?.body, 'Private text.', 'the text is unchanged')
-    assert.equal((await store.list(OWNER)).length, 1, 'the owner still sees their draft')
+    assert.equal((await store.list(OWNER, BRAND_ID)).length, 1, 'the owner still sees their draft')
     console.log('ok 3: another user_id sees no drafts')
   }
 

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ChatActions } from '@/components/ChatActions'
 import { Rich } from '@/components/Rich'
 import { channelLabel } from '@/lib/drafts'
+import { talkingAs } from '@/lib/brands'
 
 type ChatMsg = { id: string; author: 'you' | 'agent'; body: string }
 type Conversation = { id: string; title: string; updatedAt: string }
@@ -37,6 +38,13 @@ type Props = {
   onOpenDraft: (id: string) => void
   onOpenConnections: () => void
   onOpenBrand: () => void
+  brands: { id: string; name: string; current: boolean }[]
+  archivedBrands: { id: string; name: string }[]
+  currentBrand: string
+  onSelectBrand: (id: string) => void
+  onNewBrand: () => void
+  onArchiveBrand: (id: string) => void
+  onRestoreBrand: (id: string) => void
   onOpenDoc: (id: string) => void
   onUpload: (file: File) => void
 }
@@ -240,6 +248,13 @@ export function OfficeChat({
   onOpenDraft,
   onOpenConnections,
   onOpenBrand,
+  brands,
+  archivedBrands,
+  currentBrand,
+  onSelectBrand,
+  onNewBrand,
+  onArchiveBrand,
+  onRestoreBrand,
   onOpenDoc,
   onUpload,
 }: Props) {
@@ -249,6 +264,9 @@ export function OfficeChat({
   const [searchOpen, setSearchOpen] = useState(false)
   const [hello, setHello] = useState('Hello')
   const [jump, setJump] = useState(false)
+  const [brandOpen, setBrandOpen] = useState(false)
+  const [archivedOpen, setArchivedOpen] = useState(false)
+  const [confirmBrand, setConfirmBrand] = useState<string | null>(null)
   const [scrolled, setScrolled] = useState(false)
 
   const area = useRef<HTMLTextAreaElement | null>(null)
@@ -316,6 +334,7 @@ export function OfficeChat({
   }
 
   const composer = (
+    <>
     <form
       className="oc__composer"
       onSubmit={(event) => {
@@ -387,6 +406,8 @@ export function OfficeChat({
         </div>
       </div>
     </form>
+    <p className="oc__brand-line">{talkingAs(currentBrand)}</p>
+    </>
   )
 
   const metaRow = (
@@ -438,6 +459,119 @@ export function OfficeChat({
           <button type="button" className="oc__row" onClick={onOpenOffice}>
             <IconOffice /> Office
           </button>
+          <div className="oc__brand">
+            <button
+              type="button"
+              className={['oc__row', 'oc__brand-toggle', brandOpen ? 'is-open' : ''].join(' ').trim()}
+              onClick={() => {
+                setBrandOpen((open) => !open)
+                setConfirmBrand(null)
+              }}
+              aria-expanded={brandOpen}
+              aria-label={`Brand: ${currentBrand}`}
+            >
+              <IconBrand />
+              <span className="oc__brand-name">{currentBrand}</span>
+              <IconChevron />
+            </button>
+
+            {brandOpen && (
+              <div className="oc__brand-list">
+                {brands.length === 0 && <p className="oc__brand-empty">No brands yet.</p>}
+                {brands.map((brand) => (
+                  <div className="oc__brand-row" key={brand.id}>
+                    {confirmBrand === brand.id ? (
+                      <>
+                        <span className="oc__brand-ask">Archive?</span>
+                        <button
+                          type="button"
+                          className="oc__brand-act"
+                          onClick={() => {
+                            setConfirmBrand(null)
+                            setBrandOpen(false)
+                            onArchiveBrand(brand.id)
+                          }}
+                        >
+                          Yes
+                        </button>
+                        <button
+                          type="button"
+                          className="oc__brand-act oc__brand-act--quiet"
+                          onClick={() => setConfirmBrand(null)}
+                        >
+                          No
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <button
+                          type="button"
+                          className={['oc__brand-pick', brand.current ? 'is-current' : ''].join(' ').trim()}
+                          onClick={() => {
+                            setBrandOpen(false)
+                            if (!brand.current) onSelectBrand(brand.id)
+                          }}
+                        >
+                          <span className="oc__brand-tick" aria-hidden="true">
+                            {brand.current ? '✓' : ''}
+                          </span>
+                          {brand.name}
+                        </button>
+                        <button
+                          type="button"
+                          className="oc__brand-x"
+                          onClick={() => setConfirmBrand(brand.id)}
+                          aria-label={`Archive ${brand.name}`}
+                          title={`Archive ${brand.name}`}
+                        >
+                          ×
+                        </button>
+                      </>
+                    )}
+                  </div>
+                ))}
+
+                <button
+                  type="button"
+                  className="oc__row oc__brand-new"
+                  onClick={() => {
+                    setBrandOpen(false)
+                    onNewBrand()
+                  }}
+                >
+                  <IconPlus /> New brand
+                </button>
+
+                <button
+                  type="button"
+                  className="oc__brand-more"
+                  onClick={() => setArchivedOpen((open) => !open)}
+                >
+                  Show archived
+                </button>
+                {archivedOpen &&
+                  archivedBrands.map((brand) => (
+                    <div className="oc__brand-row" key={brand.id}>
+                      <span className="oc__brand-pick is-muted">{brand.name}</span>
+                      <button
+                        type="button"
+                        className="oc__brand-act"
+                        onClick={() => {
+                          setBrandOpen(false)
+                          onRestoreBrand(brand.id)
+                        }}
+                      >
+                        Restore
+                      </button>
+                    </div>
+                  ))}
+                {archivedOpen && archivedBrands.length === 0 && (
+                  <p className="oc__brand-empty">No archived brands.</p>
+                )}
+              </div>
+            )}
+          </div>
+
           <button type="button" className="oc__row" onClick={onOpenJobs}>
             <IconClock /> Jobs
           </button>

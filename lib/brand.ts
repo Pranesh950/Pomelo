@@ -43,13 +43,17 @@ export type BrandVersion = {
   snapshot: BrandProfile
 }
 
+/**
+ * The brief of one brand. Every call carries the owner and the brand, so one
+ * brand can never read or write another's brief, even for the same owner.
+ */
 export type BrandStore = {
-  get(userId: string): Promise<BrandProfile | null>
-  /** Write the profile and keep it as a version row. */
-  save(userId: string, profile: BrandProfile, at: Date): Promise<BrandProfile>
-  /** Saved briefs, newest first. */
-  versions(userId: string): Promise<BrandVersion[]>
-  getVersion(userId: string, id: string): Promise<BrandVersion | null>
+  get(userId: string, brandId: string): Promise<BrandProfile | null>
+  /** Write the brief and keep it as a version row. */
+  save(userId: string, brandId: string, profile: BrandProfile, at: Date): Promise<BrandProfile>
+  /** Saved briefs for this brand, newest first. */
+  versions(userId: string, brandId: string): Promise<BrandVersion[]>
+  getVersion(userId: string, brandId: string, id: string): Promise<BrandVersion | null>
 }
 
 export const BRAND_LIMITS: Record<keyof BrandProfile, number> = {
@@ -240,24 +244,26 @@ export function mergeImportedBrief(
   return next
 }
 
-/** Save through the store, after the fields are cleaned. */
+/** Save one brand's brief, after the fields are cleaned. */
 export function saveBrand(
   store: BrandStore,
   userId: string,
+  brandId: string,
   input: Partial<Record<keyof BrandProfile, unknown>>,
   at = new Date(),
 ): Promise<BrandProfile> {
-  return store.save(userId, sanitiseBrand(input), at)
+  return store.save(userId, brandId, sanitiseBrand(input), at)
 }
 
 /** An old brief comes back as a new save, so history keeps every step. */
 export async function restoreBrand(
   store: BrandStore,
   userId: string,
+  brandId: string,
   versionId: string,
   at = new Date(),
 ): Promise<BrandProfile | null> {
-  const version = await store.getVersion(userId, versionId)
+  const version = await store.getVersion(userId, brandId, versionId)
   if (!version) return null
-  return store.save(userId, sanitiseBrand(version.snapshot), at)
+  return store.save(userId, brandId, sanitiseBrand(version.snapshot), at)
 }

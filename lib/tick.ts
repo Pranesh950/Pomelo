@@ -110,7 +110,8 @@ export async function tickNow(options: { limit?: number; publishOnly?: boolean }
       `
       const profile = profileFromRow(profileRows[0])
       const file = profileLines(profile)
-      const brand = await brandStore(sql).get(job.userId)
+      // The run writes for its own job's brand, never the brand on screen.
+      const brand = job.brandId ? await brandStore(sql).get(job.userId, job.brandId) : null
 
       let doc: { title: string; body: string } | null = null
       try {
@@ -138,7 +139,13 @@ export async function tickNow(options: { limit?: number; publishOnly?: boolean }
       // left without its draft.
       const draft = await createDraftFromRun(draftStore(sql), {
         userId: job.userId,
-        job: { id: job.id, role: job.role, title: job.title, instruction: job.instruction },
+        job: {
+          id: job.id,
+          brandId: job.brandId,
+          role: job.role,
+          title: job.title,
+          instruction: job.instruction,
+        },
         output,
         plannedAt: context.plannedAt,
         brand,

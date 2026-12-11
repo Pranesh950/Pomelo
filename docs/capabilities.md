@@ -49,7 +49,7 @@ A tick claims a job with one `UPDATE` before it runs, so two overlapping ticks c
 
 **Real for text, narrow.** One row per user in `office_profiles` (`lib/db.ts`): website, sells, audience, pain, stage, goal, channels, budget, traction, voice, competitors, complete. It is read by `profileFromRow` and sent on every CMO turn (`profileLines` in `lib/profile.ts`; `companyFile` in `lib/ai.ts`).
 
-A second row per user in `brand_profiles` holds the brand brief: name, what the company does, audience, voice rules, offer, proof points and banned words (`docs/brand-memory.md`). `brandPrompt` in `lib/brand.ts` puts it into the system prompt of the CMO, every delegated specialist, a specialist chat and every desk document, with the rule that no number may be invented. A draft keeps the brief text it was written with (`drafts.brand_name`, `drafts.brand_snapshot`), so a later edit does not rewrite history. The Brand panel edits the whole brief in one form. One profile per owner: no per-agent voice, no version history.
+A row in `brands` holds the brief of one brand: name, what the company does, audience, voice rules, offer, proof points, banned words, a style sample and channel notes (`docs/brand-memory.md`). An owner can have several brands (`docs/brands.md`). A switcher above Jobs picks the current brand, and jobs, drafts and the panel read only that brand. `brandPrompt` in `lib/brand.ts` puts the brief into the system prompt of the CMO, every delegated specialist, a specialist chat and every desk document, with the rule that no number may be invented. A draft keeps the brief text it was written with (`drafts.brand_name`, `drafts.brand_snapshot`) and its `brand_id`, so a later edit does not rewrite history. Each save is a version row in `brand_profile_versions`, per brand, and the panel can view and restore them. Brands can be archived and restored. Limits: no per-agent voice, no cross-brand view, no delete.
 
 Chats persist in `conversations` and `messages`. Each CMO conversation stores a `nanobot_chat_id`, so nanobot keeps its own session memory (`lib/nanobot.ts`). The CMO brief also gets the last 8 document titles and, when the thread is empty, recent messages from other threads (`chat` case).
 
@@ -75,7 +75,7 @@ Not stored: a separate voice guide, a positioning doc, past campaign results, or
 
 ## 11. Accounts and projects
 
-**One company per account.** `users.company` is one text field. `office_profiles` is keyed by `user_id`, and `agents` is unique on `(user_id, role)` (`lib/db.ts`). There is no second brand and no project table.
+**One roster per account.** The brand list is per owner and can hold several brands, but the team is one roster: `agents` is unique on `(user_id, role)` (`lib/db.ts`), so the CMO and the nine specialists are shared by every brand. `office_profiles` is still keyed by `user_id`.
 
 ## 12. Limits
 

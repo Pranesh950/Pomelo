@@ -1,15 +1,18 @@
 # Brand memory
 
-One brief per owner. Every CMO and specialist call reads it, so the office
-writes from the same voice, audience, offer and proof instead of guessing.
+One brief per brand. Every CMO and specialist call reads the current brand's
+brief, so the office writes from the same voice, audience, offer and proof
+instead of guessing. An owner may run more than one brand; see
+`docs/brands.md` for the switcher, the archive and the per-brand scope.
 
 ## Fields
 
-One row in `brand_profiles` per `user_id` (`lib/db.ts`).
+One row in `brands` per brand (`lib/db.ts`), keyed by `brand_id` on every job,
+draft and saved version. The old `brand_profiles` table is migration input only.
 
 | Field | Used for |
 | --- | --- |
-| `name` | The credit line on a draft: “Written with Northwind's brief”. |
+| `name` | The switcher, the credit line and the panel title. |
 | `does` | What the company does, in one line. Every agent opens with it. |
 | `audience` | The audience or ICP. Guides what matters in a reply. |
 | `voice` | Do's and don'ts, one per line. Every agent follows them. |
@@ -26,7 +29,11 @@ whole row; Cancel returns every field to the saved values.
 The panel also has:
 
 - a **Website** field and a **Read site** button (see below), and
-- a **History** row under Save and Cancel.
+- a **History** row under Save and Cancel, for this brand only.
+
+Save writes the current brand. The panel never shows another brand's brief or
+history. `New brand` opens the same form with an empty brief; the name is
+required and the brief is not.
 
 ### Cuts and a thin brief
 
@@ -93,8 +100,9 @@ a job run (`createDraftFromRun`) and to `save_draft` from the CMO.
 
 ## History
 
-Every save writes a row to `brand_profile_versions`: `user_id`, `snapshot`,
-`saved_at`. Nothing is deleted. The panel lists the last 20 saves, newest first,
+Every save writes a row to `brand_profile_versions`: `user_id`, `brand_id`,
+`snapshot`, `saved_at`. Nothing is deleted, and one brand's history never mixes
+with another's. The panel lists the last 20 saves, newest first,
 each with the saved time, **View** and **Restore**.
 
 - **View** shows the fields of that version, read only.
@@ -127,8 +135,10 @@ typed.
 
 ## Limits
 
-- One profile per owner. Channel notes change the brief per channel, but there
-  is still no per-agent voice override.
+- One brief per brand. Channel notes change the brief per channel, but there is
+  still no per-agent voice override.
+- An archived brand keeps its brief and history, but the panel edits only the
+  current, live brand.
 - History is capped at 20 rows in the panel and never pruned. There is no
   compare-two-versions view, and no way to delete an old version.
 - An import reads the home page and one about page only. Pages behind a login,

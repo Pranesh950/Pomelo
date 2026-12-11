@@ -17,7 +17,8 @@ import { publishStore } from '@/lib/publish/store'
 import { tickNow } from '@/lib/tick'
 import { restoreBrand, saveBrand } from '@/lib/brand'
 import { importBrandFromSite } from '@/lib/brand-import'
-import { brandStore } from '@/lib/brand-store'
+import { brandListStore, brandStore, currentBrand } from '@/lib/brand-store'
+import { createBrandFromForm } from '@/lib/brands'
 import { pickName, ROLE_MAP } from '@/lib/roles'
 import { ensureRoster } from '@/lib/roster'
 import { buildEditBrief } from '@/lib/video'
@@ -234,7 +235,10 @@ export async function POST(request: Request) {
       if (!agent) return bad('That desk is empty.', 404)
 
       // One brief for this turn: the CMO and any specialist it calls read it.
-      const brand = await brandStore(sql).get(me.id)
+      // It is the brand on screen, not another brand the owner also runs.
+      const current = await currentBrand(sql, me.id)
+      const brand = current
+      const brandId = current?.id ?? null
 
       const requestedConversationId = String(payload.conversationId ?? '')
       const existingConversations = UUID_RE.test(requestedConversationId)
@@ -306,8 +310,10 @@ export async function POST(request: Request) {
       const useJobRuntime = JOBS_RE.test(message)
       const useDraftRuntime = DRAFTS_RE.test(message)
       const useTools = useToolRuntime || useJobRuntime || useDraftRuntime
-      const jobTools = String(agent.role) === 'cmo' ? jobToolkit(sql, me.id) : undefined
-      const draftTools = String(agent.role) === 'cmo' ? draftToolkit(sql, me.id) : undefined
+      const jobTools =
+        String(agent.role) === 'cmo' && brandId ? jobToolkit(sql, me.id, brandId) : undefined
+      const draftTools =
+        String(agent.role) === 'cmo' && brandId ? draftToolkit(sql, me.id, brandId) : undefined
 
       // A stalled nanobot turn used to wait out its deadline and then start a
       // backup model, which is how one chat spent 109 s. The backup now starts
@@ -567,7 +573,7 @@ export async function POST(request: Request) {
         created: made,
         jobs: jobTools ? await jobTools.list() : [],
         createdDrafts: draftsMade,
-        drafts: await loadDrafts(sql, me.id),
+        drafts: brandId ? await loadDrafts(sql, me.id, brandId) : [],
       })
     }
 
@@ -611,7 +617,7 @@ export async function POST(request: Request) {
           const ai = await aiDocument({
             person: { id: String(editor.id), role: 'video', name: String(editor.name) },
             company: me.company,
-            brand: await brandStore(sql).get(me.id),
+            brand: await currentBrand(sql, me.id),
             prompt: [
               `A client uploaded a clip called "${facts.name}".`,
               facts.seconds ? `It runs ${Math.round(facts.seconds)} seconds.` : 'Its length could not be read.',
@@ -701,7 +707,10 @@ export async function POST(request: Request) {
       if (!agent) return bad('That desk is empty.', 404)
 
       // One brief for this turn: the CMO and any specialist it calls read it.
-      const brand = await brandStore(sql).get(me.id)
+      // It is the brand on screen, not another brand the owner also runs.
+      const current = await currentBrand(sql, me.id)
+      const brand = current
+      const brandId = current?.id ?? null
 
       const role = ROLE_MAP[String(agent.role)]
       const playbook = role?.playbooks.find((item) => item.id === String(payload.playbookId ?? ''))
@@ -847,8 +856,11 @@ export async function POST(request: Request) {
       const me = await currentUser()
       if (!me) return bad('Your session expired. Log in again.', 401)
 
+      const current = await currentBrand(sql, me.id)
+      if (!current) return bad('Make a brand first.', 404)
+
       const store = brandStore(sql)
-      const saved = await saveBrand(store, me.id, {
+      const saved = await saveBrand(store, me.id, current.id, {
         name: payload.name,
         does: payload.does,
         audience: payload.audience,
@@ -859,7 +871,7 @@ export async function POST(request: Request) {
         sample: payload.sample,
         channelNotes: payload.channelNotes,
       })
-      return ok({ brand: saved, versions: await store.versions(me.id) })
+      return ok({ brand: saved, versions: await store.versions(me.id, current.id) })
     }
 
     /** An old brief comes back as a new version. Nothing is deleted. */
@@ -870,10 +882,83 @@ export async function POST(request: Request) {
       const versionId = String(payload.versionId ?? '')
       if (!UUID_RE.test(versionId)) return bad('That version is not here.', 404)
 
+      const current = await currentBrand(sql, me.id)
+      if (!current) return bad('Make a brand first.', 404)
+
       const store = brandStore(sql)
-      const brand = await restoreBrand(store, me.id, versionId)
+      const brand = await restoreBrand(store, me.id, current.id, versionId)
       if (!brand) return bad('That version is not here.', 404)
-      return ok({ brand, versions: await store.versions(me.id) })
+      return ok({ brand, versions: await store.versions(me.id, current.id) })
+    }
+
+    /** A new brand. A name alone is enough; the brief may stay empty. */
+    case 'brand-create': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      try {
+        const brands = brandListStore(sql)
+        const made = await createBrandFromForm(brands, me.id, {
+          name: payload.name,
+          does: payload.does,
+          audience: payload.audience,
+          voice: payload.voice,
+          offer: payload.offer,
+          proof: payload.proof,
+          banned: payload.banned,
+          sample: payload.sample,
+          channelNotes: payload.channelNotes,
+        })
+        await brands.select(me.id, made.id)
+        return ok({ brandId: made.id })
+      } catch (error) {
+        return bad(error instanceof Error ? error.message : 'The brand was not made.')
+      }
+    }
+
+    /** The switcher. The choice is remembered for this owner. */
+    case 'brand-select': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      const brandId = String(payload.brandId ?? '')
+      if (!UUID_RE.test(brandId)) return bad('That brand is not here.', 404)
+
+      const picked = await brandListStore(sql).select(me.id, brandId)
+      if (!picked) return bad('That brand is not here.', 404)
+      return ok({ brandId: picked.id })
+    }
+
+    /** Archive hides a brand and keeps every job, draft and version. */
+    case 'brand-archive': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      const brandId = String(payload.brandId ?? '')
+      if (!UUID_RE.test(brandId)) return bad('That brand is not here.', 404)
+
+      const brands = brandListStore(sql)
+      const archived = await brands.archive(me.id, brandId, new Date())
+      if (!archived) return bad('That brand is not here.', 404)
+
+      // If the current brand just went away, point the owner at another one.
+      const active = await brands.list(me.id)
+      const next = active[0]?.id ?? null
+      if (next) await brands.select(me.id, next)
+      return ok({ archived: archived.id, current: next })
+    }
+
+    /** Put an archived brand back in the list. Its work never left. */
+    case 'brand-unarchive': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      const brandId = String(payload.brandId ?? '')
+      if (!UUID_RE.test(brandId)) return bad('That brand is not here.', 404)
+
+      const restored = await brandListStore(sql).restore(me.id, brandId)
+      if (!restored) return bad('That brand is not here.', 404)
+      return ok({ brandId: restored.id })
     }
 
     /** Read a site into the form. Never saves. */

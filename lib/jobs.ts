@@ -12,6 +12,8 @@ export type RunStatus = 'running' | 'done' | 'failed'
 export type JobRecord = {
   id: string
   userId: string
+  /** The brand this job writes for. A run reads this, not the brand on screen. */
+  brandId: string | null
   title: string
   instruction: string
   role: string

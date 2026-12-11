@@ -36,6 +36,7 @@ import { createDraftFromRun, type DraftRecord, type DraftStore } from '../lib/dr
 import type { JobRecord } from '../lib/jobs.ts'
 
 const OWNER = '11111111-1111-1111-1111-111111111111'
+const BRAND_ID = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'
 const OTHER = '22222222-2222-2222-2222-222222222222'
 
 const BRAND: BrandProfile = {
@@ -53,6 +54,7 @@ const BRAND: BrandProfile = {
 const JOB: JobRecord = {
   id: 'job-1',
   userId: OWNER,
+  brandId: BRAND_ID,
   title: 'Post a Substack note · 9:00 AM',
   instruction: 'Write one short note about the fixed fee.',
   role: 'content',
@@ -69,32 +71,36 @@ const JOB: JobRecord = {
 
 function memoryBrand() {
   const rows = new Map<string, BrandProfile>()
-  const saved: BrandVersion[] = []
+  const saved: (BrandVersion & { userId: string; brandId: string })[] = []
+  const key = (userId: string, brandId: string) => `${userId}:${brandId}`
 
   const store: BrandStore = {
-    async get(userId) {
-      const row = rows.get(userId)
+    async get(userId, brandId) {
+      const row = rows.get(key(userId, brandId))
       return row ? { ...row } : null
     },
-    async save(userId, profile, at) {
-      rows.set(userId, { ...profile })
+    async save(userId, brandId, profile, at) {
+      rows.set(key(userId, brandId), { ...profile })
       saved.push({
         id: `version-${saved.length + 1}`,
         savedAt: at.toISOString(),
         snapshot: { ...profile },
+        userId,
+        brandId,
       })
       return { ...profile }
     },
-    async versions(userId) {
+    async versions(userId, brandId) {
       return saved
-        .filter((version) => rows.has(userId))
+        .filter((version) => version.userId === userId && version.brandId === brandId)
         .slice()
         .reverse()
         .map((version) => ({ ...version, snapshot: { ...version.snapshot } }))
     },
-    async getVersion(userId, id) {
-      if (!rows.has(userId)) return null
-      const version = saved.find((item) => item.id === id)
+    async getVersion(userId, brandId, id) {
+      const version = saved.find(
+        (item) => item.id === id && item.userId === userId && item.brandId === brandId,
+      )
       return version ? { ...version, snapshot: { ...version.snapshot } } : null
     },
   }
@@ -112,6 +118,7 @@ function memoryDrafts() {
       const row: DraftRecord = {
         id: `draft-${seq}`,
         userId: input.userId,
+        brandId: input.brandId ?? null,
         jobId: input.jobId ?? null,
         role: input.role ?? '',
         title: input.title,
@@ -135,8 +142,10 @@ function memoryDrafts() {
       rows.push(row)
       return { ...row }
     },
-    async list(userId) {
-      return rows.filter((row) => row.userId === userId).map((row) => ({ ...row }))
+    async list(userId, brandId) {
+      return rows
+        .filter((row) => row.userId === userId && row.brandId === brandId)
+        .map((row) => ({ ...row }))
     },
     async get(userId, id) {
       const row = rows.find((item) => item.userId === userId && item.id === id)
@@ -232,19 +241,19 @@ async function main() {
   // 4. One profile per owner, and one owner cannot touch another's.
   {
     const brands = memoryBrand()
-    await saveBrand(brands.store, OWNER, BRAND)
+    await saveBrand(brands.store, OWNER, BRAND_ID, BRAND)
 
-    const mine = await brands.store.get(OWNER)
+    const mine = await brands.store.get(OWNER, BRAND_ID)
     assert.equal(mine?.name, 'Northwind', 'the owner reads their profile')
-    assert.equal(await brands.store.get(OTHER), null, 'the other owner has no profile')
+    assert.equal(await brands.store.get(OTHER, BRAND_ID), null, 'the other owner has no profile')
 
-    await saveBrand(brands.store, OTHER, { name: 'Other Co', audience: 'Someone else' })
-    assert.equal((await brands.store.get(OWNER))?.name, 'Northwind', 'the first profile is unchanged')
-    assert.equal((await brands.store.get(OTHER))?.name, 'Other Co', 'the second profile is its own row')
+    await saveBrand(brands.store, OTHER, BRAND_ID, { name: 'Other Co', audience: 'Someone else' })
+    assert.equal((await brands.store.get(OWNER, BRAND_ID))?.name, 'Northwind', 'the first profile is unchanged')
+    assert.equal((await brands.store.get(OTHER, BRAND_ID))?.name, 'Other Co', 'the second profile is its own row')
 
-    const edited = await saveBrand(brands.store, OTHER, { name: 'Other Co', audience: 'Edited elsewhere' })
+    const edited = await saveBrand(brands.store, OTHER, BRAND_ID, { name: 'Other Co', audience: 'Edited elsewhere' })
     assert.equal(edited.audience, 'Edited elsewhere', 'the other owner can edit their own')
-    assert.equal((await brands.store.get(OWNER))?.audience, BRAND.audience, 'the first owner is untouched')
+    assert.equal((await brands.store.get(OWNER, BRAND_ID))?.audience, BRAND.audience, 'the first owner is untouched')
 
     assert.equal(brands.rows.size, 2, 'one row per owner')
     console.log('ok 4: another user_id cannot read or edit the profile')
@@ -329,23 +338,24 @@ async function main() {
   // 8. History keeps every save, and a restore is a new version.
   {
     const brands = memoryBrand()
-    await saveBrand(brands.store, OWNER, { ...BRAND, name: 'First' }, new Date('2026-12-01T10:00:00.000Z'))
-    await saveBrand(brands.store, OWNER, { ...BRAND, name: 'Second' }, new Date('2026-12-02T10:00:00.000Z'))
-    await saveBrand(brands.store, OWNER, { ...BRAND, name: 'Third' }, new Date('2026-12-03T10:00:00.000Z'))
+    await saveBrand(brands.store, OWNER, BRAND_ID, { ...BRAND, name: 'First' }, new Date('2026-12-01T10:00:00.000Z'))
+    await saveBrand(brands.store, OWNER, BRAND_ID, { ...BRAND, name: 'Second' }, new Date('2026-12-02T10:00:00.000Z'))
+    await saveBrand(brands.store, OWNER, BRAND_ID, { ...BRAND, name: 'Third' }, new Date('2026-12-03T10:00:00.000Z'))
 
-    const versions = await brands.store.versions(OWNER)
+    const versions = await brands.store.versions(OWNER, BRAND_ID)
+    assert.equal((await brands.store.versions(OWNER, 'another-brand')).length, 0, 'another brand has its own history')
     assert.equal(versions.length, 3, 'three saves make three versions')
     assert.equal(versions[0].snapshot.name, 'Third', 'the newest version is first')
     assert.equal(versions[2].snapshot.name, 'First', 'the oldest version is still here')
     assert.equal(versions[2].savedAt, '2026-12-01T10:00:00.000Z', 'a version keeps its saved time')
 
-    assert.equal(await brands.store.getVersion(OTHER, versions[2].id), null, 'another owner cannot open a version')
+    assert.equal(await brands.store.getVersion(OTHER, BRAND_ID, versions[2].id), null, 'another owner cannot open a version')
 
-    const restored = await restoreBrand(brands.store, OWNER, versions[2].id, new Date('2026-12-04T10:00:00.000Z'))
+    const restored = await restoreBrand(brands.store, OWNER, BRAND_ID, versions[2].id, new Date('2026-12-04T10:00:00.000Z'))
     assert.equal(restored?.name, 'First', 'restore writes the old brief back')
-    assert.equal((await brands.store.versions(OWNER)).length, 4, 'restore makes a fourth version')
-    assert.equal((await brands.store.get(OWNER))?.name, 'First', 'the profile is the restored brief')
-    assert.equal(await restoreBrand(brands.store, OWNER, 'missing-version'), null, 'an unknown version restores nothing')
+    assert.equal((await brands.store.versions(OWNER, BRAND_ID)).length, 4, 'restore makes a fourth version')
+    assert.equal((await brands.store.get(OWNER, BRAND_ID))?.name, 'First', 'the profile is the restored brief')
+    assert.equal(await restoreBrand(brands.store, OWNER, BRAND_ID, 'missing-version'), null, 'an unknown version restores nothing')
     console.log('ok 8: history keeps 3 versions and restore makes a 4th')
   }
 

@@ -37,6 +37,7 @@ export function jobFromRow(row: Row): JobRecord {
   return {
     id: String(row.id),
     userId: String(row.user_id),
+    brandId: row.brand_id ? String(row.brand_id) : null,
     title: String(row.title),
     instruction: String(row.instruction),
     role: String(row.role),
@@ -72,7 +73,7 @@ export function jobStore(sql: Sql): JobStore {
   return {
     async dueJobs(now, limit) {
       const rows = await sql`
-        select id, user_id, title, instruction, role, cadence, minute, hour, days, timezone, status,
+        select id, user_id, brand_id, title, instruction, role, cadence, minute, hour, days, timezone, status,
                next_run_at, last_run_at, created_at
         from jobs
         where status = 'active' and next_run_at <= ${now.toISOString()}
@@ -121,16 +122,17 @@ export function jobStore(sql: Sql): JobStore {
   }
 }
 
-/** Every job an owner has, newest first, each with its runs. */
+/** Every job of one brand, newest first, each with its runs. */
 export async function loadJobsWithRuns(
   sql: Sql,
   userId: string,
+  brandId: string,
 ): Promise<{ job: JobRecord; runs: JobRunRecord[] }[]> {
   const jobRows = await sql`
-    select id, user_id, title, instruction, role, cadence, minute, hour, days, timezone, status,
+    select id, user_id, brand_id, title, instruction, role, cadence, minute, hour, days, timezone, status,
            next_run_at, last_run_at, created_at
     from jobs
-    where user_id = ${userId}
+    where user_id = ${userId} and brand_id = ${brandId}
     order by created_at desc
     limit 50
   `
@@ -141,7 +143,7 @@ export async function loadJobsWithRuns(
     select r.id, r.job_id, r.started_at, r.ended_at, r.status, r.output, r.error, r.planned_at, r.late, r.draft_id
     from job_runs r
     join jobs j on j.id = r.job_id
-    where j.user_id = ${userId}
+    where j.user_id = ${userId} and j.brand_id = ${brandId}
     order by r.started_at desc
     limit 200
   `
@@ -158,8 +160,8 @@ function validZone(zone: string): string {
   }
 }
 
-/** The CMO's job tools, bound to one owner. Every query carries user_id. */
-export function jobToolkit(sql: Sql, userId: string): JobToolkit {
+/** The CMO's job tools, bound to one owner and one brand. Every query carries both. */
+export function jobToolkit(sql: Sql, userId: string, brandId: string): JobToolkit {
   return {
     async create(input): Promise<CreatedJob[]> {
       const title = String(input.title ?? '')
@@ -190,9 +192,9 @@ export function jobToolkit(sql: Sql, userId: string): JobToolkit {
         const shape = { cadence, minute: time.minute, hour: time.hour, days, timezone }
         const next = nextRunAt(shape, new Date())
         const rows = await sql`
-          insert into jobs (user_id, title, instruction, role, cadence, minute, hour, days, timezone, status, next_run_at)
+          insert into jobs (user_id, brand_id, title, instruction, role, cadence, minute, hour, days, timezone, status, next_run_at)
           values (
-            ${userId}, ${jobTitle}, ${instruction}, ${role}, ${cadence},
+            ${userId}, ${brandId}, ${jobTitle}, ${instruction}, ${role}, ${cadence},
             ${time.minute}, ${time.hour}, ${days && days.length ? `{${days.join(',')}}` : null}::int[],
             ${timezone}, 'active', ${next.toISOString()}
           )
@@ -212,10 +214,10 @@ export function jobToolkit(sql: Sql, userId: string): JobToolkit {
 
     async list(): Promise<JobRecord[]> {
       const rows = await sql`
-        select id, user_id, title, instruction, role, cadence, minute, hour, days, timezone, status,
+        select id, user_id, brand_id, title, instruction, role, cadence, minute, hour, days, timezone, status,
                next_run_at, last_run_at, created_at
         from jobs
-        where user_id = ${userId}
+        where user_id = ${userId} and brand_id = ${brandId}
         order by created_at desc
         limit 50
       `
@@ -225,14 +227,18 @@ export function jobToolkit(sql: Sql, userId: string): JobToolkit {
     async setStatus(id, status: JobStatus): Promise<boolean> {
       const rows = await sql`
         update jobs set status = ${status}
-        where id = ${id} and user_id = ${userId}
+        where id = ${id} and user_id = ${userId} and brand_id = ${brandId}
         returning id
       `
       return rows.length > 0
     },
 
     async remove(id): Promise<boolean> {
-      const rows = await sql`delete from jobs where id = ${id} and user_id = ${userId} returning id`
+      const rows = await sql`
+        delete from jobs
+        where id = ${id} and user_id = ${userId} and brand_id = ${brandId}
+        returning id
+      `
       return rows.length > 0
     },
   }

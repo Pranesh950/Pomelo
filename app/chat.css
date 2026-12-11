@@ -2308,3 +2308,175 @@
 .hq__draft-note + .hq__form-field {
   margin-top: 12px;
 }
+
+/* ---------- brand switcher: one row above Jobs, a flat list below ---------- */
+
+.oc__brand {
+  display: block;
+  position: relative;
+  width: 100%;
+}
+
+.oc__brand-toggle {
+  width: 100%;
+}
+
+.oc__brand-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc__brand-toggle > svg:last-child {
+  width: 14px;
+  height: 14px;
+  color: var(--faint);
+}
+
+.oc__brand-list {
+  position: absolute;
+  top: 32px;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.oc__brand-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.oc__brand-pick {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font-family: var(--ui);
+  font-size: 12.5px;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.oc__brand-pick:hover {
+  background: var(--wash);
+  color: var(--ink);
+}
+
+.oc__brand-pick.is-current {
+  color: var(--ink);
+}
+
+.oc__brand-pick.is-muted {
+  color: var(--faint);
+  cursor: default;
+}
+
+.oc__brand-tick {
+  width: 12px;
+  flex: none;
+  color: var(--lime);
+  font-size: 11px;
+}
+
+.oc__brand-x,
+.oc__brand-act,
+.oc__brand-more {
+  border: 0;
+  background: none;
+  color: var(--faint);
+  font-family: var(--ui);
+  cursor: pointer;
+}
+
+.oc__brand-x {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.oc__brand-x:hover {
+  background: var(--wash);
+  color: var(--ink);
+}
+
+.oc__brand-ask {
+  flex: 1 1 auto;
+  padding-left: 6px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.oc__brand-act {
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  color: var(--ink);
+}
+
+.oc__brand-act:hover {
+  background: var(--wash);
+}
+
+.oc__brand-act--quiet {
+  color: var(--faint);
+}
+
+.oc__brand-new {
+  margin-top: 4px;
+}
+
+.oc__brand-new svg {
+  width: 14px;
+  height: 14px;
+}
+
+.oc__brand-more {
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  text-align: left;
+}
+
+.oc__brand-more:hover {
+  background: var(--wash);
+  color: var(--ink);
+}
+
+.oc__brand-empty {
+  margin: 4px 6px;
+  color: var(--faint);
+  font-size: 11px;
+}
+
+.oc__brand-line {
+  margin: 6px 2px 0;
+  color: var(--faint);
+  font-family: var(--ui);
+  font-size: 11px;
+  line-height: 1.4;
+}
