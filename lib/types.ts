@@ -44,6 +44,22 @@ export type JobRunData = {
   error: string | null
   plannedAt: string | null
   late: boolean
+  draftId: string | null
+}
+
+/** Text an agent wrote. It is read, edited and approved in the office. Never sent. */
+export type DraftData = {
+  id: string
+  jobId: string | null
+  role: string
+  title: string
+  body: string
+  channel: string
+  status: 'draft' | 'approved'
+  plannedAt: string | null
+  createdAt: string
+  updatedAt: string
+  approvedAt: string | null
 }
 
 export type JobData = {
@@ -95,5 +111,6 @@ export type OfficeData = {
   media: MediaData[]
   documents: DocData[]
   jobs: JobData[]
+  drafts: DraftData[]
   decor: string[]
 }

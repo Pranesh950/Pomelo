@@ -1,0 +1,118 @@
+import type { Sql } from './db'
+import type { DraftChannel, DraftRecord, DraftStatus, DraftStore, DraftToolkit } from './drafts'
+import { validChannel } from './drafts'
+
+type Row = Record<string, any>
+
+function iso(value: unknown): string {
+  return value instanceof Date ? value.toISOString() : String(value)
+}
+
+function draftFromRow(row: Row): DraftRecord {
+  return {
+    id: String(row.id),
+    userId: String(row.user_id),
+    jobId: row.job_id === null || row.job_id === undefined ? null : String(row.job_id),
+    role: String(row.role ?? ''),
+    title: String(row.title ?? ''),
+    body: String(row.body ?? ''),
+    channel: validChannel(row.channel),
+    status:
+      row.status === 'approved' || row.status === 'archived' ? (String(row.status) as DraftStatus) : 'draft',
+    plannedAt: row.planned_at ? iso(row.planned_at) : null,
+    createdAt: iso(row.created_at),
+    updatedAt: iso(row.updated_at),
+    approvedAt: row.approved_at ? iso(row.approved_at) : null,
+  }
+}
+
+export function draftStore(sql: Sql): DraftStore {
+  return {
+    async create({ userId, jobId, role, title, body, channel, plannedAt }) {
+      const rows = await sql`
+        insert into drafts (user_id, job_id, role, title, body, channel, planned_at)
+        values (
+          ${userId},
+          ${jobId ?? null},
+          ${role ?? ''},
+          ${title},
+          ${body},
+          ${channel},
+          ${plannedAt ? plannedAt.toISOString() : null}
+        )
+        returning id, user_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at
+      `
+      return draftFromRow(rows[0])
+    },
+
+    async list(userId) {
+      const rows = await sql`
+        select id, user_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at from drafts
+        where user_id = ${userId} and status <> 'archived'
+        order by created_at desc
+        limit 80
+      `
+      return rows.map(draftFromRow)
+    },
+
+    async get(userId, id) {
+      const rows = await sql`
+        select id, user_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at from drafts
+        where user_id = ${userId} and id = ${id}
+        limit 1
+      `
+      return rows[0] ? draftFromRow(rows[0]) : null
+    },
+
+    async update(userId, id, patch, at) {
+      const title = patch.title === undefined ? null : patch.title
+      const body = patch.body === undefined ? null : patch.body
+      const rows = await sql`
+        update drafts set
+          title = coalesce(${title}, title),
+          body = coalesce(${body}, body),
+          updated_at = ${at.toISOString()}
+        where user_id = ${userId} and id = ${id}
+        returning id, user_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at
+      `
+      return rows[0] ? draftFromRow(rows[0]) : null
+    },
+
+    async setStatus(userId, id, status, at) {
+      const approvedAt = status === 'approved' ? at.toISOString() : null
+      const rows = await sql`
+        update drafts set
+          status = ${status},
+          approved_at = ${approvedAt},
+          updated_at = ${at.toISOString()}
+        where user_id = ${userId} and id = ${id}
+        returning id, user_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at
+      `
+      return rows[0] ? draftFromRow(rows[0]) : null
+    },
+  }
+}
+
+/** Drafts for one owner, newest first, for the office page. */
+export async function loadDrafts(sql: Sql, userId: string): Promise<DraftRecord[]> {
+  return draftStore(sql).list(userId)
+}
+
+/** The CMO's save_draft tool: it writes into the caller's drafts only. */
+export function draftToolkit(sql: Sql, userId: string): DraftToolkit {
+  const store = draftStore(sql)
+  return {
+    async save({ title, body, channel }) {
+      const cleanTitle = String(title ?? '').trim().slice(0, 120) || 'Untitled draft'
+      const cleanBody = String(body ?? '').trim().slice(0, 20_000)
+      if (!cleanBody) throw new Error('A draft needs some text.')
+      return store.create({
+        userId,
+        role: 'cmo',
+        title: cleanTitle,
+        body: cleanBody,
+        channel: validChannel(channel) as DraftChannel,
+      })
+    },
+  }
+}

@@ -164,6 +164,23 @@ const SCHEMA_STATEMENTS = [
   `alter table job_runs add column if not exists planned_at timestamptz`,
   `alter table job_runs add column if not exists late boolean not null default false`,
   `create index if not exists job_runs_job_idx on job_runs (job_id, started_at desc)`,
+  `create table if not exists drafts (
+    id uuid primary key default gen_random_uuid(),
+    user_id uuid not null references users(id) on delete cascade,
+    job_id uuid references jobs(id) on delete set null,
+    role text not null default '',
+    title text not null,
+    body text not null,
+    channel text not null default 'other',
+    status text not null default 'draft',
+    planned_at timestamptz,
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now(),
+    approved_at timestamptz
+  )`,
+  `create index if not exists drafts_user_idx on drafts (user_id, created_at desc)`,
+  `create index if not exists drafts_job_idx on drafts (job_id)`,
+  `alter table job_runs add column if not exists draft_id uuid references drafts(id) on delete set null`,
 ]
 
 export function db(): Sql {

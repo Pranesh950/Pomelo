@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ChatActions } from '@/components/ChatActions'
 import { Rich } from '@/components/Rich'
+import { channelLabel } from '@/lib/drafts'
 
 type ChatMsg = { id: string; author: 'you' | 'agent'; body: string }
 type Conversation = { id: string; title: string; updatedAt: string }
@@ -19,6 +20,7 @@ type Props = {
   error: string | null
   documents: Doc[]
   jobCards?: Record<string, { id: string; title: string; when: string }[]>
+  draftCards?: Record<string, { id: string; title: string; channel: string }[]>
   uploading: { name: string; pct: number } | null
   renderTrace?: (id: string) => ReactNode
   documentNode?: ReactNode
@@ -31,6 +33,8 @@ type Props = {
   onOpenStudio: () => void
   onOpenSettings: () => void
   onOpenJobs: () => void
+  onOpenDrafts: () => void
+  onOpenDraft: (id: string) => void
   onOpenDoc: (id: string) => void
   onUpload: (file: File) => void
 }
@@ -70,6 +74,16 @@ function IconClock() {
     <svg viewBox="0 0 24 24" width="18" height="18" {...S} aria-hidden="true">
       <circle cx="12" cy="12" r="8" />
       <path d="M12 8v4.5l3 1.8" />
+    </svg>
+  )
+}
+
+function IconDraft() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" {...S} aria-hidden="true">
+      <path d="M6 3.5h8l4.5 4.5v12.5H6z" />
+      <path d="M14 3.5V8h4.5" />
+      <path d="M9 12h6M9 15.5h6M9 19h4" />
     </svg>
   )
 }
@@ -189,6 +203,7 @@ export function OfficeChat({
   error,
   documents,
   jobCards,
+  draftCards,
   uploading,
   renderTrace,
   documentNode,
@@ -201,6 +216,8 @@ export function OfficeChat({
   onOpenStudio,
   onOpenSettings,
   onOpenJobs,
+  onOpenDrafts,
+  onOpenDraft,
   onOpenDoc,
   onUpload,
 }: Props) {
@@ -402,6 +419,9 @@ export function OfficeChat({
           <button type="button" className="oc__row" onClick={onOpenJobs}>
             <IconClock /> Jobs
           </button>
+          <button type="button" className="oc__row" onClick={onOpenDrafts}>
+            <IconDraft /> Drafts
+          </button>
           <a className="oc__row" href="/network">
             <IconNetwork /> Ad network <span className="oc__beta">Beta</span>
           </a>
@@ -594,6 +614,22 @@ export function OfficeChat({
                                 <button key={job.id} type="button" className="oc__jobcard" onClick={onOpenJobs}>
                                   <span className="oc__jobcard-title">{job.title}</span>
                                   <span className="oc__jobcard-meta">{job.when}</span>
+                                  <IconChevron />
+                                </button>
+                              ))}
+                            </div>
+                          ) : null}
+                          {draftCards?.[message.id]?.length ? (
+                            <div className="oc__jobcards">
+                              {draftCards[message.id].map((draft) => (
+                                <button
+                                  key={draft.id}
+                                  type="button"
+                                  className="oc__jobcard"
+                                  onClick={() => onOpenDraft(draft.id)}
+                                >
+                                  <span className="oc__jobcard-title">{draft.title}</span>
+                                  <span className="oc__jobcard-meta">{channelLabel(draft.channel)} · Draft</span>
                                   <IconChevron />
                                 </button>
                               ))}

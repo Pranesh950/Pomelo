@@ -10,6 +10,8 @@ import { profileComplete, profileFromRow, sanitiseProfile } from '@/lib/profile'
 import { toolStatus } from '@/lib/web'
 import { jobToolkit } from '@/lib/jobs-store'
 import type { CreatedJob } from '@/lib/jobs'
+import { draftToolkit, draftStore, loadDrafts } from '@/lib/drafts-store'
+import { approveDraft, reopenDraft, type CreatedDraft, type DraftStatus } from '@/lib/drafts'
 import { pickName, ROLE_MAP } from '@/lib/roles'
 import { ensureRoster } from '@/lib/roster'
 import { buildEditBrief } from '@/lib/video'
@@ -58,6 +60,10 @@ const RESEARCH_RE =
 /** A schedule ask needs the job tools, which the nanobot bridge does not have. */
 const JOBS_RE =
   /\b(every (day|morning|week|weekday|hour|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|each (day|morning|week)|daily|hourly|weekly|schedule|scheduled|recurring|recurrence|at \d{1,2}(:\d{2})?\s?(am|pm)?\b|pause the|resume the|delete the|list (the |my )?jobs|my jobs|no jobs|jobs\b)/i
+
+/** A save-as-draft ask needs the draft tool, which the nanobot bridge lacks. */
+const DRAFTS_RE =
+  /\b(save (that|this|it)|keep (that|this)|make (that|this|it) (a|an|into a) draft|turn (that|this|it) into a draft|as a draft|draft (that|this|it)|save as a draft|add (that|it|this) to drafts)\b/i
 
 export async function POST(request: Request) {
   let payload: Payload
@@ -257,6 +263,7 @@ export async function POST(request: Request) {
       let aiMs: number | null = null
       let handoff: { name: string; role: string; title: string } | null = null
       let made: CreatedJob[] = []
+      let draftsMade: CreatedDraft[] = []
       const started = Date.now()
       const historyRows = await sql`
         select author, body from messages
@@ -288,14 +295,17 @@ export async function POST(request: Request) {
       const useToolRuntime = RESEARCH_RE.test(message) && (tools.search || tools.fetch || tools.browser)
       // A schedule ask goes to the tool runtime: the nanobot bridge has no job tools.
       const useJobRuntime = JOBS_RE.test(message)
+      const useDraftRuntime = DRAFTS_RE.test(message)
+      const useTools = useToolRuntime || useJobRuntime || useDraftRuntime
       const jobTools = String(agent.role) === 'cmo' ? jobToolkit(sql, me.id) : undefined
+      const draftTools = String(agent.role) === 'cmo' ? draftToolkit(sql, me.id) : undefined
 
       // A stalled nanobot turn used to wait out its deadline and then start a
       // backup model, which is how one chat spent 109 s. The backup now starts
       // after 45 s in the background and is dropped if nanobot answers first.
       let hedge: { promise: Promise<AiReply | null>; cancel: () => void } | null = null
       let hedgeMs: number | null = null
-      if (String(agent.role) === 'cmo' && nanobotEnabled() && aiEnabled() && !useToolRuntime && !useJobRuntime) {
+      if (String(agent.role) === 'cmo' && nanobotEnabled() && aiEnabled() && !useTools) {
         const teamRows = await sql`select id, role, name from agents where user_id = ${me.id}`
         hedge = delayed(HEDGE_DELAY_MS, async () => {
           const startedAt = Date.now()
@@ -306,6 +316,7 @@ export async function POST(request: Request) {
             history,
             profile,
             jobTools,
+            draftTools,
             team: teamRows.map((row) => ({
               id: String(row.id),
               role: String(row.role),
@@ -388,6 +399,7 @@ export async function POST(request: Request) {
               history,
               profile,
               jobTools,
+              draftTools,
               team: teamRows.map((row) => ({
                 id: String(row.id),
                 role: String(row.role),
@@ -402,6 +414,7 @@ export async function POST(request: Request) {
             modelLabel = useToolRuntime ? 'OpenRouter + web' : 'OpenRouter'
             body = ai.body
             made = ai.createdJobs ?? []
+            draftsMade = ai.createdDrafts ?? []
 
             if (ai.delegation) {
               const { agentId: specialistId, agentName, role, title, body: docBody } = ai.delegation
@@ -542,6 +555,8 @@ export async function POST(request: Request) {
         conversationId,
         created: made,
         jobs: jobTools ? await jobTools.list() : [],
+        createdDrafts: draftsMade,
+        drafts: await loadDrafts(sql, me.id),
       })
     }
 
@@ -771,6 +786,45 @@ export async function POST(request: Request) {
       const rows = await sql`delete from jobs where id = ${jobId} and user_id = ${me.id} returning id`
       if (!rows.length) return bad('That job is not here.', 404)
       return ok()
+    }
+
+    /** Approve means the owner read it and said yes. It records that, nothing more. */
+    case 'draft-status': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      const draftId = String(payload.draftId ?? '')
+      if (!UUID_RE.test(draftId)) return bad('That draft is not here.', 404)
+      const status: DraftStatus = payload.status === 'approved' ? 'approved' : 'draft'
+      const store = draftStore(sql)
+      const draft =
+        status === 'approved' ? await approveDraft(store, me.id, draftId) : await reopenDraft(store, me.id, draftId)
+      if (!draft) return bad('That draft is not here.', 404)
+      return ok({ draft })
+    }
+
+    case 'draft-save': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      const draftId = String(payload.draftId ?? '')
+      if (!UUID_RE.test(draftId)) return bad('That draft is not here.', 404)
+      const title = String(payload.title ?? '').trim().slice(0, 120)
+      const body = String(payload.body ?? '').trim().slice(0, 20_000)
+      if (title.length < 3) return bad('The title needs at least 3 characters.')
+      if (!body) return bad('The draft needs some text.')
+
+      const store = draftStore(sql)
+      const before = await store.get(me.id, draftId)
+      if (!before) return bad('That draft is not here.', 404)
+
+      let draft = await store.update(me.id, draftId, { title, body }, new Date())
+      if (!draft) return bad('That draft is not here.', 404)
+      // Approve points at the text the owner read. New text needs a new yes.
+      if (before.status === 'approved' && (before.title !== title || before.body !== body)) {
+        draft = (await reopenDraft(store, me.id, draftId)) ?? draft
+      }
+      return ok({ draft })
     }
 
     case 'decor': {

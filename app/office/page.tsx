@@ -5,10 +5,11 @@ import { currentUser } from '@/lib/auth'
 import { db, ensureSchema, hasDb } from '@/lib/db'
 import { profileFromRow } from '@/lib/profile'
 import { ensureRoster } from '@/lib/roster'
+import { loadDrafts } from '@/lib/drafts-store'
 import { loadJobsWithRuns } from '@/lib/jobs-store'
 import { tickOnUse } from '@/lib/tick'
 import { toolStatus } from '@/lib/web'
-import type { ConversationData, JobData, OfficeData } from '@/lib/types'
+import type { ConversationData, DraftData, JobData, OfficeData } from '@/lib/types'
 import { Office } from './Office'
 
 export const dynamic = 'force-dynamic'
@@ -90,6 +91,8 @@ export default async function OfficePage() {
   `
 
   const jobRows = await loadJobsWithRuns(sql, me.id)
+  // Every query for drafts carries user_id, here and in lib/drafts-store.ts.
+  const draftRows = await loadDrafts(sql, me.id)
 
   const settingsRows = await sql`
     select decor from office_settings where user_id = ${me.id} limit 1
@@ -164,6 +167,21 @@ export default async function OfficePage() {
         lastRunAt: entry.job.lastRunAt,
         createdAt: entry.job.createdAt,
         runs: entry.runs,
+      }),
+    ),
+    drafts: draftRows.map(
+      (entry): DraftData => ({
+        id: entry.id,
+        jobId: entry.jobId,
+        role: entry.role,
+        title: entry.title,
+        body: entry.body,
+        channel: entry.channel,
+        status: entry.status === 'approved' ? 'approved' : 'draft',
+        plannedAt: entry.plannedAt,
+        createdAt: entry.createdAt,
+        updatedAt: entry.updatedAt,
+        approvedAt: entry.approvedAt,
       }),
     ),
     decor,

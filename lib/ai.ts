@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { profileLines, type OfficeProfile } from './profile'
 import { ROLE_MAP } from './roles'
 import { runWebTool, webTools } from './web'
+import { channelLabel, type CreatedDraft, type DraftToolkit } from './drafts'
 import { cadenceWords, parseTime, zonedWords, type CreatedJob, type JobRecord, type JobToolkit } from './jobs'
 import skillPack from './skills/marketingskills.json'
 
@@ -37,6 +38,7 @@ export type AiReply = {
   body: string
   delegation: Delegation | null
   createdJobs?: CreatedJob[]
+  createdDrafts?: CreatedDraft[]
 }
 
 const SKILLS = (skillPack as { skills: Record<string, Skill> }).skills
@@ -525,12 +527,14 @@ async function cmoReply(
     team: Person[]
     profile?: OfficeProfile | null
     jobTools?: JobToolkit
+    draftTools?: DraftToolkit
   },
   signal: AbortSignal,
 ): Promise<AiReply | null> {
   const hired = input.team.filter((person) => person.role !== 'cmo')
   let delegation: Delegation | null = null
   const createdJobs: CreatedJob[] = []
+  const createdDrafts: CreatedDraft[] = []
 
   const roster = hired.length
     ? [
@@ -669,15 +673,47 @@ async function cmoReply(
     )
   }
 
+  // The CMO turns any of its own replies into a draft the owner can approve.
+  if (input.draftTools) {
+    const draftTools = input.draftTools
+    tools.push(
+      tool({
+        name: 'save_draft',
+        description:
+          'Save text as a draft the owner can read, edit and approve. Use it when the owner says save that, save this, keep that, or make it a draft. Nothing is sent.',
+        parameters: z.object({
+          title: z.string().min(3).max(120).describe('A short title for the draft.'),
+          body: z.string().min(1).max(20_000).describe('The full markdown text, ready to read.'),
+          channel: z
+            .enum(['substack_note', 'substack_post', 'linkedin', 'email', 'other'])
+            .describe('Where it would go if the owner posts it.'),
+        }),
+        execute: async ({ title, body, channel }) => {
+          try {
+            const draft = await draftTools.save({ title, body, channel })
+            createdDrafts.push({ id: draft.id, title: draft.title, channel: draft.channel })
+            return `Saved "${draft.title}" as a draft (${channelLabel(draft.channel)}). Tell the owner in one line that it is in Drafts, and that nothing was sent.`
+          } catch (error) {
+            return `The draft was not saved: ${error instanceof Error ? error.message : 'unknown error'}`
+          }
+        },
+      }),
+    )
+  }
+
   const jobLineText = input.jobTools
     ? 'When the owner asks for anything on a schedule, call create_job. Create one job per time. Then read the times, the timezone and the specialist back to the owner in plain words. Say the job writes a draft; never say it posts or publishes.'
+    : ''
+
+  const draftLineText = input.draftTools
+    ? 'When the owner says save that, save this, keep that, or make it a draft, call save_draft with the full text and the channel: substack_note, substack_post, linkedin, email or other. Then say it is in Drafts. Never say a draft was posted, sent or scheduled.'
     : ''
 
   const agent = buildAgent(
     input.person,
     input.company,
     'chat',
-    [companyFile(input.profile), roster, jobLineText].filter(Boolean).join('\n\n'),
+    [companyFile(input.profile), roster, jobLineText, draftLineText].filter(Boolean).join('\n\n'),
     tools,
   )
 
@@ -696,7 +732,12 @@ async function cmoReply(
   const body = asText(result.finalOutput)
   if (!body) return null
 
-  return { body, delegation, createdJobs: createdJobs.length ? createdJobs : undefined }
+  return {
+    body,
+    delegation,
+    createdJobs: createdJobs.length ? createdJobs : undefined,
+    createdDrafts: createdDrafts.length ? createdDrafts : undefined,
+  }
 }
 
 export type AiDocumentInput = {
@@ -726,6 +767,7 @@ export async function aiChat(input: {
   team: Person[]
   profile?: OfficeProfile | null
   jobTools?: JobToolkit
+  draftTools?: DraftToolkit
 }): Promise<AiReply | null> {
   return attempt(async (signal) => {
     if (input.person.role === 'cmo') return cmoReply(input, signal)

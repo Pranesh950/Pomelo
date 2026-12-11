@@ -37,6 +37,8 @@ export type JobRunRecord = {
   /** The slot this run was planned for, when the row has one. */
   plannedAt: string | null
   late: boolean
+  /** The draft this run wrote, when it wrote one. */
+  draftId: string | null
 }
 
 /** A job the CMO just made, in the shape the chat card and the reply need. */
@@ -268,6 +270,8 @@ export type JobStore = {
   /** Compare-and-swap on next_run_at. False means another tick owns this job. */
   claim(job: JobRecord, next: Date, now: Date): Promise<boolean>
   startRun(start: JobRunStart): Promise<string>
+  /** Point the run row at the draft it wrote. */
+  linkRun(runId: string, draftId: string): Promise<void>
   finishRun(
     runId: string,
     patch: { status: 'done' | 'failed'; output?: string | null; error?: string | null; endedAt: Date },
@@ -285,7 +289,7 @@ export async function runDueJobs(options: {
   store: JobStore
   now: Date
   limit: number
-  run: (job: JobRecord, context: RunContext) => Promise<{ output: string }>
+  run: (job: JobRecord, context: RunContext) => Promise<{ output: string; draftId?: string | null }>
 }): Promise<TickResult> {
   const { store, now, limit, run } = options
   const due = await store.dueJobs(now, Math.max(1, limit))
@@ -309,6 +313,7 @@ export async function runDueJobs(options: {
     const runId = await store.startRun({ jobId: job.id, at: now, plannedAt, late: isLate })
     try {
       const result = await run(job, { plannedAt, late: isLate })
+      if (result.draftId) await store.linkRun(runId, result.draftId)
       await store.finishRun(runId, { status: 'done', output: result.output, error: null, endedAt: new Date() })
       ran += 1
     } catch (error) {

@@ -1,5 +1,7 @@
 import { aiDocument, aiEnabled, describe as describeAiError } from './ai'
 import { db, ensureSchema, hasDb } from './db'
+import { createDraftFromRun } from './drafts'
+import { draftStore } from './drafts-store'
 import { cadenceWords, runDueJobs, type JobRecord } from './jobs'
 import { jobStore } from './jobs-store'
 import { profileFromRow, profileLines } from './profile'
@@ -62,7 +64,7 @@ export async function tickNow(options: { limit?: number } = {}): Promise<TickRep
     store: jobStore(sql),
     now: at,
     limit: options.limit ?? MAX_JOBS_PER_TICK,
-    run: async (job) => {
+    run: async (job, context) => {
       if (Date.now() > deadline) throw new Error('The tick ran out of time before this job started.')
       if (!aiEnabled()) throw new Error('No model key is set, so no draft could be written.')
 
@@ -98,7 +100,18 @@ export async function tickNow(options: { limit?: number } = {}): Promise<TickRep
       }
       if (!doc) throw new Error('The model did not answer. The draft was not written.')
 
-      return { output: `# ${doc.title}\n\n${doc.body}` }
+      const output = `# ${doc.title}\n\n${doc.body}`
+      // The draft is the product of this run: text the owner can read, edit and
+      // approve. Nothing is sent. A failure here fails the run, so no run is
+      // left without its draft.
+      const draft = await createDraftFromRun(draftStore(sql), {
+        userId: job.userId,
+        job: { id: job.id, role: job.role, title: job.title, instruction: job.instruction },
+        output,
+        plannedAt: context.plannedAt,
+      })
+
+      return { output, draftId: draft.id }
     },
   })
 

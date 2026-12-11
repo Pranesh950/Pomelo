@@ -55,8 +55,13 @@ function memoryStore(initial: JobRecord) {
         error: null,
         plannedAt: plannedAt.toISOString(),
         late,
+        draftId: null,
       })
       return id
+    },
+    async linkRun(runId, draftId) {
+      const run = runs.find((item) => item.id === runId)
+      if (run) run.draftId = draftId
     },
     async finishRun(runId, patch) {
       const run = runs.find((item) => item.id === runId)
@@ -97,8 +102,13 @@ function staleStore(initial: JobRecord, runs: JobRunRecord[], live: { nextRunAt:
         error: null,
         plannedAt: plannedAt.toISOString(),
         late,
+        draftId: null,
       })
       return id
+    },
+    async linkRun(runId, draftId) {
+      const run = runs.find((item) => item.id === runId)
+      if (run) run.draftId = draftId
     },
     async finishRun(runId, patch) {
       const run = runs.find((item) => item.id === runId)!

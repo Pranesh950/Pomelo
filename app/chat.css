@@ -2014,6 +2014,8 @@
 
 .hq__job-actions {
   margin: 10px 0 2px;
+  flex-wrap: wrap;
+  row-gap: 8px;
 }
 
 .hq__job {
@@ -2154,4 +2156,68 @@
 .hq__draft-note {
   color: var(--faint);
   font-size: 11px;
+}
+
+/* ---------- drafts: one segmented control, one plain editor ---------- */
+
+.hq__seg {
+  display: inline-flex;
+  gap: 4px;
+  margin: 0 0 14px;
+}
+
+.hq__seg-btn {
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--wash);
+  color: var(--muted);
+  font-family: var(--ui);
+  font-size: 12px;
+  line-height: 1.5;
+  transition: background 140ms ease-out, color 140ms ease-out;
+}
+
+.hq__seg-btn:hover {
+  background: var(--wash-2);
+  color: var(--ink);
+}
+
+.hq__seg-btn--on,
+.hq__seg-btn--on:hover {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.hq__edit {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.hq__edit-body {
+  width: 100%;
+  min-height: 240px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--cream);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.65;
+  resize: vertical;
+}
+
+.hq__edit-body:focus-visible {
+  border-color: var(--ink);
+  outline: 2px solid var(--lime);
+  outline-offset: 1px;
+}
+
+/* The draft body reads at the chat's own size, not the paper's small size. */
+.hq__paper-body .oc__text .rich {
+  font-size: 15px;
+  line-height: 1.65;
 }

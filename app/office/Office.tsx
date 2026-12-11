@@ -15,10 +15,12 @@ import { DECOR_SETS } from '@/lib/decor'
 import { MAX_CLIP_BYTES, CHUNK_BYTES, aspectLabel, formatBytes, formatSeconds } from '@/lib/media'
 import { ROLE_MAP } from '@/lib/roles'
 import { cadenceWords, plainTime, zonedWords } from '@/lib/jobs'
+import { channelLabel, csvFromMarkdown, draftFileName, type DraftChannel } from '@/lib/drafts'
 import type {
   AgentData,
   ConversationData,
   DocData,
+  DraftData,
   JobData,
   JobRunData,
   MediaData,
@@ -32,9 +34,11 @@ type WorkMode = 'brief' | 'research'
 
 /** Mirrors the server rule: a link or a lookup gets the web tools. */
 const RESEARCH_RE = /(https?:\/\/\S+|\b(look up|search the web|google|browse|visit|open the (site|page|link)|check (their|the|our) (site|website|pricing|page))\b)/i
-type Panel = 'studio' | 'team' | 'settings' | 'jobs' | null
+type Panel = 'studio' | 'team' | 'settings' | 'jobs' | 'drafts' | null
 /** A job line under a reply, in the shape the chat card needs. */
 type JobCard = { id: string; title: string; when: string }
+type DraftCard = { id: string; title: string; channel: string }
+type DraftFilter = 'all' | 'draft' | 'approved'
 type View = 'office' | 'chat'
 type Handoff = { agentId: string; role: string; message: string; doc?: DocData }
 type TrailStep = { key: string; label: string; detail?: string }
@@ -97,6 +101,14 @@ async function call(payload: Record<string, unknown>, signal?: AbortSignal): Pro
     if (signal?.aborted) return { ok: false, aborted: true, error: 'Stopped.' }
     return { ok: false, error: 'The office is not reachable right now.' }
   }
+}
+
+/** A created time in the owner's own zone, short and plain. */
+function whenWords(iso: string | null): string {
+  if (!iso) return '—'
+  const date = new Date(iso)
+  if (Number.isNaN(date.getTime())) return '—'
+  return date.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
 }
 
 /** One line about a run: a draft, a failure, or work in progress. */
@@ -165,6 +177,13 @@ export function Office({ data }: { data: OfficeData }) {
   const [openJob, setOpenJob] = useState<string | null>(null)
   const [openRun, setOpenRun] = useState<string | null>(null)
   const [jobCards, setJobCards] = useState<Record<string, JobCard[]>>({})
+  const [drafts, setDrafts] = useState<DraftData[]>(data.drafts)
+  const [draftCards, setDraftCards] = useState<Record<string, DraftCard[]>>({})
+  const [openDraft, setOpenDraft] = useState<string | null>(null)
+  const [draftFilter, setDraftFilter] = useState<DraftFilter>('all')
+  const [editingDraft, setEditingDraft] = useState<string | null>(null)
+  const [editBody, setEditBody] = useState('')
+  const [copied, setCopied] = useState(false)
   const [decor, setDecor] = useState<string[]>(data.decor)
   const [clips, setClips] = useState<MediaData[]>(data.media)
   const [conversations, setConversations] = useState<ConversationData[]>(data.conversations)
@@ -425,6 +444,14 @@ export function Office({ data }: { data: OfficeData }) {
       if (created.length) {
         setJobCards((prev) => ({ ...prev, [replyId]: created }))
       }
+      const savedDrafts = Array.isArray(result.createdDrafts) ? (result.createdDrafts as DraftCard[]) : []
+      if (savedDrafts.length) {
+        setDraftCards((prev) => ({ ...prev, [replyId]: savedDrafts }))
+      }
+    }
+
+    if (Array.isArray(result.drafts)) {
+      setDrafts(result.drafts as DraftData[])
     }
 
     if (Array.isArray(result.jobs)) {
@@ -608,6 +635,111 @@ export function Office({ data }: { data: OfficeData }) {
     setOpenJob(null)
   }
 
+  function openDrafts() {
+    setView('chat')
+    setProfileId(null)
+    setPanel('drafts')
+    setOpenDraft(null)
+    setEditingDraft(null)
+    setCopied(false)
+  }
+
+  function openDraftById(id: string) {
+    setView('chat')
+    setProfileId(null)
+    setPanel('drafts')
+    setOpenDraft(id)
+    setEditingDraft(null)
+    setCopied(false)
+  }
+
+  /** The one meaning of approve: the owner read it and said yes. */
+  async function setDraftStatus(draft: DraftData, status: 'approved' | 'draft') {
+    if (busy) return
+    setBusy(`draft-${draft.id}`)
+    setError('')
+
+    const result = await call({ type: 'draft-status', draftId: draft.id, status })
+    setBusy(null)
+    if (!result.ok) {
+      setError(result.error ?? 'That draft did not change.')
+      return
+    }
+
+    const next = result.draft as DraftData | undefined
+    setDrafts((prev) =>
+      prev.map((item) =>
+        item.id === draft.id
+          ? {
+              ...item,
+              status: next?.status === 'approved' ? 'approved' : 'draft',
+              approvedAt: next?.approvedAt ?? null,
+              updatedAt: next?.updatedAt ?? item.updatedAt,
+            }
+          : item,
+      ),
+    )
+  }
+
+  async function saveDraftBody(draft: DraftData) {
+    if (busy) return
+    const body = editBody.trim()
+    if (!body) {
+      setError('The draft needs some text.')
+      return
+    }
+
+    setBusy(`draft-save-${draft.id}`)
+    setError('')
+    const result = await call({ type: 'draft-save', draftId: draft.id, title: draft.title, body })
+    setBusy(null)
+    if (!result.ok) {
+      setError(result.error ?? 'That draft was not saved.')
+      return
+    }
+
+    const next = result.draft as DraftData | undefined
+    setDrafts((prev) =>
+      prev.map((item) =>
+        item.id === draft.id
+          ? {
+              ...item,
+              title: next?.title ?? item.title,
+              body: next?.body ?? body,
+              status: next?.status === 'approved' ? 'approved' : 'draft',
+              approvedAt: next?.approvedAt ?? null,
+              updatedAt: next?.updatedAt ?? item.updatedAt,
+            }
+          : item,
+      ),
+    )
+    setEditingDraft(null)
+  }
+
+  async function copyDraft(draft: DraftData) {
+    const text = `# ${draft.title}\n\n${draft.body}`
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1600)
+    } catch {
+      setError('This browser did not allow the copy. Select the text and copy it by hand.')
+    }
+  }
+
+  function downloadDraft(draft: DraftData, ext: 'md' | 'csv') {
+    const csv = ext === 'csv' ? csvFromMarkdown(draft.body) : null
+    if (ext === 'csv' && !csv) return
+    const text = ext === 'csv' ? `${csv}\n` : `# ${draft.title}\n\n${draft.body}\n`
+    const type = ext === 'csv' ? 'text/csv;charset=utf-8' : 'text/markdown;charset=utf-8'
+    const url = URL.createObjectURL(new Blob([text], { type }))
+    const link = window.document.createElement('a')
+    link.href = url
+    link.download = draftFileName(draft.title, draft.channel as DraftChannel, ext)
+    link.click()
+    URL.revokeObjectURL(url)
+  }
+
   async function uploadClip(file: File) {
     if (uploading) return
     if (!file.type.startsWith('video/')) {
@@ -745,8 +877,10 @@ export function Office({ data }: { data: OfficeData }) {
   }
 
   const title =
-    panel === 'jobs'
-      ? 'Jobs'
+    panel === 'drafts'
+      ? 'Drafts'
+      : panel === 'jobs'
+        ? 'Jobs'
       : panel === 'studio'
         ? 'The studio'
         : panel === 'team'
@@ -754,8 +888,10 @@ export function Office({ data }: { data: OfficeData }) {
           : 'Customise the office'
 
   const eyebrow =
-    panel === 'jobs'
-      ? 'Scheduled work'
+    panel === 'drafts'
+      ? 'Written by agents'
+      : panel === 'jobs'
+        ? 'Scheduled work'
       : panel === 'studio'
         ? 'Clips & cuts'
         : panel === 'team'
@@ -764,6 +900,8 @@ export function Office({ data }: { data: OfficeData }) {
 
   const openJobRow = openJob ? jobs.find((job) => job.id === openJob) ?? null : null
   const openRunRow = openJobRow && openRun ? openJobRow.runs.find((run) => run.id === openRun) ?? null : null
+  const openDraftRow = openDraft ? drafts.find((draft) => draft.id === openDraft) ?? null : null
+  const draftList = drafts.filter((draft) => draftFilter === 'all' || draft.status === draftFilter)
 
   const editor = agents.find((agent) => agent.role === 'video') ?? null
 
@@ -909,6 +1047,9 @@ export function Office({ data }: { data: OfficeData }) {
           }}
           onOpenJobs={openJobs}
           jobCards={jobCards}
+          onOpenDrafts={openDrafts}
+          onOpenDraft={openDraftById}
+          draftCards={draftCards}
           onUpload={(file) => void uploadClip(file)}
         />
       )}
@@ -1120,6 +1261,167 @@ export function Office({ data }: { data: OfficeData }) {
                     <Rich text={studioDoc.body} />
                   </div>
                 </article>
+              )}
+            </div>
+          )}
+
+          {panel === 'drafts' && (
+            <div className="hq__panel-body hq__jobs">
+              {openDraftRow ? (
+                <>
+                  <button
+                    className="hq__mini hq__mini--ghost hq__job-back"
+                    onClick={() => {
+                      setOpenDraft(null)
+                      setEditingDraft(null)
+                      setCopied(false)
+                    }}
+                  >
+                    Back to drafts
+                  </button>
+
+                  <h3 className="hq__job-title">{openDraftRow.title}</h3>
+                  <p className="hq__job-meta">
+                    {channelLabel(openDraftRow.channel)} ·{' '}
+                    {ROLE_MAP[openDraftRow.role]?.title ?? openDraftRow.role ?? 'CMO'} ·{' '}
+                    {whenWords(openDraftRow.createdAt)}
+                  </p>
+                  <p className="hq__job-meta">
+                    <span className="hq__chip">{openDraftRow.status === 'approved' ? 'Approved' : 'Draft'}</span>{' '}
+                    {openDraftRow.status === 'approved'
+                      ? `Approved on ${whenWords(openDraftRow.approvedAt)}`
+                      : 'Not approved yet'}
+                    {openDraftRow.plannedAt ? ` · Planned ${whenWords(openDraftRow.plannedAt)}` : ''}
+                  </p>
+                  {openDraftRow.status === 'approved' ? (
+                    <p className="hq__draft-note">Approved · nothing sent yet</p>
+                  ) : (
+                    <p className="hq__draft-note">Draft · nothing sent yet</p>
+                  )}
+
+                  <div className="hq__card-actions hq__job-actions">
+                    <button
+                      className="hq__mini"
+                      onClick={() => void setDraftStatus(openDraftRow, 'approved')}
+                      disabled={openDraftRow.status === 'approved' || busy === `draft-${openDraftRow.id}`}
+                    >
+                      {openDraftRow.status === 'approved' ? 'Approved' : 'Approve'}
+                    </button>
+                    <button
+                      className="hq__mini hq__mini--ghost"
+                      onClick={() => {
+                        if (editingDraft === openDraftRow.id) {
+                          setEditingDraft(null)
+                          return
+                        }
+                        setEditBody(openDraftRow.body)
+                        setEditingDraft(openDraftRow.id)
+                      }}
+                    >
+                      {editingDraft === openDraftRow.id ? 'Stop editing' : 'Edit'}
+                    </button>
+                    <button className="hq__mini hq__mini--ghost" onClick={() => void copyDraft(openDraftRow)}>
+                      {copied ? 'Copied' : 'Copy'}
+                    </button>
+                    <button className="hq__mini hq__mini--ghost" onClick={() => downloadDraft(openDraftRow, 'md')}>
+                      Download
+                    </button>
+                    {csvFromMarkdown(openDraftRow.body) ? (
+                      <button className="hq__mini hq__mini--ghost" onClick={() => downloadDraft(openDraftRow, 'csv')}>
+                        Download .csv
+                      </button>
+                    ) : null}
+                  </div>
+
+                  {editingDraft === openDraftRow.id ? (
+                    <div className="hq__edit">
+                      <textarea
+                        className="hq__edit-body"
+                        value={editBody}
+                        rows={16}
+                        aria-label="Draft text"
+                        onChange={(event) => setEditBody(event.target.value)}
+                      />
+                      <div className="hq__card-actions hq__job-actions">
+                        <button
+                          className="hq__mini"
+                          onClick={() => void saveDraftBody(openDraftRow)}
+                          disabled={busy === `draft-save-${openDraftRow.id}`}
+                        >
+                          {busy === `draft-save-${openDraftRow.id}` ? 'Saving…' : 'Save'}
+                        </button>
+                        <button className="hq__mini hq__mini--ghost" onClick={() => setEditingDraft(null)}>
+                          Cancel
+                        </button>
+                      </div>
+                      <p className="hq__draft-note">
+                        Editing an approved draft returns it to Draft, so approve always means the text you read.
+                      </p>
+                    </div>
+                  ) : (
+                    <article className="hq__paper hq__paper--chat">
+                      <div className="hq__paper-body">
+                        <div className="oc__text">
+                          <Rich text={openDraftRow.body} />
+                        </div>
+                      </div>
+                    </article>
+                  )}
+                </>
+              ) : (
+                <>
+                  <div className="hq__seg" role="group" aria-label="Filter drafts">
+                    {(['all', 'draft', 'approved'] as DraftFilter[]).map((key) => (
+                      <button
+                        key={key}
+                        className={draftFilter === key ? 'hq__seg-btn hq__seg-btn--on' : 'hq__seg-btn'}
+                        onClick={() => setDraftFilter(key)}
+                      >
+                        {key === 'all' ? 'All' : key === 'draft' ? 'Drafts' : 'Approved'}
+                      </button>
+                    ))}
+                  </div>
+
+                  {draftList.length === 0 ? (
+                    <>
+                      <p className="hq__muted">
+                        {drafts.length === 0
+                          ? 'No drafts yet. A job run writes one here, and you can ask the CMO to save a reply.'
+                          : 'Nothing in this filter.'}
+                      </p>
+                      {drafts.length === 0 && (
+                        <p className="hq__job-example">Try “save that as a draft”.</p>
+                      )}
+                    </>
+                  ) : (
+                    <div className="hq__cards">
+                      {draftList.map((draft) => (
+                        <article key={draft.id} className="hq__card hq__job">
+                          <button
+                            className="hq__job-main"
+                            onClick={() => {
+                              setOpenDraft(draft.id)
+                              setEditingDraft(null)
+                              setCopied(false)
+                            }}
+                          >
+                            <span className="hq__job-name">{draft.title}</span>
+                            <span className="hq__job-meta">
+                              {channelLabel(draft.channel)} ·{' '}
+                              {ROLE_MAP[draft.role]?.title ?? draft.role ?? 'CMO'} · {whenWords(draft.createdAt)}
+                            </span>
+                            <span className="hq__job-meta">
+                              {draft.status === 'approved' ? 'Approved' : 'Draft'}
+                              {draft.status === 'approved' && draft.approvedAt
+                                ? ` · ${whenWords(draft.approvedAt)}`
+                                : ''}
+                            </span>
+                          </button>
+                        </article>
+                      ))}
+                    </div>
+                  )}
+                </>
               )}
             </div>
           )}

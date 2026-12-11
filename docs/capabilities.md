@@ -39,11 +39,11 @@ A tick claims a job with one `UPDATE` before it runs, so two overlapping ticks c
 
 ## 4. Publishing
 
-**Missing.** No outbound client exists: no mail, no Substack, LinkedIn or X SDK, no webhook sender. Documents have `kind` and `created_at` but no state, so there is no draft, queue or publish action (`documents`, `lib/db.ts`). The only outbound write in the repo is the network waitlist (`app/api/network/route.ts`), which is not agent output.
+**Missing.** No outbound client exists: no mail, no Substack, LinkedIn or X SDK, no webhook sender. Agent text now lands in `drafts` (`lib/db.ts`, `lib/drafts.ts`), where the owner can read, edit, approve, copy and download it (`Drafts` panel, `app/office/Office.tsx`). A draft has a channel but no publish action, so nothing leaves the product. The only outbound write in the repo is the network waitlist (`app/api/network/route.ts`), which is not agent output.
 
 ## 5. Approval
 
-**Stub.** There is a per-agent `approved` boolean with an Approve button (Team panel, `setFlag` in `app/office/Office.tsx`; `approve` case in `app/api/action/route.ts`). Nothing reads it as a gate: replies and documents are produced either way. The UI reads it only to show the Approve button (`app/office/Office.tsx`) and to pick a resting pose (`components/PixelOffice.tsx`). There is no approval step on a document and no approve-before-publish flow.
+**Real for drafts, stub for agents.** A draft has `status` and `approved_at` (`drafts`). Approve means the owner read the text and said yes (`draft-status`, `approveDraft`); the state shows on the draft and the body says “Approved · nothing sent yet”. Editing an approved draft returns it to Draft, so the yes always points at the text on screen. The per-agent `approved` boolean is still only cosmetic: Agent jobs and documents are produced without it (`setFlag`, Team panel). No approve-before-publish flow exists because publishing does not exist.
 
 ## 6. Memory
 

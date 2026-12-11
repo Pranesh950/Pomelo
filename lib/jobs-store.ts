@@ -63,6 +63,7 @@ export function runFromRow(row: Row): JobRunRecord {
     error: row.error === null || row.error === undefined ? null : String(row.error),
     plannedAt: row.planned_at ? iso(row.planned_at) : null,
     late: Boolean(row.late),
+    draftId: row.draft_id ? String(row.draft_id) : null,
   }
 }
 
@@ -99,6 +100,10 @@ export function jobStore(sql: Sql): JobStore {
       return String(rows[0].id)
     },
 
+    async linkRun(runId, draftId) {
+      await sql`update job_runs set draft_id = ${draftId} where id = ${runId}`
+    },
+
     async finishRun(runId, patch) {
       await sql`
         update job_runs
@@ -133,7 +138,7 @@ export async function loadJobsWithRuns(
   if (!jobs.length) return []
 
   const runRows = await sql`
-    select r.id, r.job_id, r.started_at, r.ended_at, r.status, r.output, r.error, r.planned_at, r.late
+    select r.id, r.job_id, r.started_at, r.ended_at, r.status, r.output, r.error, r.planned_at, r.late, r.draft_id
     from job_runs r
     join jobs j on j.id = r.job_id
     where j.user_id = ${userId}
