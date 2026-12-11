@@ -145,7 +145,8 @@ export function Office({ data }: { data: OfficeData }) {
   const [clips, setClips] = useState<MediaData[]>(data.media)
   const [conversations, setConversations] = useState<ConversationData[]>(data.conversations)
   const [company, setCompany] = useState<OfficeProfileData | null>(data.profile ?? null)
-  const [brief, setBrief] = useState<'first' | 'edit' | null>(data.profile?.complete ? null : 'first')
+  // Onboarding runs once, at sign-up (/start). It never opens on its own here.
+  const [brief, setBrief] = useState<'first' | 'edit' | null>(null)
   const [activeConversationId, setActiveConversationId] = useState<string | null>(() => {
     const cmoId = data.agents.find((agent) => agent.role === 'cmo')?.id
     return data.conversations.find((conversation) => conversation.agentId === cmoId)?.id ?? null

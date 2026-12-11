@@ -1,5 +1,6 @@
 'use client'
 
+import { useRouter } from 'next/navigation'
 import {
   createContext,
   useCallback,
@@ -25,7 +26,20 @@ export function AuthPanelProvider({
   initialMode?: AuthMode | null
   children: ReactNode
 }) {
+  const router = useRouter()
   const [mode, setMode] = useState<AuthMode | null>(initialMode ?? null)
+
+  // Sign-up starts with onboarding on its own page. The modal is for log-in.
+  const open = useCallback(
+    (next: AuthMode) => {
+      if (next === 'signup') {
+        router.push('/start')
+        return
+      }
+      setMode(next)
+    },
+    [router],
+  )
 
   const close = useCallback(() => {
     setMode(null)
@@ -49,7 +63,7 @@ export function AuthPanelProvider({
   }, [mode, close])
 
   return (
-    <AuthContext.Provider value={{ open: setMode }}>
+    <AuthContext.Provider value={{ open }}>
       {children}
       {mode && (
         <div
@@ -63,7 +77,7 @@ export function AuthPanelProvider({
             <button className="auth-modal__close" type="button" aria-label="Close" onClick={close}>
               <span aria-hidden="true">×</span>
             </button>
-            <AuthForm mode={mode} onSwitch={setMode} />
+            <AuthForm mode={mode} onSwitch={open} />
           </div>
         </div>
       )}

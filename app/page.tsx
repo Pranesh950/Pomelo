@@ -31,7 +31,9 @@ export default async function Home({
   if (me && !peek) redirect('/office')
 
   const authParam = typeof params.auth === 'string' ? params.auth : null
-  const initialAuth = authParam === 'login' || authParam === 'signup' ? authParam : null
+  // Sign-up always begins with onboarding, so the old entry point goes there.
+  if (authParam === 'signup') redirect('/start')
+  const initialAuth = authParam === 'login' ? authParam : null
 
   return (
     <AuthPanelProvider initialMode={initialAuth}>

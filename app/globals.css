@@ -11070,3 +11070,474 @@ body {
     transition: none;
   }
 }
+
+/* ================================================================== */
+/* Start: the four picks, the value screen, then the account.          */
+/* One page, no modal. Flat paper, ink type, lime only on the ticks.   */
+/* ================================================================== */
+
+.start {
+  --start-line: rgba(17, 17, 17, 0.14);
+  --start-soft: rgba(17, 17, 17, 0.55);
+  --start-lime: #cfe36f;
+  max-width: none;
+  padding: 0;
+}
+
+.start .home__nav-inner {
+  max-width: 860px;
+}
+
+.start .home__quiet {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.start__main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 44px 28px 88px;
+}
+
+.start__dots {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 26px;
+}
+
+.start__dots i {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--start-line);
+  transition: background 0.2s ease;
+}
+
+.start__dots i.on {
+  background: var(--ink);
+}
+
+.start__eyebrow {
+  margin: 0 0 10px;
+  color: var(--start-soft);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.start__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(30px, 4.6vw, 44px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.start__lede {
+  max-width: 54ch;
+  margin: 12px 0 0;
+  color: rgba(17, 17, 17, 0.62);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.start__options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 28px 0 0;
+}
+
+.start__option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 13px 16px;
+  border: 1px solid var(--start-line);
+  border-radius: 10px;
+  background: #fffdf9;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.start__option svg {
+  flex: none;
+  color: rgba(17, 17, 17, 0.4);
+}
+
+.start__option:hover {
+  border-color: rgba(17, 17, 17, 0.4);
+}
+
+.start__option--on {
+  border-color: var(--ink);
+  background: #fbfdf0;
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.start__option--on svg {
+  color: var(--ink);
+}
+
+.start__label {
+  margin: 22px 0 10px;
+  color: var(--start-soft);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.start__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.start__chip {
+  padding: 8px 14px;
+  border: 1px solid var(--start-line);
+  border-radius: 999px;
+  background: #fffdf9;
+  color: rgba(17, 17, 17, 0.72);
+  font-family: var(--sans);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.start__chip--on {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fdf3e8;
+}
+
+.start__error {
+  margin: 18px 0 0;
+  color: #b0303f;
+  font-size: 13.5px;
+}
+
+.start__foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 34px;
+  padding-top: 20px;
+  border-top: 1px solid var(--start-line);
+}
+
+.start__foot-note {
+  color: var(--start-soft);
+  font-size: 13px;
+}
+
+.start__actions {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.start__back {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(17, 17, 17, 0.6);
+  font-family: var(--sans);
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.start__button {
+  min-width: 150px;
+}
+
+.start__button:disabled {
+  border: 1px solid var(--start-line);
+  background: transparent;
+  color: rgba(17, 17, 17, 0.3);
+  cursor: not-allowed;
+}
+
+/* The value screen: one run, four steps, then the plan. */
+.start__run {
+  margin: 30px 0 0;
+  padding: 18px 20px 22px;
+  border: 1px solid var(--start-line);
+  border-radius: 14px;
+  background: #fffaf4;
+}
+
+.start__run-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.start__mark {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fdf3e8;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.start__role {
+  color: var(--start-soft);
+}
+
+.start__done {
+  margin-left: auto;
+  color: var(--start-soft);
+  font-size: 13px;
+}
+
+.start__steps {
+  display: grid;
+  gap: 9px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.start__step {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: rgba(17, 17, 17, 0.82);
+  font-size: 14px;
+  line-height: 1.4;
+  opacity: 0;
+  animation: start-rise 0.45s ease forwards;
+}
+
+.start__step small {
+  display: block;
+  margin-top: 1px;
+  color: var(--start-soft);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.start__step:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.start__step:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.start__step:nth-child(3) {
+  animation-delay: 0.31s;
+}
+
+.start__step:nth-child(4) {
+  animation-delay: 0.44s;
+}
+
+.start__tick {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--start-lime);
+  color: #1d2410;
+}
+
+.start__answer {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--start-line);
+  opacity: 0;
+  animation: start-rise 0.5s ease 0.52s forwards;
+}
+
+.start__answer-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.start__plan {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.start__plan li {
+  position: relative;
+  padding-left: 15px;
+  color: rgba(17, 17, 17, 0.72);
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0;
+  animation: start-rise 0.5s ease forwards;
+}
+
+.start__plan li::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(17, 17, 17, 0.28);
+}
+
+.start__plan li:nth-child(1) {
+  animation-delay: 0.62s;
+}
+
+.start__plan li:nth-child(2) {
+  animation-delay: 0.74s;
+}
+
+.start__plan li:nth-child(3) {
+  animation-delay: 0.86s;
+}
+
+.start__plan li:nth-child(4) {
+  animation-delay: 0.98s;
+}
+
+@keyframes start-rise {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.start__picks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 24px 0 0;
+}
+
+.start__pick {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.055);
+  color: rgba(17, 17, 17, 0.7);
+  font-size: 12.5px;
+}
+
+.start__picks button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--start-soft);
+  font-family: var(--sans);
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.start__form {
+  display: grid;
+  gap: 14px;
+  max-width: 420px;
+  margin: 26px 0 0;
+}
+
+.start__field {
+  display: grid;
+  gap: 6px;
+}
+
+.start__field span {
+  color: var(--start-soft);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.start__field input {
+  height: 46px;
+  padding: 0 13px;
+  border: 1px solid var(--start-line);
+  border-radius: 9px;
+  background: #fffdf9;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  outline: none;
+}
+
+.start__field input:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(207, 227, 111, 0.45);
+}
+
+.start__fine {
+  margin: 0;
+  color: rgba(17, 17, 17, 0.45);
+  font-size: 12.5px;
+}
+
+@media (max-width: 620px) {
+  .start .home__nav-inner {
+    padding: 14px 16px;
+  }
+
+  .start__main {
+    padding: 30px 16px 72px;
+  }
+
+  .start__options {
+    grid-template-columns: 1fr;
+  }
+
+  .start__run {
+    padding: 16px 14px 18px;
+  }
+
+  .start__foot {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start__step,
+  .start__answer,
+  .start__plan li {
+    opacity: 1;
+    animation: none;
+  }
+
+  .start__dots i {
+    transition: none;
+  }
+}

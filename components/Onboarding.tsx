@@ -11,7 +11,7 @@ type Props = {
   onSaved: (profile: OfficeProfileData) => void
 }
 
-type IconName =
+export type IconName =
   | 'app'
   | 'store'
   | 'bolt'
@@ -33,9 +33,10 @@ type IconName =
   | 'refresh'
   | 'star'
 
-type Option = { label: string; value?: string; icon?: IconName }
+export type Option = { label: string; value?: string; icon?: IconName }
 
-function Icon({ name }: { name: IconName }) {
+/** Also used by /start, where sign-up begins with the same picks. */
+export function Icon({ name }: { name: IconName }) {
   const common = {
     width: 20,
     height: 20,
@@ -192,7 +193,7 @@ function Icon({ name }: { name: IconName }) {
   }
 }
 
-const SELLS: Option[] = [
+export const SELLS: Option[] = [
   { label: 'A SaaS app', value: 'A subscription software product (SaaS)', icon: 'app' },
   { label: 'A Shopify app', value: 'An app sold to online stores', icon: 'bag' },
   { label: 'An online store', value: 'An online store selling physical products', icon: 'store' },
@@ -201,7 +202,7 @@ const SELLS: Option[] = [
   { label: 'Content or community', value: 'Content, a newsletter or a paid community', icon: 'bolt' },
 ]
 
-const AUDIENCE: Option[] = [
+export const AUDIENCE: Option[] = [
   { label: 'Founders and small teams', value: 'Founders and small teams', icon: 'team' },
   { label: 'Marketing teams', value: 'Marketing teams at larger companies', icon: 'users' },
   { label: 'Online store owners', value: 'Online store owners', icon: 'store' },
@@ -210,7 +211,7 @@ const AUDIENCE: Option[] = [
   { label: 'Enterprise buyers', value: 'Buyers at enterprise companies', icon: 'building' },
 ]
 
-const STAGE: Option[] = [
+export const STAGE: Option[] = [
   { label: 'Idea', icon: 'bulb' },
   { label: 'Pre-launch', icon: 'rocket' },
   { label: 'First customers', icon: 'userplus' },
@@ -218,7 +219,7 @@ const STAGE: Option[] = [
   { label: 'Established', icon: 'star' },
 ]
 
-const GOAL: Option[] = [
+export const GOAL: Option[] = [
   { label: 'More signups', value: 'More signups from the same audience', icon: 'userplus' },
   { label: 'More paying customers', value: 'More paying customers in the next 90 days', icon: 'coin' },
   { label: 'More traffic', value: 'More qualified traffic to the site', icon: 'globe' },
@@ -226,14 +227,14 @@ const GOAL: Option[] = [
   { label: 'Keep customers longer', value: 'Better retention and repeat orders', icon: 'refresh' },
 ]
 
-const BUDGET: Option[] = [
+export const BUDGET: Option[] = [
   { label: 'Under $1k', value: 'Under $1k a month' },
   { label: '$1–5k', value: '$1–5k a month' },
   { label: '$5–20k', value: '$5–20k a month' },
   { label: '$20k+', value: '$20k a month or more' },
 ]
 
-const STEPS = [
+export const STEPS = [
   { key: 'sells' as const, title: 'What do you sell?', options: SELLS },
   { key: 'audience' as const, title: 'Who buys it?', options: AUDIENCE },
   { key: 'stage' as const, title: 'Where are you now?', options: STAGE },
