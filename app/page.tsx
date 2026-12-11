@@ -67,7 +67,6 @@ export default async function Home({
         <main>
           <section className="home__hero">
             <div className="home__hero-copy">
-              <p className="home__kicker">Ten specialists. One chat.</p>
               <h1 className="home__title">
                 A marketing team
                 <br />
