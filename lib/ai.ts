@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { profileLines, type OfficeProfile } from './profile'
 import { ROLE_MAP } from './roles'
 import { runWebTool, webTools } from './web'
+import { cadenceWords, parseTime, zonedWords, type CreatedJob, type JobRecord, type JobToolkit } from './jobs'
 import skillPack from './skills/marketingskills.json'
 
 type Skill = {
@@ -35,6 +36,7 @@ export type Delegation = {
 export type AiReply = {
   body: string
   delegation: Delegation | null
+  createdJobs?: CreatedJob[]
 }
 
 const SKILLS = (skillPack as { skills: Record<string, Skill> }).skills
@@ -387,6 +389,30 @@ function webToolset(): Tool[] {
   })
 }
 
+/** Find the job the owner named: an id, a title part, or a time such as "9am". */
+function matchJob(jobs: JobRecord[], needle: string): JobRecord | null {
+  const text = String(needle ?? '').trim().toLowerCase()
+  if (!text) return null
+  const byId = jobs.find((job) => job.id.toLowerCase() === text)
+  if (byId) return byId
+  const byTitle = jobs.filter((job) => job.title.toLowerCase() === text)
+  if (byTitle.length === 1) return byTitle[0]
+  const byPart = jobs.filter((job) => job.title.toLowerCase().includes(text))
+  if (byPart.length === 1) return byPart[0]
+  const time = parseTime(text)
+  if (time) {
+    const byTime = jobs.filter((job) => job.hour === time.hour && job.minute === time.minute)
+    if (byTime.length === 1) return byTime[0]
+  }
+  return null
+}
+
+function jobLine(job: JobRecord): string {
+  const role = ROLE_MAP[job.role]?.title ?? job.role
+  const next = job.status === 'paused' ? 'paused' : `next ${zonedWords(job.nextRunAt, job.timezone)}`
+  return `${job.title} — ${role} — ${cadenceWords(job)} — ${next}`
+}
+
 function toolLine(): string {
   const names = webTools().map((item) => item.name)
   if (!names.length) return ''
@@ -498,11 +524,13 @@ async function cmoReply(
     history: HistoryMessage[]
     team: Person[]
     profile?: OfficeProfile | null
+    jobTools?: JobToolkit
   },
   signal: AbortSignal,
 ): Promise<AiReply | null> {
   const hired = input.team.filter((person) => person.role !== 'cmo')
   let delegation: Delegation | null = null
+  const createdJobs: CreatedJob[] = []
 
   const roster = hired.length
     ? [
@@ -575,11 +603,81 @@ async function cmoReply(
       ]
     : []
 
+  // The CMO can make and manage schedules. A run writes a draft; nothing is published.
+  if (input.jobTools) {
+    const jobTools = input.jobTools
+    tools.push(
+      tool({
+        name: 'create_job',
+        description:
+          'Create a scheduled job that runs on its own and writes a draft. Use one job per time when the owner gives several times.',
+        parameters: z.object({
+          title: z.string().min(3).max(90).describe('A short name the owner will recognise.'),
+          instruction: z.string().min(8).max(2000).describe('The full task text for each run.'),
+          role: z
+            .enum(['content', 'seo', 'paid', 'email', 'social', 'brand', 'analytics', 'video', 'copy'])
+            .describe('The specialist who runs it.'),
+          cadence: z.string().describe('daily, weekdays, weekly, hourly, or days such as "mon,wed,fri".'),
+          times: z.array(z.string()).min(1).max(8).describe('One wall-clock time per job: "09:00", "1pm", "17:00".'),
+          timezone: z.string().optional().describe('An IANA zone, for example Europe/London. Default UTC.'),
+        }),
+        execute: async ({ title, instruction, role, cadence, times, timezone }) => {
+          try {
+            const made = await jobTools.create({ title, instruction, role, cadence, times, timezone })
+            createdJobs.push(...made)
+            return [
+              `Created ${made.length} job${made.length === 1 ? '' : 's'}:`,
+              ...made.map((job) => `- ${job.title} — ${job.when} — next ${zonedWords(job.nextRunAt, timezone || 'UTC')}`),
+              'Read every time and the timezone back to the owner in plain words before you say it is done.',
+            ].join('\n')
+          } catch (error) {
+            return `The job was not created: ${error instanceof Error ? error.message : 'unknown error'}`
+          }
+        },
+      }),
+      tool({
+        name: 'manage_jobs',
+        description: "List the owner's jobs, or pause, resume or delete one. Name the job by title, id or time.",
+        parameters: z.object({
+          action: z.enum(['list', 'pause', 'resume', 'delete']),
+          job: z.string().optional().describe('The job to change: a title part, an id, or a time such as "9am".'),
+        }),
+        execute: async ({ action, job }) => {
+          try {
+            const jobs = await jobTools.list()
+            if (action === 'list') {
+              if (!jobs.length) return 'There are no jobs yet.'
+              return ['Jobs:', ...jobs.map((item) => `- ${jobLine(item)}${item.status === 'paused' ? ' (paused)' : ''}`)].join('\n')
+            }
+            const found = matchJob(jobs, String(job ?? ''))
+            if (!found) {
+              return `No job matched "${job ?? ''}". Jobs: ${jobs.map((item) => item.title).join(', ') || 'none'}.`
+            }
+            if (action === 'delete') {
+              const done = await jobTools.remove(found.id)
+              return done ? `Deleted "${found.title}".` : `"${found.title}" could not be deleted.`
+            }
+            const done = await jobTools.setStatus(found.id, action === 'pause' ? 'paused' : 'active')
+            return done
+              ? `${action === 'pause' ? 'Paused' : 'Resumed'} "${found.title}" (${cadenceWords(found)}).`
+              : `"${found.title}" did not change.`
+          } catch (error) {
+            return `That did not work: ${error instanceof Error ? error.message : 'unknown error'}`
+          }
+        },
+      }),
+    )
+  }
+
+  const jobLineText = input.jobTools
+    ? 'When the owner asks for anything on a schedule, call create_job. Create one job per time. Then read the times, the timezone and the specialist back to the owner in plain words. Say the job writes a draft; never say it posts or publishes.'
+    : ''
+
   const agent = buildAgent(
     input.person,
     input.company,
     'chat',
-    [companyFile(input.profile), roster].filter(Boolean).join('\n\n'),
+    [companyFile(input.profile), roster, jobLineText].filter(Boolean).join('\n\n'),
     tools,
   )
 
@@ -598,7 +696,7 @@ async function cmoReply(
   const body = asText(result.finalOutput)
   if (!body) return null
 
-  return { body, delegation }
+  return { body, delegation, createdJobs: createdJobs.length ? createdJobs : undefined }
 }
 
 export type AiDocumentInput = {
@@ -627,6 +725,7 @@ export async function aiChat(input: {
   history: HistoryMessage[]
   team: Person[]
   profile?: OfficeProfile | null
+  jobTools?: JobToolkit
 }): Promise<AiReply | null> {
   return attempt(async (signal) => {
     if (input.person.role === 'cmo') return cmoReply(input, signal)

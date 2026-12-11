@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:jobs": "node scripts/test-jobs.ts"
   },
   "dependencies": {
     "@assistant-ui/react": "^0.15.38",

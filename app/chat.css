@@ -1931,4 +1931,227 @@
     padding: 2px 7px;
     font-size: 11px;
   }
+
+  .oc__jobcard-meta {
+    max-width: 46%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- jobs: the list, the runs and the draft ---------- */
+
+.oc__jobcards {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.oc__jobcard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--wash);
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 140ms ease-out;
+}
+
+.oc__jobcard:hover {
+  background: var(--wash-2);
+}
+
+.oc__jobcard-title {
+  font-weight: 500;
+}
+
+.oc__jobcard-meta {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.oc__jobcard svg {
+  flex: none;
+  color: var(--faint);
+}
+
+.hq__jobs {
+  padding-top: 8px;
+}
+
+.hq__job-back {
+  align-self: flex-start;
+  margin: 0 0 10px;
+}
+
+.hq__job-title {
+  margin: 0 0 2px;
+  color: var(--ink);
+  font-family: 'Archivo', ui-sans-serif, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.hq__job-meta {
+  margin: 0 0 2px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.hq__job-actions {
+  margin: 10px 0 2px;
+}
+
+.hq__job {
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.hq__job-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.hq__job-main:hover .hq__job-name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hq__job-name {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.hq__job-last {
+  max-width: 100%;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--faint);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hq__job-example {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--wash);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.hq__runs {
+  display: flex;
+  flex-direction: column;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hq__run {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  padding: 10px 6px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 10px;
+  background: none;
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 140ms ease-out;
+}
+
+.hq__run:hover {
+  background: var(--wash);
+}
+
+.hq__run-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hq__run-when {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.hq__run-line {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hq__chip {
+  margin-left: auto;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--wash);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.hq__chip--bad {
+  background: var(--wash-2);
+  color: var(--ink);
+}
+
+.hq__draft {
+  margin-top: 14px;
+}
+
+/* Headings inside an office paper use the chat ink, not the old pink. */
+.hq .rich h3 {
+  color: var(--ink);
+}
+
+.hq__draft-head {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.hq__draft-note {
+  color: var(--faint);
+  font-size: 11px;
 }

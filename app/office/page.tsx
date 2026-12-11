@@ -4,8 +4,9 @@ import { currentUser } from '@/lib/auth'
 import { db, ensureSchema, hasDb } from '@/lib/db'
 import { profileFromRow } from '@/lib/profile'
 import { ensureRoster } from '@/lib/roster'
+import { loadJobsWithRuns } from '@/lib/jobs-store'
 import { toolStatus } from '@/lib/web'
-import type { ConversationData, OfficeData } from '@/lib/types'
+import type { ConversationData, JobData, OfficeData } from '@/lib/types'
 import { Office } from './Office'
 
 export const dynamic = 'force-dynamic'
@@ -84,6 +85,8 @@ export default async function OfficePage() {
     from office_profiles where user_id = ${me.id} limit 1
   `
 
+  const jobRows = await loadJobsWithRuns(sql, me.id)
+
   const settingsRows = await sql`
     select decor from office_settings where user_id = ${me.id} limit 1
   `
@@ -141,6 +144,24 @@ export default async function OfficePage() {
       body: String(row.body),
       createdAt: new Date(String(row.created_at)).toISOString(),
     })),
+    jobs: jobRows.map(
+      (entry): JobData => ({
+        id: entry.job.id,
+        title: entry.job.title,
+        instruction: entry.job.instruction,
+        role: entry.job.role,
+        cadence: entry.job.cadence,
+        minute: entry.job.minute,
+        hour: entry.job.hour,
+        days: entry.job.days,
+        timezone: entry.job.timezone,
+        status: entry.job.status,
+        nextRunAt: entry.job.nextRunAt,
+        lastRunAt: entry.job.lastRunAt,
+        createdAt: entry.job.createdAt,
+        runs: entry.runs,
+      }),
+    ),
     decor,
   }
 

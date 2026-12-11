@@ -18,6 +18,7 @@ type Props = {
   failedIds: string[]
   error: string | null
   documents: Doc[]
+  jobCards?: Record<string, { id: string; title: string; when: string }[]>
   uploading: { name: string; pct: number } | null
   renderTrace?: (id: string) => ReactNode
   documentNode?: ReactNode
@@ -29,6 +30,7 @@ type Props = {
   onOpenOffice: () => void
   onOpenStudio: () => void
   onOpenSettings: () => void
+  onOpenJobs: () => void
   onOpenDoc: (id: string) => void
   onUpload: (file: File) => void
 }
@@ -59,6 +61,15 @@ function IconOffice() {
     <svg viewBox="0 0 24 24" width="18" height="18" {...S} aria-hidden="true">
       <path d="M4 20V7.5L12 3l8 4.5V20" />
       <path d="M4 20h16M9 20v-5h6v5" />
+    </svg>
+  )
+}
+
+function IconClock() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" {...S} aria-hidden="true">
+      <circle cx="12" cy="12" r="8" />
+      <path d="M12 8v4.5l3 1.8" />
     </svg>
   )
 }
@@ -177,6 +188,7 @@ export function OfficeChat({
   failedIds,
   error,
   documents,
+  jobCards,
   uploading,
   renderTrace,
   documentNode,
@@ -188,6 +200,7 @@ export function OfficeChat({
   onOpenOffice,
   onOpenStudio,
   onOpenSettings,
+  onOpenJobs,
   onOpenDoc,
   onUpload,
 }: Props) {
@@ -386,6 +399,9 @@ export function OfficeChat({
           <button type="button" className="oc__row" onClick={onOpenOffice}>
             <IconOffice /> Office
           </button>
+          <button type="button" className="oc__row" onClick={onOpenJobs}>
+            <IconClock /> Jobs
+          </button>
           <a className="oc__row" href="/network">
             <IconNetwork /> Ad network <span className="oc__beta">Beta</span>
           </a>
@@ -572,6 +588,17 @@ export function OfficeChat({
                             text={message.body}
                             onRetry={onRetry ? () => onRetry(group.items[0].body) : undefined}
                           />
+                          {jobCards?.[message.id]?.length ? (
+                            <div className="oc__jobcards">
+                              {jobCards[message.id].map((job) => (
+                                <button key={job.id} type="button" className="oc__jobcard" onClick={onOpenJobs}>
+                                  <span className="oc__jobcard-title">{job.title}</span>
+                                  <span className="oc__jobcard-meta">{job.when}</span>
+                                  <IconChevron />
+                                </button>
+                              ))}
+                            </div>
+                          ) : null}
                         </div>
                       ),
                     )}

@@ -8,6 +8,8 @@ import { nanobotChat, nanobotEnabled } from '@/lib/nanobot'
 import { buildPlaybook } from '@/lib/playbooks'
 import { profileComplete, profileFromRow, sanitiseProfile } from '@/lib/profile'
 import { toolStatus } from '@/lib/web'
+import { jobToolkit } from '@/lib/jobs-store'
+import type { CreatedJob } from '@/lib/jobs'
 import { pickName, ROLE_MAP } from '@/lib/roles'
 import { ensureRoster } from '@/lib/roster'
 import { buildEditBrief } from '@/lib/video'
@@ -52,6 +54,10 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 /** A link, a lookup or a live page: the turn needs the web tools, not memory. */
 const RESEARCH_RE =
   /(https?:\/\/\S+|\b(look up|search the web|google|browse|visit|open the (site|page|link)|check (their|the|our) (site|website|pricing|page)|competitor'?s? site|current pricing|latest pricing|what does .{1,40} charge)\b)/i
+
+/** A schedule ask needs the job tools, which the nanobot bridge does not have. */
+const JOBS_RE =
+  /\b(every (day|morning|week|weekday|hour|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|each (day|morning|week)|daily|hourly|weekly|schedule|scheduled|recurring|recurrence|at \d{1,2}(:\d{2})?\s?(am|pm)?\b|pause the|resume the|delete the|list (the |my )?jobs|my jobs|no jobs|jobs\b)/i
 
 export async function POST(request: Request) {
   let payload: Payload
@@ -250,6 +256,7 @@ export async function POST(request: Request) {
       let usedAi = false
       let aiMs: number | null = null
       let handoff: { name: string; role: string; title: string } | null = null
+      let made: CreatedJob[] = []
       const started = Date.now()
       const historyRows = await sql`
         select author, body from messages
@@ -279,13 +286,16 @@ export async function POST(request: Request) {
       // nanobot is up: the nanobot cannot see the live web from this bridge.
       const tools = toolStatus()
       const useToolRuntime = RESEARCH_RE.test(message) && (tools.search || tools.fetch || tools.browser)
+      // A schedule ask goes to the tool runtime: the nanobot bridge has no job tools.
+      const useJobRuntime = JOBS_RE.test(message)
+      const jobTools = String(agent.role) === 'cmo' ? jobToolkit(sql, me.id) : undefined
 
       // A stalled nanobot turn used to wait out its deadline and then start a
       // backup model, which is how one chat spent 109 s. The backup now starts
       // after 45 s in the background and is dropped if nanobot answers first.
       let hedge: { promise: Promise<AiReply | null>; cancel: () => void } | null = null
       let hedgeMs: number | null = null
-      if (String(agent.role) === 'cmo' && nanobotEnabled() && aiEnabled() && !useToolRuntime) {
+      if (String(agent.role) === 'cmo' && nanobotEnabled() && aiEnabled() && !useToolRuntime && !useJobRuntime) {
         const teamRows = await sql`select id, role, name from agents where user_id = ${me.id}`
         hedge = delayed(HEDGE_DELAY_MS, async () => {
           const startedAt = Date.now()
@@ -295,6 +305,7 @@ export async function POST(request: Request) {
             message,
             history,
             profile,
+            jobTools,
             team: teamRows.map((row) => ({
               id: String(row.id),
               role: String(row.role),
@@ -305,7 +316,7 @@ export async function POST(request: Request) {
           return answer
         })
       }
-      if (String(agent.role) === 'cmo' && nanobotEnabled() && !useToolRuntime) {
+      if (String(agent.role) === 'cmo' && nanobotEnabled() && !useToolRuntime && !useJobRuntime) {
         try {
           // Nanobot keeps its own session per chat, but a brand-new thread has
           // no idea which company it works for. Send a compact office brief,
@@ -376,6 +387,7 @@ export async function POST(request: Request) {
               message,
               history,
               profile,
+              jobTools,
               team: teamRows.map((row) => ({
                 id: String(row.id),
                 role: String(row.role),
@@ -389,6 +401,7 @@ export async function POST(request: Request) {
             usedAi = true
             modelLabel = useToolRuntime ? 'OpenRouter + web' : 'OpenRouter'
             body = ai.body
+            made = ai.createdJobs ?? []
 
             if (ai.delegation) {
               const { agentId: specialistId, agentName, role, title, body: docBody } = ai.delegation
@@ -519,7 +532,17 @@ export async function POST(request: Request) {
       }
       trail.push({ key: 'saved', label: 'Saved to the thread' })
 
-      return ok({ body, delegate, note, trail, usedAi, ms: Date.now() - started, conversationId })
+      return ok({
+        body,
+        delegate,
+        note,
+        trail,
+        usedAi,
+        ms: Date.now() - started,
+        conversationId,
+        created: made,
+        jobs: jobTools ? await jobTools.list() : [],
+      })
     }
 
     case 'video-brief': {
@@ -719,6 +742,35 @@ export async function POST(request: Request) {
       `
 
       return ok({ name, sprite })
+    }
+
+    case 'job-status': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      const jobId = String(payload.jobId ?? '')
+      const status = payload.status === 'paused' ? 'paused' : 'active'
+      if (!UUID_RE.test(jobId)) return bad('That job is not here.', 404)
+
+      const rows = await sql`
+        update jobs set status = ${status}
+        where id = ${jobId} and user_id = ${me.id}
+        returning id, status
+      `
+      if (!rows.length) return bad('That job is not here.', 404)
+      return ok({ status: String(rows[0].status) })
+    }
+
+    case 'job-delete': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      const jobId = String(payload.jobId ?? '')
+      if (!UUID_RE.test(jobId)) return bad('That job is not here.', 404)
+
+      const rows = await sql`delete from jobs where id = ${jobId} and user_id = ${me.id} returning id`
+      if (!rows.length) return bad('That job is not here.', 404)
+      return ok()
     }
 
     case 'decor': {

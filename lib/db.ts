@@ -132,6 +132,34 @@ const SCHEMA_STATEMENTS = [
     body text not null,
     created_at timestamptz not null default now()
   )`,
+  `create table if not exists jobs (
+    id uuid primary key default gen_random_uuid(),
+    user_id uuid not null references users(id) on delete cascade,
+    title text not null,
+    instruction text not null,
+    role text not null,
+    cadence text not null default 'daily',
+    minute integer not null default 0,
+    hour integer not null default 9,
+    days integer[],
+    timezone text not null default 'UTC',
+    status text not null default 'active',
+    next_run_at timestamptz not null,
+    last_run_at timestamptz,
+    created_at timestamptz not null default now()
+  )`,
+  `create index if not exists jobs_due_idx on jobs (status, next_run_at)`,
+  `create index if not exists jobs_user_idx on jobs (user_id, created_at desc)`,
+  `create table if not exists job_runs (
+    id uuid primary key default gen_random_uuid(),
+    job_id uuid not null references jobs(id) on delete cascade,
+    started_at timestamptz not null default now(),
+    ended_at timestamptz,
+    status text not null default 'running',
+    output text,
+    error text
+  )`,
+  `create index if not exists job_runs_job_idx on job_runs (job_id, started_at desc)`,
 ]
 
 export function db(): Sql {

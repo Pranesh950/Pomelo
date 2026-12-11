@@ -14,10 +14,13 @@ import { Thinking } from '@/components/Thinking'
 import { DECOR_SETS } from '@/lib/decor'
 import { MAX_CLIP_BYTES, CHUNK_BYTES, aspectLabel, formatBytes, formatSeconds } from '@/lib/media'
 import { ROLE_MAP } from '@/lib/roles'
+import { cadenceWords, plainTime, zonedWords } from '@/lib/jobs'
 import type {
   AgentData,
   ConversationData,
   DocData,
+  JobData,
+  JobRunData,
   MediaData,
   MessageData,
   OfficeData,
@@ -29,7 +32,9 @@ type WorkMode = 'brief' | 'research'
 
 /** Mirrors the server rule: a link or a lookup gets the web tools. */
 const RESEARCH_RE = /(https?:\/\/\S+|\b(look up|search the web|google|browse|visit|open the (site|page|link)|check (their|the|our) (site|website|pricing|page))\b)/i
-type Panel = 'studio' | 'team' | 'settings' | null
+type Panel = 'studio' | 'team' | 'settings' | 'jobs' | null
+/** A job line under a reply, in the shape the chat card needs. */
+type JobCard = { id: string; title: string; when: string }
 type View = 'office' | 'chat'
 type Handoff = { agentId: string; role: string; message: string; doc?: DocData }
 type TrailStep = { key: string; label: string; detail?: string }
@@ -94,6 +99,20 @@ async function call(payload: Record<string, unknown>, signal?: AbortSignal): Pro
   }
 }
 
+/** One line about a run: a draft, a failure, or work in progress. */
+function runLine(run: JobRunData): string {
+  if (run.status === 'failed') return `Failed: ${(run.error ?? 'unknown error').slice(0, 100)}`
+  if (run.status === 'running') return 'Running now.'
+  const text = (run.output ?? '')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/^#+\s*/gm, '')
+    .replace(/[*_`>]/g, '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+  return `Draft: ${(text[0] ?? 'empty draft').slice(0, 100)}`
+}
+
 function Dot({ agent, working }: { agent: AgentData; working: boolean }) {
   const tone = agent.paused ? 'wait' : working ? 'busy' : 'idle'
   return <span className={`hq__dot hq__dot--${tone}`} aria-hidden="true" />
@@ -141,6 +160,10 @@ export function Office({ data }: { data: OfficeData }) {
   const [agents, setAgents] = useState<AgentData[]>(data.agents)
   const [messages, setMessages] = useState<MessageData[]>(data.messages)
   const [documents, setDocuments] = useState<DocData[]>(data.documents)
+  const [jobs, setJobs] = useState<JobData[]>(data.jobs)
+  const [openJob, setOpenJob] = useState<string | null>(null)
+  const [openRun, setOpenRun] = useState<string | null>(null)
+  const [jobCards, setJobCards] = useState<Record<string, JobCard[]>>({})
   const [decor, setDecor] = useState<string[]>(data.decor)
   const [clips, setClips] = useState<MediaData[]>(data.media)
   const [conversations, setConversations] = useState<ConversationData[]>(data.conversations)
@@ -397,6 +420,17 @@ export function Office({ data }: { data: OfficeData }) {
           note: typeof result.note === 'string' ? result.note : null,
         },
       }))
+      const created = Array.isArray(result.created) ? (result.created as JobCard[]) : []
+      if (created.length) {
+        setJobCards((prev) => ({ ...prev, [replyId]: created }))
+      }
+    }
+
+    if (Array.isArray(result.jobs)) {
+      const list = result.jobs as (Omit<JobData, 'runs'> & { runs?: JobRunData[] })[]
+      setJobs((prev) =>
+        list.map((job) => ({ ...job, runs: job.runs ?? prev.find((item) => item.id === job.id)?.runs ?? [] })),
+      )
     }
 
     const handoff = result.delegate as Handoff | null | undefined
@@ -531,6 +565,46 @@ export function Office({ data }: { data: OfficeData }) {
       setDecor(previous)
       setError(result.error ?? 'That set did not stick.')
     }
+  }
+
+  async function setJobStatus(job: JobData, status: 'active' | 'paused') {
+    if (busy) return
+    setBusy(`job-${job.id}`)
+    setError('')
+
+    const result = await call({ type: 'job-status', jobId: job.id, status })
+    setBusy(null)
+
+    if (!result.ok) {
+      setError(result.error ?? 'That job did not change.')
+      return
+    }
+    setJobs((prev) => prev.map((item) => (item.id === job.id ? { ...item, status } : item)))
+  }
+
+  async function deleteJob(job: JobData) {
+    if (busy) return
+    setBusy(`job-delete-${job.id}`)
+    setError('')
+
+    const result = await call({ type: 'job-delete', jobId: job.id })
+    setBusy(null)
+
+    if (!result.ok) {
+      setError(result.error ?? 'That job was not deleted.')
+      return
+    }
+    setJobs((prev) => prev.filter((item) => item.id !== job.id))
+    setOpenJob(null)
+    setOpenRun(null)
+  }
+
+  function openJobs() {
+    setView('chat')
+    setProfileId(null)
+    setPanel('jobs')
+    setOpenRun(null)
+    setOpenJob(null)
   }
 
   async function uploadClip(file: File) {
@@ -670,14 +744,25 @@ export function Office({ data }: { data: OfficeData }) {
   }
 
   const title =
-    panel === 'studio'
-      ? 'The studio'
-      : panel === 'team'
-        ? `${agents.length} on the floor`
-        : 'Customise the office'
+    panel === 'jobs'
+      ? 'Jobs'
+      : panel === 'studio'
+        ? 'The studio'
+        : panel === 'team'
+          ? `${agents.length} on the floor`
+          : 'Customise the office'
 
   const eyebrow =
-    panel === 'studio' ? 'Clips & cuts' : panel === 'team' ? 'The roster' : 'Office settings'
+    panel === 'jobs'
+      ? 'Scheduled work'
+      : panel === 'studio'
+        ? 'Clips & cuts'
+        : panel === 'team'
+          ? 'The roster'
+          : 'Office settings'
+
+  const openJobRow = openJob ? jobs.find((job) => job.id === openJob) ?? null : null
+  const openRunRow = openJobRow && openRun ? openJobRow.runs.find((run) => run.id === openRun) ?? null : null
 
   const editor = agents.find((agent) => agent.role === 'video') ?? null
 
@@ -821,6 +906,8 @@ export function Office({ data }: { data: OfficeData }) {
             setPreview(id)
             setView('chat')
           }}
+          onOpenJobs={openJobs}
+          jobCards={jobCards}
           onUpload={(file) => void uploadClip(file)}
         />
       )}
@@ -1032,6 +1119,136 @@ export function Office({ data }: { data: OfficeData }) {
                     <Rich text={studioDoc.body} />
                   </div>
                 </article>
+              )}
+            </div>
+          )}
+
+          {panel === 'jobs' && (
+            <div className="hq__panel-body hq__jobs">
+              {openJobRow ? (
+                <>
+                  <button
+                    className="hq__mini hq__mini--ghost hq__job-back"
+                    onClick={() => {
+                      setOpenJob(null)
+                      setOpenRun(null)
+                    }}
+                  >
+                    Back to jobs
+                  </button>
+
+                  <h3 className="hq__job-title">{openJobRow.title}</h3>
+                  <p className="hq__job-meta">
+                    {ROLE_MAP[openJobRow.role]?.title ?? openJobRow.role} · {cadenceWords(openJobRow)} ·{' '}
+                    {openJobRow.timezone}
+                  </p>
+                  <p className="hq__job-meta">
+                    {openJobRow.status === 'paused' ? 'Paused' : `Next ${zonedWords(openJobRow.nextRunAt, openJobRow.timezone)}`}
+                    {openJobRow.lastRunAt ? ` · Last ${zonedWords(openJobRow.lastRunAt, openJobRow.timezone)}` : ''}
+                  </p>
+                  <div className="hq__card-actions hq__job-actions">
+                    <button
+                      className="hq__mini"
+                      onClick={() => void setJobStatus(openJobRow, openJobRow.status === 'active' ? 'paused' : 'active')}
+                      disabled={busy === `job-${openJobRow.id}`}
+                    >
+                      {openJobRow.status === 'active' ? 'Pause' : 'Resume'}
+                    </button>
+                    <button
+                      className="hq__mini hq__mini--ghost"
+                      onClick={() => void deleteJob(openJobRow)}
+                      disabled={busy === `job-delete-${openJobRow.id}`}
+                    >
+                      Delete
+                    </button>
+                  </div>
+
+                  {openRunRow ? (
+                    <article className="hq__paper hq__paper--chat hq__draft">
+                      <div className="hq__paper-head">
+                        <div className="hq__draft-head">
+                          <b>{openJobRow.title}</b>
+                          <small className="hq__draft-note">Draft · nothing was published</small>
+                        </div>
+                        <button className="hq__close" onClick={() => setOpenRun(null)} aria-label="Close draft">
+                          ×
+                        </button>
+                      </div>
+                      <div className="hq__paper-body">
+                        {openRunRow.status === 'failed' ? (
+                          <p className="hq__error">{openRunRow.error ?? 'That run failed.'}</p>
+                        ) : openRunRow.output ? (
+                          <Rich text={openRunRow.output} />
+                        ) : (
+                          <p className="hq__muted">This run is still going.</p>
+                        )}
+                      </div>
+                    </article>
+                  ) : (
+                    <>
+                      <p className="hq__label">Runs</p>
+                      {openJobRow.runs.length === 0 ? (
+                        <p className="hq__muted">No runs yet. The first run writes a draft here.</p>
+                      ) : (
+                        <ul className="hq__runs">
+                          {openJobRow.runs.map((run) => (
+                            <li key={run.id}>
+                              <button className="hq__run" onClick={() => setOpenRun(run.id)}>
+                                <span className="hq__run-row">
+                                  <span className="hq__run-when">{zonedWords(run.startedAt, openJobRow.timezone)}</span>
+                                  <span className={run.status === 'failed' ? 'hq__chip hq__chip--bad' : 'hq__chip'}>
+                                    {run.status === 'failed' ? 'Failed' : run.status === 'running' ? 'Running' : 'Draft'}
+                                  </span>
+                                </span>
+                                <span className="hq__run-line">{runLine(run)}</span>
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </>
+                  )}
+                </>
+              ) : jobs.length === 0 ? (
+                <>
+                  <p className="hq__muted">No jobs yet.</p>
+                  <p className="hq__job-example">
+                    Try “post three Substack notes every day at 9, 13 and 17”.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="hq__label">Scheduled</p>
+                  <div className="hq__cards">
+                    {jobs.map((job) => (
+                      <article key={job.id} className="hq__card hq__job">
+                        <button
+                          className="hq__job-main"
+                          onClick={() => {
+                            setOpenJob(job.id)
+                            setOpenRun(null)
+                          }}
+                        >
+                          <span className="hq__job-name">{job.title}</span>
+                          <span className="hq__job-meta">
+                            {ROLE_MAP[job.role]?.title ?? job.role} · {cadenceWords(job)}
+                          </span>
+                          <span className="hq__job-meta">
+                            {job.status === 'paused' ? 'Paused' : `Next ${zonedWords(job.nextRunAt, job.timezone)}`}
+                          </span>
+                          <span className="hq__job-last">{job.runs[0] ? runLine(job.runs[0]) : 'No runs yet.'}</span>
+                        </button>
+                        <button
+                          className="hq__mini hq__mini--ghost"
+                          onClick={() => void setJobStatus(job, job.status === 'active' ? 'paused' : 'active')}
+                          disabled={busy === `job-${job.id}`}
+                        >
+                          {job.status === 'active' ? 'Pause' : 'Resume'}
+                        </button>
+                      </article>
+                    ))}
+                  </div>
+                </>
               )}
             </div>
           )}

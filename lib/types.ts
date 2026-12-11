@@ -34,6 +34,33 @@ export type MediaData = {
   createdAt: string
 }
 
+export type JobRunData = {
+  id: string
+  jobId: string
+  startedAt: string
+  endedAt: string | null
+  status: 'running' | 'done' | 'failed'
+  output: string | null
+  error: string | null
+}
+
+export type JobData = {
+  id: string
+  title: string
+  instruction: string
+  role: string
+  cadence: string
+  minute: number
+  hour: number
+  days: number[] | null
+  timezone: string
+  status: 'active' | 'paused'
+  nextRunAt: string
+  lastRunAt: string | null
+  createdAt: string
+  runs: JobRunData[]
+}
+
 export type DocData = {
   id: string
   agentId: string | null
@@ -65,5 +92,6 @@ export type OfficeData = {
   conversations: ConversationData[]
   media: MediaData[]
   documents: DocData[]
+  jobs: JobData[]
   decor: string[]
 }
