@@ -2678,6 +2678,14 @@
   color: var(--faint);
 }
 
+.hq__cal-cell--out .hq__cal-sq {
+  opacity: 0.45;
+}
+
+.hq__cal-cell--out .hq__cal-item:hover .hq__cal-title {
+  text-decoration-color: var(--faint);
+}
+
 .hq__cal-list {
   display: flex;
   flex-direction: column;

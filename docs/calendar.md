@@ -48,6 +48,11 @@ left out. The day comes from the UTC date, so a planned slot has one home.
 `calendarByDay` groups those drafts by `YYYY-MM-DD`, and each day is in time
 order.
 
+`draftsByDay` groups every loaded draft, month or not, and the grid uses it.
+So a draft on a leading or trailing day is drawn, in the same layout, in the
+muted ink of those dates. Those cells are not clickable as days, but an item in
+one still opens its draft. The month counts read only `calendarByDay`.
+
 ## The item
 
 One line of 12 px text per draft:
@@ -131,9 +136,8 @@ of a scroll of numbers.
 
 ## Limits
 
-- The month loads the grid, but the cells for the days before and after the
-  month draw nothing: only drafts inside the month get a row. Those edge drafts
-  are loaded, so the day panel and a move still see them.
+- The muted days before and after the month draw their drafts, but are not
+  clickable as days, so their day panel cannot open.
 - A month with more than 80 drafts shows its first 80, with the line that says
   so. There is no paging.
 - The move covers a whole day: picking a date in the day panel moves every

@@ -22,6 +22,7 @@ import {
   calendarDrafts,
   calendarLine,
   canMove,
+  draftsByDay,
   itemChannel,
   monthCounts,
   monthGrid,
@@ -1336,6 +1337,8 @@ export function Office({ data }: { data: OfficeData }) {
   const calendarItems = calendarDrafts(calendarRows as unknown as CalendarDraft[], calendarMonth, null)
   const calendarCounts = monthCounts(calendarItems)
   const calendarGroups = calendarByDay(calendarRows as unknown as CalendarDraft[], calendarMonth, null)
+  // The grid also draws the days outside the month, so it groups every row.
+  const calendarGridGroups = draftsByDay(calendarRows as unknown as CalendarDraft[], null)
   const calendarDays = monthGrid(calendarMonth)
   const calendarToday = new Date().toISOString().slice(0, 10)
   const calendarDayItems = calendarDayKey ? calendarGroups[calendarDayKey] ?? [] : []
@@ -2250,7 +2253,7 @@ export function Office({ data }: { data: OfficeData }) {
                   </div>
                   <div className="hq__cal-grid">
                     {calendarDays.map((day) => {
-                      const items = calendarGroups[day.key] ?? []
+                      const items = calendarGridGroups[day.key] ?? []
                       const cell = (
                         <>
                           <span className="hq__cal-day">

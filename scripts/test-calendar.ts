@@ -14,6 +14,7 @@ import assert from 'node:assert/strict'
 import {
   canMove,
   calendarByDay,
+  draftsByDay,
   calendarDrafts,
   calendarLine,
   draftState,
@@ -178,6 +179,19 @@ async function main() {
       'the grid range reaches the leading Monday',
     )
     assert.ok(!dec.includes('draft-before'), 'November\'s draft is outside December\'s grid')
+
+    const grid = draftsByDay(all, null)
+    assert.deepEqual(
+      grid['2026-11-30'].map((item) => item.id),
+      ['draft-edge'],
+      'the leading Monday\'s draft is grouped for the grid',
+    )
+    assert.ok(grid['2027-01-20'], 'the far day is grouped too')
+    assert.equal(
+      calendarDrafts(all, '2026-12', null).length,
+      dec.length,
+      'the month counts stay inside the month',
+    )
     console.log('ok 7: a month loads its own grid, not the newest drafts')
   }
 

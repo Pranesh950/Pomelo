@@ -177,6 +177,34 @@ export function calendarByDay(
   return byDay
 }
 
+/**
+ * Every loaded draft, grouped by day, including the days outside the month.
+ * The grid draws those cells muted, so nothing loaded stays invisible.
+ */
+export function draftsByDay(
+  drafts: CalendarDraft[],
+  brandId: string | null,
+): Record<string, CalendarItem[]> {
+  const byDay: Record<string, CalendarItem[]> = {}
+  for (const draft of drafts) {
+    if (brandId && draft.brandId !== undefined && draft.brandId !== brandId) continue
+    const day = dayKeyOf(draft)
+    const date = plannedDate(draft)
+    if (!day || !date) continue
+    const item: CalendarItem = {
+      ...draft,
+      state: draftState(draft),
+      minutes: date.getUTCHours() * 60 + date.getUTCMinutes(),
+    }
+    if (!byDay[day]) byDay[day] = []
+    byDay[day].push(item)
+  }
+  for (const day of Object.keys(byDay)) {
+    byDay[day].sort((a, b) => a.minutes - b.minutes || a.title.localeCompare(b.title))
+  }
+  return byDay
+}
+
 /** Approved counts every approved draft; sent counts what went out. */
 export function monthCounts(items: CalendarItem[]): MonthCounts {
   return {
