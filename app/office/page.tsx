@@ -1,10 +1,12 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
+import { after } from 'next/server'
 import { currentUser } from '@/lib/auth'
 import { db, ensureSchema, hasDb } from '@/lib/db'
 import { profileFromRow } from '@/lib/profile'
 import { ensureRoster } from '@/lib/roster'
 import { loadJobsWithRuns } from '@/lib/jobs-store'
+import { tickOnUse } from '@/lib/tick'
 import { toolStatus } from '@/lib/web'
 import type { ConversationData, JobData, OfficeData } from '@/lib/types'
 import { Office } from './Office'
@@ -40,6 +42,8 @@ export default async function OfficePage() {
   await ensureSchema()
   // Every desk is staffed: fill any gap before the floor is drawn.
   await ensureRoster(sql, me.id)
+  // A visit catches up due jobs after the response is sent. Throttled, never blocking.
+  after(() => tickOnUse())
 
   const agentRows = await sql`
     select id, role, name, approved, paused, sprite from agents

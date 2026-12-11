@@ -34,6 +34,9 @@ export type JobRunRecord = {
   status: RunStatus
   output: string | null
   error: string | null
+  /** The slot this run was planned for, when the row has one. */
+  plannedAt: string | null
+  late: boolean
 }
 
 /** A job the CMO just made, in the shape the chat card and the reply need. */
@@ -253,11 +256,18 @@ export function nextRunAt(job: Pick<JobRecord, 'cadence' | 'minute' | 'hour' | '
 
 /* ------------------------------ tick loop ------------------------------ */
 
+/** A slot started later than this is marked as a late run. */
+export const LATE_GRACE_MS = 10 * 60_000
+
+export type JobRunStart = { jobId: string; at: Date; plannedAt: Date; late: boolean }
+
+export type RunContext = { plannedAt: Date; late: boolean }
+
 export type JobStore = {
   dueJobs(now: Date, limit: number): Promise<JobRecord[]>
   /** Compare-and-swap on next_run_at. False means another tick owns this job. */
   claim(job: JobRecord, next: Date, now: Date): Promise<boolean>
-  startRun(jobId: string, at: Date): Promise<string>
+  startRun(start: JobRunStart): Promise<string>
   finishRun(
     runId: string,
     patch: { status: 'done' | 'failed'; output?: string | null; error?: string | null; endedAt: Date },
@@ -265,7 +275,7 @@ export type JobStore = {
   touchJob(jobId: string, at: Date): Promise<void>
 }
 
-export type TickResult = { ran: number; failed: number; skipped: number }
+export type TickResult = { due: number; ran: number; failed: number; skipped: number; late: number }
 
 /**
  * Run every due job once. A job is claimed before its run starts, so two ticks
@@ -275,15 +285,20 @@ export async function runDueJobs(options: {
   store: JobStore
   now: Date
   limit: number
-  run: (job: JobRecord) => Promise<{ output: string }>
+  run: (job: JobRecord, context: RunContext) => Promise<{ output: string }>
 }): Promise<TickResult> {
   const { store, now, limit, run } = options
   const due = await store.dueJobs(now, Math.max(1, limit))
   let ran = 0
   let failed = 0
   let skipped = 0
+  let late = 0
 
   for (const job of due) {
+    // The slot the job was planned for. A tick that arrives after it runs the
+    // job once and records the planned time; missed slots are never replayed.
+    const plannedAt = new Date(job.nextRunAt)
+    const isLate = now.getTime() - plannedAt.getTime() > LATE_GRACE_MS
     const next = nextRunAt(job, now)
     const claimed = await store.claim(job, next, now)
     if (!claimed) {
@@ -291,9 +306,9 @@ export async function runDueJobs(options: {
       continue
     }
 
-    const runId = await store.startRun(job.id, now)
+    const runId = await store.startRun({ jobId: job.id, at: now, plannedAt, late: isLate })
     try {
-      const result = await run(job)
+      const result = await run(job, { plannedAt, late: isLate })
       await store.finishRun(runId, { status: 'done', output: result.output, error: null, endedAt: new Date() })
       ran += 1
     } catch (error) {
@@ -301,8 +316,9 @@ export async function runDueJobs(options: {
       await store.finishRun(runId, { status: 'failed', output: null, error: message, endedAt: new Date() })
       failed += 1
     }
+    if (isLate) late += 1
     await store.touchJob(job.id, new Date())
   }
 
-  return { ran, failed, skipped }
+  return { due: due.length, ran, failed, skipped, late }
 }

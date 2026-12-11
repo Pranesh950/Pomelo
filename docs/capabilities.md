@@ -33,7 +33,7 @@ Status words: **real** (it runs), **stub** (it looks done but does nothing), **m
 
 ## 3. Scheduling
 
-**Real, as of 2026-12-11.** The `jobs` and `job_runs` tables are in `SCHEMA_STATEMENTS` (`lib/db.ts`). The CMO creates rows with `create_job`, one per time (`lib/ai.ts`, `lib/jobs-store.ts`), and `app/api/cron/tick/route.ts` runs due jobs through `aiDocument`. Vercel calls the route on a schedule (`vercel.json`); a `CRON_SECRET` header is required.
+**Real, as of 2026-12-11.** The `jobs` and `job_runs` tables are in `SCHEMA_STATEMENTS` (`lib/db.ts`). The CMO creates rows with `create_job`, one per time (`lib/ai.ts`, `lib/jobs-store.ts`), and `app/api/cron/tick/route.ts` runs due jobs through `aiDocument`. Three triggers call it: GitHub Actions every 5 minutes (`.github/workflows/tick.yml`), a visit to the office (`tickOnUse`, `lib/tick.ts`), and the daily Vercel cron as a backstop. A `CRON_SECRET` header is required. See `docs/jobs.md`.
 
 A tick claims a job with one `UPDATE` before it runs, so two overlapping ticks cannot fire it twice (`runDueJobs`, `lib/jobs.ts`). Each tick runs at most 5 jobs, inside one request. There is still no separate worker process and no queue.
 

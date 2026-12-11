@@ -1,14 +1,14 @@
 /**
- * Proves the scheduler: a due job runs exactly once, writes a run row, and
- * gets its next run. Runs against an in-memory store, so no database is needed.
+ * Proves the scheduler: a due job runs exactly once, writes a run row with the
+ * planned time, and gets its next run. A late job runs once and says it ran
+ * late; it does not replay the missed slots. Runs against an in-memory store,
+ * so no database is needed.
  *
- *   node scripts/test-jobs.ts
+ *   npm run test:jobs
  */
 
 import assert from 'node:assert/strict'
 import { nextRunAt, runDueJobs, type JobRecord, type JobRunRecord, type JobStore } from '../lib/jobs.ts'
-
-type Run = JobRunRecord
 
 const JOB: JobRecord = {
   id: 'job-1',
@@ -29,7 +29,7 @@ const JOB: JobRecord = {
 
 function memoryStore(initial: JobRecord) {
   let current: JobRecord = { ...initial }
-  const runs: Run[] = []
+  const runs: JobRunRecord[] = []
   let seq = 0
 
   const store: JobStore = {
@@ -42,7 +42,7 @@ function memoryStore(initial: JobRecord) {
       current = { ...current, nextRunAt: next.toISOString() }
       return true
     },
-    async startRun(jobId, at) {
+    async startRun({ jobId, at, plannedAt, late }) {
       seq += 1
       const id = `run-${seq}`
       runs.push({
@@ -53,6 +53,8 @@ function memoryStore(initial: JobRecord) {
         status: 'running',
         output: null,
         error: null,
+        plannedAt: plannedAt.toISOString(),
+        late,
       })
       return id
     },
@@ -73,19 +75,29 @@ function memoryStore(initial: JobRecord) {
 }
 
 /** A reader that hands out the same stale snapshot to every tick, to test the claim. */
-function staleStore(initial: JobRecord, runs: Run[], live: { nextRunAt: string; lastRunAt: string | null }) {
+function staleStore(initial: JobRecord, runs: JobRunRecord[], live: { nextRunAt: string; lastRunAt: string | null }) {
   const store: JobStore = {
     async dueJobs() {
       return [{ ...initial }]
     },
-    async claim(job, next, now) {
+    async claim(_job, next, now) {
       if (new Date(live.nextRunAt).getTime() > now.getTime()) return false
       live.nextRunAt = next.toISOString()
       return true
     },
-    async startRun(jobId, at) {
+    async startRun({ jobId, at, plannedAt, late }) {
       const id = `stale-${runs.length + 1}`
-      runs.push({ id, jobId, startedAt: at.toISOString(), endedAt: null, status: 'running', output: null, error: null })
+      runs.push({
+        id,
+        jobId,
+        startedAt: at.toISOString(),
+        endedAt: null,
+        status: 'running',
+        output: null,
+        error: null,
+        plannedAt: plannedAt.toISOString(),
+        late,
+      })
       return id
     },
     async finishRun(runId, patch) {
@@ -118,17 +130,19 @@ async function main() {
         return { output: '# Draft\n\nA short note about the trial.' }
       },
     })
-    assert.deepEqual(first, { ran: 1, failed: 0, skipped: 0 }, 'the first tick runs one job')
+    assert.deepEqual(first, { due: 1, ran: 1, failed: 0, skipped: 0, late: 0 }, 'the first tick runs one job')
     assert.equal(calls, 1, 'the agent runs once')
     assert.equal(runs.length, 1, 'one run row is written')
     assert.equal(runs[0].status, 'done', 'the run row is done')
     assert.match(runs[0].output ?? '', /^# Draft/, 'the run row keeps the draft')
     assert.ok(runs[0].endedAt, 'the run row has an end time')
+    assert.equal(runs[0].plannedAt, '2026-12-11T09:00:00.000Z', 'the run row keeps the planned slot')
+    assert.equal(runs[0].late, false, 'five minutes after the slot is not late')
     assert.equal(job().nextRunAt, '2026-12-12T09:00:00.000Z', 'the next run is tomorrow at 9')
     assert.ok(job().lastRunAt, 'the last run is recorded')
 
     const second = await runDueJobs({ store, now, limit: 5, run: async () => ({ output: 'again' }) })
-    assert.deepEqual(second, { ran: 0, failed: 0, skipped: 0 }, 'the second tick at the same minute runs nothing')
+    assert.deepEqual(second, { due: 0, ran: 0, failed: 0, skipped: 0, late: 0 }, 'the second tick at the same minute has nothing due')
     assert.equal(runs.length, 1, 'no second run row')
     assert.equal(calls, 1, 'the agent did not run again')
     console.log('ok 1: a due job runs once, writes a run and moves its next run')
@@ -136,7 +150,7 @@ async function main() {
 
   // 2. Two overlapping ticks claim the same job once.
   {
-    const runs: Run[] = []
+    const runs: JobRunRecord[] = []
     const live = { nextRunAt: JOB.nextRunAt, lastRunAt: null as string | null }
     const store = staleStore(JOB, runs, live)
     let calls = 0
@@ -151,6 +165,7 @@ async function main() {
         },
       })
     const [a, b] = await Promise.all([work(), work()])
+    assert.equal(a.due + b.due, 2, 'both ticks saw the job as due')
     assert.equal(a.ran + b.ran, 1, 'only one tick runs the job')
     assert.equal(a.skipped + b.skipped, 1, 'the other tick skips it')
     assert.equal(calls, 1, 'the agent ran once')
@@ -169,14 +184,41 @@ async function main() {
         throw new Error('The model did not answer.')
       },
     })
-    assert.deepEqual(result, { ran: 0, failed: 1, skipped: 0 }, 'the failure is counted')
+    assert.deepEqual(result, { due: 1, ran: 0, failed: 1, skipped: 0, late: 0 }, 'the failure is counted')
     assert.equal(runs[0].status, 'failed', 'the run row says failed')
     assert.equal(runs[0].error, 'The model did not answer.', 'the error is kept')
     assert.equal(job().nextRunAt, '2026-12-12T09:00:00.000Z', 'the next run still moves')
     console.log('ok 3: a failed run keeps its error and moves on')
   }
 
-  // 4. Time maths: zones, weekly days and missed slots.
+  // 4. A late job runs once, says it ran late, and does not replay the slot.
+  {
+    const { store, runs, job } = memoryStore(JOB)
+    const lateNow = new Date('2026-12-11T14:30:00.000Z')
+    let calls = 0
+    const first = await runDueJobs({
+      store,
+      now: lateNow,
+      limit: 5,
+      run: async () => {
+        calls += 1
+        return { output: '# Draft\n\nA note written late.' }
+      },
+    })
+    assert.deepEqual(first, { due: 1, ran: 1, failed: 0, skipped: 0, late: 1 }, 'the late run is counted once')
+    assert.equal(calls, 1, 'the agent ran once, not once per missed slot')
+    assert.equal(runs.length, 1, 'one run row for one missed slot')
+    assert.equal(runs[0].late, true, 'the run row says it ran late')
+    assert.equal(runs[0].plannedAt, '2026-12-11T09:00:00.000Z', 'the run row keeps the planned time')
+    assert.equal(job().nextRunAt, '2026-12-12T09:00:00.000Z', 'the next run is the next real slot')
+
+    const again = await runDueJobs({ store, now: new Date(lateNow.getTime() + 60_000), limit: 5, run: async () => ({ output: 'again' }) })
+    assert.deepEqual(again, { due: 0, ran: 0, failed: 0, skipped: 0, late: 0 }, 'a second late tick does nothing')
+    assert.equal(calls, 1, 'no second late run')
+    console.log('ok 4: a late job runs once and records the planned time')
+  }
+
+  // 5. Time maths: zones, weekly days and missed slots.
   {
     const daily = { cadence: 'daily', minute: 0, hour: 9, days: null, timezone: 'UTC' }
     assert.equal(nextRunAt(daily, now).toISOString(), '2026-12-12T09:00:00.000Z', 'a missed 9am slot is skipped')
@@ -192,10 +234,10 @@ async function main() {
     // 2026-12-11 is a Friday; the next weekday slot is Friday 10:30, then Monday.
     assert.equal(nextRunAt(weekdays, new Date('2026-12-11T09:00:00.000Z')).toISOString(), '2026-12-11T10:30:00.000Z', 'the same Friday can still run')
     assert.equal(nextRunAt(weekdays, new Date('2026-12-11T11:00:00.000Z')).toISOString(), '2026-12-14T10:30:00.000Z', 'after Friday it waits for Monday')
-    console.log('ok 4: time maths holds for zones and weekdays')
+    console.log('ok 5: time maths holds for zones and weekdays')
   }
 
-  console.log('PASS: 4 checks')
+  console.log('PASS: 5 checks')
 }
 
 main().catch((error) => {

@@ -157,8 +157,12 @@ const SCHEMA_STATEMENTS = [
     ended_at timestamptz,
     status text not null default 'running',
     output text,
-    error text
+    error text,
+    planned_at timestamptz,
+    late boolean not null default false
   )`,
+  `alter table job_runs add column if not exists planned_at timestamptz`,
+  `alter table job_runs add column if not exists late boolean not null default false`,
   `create index if not exists job_runs_job_idx on job_runs (job_id, started_at desc)`,
 ]
 

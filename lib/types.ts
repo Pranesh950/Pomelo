@@ -42,6 +42,8 @@ export type JobRunData = {
   status: 'running' | 'done' | 'failed'
   output: string | null
   error: string | null
+  plannedAt: string | null
+  late: boolean
 }
 
 export type JobData = {

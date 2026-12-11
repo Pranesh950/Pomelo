@@ -101,8 +101,9 @@ async function call(payload: Record<string, unknown>, signal?: AbortSignal): Pro
 
 /** One line about a run: a draft, a failure, or work in progress. */
 function runLine(run: JobRunData): string {
-  if (run.status === 'failed') return `Failed: ${(run.error ?? 'unknown error').slice(0, 100)}`
-  if (run.status === 'running') return 'Running now.'
+  const late = run.late ? 'Late · ' : ''
+  if (run.status === 'failed') return `${late}Failed: ${(run.error ?? 'unknown error').slice(0, 100)}`
+  if (run.status === 'running') return `${late}Running now.`
   const text = (run.output ?? '')
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/^#+\s*/gm, '')
@@ -110,7 +111,7 @@ function runLine(run: JobRunData): string {
     .split('\n')
     .map((line) => line.trim())
     .filter(Boolean)
-  return `Draft: ${(text[0] ?? 'empty draft').slice(0, 100)}`
+  return `${late}Draft: ${(text[0] ?? 'empty draft').slice(0, 100)}`
 }
 
 function Dot({ agent, working }: { agent: AgentData; working: boolean }) {
@@ -1169,6 +1170,11 @@ export function Office({ data }: { data: OfficeData }) {
                         <div className="hq__draft-head">
                           <b>{openJobRow.title}</b>
                           <small className="hq__draft-note">Draft · nothing was published</small>
+                          {openRunRow.late && openRunRow.plannedAt ? (
+                            <small className="hq__draft-note">
+                              Ran late. Planned for {zonedWords(openRunRow.plannedAt, openJobRow.timezone)}.
+                            </small>
+                          ) : null}
                         </div>
                         <button className="hq__close" onClick={() => setOpenRun(null)} aria-label="Close draft">
                           ×
@@ -1195,7 +1201,12 @@ export function Office({ data }: { data: OfficeData }) {
                             <li key={run.id}>
                               <button className="hq__run" onClick={() => setOpenRun(run.id)}>
                                 <span className="hq__run-row">
-                                  <span className="hq__run-when">{zonedWords(run.startedAt, openJobRow.timezone)}</span>
+                                  <span className="hq__run-when">
+                                    {zonedWords(run.startedAt, openJobRow.timezone)}
+                                    {run.late && run.plannedAt
+                                      ? ` · ran late · planned ${zonedWords(run.plannedAt, openJobRow.timezone)}`
+                                      : ''}
+                                  </span>
                                   <span className={run.status === 'failed' ? 'hq__chip hq__chip--bad' : 'hq__chip'}>
                                     {run.status === 'failed' ? 'Failed' : run.status === 'running' ? 'Running' : 'Draft'}
                                   </span>

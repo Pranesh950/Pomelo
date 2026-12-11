@@ -61,6 +61,8 @@ export function runFromRow(row: Row): JobRunRecord {
     status: String(row.status) === 'done' || String(row.status) === 'failed' ? (String(row.status) as 'done' | 'failed') : 'running',
     output: row.output === null || row.output === undefined ? null : String(row.output),
     error: row.error === null || row.error === undefined ? null : String(row.error),
+    plannedAt: row.planned_at ? iso(row.planned_at) : null,
+    late: Boolean(row.late),
   }
 }
 
@@ -88,10 +90,10 @@ export function jobStore(sql: Sql): JobStore {
       return rows.length > 0
     },
 
-    async startRun(jobId, at) {
+    async startRun({ jobId, at, plannedAt, late: isLate }) {
       const rows = await sql`
-        insert into job_runs (job_id, started_at, status)
-        values (${jobId}, ${at.toISOString()}, 'running')
+        insert into job_runs (job_id, started_at, status, planned_at, late)
+        values (${jobId}, ${at.toISOString()}, 'running', ${plannedAt.toISOString()}, ${isLate})
         returning id
       `
       return String(rows[0].id)
@@ -131,7 +133,7 @@ export async function loadJobsWithRuns(
   if (!jobs.length) return []
 
   const runRows = await sql`
-    select r.id, r.job_id, r.started_at, r.ended_at, r.status, r.output, r.error
+    select r.id, r.job_id, r.started_at, r.ended_at, r.status, r.output, r.error, r.planned_at, r.late
     from job_runs r
     join jobs j on j.id = r.job_id
     where j.user_id = ${userId}
