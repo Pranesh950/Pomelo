@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ChatActions } from '@/components/ChatActions'
 import { Rich } from '@/components/Rich'
-import { Thinking } from '@/components/Thinking'
 
 type ChatMsg = { id: string; author: 'you' | 'agent'; body: string }
 type Conversation = { id: string; title: string; updatedAt: string }
@@ -40,7 +39,7 @@ const S = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLineca
 
 function IconPlus() {
   return (
-    <svg viewBox="0 0 24 24" width="16" height="16" {...S} aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="18" height="18" {...S} aria-hidden="true">
       <path d="M12 5v14M5 12h14" />
     </svg>
   )
@@ -79,7 +78,7 @@ function IconNetwork() {
 
 function IconChat() {
   return (
-    <svg viewBox="0 0 24 24" width="16" height="16" {...S} aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="18" height="18" {...S} aria-hidden="true">
       <path d="M20 15a2 2 0 0 1-2 2H9l-4 3.5V6a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2z" />
     </svg>
   )
@@ -89,15 +88,6 @@ function IconChevron() {
   return (
     <svg viewBox="0 0 24 24" width="14" height="14" {...S} aria-hidden="true">
       <path d="M6 9l6 6 6-6" />
-    </svg>
-  )
-}
-
-function IconUser() {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" {...S} aria-hidden="true">
-      <circle cx="12" cy="8.5" r="3.4" />
-      <path d="M5.5 20a6.5 6.5 0 0 1 13 0" />
     </svg>
   )
 }
@@ -115,14 +105,6 @@ function IconMic() {
     <svg viewBox="0 0 24 24" width="18" height="18" {...S} aria-hidden="true">
       <rect x="9.2" y="3" width="5.6" height="10" rx="2.8" />
       <path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" />
-    </svg>
-  )
-}
-
-function IconWave() {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" {...S} aria-hidden="true">
-      <path d="M4 10v4M8 7v10M12 4.5v15M16 8v8M20 10.5v3" />
     </svg>
   )
 }
@@ -148,16 +130,6 @@ function IconGear() {
     <svg viewBox="0 0 24 24" width="18" height="18" {...S} aria-hidden="true">
       <circle cx="12" cy="12" r="3" />
       <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.4-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.2a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z" />
-    </svg>
-  )
-}
-
-function Spark({ size = 34 }: { size?: number }) {
-  return (
-    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" className="oc__spark">
-      <g stroke="currentColor" strokeWidth="1.9" strokeLinecap="round">
-        <path d="M12 2.4v19.2M2.4 12h19.2M5.2 5.2l13.6 13.6M18.8 5.2L5.2 18.8" />
-      </g>
     </svg>
   )
 }
@@ -266,6 +238,11 @@ export function OfficeChat({
     onSend(value)
   }
 
+  function suggest(text: string) {
+    setDraft(text)
+    area.current?.focus()
+  }
+
   function onScroll() {
     const element = scroll.current
     if (!element) return
@@ -334,13 +311,13 @@ export function OfficeChat({
             </button>
           ) : (
             <button
-              type={draft.trim() ? 'submit' : 'button'}
-              className="oc__tool"
-              onClick={draft.trim() ? undefined : () => onOpenStudio()}
-              aria-label={draft.trim() ? 'Send the message' : 'Open the studio'}
-              title={draft.trim() ? 'Send' : 'Studio'}
+              type="submit"
+              className={draft.trim() ? 'oc__send oc__send--on' : 'oc__send'}
+              disabled={!draft.trim()}
+              aria-label="Send the message"
+              title="Send"
             >
-              {draft.trim() ? <IconSend /> : <IconWave />}
+              <IconSend />
             </button>
           )}
         </div>
@@ -446,13 +423,18 @@ export function OfficeChat({
         </div>
 
         <div className="oc__foot">
-          <span className="oc__avatar" aria-hidden="true">
-            {company.slice(0, 1).toUpperCase()}
-          </span>
-          <span className="oc__company">{company}</span>
-          <button type="button" className="oc__icon" onClick={onOpenSettings} aria-label="Open settings">
-            <IconGear />
-          </button>
+          <p className="oc__planline">
+            Free office · <a href="/?from=office">Upgrade</a>
+          </p>
+          <div className="oc__account-row">
+            <span className="oc__avatar" aria-hidden="true">
+              {company.slice(0, 1).toUpperCase()}
+            </span>
+            <span className="oc__company">{company}</span>
+            <button type="button" className="oc__icon" onClick={onOpenSettings} aria-label="Open settings">
+              <IconGear />
+            </button>
+          </div>
         </div>
       </aside>
 
@@ -463,26 +445,29 @@ export function OfficeChat({
           <button type="button" className="oc__menu" onClick={() => setDrawer(true)} aria-label="Open the menu">
             <IconMenu />
           </button>
-          <p className="oc__plan">
-            Free office · <a href="/?from=office">Upgrade</a>
-          </p>
-          <button type="button" className="oc__account" onClick={onOpenSettings} aria-label="Open settings">
-            <IconUser />
-          </button>
         </header>
 
         {!threadMode ? (
           <div className="oc__hero">
             <div className="oc__hero-inner">
               <h1 className="oc__greeting">
-                <Spark size={26} />
-                <span>
-                  {hello}, {company}
-                </span>
+                {hello}, {company}
               </h1>
+              <p className="oc__quiet">
+                Ask {name} what to make. She plans it and the team makes it.
+              </p>
 
               {composer}
               {metaRow}
+              <div className="oc__chips">
+                {['Plan my next 30 days', 'Write a launch email', 'Fix a weak landing page'].map(
+                  (text) => (
+                    <button type="button" key={text} className="oc__chip" onClick={() => suggest(text)}>
+                      {text}
+                    </button>
+                  ),
+                )}
+              </div>
               {uploading && (
                 <p className="oc__upload">
                   {uploading.name} · {uploading.pct}%
@@ -499,23 +484,16 @@ export function OfficeChat({
                 {documents.length === 0 ? (
                   <p className="oc__empty-line">Nothing yet. Ask the team and the first deliverable lands here.</p>
                 ) : (
-                  <div className="oc__cards">
+                  <ul className="oc__doc-list">
                     {documents.slice(0, 3).map((doc) => (
-                      <button type="button" key={doc.id} className="oc__card" onClick={() => onOpenDoc(doc.id)}>
-                        <span className={`oc__thumb oc__thumb--${doc.kind}`} aria-hidden="true">
-                          <i />
-                          <i />
-                          <i />
-                          <i />
-                          <i />
-                        </span>
-                        <span className="oc__card-foot">
-                          <span className="oc__card-title">{doc.title}</span>
-                          <span className="oc__card-date">{day(doc.createdAt)}</span>
-                        </span>
-                      </button>
+                      <li key={doc.id}>
+                        <button type="button" className="oc__doc" onClick={() => onOpenDoc(doc.id)}>
+                          <span className="oc__doc-title">{doc.title}</span>
+                          <span className="oc__doc-date">{day(doc.createdAt)}</span>
+                        </button>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 )}
               </section>
 
@@ -540,8 +518,7 @@ export function OfficeChat({
                   <div key={group.items[0].id} className={`oc__turn oc__turn--${group.author}`}>
                     {group.author === 'agent' && (
                       <p className="oc__who">
-                        <Spark size={15} />
-                        {name}
+                        {name} <span>CMO</span>
                       </p>
                     )}
                     {group.author === 'agent' && renderTrace?.(group.items[0].id)}
@@ -578,17 +555,15 @@ export function OfficeChat({
                 {busy && (
                   <div className="oc__turn oc__turn--agent">
                     <p className="oc__who">
-                      <Spark size={15} />
-                      {name}
+                      {name} <span>CMO</span>
                     </p>
-                    <Thinking
-                      steps={[
-                        'Reading your brief',
-                        'Searching the office',
-                        'Thinking through it',
-                        'Writing the reply',
-                      ]}
-                    />
+                    <p className="oc__working">
+                      <i aria-hidden="true" />
+                      Working on your brief
+                    </p>
+                    <p className="sr-only" role="status" aria-live="polite">
+                      Working on your brief
+                    </p>
                   </div>
                 )}
 

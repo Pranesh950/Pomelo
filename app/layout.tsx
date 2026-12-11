@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
-import { Archivo, Source_Serif_4 } from 'next/font/google'
+import { Source_Serif_4 } from 'next/font/google'
 import './globals.css'
+import './chat.css'
 
 export const metadata: Metadata = {
   title: 'Polema: a marketing team you talk to',
@@ -13,16 +14,7 @@ export const viewport: Viewport = {
   interactiveWidget: 'resizes-content',
 }
 
-// One family for the page. The width axis lets headings run wide and text stay normal.
-const archivo = Archivo({
-  subsets: ['latin'],
-  weight: 'variable',
-  axes: ['wdth'],
-  variable: '--font-archivo',
-  display: 'swap',
-})
-
-// The greeting is the one serif line on the page.
+// The start page keeps its serif titles. The chat uses the local faces below.
 const serif = Source_Serif_4({
   subsets: ['latin'],
   weight: 'variable',
@@ -32,7 +24,7 @@ const serif = Source_Serif_4({
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${serif.variable}`}>
+    <html lang="en" className={serif.variable}>
       <body>{children}</body>
     </html>
   )

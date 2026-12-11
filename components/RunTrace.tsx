@@ -33,6 +33,7 @@ export function RunTrace({ meta, name }: { meta: RunMeta; name: string }) {
             <path d="M9 5l7 7-7 7" />
           </svg>
         </span>
+        {running && <span className="oc__run-dot" aria-hidden="true" />}
         <span>
           {running ? 'Running' : 'Ran'} {steps.length} {steps.length === 1 ? 'step' : 'steps'}
         </span>
@@ -44,11 +45,9 @@ export function RunTrace({ meta, name }: { meta: RunMeta; name: string }) {
             const live = running && index === steps.length - 1
             return (
               <li key={`${step.key}-${index}`} className="oc__run-step">
-                <span className={live ? 'oc__run-mark oc__run-mark--live' : 'oc__run-mark'} aria-hidden="true">
+                <span className={live ? 'oc__run-mark oc__run-live' : 'oc__run-mark'} aria-hidden="true">
                   {live ? (
-                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round">
-                      <path d="M12 3a9 9 0 1 1-6.4 2.6" />
-                    </svg>
+                    <span className="oc__run-dot" />
                   ) : (
                     <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M5 12.5l4.5 4.5L19 7" />
