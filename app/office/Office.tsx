@@ -732,6 +732,7 @@ export function Office({ data }: { data: OfficeData }) {
                   className={[
                     'hq__spot',
                     active ? 'hq__spot--on' : '',
+                    isWorking(agent) ? 'hq__spot--live' : '',
                     agent.paused ? 'hq__spot--wait' : '',
                   ].join(' ')}
                   style={position}

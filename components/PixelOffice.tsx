@@ -16,14 +16,15 @@ export const OFFICE_H = 15 * 16
 /** Labels sit just above each character's head, in percent of the room. */
 export const SPOTS = [
   { key: 'cmo', left: 50, top: 65.833 },
-  { key: 'bench-0', left: 16.667, top: 39.167 },
-  { key: 'bench-1', left: 38.889, top: 39.167 },
-  { key: 'bench-2', left: 61.111, top: 39.167 },
-  { key: 'bench-3', left: 83.333, top: 39.167 },
-  { key: 'bench-4', left: 16.667, top: 12.5 },
-  { key: 'bench-5', left: 38.889, top: 12.5 },
-  { key: 'bench-6', left: 61.111, top: 12.5 },
-  { key: 'bench-7', left: 83.333, top: 12.5 },
+  { key: 'bench-0', left: 12.963, top: 65.833 },
+  { key: 'bench-1', left: 31.481, top: 65.833 },
+  { key: 'bench-2', left: 68.519, top: 65.833 },
+  { key: 'bench-3', left: 87.037, top: 65.833 },
+  { key: 'bench-4', left: 12.963, top: 32.5 },
+  { key: 'bench-5', left: 31.481, top: 32.5 },
+  { key: 'bench-6', left: 50, top: 32.5 },
+  { key: 'bench-7', left: 68.519, top: 32.5 },
+  { key: 'bench-8', left: 87.037, top: 32.5 },
 ]
 
 const BASE = '/pixel-agents'
@@ -42,9 +43,142 @@ const TILE_VOID = 255
 const TILE_WALL = 0
 
 /** The door the CMO calls people in through, on the front wall. */
-const DOOR_X = 6 * TILE
+const DOOR_X = 82
 const DOOR_W = 28
 const WALK_START = { x: DOOR_X + DOOR_W / 2, y: 206 }
+
+/** The back wall the windows sit in, and the front wall with the door. */
+const BACK_WALL_H = 56
+const FRONT_WALL_Y = 218
+const WINDOWS = [34, 174, 314]
+const WINDOW_W = 84
+const WINDOW_Y = 14
+const WINDOW_H = 36
+
+function drawWindow(ctx: CanvasRenderingContext2D, x: number): void {
+  const y = WINDOW_Y
+  // A peach frame and a cream reveal, so the glass reads as cut into the wall.
+  ctx.fillStyle = '#c99b6d'
+  ctx.fillRect(x - 2, y - 2, WINDOW_W + 4, WINDOW_H + 4)
+  ctx.fillStyle = '#f8eedd'
+  ctx.fillRect(x, y, WINDOW_W, WINDOW_H)
+
+  // Bright morning sky with a low horizon.
+  const gx = x + 2
+  const gw = WINDOW_W - 4
+  ctx.fillStyle = '#c3e4f4'
+  ctx.fillRect(gx, y + 2, gw, 15)
+  ctx.fillStyle = '#d9eff8'
+  ctx.fillRect(gx, y + 17, gw, 11)
+  ctx.fillStyle = '#eef5e3'
+  ctx.fillRect(gx, y + 28, gw, 5)
+  ctx.fillStyle = '#e2dbb9'
+  ctx.fillRect(gx, y + 33, gw, 5)
+
+  // Soft pixel clouds, three tones so they are not flat.
+  const cloud = (cx: number, cy: number, w: number) => {
+    ctx.fillStyle = '#ffffff'
+    ctx.fillRect(cx, cy, w, 3)
+    ctx.fillRect(cx + 3, cy - 2, w - 6, 2)
+    ctx.fillStyle = '#f1f8fd'
+    ctx.fillRect(cx + 2, cy + 3, w - 4, 2)
+  }
+  cloud(x + 8, y + 9, 20)
+  cloud(x + 46, y + 16, 26)
+  cloud(x + 19, y + 22, 14)
+
+  // Two mullions and a sill.
+  ctx.fillStyle = '#c99b6d'
+  ctx.fillRect(x + WINDOW_W / 2 - 1, y + 2, 2, WINDOW_H - 4)
+  ctx.fillRect(x + 2, y + 27, WINDOW_W - 4, 2)
+  ctx.fillStyle = '#e7c19a'
+  ctx.fillRect(x - 5, y + WINDOW_H + 2, WINDOW_W + 10, 3)
+  ctx.fillStyle = 'rgba(255, 252, 240, 0.45)'
+  ctx.fillRect(x - 3, y + WINDOW_H + 1, WINDOW_W + 6, 1)
+}
+
+/** The room shell: cream walls, peach trim, a warm floor and three windows. */
+function paintRoom(ctx: CanvasRenderingContext2D): void {
+  ctx.fillStyle = '#f6e8d4'
+  ctx.fillRect(0, 0, OFFICE_W, BACK_WALL_H)
+  ctx.fillStyle = '#fbf2e3'
+  ctx.fillRect(0, 0, OFFICE_W, 3)
+  ctx.fillStyle = 'rgba(150, 110, 70, 0.06)'
+  for (let x = 24; x < OFFICE_W; x += 32) ctx.fillRect(x, 4, 1, BACK_WALL_H - 10)
+  ctx.fillStyle = '#e3bb93'
+  ctx.fillRect(0, BACK_WALL_H - 4, OFFICE_W, 4)
+  ctx.fillStyle = '#c99b6d'
+  ctx.fillRect(0, BACK_WALL_H - 1, OFFICE_W, 1)
+
+  for (const x of WINDOWS) drawWindow(ctx, x)
+
+  // Light wood planks: long soft seams, staggered joints, no brick pattern.
+  ctx.fillStyle = 'rgba(146, 98, 56, 0.07)'
+  for (let y = BACK_WALL_H + 16; y < FRONT_WALL_Y; y += 16) ctx.fillRect(0, y, OFFICE_W, 1)
+  ctx.fillStyle = 'rgba(146, 98, 56, 0.05)'
+  for (let row = 0; row < 10; row += 1) {
+    const y = BACK_WALL_H + row * 16
+    for (let x = (row % 2 === 0 ? 0 : 32) + 32; x < OFFICE_W; x += 64) ctx.fillRect(x, y, 1, 16)
+  }
+
+  // Daylight on the floor in front of the windows.
+  const strip = (y: number, h: number, alpha: number) => {
+    ctx.fillStyle = `rgba(255, 246, 216, ${alpha})`
+    ctx.fillRect(0, y, OFFICE_W, h)
+  }
+  strip(BACK_WALL_H, 16, 0.5)
+  strip(BACK_WALL_H + 16, 18, 0.3)
+  strip(BACK_WALL_H + 34, 24, 0.15)
+
+  // A stepped shaft of daylight under each window: bright at the wall, softer out.
+  for (const x of WINDOWS) {
+    const centre = x + WINDOW_W / 2
+    for (let step = 0; step < 9; step += 1) {
+      const wide = 92 + step * 12
+      const alpha = Math.max(0.04, 0.44 - step * 0.045)
+      ctx.fillStyle = `rgba(255, 244, 198, ${alpha.toFixed(3)})`
+      ctx.fillRect(Math.round(centre - wide / 2), BACK_WALL_H + 2 + step * 12, wide, 13)
+    }
+  }
+
+  // A gentle warm falloff to the entrance. Never a dark band.
+  ctx.fillStyle = 'rgba(146, 98, 56, 0.03)'
+  ctx.fillRect(0, 150, OFFICE_W, 26)
+  ctx.fillStyle = 'rgba(146, 98, 56, 0.045)'
+  ctx.fillRect(0, 176, OFFICE_W, 24)
+  ctx.fillStyle = 'rgba(146, 98, 56, 0.06)'
+  ctx.fillRect(0, 200, OFFICE_W, FRONT_WALL_Y - 200)
+
+  // Peach trim down the side walls.
+  ctx.fillStyle = '#e3bb93'
+  ctx.fillRect(15, BACK_WALL_H, 2, FRONT_WALL_Y - BACK_WALL_H)
+  ctx.fillRect(OFFICE_W - 17, BACK_WALL_H, 2, FRONT_WALL_Y - BACK_WALL_H)
+
+  // The front wall, with the door the team walks in through.
+  ctx.fillStyle = '#f4e5d0'
+  ctx.fillRect(0, FRONT_WALL_Y, OFFICE_W, OFFICE_H - FRONT_WALL_Y)
+  ctx.fillStyle = '#e3bb93'
+  ctx.fillRect(0, FRONT_WALL_Y, OFFICE_W, 3)
+  ctx.fillStyle = 'rgba(146, 98, 56, 0.07)'
+  ctx.fillRect(0, OFFICE_H - 4, OFFICE_W, 4)
+
+  const dx = DOOR_X - 3
+  const dw = DOOR_W + 6
+  ctx.fillStyle = '#c99b6d'
+  ctx.fillRect(dx, 197, dw, 43)
+  ctx.fillStyle = '#f8eedd'
+  ctx.fillRect(dx + 2, 199, dw - 4, 41)
+  ctx.fillStyle = '#cf9f72'
+  ctx.fillRect(DOOR_X, 201, DOOR_W, 39)
+  ctx.fillStyle = '#be8a5c'
+  ctx.fillRect(DOOR_X + 3, 205, DOOR_W - 6, 12)
+  ctx.fillRect(DOOR_X + 3, 221, DOOR_W - 6, 12)
+  // a pane in the door, so daylight comes through it too
+  ctx.fillStyle = '#d9edf7'
+  ctx.fillRect(DOOR_X + 5, 206, DOOR_W - 10, 9)
+  ctx.fillStyle = '#f6e3b8'
+  ctx.fillRect(DOOR_X + DOOR_W - 7, 218, 3, 3)
+}
 export const CALL_MS = 1400
 export const WALK_MS = 2400
 
@@ -277,7 +411,7 @@ async function loadScene(): Promise<Scene> {
       floors,
       walls,
       furniture,
-      seats: seats.slice(0, CHAR_COUNT),
+      seats,
       characters,
       catalog,
       images,
@@ -359,18 +493,14 @@ function drawScene(
     }
   }
 
-  // A door on the front wall, set into the skirting.
-  ctx.fillStyle = '#4e3323'
-  ctx.fillRect(DOOR_X - 2, 205, DOOR_W + 4, 35)
-  ctx.fillStyle = '#b6865d'
-  ctx.fillRect(DOOR_X - 2, 205, DOOR_W + 4, 3)
-  ctx.fillStyle = '#8a5f3f'
-  ctx.fillRect(DOOR_X, 208, DOOR_W, 32)
-  ctx.fillStyle = '#734d33'
-  ctx.fillRect(DOOR_X + 3, 212, DOOR_W - 6, 10)
-  ctx.fillRect(DOOR_X + 3, 226, DOOR_W - 6, 11)
-  ctx.fillStyle = '#ffd98a'
-  ctx.fillRect(DOOR_X + DOOR_W - 8, 226, 3, 3)
+  paintRoom(ctx)
+
+  // Shadows under the desks only, so furniture sits on the floor.
+  ctx.fillStyle = 'rgba(96, 64, 34, 0.2)'
+  for (const piece of scene.furniture) {
+    if (!piece.type.startsWith('DESK')) continue
+    ctx.fillRect(piece.x + 4, piece.y + piece.img.naturalHeight - 3, piece.img.naturalWidth - 8, 3)
+  }
 
   const drawables: Array<{ z: number; draw: () => void }> = scene.furniture.map((piece) => ({
     z: piece.z,
@@ -384,10 +514,14 @@ function drawScene(
       } else {
         ctx.drawImage(piece.img, piece.x, piece.y)
       }
-      // A small lit pixel on each monitor, so the screens blink while people type.
+      // A soft sky-blue screen, with a small cursor that moves while people type.
       if (piece.type.startsWith('PC')) {
-        ctx.fillStyle = typingFrame === 0 ? '#f2f7e9' : '#dfe9d2'
-        ctx.fillRect(piece.x + 6, piece.y + 6, 2, 2)
+        ctx.fillStyle = '#cde5f2'
+        ctx.fillRect(piece.x + 3, piece.y + 5, 10, 5)
+        ctx.fillStyle = typingFrame === 0 ? '#f4fbfe' : '#e3f0f7'
+        ctx.fillRect(piece.x + 4, piece.y + 6, 8, 3)
+        ctx.fillStyle = '#8fb0c4'
+        ctx.fillRect(piece.x + 5 + typingFrame * 3, piece.y + 7, 2, 1)
       }
     },
   }))

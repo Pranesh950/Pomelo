@@ -1235,3 +1235,700 @@
     transition: none;
   }
 }
+
+/* ================================================================== */
+/* The office page chrome, in the chat tokens.                        */
+/* Instrument Sans for text, Archivo for headings. 13 px controls,    */
+/* 11 px meta. Radius 10 / 16 / 999. Lime is a state only.            */
+/* ================================================================== */
+
+.hq {
+  --px: var(--ui);
+  --ink: #191512;
+  --muted: rgba(25, 21, 18, 0.62);
+  --faint: rgba(25, 21, 18, 0.42);
+  --line: rgba(25, 21, 18, 0.06);
+  --wash: rgba(25, 21, 18, 0.06);
+  --wash-2: rgba(25, 21, 18, 0.09);
+  --cream: #f7f3ec;
+  --peach: #f9ede1;
+  --peach-deep: #f2e0ce;
+  --lime: #c6f24e;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 13px;
+}
+
+.hq__room {
+  background: var(--cream);
+}
+
+.hq__room::after {
+  box-shadow: none;
+}
+
+@media (min-width: 1100px) {
+  .hq--panel .hq__room {
+    border-radius: 16px;
+    box-shadow: none;
+    transition: width 160ms ease-out, left 160ms ease-out, border-radius 160ms ease-out;
+  }
+}
+
+/* Focus is lime, and lime is the only ring on the page. */
+.hq button:focus-visible,
+.hq a:focus-visible,
+.hq input:focus-visible,
+.hq summary:focus-visible,
+.hq label:focus-within {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+
+/* ---------- the floating bar ---------- */
+
+.hq__pill,
+.hq__view {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--wash);
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: none;
+  backdrop-filter: none;
+  transition: background 140ms ease-out, border-color 140ms ease-out;
+}
+
+.hq__pill:hover,
+.hq__view:hover {
+  background: var(--wash-2);
+}
+
+.hq__pill--on,
+.hq__view--on {
+  border-color: var(--lime);
+  background: var(--wash);
+  color: var(--ink);
+}
+
+.hq__pill span {
+  min-width: 0;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--wash-2);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+/* ---------- desk labels in the room ---------- */
+
+.hq__plate {
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.hq__spot:hover .hq__plate {
+  border-color: var(--wash-2);
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.hq__spot--on .hq__plate {
+  border-color: var(--lime);
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+/* A live dot, so a working agent reads at a glance. Lime is state only. */
+.hq__spot--live .hq__plate::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 5px;
+  border-radius: 999px;
+  background: var(--lime);
+  vertical-align: 1px;
+}
+
+.hq__spot--wait .hq__plate,
+.hq__plate--cmo {
+  border-color: var(--line);
+  background: var(--cream);
+  color: var(--muted);
+}
+
+.hq__spot--ghost .hq__plate {
+  width: 22px;
+  height: 22px;
+  border: 1px dashed var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--faint);
+  font-size: 13px;
+}
+
+.hq__crown {
+  display: none;
+}
+
+.hq__hit {
+  border-radius: 10px;
+}
+
+.hq__hit:hover {
+  background: var(--wash);
+  box-shadow: none;
+}
+
+.hq__hit:focus-visible {
+  background: var(--wash);
+  box-shadow: none;
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+
+.hq__sleep {
+  color: var(--faint);
+}
+
+.hq__dot {
+  width: 6px;
+  height: 6px;
+}
+
+.hq__dot--busy {
+  background: var(--lime);
+}
+
+.hq__dot--wait {
+  background: var(--faint);
+}
+
+.hq__dot--done {
+  background: var(--faint);
+}
+
+/* ---------- sheets ---------- */
+
+.hq__panel {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--cream);
+  box-shadow: none;
+  backdrop-filter: none;
+  animation: hq-slide 160ms ease-out;
+}
+
+.hq__panel-head {
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hq__eyebrow {
+  margin: 0 0 2px;
+  color: var(--faint);
+  font-family: var(--ui);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hq__panel-title {
+  margin: 0;
+  color: var(--ink);
+  font-family: 'Archivo', ui-sans-serif, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.hq__close {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--wash);
+  color: var(--muted);
+  font-family: var(--ui);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  transition: background 140ms ease-out, color 140ms ease-out;
+}
+
+.hq__close:hover {
+  background: var(--wash-2);
+  color: var(--ink);
+}
+
+.hq__panel-body {
+  gap: 0;
+  padding: 6px 16px 20px;
+}
+
+.hq__label {
+  margin: 16px 0 2px;
+  color: var(--faint);
+  font-family: var(--ui);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hq__muted {
+  margin: 6px 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* Rows, not cards: a hairline between them and no fill. */
+.hq__cards {
+  gap: 0;
+}
+
+.hq__card,
+.hq__channel,
+.hq__person,
+.hq__set {
+  gap: 12px;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+
+.hq__person {
+  gap: 10px;
+}
+
+.hq__card-text b {
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.hq__card-text small {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.hq__card-actions {
+  flex-direction: row;
+  gap: 6px;
+}
+
+.hq__state {
+  gap: 6px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-family: var(--ui);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.hq__mini {
+  padding: 5px 11px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--wash);
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.4;
+  transition: background 140ms ease-out, color 140ms ease-out;
+}
+
+.hq__mini:hover {
+  filter: none;
+  background: var(--wash-2);
+}
+
+.hq__mini--ghost {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+}
+
+.hq__mini--ghost:hover {
+  background: var(--wash);
+  color: var(--ink);
+}
+
+.hq__mini[disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.hq__tool {
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--faint);
+  font-family: var(--ui);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.hq__tool--on {
+  border-color: var(--lime);
+  background: transparent;
+  color: var(--ink);
+}
+
+.hq__channel--stack {
+  gap: 0;
+}
+
+.hq__channel-row {
+  gap: 12px;
+  padding: 8px 0;
+}
+
+/* ---------- settings: names and characters ---------- */
+
+.hq__rename {
+  width: 100%;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--wash);
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.hq__rename:hover {
+  border-color: var(--line);
+  background: var(--wash-2);
+}
+
+.hq__rename:focus {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+  border-color: var(--line);
+  background: var(--wash);
+  box-shadow: none;
+}
+
+.hq__sprite-grid {
+  gap: 6px;
+}
+
+.hq__sprite {
+  padding: 4px 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--wash);
+  transition: background 140ms ease-out, border-color 140ms ease-out;
+}
+
+.hq__sprite:hover {
+  border-color: var(--line);
+  background: var(--wash-2);
+}
+
+.hq__sprite--on {
+  border-color: var(--lime);
+  background: var(--wash);
+  box-shadow: none;
+}
+
+.hq__sprite[disabled] {
+  opacity: 0.5;
+}
+
+/* ---------- radio ---------- */
+
+.hq__radio {
+  gap: 10px;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+
+.hq__stations {
+  gap: 6px;
+}
+
+.hq__station {
+  gap: 2px;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--wash);
+  color: var(--ink);
+  font-family: var(--ui);
+  text-align: left;
+  transition: background 140ms ease-out, border-color 140ms ease-out;
+}
+
+.hq__station b {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.hq__station small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.hq__station:hover {
+  background: var(--wash-2);
+  border-color: var(--line);
+}
+
+.hq__station--on {
+  border-color: var(--lime);
+  background: var(--wash);
+  color: var(--ink);
+}
+
+.hq__volume {
+  gap: 10px;
+  color: var(--faint);
+  font-family: var(--ui);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.hq__volume input {
+  accent-color: var(--ink);
+}
+
+/* ---------- the agent card ---------- */
+
+.hq__profile {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--cream);
+  box-shadow: none;
+  backdrop-filter: none;
+  animation: hq-rise 160ms ease-out;
+}
+
+.hq__profile-head {
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hq__profile-body {
+  padding: 14px 16px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.hq__profile-doc {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.hq__profile-doc summary {
+  font-family: var(--ui);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.hq__profile-doc summary::marker {
+  color: var(--faint);
+}
+
+.hq__profile-paper {
+  border-top: 1px solid var(--line);
+}
+
+.hq__profile-paper .rich {
+  font-size: 14px;
+}
+
+.hq__error {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 13px;
+  font-weight: 400;
+  box-shadow: none;
+}
+
+/* ---------- documents and the studio ---------- */
+
+.hq__paper {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--cream);
+}
+
+.hq__paper-head {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.hq__paper-body {
+  padding: 12px;
+}
+
+.hq__paper-body .rich {
+  font-size: 14px;
+}
+
+.studio__drop {
+  gap: 4px;
+  padding: 18px 14px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: none;
+  transition: border-color 140ms ease-out, background 140ms ease-out;
+}
+
+.studio__drop:hover,
+.studio__drop--over {
+  border-color: var(--wash-2);
+  background: var(--wash);
+}
+
+.studio__drop:focus-within {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+
+.studio__drop-title {
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.studio__drop-note {
+  color: var(--faint);
+  font-size: 11px;
+}
+
+.studio__bar {
+  background: var(--wash);
+}
+
+.studio__bar i {
+  background: var(--lime);
+}
+
+.studio__progress {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.studio__clip {
+  gap: 10px;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+
+.studio__player {
+  border-radius: 10px;
+}
+
+.studio__clip-head b {
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.studio__clip-head small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.studio__clip-actions {
+  gap: 6px;
+}
+
+@keyframes hq-slide {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes hq-rise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (max-width: 720px) {
+  .hq__pill {
+    padding: 6px 11px;
+    font-size: 13px;
+  }
+
+  .hq__plate {
+    max-width: 96px;
+    padding: 2px 7px;
+    font-size: 11px;
+  }
+}

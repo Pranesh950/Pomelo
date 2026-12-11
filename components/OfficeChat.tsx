@@ -413,9 +413,11 @@ export function OfficeChat({
         </div>
 
         <div className="oc__group oc__group--grow">
-          <p className="oc__group-label">
-            Recents <IconChevron />
-          </p>
+          {recents.length > 0 && (
+            <p className="oc__group-label">
+              Recents <IconChevron />
+            </p>
+          )}
           {named.length === 0 && <p className="oc__hint">No chats yet.</p>}
           {recents.map((conversation) => (
             <button
