@@ -17,6 +17,10 @@ import { publishStore } from '@/lib/publish/store'
 import { tickNow } from '@/lib/tick'
 import { restoreBrand, saveBrand } from '@/lib/brand'
 import { importBrandFromSite } from '@/lib/brand-import'
+import { loadBrandSlice } from '@/lib/office-brand'
+import { loadDraftsForRange, rescheduleDrafts } from '@/lib/drafts-store'
+import { canMove, monthRange, movedPlannedAt, readMonth } from '@/lib/calendar'
+import type { Sql } from '@/lib/db'
 import { brandListStore, brandStore, currentBrand } from '@/lib/brand-store'
 import { createBrandFromForm } from '@/lib/brands'
 import { pickName, ROLE_MAP } from '@/lib/roles'
@@ -59,6 +63,25 @@ function delayed<T>(ms: number, work: () => Promise<T>): { promise: Promise<T | 
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+/** The brand's clock: its newest job's zone, or UTC. */
+async function brandTimezone(sql: Sql, userId: string, brandId: string): Promise<string> {
+  const rows = await sql`
+    select timezone from jobs
+    where user_id = ${userId} and brand_id = ${brandId}
+    order by created_at desc
+    limit 1
+  `
+  return rows[0]?.timezone ? String(rows[0].timezone) : 'UTC'
+}
+
+/** The month grid's drafts, for one brand. */
+async function calendarPayload(sql: Sql, userId: string, brandId: string, monthInput: unknown) {
+  const month = readMonth(typeof monthInput === 'string' ? monthInput : null)
+  const range = monthRange(month)
+  const result = await loadDraftsForRange(sql, userId, brandId, range.from, range.to)
+  return { calendarMonth: month, calendarDrafts: result.drafts, calendarTotal: result.total }
+}
 
 /** A link, a lookup or a live page: the turn needs the web tools, not memory. */
 const RESEARCH_RE =
@@ -910,7 +933,8 @@ export async function POST(request: Request) {
           channelNotes: payload.channelNotes,
         })
         await brands.select(me.id, made.id)
-        return ok({ brandId: made.id })
+        const slice = await loadBrandSlice(sql, me.id, typeof payload.month === 'string' ? payload.month : null)
+        return ok({ brandId: made.id, ...slice })
       } catch (error) {
         return bad(error instanceof Error ? error.message : 'The brand was not made.')
       }
@@ -926,7 +950,9 @@ export async function POST(request: Request) {
 
       const picked = await brandListStore(sql).select(me.id, brandId)
       if (!picked) return bad('That brand is not here.', 404)
-      return ok({ brandId: picked.id })
+
+      const slice = await loadBrandSlice(sql, me.id, typeof payload.month === 'string' ? payload.month : null)
+      return ok({ brandId: picked.id, ...slice })
     }
 
     /** Archive hides a brand and keeps every job, draft and version. */
@@ -945,7 +971,9 @@ export async function POST(request: Request) {
       const active = await brands.list(me.id)
       const next = active[0]?.id ?? null
       if (next) await brands.select(me.id, next)
-      return ok({ archived: archived.id, current: next })
+
+      const slice = await loadBrandSlice(sql, me.id, typeof payload.month === 'string' ? payload.month : null)
+      return ok({ archived: archived.id, current: next, ...slice })
     }
 
     /** Put an archived brand back in the list. Its work never left. */
@@ -958,7 +986,57 @@ export async function POST(request: Request) {
 
       const restored = await brandListStore(sql).restore(me.id, brandId)
       if (!restored) return bad('That brand is not here.', 404)
-      return ok({ brandId: restored.id })
+
+      const slice = await loadBrandSlice(sql, me.id, typeof payload.month === 'string' ? payload.month : null)
+      return ok({ brandId: restored.id, ...slice })
+    }
+
+    /** The month grid for the current brand. */
+    case 'calendar-month': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      const current = await currentBrand(sql, me.id)
+      if (!current) return ok({ calendarMonth: readMonth(null), calendarDrafts: [], calendarTotal: 0 })
+
+      const payloadOut = await calendarPayload(sql, me.id, current.id, payload.month)
+      return ok({ ...payloadOut })
+    }
+
+    /** Move one day's drafts to another day. A sent draft never moves. */
+    case 'draft-move': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      const current = await currentBrand(sql, me.id)
+      if (!current) return bad('Make a brand first.', 404)
+
+      const day = String(payload.day ?? '')
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return bad('That day is not here.')
+
+      const ids = (Array.isArray(payload.draftIds) ? payload.draftIds : [payload.draftId])
+        .map((value) => String(value ?? ''))
+        .filter((value) => UUID_RE.test(value))
+      if (!ids.length) return bad('That draft is not here.', 404)
+
+      const store = draftStore(sql)
+      const timezone = await brandTimezone(sql, me.id, current.id)
+      const moves: { id: string; plannedAt: string }[] = []
+
+      for (const id of ids) {
+        const draft = await store.get(me.id, id)
+        if (!draft || draft.brandId !== current.id) continue
+        if (!canMove(draft)) continue
+        const plannedAt = movedPlannedAt(draft, day, timezone)
+        if (plannedAt) moves.push({ id: draft.id, plannedAt })
+      }
+
+      if (moves.length) await rescheduleDrafts(sql, me.id, current.id, moves)
+      return ok({
+        moved: moves.length,
+        moves,
+        ...(await calendarPayload(sql, me.id, current.id, payload.month)),
+      })
     }
 
     /** Read a site into the form. Never saves. */

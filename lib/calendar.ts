@@ -5,6 +5,8 @@
  * Pure functions only: scripts/test-calendar.ts calls them directly.
  */
 
+import { wallTimeToDate } from './jobs.ts'
+
 export type CalendarState = 'draft' | 'approved' | 'sent' | 'failed'
 
 /** The draft fields the calendar reads. A DraftData fits this shape. */
@@ -207,4 +209,75 @@ export function itemChannel(channel: string): string {
     default:
       return 'Other'
   }
+}
+
+/**
+ * The range the month grid covers: from the Monday before the 1st to the
+ * Sunday after the last day. The store loads exactly this window.
+ */
+export function monthRange(key: string): { from: string; to: string } {
+  const days = monthGrid(key)
+  return { from: days[0].key, to: days[days.length - 1].key }
+}
+
+/** A sent draft is history and cannot move. */
+export function canMove(draft: Pick<CalendarDraft, 'publishStatus'>): boolean {
+  return draft.publishStatus !== 'sent'
+}
+
+/** The clock time of a planned slot, in the brand's zone. */
+function zoneClock(iso: string, timeZone: string): { hour: number; minute: number } | null {
+  const date = new Date(iso)
+  if (Number.isNaN(date.getTime())) return null
+  try {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: timeZone || 'UTC',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).formatToParts(date)
+    const hour = Number(parts.find((part) => part.type === 'hour')?.value)
+    const minute = Number(parts.find((part) => part.type === 'minute')?.value)
+    if (!Number.isFinite(hour) || !Number.isFinite(minute)) return null
+    return { hour: hour === 24 ? 0 : hour, minute }
+  } catch {
+    return null
+  }
+}
+
+/**
+ * The new planned slot. A draft keeps its time of day; a draft with no time
+ * gets 09:00 in the brand's zone.
+ */
+export function movedPlannedAt(
+  draft: Pick<CalendarDraft, 'plannedAt'>,
+  dayKey: string,
+  timeZone = 'UTC',
+): string | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dayKey ?? ''))
+  if (!match) return null
+  const year = Number(match[1])
+  const month = Number(match[2])
+  const day = Number(match[3])
+
+  const clock = draft.plannedAt ? zoneClock(draft.plannedAt, timeZone) : null
+  const hour = clock?.hour ?? 9
+  const minute = clock?.minute ?? 0
+
+  return wallTimeToDate(year, month, day, hour, minute, timeZone || 'UTC').toISOString()
+}
+
+/** Every movable draft of a day, with its new slot. Sent drafts are left out. */
+export function moveDay(
+  drafts: CalendarDraft[],
+  dayKey: string,
+  timeZone = 'UTC',
+): { id: string; plannedAt: string }[] {
+  return drafts
+    .filter((draft) => canMove(draft))
+    .map((draft) => {
+      const plannedAt = movedPlannedAt(draft, dayKey, timeZone)
+      return plannedAt ? { id: draft.id, plannedAt } : null
+    })
+    .filter((item): item is { id: string; plannedAt: string } => item !== null)
 }

@@ -42,6 +42,7 @@ type Props = {
   brands: { id: string; name: string; current: boolean }[]
   archivedBrands: { id: string; name: string }[]
   currentBrand: string
+  brandError?: string
   onSelectBrand: (id: string) => void
   onNewBrand: () => void
   onArchiveBrand: (id: string) => void
@@ -263,6 +264,7 @@ export function OfficeChat({
   brands,
   archivedBrands,
   currentBrand,
+  brandError,
   onSelectBrand,
   onNewBrand,
   onArchiveBrand,
@@ -486,6 +488,8 @@ export function OfficeChat({
               <span className="oc__brand-name">{currentBrand}</span>
               <IconChevron />
             </button>
+
+            {brandError && <p className="oc__brand-error">{brandError}</p>}
 
             {brandOpen && (
               <div className="oc__brand-list">

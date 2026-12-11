@@ -74,16 +74,32 @@ that brand. Archive and restore do the same.
 `New brand` opens the same panel in a new mode: name field, then the brief form
 and the Read site button. The name is required. The brief is not: a brand with a
 name and nothing else is allowed, and the panel says the brief is thin.
-`brand-create` makes the brand, selects it, and returns to a reloaded page.
+`brand-create` makes the brand, selects it, and returns the new brand's office
+data, which the page swaps in place.
 
 ## Archive
 
 Archiving sets `archived_at` and leaves every row alone. The brand leaves the
 switcher, its jobs and drafts stop appearing, and its history stays. If the
-archived brand was current, the owner is moved to the oldest active brand.
-`Restore` clears `archived_at`, and the brand is back with all its work.
+archived brand was current, the owner is moved to the oldest active brand and
+that brand is swapped in. `Restore` clears `archived_at`, and the brand is back
+with all its work.
 
 An archived brand has no panel of its own. Restore it first, then edit it.
+
+## Switching in place
+
+A switch is a fetch, not a page load. `brand-select`, `brand-create`,
+`brand-archive` and `brand-unarchive` all answer with the same slice
+`loadBrandSlice` builds for a page load: the brand's brief, versions, jobs,
+drafts, the month's calendar, and the brand lists.
+
+`applyBrandSlice` in the office page puts that slice into state. The composer
+keeps what you typed, because nothing remounts. Open draft, open job, the
+selected day and the drag are cleared, since they belong to the old brand.
+
+If the fetch fails, the current brand stays and one 11 px line appears under
+the switcher: `Could not switch. Try again.` Nothing else changes.
 
 ## Tests
 
@@ -101,6 +117,7 @@ An archived brand has no panel of its own. Restore it first, then edit it.
 - A brand cannot be deleted. Archive is the only exit.
 - There is no cross-brand view: no "all drafts" list and no total count.
 - The brief is still one per brand. There is no per-agent or per-job voice.
-- Switching reloads the page. The chat draft in the composer is lost on switch.
+- A switch clears the open draft and the selected calendar day. The composer
+  text is the only thing kept on purpose.
 - The CMO's job tool creates a job under the current brand only. Moving an
   existing job to another brand needs a new job.

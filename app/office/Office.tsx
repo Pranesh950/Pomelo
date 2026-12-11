@@ -21,6 +21,7 @@ import {
   calendarByDay,
   calendarDrafts,
   calendarLine,
+  canMove,
   itemChannel,
   monthCounts,
   monthGrid,
@@ -319,8 +320,16 @@ export function Office({ data }: { data: OfficeData }) {
   const [importUrl, setImportUrl] = useState('')
   const [importError, setImportError] = useState('')
   const [importBusy, setImportBusy] = useState(false)
-  const [calendarMonth, setCalendarMonth] = useState(() => readMonth(null))
+  const [calendarMonth, setCalendarMonth] = useState(() => data.calendarMonth)
+  const [calendarRows, setCalendarRows] = useState<DraftData[]>(data.calendarDrafts)
+  const [calendarTotal, setCalendarTotal] = useState(data.calendarTotal)
   const [calendarDayKey, setCalendarDayKey] = useState<string | null>(null)
+  const [calendarDrag, setCalendarDrag] = useState<string | null>(null)
+  const [calendarOver, setCalendarOver] = useState<string | null>(null)
+  const [calendarMove, setCalendarMove] = useState('')
+  const [brandError, setBrandError] = useState('')
+  const [brandList, setBrandList] = useState(data.brands)
+  const [archivedList, setArchivedList] = useState(data.archivedBrands)
   const calendarUrlSeen = useRef(false)
   const [decor, setDecor] = useState<string[]>(data.decor)
   const [clips, setClips] = useState<MediaData[]>(data.media)
@@ -813,14 +822,72 @@ export function Office({ data }: { data: OfficeData }) {
     setCalendarDayKey(null)
   }
 
-  function goMonth(delta: number) {
+  /** One month from the store, for the current brand. */
+  async function loadMonth(key: string) {
     setCalendarDayKey(null)
-    setCalendarMonth((current) => shiftMonth(current, delta))
+    const result = await call({ type: 'calendar-month', month: key })
+    if (!result.ok) {
+      setError(result.error ?? 'That month did not load.')
+      return
+    }
+    setCalendarMonth(String(result.calendarMonth ?? key))
+    setCalendarRows((result.calendarDrafts as DraftData[]) ?? [])
+    setCalendarTotal(Number(result.calendarTotal ?? 0))
+  }
+
+  function goMonth(delta: number) {
+    void loadMonth(shiftMonth(calendarMonth, delta))
   }
 
   function goToday() {
+    void loadMonth(readMonth(null))
+  }
+
+  /** Move drafts to another day. A sent draft never moves. */
+  async function moveDrafts(ids: string[], day: string) {
+    if (!ids.length) return
+    const result = await call({ type: 'draft-move', draftIds: ids, day, month: calendarMonth })
+    if (!result.ok) {
+      setError(result.error ?? 'That draft did not move.')
+      return
+    }
+
+    setCalendarMonth(String(result.calendarMonth ?? calendarMonth))
+    setCalendarRows((result.calendarDrafts as DraftData[]) ?? [])
+    setCalendarTotal(Number(result.calendarTotal ?? 0))
+    setCalendarMove('')
     setCalendarDayKey(null)
-    setCalendarMonth(readMonth(null))
+
+    // Keep the drafts panel's planned line in step with the move.
+    const moves = Array.isArray(result.moves) ? (result.moves as { id: string; plannedAt: string }[]) : []
+    if (moves.length) {
+      setDrafts((prev) =>
+        prev.map((draft) => {
+          const moved = moves.find((item) => item.id === draft.id)
+          return moved ? { ...draft, plannedAt: moved.plannedAt } : draft
+        }),
+      )
+    }
+  }
+
+  /** One brand's data, swapped in place so nothing typed is lost. */
+  function applyBrandSlice(result: Record<string, unknown>) {
+    setBrand((result.brand as BrandProfile | null) ?? null)
+    setBrandVersions((result.brandVersions as typeof brandVersions | undefined) ?? [])
+    setBrandList((result.brands as typeof brandList | undefined) ?? [])
+    setArchivedList((result.archivedBrands as typeof archivedList | undefined) ?? [])
+    setJobs((result.jobs as JobData[] | undefined) ?? [])
+    setDrafts((result.drafts as DraftData[] | undefined) ?? [])
+    setCalendarMonth(String(result.calendarMonth ?? calendarMonth))
+    setCalendarRows((result.calendarDrafts as DraftData[] | undefined) ?? [])
+    setCalendarTotal(Number(result.calendarTotal ?? 0))
+    setOpenDraft(null)
+    setEditingDraft(null)
+    setOpenJob(null)
+    setCalendarDayKey(null)
+    setCalendarDrag(null)
+    setCalendarOver(null)
+    setBrandError('')
   }
 
   /** The month lives in the URL, so a reload lands on the same month. */
@@ -829,10 +896,7 @@ export function Office({ data }: { data: OfficeData }) {
     const raw = params.get('month')
     if (!calendarUrlSeen.current) {
       calendarUrlSeen.current = true
-      if (raw) {
-        setCalendarMonth(readMonth(raw))
-        setPanel('calendar')
-      }
+      if (raw) setPanel('calendar')
       return
     }
 
@@ -866,39 +930,42 @@ export function Office({ data }: { data: OfficeData }) {
     if (brandBusy) return
     setBrandBusy(true)
     setError('')
-    const result = await call({ type: 'brand-select', brandId })
+    setBrandError('')
+    const result = await call({ type: 'brand-select', brandId, month: calendarMonth })
     setBrandBusy(false)
     if (!result.ok) {
-      setError(result.error ?? 'That brand did not open.')
+      setBrandError('Could not switch. Try again.')
       return
     }
-    window.location.reload()
+    applyBrandSlice(result)
   }
 
   async function archiveBrand(brandId: string) {
     if (brandBusy) return
     setBrandBusy(true)
     setError('')
-    const result = await call({ type: 'brand-archive', brandId })
+    setBrandError('')
+    const result = await call({ type: 'brand-archive', brandId, month: calendarMonth })
     setBrandBusy(false)
     if (!result.ok) {
-      setError(result.error ?? 'That brand was not archived.')
+      setBrandError('Could not switch. Try again.')
       return
     }
-    window.location.reload()
+    applyBrandSlice(result)
   }
 
   async function restoreBrandRow(brandId: string) {
     if (brandBusy) return
     setBrandBusy(true)
     setError('')
-    const result = await call({ type: 'brand-unarchive', brandId })
+    setBrandError('')
+    const result = await call({ type: 'brand-unarchive', brandId, month: calendarMonth })
     setBrandBusy(false)
     if (!result.ok) {
-      setError(result.error ?? 'That brand was not restored.')
+      setBrandError('Could not switch. Try again.')
       return
     }
-    window.location.reload()
+    applyBrandSlice(result)
   }
 
   /** One save for the whole form. No wizard, no partial step. */
@@ -914,6 +981,7 @@ export function Office({ data }: { data: OfficeData }) {
 
     const result = await call({
       type: brandMode === 'new' ? 'brand-create' : 'brand-save',
+      month: calendarMonth,
       name: brandForm.name,
       does: brandForm.does,
       audience: brandForm.audience,
@@ -930,9 +998,11 @@ export function Office({ data }: { data: OfficeData }) {
       return
     }
 
-    // A new brand changes the brand on screen, so the page reloads for it.
+    // A new brand becomes the brand on screen, without a reload.
     if (brandMode === 'new') {
-      window.location.reload()
+      applyBrandSlice(result)
+      setPanel(null)
+      setBrandMode('edit')
       return
     }
 
@@ -1263,9 +1333,9 @@ export function Office({ data }: { data: OfficeData }) {
     router.refresh()
   }
 
-  const calendarItems = calendarDrafts(drafts as unknown as CalendarDraft[], calendarMonth, null)
+  const calendarItems = calendarDrafts(calendarRows as unknown as CalendarDraft[], calendarMonth, null)
   const calendarCounts = monthCounts(calendarItems)
-  const calendarGroups = calendarByDay(drafts as unknown as CalendarDraft[], calendarMonth, null)
+  const calendarGroups = calendarByDay(calendarRows as unknown as CalendarDraft[], calendarMonth, null)
   const calendarDays = monthGrid(calendarMonth)
   const calendarToday = new Date().toISOString().slice(0, 10)
   const calendarDayItems = calendarDayKey ? calendarGroups[calendarDayKey] ?? [] : []
@@ -1462,9 +1532,10 @@ export function Office({ data }: { data: OfficeData }) {
           onOpenDraft={openDraftById}
           onOpenConnections={openConnections}
           onOpenBrand={openBrand}
-          brands={data.brands.map((row) => ({ id: row.id, name: row.name, current: row.current }))}
-          archivedBrands={data.archivedBrands.map((row) => ({ id: row.id, name: row.name }))}
+          brands={brandList.map((row) => ({ id: row.id, name: row.name, current: row.current }))}
+          archivedBrands={archivedList.map((row) => ({ id: row.id, name: row.name }))}
           currentBrand={brand?.name || 'No brand'}
+          brandError={brandError}
           onSelectBrand={(id) => void pickBrand(id)}
           onNewBrand={openNewBrand}
           onArchiveBrand={(id) => void archiveBrand(id)}
@@ -2131,15 +2202,34 @@ export function Office({ data }: { data: OfficeData }) {
                   {calendarDayItems.length === 0 ? (
                     <p className="hq__draft-note">Nothing planned on this day.</p>
                   ) : (
-                    <div className="hq__cal-list">
-                      {calendarDayItems.map((item) => (
-                        <button key={item.id} className="hq__cal-row" onClick={() => openDraftById(item.id)}>
-                          <i className={`hq__cal-sq hq__cal-sq--${item.state}`} />
-                          <span className="hq__cal-ch">{itemChannel(item.channel)}</span>
-                          <span className="hq__cal-title">{item.title}</span>
-                        </button>
-                      ))}
-                    </div>
+                    <>
+                      <div className="hq__cal-list">
+                        {calendarDayItems.map((item) => (
+                          <button key={item.id} className="hq__cal-row" onClick={() => openDraftById(item.id)}>
+                            <i className={`hq__cal-sq hq__cal-sq--${item.state}`} />
+                            <span className="hq__cal-ch">{itemChannel(item.channel)}</span>
+                            <span className="hq__cal-title">{item.title}</span>
+                          </button>
+                        ))}
+                      </div>
+
+                      <label className="hq__cal-move">
+                        <span>Move to…</span>
+                        <input
+                          type="date"
+                          className="hq__rename"
+                          value={calendarMove}
+                          onChange={(event) => {
+                            const day = event.target.value
+                            setCalendarMove(day)
+                            if (!day) return
+                            const ids = calendarDayItems.filter((item) => canMove(item)).map((item) => item.id)
+                            void moveDrafts(ids, day)
+                          }}
+                        />
+                      </label>
+                      <p className="hq__draft-note">Moves this day&apos;s drafts. A sent draft stays where it is.</p>
+                    </>
                   )}
                 </>
               ) : calendarCounts.total === 0 ? (
@@ -2150,6 +2240,9 @@ export function Office({ data }: { data: OfficeData }) {
               ) : (
                 <>
                   <p className="hq__cal-count">{calendarLine(calendarCounts)}</p>
+                  {calendarTotal > 80 && (
+                    <p className="hq__draft-note">Showing the first 80 of {calendarTotal}.</p>
+                  )}
                   <div className="hq__cal-head">
                     {WEEKDAYS.map((day) => (
                       <span key={day}>{day}</span>
@@ -2169,6 +2262,12 @@ export function Office({ data }: { data: OfficeData }) {
                               <button
                                 key={item.id}
                                 className="hq__cal-item"
+                                draggable={canMove(item)}
+                                onDragStart={() => setCalendarDrag(item.id)}
+                                onDragEnd={() => {
+                                  setCalendarDrag(null)
+                                  setCalendarOver(null)
+                                }}
                                 onClick={(event) => {
                                   event.stopPropagation()
                                   openDraftById(item.id)
@@ -2195,10 +2294,23 @@ export function Office({ data }: { data: OfficeData }) {
                       return (
                         <div
                           key={day.key}
-                          className="hq__cal-cell"
+                          className={['hq__cal-cell', calendarOver === day.key ? 'is-drop' : ''].join(' ').trim()}
                           role="button"
                           tabIndex={0}
                           onClick={() => setCalendarDayKey(day.key)}
+                          onDragOver={(event) => {
+                            if (!calendarDrag) return
+                            event.preventDefault()
+                            setCalendarOver(day.key)
+                          }}
+                          onDragLeave={() => setCalendarOver((key) => (key === day.key ? null : key))}
+                          onDrop={(event) => {
+                            event.preventDefault()
+                            const id = calendarDrag
+                            setCalendarDrag(null)
+                            setCalendarOver(null)
+                            if (id) void moveDrafts([id], day.key)
+                          }}
                           onKeyDown={(event) => {
                             if (event.key === 'Enter' || event.key === ' ') {
                               event.preventDefault()

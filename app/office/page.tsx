@@ -5,11 +5,9 @@ import { currentUser } from '@/lib/auth'
 import { db, ensureSchema, hasDb } from '@/lib/db'
 import { profileFromRow } from '@/lib/profile'
 import { ensureRoster } from '@/lib/roster'
-import { loadDrafts } from '@/lib/drafts-store'
-import { loadJobsWithRuns } from '@/lib/jobs-store'
 import { connectionStates } from '@/lib/publish/senders'
-import { brandListStore, brandStore, currentBrand } from '@/lib/brand-store'
-import { switchRows } from '@/lib/brands'
+import { loadBrandSlice } from '@/lib/office-brand'
+import { readMonth } from '@/lib/calendar'
 import { tickOnUse } from '@/lib/tick'
 import { toolStatus } from '@/lib/web'
 import type { ConversationData, DraftData, JobData, OfficeData } from '@/lib/types'
@@ -36,8 +34,15 @@ function SetupNeeded() {
   )
 }
 
-export default async function OfficePage() {
+export default async function OfficePage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
   if (!hasDb()) return <SetupNeeded />
+
+  const params = await searchParams
+  const month = readMonth(typeof params.month === 'string' ? params.month : null)
 
   const me = await currentUser()
   if (!me) redirect('/?auth=login')
@@ -93,15 +98,9 @@ export default async function OfficePage() {
     from office_profiles where user_id = ${me.id} limit 1
   `
 
-  // One brand on screen. Its jobs, drafts and brief are the only ones loaded,
-  // and every query still carries the owner.
-  const brand = await currentBrand(sql, me.id)
-  const brands = await brandListStore(sql).list(me.id)
-  const archivedBrands = await brandListStore(sql).list(me.id, { archived: true })
-  const jobRows = brand ? await loadJobsWithRuns(sql, me.id, brand.id) : []
-  // Every query for drafts carries user_id, here and in lib/drafts-store.ts.
-  const draftRows = brand ? await loadDrafts(sql, me.id, brand.id) : []
-  const brandVersions = brand ? await brandStore(sql).versions(me.id, brand.id).catch(() => []) : []
+  // One brand on screen. Its jobs, drafts, brief and month are the only ones
+  // loaded, and every query still carries the owner.
+  const slice = await loadBrandSlice(sql, me.id, month)
 
   const settingsRows = await sql`
     select decor from office_settings where user_id = ${me.id} limit 1
@@ -160,90 +159,8 @@ export default async function OfficePage() {
       body: String(row.body),
       createdAt: new Date(String(row.created_at)).toISOString(),
     })),
-    jobs: jobRows.map(
-      (entry): JobData => ({
-        id: entry.job.id,
-        title: entry.job.title,
-        instruction: entry.job.instruction,
-        role: entry.job.role,
-        cadence: entry.job.cadence,
-        minute: entry.job.minute,
-        hour: entry.job.hour,
-        days: entry.job.days,
-        timezone: entry.job.timezone,
-        status: entry.job.status,
-        nextRunAt: entry.job.nextRunAt,
-        lastRunAt: entry.job.lastRunAt,
-        createdAt: entry.job.createdAt,
-        runs: entry.runs,
-      }),
-    ),
-    drafts: draftRows.map(
-      (entry): DraftData => ({
-        id: entry.id,
-        jobId: entry.jobId,
-        role: entry.role,
-        title: entry.title,
-        body: entry.body,
-        channel: entry.channel,
-        status: entry.status === 'approved' ? 'approved' : 'draft',
-        plannedAt: entry.plannedAt,
-        createdAt: entry.createdAt,
-        updatedAt: entry.updatedAt,
-        approvedAt: entry.approvedAt,
-        brandName: entry.brandName,
-        brandSnapshot: entry.brandSnapshot,
-        publishStatus: entry.publishStatus,
-        publishError: entry.publishError,
-        publishedAt: entry.publishedAt,
-        sentCopy: entry.sentCopy,
-        destination: entry.destination,
-        attempts: entry.attempts,
-        nextAttemptAt: entry.nextAttemptAt,
-      }),
-    ),
+    ...slice,
     connections: connectionStates(),
-    currentBrandId: brand?.id ?? null,
-    brands: switchRows(brands, brand?.id ?? null).map((row) => ({
-      id: row.id,
-      name: row.name || 'Untitled brand',
-      current: row.current,
-      archivedAt: row.archivedAt,
-    })),
-    archivedBrands: archivedBrands.map((row) => ({
-      id: row.id,
-      name: row.name || 'Untitled brand',
-      current: row.id === brand?.id,
-      archivedAt: row.archivedAt,
-    })),
-    brand: brand
-      ? {
-          name: brand.name,
-          does: brand.does,
-          audience: brand.audience,
-          voice: brand.voice,
-          offer: brand.offer,
-          proof: brand.proof,
-          banned: brand.banned,
-          sample: brand.sample,
-          channelNotes: brand.channelNotes,
-        }
-      : null,
-    brandVersions: brandVersions.map((version) => ({
-      id: version.id,
-      savedAt: version.savedAt,
-      snapshot: {
-        name: version.snapshot.name,
-        does: version.snapshot.does,
-        audience: version.snapshot.audience,
-        voice: version.snapshot.voice,
-        offer: version.snapshot.offer,
-        proof: version.snapshot.proof,
-        banned: version.snapshot.banned,
-        sample: version.snapshot.sample,
-        channelNotes: version.snapshot.channelNotes,
-      },
-    })),
     decor,
   }
 

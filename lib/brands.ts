@@ -82,3 +82,11 @@ export function talkingAs(name: string | null | undefined): string {
   const clean = String(name ?? '').trim()
   return clean ? `Talking as ${clean}` : 'No brand yet'
 }
+
+/** Guard: a brand switch hands back only the brand now on screen. */
+export function onlyBrand<T extends { brandId: string | null }>(
+  rows: T[],
+  brandId: string | null,
+): T[] {
+  return brandId ? rows.filter((row) => row.brandId === brandId) : []
+}

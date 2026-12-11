@@ -163,5 +163,9 @@ export type OfficeData = {
   archivedBrands: BrandSwitchData[]
   brand: BrandData | null
   brandVersions: BrandVersionData[]
+  /** The month the calendar shows, and the drafts inside its grid. */
+  calendarMonth: string
+  calendarDrafts: DraftData[]
+  calendarTotal: number
   decor: string[]
 }

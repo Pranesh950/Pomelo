@@ -143,3 +143,62 @@ export function draftToolkit(sql: Sql, userId: string, brandId: string): DraftTo
     },
   }
 }
+
+/** Drafts whose planned slot falls inside the visible month grid. */
+export async function loadDraftsForRange(
+  sql: Sql,
+  userId: string,
+  brandId: string,
+  from: string,
+  to: string,
+  limit = 80,
+): Promise<{ drafts: DraftRecord[]; total: number }> {
+  const start = `${from}T00:00:00.000Z`
+  const end = new Date(Date.parse(`${to}T00:00:00.000Z`) + 86_400_000).toISOString()
+
+  const rows = await sql`
+    select id, user_id, brand_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at, brand_name, brand_snapshot, publish_status, publish_error, published_at, sent_copy, destination, publish_attempts, next_attempt_at from drafts
+    where user_id = ${userId}
+      and brand_id = ${brandId}
+      and status <> 'archived'
+      and planned_at is not null
+      and planned_at >= ${start}
+      and planned_at < ${end}
+    order by planned_at asc, created_at asc
+    limit ${limit}
+  `
+
+  const counts = await sql`
+    select count(*)::int as n from drafts
+    where user_id = ${userId}
+      and brand_id = ${brandId}
+      and status <> 'archived'
+      and planned_at is not null
+      and planned_at >= ${start}
+      and planned_at < ${end}
+  `
+
+  return { drafts: rows.map(draftFromRow), total: Number(counts[0]?.n ?? 0) }
+}
+
+/** Move planned slots. A sent draft is never touched. */
+export async function rescheduleDrafts(
+  sql: Sql,
+  userId: string,
+  brandId: string,
+  moves: { id: string; plannedAt: string }[],
+): Promise<number> {
+  let moved = 0
+  for (const move of moves) {
+    const rows = await sql`
+      update drafts set planned_at = ${move.plannedAt}, updated_at = now()
+      where id = ${move.id}
+        and user_id = ${userId}
+        and brand_id = ${brandId}
+        and publish_status <> 'sent'
+      returning id
+    `
+    if (rows.length) moved += 1
+  }
+  return moved
+}

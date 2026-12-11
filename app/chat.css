@@ -2757,3 +2757,41 @@
     font-size: 10.5px;
   }
 }
+
+/* The day under the cursor while a draft is dragged. */
+.hq__cal-cell.is-drop {
+  background: var(--wash);
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+
+.hq__cal-item[draggable='true'] {
+  cursor: grab;
+}
+
+.hq__cal-item[draggable='true']:active {
+  cursor: grabbing;
+}
+
+.hq__cal-move {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 4px;
+  color: var(--muted);
+  font-family: var(--ui);
+  font-size: 11px;
+}
+
+.hq__cal-move .hq__rename {
+  flex: 0 1 180px;
+  font-size: 12px;
+}
+
+.oc__brand-error {
+  margin: 4px 0 0 10px;
+  color: var(--muted);
+  font-family: var(--ui);
+  font-size: 11px;
+  line-height: 1.4;
+}
