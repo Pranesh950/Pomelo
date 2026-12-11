@@ -87,7 +87,7 @@
   color: var(--ink);
   font-family: var(--ui);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   transition: background 140ms ease-out;
 }
@@ -353,6 +353,18 @@
   white-space: nowrap;
 }
 
+.oc__avatar--btn {
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  transition: background 140ms ease-out, color 140ms ease-out;
+}
+
+.oc__avatar--btn:hover {
+  background: var(--wash-2);
+  color: var(--ink);
+}
+
 .oc__icon {
   display: grid;
   flex: none;
@@ -388,6 +400,7 @@
   display: none;
   align-items: center;
   height: 52px;
+  gap: 4px;
   padding: 0 16px;
 }
 
@@ -408,6 +421,39 @@
   background: var(--wash);
 }
 
+/* The thread header: 44 px of page colour, shown once the thread moves. */
+.oc__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 24px;
+  background: var(--cream);
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+
+.oc__head--on {
+  opacity: 1;
+}
+
+.oc__menu--head {
+  display: none;
+}
+
+.oc__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .oc__scrim {
   display: none;
 }
@@ -418,7 +464,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: clamp(48px, 18vh, 180px) 24px 48px;
+  padding: clamp(120px, 28vh, 260px) 24px 48px;
 }
 
 .oc__hero-inner {
@@ -652,12 +698,6 @@
   color: var(--ink);
 }
 
-.oc__empty-line {
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-}
-
 .oc__doc-list {
   max-width: 460px;
   margin: 0;
@@ -731,6 +771,11 @@
   justify-content: flex-end;
 }
 
+/* The answer starts 16 px under the question it answers. */
+.oc__turn--you + .oc__turn--agent {
+  margin-top: 16px;
+}
+
 .oc__mine {
   display: flex;
   flex-direction: column;
@@ -741,8 +786,8 @@
 
 .oc__bubble {
   max-width: 80%;
-  padding: 10px 16px;
-  border-radius: 999px;
+  padding: 12px;
+  border-radius: 10px;
   background: var(--peach-deep);
   color: var(--ink);
   font-size: 15px;
@@ -896,11 +941,18 @@
   font-weight: 500;
 }
 
-/* copy, retry and the verdict: quiet marks, not a toolbar */
+/* copy, retry and the verdict: 16 px marks in 28 px boxes, 8 px apart */
 
 .oc .chat__actions {
-  gap: 2px;
+  gap: 8px;
   margin: 6px 0 0;
+  opacity: 0;
+  transition: opacity 140ms ease-out;
+}
+
+.oc__turn--agent:hover .chat__actions,
+.oc .chat__actions:focus-within {
+  opacity: 1;
 }
 
 .oc .chat__act {
@@ -909,7 +961,7 @@
   border: 0;
   border-radius: 10px;
   background: none;
-  color: var(--faint);
+  color: rgba(25, 21, 18, 0.55);
   transition: background 140ms ease-out, color 140ms ease-out;
 }
 
@@ -919,8 +971,19 @@
 }
 
 .oc .chat__act svg {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
+}
+
+/* A touch screen has no hover, so the marks stay at 40%. */
+@media (hover: none) {
+  .oc .chat__actions {
+    opacity: 1;
+  }
+
+  .oc .chat__act {
+    color: rgba(25, 21, 18, 0.4);
+  }
 }
 
 /* ---------- the run line ---------- */
@@ -1065,7 +1128,7 @@
 .oc__note {
   margin: 10px 0 0;
   color: var(--faint);
-  font-size: 12px;
+  font-size: 11px;
   text-align: center;
 }
 
@@ -1111,6 +1174,16 @@
 
   .oc__hero {
     padding: 34px 16px 32px;
+  }
+
+  .oc__head {
+    gap: 4px;
+    padding: 0 16px;
+    opacity: 1;
+  }
+
+  .oc__menu--head {
+    display: grid;
   }
 
   .oc__quiet {

@@ -136,6 +136,12 @@ function IconGear() {
 
 /* ---------- helpers ---------- */
 
+/** A chat keeps its title once the first message names it. */
+function titleOf(value: string): string {
+  const title = value.trim()
+  return title && title.toLowerCase() !== 'new chat' ? title : ''
+}
+
 function day(iso: string): string {
   const date = new Date(iso)
   const now = new Date()
@@ -191,6 +197,7 @@ export function OfficeChat({
   const [searchOpen, setSearchOpen] = useState(false)
   const [hello, setHello] = useState('Hello')
   const [jump, setJump] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
   const area = useRef<HTMLTextAreaElement | null>(null)
   const scroll = useRef<HTMLDivElement | null>(null)
@@ -202,13 +209,17 @@ export function OfficeChat({
   const groups = useMemo(() => groupMessages(messages), [messages])
   const threadMode = messages.length > 0 || busy
 
-  const pinned = conversations[0] ?? null
+  // A chat without a title yet has no name to show, so the list skips it.
+  const named = useMemo(() => conversations.filter((item) => titleOf(item.title)), [conversations])
+  const pinned = named[0] ?? null
   const recents = useMemo(() => {
-    const rest = conversations.slice(1)
+    const rest = named.slice(1)
     if (!query.trim()) return rest
     const needle = query.trim().toLowerCase()
     return rest.filter((item) => item.title.toLowerCase().includes(needle))
-  }, [conversations, query])
+  }, [named, query])
+  const activeTitle =
+    titleOf(conversations.find((item) => item.id === activeId)?.title ?? '') || `${name} · CMO`
 
   useEffect(() => {
     const element = scroll.current
@@ -249,6 +260,7 @@ export function OfficeChat({
     const near = element.scrollHeight - element.scrollTop - element.clientHeight < 90
     stick.current = near
     setJump(!near)
+    setScrolled(element.scrollTop > 8)
   }
 
   const composer = (
@@ -404,7 +416,7 @@ export function OfficeChat({
           <p className="oc__group-label">
             Recents <IconChevron />
           </p>
-          {conversations.length === 0 && <p className="oc__hint">No chats yet.</p>}
+          {named.length === 0 && <p className="oc__hint">No chats yet.</p>}
           {recents.map((conversation) => (
             <button
               key={conversation.id}
@@ -419,7 +431,7 @@ export function OfficeChat({
               {conversation.title}
             </button>
           ))}
-          {conversations.length > 1 && recents.length === 0 && <p className="oc__hint">No chat matches that.</p>}
+          {named.length > 1 && recents.length === 0 && <p className="oc__hint">No chat matches that.</p>}
         </div>
 
         <div className="oc__foot">
@@ -441,11 +453,16 @@ export function OfficeChat({
       {drawer && <button type="button" className="oc__scrim" onClick={() => setDrawer(false)} aria-label="Close the menu" />}
 
       <main className="oc__main">
-        <header className="oc__top">
-          <button type="button" className="oc__menu" onClick={() => setDrawer(true)} aria-label="Open the menu">
-            <IconMenu />
-          </button>
-        </header>
+        {!threadMode && (
+          <header className="oc__top">
+            <button type="button" className="oc__menu" onClick={() => setDrawer(true)} aria-label="Open the menu">
+              <IconMenu />
+            </button>
+            <button type="button" className="oc__avatar oc__avatar--btn" onClick={onOpenSettings} aria-label="Open settings">
+              {company.slice(0, 1).toUpperCase()}
+            </button>
+          </header>
+        )}
 
         {!threadMode ? (
           <div className="oc__hero">
@@ -474,16 +491,14 @@ export function OfficeChat({
                 </p>
               )}
 
-              <section className="oc__artifacts" aria-label="Recent deliverables">
-                <div className="oc__artifacts-head">
-                  <h2>Recent deliverables</h2>
-                  <button type="button" className="oc__link" onClick={onOpenStudio}>
-                    View all
-                  </button>
-                </div>
-                {documents.length === 0 ? (
-                  <p className="oc__empty-line">Nothing yet. Ask the team and the first deliverable lands here.</p>
-                ) : (
+              {documents.length > 0 && (
+                <section className="oc__artifacts" aria-label="Recent deliverables">
+                  <div className="oc__artifacts-head">
+                    <h2>Recent deliverables</h2>
+                    <button type="button" className="oc__link" onClick={onOpenStudio}>
+                      View all
+                    </button>
+                  </div>
                   <ul className="oc__doc-list">
                     {documents.slice(0, 3).map((doc) => (
                       <li key={doc.id}>
@@ -494,8 +509,8 @@ export function OfficeChat({
                       </li>
                     ))}
                   </ul>
-                )}
-              </section>
+                </section>
+              )}
 
               <input
                 ref={file}
@@ -512,6 +527,15 @@ export function OfficeChat({
           </div>
         ) : (
           <>
+            <header className={scrolled ? 'oc__head oc__head--on' : 'oc__head'}>
+              <button type="button" className="oc__menu oc__menu--head" onClick={() => setDrawer(true)} aria-label="Open the menu">
+                <IconMenu />
+              </button>
+              <p className="oc__title">{activeTitle}</p>
+              <button type="button" className="oc__avatar oc__avatar--btn" onClick={onOpenSettings} aria-label="Open settings">
+                {company.slice(0, 1).toUpperCase()}
+              </button>
+            </header>
             <div className="oc__thread" ref={scroll} onScroll={onScroll}>
               <div className="oc__col">
                 {groups.map((group) => (
