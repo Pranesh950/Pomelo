@@ -234,6 +234,17 @@ const SCHEMA_STATEMENTS = [
   `alter table users add column if not exists current_brand_id uuid`,
   `alter table jobs add column if not exists brand_id uuid references brands(id) on delete set null`,
   `alter table drafts add column if not exists brand_id uuid references brands(id) on delete set null`,
+
+  // This table is made before anything alters it. A statement that names a
+  // table which does not exist fails, and that one failure stops the whole
+  // schema run, so a later create would leave the office with no database.
+  `create table if not exists brand_profile_versions (
+    id uuid primary key default gen_random_uuid(),
+    user_id uuid not null references users(id) on delete cascade,
+    snapshot jsonb not null,
+    saved_at timestamptz not null default now()
+  )`,
+  `create index if not exists brand_versions_user_idx on brand_profile_versions (user_id, saved_at desc)`,
   `alter table brand_profile_versions add column if not exists brand_id uuid references brands(id) on delete set null`,
 
   // The old single profile becomes the owner's first brand, once.
@@ -254,13 +265,6 @@ const SCHEMA_STATEMENTS = [
    where brand_id is null`,
   `update users set current_brand_id = (select b.id from brands b where b.user_id = users.id order by b.created_at asc limit 1)
    where current_brand_id is null`,
-  `create table if not exists brand_profile_versions (
-    id uuid primary key default gen_random_uuid(),
-    user_id uuid not null references users(id) on delete cascade,
-    snapshot jsonb not null,
-    saved_at timestamptz not null default now()
-  )`,
-  `create index if not exists brand_versions_user_idx on brand_profile_versions (user_id, saved_at desc)`,
   `create index if not exists drafts_publish_idx on drafts (publish_status, next_attempt_at)`,
   `create index if not exists drafts_user_idx on drafts (user_id, created_at desc)`,
   `create index if not exists drafts_job_idx on drafts (job_id)`,
