@@ -1,0 +1,82 @@
+# What the agent system can do today
+
+Checked against the code on 2026-12-11. Every claim names a file or a function.
+Status words: **real** (it runs), **stub** (it looks done but does nothing), **missing**.
+
+## 1. Agents
+
+- One account gets 10 seats: 1 CMO and 9 specialists (content, seo, paid, email, social, brand, analytics, video, copy). This is the `ROLES` array in `lib/roles.ts`. It is not "Rex plus ten": Rex is one possible CMO name from `pickName` in the same file.
+- Seats are created at signup (`signup` case, `app/api/action/route.ts`) and any missing seat is added on the next visit by `ensureRoster` in `lib/roster.ts`.
+- **A reply picks an agent this way:** the composer always sends to the CMO. `send()` in `app/office/Office.tsx` uses `cmo.id`; the `chat` case in `app/api/action/route.ts` accepts any owned `agentId`, but no UI sends a specialist one. A specialist opens as a card (`openAgent`) and shows only its latest document and message.
+- With a model key, the CMO answers through `aiChat` (`lib/ai.ts`), or through the nanobot gateway when it is configured (`nanobotChat`, `lib/nanobot.ts`). The CMO can call `delegate_to_specialist`, which runs a second agent to write one document (`cmoReply`, `lib/ai.ts`). Specialists have no delegation tool.
+- With no model key, the reply is a keyword-matched house answer (`reply`, `lib/knowledge.ts`), and `suggestedRole` may attach a fixed playbook document (`buildPlaybook`, `lib/playbooks.ts`). This is a stub, not reasoning.
+- **Who can act alone:** nobody. Each agent runs inside one HTTP request, started by a user action. There is no agent loop that starts work on its own (see 3). The hero chat on the landing page is a fixed string (`REPLY`, `components/VeraChat.tsx`).
+- The `pause` flag (`app/api/action/route.ts`, `pause` case) changes the sprite pose only. A paused agent still accepts a chat request.
+
+## 2. Tools
+
+| Ability | Status | Where |
+| --- | --- | --- |
+| Read a file | missing | No tool reads file bytes. `video-brief` reads only name, length and dimensions (`app/api/action/route.ts`; `buildEditBrief`, `lib/video.ts`). |
+| Write a file | partial | The agent writes rows to `documents` (title, kind, body). No bytes, no edit, no delete: insert only in `app/api/action/route.ts`. |
+| Search the web | real, needs a key | `webSearch` and `toolStatus` in `lib/web.ts`. Needs `TAVILY_API_KEY`, `BRAVE_SEARCH_API_KEY` or `SERPER_API_KEY`; absent with no key. |
+| Fetch one page | real, on by default | `fetchPage`, `lib/web.ts`. Public http(s) only, 12 s timeout, 12k characters. |
+| Browse, click, type | real, needs a browser | `browsePage`, `lib/web.ts`. Needs `BROWSER_WS_ENDPOINT`; optional `BROWSER_STORAGE_STATE` cookies. Off by default. |
+| Edit a page | missing | `browse_page` clicks and types inside a remote browser. Nothing is saved and no site is changed. |
+| Generate an image | missing | No image call anywhere in `app/`, `lib/` or the dependencies. |
+| Call a model | real | `aiChat`, `aiDocument` in `lib/ai.ts`. Default router `openrouter/free` or `OPENAI_API_KEY`. CMO may use nanobot (`lib/nanobot.ts`). |
+| Send an email | missing | No mail library or route in `package.json` or `app/api/`. |
+| Post to a social site | missing | No client in the code. The `channels` table in `lib/db.ts` is never read or written: stub. |
+| Touch the database | missing as a tool | No SQL or query tool. Agents reach fixed handlers only through `POST /api/action`. |
+| MCP web tools | real, needs a token | `POST /api/mcp` (`app/api/mcp/route.ts`) exposes the same three web tools to the nanobot when `MCP_TOKEN` is set. |
+| Schedule a job | real, draft only | `create_job` and `manage_jobs` in `cmoReply` (`lib/ai.ts`), backed by `lib/jobs-store.ts`. A run writes a draft; nothing is published. |
+
+## 3. Scheduling
+
+**Real, as of 2026-12-11.** The `jobs` and `job_runs` tables are in `SCHEMA_STATEMENTS` (`lib/db.ts`). The CMO creates rows with `create_job`, one per time (`lib/ai.ts`, `lib/jobs-store.ts`), and `app/api/cron/tick/route.ts` runs due jobs through `aiDocument`. Vercel calls the route on a schedule (`vercel.json`); a `CRON_SECRET` header is required.
+
+A tick claims a job with one `UPDATE` before it runs, so two overlapping ticks cannot fire it twice (`runDueJobs`, `lib/jobs.ts`). Each tick runs at most 5 jobs, inside one request. There is still no separate worker process and no queue.
+
+## 4. Publishing
+
+**Missing.** No outbound client exists: no mail, no Substack, LinkedIn or X SDK, no webhook sender. Documents have `kind` and `created_at` but no state, so there is no draft, queue or publish action (`documents`, `lib/db.ts`). The only outbound write in the repo is the network waitlist (`app/api/network/route.ts`), which is not agent output.
+
+## 5. Approval
+
+**Stub.** There is a per-agent `approved` boolean with an Approve button (Team panel, `setFlag` in `app/office/Office.tsx`; `approve` case in `app/api/action/route.ts`). Nothing reads it as a gate: replies and documents are produced either way. The UI reads it only to show the Approve button (`app/office/Office.tsx`) and to pick a resting pose (`components/PixelOffice.tsx`). There is no approval step on a document and no approve-before-publish flow.
+
+## 6. Memory
+
+**Real for text, narrow.** One row per user in `office_profiles` (`lib/db.ts`): website, sells, audience, pain, stage, goal, channels, budget, traction, voice, competitors, complete. It is read by `profileFromRow` and sent on every CMO turn (`profileLines` in `lib/profile.ts`; `companyFile` in `lib/ai.ts`).
+
+Chats persist in `conversations` and `messages`. Each CMO conversation stores a `nanobot_chat_id`, so nanobot keeps its own session memory (`lib/nanobot.ts`). The CMO brief also gets the last 8 document titles and, when the thread is empty, recent messages from other threads (`chat` case).
+
+Not stored: a separate voice guide, a positioning doc, past campaign results, or anything learned from a reply. Only the brief fields persist.
+
+## 7. Assets
+
+**Partial.** Agents create `documents` rows: title, kind, body, `created_at`. They are insert-only, with no version and no edit or delete (`app/api/action/route.ts`). The UI lists three as "Recent deliverables" (`components/OfficeChat.tsx`) and one per desk card.
+
+`media` holds human video uploads only: 60 MB cap, bytes stored as base64 in `media_chunks` in Postgres (`app/api/media/route.ts`, `app/api/media/[id]/route.ts`). Agents see a clip's name, length and shape, never its content. No image, sheet or design assets. No named library with versions.
+
+## 8. Campaigns and calendar
+
+**Missing.** No table for campaigns, posts, slots or dates (`lib/db.ts`). A calendar exists only as markdown inside a playbook document (`editorial-calendar`, `lib/playbooks.ts`). Nothing tracks what goes out, when, or on which channel.
+
+## 9. Numbers
+
+**Missing.** Nothing reads open rate, clicks, followers or spend. There is no analytics key in `.env.example` and no import route. Reports are text, and the house rules forbid invented numbers (`lib/ai.ts`); the model has to ask the user for the data.
+
+## 10. Notifications
+
+**Missing.** No email, push or webhook sender. Nothing tells the owner that a job finished or needs a yes. Everything appears only inside `/office`.
+
+## 11. Accounts and projects
+
+**One company per account.** `users.company` is one text field. `office_profiles` is keyed by `user_id`, and `agents` is unique on `(user_id, role)` (`lib/db.ts`). There is no second brand and no project table.
+
+## 12. Limits
+
+- **10 customers:** fine, with one Postgres database, one Vercel function and a 120 s request. The 60 MB clips sit in Postgres as base64 rows (`media_chunks`), so storage grows fast.
+- **100 customers:** free-model rate limits and 45 s hedging arrive first (`HEDGE_DELAY_MS`, `app/api/action/route.ts`); every turn loads 12 history messages, 400 messages, 60 documents and 24 clips per office load (`app/office/page.tsx`), and nothing runs in the background.
+- **1,000 customers:** the shared database, in-database media, `ensureSchema` on cold start and a single request per turn run out first; with no queue, one slow model call holds a request, and every account shares the same model keys and rate limit.
