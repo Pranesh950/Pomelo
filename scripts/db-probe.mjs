@@ -69,6 +69,16 @@ async function main() {
     return
   }
 
+  // The first statement in the deployed schema list that names the missing table.
+  try {
+    await sql.query(
+      'alter table brand_profile_versions add column if not exists brand_id uuid references brands(id) on delete set null',
+    )
+    console.log('DBPROBE the brand_profile_versions alter succeeded')
+  } catch (error) {
+    console.log(`DBPROBE schema statement FAILED ${describe(error)}`)
+  }
+
   for (const name of ['users', 'sessions', 'brands', 'brand_profiles', 'brand_profile_versions', 'drafts', 'jobs']) {
     try {
       const rows = await sql.query(`select to_regclass('public.${name}') as oid`)
