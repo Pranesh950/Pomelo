@@ -51,7 +51,7 @@ curl -s -H "Authorization: Bearer $CRON_SECRET" https://startupwiki.tech/api/cro
 The JSON says what the tick did:
 
 ```json
-{ "ok": true, "at": "2026-12-11T09:00:04.120Z", "due": 3, "ran": 3, "failed": 0, "skipped": 0, "late": 0, "ms": 8120 }
+{ "ok": true, "at": "2026-12-11T09:00:04.120Z", "due": 3, "ran": 3, "failed": 0, "skipped": 0, "late": 0, "sent": 0, "sendFailed": 0, "retrying": 0, "ms": 8120 }
 ```
 
 - `due`: jobs that were due.
@@ -59,6 +59,7 @@ The JSON says what the tick did:
 - `failed`: jobs whose run failed; the error is on the run row.
 - `skipped`: jobs another tick had already claimed.
 - `late`: runs that started after their planned time.
+- `sent`, `sendFailed`, `retrying`: queued drafts the tick sent, failed for good, or will retry. See `docs/publish.md`.
 
 Without a header, or with the wrong one, the route answers 401. With no
 `CRON_SECRET` set on the server it answers 503.

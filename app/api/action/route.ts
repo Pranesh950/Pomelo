@@ -12,6 +12,9 @@ import { jobToolkit } from '@/lib/jobs-store'
 import type { CreatedJob } from '@/lib/jobs'
 import { draftToolkit, draftStore, loadDrafts } from '@/lib/drafts-store'
 import { approveDraft, reopenDraft, type CreatedDraft, type DraftStatus } from '@/lib/drafts'
+import { queueDraft } from '@/lib/publish/queue'
+import { publishStore } from '@/lib/publish/store'
+import { tickNow } from '@/lib/tick'
 import { pickName, ROLE_MAP } from '@/lib/roles'
 import { ensureRoster } from '@/lib/roster'
 import { buildEditBrief } from '@/lib/video'
@@ -825,6 +828,29 @@ export async function POST(request: Request) {
         draft = (await reopenDraft(store, me.id, draftId)) ?? draft
       }
       return ok({ draft })
+    }
+
+    /** Queue one approved draft, then send it through the same tick. */
+    case 'draft-publish': {
+      const me = await currentUser()
+      if (!me) return bad('Your session expired. Log in again.', 401)
+
+      const draftId = String(payload.draftId ?? '')
+      if (!UUID_RE.test(draftId)) return bad('That draft is not here.', 404)
+
+      const store = draftStore(sql)
+      const existing = await store.get(me.id, draftId)
+      if (!existing) return bad('That draft is not here.', 404)
+
+      const destination = String(payload.destination ?? existing.destination ?? '').trim()
+      const queued = await queueDraft(publishStore(sql), { userId: me.id, id: draftId, destination })
+      if (!queued.ok) return bad(queued.error)
+
+      // The tick claims the row before it sends, so a second click or a cron
+      // cannot send the same draft twice.
+      const report = await tickNow({ publishOnly: true })
+      const draft = await store.get(me.id, draftId)
+      return ok({ draft: draft ?? queued.draft, report })
     }
 
     case 'decor': {

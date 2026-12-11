@@ -2,6 +2,7 @@ import { aiDocument, aiEnabled, describe as describeAiError } from './ai'
 import { db, ensureSchema, hasDb } from './db'
 import { createDraftFromRun } from './drafts'
 import { draftStore } from './drafts-store'
+import { publishNow } from './publish/store'
 import { cadenceWords, runDueJobs, type JobRecord } from './jobs'
 import { jobStore } from './jobs-store'
 import { profileFromRow, profileLines } from './profile'
@@ -25,6 +26,12 @@ export type TickReport = {
   failed: number
   skipped: number
   late: number
+  /** Drafts sent by the publish queue during this tick. */
+  sent: number
+  /** Drafts that used their last attempt and are now failed. */
+  sendFailed: number
+  /** Drafts that failed but will be tried again. */
+  retrying: number
   ms: number
   error?: string
 }
@@ -44,11 +51,26 @@ function jobPrompt(job: JobRecord): string {
   ].join('\n')
 }
 
-/** Find due jobs, run them one by one, write a run row and set the next run. */
-export async function tickNow(options: { limit?: number } = {}): Promise<TickReport> {
+/**
+ * Find due jobs, run them, then send the queued drafts. A click passes
+ * `publishOnly` so it sends the queue without starting job runs.
+ */
+export async function tickNow(options: { limit?: number; publishOnly?: boolean } = {}): Promise<TickReport> {
   const at = new Date()
   const started = Date.now()
-  const empty = { ok: false, at: at.toISOString(), due: 0, ran: 0, failed: 0, skipped: 0, late: 0, ms: 0 }
+  const empty = {
+    ok: false,
+    at: at.toISOString(),
+    due: 0,
+    ran: 0,
+    failed: 0,
+    skipped: 0,
+    late: 0,
+    sent: 0,
+    sendFailed: 0,
+    retrying: 0,
+    ms: 0,
+  }
 
   if (!hasDb()) return { ...empty, error: 'DATABASE_URL is not set.' }
   try {
@@ -60,7 +82,9 @@ export async function tickNow(options: { limit?: number } = {}): Promise<TickRep
   const sql = db()
   const deadline = Date.now() + RUN_BUDGET_MS
 
-  const result = await runDueJobs({
+  const result = options.publishOnly
+    ? { due: 0, ran: 0, failed: 0, skipped: 0, late: 0 }
+    : await runDueJobs({
     store: jobStore(sql),
     now: at,
     limit: options.limit ?? MAX_JOBS_PER_TICK,
@@ -115,7 +139,21 @@ export async function tickNow(options: { limit?: number } = {}): Promise<TickRep
     },
   })
 
-  return { ok: true, at: at.toISOString(), ...result, ms: Date.now() - started }
+  // Queued drafts go out here, after the jobs. A cron tick and a Publish click
+  // share this path, and the claim inside makes a double send impossible.
+  let sent = 0
+  let sendFailed = 0
+  let retrying = 0
+  try {
+    const published = await publishNow(sql, { limit: 3 })
+    sent = published.sent
+    sendFailed = published.failed
+    retrying = published.retried
+  } catch (error) {
+    console.error('publish failed:', error instanceof Error ? error.message : 'unknown error')
+  }
+
+  return { ok: true, at: at.toISOString(), ...result, sent, sendFailed, retrying, ms: Date.now() - started }
 }
 
 /* ------------------------- a tick on page load ------------------------- */
@@ -136,8 +174,10 @@ export async function tickOnUse(): Promise<void> {
   onUseRunning = true
   try {
     const report = await tickNow()
-    if (report.ran || report.failed) {
-      console.log(`tick on use: due ${report.due}, ran ${report.ran}, failed ${report.failed}, late ${report.late}`)
+    if (report.ran || report.failed || report.sent) {
+      console.log(
+        `tick on use: due ${report.due}, ran ${report.ran}, failed ${report.failed}, late ${report.late}, sent ${report.sent}`,
+      )
     }
   } catch (error) {
     console.error('tick on use failed:', error instanceof Error ? error.message : 'unknown error')

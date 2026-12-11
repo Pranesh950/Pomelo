@@ -35,6 +35,7 @@ type Props = {
   onOpenJobs: () => void
   onOpenDrafts: () => void
   onOpenDraft: (id: string) => void
+  onOpenConnections: () => void
   onOpenDoc: (id: string) => void
   onUpload: (file: File) => void
 }
@@ -84,6 +85,16 @@ function IconDraft() {
       <path d="M6 3.5h8l4.5 4.5v12.5H6z" />
       <path d="M14 3.5V8h4.5" />
       <path d="M9 12h6M9 15.5h6M9 19h4" />
+    </svg>
+  )
+}
+
+function IconPlug() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" {...S} aria-hidden="true">
+      <path d="M9 3v5M15 3v5" />
+      <path d="M6 8h12v2a6 6 0 0 1-12 0z" />
+      <path d="M12 16v5" />
     </svg>
   )
 }
@@ -218,6 +229,7 @@ export function OfficeChat({
   onOpenJobs,
   onOpenDrafts,
   onOpenDraft,
+  onOpenConnections,
   onOpenDoc,
   onUpload,
 }: Props) {
@@ -421,6 +433,9 @@ export function OfficeChat({
           </button>
           <button type="button" className="oc__row" onClick={onOpenDrafts}>
             <IconDraft /> Drafts
+          </button>
+          <button type="button" className="oc__row" onClick={onOpenConnections}>
+            <IconPlug /> Connections
           </button>
           <a className="oc__row" href="/network">
             <IconNetwork /> Ad network <span className="oc__beta">Beta</span>

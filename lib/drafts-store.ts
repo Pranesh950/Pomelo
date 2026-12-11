@@ -1,5 +1,6 @@
 import type { Sql } from './db'
 import type { DraftChannel, DraftRecord, DraftStatus, DraftStore, DraftToolkit } from './drafts'
+import { PUBLISH_STATUSES, type PublishStatus } from './publish/types'
 import { validChannel } from './drafts'
 
 type Row = Record<string, any>
@@ -23,7 +24,19 @@ function draftFromRow(row: Row): DraftRecord {
     createdAt: iso(row.created_at),
     updatedAt: iso(row.updated_at),
     approvedAt: row.approved_at ? iso(row.approved_at) : null,
+    publishStatus: publishStatus(row.publish_status),
+    publishError: row.publish_error ? String(row.publish_error) : null,
+    publishedAt: row.published_at ? iso(row.published_at) : null,
+    sentCopy: row.sent_copy === null || row.sent_copy === undefined ? null : String(row.sent_copy),
+    destination: row.destination === null || row.destination === undefined ? null : String(row.destination),
+    attempts: Number(row.publish_attempts ?? 0),
+    nextAttemptAt: row.next_attempt_at ? iso(row.next_attempt_at) : null,
   }
+}
+
+function publishStatus(value: unknown): PublishStatus {
+  const text = String(value ?? '')
+  return (PUBLISH_STATUSES as string[]).includes(text) ? (text as PublishStatus) : 'not_queued'
 }
 
 export function draftStore(sql: Sql): DraftStore {
@@ -40,14 +53,14 @@ export function draftStore(sql: Sql): DraftStore {
           ${channel},
           ${plannedAt ? plannedAt.toISOString() : null}
         )
-        returning id, user_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at
+        returning id, user_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at, publish_status, publish_error, published_at, sent_copy, destination, publish_attempts, next_attempt_at
       `
       return draftFromRow(rows[0])
     },
 
     async list(userId) {
       const rows = await sql`
-        select id, user_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at from drafts
+        select id, user_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at, publish_status, publish_error, published_at, sent_copy, destination, publish_attempts, next_attempt_at from drafts
         where user_id = ${userId} and status <> 'archived'
         order by created_at desc
         limit 80
@@ -57,7 +70,7 @@ export function draftStore(sql: Sql): DraftStore {
 
     async get(userId, id) {
       const rows = await sql`
-        select id, user_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at from drafts
+        select id, user_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at, publish_status, publish_error, published_at, sent_copy, destination, publish_attempts, next_attempt_at from drafts
         where user_id = ${userId} and id = ${id}
         limit 1
       `
@@ -73,7 +86,7 @@ export function draftStore(sql: Sql): DraftStore {
           body = coalesce(${body}, body),
           updated_at = ${at.toISOString()}
         where user_id = ${userId} and id = ${id}
-        returning id, user_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at
+        returning id, user_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at, publish_status, publish_error, published_at, sent_copy, destination, publish_attempts, next_attempt_at
       `
       return rows[0] ? draftFromRow(rows[0]) : null
     },
@@ -86,7 +99,7 @@ export function draftStore(sql: Sql): DraftStore {
           approved_at = ${approvedAt},
           updated_at = ${at.toISOString()}
         where user_id = ${userId} and id = ${id}
-        returning id, user_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at
+        returning id, user_id, job_id, role, title, body, channel, status, planned_at, created_at, updated_at, approved_at, publish_status, publish_error, published_at, sent_copy, destination, publish_attempts, next_attempt_at
       `
       return rows[0] ? draftFromRow(rows[0]) : null
     },

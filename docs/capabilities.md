@@ -39,11 +39,11 @@ A tick claims a job with one `UPDATE` before it runs, so two overlapping ticks c
 
 ## 4. Publishing
 
-**Missing.** No outbound client exists: no mail, no Substack, LinkedIn or X SDK, no webhook sender. Agent text now lands in `drafts` (`lib/db.ts`, `lib/drafts.ts`), where the owner can read, edit, approve, copy and download it (`Drafts` panel, `app/office/Office.tsx`). A draft has a channel but no publish action, so nothing leaves the product. The only outbound write in the repo is the network waitlist (`app/api/network/route.ts`), which is not agent output.
+**Partial, as of 2026-12-11.** Agent text lands in `drafts` (`lib/db.ts`, `lib/drafts.ts`), where the owner can read, edit, approve, copy and download it. An approved draft can be queued and sent (`docs/publish.md`): one claim per draft, three attempts with a growing delay, `sent_copy` kept before the network call. Email has a real sender through SMTP (`lib/publish/senders.ts`, nodemailer). Substack, LinkedIn and X are stubs and answer “not connected”. The Connections panel shows each channel with the credential it needs and collects no secret. Nothing is connected today, so nothing leaves the product. The only other outbound write is the network waitlist (`app/api/network/route.ts`).
 
 ## 5. Approval
 
-**Real for drafts, stub for agents.** A draft has `status` and `approved_at` (`drafts`). Approve means the owner read the text and said yes (`draft-status`, `approveDraft`); the state shows on the draft and the body says “Approved · nothing sent yet”. Editing an approved draft returns it to Draft, so the yes always points at the text on screen. The per-agent `approved` boolean is still only cosmetic: Agent jobs and documents are produced without it (`setFlag`, Team panel). No approve-before-publish flow exists because publishing does not exist.
+**Real for drafts, stub for agents.** A draft has `status` and `approved_at` (`drafts`). Approve means the owner read the text and said yes (`draft-status`, `approveDraft`); the state shows on the draft and the body says “Approved · nothing sent yet”, or the publish state once queued. The approval check repeats at queue time and at send time, inside the `UPDATE` (`lib/publish/store.ts`), so an unapproved draft cannot go out. Editing an approved draft returns it to Draft, so the yes always points at the text on screen. The per-agent `approved` boolean is still only cosmetic: Agent jobs and documents are produced without it (`setFlag`, Team panel). No approve-before-publish flow exists because publishing does not exist.
 
 ## 6. Memory
 

@@ -60,6 +60,21 @@ export type DraftData = {
   createdAt: string
   updatedAt: string
   approvedAt: string | null
+  publishStatus: 'not_queued' | 'queued' | 'sending' | 'sent' | 'failed'
+  publishError: string | null
+  publishedAt: string | null
+  sentCopy: string | null
+  destination: string | null
+  attempts: number
+  nextAttemptAt: string | null
+}
+
+/** One publish channel, as the Connections panel shows it. */
+export type ConnectionData = {
+  channel: string
+  label: string
+  needs: string
+  connected: boolean
 }
 
 export type JobData = {
@@ -112,5 +127,6 @@ export type OfficeData = {
   documents: DocData[]
   jobs: JobData[]
   drafts: DraftData[]
+  connections: ConnectionData[]
   decor: string[]
 }

@@ -16,6 +16,7 @@ import { MAX_CLIP_BYTES, CHUNK_BYTES, aspectLabel, formatBytes, formatSeconds } 
 import { ROLE_MAP } from '@/lib/roles'
 import { cadenceWords, plainTime, zonedWords } from '@/lib/jobs'
 import { channelLabel, csvFromMarkdown, draftFileName, type DraftChannel } from '@/lib/drafts'
+import { publishChannelLabel } from '@/lib/publish/types'
 import type {
   AgentData,
   ConversationData,
@@ -34,7 +35,7 @@ type WorkMode = 'brief' | 'research'
 
 /** Mirrors the server rule: a link or a lookup gets the web tools. */
 const RESEARCH_RE = /(https?:\/\/\S+|\b(look up|search the web|google|browse|visit|open the (site|page|link)|check (their|the|our) (site|website|pricing|page))\b)/i
-type Panel = 'studio' | 'team' | 'settings' | 'jobs' | 'drafts' | null
+type Panel = 'studio' | 'team' | 'settings' | 'jobs' | 'drafts' | 'connections' | null
 /** A job line under a reply, in the shape the chat card needs. */
 type JobCard = { id: string; title: string; when: string }
 type DraftCard = { id: string; title: string; channel: string }
@@ -111,6 +112,31 @@ function whenWords(iso: string | null): string {
   return date.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
 }
 
+/** The 11px line under a draft's state. Publish states speak here. */
+function publishLine(draft: DraftData): string | null {
+  switch (draft.publishStatus) {
+    case 'queued':
+      return draft.publishError ? `Queued · retrying: ${draft.publishError}` : 'Queued · nothing sent yet'
+    case 'sending':
+      return 'Sending now.'
+    case 'sent':
+      return draft.publishedAt ? `Sent on ${whenWords(draft.publishedAt)} · copy kept` : 'Sent · copy kept'
+    case 'failed':
+      return `Failed · ${draft.publishError ?? 'unknown error'}`
+    default:
+      return null
+  }
+}
+
+/** The state on a draft. Publishing outranks the approval word. */
+function draftState(draft: DraftData): string {
+  if (draft.publishStatus === 'sent') return 'Sent'
+  if (draft.publishStatus === 'failed') return 'Failed'
+  if (draft.publishStatus === 'queued') return 'Queued'
+  if (draft.publishStatus === 'sending') return 'Sending'
+  return draft.status === 'approved' ? 'Approved' : 'Draft'
+}
+
 /** One line about a run: a draft, a failure, or work in progress. */
 function runLine(run: JobRunData): string {
   const late = run.late ? 'Late · ' : ''
@@ -184,6 +210,9 @@ export function Office({ data }: { data: OfficeData }) {
   const [editingDraft, setEditingDraft] = useState<string | null>(null)
   const [editBody, setEditBody] = useState('')
   const [copied, setCopied] = useState(false)
+  const [openConnection, setOpenConnection] = useState<string | null>(null)
+  const [publishFor, setPublishFor] = useState<string | null>(null)
+  const [destination, setDestination] = useState('')
   const [decor, setDecor] = useState<string[]>(data.decor)
   const [clips, setClips] = useState<MediaData[]>(data.media)
   const [conversations, setConversations] = useState<ConversationData[]>(data.conversations)
@@ -644,6 +673,15 @@ export function Office({ data }: { data: OfficeData }) {
     setCopied(false)
   }
 
+  function openConnections() {
+    setView('chat')
+    setProfileId(null)
+    setPanel('connections')
+    setOpenConnection(null)
+    setOpenDraft(null)
+    setEditingDraft(null)
+  }
+
   function openDraftById(id: string) {
     setView('chat')
     setProfileId(null)
@@ -725,6 +763,44 @@ export function Office({ data }: { data: OfficeData }) {
     } catch {
       setError('This browser did not allow the copy. Select the text and copy it by hand.')
     }
+  }
+
+  /** Queue the draft, then let the shared tick send it. A second click is safe. */
+  async function publishDraft(draft: DraftData, target?: string) {
+    if (busy) return
+    setBusy(`publish-${draft.id}`)
+    setError('')
+
+    const result = await call({ type: 'draft-publish', draftId: draft.id, destination: target ?? draft.destination ?? '' })
+    setBusy(null)
+    if (!result.ok) {
+      setError(result.error ?? 'That draft was not published.')
+      return
+    }
+
+    const next = result.draft as DraftData | undefined
+    if (next) {
+      setDrafts((prev) =>
+        prev.map((item) =>
+          item.id === draft.id
+            ? {
+                ...item,
+                publishStatus: next.publishStatus,
+                publishError: next.publishError,
+                publishedAt: next.publishedAt,
+                sentCopy: next.sentCopy,
+                destination: next.destination,
+                attempts: next.attempts,
+                nextAttemptAt: next.nextAttemptAt,
+                updatedAt: next.updatedAt,
+                status: next.status === 'approved' ? 'approved' : item.status,
+              }
+            : item,
+        ),
+      )
+    }
+    setPublishFor(null)
+    setDestination('')
   }
 
   function downloadDraft(draft: DraftData, ext: 'md' | 'csv') {
@@ -877,9 +953,11 @@ export function Office({ data }: { data: OfficeData }) {
   }
 
   const title =
-    panel === 'drafts'
-      ? 'Drafts'
-      : panel === 'jobs'
+    panel === 'connections'
+      ? 'Connections'
+      : panel === 'drafts'
+        ? 'Drafts'
+        : panel === 'jobs'
         ? 'Jobs'
       : panel === 'studio'
         ? 'The studio'
@@ -888,9 +966,11 @@ export function Office({ data }: { data: OfficeData }) {
           : 'Customise the office'
 
   const eyebrow =
-    panel === 'drafts'
-      ? 'Written by agents'
-      : panel === 'jobs'
+    panel === 'connections'
+      ? 'Where drafts can go'
+      : panel === 'drafts'
+        ? 'Written by agents'
+        : panel === 'jobs'
         ? 'Scheduled work'
       : panel === 'studio'
         ? 'Clips & cuts'
@@ -1049,6 +1129,7 @@ export function Office({ data }: { data: OfficeData }) {
           jobCards={jobCards}
           onOpenDrafts={openDrafts}
           onOpenDraft={openDraftById}
+          onOpenConnections={openConnections}
           draftCards={draftCards}
           onUpload={(file) => void uploadClip(file)}
         />
@@ -1265,6 +1346,38 @@ export function Office({ data }: { data: OfficeData }) {
             </div>
           )}
 
+          {panel === 'connections' && (
+            <div className="hq__panel-body">
+              <p className="hq__muted">
+                A channel can send a draft only when it is connected. No channel is connected yet, and this panel does
+                not ask for a secret.
+              </p>
+              <div className="hq__cards">
+                {data.connections.map((item) => (
+                  <Fragment key={item.channel}>
+                    <article className="hq__card hq__job">
+                      <div className="hq__card-text">
+                        <b>{item.label}</b>
+                        <small>{item.connected ? 'Connected' : 'Not connected'}</small>
+                      </div>
+                      <button
+                        className="hq__mini"
+                        onClick={() => setOpenConnection(openConnection === item.channel ? null : item.channel)}
+                      >
+                        {openConnection === item.channel ? 'Close' : 'Connect'}
+                      </button>
+                    </article>
+                    {openConnection === item.channel && (
+                      <p className="hq__muted">
+                        Needs {item.needs}. This is not wired yet: there is no form and no key is stored here.
+                      </p>
+                    )}
+                  </Fragment>
+                ))}
+              </div>
+            </div>
+          )}
+
           {panel === 'drafts' && (
             <div className="hq__panel-body hq__jobs">
               {openDraftRow ? (
@@ -1287,17 +1400,22 @@ export function Office({ data }: { data: OfficeData }) {
                     {whenWords(openDraftRow.createdAt)}
                   </p>
                   <p className="hq__job-meta">
-                    <span className="hq__chip">{openDraftRow.status === 'approved' ? 'Approved' : 'Draft'}</span>{' '}
-                    {openDraftRow.status === 'approved'
-                      ? `Approved on ${whenWords(openDraftRow.approvedAt)}`
-                      : 'Not approved yet'}
-                    {openDraftRow.plannedAt ? ` · Planned ${whenWords(openDraftRow.plannedAt)}` : ''}
+                    <span className="hq__chip">{draftState(openDraftRow)}</span>{' '}
+                    {openDraftRow.publishStatus !== 'not_queued'
+                      ? openDraftRow.destination
+                        ? `To ${openDraftRow.destination}`
+                        : ''
+                      : openDraftRow.status === 'approved'
+                        ? `Approved on ${whenWords(openDraftRow.approvedAt)}`
+                        : 'Not approved yet'}
+                    {openDraftRow.plannedAt && openDraftRow.publishStatus === 'not_queued'
+                      ? ` · Planned ${whenWords(openDraftRow.plannedAt)}`
+                      : ''}
                   </p>
-                  {openDraftRow.status === 'approved' ? (
-                    <p className="hq__draft-note">Approved · nothing sent yet</p>
-                  ) : (
-                    <p className="hq__draft-note">Draft · nothing sent yet</p>
-                  )}
+                  <p className="hq__draft-note">
+                    {publishLine(openDraftRow) ??
+                      (openDraftRow.status === 'approved' ? 'Approved · nothing sent yet' : 'Draft · nothing sent yet')}
+                  </p>
 
                   <div className="hq__card-actions hq__job-actions">
                     <button
@@ -1331,7 +1449,62 @@ export function Office({ data }: { data: OfficeData }) {
                         Download .csv
                       </button>
                     ) : null}
+                    {openDraftRow.publishStatus === 'failed' ? (
+                      <button
+                        className="hq__mini"
+                        onClick={() => void publishDraft(openDraftRow, openDraftRow.destination ?? '')}
+                        disabled={busy === `publish-${openDraftRow.id}`}
+                      >
+                        {busy === `publish-${openDraftRow.id}` ? 'Sending…' : 'Retry'}
+                      </button>
+                    ) : openDraftRow.publishStatus === 'not_queued' && openDraftRow.status === 'approved' ? (
+                      <button
+                        className="hq__mini"
+                        onClick={() => {
+                          setPublishFor(openDraftRow.id)
+                          setDestination(openDraftRow.destination ?? '')
+                        }}
+                      >
+                        Publish
+                      </button>
+                    ) : null}
                   </div>
+
+                  {publishFor === openDraftRow.id ? (
+                    <div className="hq__edit">
+                      <label className="hq__label" htmlFor="draft-destination">
+                        {openDraftRow.channel === 'email'
+                          ? 'Recipients'
+                          : `${publishChannelLabel(openDraftRow.channel)} account`}
+                      </label>
+                      <input
+                        id="draft-destination"
+                        className="hq__rename"
+                        value={destination}
+                        onChange={(event) => setDestination(event.target.value)}
+                        placeholder={
+                          openDraftRow.channel === 'email'
+                            ? 'team@example.com, ops@example.com'
+                            : 'The account name'
+                        }
+                      />
+                      <p className="hq__draft-note">
+                        Asked once. The destination is stored on the draft and reused for retries.
+                      </p>
+                      <div className="hq__card-actions hq__job-actions">
+                        <button
+                          className="hq__mini"
+                          onClick={() => void publishDraft(openDraftRow, destination)}
+                          disabled={busy === `publish-${openDraftRow.id}`}
+                        >
+                          {busy === `publish-${openDraftRow.id}` ? 'Sending…' : 'Queue'}
+                        </button>
+                        <button className="hq__mini hq__mini--ghost" onClick={() => setPublishFor(null)}>
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  ) : null}
 
                   {editingDraft === openDraftRow.id ? (
                     <div className="hq__edit">
@@ -1411,10 +1584,12 @@ export function Office({ data }: { data: OfficeData }) {
                               {ROLE_MAP[draft.role]?.title ?? draft.role ?? 'CMO'} · {whenWords(draft.createdAt)}
                             </span>
                             <span className="hq__job-meta">
-                              {draft.status === 'approved' ? 'Approved' : 'Draft'}
-                              {draft.status === 'approved' && draft.approvedAt
-                                ? ` · ${whenWords(draft.approvedAt)}`
-                                : ''}
+                              {draftState(draft)}
+                              {draft.publishStatus === 'sent' && draft.publishedAt
+                                ? ` · ${whenWords(draft.publishedAt)}`
+                                : draft.status === 'approved' && draft.approvedAt
+                                  ? ` · ${whenWords(draft.approvedAt)}`
+                                  : ''}
                             </span>
                           </button>
                         </article>

@@ -60,6 +60,13 @@ function memoryDrafts() {
         createdAt: at,
         updatedAt: at,
         approvedAt: null,
+        publishStatus: 'not_queued',
+        publishError: null,
+        publishedAt: null,
+        sentCopy: null,
+        destination: null,
+        attempts: 0,
+        nextAttemptAt: null,
       }
       rows.unshift(row)
       return { ...row }

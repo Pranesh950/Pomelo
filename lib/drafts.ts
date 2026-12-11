@@ -5,6 +5,7 @@
  */
 
 import type { JobRecord } from './jobs'
+import type { PublishStatus } from './publish/types'
 
 export type DraftChannel = 'substack_note' | 'substack_post' | 'linkedin' | 'email' | 'other'
 export type DraftStatus = 'draft' | 'approved' | 'archived'
@@ -24,6 +25,13 @@ export type DraftRecord = {
   createdAt: string
   updatedAt: string
   approvedAt: string | null
+  publishStatus: PublishStatus
+  publishError: string | null
+  publishedAt: string | null
+  sentCopy: string | null
+  destination: string | null
+  attempts: number
+  nextAttemptAt: string | null
 }
 
 export type DraftCreate = {

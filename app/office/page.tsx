@@ -7,6 +7,7 @@ import { profileFromRow } from '@/lib/profile'
 import { ensureRoster } from '@/lib/roster'
 import { loadDrafts } from '@/lib/drafts-store'
 import { loadJobsWithRuns } from '@/lib/jobs-store'
+import { connectionStates } from '@/lib/publish/senders'
 import { tickOnUse } from '@/lib/tick'
 import { toolStatus } from '@/lib/web'
 import type { ConversationData, DraftData, JobData, OfficeData } from '@/lib/types'
@@ -182,8 +183,16 @@ export default async function OfficePage() {
         createdAt: entry.createdAt,
         updatedAt: entry.updatedAt,
         approvedAt: entry.approvedAt,
+        publishStatus: entry.publishStatus,
+        publishError: entry.publishError,
+        publishedAt: entry.publishedAt,
+        sentCopy: entry.sentCopy,
+        destination: entry.destination,
+        attempts: entry.attempts,
+        nextAttemptAt: entry.nextAttemptAt,
       }),
     ),
+    connections: connectionStates(),
     decor,
   }
 
