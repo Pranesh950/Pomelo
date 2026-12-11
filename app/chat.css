@@ -1434,6 +1434,17 @@
 
 /* ---------- sheets ---------- */
 
+.hq__panel--wide {
+  width: 100%;
+}
+
+/* The month needs room for a channel and a title on one line. */
+@media (min-width: 1100px) {
+  .hq__panel--wide {
+    width: 700px;
+  }
+}
+
 .hq__panel {
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -2479,4 +2490,270 @@
   font-family: var(--ui);
   font-size: 11px;
   line-height: 1.4;
+}
+
+/* ---------- calendar: a month grid, one hairline, flat items ---------- */
+
+.hq__cal {
+  padding-top: 4px;
+}
+
+.hq__cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 8px;
+}
+
+.hq__cal-arrow {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font-family: var(--ui);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.hq__cal-arrow:hover {
+  background: var(--wash);
+  color: var(--ink);
+}
+
+.hq__cal-month {
+  color: var(--ink);
+  font-family: 'Archivo', ui-sans-serif, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.hq__cal-today {
+  margin-left: auto;
+}
+
+.hq__cal-count {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-family: var(--ui);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.hq__cal-head {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hq__cal-head span {
+  padding-left: 2px;
+  color: var(--faint);
+  font-family: var(--ui);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.hq__cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.hq__cal-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  min-height: 84px;
+  padding: 5px 3px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.hq__cal-cell:hover {
+  background: var(--wash);
+}
+
+.hq__cal-cell--out {
+  color: var(--faint);
+  cursor: default;
+}
+
+.hq__cal-cell--out:hover {
+  background: none;
+}
+
+.hq__cal-day {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--muted);
+  font-family: var(--ui);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.hq__cal-cell--out .hq__cal-day {
+  color: var(--faint);
+}
+
+.hq__cal-dot {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--lime);
+}
+
+.hq__cal-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.hq__cal-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.hq__cal-item:hover .hq__cal-title {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hq__cal-sq {
+  display: block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+}
+
+.hq__cal-sq--draft {
+  background: rgba(25, 21, 18, 0.2);
+}
+
+.hq__cal-sq--approved,
+.hq__cal-sq--failed {
+  background: var(--ink);
+}
+
+.hq__cal-sq--sent {
+  background: var(--lime);
+}
+
+.hq__cal-ch {
+  flex: none;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.hq__cal-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hq__cal-cell--out .hq__cal-ch,
+.hq__cal-cell--out .hq__cal-title {
+  color: var(--faint);
+}
+
+.hq__cal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hq__cal-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 4px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.hq__cal-row:hover {
+  background: var(--wash);
+}
+
+.hq__cal-row .hq__cal-ch {
+  font-size: 12px;
+}
+
+.hq__cal-empty {
+  padding: 64px 12px;
+  text-align: center;
+}
+
+.hq__cal-empty-line {
+  margin: 0 0 4px;
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 13px;
+}
+
+.hq__cal-empty-note {
+  margin: 0;
+  color: var(--faint);
+  font-family: var(--ui);
+  font-size: 11px;
+}
+
+/* A phone keeps the month: dates and squares, no item text. */
+@media (max-width: 560px) {
+  .hq__cal-cell {
+    min-height: 56px;
+    padding: 4px 2px 4px;
+    gap: 2px;
+  }
+
+  .hq__cal-item {
+    gap: 2px;
+  }
+
+  .hq__cal-item .hq__cal-ch,
+  .hq__cal-item .hq__cal-title {
+    display: none;
+  }
+
+  .hq__cal-head span {
+    font-size: 9px;
+    padding-left: 1px;
+  }
+
+  .hq__cal-day {
+    font-size: 10px;
+  }
+
+  .hq__cal-count {
+    font-size: 10.5px;
+  }
 }

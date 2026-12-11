@@ -35,6 +35,7 @@ type Props = {
   onOpenSettings: () => void
   onOpenJobs: () => void
   onOpenDrafts: () => void
+  onOpenCalendar: () => void
   onOpenDraft: (id: string) => void
   onOpenConnections: () => void
   onOpenBrand: () => void
@@ -84,6 +85,16 @@ function IconClock() {
     <svg viewBox="0 0 24 24" width="18" height="18" {...S} aria-hidden="true">
       <circle cx="12" cy="12" r="8" />
       <path d="M12 8v4.5l3 1.8" />
+    </svg>
+  )
+}
+
+function IconCalendar() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" {...S} aria-hidden="true">
+      <rect x="4" y="5.5" width="16" height="14" rx="2.5" />
+      <path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" />
+      <path d="M8 13.5h2M13.5 13.5h2M8 16.5h2M13.5 16.5h2" />
     </svg>
   )
 }
@@ -245,6 +256,7 @@ export function OfficeChat({
   onOpenSettings,
   onOpenJobs,
   onOpenDrafts,
+  onOpenCalendar,
   onOpenDraft,
   onOpenConnections,
   onOpenBrand,
@@ -577,6 +589,9 @@ export function OfficeChat({
           </button>
           <button type="button" className="oc__row" onClick={onOpenDrafts}>
             <IconDraft /> Drafts
+          </button>
+          <button type="button" className="oc__row" onClick={onOpenCalendar}>
+            <IconCalendar /> Calendar
           </button>
           <button type="button" className="oc__row" onClick={onOpenConnections}>
             <IconPlug /> Connections

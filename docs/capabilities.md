@@ -63,7 +63,7 @@ Not stored: a separate voice guide, a positioning doc, past campaign results, or
 
 ## 8. Campaigns and calendar
 
-**Missing.** No table for campaigns, posts, slots or dates (`lib/db.ts`). A calendar exists only as markdown inside a playbook document (`editorial-calendar`, `lib/playbooks.ts`). Nothing tracks what goes out, when, or on which channel.
+**Partial.** There is no campaign table, but the month now has a real view. Every draft already carries `planned_at`, `channel` and a publish state, so the Calendar panel (`docs/calendar.md`) groups the current brand's drafts by planned day and draws a Monday-first month grid with a lime dot on today. The counts line is per brand. A day opens its own small list, and an item opens the draft. The month lives in the URL (`?month=YYYY-MM`). `lib/calendar.ts` holds the pure grouping and `npm run test:calendar` proves it. Missing: no way to move a draft to another day, no campaign grouping, and the month reads only the newest 80 drafts.
 
 ## 9. Numbers
 

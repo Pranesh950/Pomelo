@@ -16,6 +16,19 @@ import { MAX_CLIP_BYTES, CHUNK_BYTES, aspectLabel, formatBytes, formatSeconds } 
 import { ROLE_MAP } from '@/lib/roles'
 import { cadenceWords, plainTime, zonedWords } from '@/lib/jobs'
 import { channelLabel, csvFromMarkdown, draftFileName, type DraftChannel } from '@/lib/drafts'
+import {
+  WEEKDAYS,
+  calendarByDay,
+  calendarDrafts,
+  calendarLine,
+  itemChannel,
+  monthCounts,
+  monthGrid,
+  monthTitle,
+  readMonth,
+  shiftMonth,
+  type CalendarDraft,
+} from '@/lib/calendar'
 import { publishChannelLabel } from '@/lib/publish/types'
 import {
   BRAND_LIMITS,
@@ -45,7 +58,7 @@ type WorkMode = 'brief' | 'research'
 
 /** Mirrors the server rule: a link or a lookup gets the web tools. */
 const RESEARCH_RE = /(https?:\/\/\S+|\b(look up|search the web|google|browse|visit|open the (site|page|link)|check (their|the|our) (site|website|pricing|page))\b)/i
-type Panel = 'studio' | 'team' | 'settings' | 'jobs' | 'drafts' | 'connections' | 'brand' | null
+type Panel = 'studio' | 'team' | 'settings' | 'jobs' | 'drafts' | 'calendar' | 'connections' | 'brand' | null
 /** A job line under a reply, in the shape the chat card needs. */
 type JobCard = { id: string; title: string; when: string }
 type DraftCard = { id: string; title: string; channel: string }
@@ -171,6 +184,14 @@ const BRAND_FIELDS: { key: keyof BrandProfile; label: string; help: string; rows
     rows: 4,
   },
 ]
+
+/** One day of the calendar: Thu 11 Dec. */
+function dayWords(key: string): string {
+  const [year, month, day] = key.split('-').map(Number)
+  const date = new Date(Date.UTC(year, month - 1, day))
+  if (Number.isNaN(date.getTime())) return key
+  return date.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })
+}
 
 /** History rows are short: 11 Mar, 14:20. */
 function savedWords(value: string): string {
@@ -298,6 +319,9 @@ export function Office({ data }: { data: OfficeData }) {
   const [importUrl, setImportUrl] = useState('')
   const [importError, setImportError] = useState('')
   const [importBusy, setImportBusy] = useState(false)
+  const [calendarMonth, setCalendarMonth] = useState(() => readMonth(null))
+  const [calendarDayKey, setCalendarDayKey] = useState<string | null>(null)
+  const calendarUrlSeen = useRef(false)
   const [decor, setDecor] = useState<string[]>(data.decor)
   const [clips, setClips] = useState<MediaData[]>(data.media)
   const [conversations, setConversations] = useState<ConversationData[]>(data.conversations)
@@ -780,6 +804,49 @@ export function Office({ data }: { data: OfficeData }) {
     setBrandMode('edit')
   }
 
+  function openCalendar() {
+    setView('chat')
+    setProfileId(null)
+    setPanel('calendar')
+    setOpenDraft(null)
+    setEditingDraft(null)
+    setCalendarDayKey(null)
+  }
+
+  function goMonth(delta: number) {
+    setCalendarDayKey(null)
+    setCalendarMonth((current) => shiftMonth(current, delta))
+  }
+
+  function goToday() {
+    setCalendarDayKey(null)
+    setCalendarMonth(readMonth(null))
+  }
+
+  /** The month lives in the URL, so a reload lands on the same month. */
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const raw = params.get('month')
+    if (!calendarUrlSeen.current) {
+      calendarUrlSeen.current = true
+      if (raw) {
+        setCalendarMonth(readMonth(raw))
+        setPanel('calendar')
+      }
+      return
+    }
+
+    const url = new URL(window.location.href)
+    if (panel === 'calendar') {
+      if (url.searchParams.get('month') === calendarMonth) return
+      url.searchParams.set('month', calendarMonth)
+    } else {
+      if (!url.searchParams.has('month')) return
+      url.searchParams.delete('month')
+    }
+    window.history.replaceState(null, '', url.toString())
+  }, [panel, calendarMonth])
+
   /** A second brand: name first, brief later if the owner wants. */
   function openNewBrand() {
     setView('chat')
@@ -1196,6 +1263,13 @@ export function Office({ data }: { data: OfficeData }) {
     router.refresh()
   }
 
+  const calendarItems = calendarDrafts(drafts as unknown as CalendarDraft[], calendarMonth, null)
+  const calendarCounts = monthCounts(calendarItems)
+  const calendarGroups = calendarByDay(drafts as unknown as CalendarDraft[], calendarMonth, null)
+  const calendarDays = monthGrid(calendarMonth)
+  const calendarToday = new Date().toISOString().slice(0, 10)
+  const calendarDayItems = calendarDayKey ? calendarGroups[calendarDayKey] ?? [] : []
+
   const title =
     panel === 'brand'
       ? brandMode === 'new'
@@ -1205,6 +1279,8 @@ export function Office({ data }: { data: OfficeData }) {
         ? 'Connections'
       : panel === 'drafts'
         ? 'Drafts'
+        : panel === 'calendar'
+        ? 'Calendar'
         : panel === 'jobs'
         ? 'Jobs'
       : panel === 'studio'
@@ -1222,6 +1298,8 @@ export function Office({ data }: { data: OfficeData }) {
         ? 'Where drafts can go'
       : panel === 'drafts'
         ? 'Written by agents'
+        : panel === 'calendar'
+        ? 'The month ahead'
         : panel === 'jobs'
         ? 'Scheduled work'
       : panel === 'studio'
@@ -1380,6 +1458,7 @@ export function Office({ data }: { data: OfficeData }) {
           onOpenJobs={openJobs}
           jobCards={jobCards}
           onOpenDrafts={openDrafts}
+          onOpenCalendar={openCalendar}
           onOpenDraft={openDraftById}
           onOpenConnections={openConnections}
           onOpenBrand={openBrand}
@@ -1435,7 +1514,7 @@ export function Office({ data }: { data: OfficeData }) {
       )}
 
       {panel && (
-        <aside className="hq__panel" aria-label={eyebrow}>
+        <aside className={panel === 'calendar' ? 'hq__panel hq__panel--wide' : 'hq__panel'} aria-label={eyebrow}>
           <div className="hq__panel-head">
             <div>
               <p className="hq__eyebrow">{eyebrow}</p>
@@ -2013,6 +2092,125 @@ export function Office({ data }: { data: OfficeData }) {
                       ))}
                     </div>
                   )}
+                </>
+              )}
+            </div>
+          )}
+
+          {panel === 'calendar' && (
+            <div className="hq__panel-body hq__cal">
+              <div className="hq__cal-nav">
+                <button
+                  className="hq__cal-arrow"
+                  onClick={() => goMonth(-1)}
+                  aria-label="Previous month"
+                  title="Previous month"
+                >
+                  ‹
+                </button>
+                <span className="hq__cal-month">{monthTitle(calendarMonth)}</span>
+                <button
+                  className="hq__cal-arrow"
+                  onClick={() => goMonth(1)}
+                  aria-label="Next month"
+                  title="Next month"
+                >
+                  ›
+                </button>
+                <button className="hq__mini hq__mini--ghost hq__cal-today" onClick={goToday}>
+                  Today
+                </button>
+              </div>
+
+              {calendarDayKey ? (
+                <>
+                  <button className="hq__mini hq__mini--ghost hq__job-back" onClick={() => setCalendarDayKey(null)}>
+                    Back to calendar
+                  </button>
+                  <h3 className="hq__job-title">{dayWords(calendarDayKey)}</h3>
+                  {calendarDayItems.length === 0 ? (
+                    <p className="hq__draft-note">Nothing planned on this day.</p>
+                  ) : (
+                    <div className="hq__cal-list">
+                      {calendarDayItems.map((item) => (
+                        <button key={item.id} className="hq__cal-row" onClick={() => openDraftById(item.id)}>
+                          <i className={`hq__cal-sq hq__cal-sq--${item.state}`} />
+                          <span className="hq__cal-ch">{itemChannel(item.channel)}</span>
+                          <span className="hq__cal-title">{item.title}</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </>
+              ) : calendarCounts.total === 0 ? (
+                <div className="hq__cal-empty">
+                  <p className="hq__cal-empty-line">Nothing planned this month yet.</p>
+                  <p className="hq__cal-empty-note">A job with a schedule fills this.</p>
+                </div>
+              ) : (
+                <>
+                  <p className="hq__cal-count">{calendarLine(calendarCounts)}</p>
+                  <div className="hq__cal-head">
+                    {WEEKDAYS.map((day) => (
+                      <span key={day}>{day}</span>
+                    ))}
+                  </div>
+                  <div className="hq__cal-grid">
+                    {calendarDays.map((day) => {
+                      const items = calendarGroups[day.key] ?? []
+                      const cell = (
+                        <>
+                          <span className="hq__cal-day">
+                            {day.day}
+                            {day.key === calendarToday && <i className="hq__cal-dot" aria-hidden="true" />}
+                          </span>
+                          <span className="hq__cal-items">
+                            {items.map((item) => (
+                              <button
+                                key={item.id}
+                                className="hq__cal-item"
+                                onClick={(event) => {
+                                  event.stopPropagation()
+                                  openDraftById(item.id)
+                                }}
+                                title={item.title}
+                              >
+                                <i className={`hq__cal-sq hq__cal-sq--${item.state}`} />
+                                <span className="hq__cal-ch">{itemChannel(item.channel)}</span>
+                                <span className="hq__cal-title">{item.title}</span>
+                              </button>
+                            ))}
+                          </span>
+                        </>
+                      )
+
+                      if (!day.inMonth) {
+                        return (
+                          <div className="hq__cal-cell hq__cal-cell--out" key={day.key}>
+                            {cell}
+                          </div>
+                        )
+                      }
+
+                      return (
+                        <div
+                          key={day.key}
+                          className="hq__cal-cell"
+                          role="button"
+                          tabIndex={0}
+                          onClick={() => setCalendarDayKey(day.key)}
+                          onKeyDown={(event) => {
+                            if (event.key === 'Enter' || event.key === ' ') {
+                              event.preventDefault()
+                              setCalendarDayKey(day.key)
+                            }
+                          }}
+                        >
+                          {cell}
+                        </div>
+                      )
+                    })}
+                  </div>
                 </>
               )}
             </div>
